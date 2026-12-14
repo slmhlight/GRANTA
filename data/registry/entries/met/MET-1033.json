@@ -1,0 +1,266 @@
+{
+  "stable_id": "MET-1033",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-cast-iron",
+    "alloy_base": "F-AB-cgi-gjv-450-compacted-graphite-iron-iso-16112",
+    "element_families": [
+      "F-EL-iron-based"
+    ]
+  },
+  "legacy_id": "R_0487",
+  "origin": "reference(supplementary)",
+  "id": "R_0487",
+  "name": "CGI GJV-450 (compacted graphite iron, ISO 16112)",
+  "category": "Metal",
+  "subcategory": "Cast Iron",
+  "tier": "reference",
+  "manufacturers": [
+    "Reference data"
+  ],
+  "machines": [],
+  "processes": [
+    "Cast"
+  ],
+  "heat_treatment": "As-cast (pearlitic)",
+  "ranges": {
+    "density": {
+      "min": 7.1,
+      "max": 7.1,
+      "typical": 7.1,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": null,
+    "uts": {
+      "min": 450,
+      "max": 450,
+      "typical": 450,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "elongation": {
+      "min": 1.5,
+      "max": 1.5,
+      "typical": 1.5,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "modulus": {
+      "min": 145,
+      "max": 145,
+      "typical": 145,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": {
+      "min": 246,
+      "max": 246,
+      "typical": 246,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": {
+      "min": 36,
+      "max": 36,
+      "typical": 36,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 210,
+      "max": 210,
+      "typical": 210,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "impact_strength": {
+      "min": 15,
+      "max": 60,
+      "typical": 35,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Iron-based generic"
+    },
+    "fracture_toughness": {
+      "min": 25,
+      "max": 40,
+      "typical": 32,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:AA 6xxx Al-Mg-Si"
+    },
+    "electrical_conductivity": {
+      "min": 4.25,
+      "max": 5.75,
+      "typical": 5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "max_service_temp": {
+      "min": 340,
+      "max": 460,
+      "typical": 400,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "thermal_expansion": {
+      "min": 9.35,
+      "max": 12.65,
+      "typical": 11,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "poisson_ratio": {
+      "min": 0.24,
+      "max": 0.28,
+      "typical": 0.26,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "specific_heat": {
+      "min": 391,
+      "max": 529,
+      "typical": 460,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "melting_point": {
+      "min": 1020,
+      "max": 1380,
+      "typical": 1200,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "price_per_kg": {
+      "min": 1.275,
+      "max": 1.725,
+      "typical": 1.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "price_per_cm3": {
+      "min": 0.009,
+      "max": 0.0122,
+      "typical": 0.0106,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Cast Iron"
+    },
+    "delivered_price_per_kg": {
+      "min": 1.5,
+      "max": 1.5,
+      "typical": 1.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 1.5 × condition 1 × form 1 × grade 1 = 1.5 USD/kg"
+    }
+  },
+  "composition": {
+    "Fe": "balance"
+  },
+  "sources": [
+    {
+      "label": "SinterCast — Compacted Graphite Iron: A New Material for Highly Stressed Cylinder Blocks and Cylinder Heads, Table I (GJV 450 typical at 20 °C: UTS 450 MPa · E 145 GPa · El 1–2% · fatigue 210 MPa · k 36 W/m·K · ρ 7.1 · HB 215–255; 0.2% 항복은 표에 없음)",
+      "url": "https://sintercast.com/media/gqdnmktt/compacted-graphite-iron-a-new-material-for-highly-stressed-cylinder-blocks-and-cylinder-heads.pdf",
+      "verified": true
+    },
+    {
+      "label": "ISO 16112 — Compacted (vermicular) graphite cast irons — Classification (GJV-450: Rm ≥ 450 MPa)",
+      "verified": false
+    },
+    {
+      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      7.1,
+      null,
+      450,
+      1.5,
+      145,
+      246,
+      36
+    ]
+  ],
+  "machinability": "Excellent",
+  "weldability": "Poor",
+  "corrosion_resistance": "Poor",
+  "industry_note": "흑연이 편상(회주철)과 구상(구상흑연주철)의 중간인 벌레 모양으로 굳는 주철. 회주철보다 강도·강성·피로가 높고 구상흑연주철보다 열전도·주조성·감쇠능이 좋아 디젤 실린더 블록·헤드, 배기 매니폴드, 브레이크 디스크에 쓰인다. 흑연 형태(구상화율) 관리가 품질의 핵심이다.",
+  "meta": {
+    "reference": true
+  },
+  "related": [
+    "Gray Cast Iron (Class 30)",
+    "Ductile Iron 65-45-12"
+  ],
+  "aliases": [
+    "CGI",
+    "EN-GJV-450",
+    "GJV 450",
+    "vermicular graphite iron",
+    "compacted graphite iron",
+    "SinterCast CGI",
+    "ISO 16112"
+  ],
+  "fracture_toughness": 32,
+  "density": 7.1,
+  "yield_strength": null,
+  "uts": 450,
+  "elongation": 1.5,
+  "modulus": 145,
+  "hardness": 246,
+  "thermal_conductivity": 36,
+  "fatigue_strength": 210,
+  "impact_strength": 35,
+  "manufacturer": "Reference data",
+  "process": "Cast",
+  "source": "SinterCast — Compacted Graphite Iron: A New Material for Highly Stressed Cylinder Blocks and Cylinder Heads, Table I (GJV 450 typical at 20 °C: UTS 450 MPa · E 145 GPa · El 1–2% · fatigue 210 MPa · k 36 W/m·K · ρ 7.1 · HB 215–255; 0.2% 항복은 표에 없음)",
+  "families": [
+    "Metal",
+    "Cast Iron",
+    "Iron-based"
+  ],
+  "electrical_conductivity": 5,
+  "max_service_temp": 400,
+  "thermal_expansion": 11,
+  "poisson_ratio": 0.26,
+  "specific_heat": 460,
+  "melting_point": 1200,
+  "price_per_kg": 1.5,
+  "price_per_cm3": 0.0106,
+  "popularity": 3.22,
+  "machining_cost_factor": 0.9,
+  "ht_cost_factor": 1,
+  "price_condition_factor": 1,
+  "price_form_factor": 1,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 1.5,
+  "total_cost_estimate": 2.85,
+  "min_wall_thickness": 2.5,
+  "surface_finish_typical": 12.5,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "medium"
+}

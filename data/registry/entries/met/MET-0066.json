@@ -11,7 +11,7 @@
   "legacy_id": "C_0063",
   "origin": "curated(material_db)",
   "id": "C_0063",
-  "name": "20MnCr5 — As-built",
+  "name": "20MnCr5 — Heat-Treated",
   "category": "Metal",
   "subcategory": "Alloy Steel - Case Hardening",
   "tier": "curated",
@@ -19,13 +19,13 @@
     "EOS"
   ],
   "machines": [
-    "M290-4",
+    "M290",
     "M400-4"
   ],
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "As-built",
+  "heat_treatment": "Heat-Treated",
   "ranges": {
     "density": {
       "min": 7.85,
@@ -36,23 +36,23 @@
     },
     "yield_strength": {
       "min": 1270,
-      "max": 1280,
-      "typical": 1270,
-      "n": 6,
+      "max": 1320,
+      "typical": 1295,
+      "n": 10,
       "confidence": "measured"
     },
     "uts": {
       "min": 1490,
-      "max": 1490,
-      "typical": 1490,
-      "n": 6,
+      "max": 1510,
+      "typical": 1500,
+      "n": 10,
       "confidence": "measured"
     },
     "elongation": {
       "min": 8,
       "max": 9,
       "typical": 8.5,
-      "n": 8,
+      "n": 14,
       "confidence": "measured"
     },
     "modulus": {
@@ -72,8 +72,8 @@
     },
     "fatigue_strength": {
       "min": 670.5,
-      "max": 670.5,
-      "typical": 670.5,
+      "max": 679.5,
+      "typical": 675,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
@@ -199,8 +199,8 @@
   "points": [
     [
       7.85,
-      1270,
-      1490,
+      1285,
+      1495,
       8.5,
       210,
       null,
@@ -208,8 +208,8 @@
     ],
     [
       7.85,
-      1275,
-      1490,
+      1295,
+      1500,
       8.5,
       210,
       null,
@@ -235,6 +235,24 @@
     ],
     [
       7.85,
+      1320,
+      1510,
+      9,
+      210,
+      null,
+      42
+    ],
+    [
+      7.85,
+      1310,
+      1510,
+      9,
+      210,
+      null,
+      42
+    ],
+    [
+      7.85,
       1270,
       1490,
       8,
@@ -246,6 +264,24 @@
       7.85,
       1270,
       1490,
+      8,
+      210,
+      null,
+      42
+    ],
+    [
+      7.85,
+      1300,
+      1500,
+      8,
+      210,
+      null,
+      42
+    ],
+    [
+      7.85,
+      1310,
+      1510,
       8,
       210,
       null,
@@ -262,7 +298,7 @@
     "cte": 11.5,
     "cp": 460,
     "poisson": 0.3,
-    "vendor_count": 2,
+    "vendor_count": 4,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -274,13 +310,13 @@
     ]
   },
   "density": 7.85,
-  "yield_strength": 1270,
-  "uts": 1490,
+  "yield_strength": 1295,
+  "uts": 1500,
   "elongation": 8.5,
   "modulus": 210,
   "hardness": null,
   "thermal_conductivity": 42,
-  "fatigue_strength": 670.5,
+  "fatigue_strength": 675,
   "impact_strength": 35,
   "manufacturer": "EOS",
   "process": "LPBF",
@@ -304,9 +340,9 @@
   "melting_point": 1427,
   "price_per_kg": 3.5,
   "price_per_cm3": 0.0275,
-  "popularity": 1.42,
+  "popularity": 1.5,
   "machining_cost_factor": 1.8,
-  "ht_cost_factor": 1,
+  "ht_cost_factor": 1.05,
   "price_condition_factor": 1,
   "price_form_factor": 2.5,
   "price_grade_premium": 1,

@@ -2,6 +2,53 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-08 — LPBF curated 원천을 NSLMDB 최신판(v2.965)과 동기화 · 가공재 값을 LPBF 에 덮던 보정 4건 해제
+
+`data/material_db.json` 은 NSLMDB(MDS_VIEWER) 의 옛 사본이었다(합금 46 / 행 439 → 최신 54 / 642). 54 합금을 병합하고 상태별로 하나씩 대조했다.
+재료 1,037 → **1,085**(신규 LPBF 상태 49, 원전 없는 복사값 1 제거). 기존 stable ID 소실 0 — 묶음 base 가 갈라진 7건(17-4PH/15-5PH/CR-PH, Maraging/M789, Ti Gr5/Gr23 ELI, A205/Al2139, A20X/A6061-RAM2/A2024-RAM2C, CuCr1Zr/CuCr2.4, CoCr/remanium)은 대표 등급이 기존 ID 를 잇는다.
+
+- **ID 고정 방식**: curated `C_` ID 를 위치 순번에서 이름 기반으로 바꿨다(합금이 늘면 순번이 밀려 fp 게이트가 멈췄다). CSV 중복제거 별칭은 `data/curated-dedupe-aliases.json` 으로 고정.
+- **상태 라벨 교정**: CX·Al5x1 은 as-built 칸에 시효값(1630/1720 등)이 있던 것을 NSLMDB 상태별 행으로 분리 — as-built ID 는 as-built 로, 열처리는 새 ID. 20MnCr5·42CrMo4 는 열처리 상태로 이름 정정. Aheadd CP1 조성 표기(Al-Cr-Fe-Zr → Al-Fe-Zr).
+- **가공재 값을 LPBF 에 덮던 보정 해제**(r199·r205): CuNi2SiCr 4 entry(냉간압연 550/700 → GE as-built 실측 200/275·HV 85, SOLN+AGE 485/620·HV 201), Ti CP Gr2 HT(HV 180 → 실측 195), C-103 as-built(어닐 HV 140 → EOS 175), CX as-built(1050/1150 → EOS 810/1110). D10 예외 목록에서 CuNi2SiCr·C-103 해소.
+- **제거 1**: CuNi2SiCr — Aged(MET-0423) — as-built 행 복사값이라 원전 없음(`corrections/remove.json`, superseded).
+- **값 비움 1**: Superduplex as-built HV 190 — UTS 1238 MPa 와 양립 불가(UTS/HV 6.3), 근거 있는 대체값이 없어 비웠다. `corrections/values.json` 에 `null`(물성 비우기)을 쓸 수 있게 `build-registry` 를 확장 — 원값은 `_corrections` 로 라운드트립 복원.
+- **대조 결과**: NSLMDB 상태 480 중 일치 338 · 범위 안 중앙값 차이 116(벤더 행을 모은 중앙값이라 생기는 설계상 차이) · 미수록 26(값 없는 빈 상태 18, 기존 원전 검토 제거 6, R173 규칙 1(CuNi30 Aged — 원 행은 Heat-Treated 에 포함), Tantalum 가공재 이름 변경 1).
+- **재료군 색 오배정 79건**: 색 분류기가 이름 키워드를 subcategory 보다 먼저 봐서 Al-Cu 계 33(→Copper), AA 5xxx 17(→Magnesium), Cu-Ni 계 11(→Nickel), Aheadd CP1 4(→Steel) 등이 남의 색을 받았다. 금속은 subcategory 계열을 먼저 보도록 고치고(`scripts/lib/color-classify.mjs`) 회귀 테스트를 더했다.
+- **값 비움 2 추가**: Tantalum 가공재(MET-0662)의 HV 131 은 Colibrium LPBF as-built 실측이라 가공재 소둔 entry 와 맞지 않음 · generic Vanadium(MET-0668) HV 268.8 은 UTS 465 와 양립하지 않고 어느 출처(ATI HB 60, MatWeb HV 159)와도 맞지 않음.
+- **물리 상수 공백 7 entry**: A6061-RAM2 ρ 2.74·E 76(Elementum 3D MDS) · remanium star CL ρ 8.6·E 230(Dentaurum IFU) · 15-5PH ρ 7.80·E 198(EOS PH1 = UNS S15500 → Carpenter 15Cr-5Ni H900) · CR-PH ρ 7.76·E 195(제조사가 'PH 13-8 Mo 에 가깝다'고만 밝혀 Carpenter 13-8Mo 준용). M789 탄성계수·Al2139·CuCr2.4 는 1차 출처에 수치가 없어 비워 둔다.
+- **빌드 정비**: `build-registry` 가 entry 파일을 내용이 바뀔 때만 다시 쓴다(Windows `core.autocrlf=true` 체크아웃을 LF 로 덮어 내용이 같은 파일 840여 개가 '수정됨'으로 보이던 문제). `null` 교정의 라운드트립 복원이 키 순서를 잃던 것(불일치 3)을 원래 위치 기록으로 고쳤다.
+- **generic 강 조성 10 base**: CSV 근사치 한 줄이라 Fe 까지 숫자로 적혀 합이 100% 를 넘거나(405·410·430·434) 원소가 틀렸다(D2 C 0.5 — 실제 1.5, O1·H11 C 누락). 316·430·434 는 Cleveland-Cliffs 데이터 불리틴 조성 한계, 321·347·410 은 CarTech 한계, H11(No.882)·D2(No.610)·O1 은 CarTech 대표 조성으로 교체. 405 는 공개 1차 출처가 없어 Fe 만 balance 로. 304(같은 base 에 출처 있는 reference 조성 공존)·310·5140(generic 의 Mo 0.15 는 SAE 5140 에 없음)은 공개 1차 출처를 못 찾아 남겼다.
+- **죽은 보정 키 6**: 별칭 `C11000` → 실제 base `Copper (Pure, C11000)` 로(이제 C1100 검색됨), 어떤 이름과도 맞지 않던 분류 키 5(Zeron 100·Ti-15V-3Cr-3Al-3Sn 등 — 대상은 정식 이름 키로 이미 같은 분류) 삭제.
+- **Windows 체크아웃 테스트 실패 2건(작업 전부터)**: `core.autocrlf=true` 가 파일을 CRLF 로 바꿔 shebang 끝의 `\r` 때문에 vitest 가 `build-static-routes.mjs` 를 못 읽었고, 배포 워크플로 검사는 `\n` 정규식이었다. `.gitattributes` 로 `*.mjs`·`*.yml` 을 LF 고정, `pipeline-integrity` 테스트는 줄바꿈을 통일해 읽는다 — 89/89 통과.
+- **새 base 주변 데이터**: 분류(Al2139·A205 → Cu Alloys (2xxx)), 조성(remanium star CL = Dentaurum IFU · A6061-RAM2·CuCr2.4·Al5x1 은 제조사 비공개라 기지 원소만), 별칭(A20X → A205), 합금 부식 노트 11, 위키 스토리 연결 49, AM 후처리(M789·CR-PH·A6061/A2024-RAM2·Al2139·remanium 등급 문구 — 각 제조사 MDS 사이클), 절삭 조건 노트 4(HIP·Q&T), remanium 의 Stellite 6 열처리 가족 오포착 해제, Aheadd CP1 SR/시효 역전 검토완료(400°C/4h 는 두 라벨 모두 시효 사이클).
+
+## 2026-12-08 — 분류 일관성(구리 = UNS 계열) · 기존 부품 소재 6 추가 · 용어집 14 표제어·도표 보충
+
+목적은 "기존 금속 부품을 LPBF 로 바꿀 때 무엇과 비교하나" — 비교의 출발점(기존 부품 소재)과 판단에 필요한 개념을 채웠다. 다른 AM 공정은 범위 밖.
+재료 1,031 → **1,037**. 같은 합금의 열처리·공정 차이 행은 중복으로 보지 않고 **전부 보존**(제거 0).
+
+**분류 일관성**
+- **구리 하위 분류 = UNS 계열**: CDA *Standard Designation for Wrought and Cast Copper Alloys*(Rev. 2026-05-13) 계열 표의 번호 구간으로
+  자동 배정(`build-registry` `copperUnsSubcategory`) — Pure 22 · High-Copper 19 · Brass 22 · Bronze 13 · Cu-Ni 7 · Cu-Ni-Zn(니켈실버) 4 · Other (non-UNS) 3.
+  이름에 UNS 번호가 없는 base(Be-Cu·CuNi2SiCr·NARLOY-Z·LPBF Cu/CuCrZr/CuNi30·GRCop)는 근거와 함께 `corrections/classification.json` 에 지정. 일반 'Copper Alloy' 잔류 0.
+- 코발트: CoCrMo F1537·F75 의 bare 'Cobalt Alloy' 와 'Cobalt Alloy - Chromium' → 'Cobalt Alloy - Chrome', MP159 → 'Cobalt Alloy - Multiphase'(MP35N 과 같은 다상 합금).
+- 지르코늄: Zircaloy-2·Zr 702·Zr 705 가 'Refractory Metal' 에 있어 Zircaloy-4 와 갈라져 있던 것을 'Zirconium Alloy' 로.
+- 저열팽창: 'Controlled Expansion (Invar/Kovar)' → 'Controlled Expansion Alloy' 하나로.
+- 공정 표기: 'Casting'→'Cast' · 'Injection-Molded'→'Injection Molding' · 'TMCP (…)'→'TMCP' (공정 필터가 같은 공정을 두 값으로 나누던 문제).
+
+**신규 재료 6 (1차 출처 값만)** — CGI GJV-450(SinterCast) · Elektron 21(Luxfer DS-455) · ToughMet 3 TS95 C72900(Materion) ·
+GlidCop AL-15 C15715(CDA) · MIM 17-4PH 소결/H900(MPIF 35 — Alliance MIM·Markforged 인용). 출처 URL 6 개 전부 실재 확인(curl 200).
+MIM 재에는 단조재 키의 실측 피로·충격·K_IC 를 붙이지 않는다(`build-materials` `isPorousPM` — 소결 잔류 기공). Elektron 21 사용온도 상한 교정.
+1차 값이 없던 후보(M2·C70250·Ni-Resist·SiMo·가단주철·FC-0208·AE44·Ti-13Nb-13Zr)는 넣지 않았다. 자성 재료는 구조재 중심 범위 밖.
+
+**용어집 +14 표제어 · 상세 본문 14 · 도표 14** (128 → 142)
+uns-numbering(UNS 번호 체계 — 계열표·구리 번호대) · dislocation · crystal-structure · cct-diagram(TTT·CCT) · true-stress-strain ·
+bauschinger-effect · low-cycle-fatigue · deformation-mechanism-map · carbon-equivalent · material-index(Ashby 성능지수·형상계수) ·
+spinodal-decomposition · metal-injection-molding · solidification-g-r · energy-density(VED·LPBF 공정창). 각 본문에 LPBF 대체 판단 관점 절을 두었다.
+기존 표제어 보강: fatigue ← Goodman 선도 · creep ← Larson-Miller · precipitation-hardening ← GP zone.
+자동링크 동음이의 회피: '전위'(전기 전위와 충돌)·'CCT'(임계틈부식온도와 충돌)는 단독 autolink 제외 — '칼날전위'·'전위 밀도'·'CCT 선도' 등만 링크.
+도표는 `scripts/gen-glossary-figures.py` 에 추가(개략도).
+
 ## 2026-09-29 — A3 스테인리스: 17-4 PH·304·316·CF8 은 규격 **최소값**을 대표값 칸에 싣고 있었고, 17-7 PH 소둔은 **최대** 허용값이었다
 
 스테인리스 족보 **134 entry / 83 base** 를 제조사 원전과 대조했다 — Carpenter 봉재 데이터시트 19종 · Cleveland-Cliffs(구 AK Steel) 판재 불리틴 13종 ·

@@ -198,8 +198,8 @@
     }
   },
   "composition": {
+    "Fe": "balance",
     "C": "0.08",
-    "Fe": "87",
     "Cr": "13",
     "Mn": "1",
     "Si": "1",
@@ -281,6 +281,16 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium-low",
   "_corrections": {
+    "composition": {
+      "from": {
+        "C": "0.08",
+        "Fe": "87",
+        "Cr": "13",
+        "Mn": "1",
+        "Si": "1",
+        "Al": "0.2"
+      }
+    },
     "sources": {
       "from": [
         {

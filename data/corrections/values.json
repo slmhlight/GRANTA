@@ -8,6 +8,63 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-0162": {
+   "density": 2.74,
+   "modulus": 76,
+   "basis": "NSLMDB 동기화로 갈라진 A6061-RAM2 — 밀도·탄성계수 공백. 제조사 MDS 의 이론 최대 밀도 2.74 g/cm³ · 탄성계수 11.0 Msi(76 GPa, ASTM E494).",
+   "src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 'Physical and Chemical Properties' · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf"
+  },
+  "MET-0163": {
+   "density": 2.74,
+   "modulus": 76,
+   "basis": "MET-0162 와 같은 합금(T6) — 밀도·탄성계수는 조성 성질이라 열처리와 무관.",
+   "src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf"
+  },
+  "MET-1052": {
+   "density": 8.6,
+   "modulus": 230,
+   "basis": "NSLMDB 동기화로 갈라진 remanium star CL — 밀도·탄성계수 공백. 제조사 사용설명서 기술 데이터: ρ 8,6 g/cm³ · E 230 GPa.",
+   "src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04), Technische Daten · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+  },
+  "MET-1053": {
+   "density": 8.6,
+   "modulus": 230,
+   "basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E 를 준다.",
+   "src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+  },
+  "MET-1074": {
+   "density": 7.8,
+   "modulus": 198,
+   "basis": "LPBF 15-5PH(EOS PH1) — 분말 조성이 UNS S15500 에 부합(EOS MDS)하므로 같은 합금 H900 의 물리 상수를 쓴다: ρ 7800 kg/m³ · E 28.7×10³ ksi(198 GPa, 72°F 종방향).",
+   "src": "EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
+  },
+  "MET-1071": {
+   "density": 7.76,
+   "modulus": 195,
+   "basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도.",
+   "src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+  },
+  "MET-1072": {
+   "density": 7.76,
+   "modulus": 195,
+   "basis": "MET-1071 과 같은 합금(SOLN+AGE) — 같은 근거.",
+   "src": "Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+  },
+  "MET-0668": {
+   "hardness": null,
+   "basis": "generic Vanadium As-supplied 의 HV 268.8 은 같은 행 UTS 465 MPa 와 양립하지 않고(UTS/HV 1.7 — 연성 금속의 ~3 에서 크게 벗어남) 어느 출처와도 맞지 않는다: ATI 순 V 데이터시트 HB 60(EB 잉곳), MatWeb 진공 소둔 판 HV 159(HRB 환산). 근거 있는 단일 대체값이 없어 비운다 — 인장 값은 출처 간 편차(200~800 MPa)가 커 손대지 않는다.",
+   "src": "ATI Vanadium technical data sheet (https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/vanadium/vanadium_v1.pdf) · MatWeb 'Vanadium, V; Vacuum Annealed Sheet'"
+  },
+  "MET-0764": {
+   "hardness": null,
+   "basis": "LPBF Superduplex as-built 의 HV 190 은 같은 행의 UTS 1238 MPa 와 양립하지 않는다(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖; UTS 1238 이면 HV ~375 대). LPBF 2507 as-built 문헌 경도도 HV 374~417 이다. 원 행(Renishaw RenAM 500 as-built)의 경도는 다른 값으로 바꿀 근거가 없어 비운다 — 인장 값은 유지.",
+   "src": "NSLMDB Superduplex Stainless vendors 'Renishaw [RenAM 500 series] @ as-built' · 대조: Springer SN Appl. Sci. 2026 (LPBF 2507 as-built ~374-381 HV) · ISO 18265"
+  },
+  "MET-1036": {
+   "max_service_temp": 200,
+   "basis": "계열 폴백(Magnesium Alloy 120°C)은 일반 Mg 합금 기준이라 희토류 내열 합금인 Elektron 21 의 설계 사용온도를 낮게 표시했다. 제조사 datasheet 가 명시한 사용온도 상한으로 교정.",
+   "src": "Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf"
+  },
   "MET-0795": {
    "yield_strength": 1655,
    "uts": 1793,
@@ -562,7 +619,8 @@
    "uts": 240,
    "elongation": 40,
    "fatigue_strength": 110,
-   "basis": "pure Ta wrought annealed 기준값 (As-built→wrought; 공백 채움). fatigue=0.46·UTS (endurance 상한 ≤0.63 준수)",
+   "hardness": null,
+   "basis": "pure Ta wrought annealed 기준값 (As-built→wrought; 공백 채움). fatigue=0.46·UTS (endurance 상한 ≤0.63 준수). 2026-12 NSLMDB 동기화: 남아 있던 HV 131 은 Colibrium M2 LPBF **as-built** 실측이라 이 가공재 소둔 entry 에 맞지 않아 비운다.",
    "src": "사용자 지시 + pure Ta annealed 표준 (sibling MET-0660)"
   },
   "MET-0238": {

@@ -1,5 +1,5 @@
 {
-  "count": 1031,
+  "count": 1085,
   "generated_from": "client/public/materials (1198)",
   "entries": [
     {
@@ -1442,7 +1442,7 @@
     },
     {
       "stable_id": "MET-0016",
-      "name": "42CrMo4 — As-built",
+      "name": "42CrMo4 — Heat-Treated",
       "category": "Metal",
       "subcategory": "Alloy Steel",
       "family": {
@@ -2198,7 +2198,7 @@
     },
     {
       "stable_id": "MET-0066",
-      "name": "20MnCr5 — As-built",
+      "name": "20MnCr5 — Heat-Treated",
       "category": "Metal",
       "subcategory": "Alloy Steel - Case Hardening",
       "family": {
@@ -2210,7 +2210,7 @@
         ]
       },
       "tier": "curated",
-      "popularity": 1.42,
+      "popularity": 1.5,
       "legacy_id": "C_0063",
       "origin": "curated(material_db)"
     },
@@ -3745,14 +3745,50 @@
       "origin": "generic(csv)"
     },
     {
-      "stable_id": "MET-0161",
-      "name": "A205 (Al-Cu, Al2139) — As-built",
+      "stable_id": "MET-1039",
+      "name": "A2024-RAM2C (Al MMC ceramic) — As-built",
       "category": "Metal",
       "subcategory": "Aluminum - Pure/Other",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-aluminum-pure-other",
-        "alloy_base": "F-AB-a205-al-cu-al2139",
+        "alloy_base": "F-AB-a2024-ram2c-al-mmc-ceramic",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.92,
+      "legacy_id": "C_0140",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1040",
+      "name": "A2024-RAM2C (Al MMC ceramic) — T6",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-a2024-ram2c-al-mmc-ceramic",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3,
+      "legacy_id": "C_0141",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0161",
+      "name": "A205 (Al-Cu) — As-built",
+      "category": "Metal",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
+        "alloy_base": "F-AB-a205-al-cu",
         "element_families": [
           "F-EL-aluminum-based"
         ]
@@ -3763,39 +3799,21 @@
       "origin": "curated(material_db)"
     },
     {
-      "stable_id": "MET-0162",
-      "name": "A20X / A6061-RAM2 (Al MMC ceramic) — As-built",
+      "stable_id": "MET-1041",
+      "name": "A205 (Al-Cu) — Solution Age",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
-        "alloy_base": "F-AB-a20x-a6061-ram2-al-mmc-ceramic",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
+        "alloy_base": "F-AB-a205-al-cu",
         "element_families": [
           "F-EL-aluminum-based"
         ]
       },
       "tier": "curated",
-      "popularity": 2.92,
-      "legacy_id": "C_0085",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0163",
-      "name": "A20X / A6061-RAM2 (Al MMC ceramic) — T6",
-      "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
-        "alloy_base": "F-AB-a20x-a6061-ram2-al-mmc-ceramic",
-        "element_families": [
-          "F-EL-aluminum-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3,
-      "legacy_id": "C_0086",
+      "popularity": 3.2,
+      "legacy_id": "C_0137",
       "origin": "curated(material_db)"
     },
     {
@@ -3815,6 +3833,42 @@
       "popularity": 3.2,
       "legacy_id": "R_0113",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-0162",
+      "name": "A6061-RAM2 (Al MMC ceramic) — As-built",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-a6061-ram2-al-mmc-ceramic",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.92,
+      "legacy_id": "C_0085",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0163",
+      "name": "A6061-RAM2 (Al MMC ceramic) — T6",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-a6061-ram2-al-mmc-ceramic",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3,
+      "legacy_id": "C_0086",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0165",
@@ -3961,14 +4015,32 @@
       "origin": "reference(supplementary)"
     },
     {
-      "stable_id": "MET-0173",
-      "name": "Aheadd CP1 (Al-Cr-Fe-Zr) — As-built",
+      "stable_id": "MET-1042",
+      "name": "Aheadd CP1 (Al-Fe-Zr) — Aged",
       "category": "Metal",
       "subcategory": "Aluminum - Pure/Other",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-aluminum-pure-other",
-        "alloy_base": "F-AB-aheadd-cp1-al-cr-fe-zr",
+        "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.27,
+      "legacy_id": "C_0116",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0173",
+      "name": "Aheadd CP1 (Al-Fe-Zr) — As-built",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
         ]
@@ -3980,13 +4052,13 @@
     },
     {
       "stable_id": "MET-0174",
-      "name": "Aheadd CP1 (Al-Cr-Fe-Zr) — Heat-Treated",
+      "name": "Aheadd CP1 (Al-Fe-Zr) — Heat-Treated",
       "category": "Metal",
       "subcategory": "Aluminum - Pure/Other",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-aluminum-pure-other",
-        "alloy_base": "F-AB-aheadd-cp1-al-cr-fe-zr",
+        "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
         ]
@@ -3994,6 +4066,60 @@
       "tier": "curated",
       "popularity": 3.2,
       "legacy_id": "C_0051",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1043",
+      "name": "Aheadd CP1 (Al-Fe-Zr) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.17,
+      "legacy_id": "C_0117",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1044",
+      "name": "Al2139 AM — As-built",
+      "category": "Metal",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
+        "alloy_base": "F-AB-al2139-am",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.12,
+      "legacy_id": "C_0138",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1045",
+      "name": "Al2139 AM — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
+        "alloy_base": "F-AB-al2139-am",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.2,
+      "legacy_id": "C_0139",
       "origin": "curated(material_db)"
     },
     {
@@ -4012,6 +4138,24 @@
       "tier": "curated",
       "popularity": 3.12,
       "legacy_id": "C_0062",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1090",
+      "name": "Al5x1 (Al-X) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Aluminum - Pure/Other",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-pure-other",
+        "alloy_base": "F-AB-al5x1-al-x",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.2,
+      "legacy_id": "C_0150",
       "origin": "curated(material_db)"
     },
     {
@@ -4159,6 +4303,24 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1047",
+      "name": "AlSi10Mg — Aged",
+      "category": "Metal",
+      "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
+        "alloy_base": "F-AB-alsi10mg",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0104",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0217",
       "name": "AlSi10Mg — Annealed",
       "category": "Metal",
@@ -4249,6 +4411,42 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-1048",
+      "name": "AlSi7Mg — Aged",
+      "category": "Metal",
+      "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
+        "alloy_base": "F-AB-alsi7mg",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0107",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1049",
+      "name": "AlSi7Mg — Annealed",
+      "category": "Metal",
+      "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
+        "alloy_base": "F-AB-alsi7mg",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0105",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0222",
       "name": "AlSi7Mg — As-built",
       "category": "Metal",
@@ -4282,6 +4480,24 @@
       "tier": "curated",
       "popularity": 3.5,
       "legacy_id": "C_0022",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1050",
+      "name": "AlSi7Mg — HIP",
+      "category": "Metal",
+      "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
+        "alloy_base": "F-AB-alsi7mg",
+        "element_families": [
+          "F-EL-aluminum-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0106",
       "origin": "curated(material_db)"
     },
     {
@@ -6103,6 +6319,24 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1033",
+      "name": "CGI GJV-450 (compacted graphite iron, ISO 16112)",
+      "category": "Metal",
+      "subcategory": "Cast Iron",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-cast-iron",
+        "alloy_base": "F-AB-cgi-gjv-450-compacted-graphite-iron-iso-16112",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 3.22,
+      "legacy_id": "R_0487",
+      "origin": "reference(supplementary)"
+    },
+    {
       "stable_id": "MET-0329",
       "name": "Ductile Iron 65-45-12",
       "category": "Metal",
@@ -6178,10 +6412,10 @@
       "stable_id": "MET-0331",
       "name": "CoCrMo (ASTM F1537) — Wrought, Annealed",
       "category": "Metal",
-      "subcategory": "Cobalt Alloy",
+      "subcategory": "Cobalt Alloy - Chrome",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-cobalt-alloy",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
         "alloy_base": "F-AB-cocrmo-astm-f1537",
         "element_families": [
           "F-EL-cobalt-based"
@@ -6196,10 +6430,10 @@
       "stable_id": "MET-0332",
       "name": "CoCrMo (ASTM F75) — Cast (Investment)",
       "category": "Metal",
-      "subcategory": "Cobalt Alloy",
+      "subcategory": "Cobalt Alloy - Chrome",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-cobalt-alloy",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
         "alloy_base": "F-AB-cocrmo-astm-f75",
         "element_families": [
           "F-EL-cobalt-based"
@@ -6280,6 +6514,24 @@
       "tier": "curated",
       "popularity": 3.5,
       "legacy_id": "C_0033",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1051",
+      "name": "CoCr (CoCrMo) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Cobalt Alloy - Chrome",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
+        "alloy_base": "F-AB-cocr-cocrmo",
+        "element_families": [
+          "F-EL-cobalt-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0114",
       "origin": "curated(material_db)"
     },
     {
@@ -6391,6 +6643,24 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-0351",
+      "name": "Haynes 188",
+      "category": "Metal",
+      "subcategory": "Cobalt Alloy - Chrome",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
+        "alloy_base": "F-AB-haynes-188",
+        "element_families": [
+          "F-EL-cobalt-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 2,
+      "legacy_id": "R_0131",
+      "origin": "reference(supplementary)"
+    },
+    {
       "stable_id": "MET-0343",
       "name": "L605 (Co-Cr-W)",
       "category": "Metal",
@@ -6412,10 +6682,10 @@
       "stable_id": "MET-0344",
       "name": "MP159",
       "category": "Metal",
-      "subcategory": "Cobalt Alloy - Chrome",
+      "subcategory": "Cobalt Alloy - Multiphase",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-cobalt-alloy-chrome",
+        "subcategory": "F-MET-cobalt-alloy-multiphase",
         "alloy_base": "F-AB-mp159",
         "element_families": [
           "F-EL-cobalt-based"
@@ -6425,6 +6695,42 @@
       "popularity": 1.5,
       "legacy_id": "R_0169",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1052",
+      "name": "remanium star CL (CoCrW) — As-built",
+      "category": "Metal",
+      "subcategory": "Cobalt Alloy - Chrome",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
+        "alloy_base": "F-AB-remanium-star-cl-cocrw",
+        "element_families": [
+          "F-EL-cobalt-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.42,
+      "legacy_id": "C_0147",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1053",
+      "name": "remanium star CL (CoCrW) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Cobalt Alloy - Chrome",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-cobalt-alloy-chrome",
+        "alloy_base": "F-AB-remanium-star-cl-cocrw",
+        "element_families": [
+          "F-EL-cobalt-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.47,
+      "legacy_id": "C_0148",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0345",
@@ -6535,24 +6841,6 @@
       "origin": "reference(supplementary)"
     },
     {
-      "stable_id": "MET-0351",
-      "name": "Haynes 188",
-      "category": "Metal",
-      "subcategory": "Cobalt Alloy - Chromium",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-cobalt-alloy-chromium",
-        "alloy_base": "F-AB-haynes-188",
-        "element_families": [
-          "F-EL-cobalt-based"
-        ]
-      },
-      "tier": "reference",
-      "popularity": 2,
-      "legacy_id": "R_0131",
-      "origin": "reference(supplementary)"
-    },
-    {
       "stable_id": "MET-0352",
       "name": "MP35N (UNS R30035, Co-Ni-Cr-Mo) — 35% Cold-Worked",
       "category": "Metal",
@@ -6607,60 +6895,6 @@
       "origin": "reference(supplementary)"
     },
     {
-      "stable_id": "MET-0355",
-      "name": "Invar 36 (Fe-36Ni) — Wrought, Annealed",
-      "category": "Metal",
-      "subcategory": "Controlled Expansion (Invar/Kovar)",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-controlled-expansion-invar-kovar",
-        "alloy_base": "F-AB-invar-36-fe-36ni",
-        "element_families": [
-          "F-EL-iron-based"
-        ]
-      },
-      "tier": "reference",
-      "popularity": 4.15,
-      "legacy_id": "R_0251",
-      "origin": "reference(supplementary)"
-    },
-    {
-      "stable_id": "MET-0356",
-      "name": "Invar 36 (FeNi36)",
-      "category": "Metal",
-      "subcategory": "Controlled Expansion (Invar/Kovar)",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-controlled-expansion-invar-kovar",
-        "alloy_base": "F-AB-invar-36-feni36",
-        "element_families": [
-          "F-EL-iron-based"
-        ]
-      },
-      "tier": "reference",
-      "popularity": 4.15,
-      "legacy_id": "R_0059",
-      "origin": "reference(supplementary)"
-    },
-    {
-      "stable_id": "MET-0357",
-      "name": "Kovar (FeNiCo)",
-      "category": "Metal",
-      "subcategory": "Controlled Expansion (Invar/Kovar)",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-controlled-expansion-invar-kovar",
-        "alloy_base": "F-AB-kovar-fenico",
-        "element_families": [
-          "F-EL-iron-based"
-        ]
-      },
-      "tier": "reference",
-      "popularity": 2.5,
-      "legacy_id": "R_0060",
-      "origin": "reference(supplementary)"
-    },
-    {
       "stable_id": "MET-0358",
       "name": "Invar 36 (Fe-36Ni) — As-built",
       "category": "Metal",
@@ -6697,13 +6931,67 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-0355",
+      "name": "Invar 36 (Fe-36Ni) — Wrought, Annealed",
+      "category": "Metal",
+      "subcategory": "Controlled Expansion Alloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-controlled-expansion-alloy",
+        "alloy_base": "F-AB-invar-36-fe-36ni",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 4.15,
+      "legacy_id": "R_0251",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-0356",
+      "name": "Invar 36 (FeNi36)",
+      "category": "Metal",
+      "subcategory": "Controlled Expansion Alloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-controlled-expansion-alloy",
+        "alloy_base": "F-AB-invar-36-feni36",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 4.15,
+      "legacy_id": "R_0059",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-0357",
+      "name": "Kovar (FeNiCo)",
+      "category": "Metal",
+      "subcategory": "Controlled Expansion Alloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-controlled-expansion-alloy",
+        "alloy_base": "F-AB-kovar-fenico",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 2.5,
+      "legacy_id": "R_0060",
+      "origin": "reference(supplementary)"
+    },
+    {
       "stable_id": "MET-0360",
       "name": "Aluminum Bronze C61400",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-aluminum-bronze-c61400",
         "element_families": [
           "F-EL-copper-based"
@@ -6718,10 +7006,10 @@
       "stable_id": "MET-0361",
       "name": "Be-Cu — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-be-cu",
         "element_families": [
           "F-EL-copper-based"
@@ -6736,10 +7024,10 @@
       "stable_id": "MET-0362",
       "name": "Bearing Bronze C93200",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-bearing-bronze-c93200",
         "element_families": [
           "F-EL-copper-based"
@@ -6754,10 +7042,10 @@
       "stable_id": "MET-0363",
       "name": "Beryllium Copper C17200 (CuBe2) — TF00 — peak age hardened (Moldmax HH)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-beryllium-copper-c17200-cube2",
         "element_families": [
           "F-EL-copper-based"
@@ -6772,10 +7060,10 @@
       "stable_id": "MET-0364",
       "name": "Beryllium Copper C17200 (CuBe2) — TH04 — cold rolled 37% + peak age hardened (high strength)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-beryllium-copper-c17200-cube2",
         "element_families": [
           "F-EL-copper-based"
@@ -6790,10 +7078,10 @@
       "stable_id": "MET-0366",
       "name": "C10200 (Oxygen-Free Copper, KS C1020) — 1/2H (Half-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10200-oxygen-free-copper-ks-c1020",
         "element_families": [
           "F-EL-copper-based"
@@ -6808,10 +7096,10 @@
       "stable_id": "MET-0367",
       "name": "C10200 (Oxygen-Free Copper, KS C1020) — 1/4H (Quarter-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10200-oxygen-free-copper-ks-c1020",
         "element_families": [
           "F-EL-copper-based"
@@ -6826,10 +7114,10 @@
       "stable_id": "MET-0368",
       "name": "C10200 (Oxygen-Free Copper, KS C1020) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10200-oxygen-free-copper-ks-c1020",
         "element_families": [
           "F-EL-copper-based"
@@ -6844,10 +7132,10 @@
       "stable_id": "MET-0369",
       "name": "C10200 (Oxygen-Free Copper, KS C1020) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10200-oxygen-free-copper-ks-c1020",
         "element_families": [
           "F-EL-copper-based"
@@ -6862,10 +7150,10 @@
       "stable_id": "MET-0370",
       "name": "C10300 (Phosphorus-Deoxidized Low-P Copper, DLP) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10300-phosphorus-deoxidized-low-p-copper-dlp",
         "element_families": [
           "F-EL-copper-based"
@@ -6880,10 +7168,10 @@
       "stable_id": "MET-0371",
       "name": "C10300 (Phosphorus-Deoxidized Low-P Copper, DLP) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10300-phosphorus-deoxidized-low-p-copper-dlp",
         "element_families": [
           "F-EL-copper-based"
@@ -6898,10 +7186,10 @@
       "stable_id": "MET-0372",
       "name": "C10300 (Phosphorus-Deoxidized Low-P Copper, DLP) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10300-phosphorus-deoxidized-low-p-copper-dlp",
         "element_families": [
           "F-EL-copper-based"
@@ -6916,10 +7204,10 @@
       "stable_id": "MET-0373",
       "name": "C10300 (Phosphorus-Deoxidized Low-P Copper, DLP) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c10300-phosphorus-deoxidized-low-p-copper-dlp",
         "element_families": [
           "F-EL-copper-based"
@@ -6934,10 +7222,10 @@
       "stable_id": "MET-0375",
       "name": "C12000 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c12000",
         "element_families": [
           "F-EL-copper-based"
@@ -6952,10 +7240,10 @@
       "stable_id": "MET-0376",
       "name": "C12200 (Phosphorus-Deoxidized High-P Copper, DHP) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c12200-phosphorus-deoxidized-high-p-copper-dhp",
         "element_families": [
           "F-EL-copper-based"
@@ -6970,10 +7258,10 @@
       "stable_id": "MET-0377",
       "name": "C12200 (Phosphorus-Deoxidized High-P Copper, DHP) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c12200-phosphorus-deoxidized-high-p-copper-dhp",
         "element_families": [
           "F-EL-copper-based"
@@ -6988,10 +7276,10 @@
       "stable_id": "MET-0378",
       "name": "C12200 (Phosphorus-Deoxidized High-P Copper, DHP) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c12200-phosphorus-deoxidized-high-p-copper-dhp",
         "element_families": [
           "F-EL-copper-based"
@@ -7006,10 +7294,10 @@
       "stable_id": "MET-0379",
       "name": "C12200 (Phosphorus-Deoxidized High-P Copper, DHP) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c12200-phosphorus-deoxidized-high-p-copper-dhp",
         "element_families": [
           "F-EL-copper-based"
@@ -7024,10 +7312,10 @@
       "stable_id": "MET-0380",
       "name": "C14500 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-c14500",
         "element_families": [
           "F-EL-copper-based"
@@ -7042,10 +7330,10 @@
       "stable_id": "MET-0381",
       "name": "C17200 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-c17200",
         "element_families": [
           "F-EL-copper-based"
@@ -7060,10 +7348,10 @@
       "stable_id": "MET-0382",
       "name": "C18000 (CuNiSiCr)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-c18000-cunisicr",
         "element_families": [
           "F-EL-copper-based"
@@ -7078,10 +7366,10 @@
       "stable_id": "MET-0383",
       "name": "C19400 (CuFeP)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-c19400-cufep",
         "element_families": [
           "F-EL-copper-based"
@@ -7096,10 +7384,10 @@
       "stable_id": "MET-0384",
       "name": "C21000 (Red Brass 95Cu-5Zn, Gilding Metal) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c21000-red-brass-95cu-5zn-gilding-metal",
         "element_families": [
           "F-EL-copper-based"
@@ -7114,10 +7402,10 @@
       "stable_id": "MET-0385",
       "name": "C21000 (Red Brass 95Cu-5Zn, Gilding Metal) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c21000-red-brass-95cu-5zn-gilding-metal",
         "element_families": [
           "F-EL-copper-based"
@@ -7132,10 +7420,10 @@
       "stable_id": "MET-0386",
       "name": "C21000 (Red Brass 95Cu-5Zn, Gilding Metal) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c21000-red-brass-95cu-5zn-gilding-metal",
         "element_families": [
           "F-EL-copper-based"
@@ -7150,10 +7438,10 @@
       "stable_id": "MET-0387",
       "name": "C21000 (Red Brass 95Cu-5Zn, Gilding Metal) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c21000-red-brass-95cu-5zn-gilding-metal",
         "element_families": [
           "F-EL-copper-based"
@@ -7168,10 +7456,10 @@
       "stable_id": "MET-0388",
       "name": "C22000 (Red Brass 90Cu-10Zn, Commercial Bronze) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c22000-red-brass-90cu-10zn-commercial-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7186,10 +7474,10 @@
       "stable_id": "MET-0389",
       "name": "C22000 (Red Brass 90Cu-10Zn, Commercial Bronze) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c22000-red-brass-90cu-10zn-commercial-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7204,10 +7492,10 @@
       "stable_id": "MET-0390",
       "name": "C22000 (Red Brass 90Cu-10Zn, Commercial Bronze) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c22000-red-brass-90cu-10zn-commercial-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7222,10 +7510,10 @@
       "stable_id": "MET-0391",
       "name": "C22000 (Red Brass 90Cu-10Zn, Commercial Bronze) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c22000-red-brass-90cu-10zn-commercial-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7240,10 +7528,10 @@
       "stable_id": "MET-0392",
       "name": "C23000 (Red Brass 85Cu-15Zn) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c23000-red-brass-85cu-15zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7258,10 +7546,10 @@
       "stable_id": "MET-0393",
       "name": "C23000 (Red Brass 85Cu-15Zn) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c23000-red-brass-85cu-15zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7276,10 +7564,10 @@
       "stable_id": "MET-0394",
       "name": "C23000 (Red Brass 85Cu-15Zn) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c23000-red-brass-85cu-15zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7294,10 +7582,10 @@
       "stable_id": "MET-0395",
       "name": "C23000 (Red Brass 85Cu-15Zn) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c23000-red-brass-85cu-15zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7312,10 +7600,10 @@
       "stable_id": "MET-0396",
       "name": "C26800 (Yellow Brass 66Cu-34Zn) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c26800-yellow-brass-66cu-34zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7330,10 +7618,10 @@
       "stable_id": "MET-0397",
       "name": "C26800 (Yellow Brass 66Cu-34Zn) — 1/4H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c26800-yellow-brass-66cu-34zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7348,10 +7636,10 @@
       "stable_id": "MET-0398",
       "name": "C26800 (Yellow Brass 66Cu-34Zn) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c26800-yellow-brass-66cu-34zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7366,10 +7654,10 @@
       "stable_id": "MET-0399",
       "name": "C26800 (Yellow Brass 66Cu-34Zn) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c26800-yellow-brass-66cu-34zn",
         "element_families": [
           "F-EL-copper-based"
@@ -7384,10 +7672,10 @@
       "stable_id": "MET-0400",
       "name": "C28000 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c28000",
         "element_families": [
           "F-EL-copper-based"
@@ -7402,10 +7690,10 @@
       "stable_id": "MET-0401",
       "name": "C36000 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-c36000",
         "element_families": [
           "F-EL-copper-based"
@@ -7420,10 +7708,10 @@
       "stable_id": "MET-0402",
       "name": "C51900 (Phosphor Bronze 6Sn, PB-1) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c51900-phosphor-bronze-6sn-pb-1",
         "element_families": [
           "F-EL-copper-based"
@@ -7438,10 +7726,10 @@
       "stable_id": "MET-0403",
       "name": "C51900 (Phosphor Bronze 6Sn, PB-1) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c51900-phosphor-bronze-6sn-pb-1",
         "element_families": [
           "F-EL-copper-based"
@@ -7456,10 +7744,10 @@
       "stable_id": "MET-0404",
       "name": "C51900 (Phosphor Bronze 6Sn, PB-1) — EH (Extra Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c51900-phosphor-bronze-6sn-pb-1",
         "element_families": [
           "F-EL-copper-based"
@@ -7474,10 +7762,10 @@
       "stable_id": "MET-0405",
       "name": "C51900 (Phosphor Bronze 6Sn, PB-1) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c51900-phosphor-bronze-6sn-pb-1",
         "element_families": [
           "F-EL-copper-based"
@@ -7492,10 +7780,10 @@
       "stable_id": "MET-0406",
       "name": "C63020 (Cu-Al-Fe-Ni nickel-iron-aluminum bronze, wrought) — As-extruded (CW307G, CuAl10Fe5Ni5)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c63020-cu-al-fe-ni-nickel-iron-aluminum-bronze-wrought",
         "element_families": [
           "F-EL-copper-based"
@@ -7510,10 +7798,10 @@
       "stable_id": "MET-0407",
       "name": "C75200 (Nickel Silver 65Cu-18Ni-17Zn, German Silver) — 1/2H",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni-Zn",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni-zn",
         "alloy_base": "F-AB-c75200-nickel-silver-65cu-18ni-17zn-german-silver",
         "element_families": [
           "F-EL-copper-based"
@@ -7528,10 +7816,10 @@
       "stable_id": "MET-0408",
       "name": "C75200 (Nickel Silver 65Cu-18Ni-17Zn, German Silver) — Annealed (Annealed)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni-Zn",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni-zn",
         "alloy_base": "F-AB-c75200-nickel-silver-65cu-18ni-17zn-german-silver",
         "element_families": [
           "F-EL-copper-based"
@@ -7546,10 +7834,10 @@
       "stable_id": "MET-0409",
       "name": "C75200 (Nickel Silver 65Cu-18Ni-17Zn, German Silver) — EH (Extra Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni-Zn",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni-zn",
         "alloy_base": "F-AB-c75200-nickel-silver-65cu-18ni-17zn-german-silver",
         "element_families": [
           "F-EL-copper-based"
@@ -7564,10 +7852,10 @@
       "stable_id": "MET-0410",
       "name": "C75200 (Nickel Silver 65Cu-18Ni-17Zn, German Silver) — H (Full-Hard)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni-Zn",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni-zn",
         "alloy_base": "F-AB-c75200-nickel-silver-65cu-18ni-17zn-german-silver",
         "element_families": [
           "F-EL-copper-based"
@@ -7582,10 +7870,10 @@
       "stable_id": "MET-0411",
       "name": "C95400 Aluminum Bronze",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c95400-aluminum-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7600,10 +7888,10 @@
       "stable_id": "MET-0412",
       "name": "C95820 (Cu-Al-Fe-Ni nickel-aluminum bronze) — As-cast (CC333G / CuAl10Fe5Ni4)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-c95820-cu-al-fe-ni-nickel-aluminum-bronze",
         "element_families": [
           "F-EL-copper-based"
@@ -7618,10 +7906,10 @@
       "stable_id": "MET-0414",
       "name": "Copper (Pure, C11000) — Wrought, Annealed",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-copper-pure-c11000",
         "element_families": [
           "F-EL-copper-based"
@@ -7636,10 +7924,10 @@
       "stable_id": "MET-0415",
       "name": "Copper-Cr-Zr alloy C18100 (CuCr1Zr, h.c. copper) — whp — Precipitation hardened after cold working",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-copper-cr-zr-alloy-c18100-cucr1zr-h-c-copper",
         "element_families": [
           "F-EL-copper-based"
@@ -7654,10 +7942,10 @@
       "stable_id": "MET-0416",
       "name": "Copper-Cr-Zr alloy C18100 (CuCr1Zr, h.c. copper) — wp — Solution heat-treated + precipitation hardened",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-copper-cr-zr-alloy-c18100-cucr1zr-h-c-copper",
         "element_families": [
           "F-EL-copper-based"
@@ -7672,10 +7960,10 @@
       "stable_id": "MET-0417",
       "name": "Cu (Pure) — As-built",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-cu-pure",
         "element_families": [
           "F-EL-copper-based"
@@ -7690,10 +7978,10 @@
       "stable_id": "MET-0418",
       "name": "Cu (Pure) — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-cu-pure",
         "element_families": [
           "F-EL-copper-based"
@@ -7705,32 +7993,14 @@
       "origin": "curated(material_db)"
     },
     {
-      "stable_id": "MET-0419",
-      "name": "CuCr1Zr (C18150) — Wrought, Aged",
-      "category": "Metal",
-      "subcategory": "Copper Alloy",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
-        "alloy_base": "F-AB-cucr1zr-c18150",
-        "element_families": [
-          "F-EL-copper-based"
-        ]
-      },
-      "tier": "reference",
-      "popularity": 4.07,
-      "legacy_id": "R_0260",
-      "origin": "reference(supplementary)"
-    },
-    {
       "stable_id": "MET-0420",
-      "name": "CuCr1Zr (CuCr2) — Aged",
+      "name": "CuCr1Zr — Aged",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
-        "alloy_base": "F-AB-cucr1zr-cucr2",
+        "subcategory": "F-MET-copper-alloy-high-copper",
+        "alloy_base": "F-AB-cucr1zr",
         "element_families": [
           "F-EL-copper-based"
         ]
@@ -7742,13 +8012,13 @@
     },
     {
       "stable_id": "MET-0421",
-      "name": "CuCr1Zr (CuCr2) — As-built",
+      "name": "CuCr1Zr — As-built",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
-        "alloy_base": "F-AB-cucr1zr-cucr2",
+        "subcategory": "F-MET-copper-alloy-high-copper",
+        "alloy_base": "F-AB-cucr1zr",
         "element_families": [
           "F-EL-copper-based"
         ]
@@ -7760,13 +8030,13 @@
     },
     {
       "stable_id": "MET-0422",
-      "name": "CuCr1Zr (CuCr2) — Heat-Treated",
+      "name": "CuCr1Zr — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
-        "alloy_base": "F-AB-cucr1zr-cucr2",
+        "subcategory": "F-MET-copper-alloy-high-copper",
+        "alloy_base": "F-AB-cucr1zr",
         "element_families": [
           "F-EL-copper-based"
         ]
@@ -7777,31 +8047,49 @@
       "origin": "curated(material_db)"
     },
     {
-      "stable_id": "MET-0423",
-      "name": "CuNi2SiCr — Aged",
+      "stable_id": "MET-0419",
+      "name": "CuCr1Zr (C18150) — Wrought, Aged",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
-        "alloy_base": "F-AB-cuni2sicr",
+        "subcategory": "F-MET-copper-alloy-high-copper",
+        "alloy_base": "F-AB-cucr1zr-c18150",
+        "element_families": [
+          "F-EL-copper-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 4.07,
+      "legacy_id": "R_0260",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1054",
+      "name": "CuCr2.4 — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Other (non-UNS)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-copper-alloy-other-non-uns",
+        "alloy_base": "F-AB-cucr2-4",
         "element_families": [
           "F-EL-copper-based"
         ]
       },
       "tier": "curated",
-      "popularity": 3.07,
-      "legacy_id": "C_0040",
+      "popularity": 3.5,
+      "legacy_id": "C_0136",
       "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0424",
       "name": "CuNi2SiCr — As-built",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-cuni2sicr",
         "element_families": [
           "F-EL-copper-based"
@@ -7816,10 +8104,10 @@
       "stable_id": "MET-0425",
       "name": "CuNi2SiCr — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-cuni2sicr",
         "element_families": [
           "F-EL-copper-based"
@@ -7834,10 +8122,10 @@
       "stable_id": "MET-0426",
       "name": "CuNi2SiCr — Solution Age",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-cuni2sicr",
         "element_families": [
           "F-EL-copper-based"
@@ -7852,10 +8140,10 @@
       "stable_id": "MET-0427",
       "name": "CuNi30 (C71500, Cu-Ni 70/30) — Wrought, Annealed",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cuni30-c71500-cu-ni-70-30",
         "element_families": [
           "F-EL-copper-based"
@@ -7870,10 +8158,10 @@
       "stable_id": "MET-0428",
       "name": "CuNi30 (Copper-Nickel 70/30) — As-built",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cuni30-copper-nickel-70-30",
         "element_families": [
           "F-EL-copper-based"
@@ -7888,10 +8176,10 @@
       "stable_id": "MET-0429",
       "name": "CuNi30 (Copper-Nickel 70/30) — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cuni30-copper-nickel-70-30",
         "element_families": [
           "F-EL-copper-based"
@@ -7906,10 +8194,10 @@
       "stable_id": "MET-0430",
       "name": "CuNi30 (Copper-Nickel 70/30) — Stress-relieved",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cuni30-copper-nickel-70-30",
         "element_families": [
           "F-EL-copper-based"
@@ -7924,10 +8212,10 @@
       "stable_id": "MET-0431",
       "name": "Cupronickel 70/30 (C71500)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cupronickel-70-30-c71500",
         "element_families": [
           "F-EL-copper-based"
@@ -7942,10 +8230,10 @@
       "stable_id": "MET-0432",
       "name": "Cupronickel 90/10 (C70600)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Cu-Ni",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
         "alloy_base": "F-AB-cupronickel-90-10-c70600",
         "element_families": [
           "F-EL-copper-based"
@@ -7960,10 +8248,10 @@
       "stable_id": "MET-0433",
       "name": "DHP Copper C12200",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-dhp-copper-c12200",
         "element_families": [
           "F-EL-copper-based"
@@ -7976,19 +8264,19 @@
     },
     {
       "stable_id": "MET-0434",
-      "name": "GRCop-42 (Cu-Cr-Nb) — As-built",
+      "name": "GRCop-42 (Cu-Cr-Nb) — HIP",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Other (non-UNS)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-other-non-uns",
         "alloy_base": "F-AB-grcop-42-cu-cr-nb",
         "element_families": [
           "F-EL-copper-based"
         ]
       },
       "tier": "curated",
-      "popularity": 1.92,
+      "popularity": 2.04,
       "legacy_id": "C_0072",
       "origin": "curated(material_db)"
     },
@@ -7996,10 +8284,10 @@
       "stable_id": "MET-0435",
       "name": "GRCop-84 (Cu-8Cr-4Nb, NASA dispersion-strengthened) — SPS-consolidated + Extruded (RT)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Other (non-UNS)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-other-non-uns",
         "alloy_base": "F-AB-grcop-84-cu-8cr-4nb-nasa-dispersion-strengthened",
         "element_families": [
           "F-EL-copper-based"
@@ -8014,10 +8302,10 @@
       "stable_id": "MET-0436",
       "name": "GRCop-84 (Cu-8Cr-4Nb, NASA dispersion-strengthened) — Tested at 800°C (creep retention)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Other (non-UNS)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-other-non-uns",
         "alloy_base": "F-AB-grcop-84-cu-8cr-4nb-nasa-dispersion-strengthened",
         "element_families": [
           "F-EL-copper-based"
@@ -8032,10 +8320,10 @@
       "stable_id": "MET-0437",
       "name": "NARLOY-Z (Cu-3Ag-0.5Zr) — SSME chamber — Solution + Aged (480°C/3h)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-narloy-z-cu-3ag-0-5zr",
         "element_families": [
           "F-EL-copper-based"
@@ -8050,10 +8338,10 @@
       "stable_id": "MET-0438",
       "name": "NARLOY-Z (Cu-3Ag-0.5Zr) — SSME chamber — Solution + Aged, tested at 500°C (creep regime)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-narloy-z-cu-3ag-0-5zr",
         "element_families": [
           "F-EL-copper-based"
@@ -8068,10 +8356,10 @@
       "stable_id": "MET-0439",
       "name": "NARLOY-Z (Cu-3Ag-0.5Zr) — SSME chamber — Solution Annealed (900°C WQ)",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - High-Copper",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-high-copper",
         "alloy_base": "F-AB-narloy-z-cu-3ag-0-5zr",
         "element_families": [
           "F-EL-copper-based"
@@ -8086,10 +8374,10 @@
       "stable_id": "MET-0440",
       "name": "Naval Brass C46400",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Brass",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-brass",
         "alloy_base": "F-AB-naval-brass-c46400",
         "element_families": [
           "F-EL-copper-based"
@@ -8104,10 +8392,10 @@
       "stable_id": "MET-0441",
       "name": "Nickel Aluminum Bronze C95800",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-nickel-aluminum-bronze-c95800",
         "element_families": [
           "F-EL-copper-based"
@@ -8122,10 +8410,10 @@
       "stable_id": "MET-0442",
       "name": "Nickel-Aluminium Bronze C63000",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-nickel-aluminium-bronze-c63000",
         "element_families": [
           "F-EL-copper-based"
@@ -8140,10 +8428,10 @@
       "stable_id": "MET-0443",
       "name": "OF Copper C10200",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Pure",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-pure",
         "alloy_base": "F-AB-of-copper-c10200",
         "element_families": [
           "F-EL-copper-based"
@@ -8158,10 +8446,10 @@
       "stable_id": "MET-0445",
       "name": "Phosphor Bronze C51000",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-phosphor-bronze-c51000",
         "element_families": [
           "F-EL-copper-based"
@@ -8176,10 +8464,10 @@
       "stable_id": "MET-0446",
       "name": "Silicon Bronze C65500",
       "category": "Metal",
-      "subcategory": "Copper Alloy",
+      "subcategory": "Copper Alloy - Bronze",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-copper-alloy",
+        "subcategory": "F-MET-copper-alloy-bronze",
         "alloy_base": "F-AB-silicon-bronze-c65500",
         "element_families": [
           "F-EL-copper-based"
@@ -8243,6 +8531,42 @@
       "popularity": 1.5,
       "legacy_id": "G_0134",
       "origin": "generic(csv)"
+    },
+    {
+      "stable_id": "MET-1034",
+      "name": "ToughMet 3 TS95 (C72900, Cu-15Ni-8Sn spinodal alloy)",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Cu-Ni",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-copper-alloy-cu-ni",
+        "alloy_base": "F-AB-toughmet-3-ts95-c72900-cu-15ni-8sn-spinodal-alloy",
+        "element_families": [
+          "F-EL-copper-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 2.73,
+      "legacy_id": "R_0490",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1035",
+      "name": "GlidCop AL-15 (C15715, Al2O3 dispersion-strengthened copper)",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Pure",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-copper-alloy-pure",
+        "alloy_base": "F-AB-glidcop-al-15-c15715-al2o3-dispersion-strengthened-copper",
+        "element_families": [
+          "F-EL-copper-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 3.4,
+      "legacy_id": "R_0489",
+      "origin": "reference(supplementary)"
     },
     {
       "stable_id": "MET-0450",
@@ -8657,6 +8981,24 @@
       "popularity": 3.92,
       "legacy_id": "G_0311",
       "origin": "generic(csv)"
+    },
+    {
+      "stable_id": "MET-1036",
+      "name": "Elektron 21 (Mg-Nd-Gd casting alloy, UNS M12310)",
+      "category": "Metal",
+      "subcategory": "Magnesium Alloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-magnesium-alloy",
+        "alloy_base": "F-AB-elektron-21-mg-nd-gd-casting-alloy-uns-m12310",
+        "element_families": [
+          "F-EL-magnesium-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 2.5,
+      "legacy_id": "R_0488",
+      "origin": "reference(supplementary)"
     },
     {
       "stable_id": "MET-0472",
@@ -9091,6 +9433,42 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1056",
+      "name": "CM247LC (IN247) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-cm247lc-in247",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3,
+      "legacy_id": "C_0121",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1057",
+      "name": "CM247LC (IN247) — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-cm247lc-in247",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.04,
+      "legacy_id": "C_0120",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0495",
       "name": "CMSX-10 (single-crystal Ni superalloy) — Single-crystal + Aged (1080°C/4h + 870°C/16h)",
       "category": "Metal",
@@ -9290,7 +9668,7 @@
     },
     {
       "stable_id": "MET-0511",
-      "name": "Hastelloy C22 (N06022)",
+      "name": "Hastelloy C22 (N06022) — Annealed",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -9304,6 +9682,42 @@
       "tier": "curated",
       "popularity": 3,
       "legacy_id": "C_0091",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1058",
+      "name": "Hastelloy C22 (N06022) — As-built",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-hastelloy-c22-n06022",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.92,
+      "legacy_id": "C_0144",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1059",
+      "name": "Hastelloy C22 (N06022) — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-hastelloy-c22-n06022",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.04,
+      "legacy_id": "C_0145",
       "origin": "curated(material_db)"
     },
     {
@@ -9361,6 +9775,24 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-1060",
+      "name": "Hastelloy X — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-hastelloy-x",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.19,
+      "legacy_id": "C_0146",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0520",
       "name": "Hastelloy X — Wrought, Annealed",
       "category": "Metal",
@@ -9380,7 +9812,7 @@
     },
     {
       "stable_id": "MET-0521",
-      "name": "Haynes 214",
+      "name": "Haynes 214 — HIP",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -9392,7 +9824,7 @@
         ]
       },
       "tier": "curated",
-      "popularity": 2,
+      "popularity": 2.04,
       "legacy_id": "C_0093",
       "origin": "curated(material_db)"
     },
@@ -9466,6 +9898,24 @@
       "tier": "curated",
       "popularity": 2,
       "legacy_id": "C_0045",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1061",
+      "name": "Haynes 282 — HT HIP Age",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-haynes-282",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.04,
+      "legacy_id": "C_0115",
       "origin": "curated(material_db)"
     },
     {
@@ -9775,6 +10225,24 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-1062",
+      "name": "Inconel 625 — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-625",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0108",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0557",
       "name": "Inconel 625 — Solution treated (1100°C)",
       "category": "Metal",
@@ -9901,6 +10369,42 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1063",
+      "name": "Inconel 718 — Aged",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0110",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1064",
+      "name": "Inconel 718 — Annealed",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0111",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0565",
       "name": "Inconel 718 — Annealed (980°C/1h AC)",
       "category": "Metal",
@@ -9955,6 +10459,42 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-1065",
+      "name": "Inconel 718 — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0112",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1066",
+      "name": "Inconel 718 — HT HIP Age",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0109",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0568",
       "name": "Inconel 718 — Solution 980°C + Double age 720/620°C (AMS 5662)",
       "category": "Metal",
@@ -9989,6 +10529,24 @@
       "popularity": 5,
       "legacy_id": "R_0000_2",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1067",
+      "name": "Inconel 718 — Solution Age",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0113",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0570",
@@ -10042,6 +10600,24 @@
       "tier": "curated",
       "popularity": 1.92,
       "legacy_id": "C_0059",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1068",
+      "name": "Inconel 738 (IN738) — HIP",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-738-in738",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.04,
+      "legacy_id": "C_0119",
       "origin": "curated(material_db)"
     },
     {
@@ -11053,6 +11629,24 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-1069",
+      "name": "C-103 (Nb-Hf-Ti) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Refractory Metal",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-refractory-metal",
+        "alloy_base": "F-AB-c-103-nb-hf-ti",
+        "element_families": [
+          "F-EL-refractory"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2,
+      "legacy_id": "C_0127",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0641",
       "name": "C-103 (Nb-Hf-Ti) — Wrought, Annealed",
       "category": "Metal",
@@ -11578,10 +12172,10 @@
       "stable_id": "MET-0671",
       "name": "Zircaloy-2 — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Refractory Metal",
+      "subcategory": "Zirconium Alloy",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-refractory-metal",
+        "subcategory": "F-MET-zirconium-alloy",
         "alloy_base": "F-AB-zircaloy-2",
         "element_families": [
           "F-EL-refractory"
@@ -11596,10 +12190,10 @@
       "stable_id": "MET-0672",
       "name": "Zirconium — As-supplied (Wrought)",
       "category": "Metal",
-      "subcategory": "Refractory Metal",
+      "subcategory": "Zirconium Alloy",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-refractory-metal",
+        "subcategory": "F-MET-zirconium-alloy",
         "alloy_base": "F-AB-zirconium",
         "element_families": [
           "F-EL-refractory"
@@ -11614,10 +12208,10 @@
       "stable_id": "MET-0673",
       "name": "Zirconium 705",
       "category": "Metal",
-      "subcategory": "Refractory Metal",
+      "subcategory": "Zirconium Alloy",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-refractory-metal",
+        "subcategory": "F-MET-zirconium-alloy",
         "alloy_base": "F-AB-zirconium-705",
         "element_families": [
           "F-EL-refractory"
@@ -12203,6 +12797,24 @@
       "popularity": 3,
       "legacy_id": "R_0098",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1070",
+      "name": "AISI 254 SMO — Annealed",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - Austenitic",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-austenitic",
+        "alloy_base": "F-AB-aisi-254-smo",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2,
+      "legacy_id": "C_0123",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0705",
@@ -13484,7 +14096,7 @@
     },
     {
       "stable_id": "MET-0819",
-      "name": "Stainless Steel 415 (PH)",
+      "name": "Stainless Steel 415 (PH) — Tempered",
       "category": "Metal",
       "subcategory": "Stainless Steel - Ferritic/Martensitic",
       "family": {
@@ -13496,7 +14108,7 @@
         ]
       },
       "tier": "curated",
-      "popularity": 1.5,
+      "popularity": 1.57,
       "legacy_id": "C_0092",
       "origin": "curated(material_db)"
     },
@@ -13681,6 +14293,42 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1071",
+      "name": "CR-PH (PH 13-8 Mo type) — As-built",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-cr-ph-ph-13-8-mo-type",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.42,
+      "legacy_id": "C_0133",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1072",
+      "name": "CR-PH (PH 13-8 Mo type) — Solution Age",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-cr-ph-ph-13-8-mo-type",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.5,
+      "legacy_id": "C_0134",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0830",
       "name": "Custom 455 (Carpenter PH stainless) — Annealed",
       "category": "Metal",
@@ -13843,14 +14491,86 @@
       "origin": "curated(material_db)"
     },
     {
-      "stable_id": "MET-0839",
-      "name": "Stainless Steel 17-4PH (CR-PH) — As-built",
+      "stable_id": "MET-1091",
+      "name": "CX (PH Tool Stainless) — Heat-Treated",
       "category": "Metal",
       "subcategory": "Stainless Steel - PH",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-stainless-steel-ph",
-        "alloy_base": "F-AB-stainless-steel-17-4ph-cr-ph",
+        "alloy_base": "F-AB-cx-ph-tool-stainless",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.5,
+      "legacy_id": "C_0151",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1037",
+      "name": "MIM 17-4PH (MPIF 35) — As-sintered",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-mim-17-4ph-mpif-35",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 4.35,
+      "legacy_id": "R_0491",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1038",
+      "name": "MIM 17-4PH (MPIF 35) — H900",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-mim-17-4ph-mpif-35",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "reference",
+      "popularity": 4.42,
+      "legacy_id": "R_0492",
+      "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1074",
+      "name": "Stainless Steel 15-5PH — H900",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-stainless-steel-15-5ph",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0135",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0839",
+      "name": "Stainless Steel 17-4PH — As-built",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-stainless-steel-17-4ph",
         "element_families": [
           "F-EL-iron-based"
         ]
@@ -13862,13 +14582,13 @@
     },
     {
       "stable_id": "MET-0841",
-      "name": "Stainless Steel 17-4PH (CR-PH) — H900",
+      "name": "Stainless Steel 17-4PH — H900",
       "category": "Metal",
       "subcategory": "Stainless Steel - PH",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-stainless-steel-ph",
-        "alloy_base": "F-AB-stainless-steel-17-4ph-cr-ph",
+        "alloy_base": "F-AB-stainless-steel-17-4ph",
         "element_families": [
           "F-EL-iron-based"
         ]
@@ -13876,6 +14596,42 @@
       "tier": "curated",
       "popularity": 3.5,
       "legacy_id": "C_0079",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1075",
+      "name": "Stainless Steel 17-4PH — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-stainless-steel-17-4ph",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0132",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1076",
+      "name": "Stainless Steel 17-4PH — Solution Age",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-stainless-steel-ph",
+        "alloy_base": "F-AB-stainless-steel-17-4ph",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0131",
       "origin": "curated(material_db)"
     },
     {
@@ -14239,6 +14995,42 @@
       "origin": "curated(material_db)"
     },
     {
+      "stable_id": "MET-0864",
+      "name": "Ti CP Gr1 — HIP",
+      "category": "Metal",
+      "subcategory": "Titanium - Pure / CP Grades",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium-pure-cp-grades",
+        "alloy_base": "F-AB-ti-cp-gr1",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.04,
+      "legacy_id": "C_0013",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1078",
+      "name": "Ti CP Gr1 — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Titanium - Pure / CP Grades",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium-pure-cp-grades",
+        "alloy_base": "F-AB-ti-cp-gr1",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 2.97,
+      "legacy_id": "C_0143",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0862",
       "name": "Ti CP Gr2 — As-built",
       "category": "Metal",
@@ -14272,24 +15064,6 @@
       "tier": "curated",
       "popularity": 3,
       "legacy_id": "C_0014",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0864",
-      "name": "Ti CP Gr2 — HIP",
-      "category": "Metal",
-      "subcategory": "Titanium - Pure / CP Grades",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium-pure-cp-grades",
-        "alloy_base": "F-AB-ti-cp-gr2",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.04,
-      "legacy_id": "C_0013",
       "origin": "curated(material_db)"
     },
     {
@@ -14689,96 +15463,6 @@
       "origin": "reference(supplementary)"
     },
     {
-      "stable_id": "MET-0920",
-      "name": "Ti-6Al-4V (AM) — Annealed",
-      "category": "Metal",
-      "subcategory": "Titanium - α+β",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium",
-        "alloy_base": "F-AB-ti-6al-4v-am",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.5,
-      "legacy_id": "C_0007",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0921",
-      "name": "Ti-6Al-4V (AM) — As-built",
-      "category": "Metal",
-      "subcategory": "Titanium - α+β",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium",
-        "alloy_base": "F-AB-ti-6al-4v-am",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.5,
-      "legacy_id": "C_0006",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0922",
-      "name": "Ti-6Al-4V (AM) — Heat-Treated",
-      "category": "Metal",
-      "subcategory": "Titanium - α+β",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium",
-        "alloy_base": "F-AB-ti-6al-4v-am",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.5,
-      "legacy_id": "C_0010",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0923",
-      "name": "Ti-6Al-4V (AM) — HIP",
-      "category": "Metal",
-      "subcategory": "Titanium - α+β",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium",
-        "alloy_base": "F-AB-ti-6al-4v-am",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.5,
-      "legacy_id": "C_0008",
-      "origin": "curated(material_db)"
-    },
-    {
-      "stable_id": "MET-0924",
-      "name": "Ti-6Al-4V (AM) — Stress-relieved",
-      "category": "Metal",
-      "subcategory": "Titanium - α+β",
-      "family": {
-        "category": "F-MET",
-        "subcategory": "F-MET-titanium",
-        "alloy_base": "F-AB-ti-6al-4v-am",
-        "element_families": [
-          "F-EL-titanium-based"
-        ]
-      },
-      "tier": "curated",
-      "popularity": 3.5,
-      "legacy_id": "C_0009",
-      "origin": "curated(material_db)"
-    },
-    {
       "stable_id": "MET-0926",
       "name": "Ti-6Al-4V (Grade 5) — Beta annealed (1050°C AC)",
       "category": "Metal",
@@ -14869,6 +15553,96 @@
       "origin": "reference(supplementary)"
     },
     {
+      "stable_id": "MET-1079",
+      "name": "Ti-6Al-4V ELI Grade 23 (AM) — Annealed",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-eli-grade-23-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0100",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1080",
+      "name": "Ti-6Al-4V ELI Grade 23 (AM) — As-built",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-eli-grade-23-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0099",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1081",
+      "name": "Ti-6Al-4V ELI Grade 23 (AM) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-eli-grade-23-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0103",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1082",
+      "name": "Ti-6Al-4V ELI Grade 23 (AM) — HIP",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-eli-grade-23-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0101",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1083",
+      "name": "Ti-6Al-4V ELI Grade 23 (AM) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-eli-grade-23-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0102",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0930",
       "name": "Ti-6Al-4V Grade 23 ELI (UNS R56401) — Annealed (medical implant std, AMS 4907 / ASTM F136)",
       "category": "Metal",
@@ -14903,6 +15677,96 @@
       "popularity": 5,
       "legacy_id": "R_0166_1",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-0920",
+      "name": "Ti-6Al-4V Grade 5 (AM) — Annealed",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0007",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0921",
+      "name": "Ti-6Al-4V Grade 5 (AM) — As-built",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0006",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0922",
+      "name": "Ti-6Al-4V Grade 5 (AM) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0010",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0923",
+      "name": "Ti-6Al-4V Grade 5 (AM) — HIP",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0008",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0924",
+      "name": "Ti-6Al-4V Grade 5 (AM) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Titanium - α+β",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium",
+        "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0009",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0932",
@@ -14956,6 +15820,24 @@
       "tier": "curated",
       "popularity": 1.92,
       "legacy_id": "C_0070",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1084",
+      "name": "Ti6242 (Ti-6Al-2Sn-4Zr-2Mo) — Stress-relieved",
+      "category": "Metal",
+      "subcategory": "Titanium - α / near-α",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-titanium-near",
+        "alloy_base": "F-AB-ti6242-ti-6al-2sn-4zr-2mo",
+        "element_families": [
+          "F-EL-titanium-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 1.97,
+      "legacy_id": "C_0125",
       "origin": "curated(material_db)"
     },
     {
@@ -15103,6 +15985,24 @@
       "origin": "generic(csv)"
     },
     {
+      "stable_id": "MET-1085",
+      "name": "H13 — Annealed",
+      "category": "Metal",
+      "subcategory": "Tool Steel",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-tool-steel",
+        "alloy_base": "F-AB-h13",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0097",
+      "origin": "curated(material_db)"
+    },
+    {
       "stable_id": "MET-0947",
       "name": "H13 — As-built",
       "category": "Metal",
@@ -15136,6 +16036,24 @@
       "tier": "curated",
       "popularity": 3.5,
       "legacy_id": "C_0004",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1086",
+      "name": "H13 — Tempered",
+      "category": "Metal",
+      "subcategory": "Tool Steel",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-tool-steel",
+        "alloy_base": "F-AB-h13",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0098",
       "origin": "curated(material_db)"
     },
     {
@@ -15211,14 +16129,68 @@
       "origin": "reference(supplementary)"
     },
     {
-      "stable_id": "MET-0952",
-      "name": "Maraging Steel (1.2709/MS1/M300/M789) — Aged",
+      "stable_id": "MET-1087",
+      "name": "M789 (Co-free Maraging) — As-built",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-tool-steel",
-        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
+        "alloy_base": "F-AB-m789-co-free-maraging",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0128",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1088",
+      "name": "M789 (Co-free Maraging) — Heat-Treated",
+      "category": "Metal",
+      "subcategory": "Tool Steel",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-tool-steel",
+        "alloy_base": "F-AB-m789-co-free-maraging",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0130",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1089",
+      "name": "M789 (Co-free Maraging) — Solution Age",
+      "category": "Metal",
+      "subcategory": "Tool Steel",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-tool-steel",
+        "alloy_base": "F-AB-m789-co-free-maraging",
+        "element_families": [
+          "F-EL-iron-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0129",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-0952",
+      "name": "Maraging Steel (1.2709/MS1/M300) — Aged",
+      "category": "Metal",
+      "subcategory": "Tool Steel",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-tool-steel",
+        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300",
         "element_families": [
           "F-EL-iron-based"
         ]
@@ -15230,13 +16202,13 @@
     },
     {
       "stable_id": "MET-0953",
-      "name": "Maraging Steel (1.2709/MS1/M300/M789) — As-built",
+      "name": "Maraging Steel (1.2709/MS1/M300) — As-built",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-tool-steel",
-        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
+        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300",
         "element_families": [
           "F-EL-iron-based"
         ]
@@ -15248,13 +16220,13 @@
     },
     {
       "stable_id": "MET-0954",
-      "name": "Maraging Steel (1.2709/MS1/M300/M789) — Heat-Treated",
+      "name": "Maraging Steel (1.2709/MS1/M300) — Heat-Treated",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-tool-steel",
-        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
+        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300",
         "element_families": [
           "F-EL-iron-based"
         ]
@@ -15266,13 +16238,13 @@
     },
     {
       "stable_id": "MET-0955",
-      "name": "Maraging Steel (1.2709/MS1/M300/M789) — Solution Age",
+      "name": "Maraging Steel (1.2709/MS1/M300) — Solution Age",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
         "category": "F-MET",
         "subcategory": "F-MET-tool-steel",
-        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
+        "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300",
         "element_families": [
           "F-EL-iron-based"
         ]

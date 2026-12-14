@@ -1,7 +1,7 @@
 {
  "_note": "AUD Q03 — 배포에서 제거된 entry 원장 (build-registry 자동 생성; 사유 서술은 data/corrections/remove.json reasons). stable_id 는 예약(재사용 없음). superseded_by 는 같은 base 의 살아남은 entry — superseded_how 가 \"duplicate\" 일 때만 동일 값 대체, 그 외는 참조.",
- "count": 208,
- "generated": "2026-09-29",
+ "count": 209,
+ "generated": "2026-12-14",
  "removed": [
   {
    "stable_id": "MET-0034",
@@ -1654,6 +1654,28 @@
    "superseded_how": null
   },
   {
+   "stable_id": "MET-0423",
+   "legacy_id": "C_0040",
+   "name": "CuNi2SiCr — Aged",
+   "category": "Metal",
+   "subcategory": "Copper Alloy",
+   "heat_treatment": "Aged",
+   "process": "LPBF",
+   "values": {
+    "yield_strength": 285,
+    "uts": 307.5,
+    "elongation": 16
+   },
+   "removal_kind": "id",
+   "reason": "타 합금 값 혼입 — CuNi2SiCr \"Aged\" 요약 305/275 MPa·16 % 는 어느 CuNi2SiCr 벤더 행에도 없고, Aheadd CP1 의 Nikon SLM 500 aged(90 μm) 행과 같은 값이다. NSLMDB(MDS_VIEWER material_db 2026-12-01)도 이 상태를 비웠다. CuNi2SiCr 의 실제 시효재는 GE M2 Series 5 SOLN+AGE 620/485 MPa·HV 201 (Solution Age 항목).",
+   "removed_on": "2026-12-08",
+   "ref": "NSLMDB 동기화 2026-12 — D:\\MDS_VIEWER\\data\\material_db.json (CuNi2SiCr · Aheadd CP1 vendors)",
+   "superseded_by": "MET-0426",
+   "superseded_by_legacy_id": "C_0039",
+   "superseded_by_name": "CuNi2SiCr — Solution Age",
+   "superseded_how": "declared in remove.json reasons"
+  },
+  {
    "stable_id": "MET-0444",
    "legacy_id": "R_0135",
    "name": "OFHC Copper C10100",
@@ -1685,8 +1707,8 @@
    "process": "LPBF",
    "values": {
     "yield_strength": 235,
-    "uts": 400,
-    "elongation": 49
+    "uts": 405,
+    "elongation": 49.5
    },
    "removal_kind": "id",
    "reason": "AM 오염 — CP-Nickel Heat-Treated (LPBF): EOS NiCP 열처리는 580°C 응력제거 1종뿐, Stress-relieved MET-0500 과 6 points 동일",
@@ -1816,9 +1838,9 @@
    "heat_treatment": "Heat-Treated",
    "process": "LPBF",
    "values": {
-    "yield_strength": 610,
-    "uts": 740,
-    "elongation": 45
+    "yield_strength": 350,
+    "uts": 730,
+    "elongation": 42
    },
    "removal_kind": "id",
    "reason": "AM 오염 — Hastelloy X Heat-Treated (LPBF): 610/740/38 의 σy/UTS 0.82 는 용체화 X(0.4~0.45)와 모순, X 의 열처리 = 용체화 = Annealed MET-0514",
@@ -1970,17 +1992,17 @@
    "heat_treatment": "Aged",
    "process": "LPBF",
    "values": {
-    "yield_strength": 729,
-    "uts": 1010,
-    "elongation": 42.6
+    "yield_strength": 940,
+    "uts": 1125,
+    "elongation": 31
    },
    "removal_kind": "id",
    "reason": "AM 오염 — Haynes 282 Aged (LPBF): 729/1010 = EOS as-manufactured 값에 타 연신율, 어느 벤더에도 \"시효 단독\" 상태 없음",
    "removed_on": "2026-09-22",
    "ref": "docs/audits/ni-reverify-2027Q2.md · commit 28e0d8b (A3 Ni)",
-   "superseded_by": "MET-0534",
-   "superseded_by_legacy_id": "R_0062_1",
-   "superseded_by_name": "Haynes 282 — Solution Annealed + Aged (plate, 1135°C + 1010°C 2h + 788°C 8h)",
+   "superseded_by": "MET-0529",
+   "superseded_by_legacy_id": "C_0045",
+   "superseded_by_name": "Haynes 282 — Heat-Treated",
    "superseded_how": "same-base representative (nearest σy) — 값이 다르므로 대체가 아니라 참조"
   },
   {
@@ -2066,10 +2088,10 @@
    "reason": "AM 오염 — Haynes 282 Solution Age (LPBF): Heat-Treated 와 같은 조건, 단일 point 743/1158/34.5 출처 추적 불가(Velo3D 페이지에 수치 없음)",
    "removed_on": "2026-09-22",
    "ref": "docs/audits/ni-reverify-2027Q2.md · commit 28e0d8b (A3 Ni)",
-   "superseded_by": "MET-0534",
-   "superseded_by_legacy_id": "R_0062_1",
-   "superseded_by_name": "Haynes 282 — Solution Annealed + Aged (plate, 1135°C + 1010°C 2h + 788°C 8h)",
-   "superseded_how": "same-base representative (nearest σy) — 값이 다르므로 대체가 아니라 참조"
+   "superseded_by": "MET-1061",
+   "superseded_by_legacy_id": "C_0115",
+   "superseded_by_name": "Haynes 282 — HT HIP Age",
+   "superseded_how": "same-base same σy/UTS (duplicate)"
   },
   {
    "stable_id": "MET-0536",
@@ -3724,7 +3746,7 @@
   {
    "stable_id": "MET-0840",
    "legacy_id": "C_0080",
-   "name": "Stainless Steel 17-4PH (CR-PH) — H1150",
+   "name": "Stainless Steel 17-4PH — H1150",
    "category": "Metal",
    "subcategory": "Stainless Steel - PH",
    "heat_treatment": "H1150",
@@ -3740,7 +3762,7 @@
    "ref": "docs/audits/stainless-reverify-2027Q4.md · A3 스테인리스",
    "superseded_by": "MET-0841",
    "superseded_by_legacy_id": "C_0079",
-   "superseded_by_name": "Stainless Steel 17-4PH (CR-PH) — H900",
+   "superseded_by_name": "Stainless Steel 17-4PH — H900",
    "superseded_how": "declared in remove.json reasons"
   },
   {

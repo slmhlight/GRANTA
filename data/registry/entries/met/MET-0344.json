@@ -2,7 +2,7 @@
   "stable_id": "MET-0344",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-cobalt-alloy-chrome",
+    "subcategory": "F-MET-cobalt-alloy-multiphase",
     "alloy_base": "F-AB-mp159",
     "element_families": [
       "F-EL-cobalt-based"
@@ -13,7 +13,7 @@
   "id": "R_0169",
   "name": "MP159",
   "category": "Metal",
-  "subcategory": "Cobalt Alloy - Chrome",
+  "subcategory": "Cobalt Alloy - Multiphase",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -197,8 +197,8 @@
       "verified": true
     },
     {
-      "label": "ASTM F75 / F1537 — Co-Cr-Mo 주조·단조 의료용 합금 규격",
-      "url": "https://www.astm.org/f0075-18.html",
+      "label": "AMS 5844 / ASTM F562 — MP35N 급 다상 Co-Ni 합금 규격",
+      "url": "https://www.astm.org/f0562-13r20.html",
       "verified": false
     },
     {
@@ -301,6 +301,9 @@
   ],
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Cobalt Alloy - Chrome"
+    },
     "sources": {
       "from": [
         {

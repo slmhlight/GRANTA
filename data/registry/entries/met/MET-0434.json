@@ -2,7 +2,7 @@
   "stable_id": "MET-0434",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-other-non-uns",
     "alloy_base": "F-AB-grcop-42-cu-cr-nb",
     "element_families": [
       "F-EL-copper-based"
@@ -11,9 +11,9 @@
   "legacy_id": "C_0072",
   "origin": "curated(material_db)",
   "id": "C_0072",
-  "name": "GRCop-42 (Cu-Cr-Nb) — As-built",
+  "name": "GRCop-42 (Cu-Cr-Nb) — HIP",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Other (non-UNS)",
   "tier": "curated",
   "manufacturers": [
     "3D Systems",
@@ -26,7 +26,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "As-built",
+  "heat_treatment": "HIP",
   "ranges": {
     "density": {
       "min": 8.76,
@@ -36,24 +36,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 195,
+      "min": 187,
       "max": 195,
-      "typical": 195,
-      "n": 4,
+      "typical": 193.5,
+      "n": 7,
       "confidence": "measured"
     },
     "uts": {
       "min": 360,
-      "max": 360,
-      "typical": 360,
-      "n": 4,
+      "max": 389,
+      "typical": 374.5,
+      "n": 7,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 33,
-      "max": 33,
-      "typical": 33,
-      "n": 5,
+      "min": 28.9,
+      "max": 33.3,
+      "typical": 33.1,
+      "n": 9,
       "confidence": "measured"
     },
     "modulus": {
@@ -170,13 +170,13 @@
       "provenance": "alloy:grcop42"
     },
     "delivered_price_per_kg": {
-      "min": 625,
-      "max": 625,
-      "typical": 625,
+      "min": 1000,
+      "max": 1000,
+      "typical": 1000,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 250 × condition 1 × form 2.5 × grade 1 = 625 USD/kg"
+      "provenance": "raw 250 × condition 1.6 × form 2.5 × grade 1 = 1000 USD/kg"
     }
   },
   "composition": {
@@ -197,7 +197,7 @@
     },
     {
       "label": "Velo3D",
-      "url": "https://www.velo3d.com/materials",
+      "url": "https://velo3d.com/pdfs/grcop-42-datasheet.pdf",
       "verified": true
     },
     {
@@ -216,7 +216,16 @@
       8.76,
       195,
       360,
-      33,
+      33.1,
+      130,
+      null,
+      280
+    ],
+    [
+      8.76,
+      193.5,
+      374.5,
+      33.1,
       130,
       null,
       280
@@ -241,9 +250,9 @@
     ],
     [
       8.76,
-      195,
-      360,
-      33,
+      192,
+      389,
+      33.3,
       130,
       null,
       280
@@ -262,15 +271,16 @@
     "vendor_count": 2,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_reduced": true,
     "_r173_note_applied": true
   },
   "fracture_toughness": 60,
   "fatigue_strength": 150,
   "density": 8.76,
-  "yield_strength": 195,
-  "uts": 360,
-  "elongation": 33,
+  "yield_strength": 193.5,
+  "uts": 374.5,
+  "elongation": 33.1,
   "modulus": 130,
   "hardness": null,
   "thermal_conductivity": 280,
@@ -296,19 +306,24 @@
   "melting_point": 1080,
   "price_per_kg": 250,
   "price_per_cm3": 2.19,
-  "popularity": 1.92,
+  "popularity": 2.04,
   "machining_cost_factor": 1.8,
-  "ht_cost_factor": 1,
-  "price_condition_factor": 1,
+  "ht_cost_factor": 1.65,
+  "price_condition_factor": 1.6,
   "price_form_factor": 2.5,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 625,
-  "total_cost_estimate": 1750,
+  "delivered_price_per_kg": 1000,
+  "total_cost_estimate": 2800,
   "min_wall_thickness": 0.4,
   "surface_finish_typical": 12,
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
-  "industry_note": "NASA Glenn GRCop-42 (Cu-4Cr-2Nb at%) — dispersion-strengthened Cu alloy. Cr₂Nb intermetallic particles (~3 μm) → 고온 강도 유지 (650-800°C 까지). σy 195-415 / UTS 360-540 / El 25% / IACS 78% / Tmax 800°C continuous. AM LPBF 표준 — Aerojet Rocketdyne RL-10 thrust chamber, SpaceX Raptor / Merlin 일부 부품, NASA SLS RS-25 (Space Shuttle 엔진 후속). GRCop-84 (높은 Cr/Nb) 는 더 강도 우수, but cost ↑."
+  "industry_note": "NASA Glenn GRCop-42 (Cu-4Cr-2Nb at%) — dispersion-strengthened Cu alloy. Cr₂Nb intermetallic particles (~3 μm) → 고온 강도 유지 (650-800°C 까지). σy 195-415 / UTS 360-540 / El 25% / IACS 78% / Tmax 800°C continuous. AM LPBF 표준 — Aerojet Rocketdyne RL-10 thrust chamber, SpaceX Raptor / Merlin 일부 부품, NASA SLS RS-25 (Space Shuttle 엔진 후속). GRCop-84 (높은 Cr/Nb) 는 더 강도 우수, but cost ↑.",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

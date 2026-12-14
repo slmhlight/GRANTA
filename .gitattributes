@@ -1,0 +1,4 @@
+# Windows core.autocrlf=true 체크아웃이 CRLF 로 바꾸면 깨지는 파일은 항상 LF 로 받는다:
+# shebang 끝의 \r 때문에 vitest 가 scripts/*.mjs 를 못 읽고, 워크플로 검사(pipeline-integrity)는 \n 기준이다.
+*.mjs text eol=lf
+*.yml text eol=lf

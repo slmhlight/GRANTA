@@ -18,17 +18,19 @@
   "manufacturers": [
     "3D Systems",
     "GE Additive",
-    "EOS"
+    "EOS",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
-    "M2 cusing",
+    "ProX DMP 320 [discontinued]",
     "M2 Series 5",
-    "DMP Flex 350",
+    "DMP Flex 100",
+    "DMP Flex 200",
     "EOS M 290",
     "EOS M 300-4",
     "M Line (400W)",
-    "M Line (1kW)"
+    "M Line (1kW)",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -282,7 +284,7 @@
     "cte": 13.6,
     "cp": 450,
     "poisson": 0.3,
-    "vendor_count": 12,
+    "vendor_count": 18,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -306,7 +308,7 @@
   "hardness": null,
   "thermal_conductivity": 13,
   "impact_strength": 53,
-  "manufacturer": "3D Systems, GE Additive, EOS",
+  "manufacturer": "3D Systems, GE Additive, EOS, Renishaw",
   "process": "LPBF",
   "source": "ASTM F75 / F1537 — Cobalt-Chromium-Molybdenum Implant",
   "aliases": [

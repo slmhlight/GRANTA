@@ -2,7 +2,7 @@
   "stable_id": "MET-0442",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-nickel-aluminium-bronze-c63000",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0163",
   "name": "Nickel-Aluminium Bronze C63000",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -285,6 +285,9 @@
   ],
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "UNS C63000",

@@ -1,0 +1,303 @@
+{
+  "stable_id": "MET-1035",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-copper-alloy-pure",
+    "alloy_base": "F-AB-glidcop-al-15-c15715-al2o3-dispersion-strengthened-copper",
+    "element_families": [
+      "F-EL-copper-based"
+    ]
+  },
+  "legacy_id": "R_0489",
+  "origin": "reference(supplementary)",
+  "id": "R_0489",
+  "name": "GlidCop AL-15 (C15715, Al2O3 dispersion-strengthened copper)",
+  "category": "Metal",
+  "subcategory": "Copper Alloy - Pure",
+  "tier": "reference",
+  "manufacturers": [
+    "Reference data"
+  ],
+  "machines": [],
+  "processes": [
+    "Wrought"
+  ],
+  "heat_treatment": "As consolidated (extruded rod)",
+  "ranges": {
+    "density": {
+      "min": 8.9,
+      "max": 8.9,
+      "typical": 8.9,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 324,
+      "max": 324,
+      "typical": 324,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "uts": {
+      "min": 393,
+      "max": 393,
+      "typical": 393,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "elongation": {
+      "min": 27,
+      "max": 27,
+      "typical": 27,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "modulus": {
+      "min": 130,
+      "max": 130,
+      "typical": 130,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": {
+      "min": 110,
+      "max": 110,
+      "typical": 110,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": {
+      "min": 365,
+      "max": 365,
+      "typical": 365,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 91,
+      "max": 136,
+      "typical": 113,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
+    },
+    "impact_strength": {
+      "min": 40,
+      "max": 130,
+      "typical": 80,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Cu-based"
+    },
+    "fracture_toughness": {
+      "min": 25,
+      "max": 50,
+      "typical": 35,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:AA 5xxx Al-Mg"
+    },
+    "electrical_conductivity": {
+      "min": 68,
+      "max": 92,
+      "typical": 80,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "max_service_temp": {
+      "min": 408,
+      "max": 552,
+      "typical": 480,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "thermal_expansion": {
+      "min": 14.45,
+      "max": 19.55,
+      "typical": 17,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "poisson_ratio": {
+      "min": 0.32,
+      "max": 0.36,
+      "typical": 0.34,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "specific_heat": {
+      "min": 323,
+      "max": 437,
+      "typical": 380,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "melting_point": {
+      "min": 913.75,
+      "max": 1236.25,
+      "typical": 1075,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "price_per_kg": {
+      "min": 21.25,
+      "max": 28.75,
+      "typical": 25,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "price_per_cm3": {
+      "min": 0.1891,
+      "max": 0.2559,
+      "typical": 0.2225,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Pure"
+    },
+    "delivered_price_per_kg": {
+      "min": 26.25,
+      "max": 26.25,
+      "typical": 26.25,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 25 × condition 1 × form 1.05 × grade 1 = 26.25 USD/kg"
+    }
+  },
+  "composition": {
+    "Cu": "balance",
+    "Al": "0.13~0.17",
+    "O": "0.12~0.19",
+    "Pb": "≤0.01",
+    "Fe": "≤0.01"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "Höganäs — GLIDCOP AL-15 datasheet (typical room temperature, rod 29 mm as consolidated: UTS 393 MPa · σy 324 MPa · El 27% · HRB 62; ρ 8.90 · E 130 GPa · k 365 W/m·K · 92% IACS)",
+      "url": "https://www.hoganas.com/globalassets/downloads/libary/glidcop_glidcop-al-15-applications_0667hog.pdf",
+      "verified": true
+    },
+    {
+      "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C15715 조성 한계, Rev. 2026-05-13)",
+      "url": "https://datasheets.copper.org/all-alloys.pdf",
+      "verified": true
+    },
+    {
+      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      8.9,
+      324,
+      393,
+      27,
+      130,
+      110,
+      365
+    ]
+  ],
+  "machinability": "Good",
+  "weldability": "Good",
+  "corrosion_resistance": "Good",
+  "industry_note": "순동 기지에 미세한 Al₂O₃ 입자를 분산시킨 분산강화 동(UNS C15715). 산화물이 재결정을 막아 고온에 노출된 뒤에도 거의 연화되지 않으면서, 전기·열전도도는 순동에 가깝게 유지된다. 저항용접 전극 팁, X선관·마이크로파관 부품, 가속기 흡수체, 고전류 접점에 쓰인다.",
+  "meta": {
+    "reference": true,
+    "specs": [
+      {
+        "id": "UNS C15715",
+        "org": "UNS"
+      }
+    ]
+  },
+  "aliases": [
+    "GlidCop AL-15",
+    "UNS C15715",
+    "C15715",
+    "dispersion-strengthened copper",
+    "DSC",
+    "Al2O3 dispersion-strengthened copper"
+  ],
+  "fracture_toughness": 35,
+  "fatigue_strength": 113,
+  "density": 8.9,
+  "yield_strength": 324,
+  "uts": 393,
+  "elongation": 27,
+  "modulus": 130,
+  "hardness": 110,
+  "thermal_conductivity": 365,
+  "impact_strength": 80,
+  "manufacturer": "Reference data",
+  "process": "Wrought",
+  "source": "Höganäs — GLIDCOP AL-15 datasheet (typical room temperature, rod 29 mm as consolidated: UTS 393 MPa · σy 324 MPa · El 27% · HRB 62; ρ 8.90 · E 130 GPa · k 365 W/m·K · 92% IACS)",
+  "families": [
+    "Metal",
+    "Copper Alloy - Pure",
+    "Copper-based"
+  ],
+  "electrical_conductivity": 80,
+  "max_service_temp": 480,
+  "thermal_expansion": 17,
+  "poisson_ratio": 0.34,
+  "specific_heat": 380,
+  "melting_point": 1075,
+  "price_per_kg": 25,
+  "price_per_cm3": 0.2225,
+  "popularity": 3.4,
+  "machining_cost_factor": 0.9,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 1.05,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 26.25,
+  "total_cost_estimate": 49.88,
+  "tolerance_class": "IT10-12",
+  "rohs_compliant": true,
+  "rohs_basis": "declared_within_limits",
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Höganäs — GLIDCOP AL-15 datasheet (typical room temperature, rod 29 mm as consolidated: UTS 393 MPa · σy 324 MPa · El 27% · HRB 62; ρ 8.90 · E 130 GPa · k 365 W/m·K · 92% IACS)",
+          "url": "https://www.hoganas.com/globalassets/downloads/libary/glidcop_glidcop-al-15-applications_0667hog.pdf",
+          "verified": true
+        },
+        {
+          "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C15715 조성 한계, Rev. 2026-05-13)",
+          "url": "https://datasheets.copper.org/all-alloys.pdf",
+          "verified": true
+        },
+        {
+          "label": "KIC fallback: AA 5xxx Al-Mg",
+          "url": null,
+          "verified": false
+        }
+      ]
+    }
+  }
+}

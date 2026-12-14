@@ -2,7 +2,7 @@
   "stable_id": "MET-0362",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-bearing-bronze-c93200",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0164",
   "name": "Bearing Bronze C93200",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -293,5 +293,10 @@
   "svhc_concerns": [
     "RoHS 초과: Pb 8% > 0.1%"
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

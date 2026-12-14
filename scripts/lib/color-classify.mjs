@@ -32,8 +32,21 @@ export function parseColorClasses(tsPath) {
   return out;
 }
 
-/** 재료 → color key (구 classOf 동치). */
+/* subcategory 가 금속 계열을 이미 말하면 그것이 색을 정한다. 이름 키워드를 먼저 보면
+   'Aluminum - Cu Alloys (2xxx)' 의 cu → Copper, CuNi30 의 nickel → Nickel, AA 5xxx 의 Mg 계열명 → Magnesium,
+   C-103 (Nb-Hf-Ti) 의 ti → Titanium, Aheadd(Al-Fe-Zr) → Steel 처럼 79 entry 가 남의 색을 받았다.
+   계열이 이름에만 있는 subcategory(Controlled Expansion·Shape Memory·Zinc·Beryllium)는 아래 패턴으로. */
+const SUBCAT_COLOR = [
+  [/^aluminum\b/, 'Aluminum'], [/^copper alloy\b/, 'Copper'], [/^nickel (?:superalloy|alloy)\b/, 'Nickel'],
+  [/^titanium\b/, 'Titanium'], [/^zirconium alloy\b/, 'Titanium'], [/^cobalt alloy\b/, 'Cobalt'],
+  [/^magnesium\b/, 'Magnesium'], [/^refractory metal\b/, 'Refractory'],
+  [/^(?:[\w/ -]*\bsteel|cast iron|maraging steel)\b/, 'Steel'],
+];
+
+/** 재료 → color key. 금속은 subcategory 계열 우선, 그 외 CLASSES first-match. */
 export function classifyColorKey(classes, subcategory, name, category) {
+  const sub = String(subcategory || '').toLowerCase();
+  if (category === 'Metal' || !category) for (const [re, key] of SUBCAT_COLOR) if (re.test(sub)) return key;
   const s = `${subcategory || ''} ${name || ''}`.toLowerCase();
   for (const c of classes) {
     if (c.category) { if (category === c.category) return c.key; }

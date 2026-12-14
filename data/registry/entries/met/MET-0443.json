@@ -2,7 +2,7 @@
   "stable_id": "MET-0443",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-pure",
     "alloy_base": "F-AB-of-copper-c10200",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0231",
   "name": "OF Copper C10200",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Pure",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -263,6 +263,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "points": {
       "from": [
         [

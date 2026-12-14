@@ -21,18 +21,20 @@
     "EOS",
     "Nikon SLM Solutions",
     "BLT",
-    "Velo3D"
+    "Velo3D",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
-    "M2 cusing",
+    "ProX DMP 320 [discontinued]",
+    "M2 Series 5",
     "M290",
-    "M400-4",
+    "M400",
     "SLM 280",
     "NXG XII 600",
     "M Line",
     "BLT (any)",
-    "Sapphire (1kW)"
+    "Sapphire (1kW)",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -47,24 +49,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 210,
-      "max": 270,
-      "typical": 255,
-      "n": 8,
+      "min": 260,
+      "max": 310,
+      "typical": 270,
+      "n": 10,
       "confidence": "measured"
     },
     "uts": {
       "min": 330,
-      "max": 410,
-      "typical": 390,
-      "n": 8,
+      "max": 460,
+      "typical": 400,
+      "n": 12,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 6,
-      "max": 14,
+      "min": 2,
+      "max": 13,
       "typical": 11.5,
-      "n": 11,
+      "n": 15,
       "confidence": "measured"
     },
     "modulus": {
@@ -229,8 +231,8 @@
   "points": [
     [
       2.68,
-      255,
-      365,
+      270,
+      340,
       11.5,
       73,
       null,
@@ -238,35 +240,17 @@
     ],
     [
       2.68,
-      250,
-      390,
-      11,
+      265,
+      330,
+      11.5,
       73,
       null,
       145
     ],
     [
       2.68,
-      240,
-      410,
-      14,
-      73,
-      null,
-      145
-    ],
-    [
-      2.68,
-      210,
-      390,
-      11,
-      73,
-      null,
-      145
-    ],
-    [
-      2.68,
-      255,
-      365,
+      310,
+      430,
       10,
       73,
       null,
@@ -274,9 +258,27 @@
     ],
     [
       2.68,
-      250,
-      400,
-      6,
+      280,
+      430,
+      5,
+      73,
+      null,
+      145
+    ],
+    [
+      2.68,
+      270,
+      340,
+      11.5,
+      73,
+      null,
+      145
+    ],
+    [
+      2.68,
+      265,
+      330,
+      11.5,
       73,
       null,
       145
@@ -310,23 +312,24 @@
     "cte": 22,
     "cp": 900,
     "poisson": 0.33,
-    "vendor_count": 19,
+    "vendor_count": 27,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true,
     "_r173_note_applied": true
   },
   "fracture_toughness": 19,
   "fatigue_strength": 100,
   "density": 2.68,
-  "yield_strength": 255,
-  "uts": 390,
+  "yield_strength": 270,
+  "uts": 400,
   "elongation": 11.5,
   "modulus": 73,
   "hardness": null,
   "thermal_conductivity": 145,
   "impact_strength": 6,
-  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D",
+  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
   "process": "LPBF",
   "source": "MatWeb — Aluminum A356 / AlSi7Mg cast",
   "aliases": [

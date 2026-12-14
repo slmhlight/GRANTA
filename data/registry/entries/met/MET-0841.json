@@ -3,7 +3,7 @@
   "family": {
     "category": "F-MET",
     "subcategory": "F-MET-stainless-steel-ph",
-    "alloy_base": "F-AB-stainless-steel-17-4ph-cr-ph",
+    "alloy_base": "F-AB-stainless-steel-17-4ph",
     "element_families": [
       "F-EL-iron-based"
     ]
@@ -11,7 +11,7 @@
   "legacy_id": "C_0079",
   "origin": "curated(material_db)",
   "id": "C_0079",
-  "name": "Stainless Steel 17-4PH (CR-PH) — H900",
+  "name": "Stainless Steel 17-4PH — H900",
   "category": "Metal",
   "subcategory": "Stainless Steel - PH",
   "tier": "curated",
@@ -19,18 +19,19 @@
     "3D Systems",
     "EOS",
     "GE Additive",
-    "Nikon SLM Solutions"
+    "Nikon SLM Solutions",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
+    "ProX DMP 320 [discontinued]",
     "M290",
     "M400-4",
     "M300-4",
-    "M2 cusing",
+    "M2 Series 5",
     "SLM 280",
-    "M290-4",
-    "DMP Flex 350",
-    "M2 Series 5"
+    "SLM 280 PRIM",
+    "ProX DMP 200 [discontinued]",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -251,7 +252,7 @@
     "cte": 11,
     "cp": 460,
     "poisson": 0.27,
-    "vendor_count": 19,
+    "vendor_count": 28,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
@@ -266,7 +267,7 @@
   "hardness": 455,
   "thermal_conductivity": 16,
   "impact_strength": 30,
-  "manufacturer": "3D Systems, EOS, GE Additive, Nikon SLM Solutions",
+  "manufacturer": "3D Systems, EOS, GE Additive, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
   "aliases": [
@@ -357,34 +358,34 @@
     "yield_strength": {
       "had_range": true,
       "val_range": {
-        "min": 855,
+        "min": 1160,
         "max": 1360,
-        "typical": 1240,
-        "n": 22,
-        "confidence": "measured"
-      },
-      "had_scalar": true,
-      "val_scalar": 1240
-    },
-    "uts": {
-      "had_range": true,
-      "val_range": {
-        "min": 915,
-        "max": 1460,
-        "typical": 1360,
+        "typical": 1245,
         "n": 26,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 1360
+      "val_scalar": 1245
+    },
+    "uts": {
+      "had_range": true,
+      "val_range": {
+        "min": 1335,
+        "max": 1470,
+        "typical": 1400,
+        "n": 32,
+        "confidence": "measured"
+      },
+      "had_scalar": true,
+      "val_scalar": 1400
     },
     "elongation": {
       "had_range": true,
       "val_range": {
-        "min": 10,
-        "max": 18,
+        "min": 8,
+        "max": 14,
         "typical": 13,
-        "n": 34,
+        "n": 41,
         "confidence": "measured"
       },
       "had_scalar": true,
@@ -393,14 +394,14 @@
     "hardness": {
       "had_range": true,
       "val_range": {
-        "min": 288,
-        "max": 303,
-        "typical": 295.5,
+        "min": 455,
+        "max": 457,
+        "typical": 456,
         "n": 3,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 295.5
+      "val_scalar": 456
     },
     "_basis": "H900 인데 경도 295.5 HV 는 같은 원전의 **열처리 전(NHT)** 경도(303)였다 — H900 은 HV10 455. 항복·인장도 인용된 원전의 H900 수평 평균으로 맞춘다.",
     "_src": "Nikon SLM Solutions — 17-4PH Material Data Sheet 2026-02, SLM 280 PRECISION (30 µm) Machined Horizontal Mean — Heat-treated (H900): Rm 1425 · Rp0.2 1285 MPa · A 13% · HV10 455 · https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf",
@@ -408,20 +409,20 @@
       "from": [
         [
           7.8,
-          1235,
+          1240,
           1360,
-          14,
+          13,
           197,
-          295.5,
+          456,
           16
         ],
         [
           7.8,
-          1240,
-          1355,
-          13.5,
+          1245,
+          1360,
+          13,
           197,
-          295.5,
+          456,
           16
         ],
         [
@@ -534,29 +535,11 @@
         ],
         [
           7.8,
-          895,
-          1000,
-          18,
-          197,
-          288,
-          16
-        ],
-        [
-          7.8,
-          855,
-          915,
-          15,
-          197,
-          288,
-          16
-        ],
-        [
-          7.8,
           1285,
           1425,
           13,
           197,
-          303,
+          455,
           16
         ],
         [
@@ -565,7 +548,43 @@
           1430,
           12,
           197,
-          303,
+          455,
+          16
+        ],
+        [
+          7.8,
+          1300,
+          1465,
+          12,
+          197,
+          457,
+          16
+        ],
+        [
+          7.8,
+          1315,
+          1470,
+          11,
+          197,
+          457,
+          16
+        ],
+        [
+          7.8,
+          1235,
+          1335,
+          14,
+          197,
+          null,
+          16
+        ],
+        [
+          7.8,
+          1250,
+          1340,
+          13.5,
+          197,
+          null,
           16
         ]
       ]

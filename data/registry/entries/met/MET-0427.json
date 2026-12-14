@@ -2,7 +2,7 @@
   "stable_id": "MET-0427",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-cu-ni",
     "alloy_base": "F-AB-cuni30-c71500-cu-ni-70-30",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0261",
   "name": "CuNi30 (C71500, Cu-Ni 70/30) — Wrought, Annealed",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Cu-Ni",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -297,6 +297,9 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

@@ -20,21 +20,28 @@
     "EOS",
     "Nikon SLM Solutions",
     "3D Systems",
-    "BLT"
+    "BLT",
+    "Renishaw"
   ],
   "machines": [
-    "M2 cusing",
+    "M2 Series 5",
     "M290",
     "M400-4",
-    "SLM 280",
+    "SLM 280 PREC (Argon)",
+    "SLM 280 PREC (Nitrogen)",
     "NXG XII 600",
+    "SLM 500 PRIM",
     "M300-4",
     "M Line",
     "X Line 2000R",
-    "DMP Flex 350",
-    "ProX DMP 200",
+    "DMP Flex 350 Triple",
+    "ProX DMP 320 [discontinued]",
+    "DMP Flex 350 Dual",
+    "ProX DMP 200 [discontinued]",
     "EOS M 290",
-    "BLT (any)"
+    "BLT (any)",
+    "M400",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -52,21 +59,21 @@
       "min": 450,
       "max": 645,
       "typical": 520,
-      "n": 48,
+      "n": 65,
       "confidence": "measured"
     },
     "uts": {
       "min": 550,
       "max": 760,
-      "typical": 650,
-      "n": 62,
+      "typical": 640,
+      "n": 75,
       "confidence": "measured"
     },
     "elongation": {
       "min": 31,
       "max": 65,
       "typical": 40,
-      "n": 78,
+      "n": 101,
       "confidence": "measured"
     },
     "modulus": {
@@ -77,10 +84,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 211,
+      "min": 199,
       "max": 228,
       "typical": 220,
-      "n": 9,
+      "n": 14,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -267,8 +274,8 @@
   "points": [
     [
       7.99,
-      550,
-      665,
+      564,
+      670,
       37.8,
       190,
       220,
@@ -277,7 +284,7 @@
     [
       7.99,
       495,
-      602.5,
+      612.5,
       45,
       190,
       220,
@@ -339,6 +346,24 @@
     ],
     [
       7.99,
+      530,
+      630,
+      41,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      490,
+      580,
+      49,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
       550,
       650,
       40,
@@ -386,7 +411,43 @@
       7.99,
       450,
       550,
+      50,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      500,
+      600,
+      35,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      450,
+      550,
       45,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      500,
+      600,
+      35,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      450,
+      550,
+      50,
       190,
       null,
       16.2
@@ -411,20 +472,29 @@
     ],
     [
       7.99,
-      570,
-      670,
-      41,
+      575,
+      690,
+      34,
       190,
-      228,
+      227,
       16.2
     ],
     [
       7.99,
       520,
-      605,
-      45,
+      620,
+      42,
       190,
-      228,
+      227,
+      16.2
+    ],
+    [
+      7.99,
+      495,
+      615,
+      40,
+      190,
+      219,
       16.2
     ],
     [
@@ -433,7 +503,7 @@
       690,
       37,
       190,
-      219,
+      222,
       16.2
     ],
     [
@@ -442,25 +512,7 @@
       645,
       43,
       190,
-      219,
-      16.2
-    ],
-    [
-      7.99,
-      550,
-      650,
-      35,
-      190,
-      null,
-      16.2
-    ],
-    [
-      7.99,
-      500,
-      620,
-      40,
-      190,
-      null,
+      222,
       16.2
     ],
     [
@@ -476,6 +528,24 @@
       7.99,
       490,
       620,
+      40,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      580,
+      670,
+      35,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      510,
+      610,
       40,
       190,
       null,
@@ -570,6 +640,114 @@
       190,
       null,
       16.2
+    ],
+    [
+      7.99,
+      550,
+      650,
+      35,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      500,
+      620,
+      40,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      570,
+      670,
+      35,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      500,
+      600,
+      45,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      591,
+      708,
+      48,
+      190,
+      209,
+      16.2
+    ],
+    [
+      7.99,
+      532,
+      651,
+      60,
+      190,
+      209,
+      16.2
+    ],
+    [
+      7.99,
+      564,
+      699,
+      40,
+      190,
+      214,
+      16.2
+    ],
+    [
+      7.99,
+      495,
+      631,
+      47,
+      190,
+      214,
+      16.2
+    ],
+    [
+      7.99,
+      565,
+      693,
+      53,
+      190,
+      199,
+      16.2
+    ],
+    [
+      7.99,
+      495,
+      631,
+      47,
+      190,
+      199,
+      16.2
+    ],
+    [
+      7.99,
+      555,
+      594,
+      49,
+      190,
+      204,
+      16.2
+    ],
+    [
+      7.99,
+      513,
+      669,
+      55,
+      190,
+      204,
+      16.2
     ]
   ],
   "machinability": "Fair",
@@ -582,7 +760,7 @@
     "cte": 16,
     "cp": 500,
     "poisson": 0.27,
-    "vendor_count": 22,
+    "vendor_count": 43,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -599,14 +777,14 @@
   "fracture_toughness": 190,
   "density": 7.99,
   "yield_strength": 520,
-  "uts": 650,
+  "uts": 640,
   "elongation": 40,
   "modulus": 190,
   "hardness": 220,
   "thermal_conductivity": 16.2,
   "fatigue_strength": 268,
   "impact_strength": 133,
-  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT",
+  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT, Renishaw",
   "process": "LPBF",
   "source": "Outokumpu — Stainless Steel 316L (1.4404)",
   "aliases": [

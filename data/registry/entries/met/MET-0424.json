@@ -2,7 +2,7 @@
   "stable_id": "MET-0424",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-cuni2sicr",
     "element_families": [
       "F-EL-copper-based"
@@ -13,13 +13,13 @@
   "id": "C_0037",
   "name": "CuNi2SiCr — As-built",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "curated",
   "manufacturers": [
     "GE Additive"
   ],
   "machines": [
-    "M2 cusing"
+    "M2 Series 5 (1kW)"
   ],
   "processes": [
     "LPBF"
@@ -35,22 +35,22 @@
     },
     "yield_strength": {
       "min": 180,
-      "max": 585,
+      "max": 200,
       "typical": 200,
       "n": 4,
       "confidence": "measured"
     },
     "uts": {
       "min": 230,
-      "max": 855,
+      "max": 275,
       "typical": 275,
       "n": 4,
       "confidence": "measured"
     },
     "elongation": {
       "min": 35.5,
-      "max": 49,
-      "typical": 42,
+      "max": 42,
+      "typical": 35.5,
       "n": 5,
       "confidence": "measured"
     },
@@ -62,9 +62,9 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 130,
-      "max": 280,
-      "typical": 200,
+      "min": 85,
+      "max": 85,
+      "typical": 85,
       "n": 2,
       "confidence": "handbook"
     },
@@ -216,9 +216,9 @@
       8.85,
       200,
       275,
-      42,
+      35.5,
       130,
-      200,
+      85,
       200
     ]
   ],
@@ -242,9 +242,9 @@
   "density": 8.85,
   "yield_strength": 200,
   "uts": 275,
-  "elongation": 42,
+  "elongation": 35.5,
   "modulus": 130,
-  "hardness": 200,
+  "hardness": 85,
   "thermal_conductivity": 200,
   "impact_strength": 45,
   "manufacturer": "GE Additive",
@@ -283,6 +283,9 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {
@@ -308,18 +311,18 @@
           8.85,
           200,
           275,
-          49,
+          35.5,
           138,
-          280,
+          85,
           200
         ],
         [
           8.85,
-          585,
-          855,
-          49,
+          180,
+          230,
+          42,
           138,
-          280,
+          85,
           200
         ],
         [

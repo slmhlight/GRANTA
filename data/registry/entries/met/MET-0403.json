@@ -2,7 +2,7 @@
   "stable_id": "MET-0403",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-c51900-phosphor-bronze-6sn-pb-1",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0421_0",
   "name": "C51900 (Phosphor Bronze 6Sn, PB-1) — Annealed (Annealed)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -271,6 +271,9 @@
   "rohs_basis": "declared_within_limits",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

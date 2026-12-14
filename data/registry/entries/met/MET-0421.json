@@ -2,8 +2,8 @@
   "stable_id": "MET-0421",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
-    "alloy_base": "F-AB-cucr1zr-cucr2",
+    "subcategory": "F-MET-copper-alloy-high-copper",
+    "alloy_base": "F-AB-cucr1zr",
     "element_families": [
       "F-EL-copper-based"
     ]
@@ -11,9 +11,9 @@
   "legacy_id": "C_0081",
   "origin": "curated(material_db)",
   "id": "C_0081",
-  "name": "CuCr1Zr (CuCr2) — As-built",
+  "name": "CuCr1Zr — As-built",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "curated",
   "manufacturers": [
     "3D Systems",
@@ -24,8 +24,6 @@
     "DMP Flex 350",
     "M290 1kW",
     "M400",
-    "SLM 280",
-    "NXG XII 600",
     "SLM 280 PREC",
     "SLM 280 PRIM",
     "NXG XII 600 PRIM"
@@ -46,21 +44,21 @@
       "min": 145,
       "max": 190,
       "typical": 175,
-      "n": 27,
+      "n": 15,
       "confidence": "measured"
     },
     "uts": {
       "min": 205,
       "max": 265,
-      "typical": 235,
-      "n": 37,
+      "typical": 225,
+      "n": 19,
       "confidence": "measured"
     },
     "elongation": {
       "min": 36,
       "max": 60,
       "typical": 41,
-      "n": 44,
+      "n": 23,
       "confidence": "measured"
     },
     "modulus": {
@@ -74,7 +72,7 @@
       "min": 75,
       "max": 80,
       "typical": 79,
-      "n": 7,
+      "n": 4,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -235,9 +233,9 @@
     ],
     [
       8.89,
-      175,
-      225,
-      50,
+      167.5,
+      220,
+      51,
       130,
       79,
       320
@@ -258,60 +256,6 @@
       40,
       130,
       null,
-      320
-    ],
-    [
-      8.89,
-      190,
-      265,
-      41,
-      130,
-      80,
-      320
-    ],
-    [
-      8.89,
-      185,
-      235,
-      52,
-      130,
-      80,
-      320
-    ],
-    [
-      8.89,
-      180,
-      260,
-      41,
-      130,
-      79,
-      320
-    ],
-    [
-      8.89,
-      175,
-      225,
-      50,
-      130,
-      79,
-      320
-    ],
-    [
-      8.89,
-      180,
-      260,
-      41,
-      130,
-      79,
-      320
-    ],
-    [
-      8.89,
-      175,
-      225,
-      50,
-      130,
-      79,
       320
     ],
     [
@@ -370,7 +314,7 @@
     "cte": 17.6,
     "cp": 385,
     "poisson": 0.34,
-    "vendor_count": 19,
+    "vendor_count": 12,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -386,7 +330,7 @@
   "fatigue_strength": 61,
   "density": 8.89,
   "yield_strength": 175,
-  "uts": 235,
+  "uts": 225,
   "elongation": 41,
   "modulus": 130,
   "hardness": 79,
@@ -396,7 +340,6 @@
   "process": "LPBF",
   "source": "Copper.org — C18150 Copper-Chromium-Zirconium",
   "aliases": [
-    "CuCr2",
     "UNS C18150",
     "EN CW106C",
     "CuCrZr"
@@ -428,5 +371,10 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
-  "industry_note": "UNS C18150 / EN CW106C / CuCr1Zr / DIN 2.1293 — precipitation-hardened Cu alloy (Cr 0.5-1.5, Zr 0.03-0.30, Cu bal). 우수한 thermal/electrical conductivity (IACS 80%) + moderate strength. AM LPBF Tmax 480°C. Resistance welding electrode tip, EDM electrode, motor rotor bar, fusion reactor (ITER divertor cooling), NASA rocket engine combustion chamber. AM LPBF for rocket nozzle (Ti-CuCrZr brazing 대안)."
+  "industry_note": "UNS C18150 / EN CW106C / CuCr1Zr / DIN 2.1293 — precipitation-hardened Cu alloy (Cr 0.5-1.5, Zr 0.03-0.30, Cu bal). 우수한 thermal/electrical conductivity (IACS 80%) + moderate strength. AM LPBF Tmax 480°C. Resistance welding electrode tip, EDM electrode, motor rotor bar, fusion reactor (ITER divertor cooling), NASA rocket engine combustion chamber. AM LPBF for rocket nozzle (Ti-CuCrZr brazing 대안).",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

@@ -2,28 +2,53 @@
   "_note": "R173 — 4건의 표기 중복 정리. base name 통일 (정보 손실 없음, 검색 일관성 향상). build-materials.mjs 의 후처리에서 entry name override.",
   "overrides": [
     {
-      "from": "Ti6Al4V (Gr5, Gr23) — As-built",
-      "to":   "Ti-6Al-4V (AM) — As-built",
-      "reason": "R178 — 짧게. Hyphen 통일 — AISI/handbook 표기는 'Ti-6Al-4V'. AM curated 임을 명시."
+      "from": "Ti6Al4V (Gr5) — As-built",
+      "to":   "Ti-6Al-4V Grade 5 (AM) — As-built",
+      "reason": "R178 — Hyphen 통일 — AISI/handbook 표기는 'Ti-6Al-4V'. AM curated 임을 명시. NSLMDB 2026-12 동기화 — MDS 가 Ti6Al4V 를 Gr5 / Gr23 ELI 로 나눠 등급을 이름에 밝힘(가공재 'Ti-6Al-4V (Grade 5)'·'Grade 23 ELI' 와 같은 표기). 기존 ID 는 Grade 5 가 잇는다."
     },
     {
-      "from": "Ti6Al4V (Gr5, Gr23) — Annealed",
-      "to":   "Ti-6Al-4V (AM) — Annealed",
+      "from": "Ti6Al4V (Gr5) — Annealed",
+      "to":   "Ti-6Al-4V Grade 5 (AM) — Annealed",
       "reason": "동일."
     },
     {
-      "from": "Ti6Al4V (Gr5, Gr23) — HIP",
-      "to":   "Ti-6Al-4V (AM) — HIP",
+      "from": "Ti6Al4V (Gr5) — HIP",
+      "to":   "Ti-6Al-4V Grade 5 (AM) — HIP",
       "reason": "동일."
     },
     {
-      "from": "Ti6Al4V (Gr5, Gr23) — Stress-relieved",
-      "to":   "Ti-6Al-4V (AM) — Stress-relieved",
+      "from": "Ti6Al4V (Gr5) — Stress-relieved",
+      "to":   "Ti-6Al-4V Grade 5 (AM) — Stress-relieved",
       "reason": "동일."
     },
     {
-      "from": "Ti6Al4V (Gr5, Gr23) — Heat-Treated",
-      "to":   "Ti-6Al-4V (AM) — Heat-Treated",
+      "from": "Ti6Al4V (Gr5) — Heat-Treated",
+      "to":   "Ti-6Al-4V Grade 5 (AM) — Heat-Treated",
+      "reason": "동일."
+    },
+    {
+      "from": "Ti6Al4V ELI (Gr23) — As-built",
+      "to":   "Ti-6Al-4V ELI Grade 23 (AM) — As-built",
+      "reason": "NSLMDB 2026-12 동기화 — Gr23 ELI 는 MDS 에서 분리된 신규 base (새 ID)."
+    },
+    {
+      "from": "Ti6Al4V ELI (Gr23) — Annealed",
+      "to":   "Ti-6Al-4V ELI Grade 23 (AM) — Annealed",
+      "reason": "동일."
+    },
+    {
+      "from": "Ti6Al4V ELI (Gr23) — HIP",
+      "to":   "Ti-6Al-4V ELI Grade 23 (AM) — HIP",
+      "reason": "동일."
+    },
+    {
+      "from": "Ti6Al4V ELI (Gr23) — Stress-relieved",
+      "to":   "Ti-6Al-4V ELI Grade 23 (AM) — Stress-relieved",
+      "reason": "동일."
+    },
+    {
+      "from": "Ti6Al4V ELI (Gr23) — Heat-Treated",
+      "to":   "Ti-6Al-4V ELI Grade 23 (AM) — Heat-Treated",
       "reason": "동일."
     },
     {

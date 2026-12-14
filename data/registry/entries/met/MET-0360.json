@@ -2,7 +2,7 @@
   "stable_id": "MET-0360",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-aluminum-bronze-c61400",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0233",
   "name": "Aluminum Bronze C61400",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -282,5 +282,10 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

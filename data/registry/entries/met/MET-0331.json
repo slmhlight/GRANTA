@@ -2,7 +2,7 @@
   "stable_id": "MET-0331",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-cobalt-alloy",
+    "subcategory": "F-MET-cobalt-alloy-chrome",
     "alloy_base": "F-AB-cocrmo-astm-f1537",
     "element_families": [
       "F-EL-cobalt-based"
@@ -13,7 +13,7 @@
   "id": "R_0246",
   "name": "CoCrMo (ASTM F1537) — Wrought, Annealed",
   "category": "Metal",
-  "subcategory": "Cobalt Alloy",
+  "subcategory": "Cobalt Alloy - Chrome",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -335,5 +335,10 @@
     }
   ],
   "elevated_temp_src": "ASTM F75/F90 · ASM Handbook Vol.2 · Special Metals SMC · Haynes International H-3068C · Carpenter datasheets",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Cobalt Alloy"
+    }
+  }
 }

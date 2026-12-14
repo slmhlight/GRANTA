@@ -19,8 +19,7 @@
     "EOS"
   ],
   "machines": [
-    "M290-4",
-    "M290-6"
+    "M290"
   ],
   "processes": [
     "LPBF"
@@ -35,23 +34,23 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 360,
-      "max": 660,
-      "typical": 510,
+      "min": 580,
+      "max": 680,
+      "typical": 660,
       "n": 6,
       "confidence": "measured"
     },
     "uts": {
-      "min": 660,
-      "max": 800,
-      "typical": 730,
+      "min": 720,
+      "max": 810,
+      "typical": 800,
       "n": 6,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 30,
-      "max": 48,
-      "typical": 42,
+      "min": 29,
+      "max": 36,
+      "typical": 30,
       "n": 8,
       "confidence": "measured"
     },
@@ -220,36 +219,36 @@
   "points": [
     [
       8,
-      510,
-      750,
-      36.5,
+      670,
+      805,
+      29.5,
       200,
       null,
       14
     ],
     [
       8,
-      470,
-      695,
-      42,
+      590,
+      725,
+      35.5,
       200,
       null,
       14
     ],
     [
       8,
-      360,
-      700,
-      43,
+      680,
+      810,
+      29,
       200,
       null,
       14
     ],
     [
       8,
-      360,
-      660,
-      48,
+      600,
+      720,
+      35,
       200,
       null,
       14
@@ -283,7 +282,7 @@
     "cte": 16.5,
     "cp": 500,
     "poisson": 0.3,
-    "vendor_count": 2,
+    "vendor_count": 4,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
@@ -291,9 +290,9 @@
   "fracture_toughness": 250,
   "fatigue_strength": 320,
   "density": 8,
-  "yield_strength": 510,
-  "uts": 730,
-  "elongation": 42,
+  "yield_strength": 660,
+  "uts": 800,
+  "elongation": 30,
   "modulus": 200,
   "hardness": null,
   "thermal_conductivity": 14,

@@ -22,7 +22,8 @@ export const FATIGUE_RATIO = [
   [/titanium|ti-?6al-?4v|ti grade|cp ?ti/i, 0.42, 0.52, 0.60, 'MMPDS-2018 Titanium'],
   [/magnesium|\baz\d/i, 0.30, 0.35, 0.42, 'ASM Vol.2 Mg alloys'],
   [/copper|brass|bronze|c[12389]\d{4}/i, 0.28, 0.35, 0.42, 'ASM Vol.2 Cu alloys'],
-  [/refractory|tantalum|tungsten|niobium|molybdenum/i, 0.35, 0.42, 0.50, 'ASM Vol.2 Refractory'],
+  /* zirconium — Zr 계열이 'Refractory Metal' 에서 'Zirconium Alloy' 로 분리돼도 이전과 같은 계수에 떨어지도록(값 불변). */
+  [/refractory|tantalum|tungsten|niobium|molybdenum|zirconium/i, 0.35, 0.42, 0.50, 'ASM Vol.2 Refractory'],
   [/carbon steel|alloy steel|41\d{2}|43\d{2}|s45c|aisi|sae/i, 0.40, 0.50, 0.58, "Shigley's Mechanical Engineering Design"],
 ];
 

@@ -1,0 +1,350 @@
+{
+  "stable_id": "MET-1053",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-cobalt-alloy-chrome",
+    "alloy_base": "F-AB-remanium-star-cl-cocrw",
+    "element_families": [
+      "F-EL-cobalt-based"
+    ]
+  },
+  "legacy_id": "C_0148",
+  "origin": "curated(material_db)",
+  "id": "C_0148",
+  "name": "remanium star CL (CoCrW) — Stress-relieved",
+  "category": "Metal",
+  "subcategory": "Cobalt Alloy - Chrome",
+  "tier": "curated",
+  "manufacturers": [
+    "GE Additive"
+  ],
+  "machines": [
+    "M2 Series 5"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "Stress-relieved",
+  "ranges": {
+    "density": {
+      "min": 8.6,
+      "typical": 8.6,
+      "max": 8.6,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+    },
+    "yield_strength": {
+      "min": 625,
+      "max": 900,
+      "typical": 720,
+      "n": 14,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1015,
+      "max": 1330,
+      "typical": 1150,
+      "n": 14,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 9,
+      "max": 22.5,
+      "typical": 12.5,
+      "n": 20,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 230,
+      "typical": 230,
+      "max": 230,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+    },
+    "hardness": {
+      "min": 349,
+      "max": 423,
+      "typical": 359,
+      "n": 7,
+      "confidence": "measured"
+    },
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 288,
+      "max": 396,
+      "typical": 346,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.48·σy (ASM Vol.2 Co alloys)"
+    },
+    "impact_strength": null,
+    "fracture_toughness": {
+      "min": 50,
+      "max": 110,
+      "typical": 80,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASM Vol.2 Cobalt alloys"
+    }
+  },
+  "composition": {
+    "Co": "60.5",
+    "Cr": "28.0",
+    "W": "9.0",
+    "Si": "1.5",
+    "Mn": "<1",
+    "N": "<1",
+    "Nb": "<1"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys and Special-Purpose Materials",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "ASTM F75 / F1537 — Co-Cr-Mo 주조·단조 의료용 합금 규격",
+      "url": "https://www.astm.org/f0075-18.html",
+      "verified": false
+    },
+    {
+      "label": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+      "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf",
+      "verified": true
+    },
+    {
+      "label": "KIC fallback: ASM Vol.2 Cobalt alloys",
+      "url": null,
+      "verified": false
+    },
+    {
+      "label": "Fatigue fallback: σf ≈ 0.48·σy (ASM Vol.2 Co alloys)",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      8.6,
+      720,
+      1150,
+      12.5,
+      230,
+      359,
+      null
+    ]
+  ],
+  "machinability": null,
+  "weldability": null,
+  "corrosion_resistance": null,
+  "meta": {
+    "applications": "Dental: fixed and removable prosthetic restorations, appliances and metal-ceramic frameworks (DIN EN ISO 22674 type 5 / DIN EN ISO 9693). Melting range 1320-1420 °C (Colibrium CMDS).",
+    "magnetic": "-",
+    "melt_C": null,
+    "cte": 14.4,
+    "cp": null,
+    "poisson": null,
+    "vendor_count": 8,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+  },
+  "fracture_toughness": 80,
+  "fatigue_strength": 346,
+  "density": 8.6,
+  "yield_strength": 720,
+  "uts": 1150,
+  "elongation": 12.5,
+  "modulus": 230,
+  "hardness": 359,
+  "thermal_conductivity": null,
+  "impact_strength": null,
+  "manufacturer": "GE Additive",
+  "process": "LPBF",
+  "source": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+  "aliases": [],
+  "families": [
+    "Metal",
+    "Cobalt Chrome"
+  ],
+  "popularity": 1.47,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "high",
+  "_corrections": {
+    "composition": {
+      "from": {}
+    },
+    "sources": {
+      "from": [
+        {
+          "label": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+          "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf",
+          "verified": true
+        },
+        {
+          "label": "KIC fallback: ASM Vol.2 Cobalt alloys",
+          "url": null,
+          "verified": false
+        },
+        {
+          "label": "Fatigue fallback: σf ≈ 0.48·σy (ASM Vol.2 Co alloys)",
+          "url": null,
+          "verified": false
+        }
+      ]
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "modulus": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E 를 준다.",
+    "_src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf",
+    "points": {
+      "from": [
+        [
+          null,
+          732.5,
+          1192.5,
+          10.8,
+          null,
+          359,
+          null
+        ],
+        [
+          null,
+          695,
+          1122.5,
+          19.8,
+          null,
+          359,
+          null
+        ],
+        [
+          null,
+          720,
+          1175,
+          18.5,
+          null,
+          355,
+          null
+        ],
+        [
+          null,
+          695,
+          1150,
+          20,
+          null,
+          355,
+          null
+        ],
+        [
+          null,
+          865,
+          1280,
+          12,
+          null,
+          419,
+          null
+        ],
+        [
+          null,
+          825,
+          1235,
+          19.5,
+          null,
+          419,
+          null
+        ],
+        [
+          null,
+          635,
+          1055,
+          9.5,
+          null,
+          349,
+          null
+        ],
+        [
+          null,
+          625,
+          1050,
+          12.5,
+          null,
+          349,
+          null
+        ],
+        [
+          null,
+          745,
+          1210,
+          19,
+          null,
+          363,
+          null
+        ],
+        [
+          null,
+          695,
+          1115,
+          22.5,
+          null,
+          363,
+          null
+        ],
+        [
+          null,
+          900,
+          1330,
+          9,
+          null,
+          423,
+          null
+        ],
+        [
+          null,
+          820,
+          1130,
+          21.5,
+          null,
+          423,
+          null
+        ],
+        [
+          null,
+          655,
+          1070,
+          9.5,
+          null,
+          355,
+          null
+        ],
+        [
+          null,
+          630,
+          1015,
+          9,
+          null,
+          355,
+          null
+        ]
+      ]
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "family": {
     "category": "F-MET",
     "subcategory": "F-MET-stainless-steel-ph",
-    "alloy_base": "F-AB-stainless-steel-17-4ph-cr-ph",
+    "alloy_base": "F-AB-stainless-steel-17-4ph",
     "element_families": [
       "F-EL-iron-based"
     ]
@@ -11,7 +11,7 @@
   "legacy_id": "C_0078",
   "origin": "curated(material_db)",
   "id": "C_0078",
-  "name": "Stainless Steel 17-4PH (CR-PH) — As-built",
+  "name": "Stainless Steel 17-4PH — As-built",
   "category": "Metal",
   "subcategory": "Stainless Steel - PH",
   "tier": "curated",
@@ -19,18 +19,19 @@
     "3D Systems",
     "EOS",
     "GE Additive",
-    "Nikon SLM Solutions"
+    "Nikon SLM Solutions",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
+    "ProX DMP 320 [discontinued]",
     "M290",
     "M400-4",
     "M300-4",
-    "M2 cusing",
+    "M2 Series 5",
     "SLM 280",
-    "M290-4",
-    "DMP Flex 350",
-    "M2 Series 5"
+    "SLM 280 PRIM",
+    "ProX DMP 200 [discontinued]",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -275,7 +276,7 @@
     "cte": 11,
     "cp": 460,
     "poisson": 0.27,
-    "vendor_count": 19,
+    "vendor_count": 28,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
@@ -290,7 +291,7 @@
   "hardness": 303,
   "thermal_conductivity": 16,
   "impact_strength": 39,
-  "manufacturer": "3D Systems, EOS, GE Additive, Nikon SLM Solutions",
+  "manufacturer": "3D Systems, EOS, GE Additive, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
   "aliases": [
@@ -307,24 +308,6 @@
     "Stainless Steel"
   ],
   "fatigue_estimated": true,
-  "elevated_temp": [
-    {
-      "temp": 20,
-      "ys": 1100,
-      "uts": 1190
-    },
-    {
-      "temp": 300,
-      "ys": 950,
-      "uts": 1050
-    },
-    {
-      "temp": 425,
-      "ys": 880,
-      "uts": 1000
-    }
-  ],
-  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
   "electrical_conductivity": 2.5,
   "max_service_temp": 315,
   "thermal_expansion": 11,
@@ -378,46 +361,46 @@
     "yield_strength": {
       "had_range": true,
       "val_range": {
-        "min": 590,
-        "max": 1320,
-        "typical": 830,
-        "n": 28,
+        "min": 525,
+        "max": 947,
+        "typical": 780,
+        "n": 31,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 830
+      "val_scalar": 780
     },
     "uts": {
       "had_range": true,
       "val_range": {
         "min": 760,
-        "max": 1460,
-        "typical": 1096,
-        "n": 32,
+        "max": 1190,
+        "typical": 1005,
+        "n": 37,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 1096
+      "val_scalar": 1005
     },
     "elongation": {
       "had_range": true,
       "val_range": {
-        "min": 7,
+        "min": 14,
         "max": 23,
-        "typical": 16,
-        "n": 42,
+        "typical": 18,
+        "n": 48,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 16
+      "val_scalar": 18
     },
     "hardness": {
       "had_range": true,
       "val_range": {
-        "min": 288,
-        "max": 345,
+        "min": 275,
+        "max": 354,
         "typical": 301.5,
-        "n": 5,
+        "n": 9,
         "confidence": "measured"
       },
       "had_scalar": true,
@@ -429,18 +412,18 @@
       "from": [
         [
           7.8,
-          845.5,
-          1096,
-          17,
+          782.5,
+          1005,
+          18,
           197,
           301.5,
           16
         ],
         [
           7.8,
-          830,
-          1100,
-          15.5,
+          790,
+          985,
+          17,
           197,
           301.5,
           16
@@ -492,6 +475,78 @@
         ],
         [
           7.8,
+          670,
+          1115,
+          16,
+          197,
+          354,
+          16
+        ],
+        [
+          7.8,
+          700,
+          1115,
+          16,
+          197,
+          354,
+          16
+        ],
+        [
+          7.8,
+          780,
+          855,
+          22,
+          197,
+          275,
+          16
+        ],
+        [
+          7.8,
+          765,
+          805,
+          22,
+          197,
+          275,
+          16
+        ],
+        [
+          7.8,
+          855,
+          1010,
+          16,
+          197,
+          323,
+          16
+        ],
+        [
+          7.8,
+          855,
+          985,
+          15.5,
+          197,
+          323,
+          16
+        ],
+        [
+          7.8,
+          765,
+          935,
+          18,
+          197,
+          287,
+          16
+        ],
+        [
+          7.8,
+          775,
+          935,
+          18.5,
+          197,
+          287,
+          16
+        ],
+        [
+          7.8,
           785,
           880,
           20,
@@ -510,54 +565,36 @@
         ],
         [
           7.8,
-          1235,
-          1335,
-          14,
+          780,
+          1030,
+          18,
+          197,
+          329,
+          16
+        ],
+        [
+          7.8,
+          715,
+          1015,
+          17,
+          197,
+          329,
+          16
+        ],
+        [
+          7.8,
+          890,
+          860,
+          20,
           197,
           null,
           16
         ],
         [
           7.8,
-          1250,
-          1340,
-          13.5,
-          197,
-          null,
-          16
-        ],
-        [
-          7.8,
-          1310,
-          1460,
-          10,
-          197,
-          null,
-          16
-        ],
-        [
-          7.8,
-          1310,
-          1440,
-          7,
-          197,
-          null,
-          16
-        ],
-        [
-          7.8,
-          1320,
-          1460,
-          7,
-          197,
-          null,
-          16
-        ],
-        [
-          7.8,
-          1305,
-          1440,
-          7,
+          860,
+          920,
+          20,
           197,
           null,
           16
@@ -578,33 +615,6 @@
           16,
           197,
           300,
-          16
-        ],
-        [
-          7.8,
-          830,
-          1100,
-          19,
-          197,
-          null,
-          16
-        ],
-        [
-          7.8,
-          640,
-          1075,
-          15,
-          197,
-          345,
-          16
-        ],
-        [
-          7.8,
-          700,
-          1090,
-          14,
-          197,
-          345,
           16
         ]
       ]

@@ -579,7 +579,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
         { id: 'process', label: '제조 공정 제약 (다중)', type: 'multiselect', default: [], help: '체크 없음 = 제약 없음. 여러 공정 동시 허용.', options: [
           { value: 'Wrought', label: '단조·압연 (대량 강·알루미늄)' },
           { value: 'Cast', label: '주조 (복잡 형상)' },
-          { value: 'Injection-Molded', label: '사출 (폴리머)' },
+          { value: 'Injection Molding', label: '사출 (폴리머)' },
         ], group: '제조' },
         { id: 'category', label: '재료 카테고리', type: 'select', default: 'any', options: [
           { value: 'any', label: '제약 없음' },

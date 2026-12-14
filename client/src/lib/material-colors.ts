@@ -11,6 +11,8 @@ import type { Material } from './materials';
  * 런타임 classOf 는 그 key 를 CLASS_COLOR 로 조회만 한다(정규식 미실행). 순서·색 완전 불변
  * (tests/color-family 가 stamp === 분류기 오라클 게이트).
  *
+ * 금속은 빌드 분류기가 subcategory 계열(Aluminum·Copper Alloy·…·*Steel)을 먼저 본다(scripts/lib/color-classify.mjs
+ * SUBCAT_COLOR) — 아래 pattern 은 계열이 이름에만 있는 재료(Invar·Nitinol·Zamak 등)의 보조 규칙.
  * 순서 중요(빌드 분류기가 이 순서로 first-match): BRAND/구체 키워드를 일반 "alumin" 앞에.
  * Polymer/Ceramic/Composite 은 category 기반(R101: "Alumina"→"alumin" 오매칭 방지). */
 export const CLASSES: Array<{ key: string; color: string; category?: string; pattern?: string }> = [
@@ -27,7 +29,7 @@ export const CLASSES: Array<{ key: string; color: string; category?: string; pat
   { key: 'Copper', color: '#D97706', pattern: '\\bcopper\\b|bronze|brass|cuni|cucr|grcop|beryllium copper|becu|\\bcu\\b|c1\\d{4}|c2\\d{4}|c3\\d{4}|c4\\d{4}|c5\\d{4}|c6\\d{4}|c7\\d{4}|c8\\d{4}|c9\\d{4}|narloy' },
   /* R180 — Magnesium regex 매우 specific 화(\bmg\b 가 'Al-Mg-Si' 매칭하던 버그 fix). */
   { key: 'Magnesium', color: '#0D9488', pattern: '\\bmagnes|^az\\d|^we\\d|^zk\\d|^am[\\s-]?\\d|^ez33|^hk31|^elektron|^zamak|magnesium alloy|mg alloy' },
-  { key: 'Steel', color: '#3B82F6', pattern: 'steel|maraging|stainless|aisi|aheadd|superduplex|duplex|chromoly|42crmo|20mncr|\\biron\\b|sus\\d|sncm|scm\\d|s45c|sm\\d{2}c|sphc|saph|spfh|astm a\\d|api 5l|\\bsteel\\b' },
+  { key: 'Steel', color: '#3B82F6', pattern: 'steel|maraging|stainless|aisi|superduplex|duplex|chromoly|42crmo|20mncr|\\biron\\b|sus\\d|sncm|scm\\d|s45c|sm\\d{2}c|sphc|saph|spfh|astm a\\d|api 5l|\\bsteel\\b' },
   { key: 'Aluminum', color: '#F59E0B', pattern: 'alumin(?!a)|\\bal\\b|aa\\s*\\d|alsi|a356|a357|a360|a380|a413|scalmalloy|a205|a20x|a356-rs|\\bautoaa|6xxx|7xxx|2xxx|5xxx' },
 ];
 

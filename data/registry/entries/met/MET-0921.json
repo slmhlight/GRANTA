@@ -3,7 +3,7 @@
   "family": {
     "category": "F-MET",
     "subcategory": "F-MET-titanium",
-    "alloy_base": "F-AB-ti-6al-4v-am",
+    "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
     "element_families": [
       "F-EL-titanium-based"
     ]
@@ -11,47 +11,26 @@
   "legacy_id": "C_0006",
   "origin": "curated(material_db)",
   "id": "C_0006",
-  "name": "Ti-6Al-4V (AM) — As-built",
+  "name": "Ti-6Al-4V Grade 5 (AM) — As-built",
   "category": "Metal",
   "subcategory": "Titanium - α+β",
   "tier": "curated",
   "manufacturers": [
-    "3D Systems",
-    "GE Additive",
     "EOS",
-    "Nikon SLM Solutions",
-    "BLT",
+    "GE Additive",
+    "3D Systems",
     "Velo3D"
   ],
   "machines": [
-    "DMP Flex 100",
-    "DMP Flex 350",
-    "M2 cusing",
     "M290",
+    "M400",
     "M400-4",
     "M300-4",
-    "M290-3",
-    "M290-6",
-    "M400-3",
     "M4 Onyx",
-    "M290-4",
-    "M290-8",
     "M2 Series 5",
     "M Line",
-    "X Line 2000R",
-    "SLM 500 PROD",
-    "SLM 280 PREC",
-    "SLM 280 PRIM",
-    "SLM 280 PROD",
-    "SLM 500 PREC",
-    "SLM 500 PRIM",
-    "NXG XII 600 PRIM",
-    "NXG XII 600 PROD",
-    "NXG XII 600 PROD+",
-    "BLT (any)",
-    "Sapphire (500W)",
-    "M2 Series 5 (400W coarse)",
-    "M2 Series 5 (1kW)"
+    "ProX DMP 320 [discontinued]",
+    "Sapphire (500W)"
   ],
   "processes": [
     "LPBF"
@@ -66,24 +45,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 945,
+      "min": 1100,
       "max": 1225,
-      "typical": 1095,
-      "n": 90,
+      "typical": 1160,
+      "n": 18,
       "confidence": "measured"
     },
     "uts": {
-      "min": 1035,
-      "max": 1460,
-      "typical": 1230,
-      "n": 112,
+      "min": 1215,
+      "max": 1345,
+      "typical": 1290,
+      "n": 18,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 1,
-      "max": 15,
-      "typical": 8,
-      "n": 144,
+      "min": 5,
+      "max": 10.5,
+      "typical": 8.7,
+      "n": 26,
       "confidence": "measured"
     },
     "modulus": {
@@ -94,10 +73,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 330,
-      "max": 380,
-      "typical": 357,
-      "n": 20,
+      "min": 320,
+      "max": 375,
+      "typical": 355,
+      "n": 10,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -243,10 +222,11 @@
     "Al": "5.5~6.75",
     "V": "3.5~4.5",
     "O": "≤0.20",
-    "Fe": "≤0.40",
+    "Fe": "≤0.30",
     "C": "≤0.08",
     "N": "≤0.05",
-    "H": "≤0.015"
+    "H": "≤0.015",
+    "Y": "≤0.005"
   },
   "sources": [
     {
@@ -260,123 +240,33 @@
       "verified": false
     },
     {
-      "label": "Nikon SLM Ti6Al4V Gr23",
-      "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf",
+      "label": "EOS Titanium",
+      "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
       "verified": true
     },
     {
-      "label": "EOS Titanium",
-      "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
+      "label": "Farsoon TDS - Farsoon Titanium Ti6Al4V",
+      "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
       "verified": true
     }
   ],
   "points": [
     [
       4.43,
-      1095,
-      1240,
-      8.5,
+      1142.5,
+      1287.5,
+      7.5,
       114,
-      356,
+      355,
       6.7
     ],
     [
       4.43,
-      1110,
-      1250,
-      9,
+      1165,
+      1290,
+      8.9,
       114,
-      356,
-      6.7
-    ],
-    [
-      4.43,
-      1130,
-      1310,
-      8,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1070,
-      1280,
-      8,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1145,
-      1275,
-      8,
-      114,
-      353,
-      6.7
-    ],
-    [
-      4.43,
-      1140,
-      1270,
-      8.5,
-      114,
-      353,
-      6.7
-    ],
-    [
-      4.43,
-      1115,
-      1255,
-      7,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1125,
-      1275,
-      8,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1115,
-      1225,
-      8.5,
-      114,
-      365,
-      6.7
-    ],
-    [
-      4.43,
-      1160,
-      1275,
-      6,
-      114,
-      365,
-      6.7
-    ],
-    [
-      4.43,
-      945,
-      1055,
-      13,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      965,
-      1075,
-      14,
-      114,
-      null,
+      355,
       6.7
     ],
     [
@@ -385,7 +275,7 @@
       1290,
       7,
       114,
-      null,
+      320,
       6.7
     ],
     [
@@ -394,7 +284,7 @@
       1240,
       10,
       114,
-      null,
+      320,
       6.7
     ],
     [
@@ -403,7 +293,7 @@
       1270,
       8.7,
       114,
-      null,
+      340,
       6.7
     ],
     [
@@ -412,7 +302,7 @@
       1270,
       8.7,
       114,
-      null,
+      340,
       6.7
     ],
     [
@@ -421,7 +311,7 @@
       1320,
       5,
       114,
-      null,
+      375,
       6.7
     ],
     [
@@ -430,151 +320,25 @@
       1280,
       9,
       114,
-      null,
+      375,
       6.7
     ],
     [
       4.43,
-      1020,
-      1035,
-      11,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1075,
-      1140,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      990,
-      1100,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1070,
-      1150,
-      12,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      970,
-      1080,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1010,
-      1080,
-      15,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1000,
-      1100,
-      15,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1020,
       1110,
-      15,
+      1285,
+      6.9,
       114,
-      null,
+      345,
       6.7
     ],
     [
       4.43,
-      990,
-      1090,
-      15,
+      1160,
+      1300,
+      8.8,
       114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1010,
-      1090,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      990,
-      1100,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1070,
-      1150,
-      12,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      945,
-      1055,
-      13,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      965,
-      1075,
-      14,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1100,
-      1270,
-      8.7,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1100,
-      1270,
-      8.7,
-      114,
-      null,
+      345,
       6.7
     ],
     [
@@ -597,9 +361,27 @@
     ],
     [
       4.43,
+      1100,
+      1215,
+      10.5,
+      114,
+      357,
+      6.7
+    ],
+    [
+      4.43,
+      1145,
+      1260,
+      6.5,
+      114,
+      357,
+      6.7
+    ],
+    [
+      4.43,
       1180,
-      1328,
-      6.8,
+      1330,
+      7,
       114,
       370,
       6.7
@@ -615,236 +397,20 @@
     ],
     [
       4.43,
-      1085,
-      1225,
-      5.7,
-      114,
-      362,
-      6.7
-    ],
-    [
-      4.43,
-      1040,
-      1185,
-      7.9,
-      114,
-      362,
-      6.7
-    ],
-    [
-      4.43,
-      1090,
-      1180,
-      9,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1080,
-      1160,
-      9,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      1080,
-      1205,
-      7,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1095,
-      1190,
-      9,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1085,
-      1240,
+      1170,
+      1315,
       8,
       114,
-      370,
-      6.7
-    ],
-    [
-      4.43,
-      1190,
-      1295,
-      9,
-      114,
-      370,
-      6.7
-    ],
-    [
-      4.43,
-      1145,
-      1270,
-      7,
-      114,
-      365,
-      6.7
-    ],
-    [
-      4.43,
-      1180,
-      1280,
-      9,
-      114,
-      365,
-      6.7
-    ],
-    [
-      4.43,
-      1150,
-      1260,
-      8,
-      114,
-      360,
-      6.7
-    ],
-    [
-      4.43,
-      1155,
-      1245,
-      8,
-      114,
-      360,
-      6.7
-    ],
-    [
-      4.43,
-      1130,
-      1290,
-      9,
-      114,
-      375,
+      364,
       6.7
     ],
     [
       4.43,
       1200,
-      1305,
+      1325,
       9,
       114,
-      375,
-      6.7
-    ],
-    [
-      4.43,
-      1155,
-      1300,
-      6,
-      114,
-      380,
-      6.7
-    ],
-    [
-      4.43,
-      1195,
-      1295,
-      8,
-      114,
-      380,
-      6.7
-    ],
-    [
-      4.43,
-      1135,
-      1270,
-      6,
-      114,
-      375,
-      6.7
-    ],
-    [
-      4.43,
-      1165,
-      1250,
-      10,
-      114,
-      375,
-      6.7
-    ],
-    [
-      4.43,
-      1090,
-      1245,
-      8,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1095,
-      1215,
-      7,
-      114,
-      357,
-      6.7
-    ],
-    [
-      4.43,
-      1030,
-      1160,
-      4,
-      114,
-      355,
-      6.7
-    ],
-    [
-      4.43,
-      1035,
-      1145,
-      7,
-      114,
-      345,
-      6.7
-    ],
-    [
-      4.43,
-      1055,
-      1175,
-      8.5,
-      114,
-      342,
-      6.7
-    ],
-    [
-      4.43,
-      1020,
-      1155,
-      7.5,
-      114,
-      342,
-      6.7
-    ],
-    [
-      4.43,
-      975,
-      1125,
-      10,
-      114,
-      347,
-      6.7
-    ],
-    [
-      4.43,
-      1070,
-      1190,
-      8.5,
-      114,
-      347,
+      364,
       6.7
     ]
   ],
@@ -858,7 +424,7 @@
     "cte": 9,
     "cp": 560,
     "poisson": 0.34,
-    "vendor_count": 57,
+    "vendor_count": 29,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -869,19 +435,18 @@
   "fracture_toughness": 67.5,
   "fatigue_strength": 446,
   "density": 4.43,
-  "yield_strength": 1095,
-  "uts": 1230,
-  "elongation": 8,
+  "yield_strength": 1160,
+  "uts": 1290,
+  "elongation": 8.7,
   "modulus": 114,
-  "hardness": 357,
+  "hardness": 355,
   "thermal_conductivity": 6.7,
   "impact_strength": 17,
-  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D",
+  "manufacturer": "EOS, GE Additive, 3D Systems, Velo3D",
   "process": "LPBF",
   "source": "TIMET — Ti-6Al-4V Grade 5 Datasheet",
   "aliases": [
     "Gr5",
-    "Gr23",
     "UNS R56400",
     "ASTM Grade 5",
     "DIN 3.7165",
@@ -979,13 +544,13 @@
           "verified": false
         },
         {
-          "label": "Nikon SLM Ti6Al4V Gr23",
-          "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf",
+          "label": "EOS Titanium",
+          "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
           "verified": true
         },
         {
-          "label": "EOS Titanium",
-          "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
+          "label": "Farsoon TDS - Farsoon Titanium Ti6Al4V",
+          "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
           "verified": true
         }
       ]

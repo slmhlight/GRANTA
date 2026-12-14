@@ -16,10 +16,12 @@
   "subcategory": "Titanium - Pure / CP Grades",
   "tier": "curated",
   "manufacturers": [
-    "BLT"
+    "BLT",
+    "3D Systems"
   ],
   "machines": [
-    "BLT (any)"
+    "BLT (any)",
+    "ProX DMP 320 [discontinued]"
   ],
   "processes": [
     "LPBF"
@@ -191,17 +193,17 @@
       "verified": true
     },
     {
+      "label": "3D Systems LaserForm Ti Gr1 (A) MDS",
+      "url": "https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf",
+      "verified": true
+    },
+    {
       "label": "BLT",
       "url": "https://www.xa-blt.com/en/powder/cp-ti-grade1/",
       "verified": true
     },
     {
       "label": "KIC fallback: MMPDS-2018 Titanium",
-      "url": null,
-      "verified": false
-    },
-    {
-      "label": "Fatigue fallback: σf ≈ 0.52·σy (MMPDS-2018 Titanium)",
       "url": null,
       "verified": false
     }
@@ -254,10 +256,11 @@
     "cte": 8.6,
     "cp": 520,
     "poisson": 0.34,
-    "vendor_count": 1,
+    "vendor_count": 3,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true
   },
   "fracture_toughness": 70,
   "fatigue_strength": 221,
@@ -269,9 +272,9 @@
   "hardness": null,
   "thermal_conductivity": 21.9,
   "impact_strength": 22,
-  "manufacturer": "BLT",
+  "manufacturer": "BLT, 3D Systems",
   "process": "LPBF",
-  "source": "BLT",
+  "source": "3D Systems LaserForm Ti Gr1 (A) MDS",
   "aliases": [
     "UNS R50250",
     "ASTM Grade 1"
@@ -302,10 +305,15 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium",
+  "confidence_tier": "high",
   "_corrections": {
     "sources": {
       "from": [
+        {
+          "label": "3D Systems LaserForm Ti Gr1 (A) MDS",
+          "url": "https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf",
+          "verified": true
+        },
         {
           "label": "BLT",
           "url": "https://www.xa-blt.com/en/powder/cp-ti-grade1/",
@@ -313,11 +321,6 @@
         },
         {
           "label": "KIC fallback: MMPDS-2018 Titanium",
-          "url": null,
-          "verified": false
-        },
-        {
-          "label": "Fatigue fallback: σf ≈ 0.52·σy (MMPDS-2018 Titanium)",
           "url": null,
           "verified": false
         }

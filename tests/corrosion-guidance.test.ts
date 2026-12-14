@@ -203,14 +203,14 @@ describe('개별 합금 노트 (E15c — base-키 조회)', () => {
       ['OFE Copper C10100', 'OFHC Copper C10100', 'OFE Copper C10100 (oxygen-free electronic)'],
       ['C22000', 'Commercial Bronze C22000', 'C22000 (Red Brass 90Cu-10Zn, Commercial Bronze)'],
       ['C11000', 'Copper (Pure, C11000)'],
-      ['SS420', 'Stainless Steel 420'], ['15-5 PH Stainless', '15-5PH'],   // A3 스테인리스: Carpenter A-286 base 는 A286 으로 통합
+      ['SS420', 'Stainless Steel 420'], ['15-5 PH Stainless', '15-5PH', 'Stainless Steel 15-5PH'],   // NSLMDB 동기화: 17-4PH(CR-PH) 묶음에서 갈라진 LPBF 15-5PH   // A3 스테인리스: Carpenter A-286 base 는 A286 으로 통합
       ['Nickel 200', 'CP-Nickel'], ['Hastelloy C-22', 'Hastelloy C22'], ['Allvac 718Plus', 'Inconel 718Plus'],
       ['IN-100', 'Inconel 100'], ['C10200', 'OF Copper C10200'], ['OFE Copper C10100', 'OFHC Copper C10100'],
       ['C12200', 'DHP Copper C12200'], ['Copper', 'Cu'], ['C22000', 'Commercial Bronze C22000'],
       ['Bronze C95400', 'C95400 Aluminum Bronze'], ['Beryllium Copper C17200', 'C17200', 'Be-Cu'],
       ['Ti Grade 1', 'Ti CP Gr1'], ['Ti Grade 3', 'Ti CP Gr3'], ['Ti Grade 11', 'Titanium Grade 11'],
       ['Ti Grade 23', 'Ti-6Al-4V Grade 23 ELI'], ['Ti6242', 'Ti-6Al-2Sn-4Zr-2Mo'],
-      ['A205', 'A20X / A6061-RAM2'], ['A356', 'A356.0'], ['Nb-1Zr', 'Niobium-1Zr'],
+      ['A356', 'A356.0'], ['Nb-1Zr', 'Niobium-1Zr'],
       ['C-103', 'Niobium C-103'], ['AZ80', 'AZ80A'],
     ];
     const allowed = VARIANT_SETS.map((s) => new Set(s));

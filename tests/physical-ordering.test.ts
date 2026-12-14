@@ -25,6 +25,7 @@ const LEGITIMATE: Record<string, string> = {
   'AISI 1095': '동상 — 고탄소강은 구상화하지 않으면 인발 자체가 불가',
   'AA 2014': 'Aluminum Association 공인값 — O 18% < T4 20% (용체화 상태의 연성)',
   'AA 2025': '동상 — 2xxx 계 T4/용체화 조건의 공인 연신율이 O 보다 높다',
+  'AlSi7Mg': 'LPBF — Annealed(BLT 1행 160/11)와 Aged(Renishaw 231~241/12~15)는 제조사·전공정이 다른 행이다. Renishaw 의 Aged 는 자기 as-built(262~280/13~15)보다 약해 Annealed 대비 강화가 아니라 다른 출발점 — 연신 차(11 vs 12)도 산포 안',
 };
 
 /* 미해소 잔여 — **숨기지 않고 공개**(원칙: 그룹 잔존 시 정직 공개).

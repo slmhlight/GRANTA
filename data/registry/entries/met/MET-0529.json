@@ -16,13 +16,11 @@
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
   "manufacturers": [
-    "EOS",
     "Nikon SLM Solutions",
+    "EOS",
     "Velo3D"
   ],
   "machines": [
-    "M290",
-    "M400-4",
     "NXG XII 600",
     "EOS M 290",
     "EOS M 400-4",
@@ -239,10 +237,11 @@
     "cte": 12.2,
     "cp": 426,
     "poisson": 0.31,
-    "vendor_count": 15,
+    "vendor_count": 11,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_reduced": true,
     "price_verified_date": "2026-04",
     "price_verified_source": "Haynes 282",
     "_r173_note_applied": true,
@@ -263,7 +262,7 @@
   "hardness": 390,
   "thermal_conductivity": 11,
   "impact_strength": 80,
-  "manufacturer": "EOS, Nikon SLM Solutions, Velo3D",
+  "manufacturer": "Nikon SLM Solutions, EOS, Velo3D",
   "process": "LPBF",
   "source": "Haynes International — Haynes 282 Alloy",
   "aliases": [
@@ -338,50 +337,50 @@
     "yield_strength": {
       "had_range": true,
       "val_range": {
-        "min": 570,
-        "max": 729,
-        "typical": 623,
-        "n": 13,
+        "min": 700,
+        "max": 940,
+        "typical": 920,
+        "n": 5,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 623
+      "val_scalar": 920
     },
     "uts": {
       "had_range": true,
       "val_range": {
-        "min": 805,
-        "max": 1204,
-        "typical": 916,
-        "n": 13,
+        "min": 1065,
+        "max": 1205.5,
+        "typical": 1125,
+        "n": 5,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 916
+      "val_scalar": 1125
     },
     "elongation": {
       "had_range": true,
       "val_range": {
-        "min": 25.6,
-        "max": 49,
-        "typical": 35.4,
-        "n": 18,
+        "min": 19,
+        "max": 31,
+        "typical": 31,
+        "n": 6,
         "confidence": "measured"
       },
       "had_scalar": true,
-      "val_scalar": 35.4
+      "val_scalar": 31
     },
     "hardness": {
       "had_range": true,
       "val_range": {
-        "min": 280,
-        "max": 280,
-        "typical": 280,
+        "min": 390,
+        "max": 390,
+        "typical": 390,
         "n": 1,
         "confidence": "handbook"
       },
       "had_scalar": true,
-      "val_scalar": 280
+      "val_scalar": 390
     },
     "_basis": "entry 의 11 points 중 7 행이 as-built(729/1010/33.9 · 623/916/36.3 = EOS 'As manufactured') 라 typical 이 623/916/35 = as-built 값이었다 — 실제 열처리 행(724/1204/26.5 · 699/1162/25.6)은 소수라 묻혔다. EOS Heat Treatment Option 1(재결정 용체화 1250°C + 1010°C/2h + 788°C/8h) 40/80 µm H·V 4 행 평균으로 교정. 경도는 EOS 미기재 → Nikon SLM MDS 열처리(용체화+시효) HV10 390.",
     "_src": "EOS NickelAlloy HAYNES 282 MDS p.8~9 — Heat treated (Option 1): H 726/1207/26.6 · V 695/1166/27.1 · H 724/1204/26.5 · V 699/1162/25.6 · Nikon SLM Haynes 282 MDS 2025-05.1 (mds5147.pdf) — Heat-treated (Solution annealing + Aging) Vertical 940/1125/31, Vickers HV10 390",
@@ -389,101 +388,29 @@
       "from": [
         [
           8.27,
-          724,
-          1010,
-          33.9,
+          727,
+          1205.5,
+          25,
           215,
           null,
           11
         ],
         [
           8.27,
-          623,
-          916,
-          36.3,
+          700,
+          1164,
+          26.4,
           215,
           null,
           11
         ],
         [
           8.27,
-          729,
-          1010,
-          33.9,
+          940,
+          1125,
+          31,
           215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          623,
-          915,
-          36.3,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          724,
-          1204,
-          26.5,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          699,
-          1162,
-          25.6,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          729,
-          1010,
-          33.9,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          623,
-          916,
-          36.3,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          678,
-          972,
-          35.4,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          585,
-          910,
-          39.7,
-          215,
-          null,
-          11
-        ],
-        [
-          8.27,
-          585,
-          855,
-          49,
-          215,
-          280,
+          390,
           11
         ]
       ]

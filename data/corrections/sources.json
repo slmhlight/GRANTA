@@ -73,7 +73,42 @@
     "verified": true
    }
   ],
-  "Copper Alloy": [
+  "Copper Alloy - Pure": [
+   {
+    "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
+  "Copper Alloy - High-Copper": [
+   {
+    "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
+  "Copper Alloy - Bronze": [
+   {
+    "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
+  "Copper Alloy - Cu-Ni": [
+   {
+    "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
+  "Copper Alloy - Cu-Ni-Zn": [
+   {
+    "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
+  "Copper Alloy - Other (non-UNS)": [
    {
     "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
     "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",

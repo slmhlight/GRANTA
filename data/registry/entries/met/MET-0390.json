@@ -2,7 +2,7 @@
   "stable_id": "MET-0390",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-brass",
     "alloy_base": "F-AB-c22000-red-brass-90cu-10zn-commercial-bronze",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0286_0",
   "name": "C22000 (Red Brass 90Cu-10Zn, Commercial Bronze) — Annealed (Annealed)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Brass",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -194,6 +194,9 @@
   "rohs_basis": "declared_within_limits",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "Red Brass 90Cu-10Zn",

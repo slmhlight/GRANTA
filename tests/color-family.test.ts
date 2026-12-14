@@ -43,6 +43,20 @@ describe('R226p Phase 5b — family-color Material-ID 전환 (behavior identical
     expect(keyOf(all.find((m) => m.category === 'Composite'))).toBe('Composite');
   });
 
+  it('금속 색은 subcategory 계열을 따른다 — 이름 키워드가 남의 계열을 끌어오지 않는다', () => {
+    const fam: Array<[RegExp, string]> = [
+      [/^Aluminum\b/, 'Aluminum'], [/^Copper Alloy\b/, 'Copper'], [/^Nickel Superalloy\b/, 'Nickel'],
+      [/^Titanium\b/, 'Titanium'], [/^Cobalt Alloy\b/, 'Cobalt'], [/^Refractory Metal\b/, 'Refractory'],
+    ];
+    const bad: string[] = [];
+    for (const m of all) {
+      if (m.category !== 'Metal') continue;
+      const hit = fam.find(([re]) => re.test((m as any).subcategory || ''));
+      if (hit && (m.profiles?.colorFamily || 'Other') !== hit[1]) bad.push(`${m.name} [${(m as any).subcategory}] → ${m.profiles?.colorFamily}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('런타임 classOf 에 name-regex 미실행 (스탬프 조회만)', () => {
     const src = fs.readFileSync(path.join(ROOT, 'client', 'src', 'lib', 'material-colors.ts'), 'utf8');
     const s = src.indexOf('export function classOf');

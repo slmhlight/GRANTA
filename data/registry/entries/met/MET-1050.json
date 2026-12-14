@@ -1,0 +1,339 @@
+{
+  "stable_id": "MET-1050",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
+    "alloy_base": "F-AB-alsi7mg",
+    "element_families": [
+      "F-EL-aluminum-based"
+    ]
+  },
+  "legacy_id": "C_0106",
+  "origin": "curated(material_db)",
+  "id": "C_0106",
+  "name": "AlSi7Mg — HIP",
+  "category": "Metal",
+  "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
+  "tier": "curated",
+  "manufacturers": [
+    "3D Systems",
+    "GE Additive",
+    "EOS",
+    "Nikon SLM Solutions",
+    "BLT",
+    "Velo3D",
+    "Renishaw"
+  ],
+  "machines": [
+    "ProX DMP 320 [discontinued]",
+    "M2 Series 5",
+    "M290",
+    "M400",
+    "SLM 280",
+    "NXG XII 600",
+    "M Line",
+    "BLT (any)",
+    "Sapphire (1kW)",
+    "RenAM 500 series"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "HIP",
+  "ranges": {
+    "density": {
+      "min": 2.68,
+      "max": 2.68,
+      "typical": 2.68,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 262,
+      "max": 262,
+      "typical": 262,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "uts": {
+      "min": 329,
+      "max": 329,
+      "typical": 329,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "elongation": {
+      "min": 12.8,
+      "max": 12.8,
+      "typical": 12.8,
+      "n": 2,
+      "confidence": "handbook"
+    },
+    "modulus": {
+      "min": 73,
+      "max": 73,
+      "typical": 73,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": null,
+    "thermal_conductivity": {
+      "min": 145,
+      "max": 145,
+      "typical": 145,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 80,
+      "max": 120,
+      "typical": 100,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:alsi7mg"
+    },
+    "impact_strength": {
+      "min": 4,
+      "max": 8,
+      "typical": 6,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:alsi7mg"
+    },
+    "fracture_toughness": {
+      "min": 19,
+      "max": 19,
+      "typical": 19,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 40,
+      "max": 40,
+      "typical": 40,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "max_service_temp": {
+      "min": 175,
+      "max": 175,
+      "typical": 175,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "thermal_expansion": {
+      "min": 21.5,
+      "max": 21.5,
+      "typical": 21.5,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "poisson_ratio": {
+      "min": 0.33,
+      "max": 0.33,
+      "typical": 0.33,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "specific_heat": {
+      "min": 920,
+      "max": 920,
+      "typical": 920,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "melting_point": {
+      "min": 615,
+      "max": 615,
+      "typical": 615,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "price_per_kg": {
+      "min": 9,
+      "max": 9,
+      "typical": 9,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "price_per_cm3": {
+      "min": 0.0241,
+      "max": 0.0241,
+      "typical": 0.0241,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:alsi7mg"
+    },
+    "delivered_price_per_kg": {
+      "min": 36,
+      "max": 36,
+      "typical": 36,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 9 × condition 1.6 × form 2.5 × grade 1 = 36 USD/kg"
+    }
+  },
+  "composition": {
+    "Al": "balance",
+    "Si": "6.5~7.5",
+    "Mg": "0.45~0.70"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "ASTM B26/B108 — 알루미늄 사형·금형 주조 규격 (3xx/4xx 주조 조성군)",
+      "url": "https://www.astm.org/b0026_b0026m-18.html",
+      "verified": false
+    },
+    {
+      "label": "MatWeb — Aluminum A356 / AlSi7Mg cast",
+      "url": "https://www.matweb.com/search/QuickText.aspx?SearchText=A356+aluminum",
+      "verified": false
+    },
+    {
+      "label": "Nikon SLM Solutions F357 MDS 2024-06.1",
+      "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5125.pdf",
+      "verified": true
+    },
+    {
+      "label": "GE Additive M2 Series 5 AlSi7Mg CMDS",
+      "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_AlSi7Mg_400W_CMDS_20241113_RevG.pdf",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      2.68,
+      262,
+      329,
+      12.8,
+      73,
+      null,
+      145
+    ]
+  ],
+  "machinability": "Good",
+  "weldability": "Good",
+  "corrosion_resistance": "Good",
+  "meta": {
+    "applications": "Lightweight casting-replacement parts",
+    "magnetic": "non-magnetic",
+    "melt_C": 590,
+    "cte": 22,
+    "cp": 900,
+    "poisson": 0.33,
+    "vendor_count": 27,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true,
+    "_r173_note_applied": true
+  },
+  "fracture_toughness": 19,
+  "fatigue_strength": 100,
+  "density": 2.68,
+  "yield_strength": 262,
+  "uts": 329,
+  "elongation": 12.8,
+  "modulus": 73,
+  "hardness": null,
+  "thermal_conductivity": 145,
+  "impact_strength": 6,
+  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
+  "process": "LPBF",
+  "source": "MatWeb — Aluminum A356 / AlSi7Mg cast",
+  "aliases": [
+    "EN AC-42000",
+    "AlSi7Mg",
+    "A356 (cast equiv.)"
+  ],
+  "families": [
+    "Metal",
+    "Aluminum",
+    "Aluminum-based"
+  ],
+  "fatigue_estimated": false,
+  "elevated_temp": [
+    {
+      "temp": 20,
+      "ys": 250,
+      "uts": 320
+    },
+    {
+      "temp": 150,
+      "ys": 200,
+      "uts": 260
+    },
+    {
+      "temp": 200,
+      "ys": 140,
+      "uts": 190
+    }
+  ],
+  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
+  "electrical_conductivity": 40,
+  "max_service_temp": 175,
+  "thermal_expansion": 21.5,
+  "poisson_ratio": 0.33,
+  "specific_heat": 920,
+  "melting_point": 615,
+  "price_per_kg": 9,
+  "price_per_cm3": 0.0241,
+  "popularity": 3.5,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.65,
+  "price_condition_factor": 1.6,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 36,
+  "total_cost_estimate": 100.8,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "MatWeb — Aluminum A356 / AlSi7Mg cast",
+          "url": "https://www.matweb.com/search/QuickText.aspx?SearchText=A356+aluminum",
+          "verified": false
+        },
+        {
+          "label": "Nikon SLM Solutions F357 MDS 2024-06.1",
+          "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5125.pdf",
+          "verified": true
+        },
+        {
+          "label": "GE Additive M2 Series 5 AlSi7Mg CMDS",
+          "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_AlSi7Mg_400W_CMDS_20241113_RevG.pdf",
+          "verified": true
+        }
+      ]
+    }
+  }
+}

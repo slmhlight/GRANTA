@@ -1,0 +1,440 @@
+{
+  "stable_id": "MET-1074",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-stainless-steel-ph",
+    "alloy_base": "F-AB-stainless-steel-15-5ph",
+    "element_families": [
+      "F-EL-iron-based"
+    ]
+  },
+  "legacy_id": "C_0135",
+  "origin": "curated(material_db)",
+  "id": "C_0135",
+  "name": "Stainless Steel 15-5PH — H900",
+  "category": "Metal",
+  "subcategory": "Stainless Steel - PH",
+  "tier": "curated",
+  "manufacturers": [
+    "EOS"
+  ],
+  "machines": [
+    "M290",
+    "M400-4"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "H900",
+  "ranges": {
+    "density": {
+      "min": 7.8,
+      "typical": 7.8,
+      "max": 7.8,
+      "confidence": "handbook",
+      "provenance": "교정: EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
+    },
+    "yield_strength": {
+      "min": 1290,
+      "max": 1330,
+      "typical": 1310,
+      "n": 10,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1430,
+      "max": 1460,
+      "typical": 1450,
+      "n": 10,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 7,
+      "max": 10,
+      "typical": 8,
+      "n": 14,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 198,
+      "typical": 198,
+      "max": 198,
+      "confidence": "handbook",
+      "provenance": "교정: EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
+    },
+    "hardness": null,
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 480,
+      "max": 600,
+      "typical": 540,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:155ph"
+    },
+    "impact_strength": {
+      "min": 25,
+      "max": 55,
+      "typical": 40,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:155ph"
+    },
+    "fracture_toughness": {
+      "min": 80,
+      "max": 80,
+      "typical": 80,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 2.5,
+      "max": 2.5,
+      "typical": 2.5,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "max_service_temp": {
+      "min": 315,
+      "max": 315,
+      "typical": 315,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "thermal_expansion": {
+      "min": 10.8,
+      "max": 10.8,
+      "typical": 10.8,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "poisson_ratio": {
+      "min": 0.27,
+      "max": 0.27,
+      "typical": 0.27,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "specific_heat": {
+      "min": 460,
+      "max": 460,
+      "typical": 460,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "melting_point": {
+      "min": 1404,
+      "max": 1404,
+      "typical": 1404,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "price_per_kg": {
+      "min": 7,
+      "max": 7,
+      "typical": 7,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:155ph"
+    },
+    "delivered_price_per_kg": {
+      "min": 21.88,
+      "max": 21.88,
+      "typical": 21.88,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 7 × condition 1.25 × form 2.5 × grade 1 = 21.88 USD/kg"
+    }
+  },
+  "composition": {
+    "Fe": "balance",
+    "Cr": "14~15.5",
+    "Ni": "3.5~5.5",
+    "Cu": "2.5~4.5",
+    "Mn": "≤1",
+    "Si": "≤1",
+    "C": "≤0.07",
+    "Mo": "≤0.5",
+    "Nb": "0.15~0.45"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.1 — Properties & Selection: Irons, Steels, High-Performance Alloys",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High",
+      "verified": true
+    },
+    {
+      "label": "ASTM A564/A564M — 석출경화 스테인리스 봉·형강 규격",
+      "url": "https://www.astm.org/a0564_a0564m-19a.html",
+      "verified": false
+    },
+    {
+      "label": "Carpenter Technology — 15Cr-5Ni (UNS S15500, 15-5 PH 상당) datasheet",
+      "url": "https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf",
+      "verified": true
+    },
+    {
+      "label": "EOS MDS summary — stainlesssteel ph1",
+      "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-ph1",
+      "verified": true
+    },
+    {
+      "label": "EOS",
+      "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-ph1-eos-m-290-40-80um",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      7.8,
+      1310,
+      1450,
+      8,
+      198,
+      null,
+      null
+    ]
+  ],
+  "machinability": "Fair",
+  "weldability": "Good",
+  "corrosion_resistance": "Good",
+  "meta": {
+    "applications": "Engineering parts needing high hardness, strength and corrosion resistance: functional prototypes, small series, individualised products and spare parts; parts needing sterilisability (EOS MDS). Peak hardness 45 HRC after H900. CTE (ASTM E228, EOS PDS): 10.6 at 25-100 °C, 11.1 at 25-200 °C, 11.4 at 25-300 °C, 11.7 at 25-400 °C (10^-6/K).",
+    "magnetic": "-",
+    "melt_C": null,
+    "cte": 10.6,
+    "cp": null,
+    "poisson": null,
+    "vendor_count": 4,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "specs": [
+      {
+        "id": "UNS S15500",
+        "org": "UNS"
+      }
+    ]
+  },
+  "fracture_toughness": 80,
+  "fatigue_strength": 540,
+  "density": 7.8,
+  "yield_strength": 1310,
+  "uts": 1450,
+  "elongation": 8,
+  "modulus": 198,
+  "hardness": null,
+  "thermal_conductivity": null,
+  "impact_strength": 40,
+  "manufacturer": "EOS",
+  "process": "LPBF",
+  "source": "Carpenter Technology — 15Cr-5Ni (UNS S15500, 15-5 PH 상당) datasheet",
+  "aliases": [
+    "UNS S15500",
+    "EN 1.4545",
+    "XM-12"
+  ],
+  "families": [
+    "Metal",
+    "PH Stainless",
+    "Iron-based",
+    "Stainless Steel"
+  ],
+  "fatigue_estimated": false,
+  "elevated_temp": [
+    {
+      "temp": 20,
+      "ys": 1170,
+      "uts": 1310,
+      "E": 196
+    },
+    {
+      "temp": 300,
+      "ys": 1010,
+      "uts": 1170,
+      "E": 180
+    },
+    {
+      "temp": 425,
+      "ys": 940,
+      "uts": 1080,
+      "E": null
+    },
+    {
+      "temp": 540,
+      "ys": 760,
+      "uts": 900,
+      "E": null
+    }
+  ],
+  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
+  "electrical_conductivity": 2.5,
+  "max_service_temp": 315,
+  "thermal_expansion": 10.8,
+  "poisson_ratio": 0.27,
+  "specific_heat": 460,
+  "melting_point": 1404,
+  "price_per_kg": 7,
+  "popularity": 3.5,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.35,
+  "price_condition_factor": 1.25,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 21.88,
+  "total_cost_estimate": 61.25,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "svhc_concerns": [
+    "Ni 5.5% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
+  ],
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Carpenter Technology — 15Cr-5Ni (UNS S15500, 15-5 PH 상당) datasheet",
+          "url": "https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf",
+          "verified": true
+        },
+        {
+          "label": "EOS MDS summary — stainlesssteel ph1",
+          "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-ph1",
+          "verified": true
+        },
+        {
+          "label": "EOS",
+          "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-ph1-eos-m-290-40-80um",
+          "verified": true
+        }
+      ]
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "modulus": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "LPBF 15-5PH(EOS PH1) — 분말 조성이 UNS S15500 에 부합(EOS MDS)하므로 같은 합금 H900 의 물리 상수를 쓴다: ρ 7800 kg/m³ · E 28.7×10³ ksi(198 GPa, 72°F 종방향).",
+    "_src": "EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf",
+    "points": {
+      "from": [
+        [
+          null,
+          1315,
+          1455,
+          9,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1305,
+          1440,
+          7.5,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1310,
+          1460,
+          10,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1310,
+          1440,
+          7,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1300,
+          1450,
+          10,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1305,
+          1440,
+          8,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1320,
+          1460,
+          7,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1305,
+          1440,
+          7,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1330,
+          1450,
+          8,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          1290,
+          1430,
+          8,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  }
+}

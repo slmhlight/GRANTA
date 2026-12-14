@@ -2,7 +2,7 @@
   "stable_id": "MET-0431",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-cu-ni",
     "alloy_base": "F-AB-cupronickel-70-30-c71500",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0102",
   "name": "Cupronickel 70/30 (C71500)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Cu-Ni",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -293,5 +293,10 @@
   "svhc_concerns": [
     "Ni 33% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

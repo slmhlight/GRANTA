@@ -185,11 +185,13 @@
     }
   },
   "composition": {
-    "C": "0.5",
-    "Fe": "85.5",
-    "Cr": "12",
-    "Mo": "1",
-    "V": "1"
+    "Fe": "balance",
+    "C": "1.50",
+    "Mn": "0.50",
+    "Si": "0.30",
+    "Cr": "12.00",
+    "Mo": "0.80",
+    "V": "0.90"
   },
   "sources": [
     {
@@ -275,6 +277,15 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium-low",
   "_corrections": {
+    "composition": {
+      "from": {
+        "C": "0.5",
+        "Fe": "85.5",
+        "Cr": "12",
+        "Mo": "1",
+        "V": "1"
+      }
+    },
     "sources": {
       "from": [
         {

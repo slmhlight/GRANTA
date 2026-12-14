@@ -2,7 +2,7 @@
   "stable_id": "MET-0351",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-cobalt-alloy-chromium",
+    "subcategory": "F-MET-cobalt-alloy-chrome",
     "alloy_base": "F-AB-haynes-188",
     "element_families": [
       "F-EL-cobalt-based"
@@ -13,7 +13,7 @@
   "id": "R_0131",
   "name": "Haynes 188",
   "category": "Metal",
-  "subcategory": "Cobalt Alloy - Chromium",
+  "subcategory": "Cobalt Alloy - Chrome",
   "tier": "reference",
   "manufacturers": [
     "Haynes International"
@@ -275,7 +275,7 @@
   ],
   "families": [
     "Metal",
-    "Cobalt Alloy - Chromium",
+    "Cobalt Alloy - Chrome",
     "Cobalt-based"
   ],
   "fatigue_estimated": false,

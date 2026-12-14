@@ -2,7 +2,7 @@
   "stable_id": "MET-0416",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-copper-cr-zr-alloy-c18100-cucr1zr-h-c-copper",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0058_0",
   "name": "Copper-Cr-Zr alloy C18100 (CuCr1Zr, h.c. copper) — wp — Solution heat-treated + precipitation hardened",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -278,6 +278,9 @@
     "industry_note": {
       "from": null,
       "had": true
+    },
+    "subcategory": {
+      "from": "Copper Alloy"
     },
     "sources": {
       "from": [

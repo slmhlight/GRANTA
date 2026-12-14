@@ -266,13 +266,19 @@
     "precipitation hardening",
     "age hardening",
     "시효경화",
-    "precipitation-hardened"
+    "precipitation-hardened",
+    "GP 존",
+    "GP zone",
+    "Guinier-Preston",
+    "GP 영역"
    ],
    "autolink": [
     "석출경화",
     "석출 경화",
     "precipitation hardening",
-    "시효경화"
+    "시효경화",
+    "GP zone",
+    "Guinier-Preston"
    ],
    "short": "과포화 고용체를 시효처리하여 미세한 2차상 석출물을 균일 분산시켜 전위 이동을 막아 강도를 높이는 기구. 17-4 PH·Inconel 718·2024 Al 등의 강화 원리.",
    "sources": [
@@ -335,7 +341,8 @@
    "related": [
     "cold-work",
     "recrystallization",
-    "annealing"
+    "annealing",
+    "dislocation"
    ]
   },
   "grain-refinement": {
@@ -774,11 +781,17 @@
     "피로",
     "fatigue",
     "initiation",
-    "propagation"
+    "propagation",
+    "Goodman",
+    "Goodman 선도",
+    "굿맨 선도",
+    "평균응력 보정"
    ],
    "autolink": [
     "피로",
-    "fatigue"
+    "fatigue",
+    "Goodman 선도",
+    "굿맨 선도"
    ],
    "short": "항복강도보다 낮은 응력이라도 반복적으로 작용하면 균열이 생겨 성장하다 파괴되는 현상. 실제 기계 파손의 큰 비중을 차지한다.",
    "sources": [
@@ -788,7 +801,8 @@
    "related": [
     "fatigue-limit",
     "fracture-toughness",
-    "residual-stress"
+    "residual-stress",
+    "low-cycle-fatigue"
    ]
   },
   "creep": {
@@ -799,11 +813,17 @@
     "creep",
     "single-crystal",
     "단결정",
-    "cold flow"
+    "cold flow",
+    "Larson-Miller",
+    "Larson–Miller",
+    "LMP",
+    "라슨-밀러"
    ],
    "autolink": [
     "크리프",
-    "creep"
+    "creep",
+    "Larson-Miller",
+    "Larson–Miller"
    ],
    "short": "융점의 약 0.4배 이상 고온에서 일정 응력 하에 시간이 지남에 따라 서서히 변형이 누적되는 현상. 터빈·보일러 부품 수명을 지배한다.",
    "sources": [
@@ -812,7 +832,8 @@
    ],
    "related": [
     "dispersion-strengthening",
-    "grain-refinement"
+    "grain-refinement",
+    "deformation-mechanism-map"
    ]
   },
   "fracture-toughness": {
@@ -1553,7 +1574,8 @@
     "hip",
     "casting",
     "sintering",
-    "fatigue"
+    "fatigue",
+    "energy-density"
    ]
   },
   "phase-transformation": {
@@ -2241,7 +2263,8 @@
     "solid-solution",
     "galvanic",
     "drawing",
-    "solid-solution-strengthening"
+    "solid-solution-strengthening",
+    "uns-numbering"
    ]
   },
   "titanium-alloy": {
@@ -3500,7 +3523,579 @@
    "related": [
     "casting",
     "grain-refinement",
-    "wrought"
+    "wrought",
+    "solidification-g-r"
+   ]
+  },
+  "uns-numbering": {
+   "display": "UNS 번호 체계 (Unified Numbering System)",
+   "category": "alloy-family",
+   "surface_forms": [
+    "UNS 번호",
+    "UNS 번호 체계",
+    "UNS",
+    "Unified Numbering System",
+    "CDA 번호",
+    "구리 합금 번호"
+   ],
+   "autolink": [
+    "UNS 번호",
+    "UNS 번호 체계",
+    "Unified Numbering System"
+   ],
+   "short": "금속·합금에 영문자 1자 + 숫자 5자리를 붙이는 북미 통합 식별 번호(ASTM E527·SAE J1086). 영문자가 계열(A 알루미늄·C 구리·G 탄소·합금강·N 니켈·R 반응성·내화금속·S 스테인리스 등)을, 숫자가 기존 규격 번호(AISI·AA·CDA 등)를 이어받아 같은 합금을 규격이 달라도 하나로 찾게 한다.",
+   "sources": [
+    "ASTM E527 — Numbering Metals and Alloys in the Unified Numbering System (UNS)",
+    "SAE J1086 — Numbering Metals and Alloys (UNS)",
+    "CDA — Standard Designations for Wrought and Cast Copper and Copper Alloys"
+   ],
+   "related": [
+    "copper-alloy"
+   ]
+  },
+  "dislocation": {
+   "display": "전위 (Dislocation)",
+   "category": "microstructure",
+   "surface_forms": [
+    "전위",
+    "dislocation",
+    "칼날전위",
+    "나선전위",
+    "edge dislocation",
+    "screw dislocation",
+    "전위 밀도",
+    "전위선",
+    "버거스 벡터",
+    "Burgers vector",
+    "슬립계",
+    "slip system"
+   ],
+   "autolink": [
+    "dislocation",
+    "칼날전위",
+    "나선전위",
+    "edge dislocation",
+    "screw dislocation",
+    "전위 밀도",
+    "전위선",
+    "버거스 벡터",
+    "Burgers vector",
+    "슬립계",
+    "slip system"
+   ],
+   "short": "결정 속 원자 배열이 한 줄을 따라 어긋난 선결함. 금속이 이론 전단강도보다 수백~수천 배 낮은 응력에서 소성변형하는 이유이며, 고용·석출·가공·결정립 미세화 같은 강화 기구는 모두 전위의 움직임을 막는 방법이다.",
+   "sources": [
+    "Hull & Bacon, Introduction to Dislocations",
+    "Callister, Materials Science & Engineering",
+    "Dieter, Mechanical Metallurgy"
+   ],
+   "related": [
+    "work-hardening",
+    "precipitation-hardening",
+    "grain-refinement",
+    "solid-solution-strengthening",
+    "crystal-structure"
+   ]
+  },
+  "crystal-structure": {
+   "display": "결정구조 (FCC · BCC · HCP)",
+   "category": "microstructure",
+   "surface_forms": [
+    "결정구조",
+    "결정 구조",
+    "crystal structure",
+    "FCC",
+    "BCC",
+    "HCP",
+    "면심입방",
+    "체심입방",
+    "조밀육방",
+    "단위격자",
+    "unit cell",
+    "동소변태",
+    "allotropic transformation"
+   ],
+   "autolink": [
+    "결정구조",
+    "결정 구조",
+    "crystal structure",
+    "면심입방",
+    "체심입방",
+    "조밀육방",
+    "동소변태"
+   ],
+   "short": "금속 원자가 쌓이는 규칙. 구조용 금속은 대부분 FCC(Al·Cu·Ni·오스테나이트), BCC(페라이트·Cr·Mo·W), HCP(α-Ti·Mg·Zn) 가운데 하나이며, 슬립계 수가 달라 연성·저온 인성·성형성의 큰 차이가 여기서 나온다.",
+   "sources": [
+    "Callister, Materials Science & Engineering",
+    "Reed-Hill, Physical Metallurgy Principles"
+   ],
+   "related": [
+    "austenite",
+    "ferrite",
+    "dislocation",
+    "phase-transformation"
+   ]
+  },
+  "cct-diagram": {
+   "display": "TTT · CCT 선도 (변태 선도)",
+   "category": "phase",
+   "surface_forms": [
+    "CCT 선도",
+    "CCT 곡선",
+    "CCT 다이어그램",
+    "CCT",
+    "연속냉각변태",
+    "continuous cooling transformation",
+    "TTT",
+    "TTT 선도",
+    "TTT 곡선",
+    "TTT 다이어그램",
+    "항온변태",
+    "isothermal transformation",
+    "임계냉각속도",
+    "critical cooling rate"
+   ],
+   "autolink": [
+    "CCT 선도",
+    "CCT 곡선",
+    "CCT 다이어그램",
+    "연속냉각변태",
+    "continuous cooling transformation",
+    "TTT 선도",
+    "TTT 곡선",
+    "TTT 다이어그램",
+    "항온변태",
+    "isothermal transformation",
+    "임계냉각속도",
+    "critical cooling rate"
+   ],
+   "short": "강을 식힐 때 어느 온도·시간에 어떤 조직(페라이트·펄라이트·베이나이트·마르텐사이트)으로 변태하는지 그린 지도. TTT는 한 온도에 유지(항온)하는 조건, CCT는 실제처럼 계속 식히는 조건이며, 담금질성과 두께별 조직을 예측하는 기준이다.",
+   "sources": [
+    "ASM Handbook Vol.4 (Heat Treating)",
+    "Krauss, Steels: Processing, Structure, and Performance",
+    "ASM, Atlas of Time-Temperature Diagrams for Irons and Steels"
+   ],
+   "related": [
+    "martensite",
+    "bainite",
+    "pearlite",
+    "quenching",
+    "hardenability",
+    "austempering"
+   ]
+  },
+  "true-stress-strain": {
+   "display": "진응력 · 진변형률 (True Stress–Strain)",
+   "category": "mechanical",
+   "surface_forms": [
+    "진응력",
+    "진변형률",
+    "true stress",
+    "true strain",
+    "공칭응력",
+    "공칭변형률",
+    "engineering stress",
+    "engineering strain",
+    "가공경화지수",
+    "n값",
+    "n-value",
+    "strain hardening exponent",
+    "Hollomon",
+    "네킹",
+    "necking",
+    "Considère"
+   ],
+   "autolink": [
+    "진응력",
+    "진변형률",
+    "true stress",
+    "true strain",
+    "가공경화지수",
+    "strain hardening exponent",
+    "네킹",
+    "necking"
+   ],
+   "short": "시험 중 실제로 줄어드는 단면적과 실제 길이를 기준으로 잰 응력·변형률. 초기 치수 기준인 공칭값은 네킹 뒤 응력이 떨어지는 것처럼 보이지만, 진응력은 파단까지 계속 오른다. 성형·충돌 해석과 가공경화지수 n의 기준이다.",
+   "sources": [
+    "Dieter, Mechanical Metallurgy",
+    "Callister, Materials Science & Engineering",
+    "ASTM E646 (Tensile Strain-Hardening Exponents)"
+   ],
+   "related": [
+    "work-hardening",
+    "tensile-stress",
+    "dislocation"
+   ]
+  },
+  "bauschinger-effect": {
+   "display": "바우싱거 효과 (Bauschinger Effect)",
+   "category": "mechanical",
+   "surface_forms": [
+    "바우싱거 효과",
+    "바우싱거",
+    "Bauschinger effect",
+    "Bauschinger",
+    "역항복",
+    "이동경화",
+    "kinematic hardening",
+    "back stress"
+   ],
+   "autolink": [
+    "바우싱거 효과",
+    "바우싱거",
+    "Bauschinger effect",
+    "Bauschinger",
+    "이동경화",
+    "kinematic hardening"
+   ],
+   "short": "한 방향으로 소성변형시킨 금속을 반대 방향으로 하중하면 처음 항복강도보다 낮은 응력에서 항복하는 현상. 장애물 앞에 쌓인 전위가 만드는 내부(back) 응력 때문이며, 냉간 확관 배관·스프링백·autofrettage·저주기 피로 해석에서 무시하면 안 된다.",
+   "sources": [
+    "Dieter, Mechanical Metallurgy",
+    "Lemaitre & Chaboche, Mechanics of Solid Materials",
+    "ASME BPVC Sec. VIII Div.3 (autofrettage)"
+   ],
+   "related": [
+    "work-hardening",
+    "residual-stress",
+    "low-cycle-fatigue",
+    "dislocation"
+   ]
+  },
+  "low-cycle-fatigue": {
+   "display": "저주기 피로 (LCF · 변형률–수명)",
+   "category": "mechanical",
+   "surface_forms": [
+    "저주기 피로",
+    "저주기피로",
+    "low cycle fatigue",
+    "low-cycle fatigue",
+    "LCF",
+    "고주기 피로",
+    "high cycle fatigue",
+    "HCF",
+    "Coffin-Manson",
+    "Coffin–Manson",
+    "변형률-수명",
+    "strain-life",
+    "Basquin",
+    "열피로",
+    "thermal fatigue",
+    "열기계 피로",
+    "TMF"
+   ],
+   "autolink": [
+    "저주기 피로",
+    "저주기피로",
+    "low cycle fatigue",
+    "low-cycle fatigue",
+    "고주기 피로",
+    "high cycle fatigue",
+    "Coffin-Manson",
+    "Coffin–Manson",
+    "strain-life",
+    "열피로",
+    "thermal fatigue",
+    "열기계 피로"
+   ],
+   "short": "매 사이클 소성변형이 일어날 만큼 큰 변형률이 반복될 때의 피로(대략 10⁴ 사이클 이하 수명). 응력이 아니라 변형률로 수명을 정리하며(Coffin–Manson), 기동·정지를 되풀이하는 고온 부품과 열피로 설계의 기준이다.",
+   "sources": [
+    "Dowling, Mechanical Behavior of Materials",
+    "ASTM E606/E606M (Strain-Controlled Fatigue Testing)",
+    "SAE Fatigue Design Handbook (AE-22)"
+   ],
+   "related": [
+    "fatigue",
+    "fatigue-limit",
+    "creep",
+    "residual-stress"
+   ]
+  },
+  "deformation-mechanism-map": {
+   "display": "변형 기구 지도 · 크리프 기구",
+   "category": "mechanical",
+   "surface_forms": [
+    "변형 기구 지도",
+    "변형기구지도",
+    "deformation mechanism map",
+    "확산 크리프",
+    "전위 크리프",
+    "멱법칙 크리프",
+    "power-law creep",
+    "diffusion creep",
+    "Nabarro-Herring",
+    "Nabarro–Herring",
+    "Coble",
+    "Coble creep",
+    "상동온도",
+    "homologous temperature"
+   ],
+   "autolink": [
+    "변형 기구 지도",
+    "변형기구지도",
+    "deformation mechanism map",
+    "확산 크리프",
+    "전위 크리프",
+    "멱법칙 크리프",
+    "power-law creep",
+    "diffusion creep",
+    "Nabarro-Herring",
+    "Nabarro–Herring",
+    "Coble creep",
+    "상동온도",
+    "homologous temperature"
+   ],
+   "short": "응력(σ/G)과 온도(T/Tm)를 축으로, 그 조건에서 어떤 기구(전위 활주·전위 크리프·확산 크리프)가 변형을 지배하는지 칠한 지도(Frost–Ashby). 금속의 크리프가 대략 0.3~0.4 Tm 위에서 문제 되는 이유와 결정립 크기가 크리프에 미치는 영향을 한눈에 보여준다.",
+   "sources": [
+    "Frost & Ashby, Deformation-Mechanism Maps (Pergamon, 1982)",
+    "Dieter, Mechanical Metallurgy",
+    "Courtney, Mechanical Behavior of Materials"
+   ],
+   "related": [
+    "creep",
+    "grain-refinement",
+    "dislocation"
+   ]
+  },
+  "carbon-equivalent": {
+   "display": "탄소당량 (CE · 강의 용접성)",
+   "category": "processing",
+   "surface_forms": [
+    "탄소당량",
+    "탄소 당량",
+    "carbon equivalent",
+    "CE(IIW)",
+    "CEV",
+    "Pcm",
+    "CET",
+    "저온균열",
+    "cold cracking",
+    "수소 균열",
+    "hydrogen cracking",
+    "예열",
+    "preheat"
+   ],
+   "autolink": [
+    "탄소당량",
+    "탄소 당량",
+    "carbon equivalent",
+    "CE(IIW)",
+    "Pcm",
+    "저온균열",
+    "cold cracking"
+   ],
+   "short": "강의 합금원소가 용접 열영향부(HAZ) 경화에 주는 영향을 탄소량으로 환산한 지표. IIW 식 CE = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15 가 대표이며, 값이 클수록 HAZ가 굳기 쉬워 저온(수소)균열을 막는 예열·저수소 관리가 필요하다.",
+   "sources": [
+    "IIW Doc. IX-535-67 (carbon equivalent)",
+    "AWS D1.1/D1.1M (Structural Welding Code — Steel, preheat guide annex)",
+    "EN 1011-2 (Welding — arc welding of ferritic steels)"
+   ],
+   "related": [
+    "martensite",
+    "hydrogen-embrittlement",
+    "residual-stress",
+    "quenching",
+    "hardenability"
+   ]
+  },
+  "material-index": {
+   "display": "성능지수 (Ashby Material Index)",
+   "category": "mechanical",
+   "surface_forms": [
+    "성능지수",
+    "재료 성능지수",
+    "material index",
+    "performance index",
+    "Ashby 지수",
+    "Ashby 차트",
+    "Ashby chart",
+    "Ashby",
+    "형상계수",
+    "shape factor",
+    "선택 가이드라인",
+    "비강도",
+    "specific strength"
+   ],
+   "autolink": [
+    "성능지수",
+    "재료 성능지수",
+    "material index",
+    "performance index",
+    "Ashby 지수",
+    "Ashby 차트",
+    "Ashby chart",
+    "형상계수",
+    "shape factor"
+   ],
+   "short": "‘가볍고 단단하게’처럼 설계 목적을 물성 조합으로 바꾼 값(예: 인장 막대 E/ρ, 굽힘 보 E^(1/2)/ρ, 굽힘 판 E^(1/3)/ρ). 하중 방식과 고정할 치수가 지수를 정하며, Ashby 차트에서 같은 기울기 직선 위의 재료는 성능이 같다.",
+   "sources": [
+    "Ashby, Materials Selection in Mechanical Design",
+    "Ashby, Shercliff & Cebon, Materials: Engineering, Science, Processing and Design"
+   ],
+   "related": []
+  },
+  "spinodal-decomposition": {
+   "display": "스피노달 분해 (Spinodal Decomposition)",
+   "category": "phase",
+   "surface_forms": [
+    "스피노달 분해",
+    "스피노달",
+    "spinodal decomposition",
+    "spinodal",
+    "혼화성 간극",
+    "miscibility gap",
+    "475 °C 취화",
+    "475℃ 취성",
+    "475 embrittlement"
+   ],
+   "autolink": [
+    "스피노달 분해",
+    "스피노달",
+    "spinodal decomposition",
+    "혼화성 간극",
+    "miscibility gap"
+   ],
+   "short": "혼화성 간극 안의 고용체가 핵생성 장벽 없이 조성 요동이 저절로 커지며 두 상으로 나뉘는 상분리. 수 nm 주기의 고른 조직으로 Cu-Ni-Sn(ToughMet) 합금을 강화하고, 페라이트계·듀플렉스 스테인리스에서는 475 °C 취화의 원인이 된다.",
+   "sources": [
+    "Cahn, J.W., On spinodal decomposition, Acta Metall. 9 (1961) 795",
+    "Porter, Easterling & Sherif, Phase Transformations in Metals and Alloys"
+   ],
+   "related": [
+    "phase-diagram",
+    "precipitation-hardening",
+    "copper-alloy",
+    "sigma-phase"
+   ]
+  },
+  "metal-injection-molding": {
+   "display": "금속사출성형 (MIM)",
+   "category": "processing",
+   "surface_forms": [
+    "금속사출성형",
+    "금속 사출 성형",
+    "metal injection molding",
+    "metal injection moulding",
+    "MIM",
+    "분말사출성형",
+    "powder injection molding",
+    "PIM",
+    "탈지",
+    "debinding",
+    "피드스톡",
+    "feedstock"
+   ],
+   "autolink": [
+    "금속사출성형",
+    "금속 사출 성형",
+    "metal injection molding",
+    "metal injection moulding",
+    "MIM",
+    "분말사출성형",
+    "powder injection molding",
+    "탈지",
+    "debinding"
+   ],
+   "short": "미세 금속분말과 바인더를 섞어 플라스틱처럼 사출한 뒤 바인더를 빼고(탈지) 고온에서 소결해 치밀화하는 공정. 작고 복잡한 금속 부품을 대량으로 만들며, 소결 수축(선형 약 15~20 %)과 남은 기공이 물성을 좌우한다.",
+   "sources": [
+    "MPIF Standard 35 — Materials Standards for Metal Injection Molded Parts",
+    "German & Bose, Injection Molding of Metals and Ceramics (MPIF)",
+    "ASM Handbook Vol.7 (Powder Metallurgy)"
+   ],
+   "related": [
+    "sintering",
+    "injection-molding",
+    "porosity",
+    "hip"
+   ]
+  },
+  "solidification-g-r": {
+   "display": "응고 조직과 G/R (조성적 과냉)",
+   "category": "microstructure",
+   "surface_forms": [
+    "응고 조직",
+    "응고조직",
+    "조성적 과냉",
+    "조성적과냉",
+    "constitutional supercooling",
+    "constitutional undercooling",
+    "G/R",
+    "온도구배",
+    "temperature gradient",
+    "응고속도",
+    "solidification rate",
+    "주상정-등축정 천이",
+    "columnar-to-equiaxed transition",
+    "에피택셜 성장",
+    "epitaxial growth"
+   ],
+   "autolink": [
+    "응고 조직",
+    "응고조직",
+    "조성적 과냉",
+    "조성적과냉",
+    "constitutional supercooling",
+    "constitutional undercooling",
+    "주상정-등축정 천이",
+    "columnar-to-equiaxed transition",
+    "에피택셜 성장",
+    "epitaxial growth"
+   ],
+   "short": "응고 계면의 온도구배 G와 계면 이동속도 R이 조직을 정한다. G/R이 크면 평면·셀, 작아지면 주상 수지상·등축정으로 바뀌고(조성적 과냉), G×R(냉각속도)이 클수록 조직이 미세해진다. LPBF의 미세한 셀 조직과 적층 방향 주상정이 이 원리로 설명된다.",
+   "sources": [
+    "Kurz & Fisher, Fundamentals of Solidification",
+    "Tiller, Jackson, Rutter & Chalmers, Acta Metall. 1 (1953) 428",
+    "DebRoy et al., Additive manufacturing of metallic components, Prog. Mater. Sci. 92 (2018) 112"
+   ],
+   "related": [
+    "dendrite",
+    "porosity",
+    "anisotropy",
+    "casting"
+   ]
+  },
+  "energy-density": {
+   "display": "에너지 밀도 (VED · LPBF 공정창)",
+   "category": "am",
+   "surface_forms": [
+    "에너지 밀도",
+    "체적 에너지 밀도",
+    "volumetric energy density",
+    "VED",
+    "energy density",
+    "공정창",
+    "process window",
+    "키홀",
+    "keyhole",
+    "볼링",
+    "balling",
+    "스패터",
+    "spatter",
+    "해치 간격",
+    "hatch spacing"
+   ],
+   "autolink": [
+    "에너지 밀도",
+    "체적 에너지 밀도",
+    "volumetric energy density",
+    "VED",
+    "키홀",
+    "keyhole",
+    "balling",
+    "스패터",
+    "spatter",
+    "해치 간격",
+    "hatch spacing"
+   ],
+   "short": "LPBF에서 단위 부피 분말에 들어가는 레이저 에너지의 어림값 VED = P/(v·h·t). 너무 낮으면 융합 불량 기공, 너무 높으면 키홀 기공·증발이 생긴다. 다만 같은 VED라도 출력·속도 조합에 따라 결과가 달라 공정창의 1차 지표로만 쓴다.",
+   "sources": [
+    "King et al., J. Mater. Process. Technol. 214 (2014) 2915 (keyhole-mode melting in LPBF)",
+    "Bertoli et al., Mater. Des. 113 (2017) 331 (limitations of VED)",
+    "DebRoy et al., Prog. Mater. Sci. 92 (2018) 112"
+   ],
+   "related": [
+    "porosity",
+    "hip",
+    "residual-stress",
+    "solidification-g-r"
    ]
   }
  }

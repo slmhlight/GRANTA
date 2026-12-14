@@ -1,0 +1,412 @@
+{
+  "stable_id": "MET-1091",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-stainless-steel-ph",
+    "alloy_base": "F-AB-cx-ph-tool-stainless",
+    "element_families": [
+      "F-EL-iron-based"
+    ]
+  },
+  "legacy_id": "C_0151",
+  "origin": "curated(material_db)",
+  "id": "C_0151",
+  "name": "CX (PH Tool Stainless) — Heat-Treated",
+  "category": "Metal",
+  "subcategory": "Stainless Steel - PH",
+  "tier": "curated",
+  "manufacturers": [
+    "EOS"
+  ],
+  "machines": [
+    "M290",
+    "M400-4"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "Heat-Treated",
+  "ranges": {
+    "density": {
+      "min": 7.7,
+      "max": 7.7,
+      "typical": 7.7,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 1590,
+      "max": 1670,
+      "typical": 1640,
+      "n": 12,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1680,
+      "max": 1730,
+      "typical": 1720,
+      "n": 12,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 4.5,
+      "max": 7.5,
+      "typical": 6.5,
+      "n": 17,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 200,
+      "max": 200,
+      "typical": 200,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": null,
+    "thermal_conductivity": {
+      "min": 14,
+      "max": 14,
+      "typical": 14,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 756,
+      "max": 778.5,
+      "typical": 774,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "family:Fe-based σf≈0.45·UTS (Shigley/MMPDS family typical)"
+    },
+    "impact_strength": {
+      "min": 15,
+      "max": 50,
+      "typical": 30,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:PH stainless"
+    },
+    "fracture_toughness": {
+      "min": 35,
+      "max": 100,
+      "typical": 60,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASM Vol.1 PH SS general"
+    },
+    "electrical_conductivity": {
+      "min": 2.125,
+      "max": 2.875,
+      "typical": 2.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "max_service_temp": {
+      "min": 267.75,
+      "max": 362.25,
+      "typical": 315,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "thermal_expansion": {
+      "min": 9.35,
+      "max": 12.65,
+      "typical": 11,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "poisson_ratio": {
+      "min": 0.25,
+      "max": 0.29,
+      "typical": 0.27,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "specific_heat": {
+      "min": 391,
+      "max": 529,
+      "typical": 460,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "melting_point": {
+      "min": 1193.4,
+      "max": 1614.6,
+      "typical": 1404,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "price_per_kg": {
+      "min": 5.95,
+      "max": 8.05,
+      "typical": 7,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "price_per_cm3": {
+      "min": 0.0458,
+      "max": 0.062,
+      "typical": 0.0539,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:PH Stainless"
+    },
+    "delivered_price_per_kg": {
+      "min": 17.5,
+      "max": 17.5,
+      "typical": 17.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 7 × condition 1 × form 2.5 × grade 1 = 17.5 USD/kg"
+    }
+  },
+  "composition": {
+    "Fe": "balance",
+    "Cr": "12.0~15.0",
+    "Ni": "8.5~10.0",
+    "Mo": "1.0~2.5",
+    "Ti": "0.8~1.5",
+    "Al": "0.5~1.0",
+    "C": "≤0.05",
+    "Si": "≤0.50",
+    "Mn": "≤0.50"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.1 — Properties & Selection: Irons, Steels, High-Performance Alloys",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High",
+      "verified": true
+    },
+    {
+      "label": "ASTM A564/A564M — 석출경화 스테인리스 봉·형강 규격",
+      "url": "https://www.astm.org/a0564_a0564m-19a.html",
+      "verified": false
+    },
+    {
+      "label": "EOS MDS summary — stainlesssteel cx",
+      "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-cx",
+      "verified": true
+    },
+    {
+      "label": "EOS",
+      "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+      "verified": true
+    },
+    {
+      "label": "EOS",
+      "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-40-80um",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      7.7,
+      1630,
+      1720,
+      6.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1640,
+      1720,
+      5.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1650,
+      1720,
+      7.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1670,
+      1730,
+      6,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1590,
+      1700,
+      6.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1600,
+      1680,
+      5.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1630,
+      1720,
+      7,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1640,
+      1720,
+      6,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1610,
+      1700,
+      5.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1600,
+      1690,
+      4.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1650,
+      1720,
+      6.5,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      1650,
+      1720,
+      5.5,
+      200,
+      null,
+      14
+    ]
+  ],
+  "machinability": "Fair",
+  "weldability": "Fair",
+  "corrosion_resistance": "Excellent",
+  "meta": {
+    "applications": "EOS CX — precipitation-hardenable corrosion-resistant tool steel, injection-mold inserts, conformal cooling",
+    "magnetic": "ferromagnetic",
+    "melt_C": 1430,
+    "cte": 10,
+    "cp": 460,
+    "poisson": 0.27,
+    "vendor_count": 6,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "_r173_note_applied": true
+  },
+  "fracture_toughness": 60,
+  "density": 7.7,
+  "yield_strength": 1640,
+  "uts": 1720,
+  "elongation": 6.5,
+  "modulus": 200,
+  "hardness": null,
+  "thermal_conductivity": 14,
+  "fatigue_strength": 774,
+  "impact_strength": 30,
+  "manufacturer": "EOS",
+  "process": "LPBF",
+  "source": "EOS MDS summary — stainlesssteel cx",
+  "aliases": [],
+  "families": [
+    "Metal",
+    "PH Stainless",
+    "Iron-based",
+    "Stainless Steel"
+  ],
+  "fatigue_estimated": true,
+  "electrical_conductivity": 2.5,
+  "max_service_temp": 315,
+  "thermal_expansion": 11,
+  "poisson_ratio": 0.27,
+  "specific_heat": 460,
+  "melting_point": 1404,
+  "price_per_kg": 7,
+  "price_per_cm3": 0.0539,
+  "popularity": 1.5,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 17.5,
+  "total_cost_estimate": 49,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "svhc_concerns": [
+    "Ni 10% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
+  ],
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "EOS MDS summary — stainlesssteel cx",
+          "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-cx",
+          "verified": true
+        },
+        {
+          "label": "EOS",
+          "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+          "verified": true
+        },
+        {
+          "label": "EOS",
+          "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-40-80um",
+          "verified": true
+        }
+      ]
+    }
+  }
+}

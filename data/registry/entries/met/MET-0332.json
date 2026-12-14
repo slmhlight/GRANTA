@@ -2,7 +2,7 @@
   "stable_id": "MET-0332",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-cobalt-alloy",
+    "subcategory": "F-MET-cobalt-alloy-chrome",
     "alloy_base": "F-AB-cocrmo-astm-f75",
     "element_families": [
       "F-EL-cobalt-based"
@@ -13,7 +13,7 @@
   "id": "R_0245",
   "name": "CoCrMo (ASTM F75) — Cast (Investment)",
   "category": "Metal",
-  "subcategory": "Cobalt Alloy",
+  "subcategory": "Cobalt Alloy - Chrome",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -339,5 +339,10 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Cobalt Alloy"
+    }
+  }
 }

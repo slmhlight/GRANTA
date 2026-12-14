@@ -19,8 +19,7 @@
     "EOS"
   ],
   "machines": [
-    "M290-3",
-    "M290-4",
+    "M290",
     "M400-4"
   ],
   "processes": [
@@ -36,25 +35,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 990,
-      "max": 1110,
-      "typical": 1050,
-      "n": 6,
-      "confidence": "handbook"
+      "min": 770,
+      "max": 810,
+      "typical": 810,
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
-      "min": 1090,
-      "max": 1210,
-      "typical": 1150,
-      "n": 6,
-      "confidence": "handbook"
+      "min": 1050,
+      "max": 1110,
+      "typical": 1110,
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
-      "min": 11,
-      "max": 17,
-      "typical": 14,
-      "n": 8,
-      "confidence": "handbook"
+      "min": 12,
+      "max": 16,
+      "typical": 16,
+      "n": 5,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 200,
@@ -242,9 +241,36 @@
   "points": [
     [
       7.7,
+      810,
+      1110,
+      16,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      770,
       1050,
-      1150,
-      14,
+      12,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      810,
+      1110,
+      16,
+      200,
+      null,
+      14
+    ],
+    [
+      7.7,
+      770,
+      1050,
+      12,
       200,
       null,
       14
@@ -260,7 +286,7 @@
     "cte": 10,
     "cp": 460,
     "poisson": 0.27,
-    "vendor_count": 3,
+    "vendor_count": 6,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -268,9 +294,9 @@
   },
   "fracture_toughness": 66,
   "density": 7.7,
-  "yield_strength": 1050,
-  "uts": 1150,
-  "elongation": 14,
+  "yield_strength": 810,
+  "uts": 1110,
+  "elongation": 16,
   "modulus": 200,
   "hardness": null,
   "thermal_conductivity": 14,
@@ -337,65 +363,6 @@
           "verified": true
         }
       ]
-    },
-    "points": {
-      "from": [
-        [
-          7.7,
-          1600,
-          1700,
-          6,
-          200,
-          null,
-          14
-        ],
-        [
-          7.7,
-          1600,
-          1685,
-          5,
-          200,
-          null,
-          14
-        ],
-        [
-          7.7,
-          1590,
-          1700,
-          6.5,
-          200,
-          null,
-          14
-        ],
-        [
-          7.7,
-          1600,
-          1680,
-          5.5,
-          200,
-          null,
-          14
-        ],
-        [
-          7.7,
-          1610,
-          1700,
-          5.5,
-          200,
-          null,
-          14
-        ],
-        [
-          7.7,
-          1600,
-          1690,
-          4.5,
-          200,
-          null,
-          14
-        ]
-      ]
-    },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    }
   }
 }

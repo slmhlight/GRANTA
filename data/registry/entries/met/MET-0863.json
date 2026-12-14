@@ -16,16 +16,12 @@
   "subcategory": "Titanium - Pure / CP Grades",
   "tier": "curated",
   "manufacturers": [
-    "3D Systems",
     "GE Additive",
     "EOS"
   ],
   "machines": [
-    "ProX DMP 320",
-    "M2 cusing",
-    "M290",
-    "DMP Flex 350",
-    "M2 Series 5"
+    "M2 Series 5",
+    "M290"
   ],
   "processes": [
     "LPBF"
@@ -68,10 +64,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 160,
-      "max": 210,
-      "typical": 180,
-      "n": 1,
+      "min": 195,
+      "max": 195,
+      "typical": 195,
+      "n": 2,
       "confidence": "handbook"
     },
     "thermal_conductivity": {
@@ -225,7 +221,34 @@
       570,
       26,
       105,
-      180,
+      195,
+      16.4
+    ],
+    [
+      4.51,
+      445,
+      570,
+      26,
+      105,
+      195,
+      16.4
+    ],
+    [
+      4.51,
+      445,
+      570,
+      26,
+      105,
+      195,
+      16.4
+    ],
+    [
+      4.51,
+      445,
+      570,
+      26,
+      105,
+      195,
       16.4
     ]
   ],
@@ -239,11 +262,10 @@
     "cte": 8.9,
     "cp": 528,
     "poisson": 0.34,
-    "vendor_count": 8,
+    "vendor_count": 5,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
   },
   "fracture_toughness": 70,
   "fatigue_strength": 231,
@@ -252,10 +274,10 @@
   "uts": 570,
   "elongation": 26,
   "modulus": 105,
-  "hardness": 180,
+  "hardness": 195,
   "thermal_conductivity": 16.4,
   "impact_strength": 22,
-  "manufacturer": "3D Systems, GE Additive, EOS",
+  "manufacturer": "GE Additive, EOS",
   "process": "LPBF",
   "source": "Nikon SLM Titanium catalog",
   "aliases": [
@@ -308,47 +330,6 @@
           "verified": true
         }
       ]
-    },
-    "points": {
-      "from": [
-        [
-          4.51,
-          445,
-          570,
-          26,
-          105,
-          5,
-          16.4
-        ],
-        [
-          4.51,
-          445,
-          570,
-          26,
-          105,
-          5,
-          16.4
-        ],
-        [
-          4.51,
-          445,
-          570,
-          26,
-          105,
-          null,
-          16.4
-        ],
-        [
-          4.51,
-          445,
-          570,
-          26,
-          105,
-          null,
-          16.4
-        ]
-      ]
-    },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    }
   }
 }

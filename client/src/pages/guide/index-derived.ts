@@ -2471,5 +2471,36 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 9,
       "chapterLabel": "흔한 설계 실수 10선"
     }
+  ],
+  "crystal-structure": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
+    }
+  ],
+  "low-cycle-fatigue": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
+    }
+  ],
+  "material-index": [
+    {
+      "ch": "ch6",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 13,
+      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ"
+    }
   ]
 };

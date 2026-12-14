@@ -62,13 +62,7 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": {
-      "min": 484,
-      "max": 484,
-      "typical": 484,
-      "n": 2,
-      "confidence": "handbook"
-    },
+    "hardness": null,
     "thermal_conductivity": {
       "min": 9.8,
       "max": 9.8,
@@ -234,7 +228,7 @@
       1540,
       10.2,
       207,
-      484,
+      null,
       9.8
     ],
     [
@@ -243,7 +237,7 @@
       1480,
       12,
       207,
-      484,
+      null,
       9.8
     ],
     [
@@ -252,7 +246,7 @@
       1520,
       11,
       207,
-      484,
+      null,
       9.8
     ],
     [
@@ -261,7 +255,7 @@
       1500,
       13,
       207,
-      484,
+      null,
       9.8
     ],
     [
@@ -305,7 +299,7 @@
   "uts": 1520,
   "elongation": 11,
   "modulus": 207,
-  "hardness": 484,
+  "hardness": null,
   "thermal_conductivity": 9.8,
   "impact_strength": 14,
   "manufacturer": "EOS",

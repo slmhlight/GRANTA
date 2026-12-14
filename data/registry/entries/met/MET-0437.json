@@ -2,7 +2,7 @@
   "stable_id": "MET-0437",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-narloy-z-cu-3ag-0-5zr",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0382_1",
   "name": "NARLOY-Z (Cu-3Ag-0.5Zr) — SSME chamber — Solution + Aged (480°C/3h)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "reference",
   "manufacturers": [
     "NASA (NARLOY)"
@@ -263,5 +263,10 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

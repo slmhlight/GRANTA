@@ -1,0 +1,309 @@
+{
+  "stable_id": "MET-1034",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-copper-alloy-cu-ni",
+    "alloy_base": "F-AB-toughmet-3-ts95-c72900-cu-15ni-8sn-spinodal-alloy",
+    "element_families": [
+      "F-EL-copper-based"
+    ]
+  },
+  "legacy_id": "R_0490",
+  "origin": "reference(supplementary)",
+  "id": "R_0490",
+  "name": "ToughMet 3 TS95 (C72900, Cu-15Ni-8Sn spinodal alloy)",
+  "category": "Metal",
+  "subcategory": "Copper Alloy - Cu-Ni",
+  "tier": "reference",
+  "manufacturers": [
+    "Reference data"
+  ],
+  "machines": [],
+  "processes": [
+    "Wrought"
+  ],
+  "heat_treatment": "TS95 (cold worked + spinodally hardened)",
+  "ranges": {
+    "density": {
+      "min": 9,
+      "max": 9,
+      "typical": 9,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 655,
+      "max": 655,
+      "typical": 655,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "uts": {
+      "min": 730,
+      "max": 730,
+      "typical": 730,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "elongation": {
+      "min": 18,
+      "max": 18,
+      "typical": 18,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "modulus": {
+      "min": 144,
+      "max": 144,
+      "typical": 144,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": {
+      "min": 192,
+      "max": 192,
+      "typical": 192,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": {
+      "min": 38,
+      "max": 38,
+      "typical": 38,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 183,
+      "max": 275,
+      "typical": 229,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
+    },
+    "impact_strength": {
+      "min": 40,
+      "max": 40,
+      "typical": 40,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fracture_toughness": {
+      "min": 18,
+      "max": 30,
+      "typical": 24,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:AA 2xxx Al-Cu"
+    },
+    "electrical_conductivity": {
+      "min": 45,
+      "max": 135,
+      "typical": 90,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "max_service_temp": {
+      "min": 100,
+      "max": 300,
+      "typical": 200,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "thermal_expansion": {
+      "min": 8.75,
+      "max": 26.25,
+      "typical": 17.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "poisson_ratio": {
+      "min": 0.3,
+      "max": 0.38,
+      "typical": 0.34,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "specific_heat": {
+      "min": 192.5,
+      "max": 577.5,
+      "typical": 385,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "melting_point": {
+      "min": 541.5,
+      "max": 1624.5,
+      "typical": 1083,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "price_per_kg": {
+      "min": 4.5,
+      "max": 13.5,
+      "typical": 9,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "price_per_cm3": {
+      "min": 0.0405,
+      "max": 0.1215,
+      "typical": 0.081,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+    },
+    "delivered_price_per_kg": {
+      "min": 10.68,
+      "max": 10.68,
+      "typical": 10.68,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 9 × condition 1.13 × form 1.05 × grade 1 = 10.68 USD/kg"
+    }
+  },
+  "composition": {
+    "Cu": "balance",
+    "Ni": "14.5~15.5",
+    "Sn": "7.5~8.5",
+    "Zn": "≤0.50",
+    "Fe": "≤0.50",
+    "Mn": "≤0.30",
+    "Mg": "≤0.15",
+    "Nb": "≤0.10",
+    "Pb": "≤0.02"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "Materion — ToughMet 3 TS Alloy Plate & Flat Products Data Sheet DS-AM-459 (TS95 plate 6.35–9.52 mm: σy 655 · UTS 730 MPa · El 18% · 93 HRB — 표 제목 'Typical Minimum'; CVN 40 J (12.7–44.45 mm); E 144 GPa · ρ 9.00 · k 38 W/m·K)",
+      "url": "https://hkvxni.files.cmp.optimizely.com/download/e36362a6a04211ee899a9e94e00554a4",
+      "verified": true
+    },
+    {
+      "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C72900 조성 한계, Rev. 2026-05-13)",
+      "url": "https://datasheets.copper.org/all-alloys.pdf",
+      "verified": true
+    },
+    {
+      "label": "KIC fallback: AA 2xxx Al-Cu",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      9,
+      655,
+      730,
+      18,
+      144,
+      192,
+      38
+    ]
+  ],
+  "machinability": "Good",
+  "weldability": "Fair",
+  "corrosion_resistance": "Good",
+  "industry_note": "Cu-15Ni-8Sn 스피노달 경화 구리합금(Materion ToughMet 3). 냉간가공 뒤 스피노달 분해로 강화되어 베릴륨 없이도 고강도, 내마모, 내갤링 특성을 갖고 해수·사워 환경과도 잘 맞는다. 비자성이며 가공성이 좋아 굴착 장비·항공 착륙장치 부싱, 베어링, 해양 장비 부품에 쓰인다.",
+  "meta": {
+    "reference": true,
+    "specs": [
+      {
+        "id": "UNS C72900",
+        "org": "UNS"
+      }
+    ]
+  },
+  "aliases": [
+    "ToughMet 3",
+    "UNS C72900",
+    "C72900",
+    "Cu-15Ni-8Sn",
+    "CuNi15Sn8",
+    "spinodal bronze",
+    "Cu-15Ni-8Sn spinodal alloy"
+  ],
+  "fracture_toughness": 24,
+  "fatigue_strength": 229,
+  "density": 9,
+  "yield_strength": 655,
+  "uts": 730,
+  "elongation": 18,
+  "modulus": 144,
+  "hardness": 192,
+  "thermal_conductivity": 38,
+  "impact_strength": 40,
+  "manufacturer": "Reference data",
+  "process": "Wrought",
+  "source": "Materion — ToughMet 3 TS Alloy Plate & Flat Products Data Sheet DS-AM-459 (TS95 plate 6.35–9.52 mm: σy 655 · UTS 730 MPa · El 18% · 93 HRB — 표 제목 'Typical Minimum'; CVN 40 J (12.7–44.45 mm); E 144 GPa · ρ 9.00 · k 38 W/m·K)",
+  "families": [
+    "Metal",
+    "Copper Alloy - Cu-Ni",
+    "Copper-based"
+  ],
+  "electrical_conductivity": 90,
+  "max_service_temp": 200,
+  "thermal_expansion": 17.5,
+  "poisson_ratio": 0.34,
+  "specific_heat": 385,
+  "melting_point": 1083,
+  "price_per_kg": 9,
+  "price_per_cm3": 0.081,
+  "popularity": 2.73,
+  "machining_cost_factor": 0.9,
+  "ht_cost_factor": 1.2,
+  "price_condition_factor": 1.13,
+  "price_form_factor": 1.05,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 10.68,
+  "total_cost_estimate": 20.29,
+  "tolerance_class": "IT10-12",
+  "rohs_compliant": true,
+  "rohs_basis": "declared_within_limits",
+  "svhc_concerns": [
+    "Ni 15.5% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
+  ],
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Materion — ToughMet 3 TS Alloy Plate & Flat Products Data Sheet DS-AM-459 (TS95 plate 6.35–9.52 mm: σy 655 · UTS 730 MPa · El 18% · 93 HRB — 표 제목 'Typical Minimum'; CVN 40 J (12.7–44.45 mm); E 144 GPa · ρ 9.00 · k 38 W/m·K)",
+          "url": "https://hkvxni.files.cmp.optimizely.com/download/e36362a6a04211ee899a9e94e00554a4",
+          "verified": true
+        },
+        {
+          "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C72900 조성 한계, Rev. 2026-05-13)",
+          "url": "https://datasheets.copper.org/all-alloys.pdf",
+          "verified": true
+        },
+        {
+          "label": "KIC fallback: AA 2xxx Al-Cu",
+          "url": null,
+          "verified": false
+        }
+      ]
+    }
+  }
+}

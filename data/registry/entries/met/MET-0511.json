@@ -11,7 +11,7 @@
   "legacy_id": "C_0091",
   "origin": "curated(material_db)",
   "id": "C_0091",
-  "name": "Hastelloy C22 (N06022)",
+  "name": "Hastelloy C22 (N06022) — Annealed",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -21,12 +21,12 @@
   ],
   "machines": [
     "Sapphire (1kW)",
-    "M290-4"
+    "M290"
   ],
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "AM (combined)",
+  "heat_treatment": "Annealed",
   "ranges": {
     "density": {
       "min": 8.69,
@@ -36,24 +36,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 380,
-      "max": 537,
-      "typical": 430,
-      "n": 14,
+      "min": 400,
+      "max": 430,
+      "typical": 420,
+      "n": 6,
       "confidence": "measured"
     },
     "uts": {
-      "min": 705,
+      "min": 825,
       "max": 860,
-      "typical": 784,
-      "n": 14,
+      "typical": 850,
+      "n": 6,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 31,
-      "max": 56.5,
-      "typical": 43.3,
-      "n": 19,
+      "min": 50,
+      "max": 55,
+      "typical": 50,
+      "n": 8,
       "confidence": "measured"
     },
     "modulus": {
@@ -72,9 +72,9 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 172,
-      "max": 237,
-      "typical": 206,
+      "min": 168,
+      "max": 231,
+      "typical": 202,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.48·σy (Special Metals fatigue data)"
@@ -169,13 +169,13 @@
       "provenance": "3rd_family:Nickel Superalloy"
     },
     "delivered_price_per_kg": {
-      "min": 150,
-      "max": 150,
-      "typical": 150,
+      "min": 153,
+      "max": 153,
+      "typical": 153,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 60 × condition 1 × form 2.5 × grade 1 = 150 USD/kg"
+      "provenance": "raw 60 × condition 1.02 × form 2.5 × grade 1 = 153 USD/kg"
     }
   },
   "composition": {
@@ -197,7 +197,7 @@
     },
     {
       "label": "Velo3D",
-      "url": "https://www.velo3d.com/materials",
+      "url": "https://velo3d.com/pdfs/hastelloy-c22-datasheet.pdf",
       "verified": true
     },
     {
@@ -214,36 +214,18 @@
   "points": [
     [
       8.69,
-      537,
-      784,
-      38.3,
+      420,
+      855,
+      50,
       206,
       null,
       10.1
     ],
     [
       8.69,
-      493,
-      845,
-      41.6,
-      206,
-      null,
-      10.1
-    ],
-    [
-      8.69,
-      386,
-      722,
-      43.3,
-      206,
-      null,
-      10.1
-    ],
-    [
-      8.69,
-      423,
-      710,
-      56.5,
+      410,
+      832.5,
+      53.5,
       206,
       null,
       10.1
@@ -265,6 +247,24 @@
       206,
       null,
       10.1
+    ],
+    [
+      8.69,
+      410,
+      850,
+      50,
+      206,
+      null,
+      10.1
+    ],
+    [
+      8.69,
+      400,
+      825,
+      55,
+      206,
+      null,
+      10.1
     ]
   ],
   "machinability": "Poor",
@@ -277,10 +277,11 @@
     "cte": 12.4,
     "cp": 414,
     "poisson": 0.31,
-    "vendor_count": 5,
+    "vendor_count": 6,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true,
     "_r173_note_applied": true,
     "specs": [
       {
@@ -290,11 +291,11 @@
     ]
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 206,
+  "fatigue_strength": 202,
   "density": 8.69,
-  "yield_strength": 430,
-  "uts": 784,
-  "elongation": 43.3,
+  "yield_strength": 420,
+  "uts": 850,
+  "elongation": 50,
   "modulus": 206,
   "hardness": null,
   "thermal_conductivity": 10.1,
@@ -324,12 +325,12 @@
   "price_per_cm3": 0.5214,
   "popularity": 3,
   "machining_cost_factor": 1.8,
-  "ht_cost_factor": 1.05,
-  "price_condition_factor": 1,
+  "ht_cost_factor": 1.1,
+  "price_condition_factor": 1.02,
   "price_form_factor": 2.5,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 150,
-  "total_cost_estimate": 420,
+  "delivered_price_per_kg": 153,
+  "total_cost_estimate": 428.4,
   "min_wall_thickness": 0.4,
   "surface_finish_typical": 12,
   "tolerance_class": "IT13-14",

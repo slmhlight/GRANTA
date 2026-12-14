@@ -3024,6 +3024,418 @@ def fig_pren_ladder():
     save(fig, "pren-ladder")
 
 
+# ── 2026-12 용어집 보충분 (uns-numbering · dislocation · crystal-structure · ttt-cct-diagram ·
+#    true-stress-strain · bauschinger-effect · low-cycle-fatigue · deformation-mechanism-map ·
+#    carbon-equivalent · material-index · spinodal-decomposition · metal-injection-molding ·
+#    solidification-g-r · energy-density) ─────────────────────────────────────────────────────
+
+def fig_uns_copper_ranges():
+    """UNS 구리 번호대 — CDA Standard Designation for Wrought and Cast Copper Alloys (Rev. 2026-05-13) 계열표."""
+    fam = {"순동": "#c2621f", "고동합금": "#d98a3a", "황동": "#d9a92e", "청동": "#8a6d3b",
+           "구리-니켈": "#2f6fb0", "니켈실버(Cu-Ni-Zn)": "#7a9cc6", "구리-납": "#8a96a3", "특수": "#4a5568"}
+    rows = [
+        (1, [(10100, 15999, "순동"), (16000, 19999, "고동합금"), (20000, 49999, "황동"), (50000, 69999, "청동"),
+             (70000, 73499, "구리-니켈"), (73500, 79999, "니켈실버(Cu-Ni-Zn)")]),
+        (0, [(80000, 81399, "순동"), (81400, 83299, "고동합금"), (83300, 89999, "황동"), (90000, 95999, "청동"),
+             (96000, 96999, "구리-니켈"), (97000, 97999, "니켈실버(Cu-Ni-Zn)"), (98000, 98999, "구리-납"), (99000, 99999, "특수")]),
+    ]
+    fig, ax = plt.subplots(figsize=(9.8, 3.6))
+    for y, segs in rows:
+        for lo, hi, name in segs:
+            ax.barh(y, hi - lo + 1, left=lo, height=0.56, color=fam[name], edgecolor="white", lw=1.4)
+            if hi - lo >= 5000:
+                ax.text((lo + hi) / 2, y, name.split("(")[0], ha="center", va="center", fontsize=8.8,
+                        color="white", fontweight="bold")
+    ax.set_yticks([1, 0]); ax.set_yticklabels(["가공재\nC1xxxx–C7xxxx", "주조재\nC8xxxx–C9xxxx"], fontsize=9, color=C_AX)
+    ax.set_xlim(10000, 100000); ax.set_ylim(-0.6, 1.6)
+    ax.set_xticks(range(10000, 100001, 10000))
+    ax.set_xticklabels([f"C{v // 1000}k" for v in range(10000, 100001, 10000)], fontsize=8.5, color=C_AX)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    handles = [Rectangle((0, 0), 1, 1, color=c) for c in fam.values()]
+    ax.legend(handles, list(fam.keys()), ncol=4, fontsize=8, frameon=False, loc="upper center",
+              bbox_to_anchor=(0.5, -0.16))
+    ax.set_title("UNS 구리 번호대 — 번호의 자리만 보면 계열이 정해진다 (CDA 계열표)", fontsize=11, color=C_AX)
+    save(fig, "uns-copper-ranges")
+
+
+def fig_edge_dislocation():
+    """칼날전위 — 여분 반평면·슬립면·⊥ 기호 (2D 원자 배열 개략)."""
+    fig, ax = plt.subplots(figsize=(6.8, 4.8))
+    dy = 0.9
+    for j in range(-4, 1):                       # 아래쪽: 10 열
+        for i in range(-5, 5):
+            ax.add_patch(Circle((i + 0.5, j * dy), 0.2, color=C_A, alpha=0.85))
+    for k in range(1, 5):                        # 위쪽: 11 열 — 가운데 열이 여분 반평면
+        s = 1.0 - 0.06 * np.exp(-(k - 1) / 1.2)  # 핵 근처일수록 열 간격이 눌린다
+        for i in range(-5, 6):
+            col = C_M if i == 0 else C_A
+            ax.add_patch(Circle((i * s, k * dy), 0.2, color=col, alpha=0.9))
+    ax.axhline(0.45, color=C_AX, lw=1.0, ls="--")
+    ax.text(0, 0.42, "⊥", fontsize=26, color=C_M, ha="center", va="center", fontweight="bold")
+    ax.annotate("여분 반평면", xy=(0, 3.6), xytext=(-3.0, 4.45), fontsize=9.5, color=C_M,
+                arrowprops=dict(arrowstyle="->", color=C_M, lw=1))
+    ax.text(5.45, 0.58, "슬립면", fontsize=9, color=C_AX, ha="right")
+    ax.annotate("", xy=(4.6, 4.3), xytext=(2.6, 4.3), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.6))
+    ax.annotate("", xy=(-4.6, -4.2), xytext=(-2.6, -4.2), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.6))
+    ax.text(3.6, 4.48, "전단응력 τ", fontsize=8.5, color=C_AX, ha="center")
+    ax.text(-3.6, -4.02, "τ", fontsize=8.5, color=C_AX, ha="center")
+    ax.text(0, -5.0, "전위선은 지면에 수직으로 뻗어 있다(⊥ = 그 단면)", fontsize=8.3, color=C_MUTE, ha="center")
+    ax.set_xlim(-6.2, 6.2); ax.set_ylim(-5.3, 4.8); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_title("칼날전위 — 반 장 끼워진 원자면이 슬립면을 따라 한 줄씩 움직인다", fontsize=10.5, color=C_AX)
+    save(fig, "edge-dislocation")
+
+
+def _hcp_cell(ax):
+    """HCP 육각기둥 (c/a = 1.633 이상값)."""
+    c = 1.633
+    ang = np.deg2rad(np.arange(0, 360, 60))
+    hx, hy = np.cos(ang), np.sin(ang)
+    for z in (0, c):
+        ax.plot(list(hx) + [hx[0]], list(hy) + [hy[0]], [z] * 7, color=C_A, lw=1.6, alpha=0.9)
+        ax.scatter(list(hx) + [0], list(hy) + [0], [z] * 7, s=130, c=C_A, depthshade=True,
+                   edgecolors="white", linewidths=0.5)
+    for x, y in zip(hx, hy):
+        ax.plot([x, x], [y, y], [0, c], color=C_A, lw=1.1, alpha=0.6)
+    ang2 = np.deg2rad([30, 150, 270]); r = 1 / np.sqrt(3)
+    ax.scatter(r * np.cos(ang2), r * np.sin(ang2), [c / 2] * 3, s=130, c=C_M, depthshade=True,
+               edgecolors="white", linewidths=0.5)
+
+
+def fig_crystal_structures():
+    """FCC·BCC·HCP 3D 단위격자 + 배위수·충진율·대표 금속."""
+    fig = plt.figure(figsize=(10.2, 4.2))
+    corners = [(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
+    specs = [
+        ("FCC (면심입방)", "배위수 12 · 충진율 0.74\nAl · Cu · Ni · γ-Fe(오스테나이트)", C_G,
+         [(0.5, 0.5, 0), (0.5, 0.5, 1), (0.5, 0, 0.5), (0.5, 1, 0.5), (0, 0.5, 0.5), (1, 0.5, 0.5)]),
+        ("BCC (체심입방)", "배위수 8 · 충진율 0.68\nα-Fe(페라이트) · Cr · Mo · W · β-Ti", C_A, [(0.5, 0.5, 0.5)]),
+    ]
+    for n, (title, sub, col, extra) in enumerate(specs, start=1):
+        ax = fig.add_subplot(1, 3, n, projection="3d")
+        _cube_faces(ax, 1, col)
+        _cube_edges(ax, 0, 0, 0, 1, 1, 1, col)
+        ax.scatter(*zip(*corners), s=150, c=col, depthshade=True, edgecolors="white", linewidths=0.5)
+        ax.scatter(*zip(*extra), s=150, c=C_M, depthshade=True, edgecolors="white", linewidths=0.5)
+        ax.set_box_aspect((1, 1, 1)); ax.view_init(elev=18, azim=-58); ax.set_axis_off()
+        ax.set_title(f"{title}\n{sub}", fontsize=9, color=C_AX)
+    ax = fig.add_subplot(1, 3, 3, projection="3d")
+    _hcp_cell(ax)
+    ax.set_box_aspect((1, 1, 0.85)); ax.view_init(elev=16, azim=-60); ax.set_axis_off()
+    ax.set_title("HCP (조밀육방)\n배위수 12 · 충진율 0.74\nα-Ti · Mg · Zn · Zr", fontsize=9, color=C_AX)
+    fig.text(0.5, 0.02, "빨간 원자 = 모서리 밖 위치(면심·체심·HCP 중간층). FCC·HCP 는 같은 최밀충진, 쌓는 순서만 다르다(ABCABC vs ABAB).",
+             ha="center", fontsize=8.2, color=C_MUTE)
+    save(fig, "crystal-structures")
+
+
+def fig_cct_curve():
+    """TTT(항온) vs CCT(연속냉각) — CCT 곡선은 TTT 보다 늦고 낮게 놓인다."""
+    fig, ax = plt.subplots(figsize=(7.0, 4.6))
+    T = np.linspace(260, 720, 200)
+
+    def c_curve(t_nose, T_nose, width):
+        return t_nose * 10 ** (((T - T_nose) / width) ** 2)
+
+    ttt_s = c_curve(1.0, 540, 170); ttt_f = ttt_s * 12
+    cct_s = c_curve(4.0, 500, 170); cct_f = cct_s * 12
+    ax.plot(ttt_s, T, color=C_MUTE, lw=1.4, ls="--"); ax.plot(ttt_f, T, color=C_MUTE, lw=1.0, ls=":")
+    ax.plot(cct_s, T, color=C_G, lw=2.2); ax.plot(cct_f, T, color=C_G, lw=1.4, ls="--")
+    t = np.logspace(-1, 5, 400)
+    for tau, col, lab, pos in [(0.6, C_M, "급랭 → 마르텐사이트", (0.13, 330)),
+                               (40, C_A, "중간 → 베이나이트+마르텐사이트", (70, 192)),
+                               (4000, "#6b7280", "서랭 → 페라이트+펄라이트", (900, 640))]:
+        Tc = 25 + 775 * np.exp(-t / tau)
+        ax.plot(t, Tc, color=col, lw=1.6)
+        ax.text(pos[0], pos[1], lab, fontsize=8, color=col)
+    ax.axhline(230, color=C_M, lw=1, ls="-.")
+    ax.text(2e4, 238, "Ms", color=C_M, fontsize=9)
+    from matplotlib.lines import Line2D
+    ax.legend([Line2D([], [], color=C_MUTE, ls="--"), Line2D([], [], color=C_G, lw=2.2),
+               Line2D([], [], color=C_G, ls="--")],
+              ["TTT 변태 시작(항온)", "CCT 변태 시작(연속냉각)", "CCT 변태 종료"],
+              ncol=3, fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1))
+    ax.set_xscale("log"); ax.set_xlim(0.1, 1e5); ax.set_ylim(150, 800)
+    ax.set_xlabel("시간 (s, log)", fontsize=10.5, color=C_AX); ax.set_ylabel("온도 (°C)", fontsize=10.5, color=C_AX)
+    ax.set_xticks([]); ax.set_yticks([]); ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title("CCT — 실제 냉각곡선이 지나는 길로 조직을 읽는다 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "cct-curve")
+
+
+def fig_true_vs_engineering():
+    """공칭(engineering) vs 진(true) 응력–변형률 — Hollomon σt=K·εt^n, n=0.2 · Considère 네킹."""
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    K, n = 800.0, 0.2
+    e_u = np.exp(n) - 1
+    e1 = np.linspace(0.002, e_u, 200)
+    st1 = K * np.log1p(e1) ** n
+    se1 = st1 / (1 + e1)
+    e2 = np.linspace(e_u, 0.34, 80)
+    se2 = se1[-1] - (se1[-1] * 0.16) * ((e2 - e_u) / (0.34 - e_u)) ** 1.6
+    st2 = K * np.log1p(e2) ** n * (1 + 0.55 * ((e2 - e_u) / (0.34 - e_u)))
+    ax.plot(e1 * 100, se1, color=C_A, lw=2.2); ax.plot(e2 * 100, se2, color=C_A, lw=2.2)
+    ax.plot(e1 * 100, st1, color=C_M, lw=2.2); ax.plot(e2 * 100, st2, color=C_M, lw=2.0, ls="--")
+    ax.plot(e_u * 100, se1[-1], "o", color=C_AX, ms=6)
+    ax.annotate("네킹 시작 = 공칭 UTS\n(Considère: dσt/dεt = σt)", xy=(e_u * 100, se1[-1]), xytext=(9, 290),
+                fontsize=8.5, color=C_AX, arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.9))
+    ax.text(29, se2[-1] - 50, "공칭응력", color=C_A, fontsize=10, fontweight="bold")
+    ax.text(15, 620, "진응력", color=C_M, fontsize=10, fontweight="bold")
+    ax.text(0.6, 90, "균일변형 구간: σt = σ(1+ε) · εt = ln(1+ε)\n네킹 이후(점선)는 국부 단면 측정이 필요",
+            fontsize=8.3, color=C_MUTE)
+    ax.set_xlabel("공칭 변형률 (%)", fontsize=10.5, color=C_AX); ax.set_ylabel("응력 (MPa)", fontsize=10.5, color=C_AX)
+    ax.set_xlim(0, 36); ax.set_ylim(0, 980); ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(colors=C_AX, labelsize=9)
+    ax.set_title("공칭 vs 진 응력–변형률 (K = 800 MPa, n = 0.2 가정 개략)", fontsize=10.5, color=C_AX)
+    save(fig, "true-vs-engineering")
+
+
+def fig_bauschinger():
+    """바우싱거 효과 — 인장 소성 후 역방향 항복이 원래보다 낮다."""
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    ax.plot([0, 0.2], [0, 1.0], color=C_A, lw=2.2)
+    e = np.linspace(0.2, 2.0, 100); ax.plot(e, 1.0 + 0.15 * ((e - 0.2) / 1.8) ** 0.5, color=C_A, lw=2.2)
+    top = 1.15
+    ax.plot([2.0, 2.0 - 0.23 * 1.0 - 0.2 * 0.7], [top, -0.7], color=C_A, lw=2.2)
+    xr = 2.0 - 0.23 - 0.14
+    er = np.linspace(xr, xr - 1.4, 100); ax.plot(er, -0.7 - 0.38 * ((xr - er) / 1.4) ** 0.5, color=C_A, lw=2.2)
+    ax.plot([xr, xr - 0.09], [-0.7, -1.15], color=C_MUTE, lw=1.3, ls="--")
+    ax.axhline(0, color=C_AX, lw=0.8); ax.axvline(0, color=C_AX, lw=0.8)
+    ax.axhline(-1.15, color=C_MUTE, lw=0.8, ls=":")
+    ax.plot(xr, -0.7, "o", color=C_M, ms=7)
+    ax.annotate("역방향 항복 |σ| 약 0.7σy\n(바우싱거 효과)", xy=(xr, -0.7), xytext=(xr + 0.25, -0.35),
+                fontsize=8.8, color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=1))
+    ax.text(0.05, -1.24, "같은 경화만 있다면 기대되는 역항복 -1.15σy", fontsize=8, color=C_MUTE, va="top")
+    ax.plot(0.2, 1.0, "o", color=C_A, ms=6); ax.text(0.28, 0.92, "σy (첫 항복)", fontsize=8.5, color=C_A)
+    ax.text(1.45, 1.22, "인장 소성 → 제하", fontsize=8.5, color=C_AX)
+    ax.set_xlabel("변형률 (임의 단위)", fontsize=10, color=C_AX); ax.set_ylabel("σ / σy", fontsize=10, color=C_AX)
+    ax.set_xlim(-0.2, 2.4); ax.set_ylim(-1.45, 1.45); ax.set_xticks([])
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    ax.set_title("바우싱거 효과 — 한 방향 소성이 반대 방향 항복을 낮춘다 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "bauschinger")
+
+
+def fig_strain_life():
+    """변형률–수명(ε–N) — 탄성(Basquin) + 소성(Coffin–Manson) = 전체, 천이수명 2Nt."""
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    N2 = np.logspace(1, 7, 300)
+    el = 0.006 * N2 ** -0.09
+    pl = 0.5 * N2 ** -0.6
+    ax.loglog(N2, el, color=C_A, lw=1.6, ls="--"); ax.loglog(N2, pl, color=C_M, lw=1.6, ls="--")
+    ax.loglog(N2, el + pl, color=C_AX, lw=2.4)
+    nt = (0.5 / 0.006) ** (1 / (0.6 - 0.09))
+    ax.axvline(nt, color=C_MUTE, lw=0.9, ls=":")
+    ax.axvspan(10, nt, color=C_M, alpha=0.05); ax.axvspan(nt, 1e7, color=C_A, alpha=0.05)
+    ax.text(nt * 1.15, 0.2, "천이수명 2Nt", fontsize=8.5, color=C_MUTE)
+    ax.text(14, 1.4e-3, "저주기 피로 (LCF)\n소성 변형률이 수명 지배", fontsize=8.5, color=C_M)
+    ax.text(3e4, 6e-3, "고주기 피로 (HCF)\n탄성(응력)이 수명 지배", fontsize=8.5, color=C_A)
+    ax.text(2e5, 1.2e-3, "탄성 (Basquin)", fontsize=8.5, color=C_A)
+    ax.text(25, 0.12, "소성 (Coffin–Manson)", fontsize=8.5, color=C_M)
+    ax.text(2.2e2, 2.3e-2, "전체 = 탄성 + 소성", fontsize=9, color=C_AX, fontweight="bold")
+    ax.set_xlim(10, 1e7); ax.set_ylim(5e-4, 0.5)
+    ax.set_xlabel("파단까지 반전수 2Nf (log)", fontsize=10.5, color=C_AX)
+    ax.set_ylabel("변형률 진폭 Δε/2 (log)", fontsize=10.5, color=C_AX)
+    ax.set_xticks([]); ax.set_yticks([]); ax.minorticks_off(); ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title("변형률–수명 곡선 — 두 직선의 합이 저주기·고주기를 잇는다 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "strain-life")
+
+
+def fig_deformation_map():
+    """변형 기구 지도 (Ashby–Frost 형) — σ/G 대 T/Tm 의 지배 기구 영역 (개략)."""
+    fig, ax = plt.subplots(figsize=(7.0, 4.8))
+    x = np.linspace(0, 1, 200)
+    b_plast = -2.6 - 1.2 * x            # 이 위 = 전위 활주(저온 소성)
+    b_diff = -4.6 + 0.0 * x             # 이 아래 = 확산 크리프
+    ax.fill_between(x, -1.4, -0.8, color=C_MUTE, alpha=0.18)
+    ax.fill_between(x, b_plast, -1.4, color=C_M, alpha=0.16)
+    hi = x >= 0.35
+    ax.fill_between(x[hi], b_diff[hi], b_plast[hi], color=C_G, alpha=0.18)
+    ax.fill_between(x[hi], -6.5, b_diff[hi], color=C_A, alpha=0.16)
+    ax.fill_between(x[~hi], -6.5, b_plast[~hi], color="#e5e7eb", alpha=0.6)
+    ax.plot(x, b_plast, color=C_AX, lw=1); ax.axhline(-1.4, color=C_AX, lw=1)
+    ax.plot(x[hi], b_diff[hi], color=C_AX, lw=1); ax.plot([0.35, 0.35], [-6.5, b_plast[hi][0]], color=C_AX, lw=1)
+    ax.plot([0.7, 0.7], [-6.5, -4.6], color=C_AX, lw=0.8, ls="--")
+    ax.text(0.5, -1.1, "이론 전단강도 (결함 없는 결정)", ha="center", fontsize=8.5, color=C_AX)
+    ax.text(0.3, -2.4, "전위 활주 (저온 소성)", ha="center", fontsize=9, color=C_M)
+    ax.text(0.66, -3.9, "멱법칙 크리프 (전위 크리프)", ha="center", fontsize=9, color=C_G)
+    ax.text(0.52, -5.6, "확산 크리프\n입계 확산 (Coble)", ha="center", fontsize=8.5, color=C_A)
+    ax.text(0.86, -5.6, "확산 크리프\n격자 확산\n(Nabarro–Herring)", ha="center", fontsize=8.5, color=C_A)
+    ax.text(0.17, -5.0, "탄성 영역\n(측정 가능한\n흐름 없음)", ha="center", fontsize=8.5, color=C_AX)
+    ax.set_xlim(0, 1); ax.set_ylim(-6.5, -0.8)
+    ax.set_xlabel("상동온도 T / Tm", fontsize=10.5, color=C_AX)
+    ax.set_ylabel("정규화 응력 log(σ / G)", fontsize=10.5, color=C_AX)
+    ax.set_yticks([]); ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    ax.set_title("변형 기구 지도 — 응력과 온도가 '어떻게 변형하는가'를 고른다 (개략)", fontsize=10.5, color=C_AX)
+    fig.text(0.5, -0.02, "경계 위치는 재료·결정립 크기·기준 변형속도에 따라 이동한다. 결정립이 작을수록 확산(특히 Coble) 크리프 영역이 넓어진다.",
+             ha="center", fontsize=8, color=C_MUTE)
+    save(fig, "deformation-map")
+
+
+def fig_ce_weldability():
+    """탄소당량(IIW) 구간과 용접성 — 예시는 중앙 조성으로 계산."""
+    fig, ax = plt.subplots(figsize=(8.6, 3.4))
+    zones = [(0.2, 0.40, "#4c9a5a", "양호 — 대개 예열 없이 용접"), (0.40, 0.60, "#d9a92e", "주의 — 예열·저수소 관리"),
+             (0.60, 0.90, C_M, "곤란 — 예열 + 후열(PWHT)·저수소 필수")]
+    for lo, hi, col, lab in zones:
+        ax.barh(0, hi - lo, left=lo, height=0.5, color=col, alpha=0.85, edgecolor="white", lw=1.5)
+        ax.text((lo + hi) / 2, 0, lab, ha="center", va="center", fontsize=8.6, color="white", fontweight="bold")
+    ex = [("AISI 1020 약 0.28", 0.205 + 0.45 / 6), ("AISI 4140 약 0.78", 0.405 + 0.875 / 6 + (0.95 + 0.2) / 5)]
+    for lab, v in ex:
+        ax.plot([v, v], [0.28, 0.52], color=C_AX, lw=1.2)
+        ax.text(v, 0.58, lab, ha="center", fontsize=8.5, color=C_AX)
+    ax.text(0.55, -0.62, "CE(IIW) = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15   · 예시는 규격 조성범위의 중앙값으로 계산",
+            ha="center", fontsize=8.6, color=C_AX)
+    ax.set_xlim(0.2, 0.9); ax.set_ylim(-0.8, 0.8); ax.set_yticks([])
+    ax.set_xlabel("탄소당량 CE (IIW, wt%)", fontsize=10, color=C_AX)
+    ax.spines[["top", "right", "left"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    ax.set_title("탄소당량 — 합금원소를 탄소로 환산해 열영향부 경화·저온균열 위험을 가늠한다 (개략 구간)", fontsize=10, color=C_AX)
+    save(fig, "ce-weldability")
+
+
+def fig_ashby_index():
+    """Ashby E–ρ 지도 + 성능지수 가이드라인 (기울기 1·2·3)."""
+    from matplotlib.patches import Ellipse
+    fig, ax = plt.subplots(figsize=(6.8, 5.0))
+    fams = [("금속", 0.85, 2.0, 0.65, 0.7, C_A), ("세라믹", 0.6, 2.4, 0.55, 0.9, C_M),
+            ("복합재", 0.25, 1.65, 0.22, 0.9, C_G), ("폴리머", 0.1, 0.0, 0.25, 1.4, "#4c9a5a"),
+            ("발포체", -0.95, -1.6, 0.85, 1.6, C_MUTE)]
+    for name, lx, ly, w, h, col in fams:
+        ax.add_patch(Ellipse((lx, ly), w, h, angle=18, facecolor=col, alpha=0.22, edgecolor=col, lw=1.4))
+        ax.text(lx, ly, name, ha="center", va="center", fontsize=9.5, color=col, fontweight="bold")
+    lr = np.linspace(-2, 1.5, 10)
+    for c0 in (-1.2, 0.3, 1.8):                   # 보 굽힘 지수 E^(1/2)/ρ 의 등성능선 (기울기 2)
+        ax.plot(lr, 2 * lr + c0, color=C_AX, lw=1.0, ls="--")
+    ax.text(-1.9, 0.6, "파선: E^(1/2)/ρ = 일정\n(보 굽힘, 기울기 2)", fontsize=8.3, color=C_AX)
+    ax.annotate("", xy=(-0.75, 1.55), xytext=(-0.15, 1.25),
+                arrowprops=dict(arrowstyle="->", color=C_M, lw=1.6))
+    ax.text(-0.5, 1.75, "성능 ↑", fontsize=9, color=C_M, fontweight="bold")
+    ax.text(1.45, -3.0, "하중 방식별 기울기 (log E 대 log ρ)\n인장 막대 E/ρ → 1\n보 굽힘 E^(1/2)/ρ → 2\n판 굽힘 E^(1/3)/ρ → 3",
+            fontsize=8.2, color=C_AX, ha="right", va="bottom",
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="white", edgecolor=C_MUTE, lw=0.8))
+    ax.set_xlim(-2, 1.5); ax.set_ylim(-3.2, 3.4)
+    ax.set_xticks([-2, -1, 0, 1]); ax.set_xticklabels(["0.01", "0.1", "1", "10"])
+    ax.set_yticks([-3, -2, -1, 0, 1, 2, 3]); ax.set_yticklabels(["0.001", "0.01", "0.1", "1", "10", "100", "1000"])
+    ax.set_xlabel("밀도 ρ (Mg/m³, log)", fontsize=10.5, color=C_AX); ax.set_ylabel("영률 E (GPa, log)", fontsize=10.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    ax.set_title("Ashby 성능지수 — 하중 방식이 기울기를 정한다 (재료군 위치 개략)", fontsize=10.5, color=C_AX)
+    save(fig, "ashby-index")
+
+
+def fig_spinodal():
+    """정규용액 모델: 자유에너지 쌍봉(Ω=2.6) + 바이노달·스피노달 (T/Tc 대 조성)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    x = np.linspace(0.002, 0.998, 600)
+    om = 2.6
+    G = x * np.log(x) + (1 - x) * np.log(1 - x) + om * x * (1 - x)
+    a1.plot(x, G, color=C_AX, lw=2.0)
+    xs = 0.5 - np.sqrt(0.25 - 1 / (2 * om))
+    lo, hi = 0.01, 0.49
+    for _ in range(60):                                   # 이분법: ln(x/(1-x)) + Ω(1-2x) = 0
+        mid = (lo + hi) / 2
+        f = np.log(mid / (1 - mid)) + om * (1 - 2 * mid)
+        lo, hi = (mid, hi) if f < 0 else (lo, mid)
+    xb = (lo + hi) / 2
+    gf = lambda v: v * np.log(v) + (1 - v) * np.log(1 - v) + om * v * (1 - v)
+    a1.plot([xb, 1 - xb], [gf(xb), gf(1 - xb)], color=C_A, lw=1.2, ls="--")
+    for v, col, lab, off in [(xb, C_A, "바이노달(공통접선)", (-118, 8)), (xs, C_M, "스피노달(변곡점)", (14, 6))]:
+        a1.plot([v, 1 - v], [gf(v), gf(1 - v)], "o", color=col, ms=6)
+        a1.annotate(lab, xy=(1 - v, gf(1 - v)), xytext=off, textcoords="offset points", fontsize=8, color=col)
+    a1.axvspan(xs, 1 - xs, color=C_M, alpha=0.06)
+    a1.text(0.5, 0.88, "∂²G/∂x² < 0\n장벽 없이 분해", ha="center", fontsize=8.3, color=C_M, transform=a1.transAxes)
+    a1.set_xlabel("조성 x (B 분율)", fontsize=10, color=C_AX); a1.set_ylabel("혼합 자유에너지 G (개략)", fontsize=10, color=C_AX)
+    a1.set_yticks([]); a1.spines[["top", "right"]].set_visible(False); a1.tick_params(colors=C_AX, labelsize=8.5)
+    a1.set_title("T < Tc 에서의 자유에너지 곡선", fontsize=10, color=C_AX)
+    xx = np.concatenate([np.geomspace(1e-9, 0.01, 80), np.linspace(0.01, 0.49, 200)])
+    xx = np.concatenate([xx, 1 - xx[::-1]])
+    a2.plot(xx, np.where(np.abs(xx - 0.5) < 1e-9, 1.0, 2 * (1 - 2 * xx) / np.log((1 - xx) / xx)), color=C_A, lw=2.0)
+    a2.plot(xx, 4 * xx * (1 - xx), color=C_M, lw=2.0, ls="--")
+    a2.text(0.5, 1.07, "단일상 (고용체)", ha="center", fontsize=9, color=C_AX)
+    a2.text(0.5, 0.55, "스피노달 분해", ha="center", fontsize=9, color=C_M)
+    a2.annotate("핵생성·성장\n(두 선 사이)", xy=(0.17, 0.82), xytext=(0.02, 1.08), fontsize=8.3, color=C_A,
+                arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9))
+    a2.set_xlim(0, 1); a2.set_ylim(0, 1.2)
+    a2.set_xlabel("조성 x", fontsize=10, color=C_AX); a2.set_ylabel("T / Tc", fontsize=10, color=C_AX)
+    a2.spines[["top", "right"]].set_visible(False); a2.tick_params(colors=C_AX, labelsize=8.5)
+    a2.set_title("혼화성 간극: 바이노달(실선)·스피노달(파선)", fontsize=10, color=C_AX)
+    save(fig, "spinodal")
+
+
+def fig_mim_process():
+    """MIM 공정 흐름 — 혼련·사출·탈지·소결·후처리, 소결 수축."""
+    fig, ax = plt.subplots(figsize=(10.0, 3.6))
+    steps = [("① 혼련", "미세 금속분말 + 바인더\n→ 피드스톡(펠릿)", 1.0, C_MUTE),
+             ("② 사출성형", "금형에 사출\n→ 그린 파트", 1.0, C_G),
+             ("③ 탈지", "바인더 제거\n→ 다공질 브라운 파트", 1.0, "#d9a92e"),
+             ("④ 소결", "고온에서 치밀화\n선수축 약 15–20 %", 0.82, C_A),
+             ("⑤ 후처리", "열처리·교정·\n최소 가공", 0.82, C_AX)]
+    for i, (h, body, sc, col) in enumerate(steps):
+        x0 = i * 2.0
+        w = 1.1 * sc; hgt = 0.8 * sc
+        ax.add_patch(Rectangle((x0 + 0.45 - w / 2 + 0.25, 1.35 - hgt / 2), w, hgt, facecolor=col, alpha=0.75,
+                               edgecolor="white", lw=1.5))
+        ax.text(x0 + 0.7, 2.15, h, ha="center", fontsize=10, color=C_AX, fontweight="bold")
+        ax.text(x0 + 0.7, 0.45, body, ha="center", va="center", fontsize=8.4, color=C_AX)
+        if i < len(steps) - 1:
+            ax.annotate("", xy=(x0 + 1.75, 1.35), xytext=(x0 + 1.35, 1.35),
+                        arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.4))
+    ax.text(5.0, -0.35, "소결 수축을 미리 감안해 금형을 키운다 — 수축 편차가 치수 공차의 핵심 변수.",
+            ha="center", fontsize=8.5, color=C_MUTE)
+    ax.set_xlim(-0.2, 9.8); ax.set_ylim(-0.6, 2.5); ax.axis("off")
+    ax.set_title("금속사출성형(MIM) — 플라스틱처럼 찍고, 금속으로 굽는다", fontsize=11, color=C_AX)
+    save(fig, "mim-process")
+
+
+def fig_g_r_map():
+    """응고 지도 — 온도구배 G 와 응고속도 R: G/R 은 형태, G·R(냉각속도)은 크기."""
+    fig, ax = plt.subplots(figsize=(6.8, 5.0))
+    lr = np.linspace(-6, 1, 50)
+    for c, lab in [(9.0, "G/R 큼 → 평면"), (7.5, "셀"), (6.0, "주상 수지상"), (4.5, "등축 수지상")]:
+        ax.plot(lr, lr + c, color=C_AX, lw=0.9, ls="--")
+    labels = [("평면", -5.6, 4.6), ("셀", -5.6, 2.85), ("주상 수지상", -5.0, 1.25), ("등축 수지상", -3.2, 0.95)]
+    for lab, xx, yy in labels:
+        ax.text(xx, yy, lab, fontsize=9, color=C_AX, rotation=35)
+    for c in (1.0, 3.0, 5.0):
+        ax.plot(lr, -lr + c, color=C_MUTE, lw=0.8, ls=":")
+    ax.annotate("", xy=(-2.6, 7.4), xytext=(-3.6, 6.4), arrowprops=dict(arrowstyle="->", color=C_MUTE, lw=1.2))
+    ax.text(-5.85, 7.55, "G·R (냉각속도) ↑ → 조직이 미세해진다", fontsize=8.5, color=C_MUTE)
+    fig.text(0.5, -0.01, "파선 = G/R 일정(형태 경계) · 점선 = G·R 일정(같은 냉각속도)", ha="center", fontsize=8.3, color=C_MUTE)
+    regions = [("사형 주조", -5.0, -4.0, 2.0, 3.0, "#8a6d3b"), ("용접", -3.0, -2.0, 4.0, 5.0, C_G),
+               ("LPBF", -1.0, 0.0, 6.0, 7.0, C_M)]
+    for name, x0, x1, y0, y1, col in regions:
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=col, alpha=0.25, edgecolor=col, lw=1.4))
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2, name, ha="center", va="center", fontsize=9, color=col, fontweight="bold")
+    ax.set_xlim(-6, 1); ax.set_ylim(1, 8)
+    ax.set_xticks(range(-6, 2)); ax.set_xticklabels([f"1e{v}" for v in range(-6, 2)])
+    ax.set_yticks(range(1, 9)); ax.set_yticklabels([f"1e{v}" for v in range(1, 9)])
+    ax.set_xlabel("응고속도 R (m/s, log)", fontsize=10.5, color=C_AX); ax.set_ylabel("온도구배 G (K/m, log)", fontsize=10.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=8.5)
+    ax.set_title("응고 지도 — G/R 이 형태를, G·R 이 크기를 정한다 (공정 위치 개략)", fontsize=10.5, color=C_AX)
+    save(fig, "g-r-map")
+
+
+def fig_lpbf_process_window():
+    """LPBF 공정창 — 출력 P 대 주사속도 v, 등 VED 선과 결함 영역 (축 눈금 없는 개략)."""
+    fig, ax = plt.subplots(figsize=(6.8, 4.8))
+    v = np.linspace(0.05, 1.0, 200)
+    low, high = 0.35, 1.25                      # P = k·v 의 기울기 = 등 VED
+    ax.fill_between(v, 0, np.minimum(low * v, 1.05), color=C_A, alpha=0.16)
+    ax.fill_between(v, np.minimum(high * v, 1.05), 1.05, color=C_M, alpha=0.16)
+    ax.fill_between(v, np.minimum(low * v, 1.05), np.minimum(high * v, 1.05), where=v < 0.8, color="#4c9a5a", alpha=0.18)
+    ax.fill_between(v, np.minimum(low * v, 1.05), np.minimum(high * v, 1.05), where=v >= 0.8, color=C_G, alpha=0.22)
+    for k, lab in [(low, "VED 하한"), (0.7, "등 VED 선"), (high, "VED 상한")]:
+        ax.plot(v, k * v, color=C_AX, lw=0.9, ls="--")
+        ax.text(0.62, k * 0.62 + 0.025, lab, fontsize=8, color=C_AX, ha="right",
+                rotation=np.degrees(np.arctan(k * 0.95 / 1.05 * 4.8 / 6.8 * 1.25)))
+    ax.text(0.78, 0.12, "융합 불량(LoF)\n에너지 부족 · 불규칙 기공", ha="center", fontsize=8.8, color=C_A)
+    ax.text(0.2, 0.85, "키홀\n과도한 에너지 · 구형 기공", ha="center", fontsize=8.8, color=C_M)
+    ax.text(0.33, 0.29, "치밀 영역", ha="center", fontsize=9.5, color="#2f6d3a", fontweight="bold")
+    ax.text(0.9, 0.7, "볼링\n가늘고 긴 용융풀\n이 끊어짐", ha="center", fontsize=8.3, color=C_G)
+    ax.text(0.5, -0.17, "VED = P / (v · h · t)   (h 해치 간격, t 층 두께)", ha="center", fontsize=8.8, color=C_AX,
+            transform=ax.transAxes)
+    ax.set_xlim(0.05, 1.0); ax.set_ylim(0, 1.05); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_xlabel("주사 속도 v →", fontsize=10.5, color=C_AX); ax.set_ylabel("레이저 출력 P →", fontsize=10.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_title("LPBF 공정창 — 같은 VED 라도 P·v 조합에 따라 결함이 갈린다 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "lpbf-process-window")
+
+
 if __name__ == "__main__":
     fig_modulus_temperature()
     fig_conductivity_strength()
@@ -3096,4 +3508,18 @@ if __name__ == "__main__":
     fig_galling_mechanism()
     fig_binary_phase_diagram()
     fig_pren_ladder()
+    fig_uns_copper_ranges()
+    fig_edge_dislocation()
+    fig_crystal_structures()
+    fig_cct_curve()
+    fig_true_vs_engineering()
+    fig_bauschinger()
+    fig_strain_life()
+    fig_deformation_map()
+    fig_ce_weldability()
+    fig_ashby_index()
+    fig_spinodal()
+    fig_mim_process()
+    fig_g_r_map()
+    fig_lpbf_process_window()
     print("done →", os.path.abspath(OUT))

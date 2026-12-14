@@ -2,7 +2,7 @@
   "stable_id": "MET-0375",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-pure",
     "alloy_base": "F-AB-c12000",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "G_0136",
   "name": "C12000 — As-supplied (Wrought)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Pure",
   "tier": "generic",
   "manufacturers": [
     "Generic"
@@ -252,6 +252,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

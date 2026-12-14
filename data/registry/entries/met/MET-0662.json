@@ -61,13 +61,6 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": {
-      "min": 131,
-      "max": 131,
-      "typical": 131,
-      "n": 2,
-      "confidence": "handbook"
-    },
     "thermal_conductivity": {
       "min": 57.5,
       "max": 57.5,
@@ -224,7 +217,7 @@
       240,
       40,
       186,
-      131,
+      null,
       57.5
     ]
   ],
@@ -256,7 +249,6 @@
   "uts": 240,
   "elongation": 40,
   "modulus": 186,
-  "hardness": 131,
   "thermal_conductivity": 57.5,
   "fatigue_strength": 110,
   "impact_strength": 50,
@@ -328,7 +320,21 @@
       "had_scalar": true,
       "val_scalar": 180
     },
-    "_basis": "pure Ta wrought annealed 기준값 (As-built→wrought; 공백 채움). fatigue=0.46·UTS (endurance 상한 ≤0.63 준수)",
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 131,
+        "max": 131,
+        "typical": 131,
+        "n": 2,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 131,
+      "range_pos": 5,
+      "scalar_pos": 27
+    },
+    "_basis": "pure Ta wrought annealed 기준값 (As-built→wrought; 공백 채움). fatigue=0.46·UTS (endurance 상한 ≤0.63 준수). 2026-12 NSLMDB 동기화: 남아 있던 HV 131 은 Colibrium M2 LPBF **as-built** 실측이라 이 가공재 소둔 entry 에 맞지 않아 비운다.",
     "_src": "사용자 지시 + pure Ta annealed 표준 (sibling MET-0660)",
     "points": {
       "from": []

@@ -20,24 +20,27 @@
     "EOS",
     "Nikon SLM Solutions",
     "3D Systems",
-    "BLT"
+    "BLT",
+    "Renishaw"
   ],
   "machines": [
-    "M2 cusing",
+    "M2 Series 5",
     "M400-4",
     "M290",
     "SLM 280",
     "SLM 500",
     "NXG XII 600",
     "M300-4",
-    "M400-9",
-    "M290-1",
+    "M400",
+    "M300-4 1kW",
+    "M290 1kW",
     "X Line 2000R",
     "DMP Flex 350",
-    "ProX DMP 320",
+    "ProX DMP 320 [discontinued]",
     "DMP Flex 350 Triple",
     "DMP Factory 500",
-    "BLT (any)"
+    "BLT (any)",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -55,21 +58,21 @@
       "min": 195,
       "max": 195,
       "typical": 195,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
       "min": 310,
       "max": 310,
       "typical": 310,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
       "min": 13,
       "max": 13,
       "typical": 13,
-      "n": 3,
+      "n": 5,
       "confidence": "measured"
     },
     "modulus": {
@@ -278,6 +281,24 @@
       75,
       null,
       130
+    ],
+    [
+      2.67,
+      195,
+      310,
+      13,
+      75,
+      null,
+      130
+    ],
+    [
+      2.67,
+      195,
+      310,
+      13,
+      75,
+      null,
+      130
     ]
   ],
   "machinability": "Good",
@@ -290,7 +311,7 @@
     "cte": 21,
     "cp": 910,
     "poisson": 0.33,
-    "vendor_count": 49,
+    "vendor_count": 66,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -312,7 +333,7 @@
   "hardness": null,
   "thermal_conductivity": 130,
   "impact_strength": 12,
-  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT",
+  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT, Renishaw",
   "process": "LPBF",
   "source": "EOS — AlSi10Mg for DMLS/LPBF",
   "aliases": [

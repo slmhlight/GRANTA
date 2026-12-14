@@ -1030,36 +1030,6 @@
     "Cr": "0.3~0.7"
    },
    "ranges": {
-    "yield_strength": {
-     "typical": 550,
-     "min": 300,
-     "max": 750,
-     "confidence": "handbook"
-    },
-    "uts": {
-     "typical": 700,
-     "min": 500,
-     "max": 900,
-     "confidence": "handbook"
-    },
-    "elongation": {
-     "typical": 12,
-     "min": 6,
-     "max": 20,
-     "confidence": "handbook"
-    },
-    "hardness": {
-     "typical": 200,
-     "min": 130,
-     "max": 280,
-     "confidence": "handbook"
-    },
-    "fatigue_strength": {
-     "typical": 230,
-     "min": 180,
-     "max": 280,
-     "confidence": "handbook"
-    },
     "modulus": {
      "typical": 130,
      "min": 125,
@@ -1073,9 +1043,8 @@
      "confidence": "handbook"
     }
    },
-   "reason": "CuNi2SiCr (C7026/CuNi2.5Si0.8Cr) — Wieland/KME datasheet. Cold-rolled σy 550-650 / UTS 700-850. CSV σy=200/UTS=275 mock 정정.",
+   "reason": "CuNi2SiCr (C7026/CuNi2.5Si0.8Cr) — Wieland/KME datasheet: 조성·탄성계수·밀도. 2026-12 NSLMDB 동기화: 기계 물성(σy·UTS·연신·경도·σf) 보정은 뺐다 — 이 4 entry 는 LPBF 이고 'CSV mock' 이라던 275/200 MPa 는 GE M2 Series 5 CuNi2SiCr as-built 실측(HV 85)이며, 열처리(SOLN+AGE) 실측 620/485 MPa·HV 201 도 NSLMDB 에 있다. 냉간압연 가공재 값(550/700)을 LPBF 에 덮으면 대체 판단이 틀린다.",
    "stableIds": [
-    "MET-0423",
     "MET-0424",
     "MET-0425",
     "MET-0426"

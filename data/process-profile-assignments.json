@@ -1,6 +1,6 @@
 {
  "_note": "생성물: pnpm build:profiles (scripts/build-process-profiles.mjs). 직접 수정 금지 — 교정은 data/process-profile-overrides.json (stable_id + src). 키 의미: mach=절삭성 프로파일(process-profiles.json), weld=용접성 모델(ce|schaeffler|none), ht=HT family(ht-alloy-specific.ts familyName), htc=조건 클래스, insight=선택 인사이트 그룹(selection-insights.json).",
- "entries": 1031,
+ "entries": 1085,
  "ht_families_parsed": 35,
  "assignments": {
   "CER-0001": {
@@ -534,7 +534,6 @@
    "colorf": "Steel",
    "mach": "crmo",
    "weld": "ce",
-   "htc": "as-built",
    "htg": "h01-aisi",
    "wg": "w03-aisi",
    "insight": "carbon-alloy-steel",
@@ -948,7 +947,6 @@
    "colorf": "Steel",
    "mach": "case-hard",
    "weld": "ce",
-   "htc": "as-built",
    "htg": "h21-case-base",
    "wg": "w03-aisi",
    "insight": "carbon-alloy-steel",
@@ -1087,7 +1085,7 @@
    "corr": "al-cast-am"
   },
   "MET-0097": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-fm",
    "weld": "none",
    "htc": "aged",
@@ -1098,7 +1096,7 @@
    "corr": "al-wrought"
   },
   "MET-0099": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-fm",
    "weld": "none",
    "htg": "h02-aa",
@@ -1108,7 +1106,7 @@
    "corr": "al-wrought"
   },
   "MET-0100": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "soft",
@@ -1120,7 +1118,7 @@
    "corr": "al-wrought"
   },
   "MET-0101": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1131,7 +1129,7 @@
    "corr": "al-wrought"
   },
   "MET-0102": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1143,7 +1141,7 @@
    "corr": "al-wrought"
   },
   "MET-0103": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htg": "h02-aa",
@@ -1153,7 +1151,7 @@
    "corr": "al-wrought"
   },
   "MET-0104": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "soft",
@@ -1164,7 +1162,7 @@
    "corr": "al-wrought"
   },
   "MET-0105": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "cold",
@@ -1176,7 +1174,7 @@
    "corr": "al-wrought"
   },
   "MET-0106": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "soft",
@@ -1188,7 +1186,7 @@
    "corr": "al-wrought"
   },
   "MET-0107": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1199,7 +1197,7 @@
    "corr": "al-wrought"
   },
   "MET-0108": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1210,7 +1208,7 @@
    "corr": "al-wrought"
   },
   "MET-0109": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1222,7 +1220,7 @@
    "corr": "al-wrought"
   },
   "MET-0110": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1233,7 +1231,7 @@
    "corr": "al-wrought"
   },
   "MET-0112": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1244,7 +1242,7 @@
    "corr": "al-wrought"
   },
   "MET-0114": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1255,7 +1253,7 @@
    "corr": "al-wrought"
   },
   "MET-0117": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "soft",
@@ -1267,7 +1265,7 @@
    "corr": "al-wrought"
   },
   "MET-0118": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1278,7 +1276,7 @@
    "corr": "al-wrought"
   },
   "MET-0119": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "ht": "AA 2xxx Al-Cu (e.g., 2024, 2014, 2219)",
@@ -1289,7 +1287,7 @@
    "corr": "al-wrought"
   },
   "MET-0120": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htg": "h02-aa",
@@ -1299,7 +1297,7 @@
    "corr": "al-wrought"
   },
   "MET-0121": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htg": "h02-aa",
@@ -1309,7 +1307,7 @@
    "corr": "al-wrought"
   },
   "MET-0122": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1320,7 +1318,7 @@
    "corr": "al-wrought"
   },
   "MET-0123": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htg": "h02-aa",
@@ -1330,7 +1328,7 @@
    "corr": "al-wrought"
   },
   "MET-0124": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1362,7 +1360,7 @@
    "corr": "al-wrought"
   },
   "MET-0127": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1373,7 +1371,7 @@
    "corr": "al-wrought"
   },
   "MET-0128": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-2xxx",
    "weld": "none",
    "htc": "aged",
@@ -1428,7 +1426,7 @@
    "corr": "al-cast-am"
   },
   "MET-0133": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "soft",
@@ -1439,7 +1437,7 @@
    "corr": "al-wrought"
   },
   "MET-0134": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1449,7 +1447,7 @@
    "corr": "al-wrought"
   },
   "MET-0135": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1459,7 +1457,7 @@
    "corr": "al-wrought"
   },
   "MET-0136": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "soft",
@@ -1470,7 +1468,7 @@
    "corr": "al-wrought"
   },
   "MET-0137": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1480,7 +1478,7 @@
    "corr": "al-wrought"
   },
   "MET-0138": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1490,7 +1488,7 @@
    "corr": "al-wrought"
   },
   "MET-0139": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1500,7 +1498,7 @@
    "corr": "al-wrought"
   },
   "MET-0140": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "soft",
@@ -1511,7 +1509,7 @@
    "corr": "al-wrought"
   },
   "MET-0141": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1521,7 +1519,7 @@
    "corr": "al-wrought"
   },
   "MET-0142": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "soft",
@@ -1532,7 +1530,7 @@
    "corr": "al-wrought"
   },
   "MET-0143": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1542,7 +1540,7 @@
    "corr": "al-wrought"
   },
   "MET-0144": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "qt",
@@ -1553,7 +1551,7 @@
    "corr": "al-wrought"
   },
   "MET-0148": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htc": "soft",
@@ -1564,7 +1562,7 @@
    "corr": "al-wrought"
   },
   "MET-0149": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1574,7 +1572,7 @@
    "corr": "al-wrought"
   },
   "MET-0150": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1584,7 +1582,7 @@
    "corr": "al-wrought"
   },
   "MET-0151": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1594,7 +1592,7 @@
    "corr": "al-wrought"
   },
   "MET-0152": {
-   "colorf": "Magnesium",
+   "colorf": "Aluminum",
    "mach": "al-5xxx",
    "weld": "none",
    "htg": "h17-al-nonheat",
@@ -1690,23 +1688,22 @@
    "corr": "al-wrought"
   },
   "MET-0161": {
-   "colorf": "Copper",
-   "mach": "al-2xxx",
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
    "weld": "none",
    "htc": "as-built",
    "htg": "h02-aa",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-wrought",
-   "corr": "al-wrought"
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
   },
   "MET-0162": {
    "colorf": "Aluminum",
    "mach": "al-6xxx",
    "weld": "none",
    "htc": "as-built",
-   "htg": "h24-al-advanced",
-   "wg": "w21-alsi10mg",
+   "htg": "h02-aa",
    "insight": "aluminum",
    "cg": "al-wrought",
    "corr": "al-wrought"
@@ -1716,8 +1713,7 @@
    "mach": "al-6xxx",
    "weld": "none",
    "htc": "aged",
-   "htg": "h24-al-advanced",
-   "wg": "w21-alsi10mg",
+   "htg": "h02-aa",
    "insight": "aluminum",
    "cg": "al-wrought",
    "corr": "al-wrought"
@@ -1820,7 +1816,7 @@
    "corr": "al-wrought"
   },
   "MET-0173": {
-   "colorf": "Steel",
+   "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
    "htc": "as-built",
@@ -1831,7 +1827,7 @@
    "corr": "al-cast-am"
   },
   "MET-0174": {
-   "colorf": "Steel",
+   "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
    "htg": "h24-al-advanced",
@@ -2191,7 +2187,7 @@
    "corr": "al-wrought"
   },
   "MET-0215": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-7xxx",
    "weld": "none",
    "htg": "h02-aa",
@@ -2201,7 +2197,7 @@
    "corr": "al-wrought"
   },
   "MET-0216": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-7xxx",
    "weld": "none",
    "htc": "aged",
@@ -3369,7 +3365,7 @@
    "corr": "cocr"
   },
   "MET-0351": {
-   "colorf": "Nickel",
+   "colorf": "Cobalt",
    "mach": "cobalt",
    "weld": "none",
    "htc": "soft",
@@ -3496,7 +3492,7 @@
    "corr": "cu"
   },
   "MET-0363": {
-   "colorf": "Refractory",
+   "colorf": "Copper",
    "mach": "becu",
    "weld": "none",
    "htc": "qt",
@@ -3508,7 +3504,7 @@
    "corr": "cu"
   },
   "MET-0364": {
-   "colorf": "Refractory",
+   "colorf": "Copper",
    "mach": "becu",
    "weld": "none",
    "htc": "qt",
@@ -3933,7 +3929,7 @@
    "corr": "cu"
   },
   "MET-0406": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "bronze-wrought",
    "weld": "none",
    "htg": "h11-cu",
@@ -3943,7 +3939,7 @@
    "corr": "cu"
   },
   "MET-0407": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htg": "h11-cu",
@@ -3953,7 +3949,7 @@
    "corr": "cu"
   },
   "MET-0408": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htc": "soft",
@@ -3964,7 +3960,7 @@
    "corr": "cu"
   },
   "MET-0409": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htg": "h11-cu",
@@ -3974,7 +3970,7 @@
    "corr": "cu"
   },
   "MET-0410": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htc": "cold",
@@ -3995,7 +3991,7 @@
    "corr": "cu"
   },
   "MET-0412": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "bronze-wrought",
    "weld": "none",
    "htg": "h11-cu",
@@ -4101,17 +4097,6 @@
    "cg": "cu",
    "corr": "cu"
   },
-  "MET-0423": {
-   "colorf": "Copper",
-   "mach": "cu-crzr",
-   "weld": "none",
-   "htc": "aged",
-   "htg": "h11-cu",
-   "wg": "w51-c1",
-   "insight": "copper",
-   "cg": "cu",
-   "corr": "cu"
-  },
   "MET-0424": {
    "colorf": "Copper",
    "mach": "cu-crzr",
@@ -4156,7 +4141,7 @@
    "corr": "cu"
   },
   "MET-0428": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htc": "as-built",
@@ -4167,7 +4152,7 @@
    "corr": "cu"
   },
   "MET-0429": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htg": "h11-cu",
@@ -4177,7 +4162,7 @@
    "corr": "cu"
   },
   "MET-0430": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "cuni",
    "weld": "none",
    "htc": "soft",
@@ -4218,10 +4203,10 @@
    "corr": "cu"
   },
   "MET-0434": {
-   "colorf": "Refractory",
+   "colorf": "Copper",
    "mach": "cu-crzr",
    "weld": "none",
-   "htc": "as-built",
+   "htc": "hip",
    "htg": "h11-cu",
    "wg": "w51-c1",
    "insight": "copper",
@@ -4292,7 +4277,7 @@
    "corr": "cu"
   },
   "MET-0441": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "bronze-wrought",
    "weld": "none",
    "htg": "h11-cu",
@@ -4302,7 +4287,7 @@
    "corr": "cu"
   },
   "MET-0442": {
-   "colorf": "Nickel",
+   "colorf": "Copper",
    "mach": "bronze-wrought",
    "weld": "none",
    "htg": "h11-cu",
@@ -4995,6 +4980,7 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
+   "htc": "soft",
    "htg": "h12-ni-solidsol",
    "wg": "w31-hastelloy",
    "insight": "ni-superalloy",
@@ -5052,6 +5038,7 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
+   "htc": "hip",
    "htg": "h12-ni-solidsol",
    "wg": "w34-haynes",
    "insight": "ni-superalloy",
@@ -6035,7 +6022,7 @@
    "corr": "steel-alloy"
   },
   "MET-0640": {
-   "colorf": "Titanium",
+   "colorf": "Refractory",
    "mach": "refractory",
    "weld": "none",
    "htc": "as-built",
@@ -6046,7 +6033,7 @@
    "corr": "refractory"
   },
   "MET-0641": {
-   "colorf": "Titanium",
+   "colorf": "Refractory",
    "mach": "refractory",
    "weld": "none",
    "htc": "soft",
@@ -6067,7 +6054,7 @@
    "corr": "refractory"
   },
   "MET-0643": {
-   "colorf": "Titanium",
+   "colorf": "Refractory",
    "mach": "refractory",
    "weld": "none",
    "htg": "h16-refractory",
@@ -6361,8 +6348,8 @@
    "htc": "soft",
    "htg": "h25-zirconium",
    "wg": "w66-zirconiumb",
-   "insight": "refractory",
-   "cg": "refractory",
+   "insight": "zirconium",
+   "cg": "zirconium",
    "corr": "zirconium"
   },
   "MET-0672": {
@@ -6372,8 +6359,8 @@
    "htc": "soft",
    "htg": "h25-zirconium",
    "wg": "w66-zirconiumb",
-   "insight": "refractory",
-   "cg": "refractory",
+   "insight": "zirconium",
+   "cg": "zirconium",
    "corr": "zirconium"
   },
   "MET-0673": {
@@ -6382,8 +6369,8 @@
    "weld": "none",
    "htg": "h25-zirconium",
    "wg": "w66-zirconiumb",
-   "insight": "refractory",
-   "cg": "refractory",
+   "insight": "zirconium",
+   "cg": "zirconium",
    "corr": "zirconium"
   },
   "MET-0674": {
@@ -6703,7 +6690,7 @@
    "corr": "ss-austenitic"
   },
   "MET-0704": {
-   "colorf": "Nickel",
+   "colorf": "Steel",
    "mach": "ss-austenitic",
    "weld": "schaeffler",
    "htc": "aged",
@@ -7058,7 +7045,7 @@
    "corr": "ss-austenitic"
   },
   "MET-0763": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "ss-austenitic",
    "weld": "schaeffler",
    "htc": "soft",
@@ -7233,7 +7220,7 @@
    "corr": "ss-ferritic"
   },
   "MET-0793": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "ss-ferritic",
    "weld": "schaeffler",
    "htc": "soft",
@@ -7403,6 +7390,7 @@
    "colorf": "Steel",
    "mach": "ss-ph",
    "weld": "schaeffler",
+   "htc": "qt",
    "htg": "h03-17",
    "wg": "w06-aisi",
    "insight": "stainless",
@@ -7743,7 +7731,7 @@
    "corr": "steel-low"
   },
   "MET-0851": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "carbon-low",
    "weld": "ce",
    "htg": "h13-fe-anneal",
@@ -8693,7 +8681,7 @@
    "corr": "tool-steel"
   },
   "MET-0975": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "tool-steel",
    "weld": "ce",
    "htc": "soft",
@@ -8704,7 +8692,7 @@
    "corr": "tool-steel"
   },
   "MET-0976": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "tool-steel",
    "weld": "ce",
    "htc": "qt",
@@ -8715,7 +8703,7 @@
    "corr": "tool-steel"
   },
   "MET-0977": {
-   "colorf": "Refractory",
+   "colorf": "Steel",
    "mach": "tool-steel",
    "weld": "ce",
    "htc": "qt",
@@ -8964,7 +8952,7 @@
    "corr": "ti"
   },
   "MET-1000": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
    "htg": "h02-aa",
@@ -9202,7 +9190,7 @@
    "corr": "steel-alloy"
   },
   "MET-1023": {
-   "colorf": "Copper",
+   "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
    "htc": "aged",
@@ -9306,6 +9294,590 @@
    "insight": "carbon-alloy-steel",
    "cg": "steel-alloy",
    "corr": "steel-alloy"
+  },
+  "MET-1033": {
+   "colorf": "Steel",
+   "weld": "none",
+   "htg": "h35-cast-iron",
+   "insight": "cast-iron",
+   "cg": "cast-iron"
+  },
+  "MET-1034": {
+   "colorf": "Copper",
+   "weld": "none",
+   "htc": "qt",
+   "insight": "copper",
+   "cg": "cu",
+   "corr": "cu"
+  },
+  "MET-1035": {
+   "colorf": "Copper",
+   "mach": "cu-pure",
+   "weld": "none",
+   "htg": "h11-cu",
+   "insight": "copper",
+   "cg": "cu",
+   "corr": "cu"
+  },
+  "MET-1036": {
+   "colorf": "Magnesium",
+   "mach": "magnesium",
+   "weld": "none",
+   "htc": "aged",
+   "insight": "magnesium",
+   "cg": "mg",
+   "corr": "mg"
+  },
+  "MET-1037": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "ht": "17-4 PH stainless (UNS S17400)",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1038": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htc": "aged",
+   "ht": "17-4 PH stainless (UNS S17400)",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1039": {
+   "colorf": "Aluminum",
+   "mach": "al-2xxx",
+   "weld": "none",
+   "htc": "as-built",
+   "htg": "h02-aa",
+   "insight": "aluminum",
+   "cg": "al-wrought",
+   "corr": "al-wrought"
+  },
+  "MET-1040": {
+   "colorf": "Aluminum",
+   "mach": "al-2xxx",
+   "weld": "none",
+   "htc": "aged",
+   "htg": "h02-aa",
+   "insight": "aluminum",
+   "cg": "al-wrought",
+   "corr": "al-wrought"
+  },
+  "MET-1041": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "soft",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1042": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "aged",
+   "htg": "h24-al-advanced",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1043": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "soft",
+   "htg": "h24-al-advanced",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1044": {
+   "colorf": "Aluminum",
+   "mach": "al-2xxx",
+   "weld": "none",
+   "htc": "as-built",
+   "htg": "h02-aa",
+   "insight": "aluminum",
+   "cg": "al-wrought",
+   "corr": "al-wrought"
+  },
+  "MET-1045": {
+   "colorf": "Aluminum",
+   "mach": "al-2xxx",
+   "weld": "none",
+   "htg": "h02-aa",
+   "insight": "aluminum",
+   "cg": "al-wrought",
+   "corr": "al-wrought"
+  },
+  "MET-1047": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "aged",
+   "ht": "AlSi cast / AM (AlSi10Mg, AlSi12, A357)",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1048": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "aged",
+   "ht": "AlSi cast / AM (AlSi10Mg, AlSi12, A357)",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1049": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "AlSi cast / AM (AlSi10Mg, AlSi12, A357)",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1050": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "AlSi cast / AM (AlSi10Mg, AlSi12, A357)",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1051": {
+   "colorf": "Cobalt",
+   "mach": "cobalt",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "CoCrMo biomedical (ASTM F75 cast / F1537 wrought)",
+   "wg": "w43-cocrmo",
+   "insight": "cobalt",
+   "cg": "cocr",
+   "corr": "cocr"
+  },
+  "MET-1052": {
+   "colorf": "Cobalt",
+   "mach": "cobalt",
+   "weld": "none",
+   "htc": "as-built",
+   "insight": "cobalt",
+   "cg": "cocr",
+   "corr": "cocr"
+  },
+  "MET-1053": {
+   "colorf": "Cobalt",
+   "mach": "cobalt",
+   "weld": "none",
+   "htc": "soft",
+   "insight": "cobalt",
+   "cg": "cocr",
+   "corr": "cocr"
+  },
+  "MET-1054": {
+   "colorf": "Copper",
+   "weld": "none",
+   "htg": "h11-cu",
+   "insight": "copper",
+   "cg": "cu",
+   "corr": "cu"
+  },
+  "MET-1056": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htg": "h19-ni-cast-gp",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1057": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "htg": "h19-ni-cast-gp",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1058": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "as-built",
+   "htg": "h12-ni-solidsol",
+   "wg": "w31-hastelloy",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1059": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "htg": "h12-ni-solidsol",
+   "wg": "w31-hastelloy",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1060": {
+   "colorf": "Nickel",
+   "mach": "ni-super-solidsol",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Hastelloy X (UNS N06002, Ni-Cr-Mo-Fe-Co)",
+   "htg": "h12-ni-solidsol",
+   "wg": "w32-hastelloy",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1061": {
+   "colorf": "Nickel",
+   "mach": "ni-super-solidsol",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Haynes 282 (UNS N07208, γ' precipitation strengthened)",
+   "htg": "h12-ni-solidsol",
+   "wg": "w35-haynes",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1062": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Inconel 625 (UNS N06625, Ni-Cr-Mo-Nb solid solution)",
+   "htg": "h12-ni-solidsol",
+   "wg": "w26-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1063": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "aged",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1064": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1065": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1066": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1067": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1068": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "hip",
+   "htg": "h19-ni-cast-gp",
+   "wg": "w30-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
+  },
+  "MET-1069": {
+   "colorf": "Refractory",
+   "mach": "refractory",
+   "weld": "none",
+   "htg": "h16-refractory",
+   "wg": "w61-niobiumb",
+   "insight": "refractory",
+   "cg": "refractory",
+   "corr": "refractory"
+  },
+  "MET-1070": {
+   "colorf": "Steel",
+   "mach": "ss-austenitic",
+   "weld": "schaeffler",
+   "htc": "soft",
+   "htg": "h14-ss-aust",
+   "wg": "w78-superaustenitic",
+   "insight": "stainless",
+   "cg": "ss-austenitic",
+   "corr": "ss-austenitic"
+  },
+  "MET-1071": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htc": "as-built",
+   "htg": "h03-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1072": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htc": "soft",
+   "htg": "h03-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1074": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htc": "aged",
+   "ht": "15-5 PH stainless (UNS S15500, XM-12)",
+   "wg": "w09-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1075": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "ht": "17-4 PH stainless (UNS S17400)",
+   "wg": "w09-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1076": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htc": "soft",
+   "ht": "17-4 PH stainless (UNS S17400)",
+   "wg": "w09-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
+  },
+  "MET-1078": {
+   "colorf": "Titanium",
+   "mach": "ti-cp",
+   "weld": "none",
+   "htc": "soft",
+   "htg": "h18-ti-general",
+   "wg": "w22-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1079": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "Ti-6Al-4V (UNS R56400 Grade 5 / R56407 Grade 23 ELI)",
+   "htg": "h07-ti",
+   "wg": "w23-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1080": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "htc": "as-built",
+   "ht": "Ti-6Al-4V (UNS R56400 Grade 5 / R56407 Grade 23 ELI)",
+   "htg": "h07-ti",
+   "wg": "w23-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1081": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "ht": "Ti-6Al-4V (UNS R56400 Grade 5 / R56407 Grade 23 ELI)",
+   "htg": "h07-ti",
+   "wg": "w23-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1082": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "htc": "hip",
+   "ht": "Ti-6Al-4V (UNS R56400 Grade 5 / R56407 Grade 23 ELI)",
+   "htg": "h07-ti",
+   "wg": "w23-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1083": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "htc": "soft",
+   "ht": "Ti-6Al-4V (UNS R56400 Grade 5 / R56407 Grade 23 ELI)",
+   "htg": "h07-ti",
+   "wg": "w23-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1084": {
+   "colorf": "Titanium",
+   "mach": "ti-alloy",
+   "weld": "none",
+   "htc": "soft",
+   "htg": "h18-ti-general",
+   "wg": "w24-ti",
+   "insight": "titanium",
+   "cg": "ti",
+   "corr": "ti"
+  },
+  "MET-1085": {
+   "colorf": "Steel",
+   "mach": "tool-steel",
+   "weld": "ce",
+   "htc": "soft",
+   "ht": "Tool steel H13 (AISI H13 / DIN 1.2344 / JIS SKD61)",
+   "htg": "h29-tool-general",
+   "wg": "w10-h1",
+   "insight": "tool-steel",
+   "cg": "tool-steel",
+   "corr": "tool-steel"
+  },
+  "MET-1086": {
+   "colorf": "Steel",
+   "mach": "tool-steel",
+   "weld": "ce",
+   "htc": "qt",
+   "ht": "Tool steel H13 (AISI H13 / DIN 1.2344 / JIS SKD61)",
+   "htg": "h29-tool-general",
+   "wg": "w10-h1",
+   "insight": "tool-steel",
+   "cg": "tool-steel",
+   "corr": "tool-steel"
+  },
+  "MET-1087": {
+   "colorf": "Steel",
+   "mach": "maraging",
+   "weld": "ce",
+   "htc": "as-built",
+   "htg": "h06-maraging",
+   "insight": "tool-steel",
+   "cg": "maraging",
+   "corr": "maraging"
+  },
+  "MET-1088": {
+   "colorf": "Steel",
+   "mach": "maraging",
+   "weld": "ce",
+   "htg": "h06-maraging",
+   "insight": "tool-steel",
+   "cg": "maraging",
+   "corr": "maraging"
+  },
+  "MET-1089": {
+   "colorf": "Steel",
+   "mach": "maraging",
+   "weld": "ce",
+   "htc": "soft",
+   "htg": "h06-maraging",
+   "insight": "tool-steel",
+   "cg": "maraging",
+   "corr": "maraging"
+  },
+  "MET-1090": {
+   "colorf": "Aluminum",
+   "mach": "al-cast-am",
+   "weld": "none",
+   "htg": "h02-aa",
+   "wg": "w21-alsi10mg",
+   "insight": "aluminum",
+   "cg": "al-cast-am",
+   "corr": "al-cast-am"
+  },
+  "MET-1091": {
+   "colorf": "Steel",
+   "mach": "ss-ph",
+   "weld": "schaeffler",
+   "htg": "h03-17",
+   "wg": "w09-17",
+   "insight": "stainless-highperf",
+   "cg": "ss-ph",
+   "corr": "ss-ph"
   },
   "POL-0001": {
    "colorf": "Polymer",

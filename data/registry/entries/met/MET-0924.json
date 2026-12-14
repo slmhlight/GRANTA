@@ -3,7 +3,7 @@
   "family": {
     "category": "F-MET",
     "subcategory": "F-MET-titanium",
-    "alloy_base": "F-AB-ti-6al-4v-am",
+    "alloy_base": "F-AB-ti-6al-4v-grade-5-am",
     "element_families": [
       "F-EL-titanium-based"
     ]
@@ -11,47 +11,26 @@
   "legacy_id": "C_0009",
   "origin": "curated(material_db)",
   "id": "C_0009",
-  "name": "Ti-6Al-4V (AM) — Stress-relieved",
+  "name": "Ti-6Al-4V Grade 5 (AM) — Stress-relieved",
   "category": "Metal",
   "subcategory": "Titanium - α+β",
   "tier": "curated",
   "manufacturers": [
-    "3D Systems",
-    "GE Additive",
     "EOS",
-    "Nikon SLM Solutions",
-    "BLT",
+    "GE Additive",
+    "3D Systems",
     "Velo3D"
   ],
   "machines": [
-    "DMP Flex 100",
-    "DMP Flex 350",
-    "M2 cusing",
     "M290",
+    "M400",
     "M400-4",
     "M300-4",
-    "M290-3",
-    "M290-6",
-    "M400-3",
     "M4 Onyx",
-    "M290-4",
-    "M290-8",
     "M2 Series 5",
     "M Line",
-    "X Line 2000R",
-    "SLM 500 PROD",
-    "SLM 280 PREC",
-    "SLM 280 PRIM",
-    "SLM 280 PROD",
-    "SLM 500 PREC",
-    "SLM 500 PRIM",
-    "NXG XII 600 PRIM",
-    "NXG XII 600 PROD",
-    "NXG XII 600 PROD+",
-    "BLT (any)",
-    "Sapphire (500W)",
-    "M2 Series 5 (400W coarse)",
-    "M2 Series 5 (1kW)"
+    "ProX DMP 320 [discontinued]",
+    "Sapphire (500W)"
   ],
   "processes": [
     "LPBF"
@@ -67,23 +46,23 @@
     },
     "yield_strength": {
       "min": 915,
-      "max": 980,
-      "typical": 945,
-      "n": 12,
-      "confidence": "measured"
-    },
-    "uts": {
-      "min": 1005,
-      "max": 1075,
-      "typical": 1035,
+      "max": 1130,
+      "typical": 965,
       "n": 14,
       "confidence": "measured"
     },
+    "uts": {
+      "min": 1020,
+      "max": 1210,
+      "typical": 1060,
+      "n": 16,
+      "confidence": "measured"
+    },
     "elongation": {
-      "min": 12,
-      "max": 18,
-      "typical": 15.5,
-      "n": 18,
+      "min": 7,
+      "max": 17.5,
+      "typical": 16,
+      "n": 21,
       "confidence": "measured"
     },
     "modulus": {
@@ -94,10 +73,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 334,
+      "min": 332,
       "max": 345,
-      "typical": 342,
-      "n": 4,
+      "typical": 339,
+      "n": 5,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -222,10 +201,11 @@
     "Al": "5.5~6.75",
     "V": "3.5~4.5",
     "O": "≤0.20",
-    "Fe": "≤0.40",
+    "Fe": "≤0.30",
     "C": "≤0.08",
     "N": "≤0.05",
-    "H": "≤0.015"
+    "H": "≤0.015",
+    "Y": "≤0.005"
   },
   "sources": [
     {
@@ -239,84 +219,84 @@
       "verified": false
     },
     {
-      "label": "Nikon SLM Ti6Al4V Gr23",
-      "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf",
+      "label": "EOS Titanium",
+      "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
       "verified": true
     },
     {
-      "label": "EOS Titanium",
-      "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
+      "label": "Farsoon TDS - Farsoon Titanium Ti6Al4V",
+      "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
       "verified": true
     }
   ],
   "points": [
     [
       4.43,
-      942.5,
-      1025,
-      15.8,
+      955,
+      1050,
+      16,
       114,
-      342,
+      339,
       6.7
     ],
     [
       4.43,
-      945,
-      1025,
-      15,
+      965,
+      1055,
+      16.5,
       114,
-      342,
+      339,
       6.7
     ],
     [
       4.43,
-      920,
-      1010,
-      15.5,
+      930,
+      1030,
+      16.5,
       114,
-      334,
+      335,
+      6.7
+    ],
+    [
+      4.43,
+      935,
+      1025,
+      17.5,
+      114,
+      335,
       6.7
     ],
     [
       4.43,
       915,
-      1005,
-      15,
-      114,
-      334,
-      6.7
-    ],
-    [
-      4.43,
-      940,
-      1015,
+      1020,
       16,
       114,
-      342,
+      332,
       6.7
     ],
     [
       4.43,
-      940,
-      1015,
+      920,
+      1020,
+      16.5,
+      114,
+      332,
+      6.7
+    ],
+    [
+      4.43,
+      970,
+      1060,
       14.5,
-      114,
-      342,
-      6.7
-    ],
-    [
-      4.43,
-      945,
-      1035,
-      16,
       114,
       345,
       6.7
     ],
     [
       4.43,
-      950,
-      1035,
+      990,
+      1060,
       16.5,
       114,
       345,
@@ -324,18 +304,36 @@
     ],
     [
       4.43,
-      970,
-      1060,
-      15,
+      955,
+      1050,
+      16,
+      114,
+      343,
+      6.7
+    ],
+    [
+      4.43,
+      965,
+      1055,
+      16.5,
+      114,
+      343,
+      6.7
+    ],
+    [
+      4.43,
+      1090,
+      1180,
+      9,
       114,
       null,
       6.7
     ],
     [
       4.43,
-      960,
-      1060,
-      15,
+      1080,
+      1160,
+      9,
       114,
       null,
       6.7
@@ -351,7 +349,7 @@
     "cte": 9,
     "cp": 560,
     "poisson": 0.34,
-    "vendor_count": 57,
+    "vendor_count": 29,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -362,19 +360,18 @@
   "fracture_toughness": 75,
   "fatigue_strength": 525,
   "density": 4.43,
-  "yield_strength": 945,
-  "uts": 1035,
-  "elongation": 15.5,
+  "yield_strength": 965,
+  "uts": 1060,
+  "elongation": 16,
   "modulus": 114,
-  "hardness": 342,
+  "hardness": 339,
   "thermal_conductivity": 6.7,
   "impact_strength": 20,
-  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D",
+  "manufacturer": "EOS, GE Additive, 3D Systems, Velo3D",
   "process": "LPBF",
   "source": "TIMET — Ti-6Al-4V Grade 5 Datasheet",
   "aliases": [
     "Gr5",
-    "Gr23",
     "UNS R56400",
     "ASTM Grade 5",
     "DIN 3.7165",
@@ -472,13 +469,13 @@
           "verified": false
         },
         {
-          "label": "Nikon SLM Ti6Al4V Gr23",
-          "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf",
+          "label": "EOS Titanium",
+          "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
           "verified": true
         },
         {
-          "label": "EOS Titanium",
-          "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
+          "label": "Farsoon TDS - Farsoon Titanium Ti6Al4V",
+          "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
           "verified": true
         }
       ]

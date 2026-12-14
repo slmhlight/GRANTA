@@ -1,9 +1,9 @@
 {
-  "count": 812,
+  "count": 829,
   "kinds": {
-    "alloy-base": 664,
+    "alloy-base": 678,
     "category": 4,
-    "subcategory": 134,
+    "subcategory": 137,
     "element-family": 10
   },
   "families": [
@@ -383,24 +383,25 @@
       ]
     },
     {
-      "id": "F-AB-a205-al-cu-al2139",
-      "label": "A205 (Al-Cu, Al2139)",
-      "kind": "alloy-base",
-      "parent": "F-MET-aluminum-pure-other",
-      "member_count": 1,
-      "members": [
-        "MET-0161"
-      ]
-    },
-    {
-      "id": "F-AB-a20x-a6061-ram2-al-mmc-ceramic",
-      "label": "A20X / A6061-RAM2 (Al MMC ceramic)",
+      "id": "F-AB-a2024-ram2c-al-mmc-ceramic",
+      "label": "A2024-RAM2C (Al MMC ceramic)",
       "kind": "alloy-base",
       "parent": "F-MET-aluminum-pure-other",
       "member_count": 2,
       "members": [
-        "MET-0162",
-        "MET-0163"
+        "MET-1039",
+        "MET-1040"
+      ]
+    },
+    {
+      "id": "F-AB-a205-al-cu",
+      "label": "A205 (Al-Cu)",
+      "kind": "alloy-base",
+      "parent": "F-MET-aluminum-pure-other",
+      "member_count": 2,
+      "members": [
+        "MET-0161",
+        "MET-1041"
       ]
     },
     {
@@ -471,6 +472,17 @@
       "member_count": 1,
       "members": [
         "MET-0233"
+      ]
+    },
+    {
+      "id": "F-AB-a6061-ram2-al-mmc-ceramic",
+      "label": "A6061-RAM2 (Al MMC ceramic)",
+      "kind": "alloy-base",
+      "parent": "F-MET-aluminum-pure-other",
+      "member_count": 2,
+      "members": [
+        "MET-0162",
+        "MET-0163"
       ]
     },
     {
@@ -1053,14 +1065,16 @@
       ]
     },
     {
-      "id": "F-AB-aheadd-cp1-al-cr-fe-zr",
-      "label": "Aheadd CP1 (Al-Cr-Fe-Zr)",
+      "id": "F-AB-aheadd-cp1-al-fe-zr",
+      "label": "Aheadd CP1 (Al-Fe-Zr)",
       "kind": "alloy-base",
       "parent": "F-MET-aluminum-pure-other",
-      "member_count": 2,
+      "member_count": 4,
       "members": [
+        "MET-1042",
         "MET-0173",
-        "MET-0174"
+        "MET-0174",
+        "MET-1043"
       ]
     },
     {
@@ -1227,8 +1241,9 @@
       "label": "AISI 254 SMO",
       "kind": "alloy-base",
       "parent": "F-MET-stainless-steel-austenitic",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
+        "MET-1070",
         "MET-0705"
       ]
     },
@@ -1718,13 +1733,25 @@
       ]
     },
     {
+      "id": "F-AB-al2139-am",
+      "label": "Al2139 AM",
+      "kind": "alloy-base",
+      "parent": "F-MET-aluminum-pure-other",
+      "member_count": 2,
+      "members": [
+        "MET-1044",
+        "MET-1045"
+      ]
+    },
+    {
       "id": "F-AB-al5x1-al-x",
       "label": "Al5x1 (Al-X)",
       "kind": "alloy-base",
       "parent": "F-MET-aluminum-pure-other",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
-        "MET-0175"
+        "MET-0175",
+        "MET-1090"
       ]
     },
     {
@@ -1743,8 +1770,9 @@
       "label": "AlSi10Mg",
       "kind": "alloy-base",
       "parent": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
-      "member_count": 5,
+      "member_count": 6,
       "members": [
+        "MET-1047",
         "MET-0217",
         "MET-0218",
         "MET-0219",
@@ -1757,10 +1785,13 @@
       "label": "AlSi7Mg",
       "kind": "alloy-base",
       "parent": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
-      "member_count": 4,
+      "member_count": 7,
       "members": [
+        "MET-1048",
+        "MET-1049",
         "MET-0222",
         "MET-0223",
+        "MET-1050",
         "MET-0224",
         "MET-0225"
       ]
@@ -2153,9 +2184,10 @@
       "label": "C-103 (Nb-Hf-Ti)",
       "kind": "alloy-base",
       "parent": "F-MET-refractory-metal",
-      "member_count": 2,
+      "member_count": 3,
       "members": [
         "MET-0640",
+        "MET-1069",
         "MET-0641"
       ]
     },
@@ -2477,6 +2509,16 @@
       ]
     },
     {
+      "id": "F-AB-cgi-gjv-450-compacted-graphite-iron-iso-16112",
+      "label": "CGI GJV-450 (compacted graphite iron, ISO 16112)",
+      "kind": "alloy-base",
+      "parent": "F-MET-cast-iron",
+      "member_count": 1,
+      "members": [
+        "MET-1033"
+      ]
+    },
+    {
       "id": "F-AB-cgo-0-27-mm-grain-oriented-electrical-steel-3-2-si-goss-texture",
       "label": "CGO 0.27 mm grain-oriented electrical steel (3.2% Si, Goss texture)",
       "kind": "alloy-base",
@@ -2505,6 +2547,17 @@
       "member_count": 1,
       "members": [
         "MET-0642"
+      ]
+    },
+    {
+      "id": "F-AB-cm247lc-in247",
+      "label": "CM247LC (IN247)",
+      "kind": "alloy-base",
+      "parent": "F-MET-nickel-superalloy",
+      "member_count": 2,
+      "members": [
+        "MET-1056",
+        "MET-1057"
       ]
     },
     {
@@ -2554,12 +2607,13 @@
       "label": "CoCr (CoCrMo)",
       "kind": "alloy-base",
       "parent": "F-MET-cobalt-alloy-chrome",
-      "member_count": 4,
+      "member_count": 5,
       "members": [
         "MET-0333",
         "MET-0334",
         "MET-0335",
-        "MET-0336"
+        "MET-0336",
+        "MET-1051"
       ]
     },
     {
@@ -2649,6 +2703,17 @@
       ]
     },
     {
+      "id": "F-AB-cr-ph-ph-13-8-mo-type",
+      "label": "CR-PH (PH 13-8 Mo type)",
+      "kind": "alloy-base",
+      "parent": "F-MET-stainless-steel-ph",
+      "member_count": 2,
+      "members": [
+        "MET-1071",
+        "MET-1072"
+      ]
+    },
+    {
       "id": "F-AB-cu-pure",
       "label": "Cu (Pure)",
       "kind": "alloy-base",
@@ -2657,6 +2722,18 @@
       "members": [
         "MET-0417",
         "MET-0418"
+      ]
+    },
+    {
+      "id": "F-AB-cucr1zr",
+      "label": "CuCr1Zr",
+      "kind": "alloy-base",
+      "parent": "F-MET-copper-alloy",
+      "member_count": 3,
+      "members": [
+        "MET-0420",
+        "MET-0421",
+        "MET-0422"
       ]
     },
     {
@@ -2670,15 +2747,13 @@
       ]
     },
     {
-      "id": "F-AB-cucr1zr-cucr2",
-      "label": "CuCr1Zr (CuCr2)",
+      "id": "F-AB-cucr2-4",
+      "label": "CuCr2.4",
       "kind": "alloy-base",
       "parent": "F-MET-copper-alloy",
-      "member_count": 3,
+      "member_count": 1,
       "members": [
-        "MET-0420",
-        "MET-0421",
-        "MET-0422"
+        "MET-1054"
       ]
     },
     {
@@ -2686,9 +2761,8 @@
       "label": "CuNi2SiCr",
       "kind": "alloy-base",
       "parent": "F-MET-copper-alloy",
-      "member_count": 4,
+      "member_count": 3,
       "members": [
-        "MET-0423",
         "MET-0424",
         "MET-0425",
         "MET-0426"
@@ -2767,9 +2841,10 @@
       "label": "CX (PH Tool Stainless)",
       "kind": "alloy-base",
       "parent": "F-MET-stainless-steel-ph",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
-        "MET-0838"
+        "MET-0838",
+        "MET-1091"
       ]
     },
     {
@@ -2887,6 +2962,16 @@
       "member_count": 1,
       "members": [
         "MET-0678"
+      ]
+    },
+    {
+      "id": "F-AB-elektron-21-mg-nd-gd-casting-alloy-uns-m12310",
+      "label": "Elektron 21 (Mg-Nd-Gd casting alloy, UNS M12310)",
+      "kind": "alloy-base",
+      "parent": "F-MET-magnesium-alloy",
+      "member_count": 1,
+      "members": [
+        "MET-1036"
       ]
     },
     {
@@ -3036,6 +3121,16 @@
       ]
     },
     {
+      "id": "F-AB-glidcop-al-15-c15715-al2o3-dispersion-strengthened-copper",
+      "label": "GlidCop AL-15 (C15715, Al2O3 dispersion-strengthened copper)",
+      "kind": "alloy-base",
+      "parent": "F-MET-copper-alloy-pure",
+      "member_count": 1,
+      "members": [
+        "MET-1035"
+      ]
+    },
+    {
       "id": "F-AB-grade-91-p91-9cr-1movnb",
       "label": "Grade 91 (P91, 9Cr-1MoVNb)",
       "kind": "alloy-base",
@@ -3113,10 +3208,12 @@
       "label": "H13",
       "kind": "alloy-base",
       "parent": "F-MET-tool-steel",
-      "member_count": 2,
+      "member_count": 4,
       "members": [
+        "MET-1085",
         "MET-0947",
-        "MET-0948"
+        "MET-0948",
+        "MET-1086"
       ]
     },
     {
@@ -3227,9 +3324,11 @@
       "label": "Hastelloy C22 (N06022)",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 1,
+      "member_count": 3,
       "members": [
-        "MET-0511"
+        "MET-0511",
+        "MET-1058",
+        "MET-1059"
       ]
     },
     {
@@ -3247,10 +3346,11 @@
       "label": "Hastelloy X",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 3,
+      "member_count": 4,
       "members": [
         "MET-0514",
         "MET-0515",
+        "MET-1060",
         "MET-0520"
       ]
     },
@@ -3258,7 +3358,7 @@
       "id": "F-AB-haynes-188",
       "label": "Haynes 188",
       "kind": "alloy-base",
-      "parent": "F-MET-cobalt-alloy-chromium",
+      "parent": "F-MET-cobalt-alloy-chrome",
       "member_count": 1,
       "members": [
         "MET-0351"
@@ -3290,10 +3390,11 @@
       "label": "Haynes 282",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 4,
+      "member_count": 5,
       "members": [
         "MET-0528",
         "MET-0529",
+        "MET-1061",
         "MET-0534",
         "MET-0535"
       ]
@@ -3528,12 +3629,13 @@
       "label": "Inconel 625",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 7,
+      "member_count": 8,
       "members": [
         "MET-0553",
         "MET-0554",
         "MET-0555",
         "MET-0556",
+        "MET-1062",
         "MET-0557",
         "MET-0558",
         "MET-0560"
@@ -3584,13 +3686,18 @@
       "label": "Inconel 718",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 7,
+      "member_count": 12,
       "members": [
+        "MET-1063",
+        "MET-1064",
         "MET-0565",
         "MET-0566",
         "MET-0567",
+        "MET-1065",
+        "MET-1066",
         "MET-0568",
         "MET-0569",
+        "MET-1067",
         "MET-0570",
         "MET-0571"
       ]
@@ -3600,9 +3707,10 @@
       "label": "Inconel 738 (IN738)",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
-        "MET-0574"
+        "MET-0574",
+        "MET-1068"
       ]
     },
     {
@@ -3691,19 +3799,19 @@
       "id": "F-AB-invar-36-fe-36ni",
       "label": "Invar 36 (Fe-36Ni)",
       "kind": "alloy-base",
-      "parent": "F-MET-controlled-expansion-invar-kovar",
+      "parent": "F-MET-controlled-expansion-alloy",
       "member_count": 3,
       "members": [
-        "MET-0355",
         "MET-0358",
-        "MET-0359"
+        "MET-0359",
+        "MET-0355"
       ]
     },
     {
       "id": "F-AB-invar-36-feni36",
       "label": "Invar 36 (FeNi36)",
       "kind": "alloy-base",
-      "parent": "F-MET-controlled-expansion-invar-kovar",
+      "parent": "F-MET-controlled-expansion-alloy",
       "member_count": 1,
       "members": [
         "MET-0356"
@@ -3713,7 +3821,7 @@
       "id": "F-AB-kovar-fenico",
       "label": "Kovar (FeNiCo)",
       "kind": "alloy-base",
-      "parent": "F-MET-controlled-expansion-invar-kovar",
+      "parent": "F-MET-controlled-expansion-alloy",
       "member_count": 1,
       "members": [
         "MET-0357"
@@ -3823,6 +3931,18 @@
       ]
     },
     {
+      "id": "F-AB-m789-co-free-maraging",
+      "label": "M789 (Co-free Maraging)",
+      "kind": "alloy-base",
+      "parent": "F-MET-tool-steel",
+      "member_count": 3,
+      "members": [
+        "MET-1087",
+        "MET-1088",
+        "MET-1089"
+      ]
+    },
+    {
       "id": "F-AB-ma754-ods",
       "label": "MA754 (ODS)",
       "kind": "alloy-base",
@@ -3929,8 +4049,8 @@
       ]
     },
     {
-      "id": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
-      "label": "Maraging Steel (1.2709/MS1/M300/M789)",
+      "id": "F-AB-maraging-steel-1-2709-ms1-m300",
+      "label": "Maraging Steel (1.2709/MS1/M300)",
       "kind": "alloy-base",
       "parent": "F-MET-tool-steel",
       "member_count": 4,
@@ -3939,6 +4059,17 @@
         "MET-0953",
         "MET-0954",
         "MET-0955"
+      ]
+    },
+    {
+      "id": "F-AB-mim-17-4ph-mpif-35",
+      "label": "MIM 17-4PH (MPIF 35)",
+      "kind": "alloy-base",
+      "parent": "F-MET-stainless-steel-ph",
+      "member_count": 2,
+      "members": [
+        "MET-1037",
+        "MET-1038"
       ]
     },
     {
@@ -5354,6 +5485,17 @@
       ]
     },
     {
+      "id": "F-AB-remanium-star-cl-cocrw",
+      "label": "remanium star CL (CoCrW)",
+      "kind": "alloy-base",
+      "parent": "F-MET-cobalt-alloy-chrome",
+      "member_count": 2,
+      "members": [
+        "MET-1052",
+        "MET-1053"
+      ]
+    },
+    {
       "id": "F-AB-rene-41",
       "label": "Rene 41",
       "kind": "alloy-base",
@@ -6039,14 +6181,26 @@
       ]
     },
     {
-      "id": "F-AB-stainless-steel-17-4ph-cr-ph",
-      "label": "Stainless Steel 17-4PH (CR-PH)",
+      "id": "F-AB-stainless-steel-15-5ph",
+      "label": "Stainless Steel 15-5PH",
       "kind": "alloy-base",
       "parent": "F-MET-stainless-steel-ph",
-      "member_count": 2,
+      "member_count": 1,
+      "members": [
+        "MET-1074"
+      ]
+    },
+    {
+      "id": "F-AB-stainless-steel-17-4ph",
+      "label": "Stainless Steel 17-4PH",
+      "kind": "alloy-base",
+      "parent": "F-MET-stainless-steel-ph",
+      "member_count": 4,
       "members": [
         "MET-0839",
-        "MET-0841"
+        "MET-0841",
+        "MET-1075",
+        "MET-1076"
       ]
     },
     {
@@ -6373,20 +6527,6 @@
       ]
     },
     {
-      "id": "F-AB-ti-6al-4v-am",
-      "label": "Ti-6Al-4V (AM)",
-      "kind": "alloy-base",
-      "parent": "F-MET-titanium-pure-cp-grades",
-      "member_count": 5,
-      "members": [
-        "MET-0920",
-        "MET-0921",
-        "MET-0922",
-        "MET-0923",
-        "MET-0924"
-      ]
-    },
-    {
       "id": "F-AB-ti-6al-4v-cast-grade-c-5-astm-b367",
       "label": "Ti-6Al-4V Cast (Grade C-5, ASTM B367)",
       "kind": "alloy-base",
@@ -6394,6 +6534,20 @@
       "member_count": 1,
       "members": [
         "MET-0999"
+      ]
+    },
+    {
+      "id": "F-AB-ti-6al-4v-eli-grade-23-am",
+      "label": "Ti-6Al-4V ELI Grade 23 (AM)",
+      "kind": "alloy-base",
+      "parent": "F-MET-titanium-pure-cp-grades",
+      "member_count": 5,
+      "members": [
+        "MET-1079",
+        "MET-1080",
+        "MET-1081",
+        "MET-1082",
+        "MET-1083"
       ]
     },
     {
@@ -6421,6 +6575,20 @@
       ]
     },
     {
+      "id": "F-AB-ti-6al-4v-grade-5-am",
+      "label": "Ti-6Al-4V Grade 5 (AM)",
+      "kind": "alloy-base",
+      "parent": "F-MET-titanium-pure-cp-grades",
+      "member_count": 5,
+      "members": [
+        "MET-0920",
+        "MET-0921",
+        "MET-0922",
+        "MET-0923",
+        "MET-0924"
+      ]
+    },
+    {
       "id": "F-AB-ti-6al-7nb",
       "label": "Ti-6Al-7Nb",
       "kind": "alloy-base",
@@ -6445,9 +6613,11 @@
       "label": "Ti CP Gr1",
       "kind": "alloy-base",
       "parent": "F-MET-titanium-pure-cp-grades",
-      "member_count": 1,
+      "member_count": 3,
       "members": [
-        "MET-0861"
+        "MET-0861",
+        "MET-0864",
+        "MET-1078"
       ]
     },
     {
@@ -6455,11 +6625,10 @@
       "label": "Ti CP Gr2",
       "kind": "alloy-base",
       "parent": "F-MET-titanium-pure-cp-grades",
-      "member_count": 4,
+      "member_count": 3,
       "members": [
         "MET-0862",
         "MET-0863",
-        "MET-0864",
         "MET-0865"
       ]
     },
@@ -6538,9 +6707,10 @@
       "label": "Ti6242 (Ti-6Al-2Sn-4Zr-2Mo)",
       "kind": "alloy-base",
       "parent": "F-MET-titanium-pure-cp-grades",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
-        "MET-0938"
+        "MET-0938",
+        "MET-1084"
       ]
     },
     {
@@ -6574,6 +6744,16 @@
         "MET-0966",
         "MET-0967",
         "MET-0968"
+      ]
+    },
+    {
+      "id": "F-AB-toughmet-3-ts95-c72900-cu-15ni-8sn-spinodal-alloy",
+      "label": "ToughMet 3 TS95 (C72900, Cu-15Ni-8Sn spinodal alloy)",
+      "kind": "alloy-base",
+      "parent": "F-MET-copper-alloy-cu-ni",
+      "member_count": 1,
+      "members": [
+        "MET-1034"
       ]
     },
     {
@@ -7201,7 +7381,7 @@
       "label": "Aluminum-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 116,
+      "member_count": 128,
       "members": [
         "MET-1023",
         "MET-0097",
@@ -7277,10 +7457,13 @@
         "MET-0158",
         "MET-0159",
         "MET-0160",
+        "MET-1039",
+        "MET-1040",
         "MET-0161",
+        "MET-1041",
+        "MET-0164",
         "MET-0162",
         "MET-0163",
-        "MET-0164",
         "MET-0165",
         "MET-0166",
         "MET-0167",
@@ -7289,9 +7472,14 @@
         "MET-0170",
         "MET-0171",
         "MET-0172",
+        "MET-1042",
         "MET-0173",
         "MET-0174",
+        "MET-1043",
+        "MET-1044",
+        "MET-1045",
         "MET-0175",
+        "MET-1090",
         "MET-0176",
         "MET-0177",
         "MET-0178",
@@ -7300,13 +7488,17 @@
         "MET-0180",
         "MET-1000",
         "MET-0096",
+        "MET-1047",
         "MET-0217",
         "MET-0218",
         "MET-0219",
         "MET-0220",
         "MET-0221",
+        "MET-1048",
+        "MET-1049",
         "MET-0222",
         "MET-0223",
+        "MET-1050",
         "MET-0224",
         "MET-0225",
         "MET-0207",
@@ -7336,7 +7528,7 @@
       "label": "Cobalt-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 24,
+      "member_count": 27,
       "members": [
         "MET-0331",
         "MET-0332",
@@ -7344,21 +7536,24 @@
         "MET-0334",
         "MET-0335",
         "MET-0336",
+        "MET-1051",
         "MET-0337",
         "MET-0338",
         "MET-0339",
         "MET-0340",
         "MET-0341",
         "MET-0342",
+        "MET-0351",
         "MET-0343",
         "MET-0344",
+        "MET-1052",
+        "MET-1053",
         "MET-0345",
         "MET-0346",
         "MET-0347",
         "MET-0348",
         "MET-0349",
         "MET-0350",
-        "MET-0351",
         "MET-0352",
         "MET-0353",
         "MET-0354"
@@ -7369,7 +7564,7 @@
       "label": "Copper-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 88,
+      "member_count": 90,
       "members": [
         "MET-0360",
         "MET-0361",
@@ -7427,11 +7622,11 @@
         "MET-0416",
         "MET-0417",
         "MET-0418",
-        "MET-0419",
         "MET-0420",
         "MET-0421",
         "MET-0422",
-        "MET-0423",
+        "MET-0419",
+        "MET-1054",
         "MET-0424",
         "MET-0425",
         "MET-0426",
@@ -7457,6 +7652,8 @@
         "MET-0447",
         "MET-0448",
         "MET-0449",
+        "MET-1034",
+        "MET-1035",
         "MET-0450",
         "MET-0451"
       ]
@@ -7466,7 +7663,7 @@
       "label": "Iron-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 407,
+      "member_count": 422,
       "members": [
         "MET-0001",
         "MET-0002",
@@ -7625,15 +7822,16 @@
         "MET-1018",
         "MET-0327",
         "MET-0328",
+        "MET-1033",
         "MET-0329",
         "MET-0330",
         "MET-1019",
         "MET-1020",
+        "MET-0358",
+        "MET-0359",
         "MET-0355",
         "MET-0356",
         "MET-0357",
-        "MET-0358",
-        "MET-0359",
         "MET-0452",
         "MET-0453",
         "MET-0454",
@@ -7715,6 +7913,7 @@
         "MET-0702",
         "MET-0703",
         "MET-0704",
+        "MET-1070",
         "MET-0705",
         "MET-0706",
         "MET-0707",
@@ -7797,6 +7996,8 @@
         "MET-0827",
         "MET-0828",
         "MET-0829",
+        "MET-1071",
+        "MET-1072",
         "MET-0830",
         "MET-0831",
         "MET-0832",
@@ -7806,8 +8007,14 @@
         "MET-0836",
         "MET-0837",
         "MET-0838",
+        "MET-1091",
+        "MET-1037",
+        "MET-1038",
+        "MET-1074",
         "MET-0839",
         "MET-0841",
+        "MET-1075",
+        "MET-1076",
         "MET-0842",
         "MET-0843",
         "MET-0844",
@@ -7831,12 +8038,17 @@
         "MET-0944",
         "MET-0945",
         "MET-0946",
+        "MET-1085",
         "MET-0947",
         "MET-0948",
+        "MET-1086",
         "MET-0949",
         "MET-1028",
         "MET-0950",
         "MET-0951",
+        "MET-1087",
+        "MET-1088",
+        "MET-1089",
         "MET-0952",
         "MET-0953",
         "MET-0954",
@@ -7882,7 +8094,7 @@
       "label": "Magnesium-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 14,
+      "member_count": 15,
       "members": [
         "MET-0466",
         "MET-0467",
@@ -7890,6 +8102,7 @@
         "MET-0469",
         "MET-0470",
         "MET-0471",
+        "MET-1036",
         "MET-0472",
         "MET-0473",
         "MET-0474",
@@ -7905,11 +8118,13 @@
       "label": "Nickel-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 90,
+      "member_count": 103,
       "members": [
         "MET-0493",
         "MET-0494",
         "MET-1031",
+        "MET-1056",
+        "MET-1057",
         "MET-0495",
         "MET-0496",
         "MET-0497",
@@ -7922,15 +8137,19 @@
         "MET-0506",
         "MET-0507",
         "MET-0511",
+        "MET-1058",
+        "MET-1059",
         "MET-0513",
         "MET-0514",
         "MET-0515",
+        "MET-1060",
         "MET-0520",
         "MET-0521",
         "MET-0522",
         "MET-0523",
         "MET-0528",
         "MET-0529",
+        "MET-1061",
         "MET-0534",
         "MET-0535",
         "MET-1025",
@@ -7948,6 +8167,7 @@
         "MET-0554",
         "MET-0555",
         "MET-0556",
+        "MET-1062",
         "MET-0557",
         "MET-0558",
         "MET-0560",
@@ -7955,14 +8175,20 @@
         "MET-0562",
         "MET-0563",
         "MET-0564",
+        "MET-1063",
+        "MET-1064",
         "MET-0565",
         "MET-0566",
         "MET-0567",
+        "MET-1065",
+        "MET-1066",
         "MET-0568",
         "MET-0569",
+        "MET-1067",
         "MET-0570",
         "MET-0571",
         "MET-0574",
+        "MET-1068",
         "MET-0575",
         "MET-0576",
         "MET-1026",
@@ -8004,9 +8230,10 @@
       "label": "Refractory",
       "kind": "element-family",
       "parent": null,
-      "member_count": 36,
+      "member_count": 37,
       "members": [
         "MET-0640",
+        "MET-1069",
         "MET-0641",
         "MET-0642",
         "MET-0643",
@@ -8049,15 +8276,16 @@
       "label": "Titanium-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 45,
+      "member_count": 52,
       "members": [
         "MET-0858",
         "MET-0859",
         "MET-0860",
         "MET-0861",
+        "MET-0864",
+        "MET-1078",
         "MET-0862",
         "MET-0863",
-        "MET-0864",
         "MET-0865",
         "MET-0868",
         "MET-0873",
@@ -8080,21 +8308,27 @@
         "MET-0916",
         "MET-0917",
         "MET-0918",
-        "MET-0920",
-        "MET-0921",
-        "MET-0922",
-        "MET-0923",
-        "MET-0924",
         "MET-0926",
         "MET-0927",
         "MET-0928",
         "MET-0929",
         "MET-0999",
+        "MET-1079",
+        "MET-1080",
+        "MET-1081",
+        "MET-1082",
+        "MET-1083",
         "MET-0930",
         "MET-0931",
+        "MET-0920",
+        "MET-0921",
+        "MET-0922",
+        "MET-0923",
+        "MET-0924",
         "MET-0932",
         "MET-0934",
         "MET-0938",
+        "MET-1084",
         "MET-0939"
       ]
     },
@@ -8114,7 +8348,7 @@
       "label": "Metal",
       "kind": "category",
       "parent": null,
-      "member_count": 823
+      "member_count": 877
     },
     {
       "id": "F-MET-advanced-high-strength-steel",
@@ -8149,7 +8383,7 @@
       "label": "Aluminum - Cu Alloys (2xxx)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 20
+      "member_count": 24
     },
     {
       "id": "F-MET-aluminum-lithium",
@@ -8184,14 +8418,14 @@
       "label": "Aluminum - Pure/Other",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 17
+      "member_count": 21
     },
     {
       "id": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
       "label": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 15
+      "member_count": 19
     },
     {
       "id": "F-MET-aluminum-zn-alloys-7xxx",
@@ -8233,70 +8467,91 @@
       "label": "Cast Iron",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 8
+      "member_count": 9
     },
     {
       "id": "F-MET-cobalt-alloy",
       "label": "Cobalt Alloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 2
+      "member_count": 0
     },
     {
       "id": "F-MET-cobalt-alloy-chrome",
       "label": "Cobalt Alloy - Chrome",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 18
-    },
-    {
-      "id": "F-MET-cobalt-alloy-chromium",
-      "label": "Cobalt Alloy - Chromium",
-      "kind": "subcategory",
-      "parent": "F-MET",
-      "member_count": 1
+      "member_count": 23
     },
     {
       "id": "F-MET-cobalt-alloy-multiphase",
       "label": "Cobalt Alloy - Multiphase",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 3
+      "member_count": 4
     },
     {
       "id": "F-MET-controlled-expansion-alloy",
       "label": "Controlled Expansion Alloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 2
-    },
-    {
-      "id": "F-MET-controlled-expansion-invar-kovar",
-      "label": "Controlled Expansion (Invar/Kovar)",
-      "kind": "subcategory",
-      "parent": "F-MET",
-      "member_count": 3
+      "member_count": 5
     },
     {
       "id": "F-MET-copper-alloy",
       "label": "Copper Alloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 83
+      "member_count": 0
     },
     {
       "id": "F-MET-copper-alloy-brass",
       "label": "Copper Alloy - Brass",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 3
+      "member_count": 22
+    },
+    {
+      "id": "F-MET-copper-alloy-bronze",
+      "label": "Copper Alloy - Bronze",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 13
+    },
+    {
+      "id": "F-MET-copper-alloy-cu-ni",
+      "label": "Copper Alloy - Cu-Ni",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 7
+    },
+    {
+      "id": "F-MET-copper-alloy-cu-ni-zn",
+      "label": "Copper Alloy - Cu-Ni-Zn",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 4
+    },
+    {
+      "id": "F-MET-copper-alloy-high-copper",
+      "label": "Copper Alloy - High-Copper",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 18
+    },
+    {
+      "id": "F-MET-copper-alloy-other-non-uns",
+      "label": "Copper Alloy - Other (non-UNS)",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 4
     },
     {
       "id": "F-MET-copper-alloy-pure",
       "label": "Copper Alloy - Pure",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 2
+      "member_count": 22
     },
     {
       "id": "F-MET-electrical-steel",
@@ -8331,7 +8586,7 @@
       "label": "Magnesium Alloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 14
+      "member_count": 15
     },
     {
       "id": "F-MET-maraging-steel",
@@ -8352,7 +8607,7 @@
       "label": "Nickel Superalloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 89
+      "member_count": 102
     },
     {
       "id": "F-MET-pipeline-steel",
@@ -8387,7 +8642,7 @@
       "label": "Refractory Metal",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 33
+      "member_count": 31
     },
     {
       "id": "F-MET-shape-memory-alloy",
@@ -8415,7 +8670,7 @@
       "label": "Stainless Steel - Austenitic",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 54
+      "member_count": 55
     },
     {
       "id": "F-MET-stainless-steel-duplex",
@@ -8436,7 +8691,7 @@
       "label": "Stainless Steel - PH",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 20
+      "member_count": 28
     },
     {
       "id": "F-MET-structural-steel",
@@ -8450,28 +8705,28 @@
       "label": "Titanium - β",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 26
+      "member_count": 31
     },
     {
       "id": "F-MET-titanium-near",
       "label": "Titanium - α / near-α",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 8
+      "member_count": 9
     },
     {
       "id": "F-MET-titanium-pure-cp-grades",
       "label": "Titanium - Pure / CP Grades",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 11
+      "member_count": 12
     },
     {
       "id": "F-MET-tool-steel",
       "label": "Tool Steel",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 30
+      "member_count": 35
     },
     {
       "id": "F-MET-tool-steel-cold-work",
@@ -8527,7 +8782,7 @@
       "label": "Zirconium Alloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 3
+      "member_count": 6
     },
     {
       "id": "F-POL",

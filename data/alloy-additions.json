@@ -848,6 +848,147 @@
         }
       ],
       "industry_note": "AerMet 100 과 같은 Ni-Co 2차경화 계열. 잠수함 선체용으로 개발돼 항공기 구조·착륙장치로 퍼졌다. 같은 급 강도에서 파괴인성이 매우 높은 것이 특징이라(KIC 165 MPa√m) 결함 허용 설계에 쓰인다."
+    },
+    {
+      "name": "CGI GJV-450 (compacted graphite iron, ISO 16112)",
+      "category": "Metal",
+      "subcategory": "Cast Iron",
+      "process": "Cast",
+      "heat_treatment": "As-cast (pearlitic)",
+      "related": ["Gray Cast Iron (Class 30)", "Ductile Iron 65-45-12"],
+      "aliases": ["CGI", "EN-GJV-450", "GJV 450", "vermicular graphite iron", "compacted graphite iron", "SinterCast CGI"],
+      "composition": { "Fe": "balance" },
+      "points": [[7.1, null, 450, 1.5, 145, 246, 36]],
+      "fatigue": [210],
+      "sources": [
+        {
+          "label": "SinterCast — Compacted Graphite Iron: A New Material for Highly Stressed Cylinder Blocks and Cylinder Heads, Table I (GJV 450 typical at 20 °C: UTS 450 MPa · E 145 GPa · El 1–2% · fatigue 210 MPa · k 36 W/m·K · ρ 7.1 · HB 215–255; 0.2% 항복은 표에 없음)",
+          "url": "https://sintercast.com/media/gqdnmktt/compacted-graphite-iron-a-new-material-for-highly-stressed-cylinder-blocks-and-cylinder-heads.pdf",
+          "verified": true
+        },
+        {
+          "label": "ISO 16112 — Compacted (vermicular) graphite cast irons — Classification (GJV-450: Rm ≥ 450 MPa)",
+          "verified": false
+        }
+      ],
+      "industry_note": "흑연이 편상(회주철)과 구상(구상흑연주철)의 중간인 벌레 모양으로 굳는 주철. 회주철보다 강도·강성·피로가 높고 구상흑연주철보다 열전도·주조성·감쇠능이 좋아 디젤 실린더 블록·헤드, 배기 매니폴드, 브레이크 디스크에 쓰인다. 흑연 형태(구상화율) 관리가 품질의 핵심이다."
+    },
+    {
+      "name": "Elektron 21 (Mg-Nd-Gd casting alloy, UNS M12310)",
+      "category": "Metal",
+      "subcategory": "Magnesium Alloy",
+      "process": "Cast",
+      "heat_treatment": "T6 (520°C/8h hot-water quench + 200°C/16h)",
+      "aliases": ["Elektron 21", "EV31A", "UNS M12310", "AMS 4429", "ISO MC65410"],
+      "composition": { "Mg": "balance", "Nd": "2.6~3.1", "Gd": "1.0~1.7", "Zn": "0.2~0.5", "Zr": "saturated" },
+      "points": [[1.82, 170, 280, 5, 44.8, 70, 116]],
+      "sources": [
+        {
+          "label": "Luxfer MEL Technologies — Elektron 21 Datasheet 455 (typical: 0.2% PS 170 MPa · UTS 280 MPa · El 5% · E 44.8 GPa · SG 1.82 · k 116 W/m·K · Brinell 65–75; design minimum 145/248 MPa · 2%)",
+          "url": "https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf",
+          "verified": true
+        },
+        {
+          "label": "SAE AMS 4429 — Elektron 21 (UNS M12310) magnesium alloy sand castings",
+          "verified": false
+        }
+      ],
+      "industry_note": "Nd·Gd 희토류를 넣은 고강도 Mg 주조합금(ASTM EV31A). T6 열처리로 200°C 까지 강도를 유지하고, 희토류 Mg 합금 가운데 내식성과 주조성이 좋아 모터스포츠 기어박스, 헬기 트랜스미션 케이스 같은 경량 고온 주조품에 쓰인다. 같은 조성 필러로 TIG 용접이 가능하다."
+    },
+    {
+      "name": "GlidCop AL-15 (C15715, Al2O3 dispersion-strengthened copper)",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Pure",
+      "process": "Wrought",
+      "heat_treatment": "As consolidated (extruded rod)",
+      "aliases": ["GlidCop AL-15", "UNS C15715", "C15715", "dispersion-strengthened copper", "DSC"],
+      "composition": { "Cu": "balance", "Al": "0.13~0.17", "O": "0.12~0.19", "Pb": "≤0.01", "Fe": "≤0.01" },
+      "points": [[8.90, 324, 393, 27, 130, 110, 365]],
+      "sources": [
+        {
+          "label": "Höganäs — GLIDCOP AL-15 datasheet (typical room temperature, rod 29 mm as consolidated: UTS 393 MPa · σy 324 MPa · El 27% · HRB 62; ρ 8.90 · E 130 GPa · k 365 W/m·K · 92% IACS)",
+          "url": "https://www.hoganas.com/globalassets/downloads/libary/glidcop_glidcop-al-15-applications_0667hog.pdf",
+          "verified": true
+        },
+        {
+          "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C15715 조성 한계, Rev. 2026-05-13)",
+          "url": "https://datasheets.copper.org/all-alloys.pdf",
+          "verified": true
+        }
+      ],
+      "industry_note": "순동 기지에 미세한 Al₂O₃ 입자를 분산시킨 분산강화 동(UNS C15715). 산화물이 재결정을 막아 고온에 노출된 뒤에도 거의 연화되지 않으면서, 전기·열전도도는 순동에 가깝게 유지된다. 저항용접 전극 팁, X선관·마이크로파관 부품, 가속기 흡수체, 고전류 접점에 쓰인다."
+    },
+    {
+      "name": "ToughMet 3 TS95 (C72900, Cu-15Ni-8Sn spinodal alloy)",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Cu-Ni",
+      "process": "Wrought",
+      "heat_treatment": "TS95 (cold worked + spinodally hardened)",
+      "aliases": ["ToughMet 3", "UNS C72900", "C72900", "Cu-15Ni-8Sn", "CuNi15Sn8", "spinodal bronze"],
+      "composition": { "Cu": "balance", "Ni": "14.5~15.5", "Sn": "7.5~8.5", "Zn": "≤0.50", "Fe": "≤0.50", "Mn": "≤0.30", "Mg": "≤0.15", "Nb": "≤0.10", "Pb": "≤0.02" },
+      "points": [[9.00, 655, 730, 18, 144, 192, 38]],
+      "impact": [40],
+      "sources": [
+        {
+          "label": "Materion — ToughMet 3 TS Alloy Plate & Flat Products Data Sheet DS-AM-459 (TS95 plate 6.35–9.52 mm: σy 655 · UTS 730 MPa · El 18% · 93 HRB — 표 제목 'Typical Minimum'; CVN 40 J (12.7–44.45 mm); E 144 GPa · ρ 9.00 · k 38 W/m·K)",
+          "url": "https://hkvxni.files.cmp.optimizely.com/download/e36362a6a04211ee899a9e94e00554a4",
+          "verified": true
+        },
+        {
+          "label": "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C72900 조성 한계, Rev. 2026-05-13)",
+          "url": "https://datasheets.copper.org/all-alloys.pdf",
+          "verified": true
+        }
+      ],
+      "industry_note": "Cu-15Ni-8Sn 스피노달 경화 구리합금(Materion ToughMet 3). 냉간가공 뒤 스피노달 분해로 강화되어 베릴륨 없이도 고강도, 내마모, 내갤링 특성을 갖고 해수·사워 환경과도 잘 맞는다. 비자성이며 가공성이 좋아 굴착 장비·항공 착륙장치 부싱, 베어링, 해양 장비 부품에 쓰인다."
+    },
+    {
+      "name": "MIM 17-4PH (MPIF 35) — As-sintered",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "process": "MIM",
+      "heat_treatment": "As-sintered",
+      "related": ["17-4 PH", "Stainless Steel 17-4PH"],
+      "aliases": ["MIM 17-4 PH", "MIM 17-4PH", "metal injection molded 17-4PH", "1.4542 MIM"],
+      "composition": { "Fe": "balance", "Cr": "15.0~17.5", "Ni": "3~5", "Cu": "3~5", "Nb": "0.15~0.45", "Mn": "≤1.0", "Si": "≤1.0", "C": "≤0.07" },
+      "points": [[7.65, 720, 950, 6, 190, 320, null]],
+      "sources": [
+        {
+          "label": "Alliance MIM — 17-4 PH data sheet DOC 04-45 rev B (as sintered: Rm 950 MPa · Rp0.2 720 MPa · A 6% · 320 HV10; density min 7.65 / theoretical 7.78)",
+          "url": "https://alliance-mim.com/wp-content/uploads/2021/08/17-4PH.pdf",
+          "verified": true
+        },
+        {
+          "label": "Markforged — 17-4 PH Stainless Steel datasheet (MIM 열 = MPIF Standard 35 typical reference: E 190 GPa)",
+          "url": "https://static.markforged.com/downloads/markforged_datasheet_17-4_ph_stainless_steel.pdf",
+          "verified": true
+        }
+      ],
+      "industry_note": "미세 분말과 바인더를 사출한 뒤 탈지·소결해 그물형상에 가까운 소형 복잡 부품을 대량 생산하는 금속사출성형(MIM) 17-4PH. 소결 상태는 저탄소 마르텐사이트에 입계 페라이트가 섞인 조직이고, 잔류 기공 때문에 단조재보다 연성과 피로가 낮다. 의료기기, 총기 부품, 소비가전 힌지에 쓰인다."
+    },
+    {
+      "name": "MIM 17-4PH (MPIF 35) — H900",
+      "category": "Metal",
+      "subcategory": "Stainless Steel - PH",
+      "process": "MIM",
+      "heat_treatment": "H900 (482°C aged)",
+      "related": ["17-4 PH", "Stainless Steel 17-4PH"],
+      "aliases": ["MIM 17-4 PH H900", "MIM 17-4PH", "metal injection molded 17-4PH", "1.4542 MIM"],
+      "composition": { "Fe": "balance", "Cr": "15.0~17.5", "Ni": "3~5", "Cu": "3~5", "Nb": "0.15~0.45", "Mn": "≤1.0", "Si": "≤1.0", "C": "≤0.07" },
+      "points": [[7.65, 1090, 1190, 6, 190, 327, null]],
+      "sources": [
+        {
+          "label": "Markforged — 17-4 PH Stainless Steel datasheet (MIM H900 열 = MPIF Standard 35 typical reference: UTS 1190 · σy 1090 MPa · El 6% · E 190 GPa · 33 HRC · relative density 95.5%)",
+          "url": "https://static.markforged.com/downloads/markforged_datasheet_17-4_ph_stainless_steel.pdf",
+          "verified": true
+        },
+        {
+          "label": "Alliance MIM — 17-4 PH data sheet DOC 04-45 rev B (조성 · density min 7.65 · H900 minimum Rm ≥ 1100 / Rp0.2 ≥ 950 MPa / A ≥ 5%)",
+          "url": "https://alliance-mim.com/wp-content/uploads/2021/08/17-4PH.pdf",
+          "verified": true
+        }
+      ],
+      "industry_note": "MIM 17-4PH 를 H900 조건으로 Aging(시효)해 미세 Cu 석출로 강화한 조건. 최고 강도를 내지만 인성은 가장 낮은 템퍼다. MIM 은 소형 부품을 대량으로 만들 때, LPBF 는 소량·대형·내부 유로 형상에 유리해 같은 합금이라도 생산 수량과 형상이 공정 선택을 가른다."
     }
   ]
 }

@@ -1,0 +1,407 @@
+{
+  "stable_id": "MET-1062",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-nickel-superalloy",
+    "alloy_base": "F-AB-inconel-625",
+    "element_families": [
+      "F-EL-nickel-based"
+    ]
+  },
+  "legacy_id": "C_0108",
+  "origin": "curated(material_db)",
+  "id": "C_0108",
+  "name": "Inconel 625 — HIP",
+  "category": "Metal",
+  "subcategory": "Nickel Superalloy",
+  "tier": "curated",
+  "manufacturers": [
+    "3D Systems",
+    "GE Additive",
+    "EOS",
+    "Nikon SLM Solutions",
+    "BLT",
+    "Velo3D",
+    "Renishaw"
+  ],
+  "machines": [
+    "ProX DMP 320 [discontinued]",
+    "M2 Series 5",
+    "X Line 2000R",
+    "EOS M 290",
+    "EOS M 290 HiPro",
+    "EOS M 400-4 HiPro",
+    "SLM 280 PREC",
+    "SLM 280 PRIM",
+    "SLM 500 PREC",
+    "SLM 500 PRIM",
+    "NXG XII 600 PRIM",
+    "BLT (any)",
+    "Sapphire (500W)",
+    "Sapphire (1kW)",
+    "RenAM 500 series"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "HIP",
+  "ranges": {
+    "density": {
+      "min": 8.44,
+      "max": 8.44,
+      "typical": 8.44,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 378,
+      "max": 381,
+      "typical": 381,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 830,
+      "max": 831,
+      "typical": 831,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 53,
+      "max": 56.2,
+      "typical": 56.2,
+      "n": 6,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 207,
+      "max": 207,
+      "typical": 207,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": null,
+    "thermal_conductivity": {
+      "min": 9.8,
+      "max": 9.8,
+      "typical": 9.8,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 350,
+      "max": 480,
+      "typical": 415,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:inconel625"
+    },
+    "impact_strength": {
+      "min": 50,
+      "max": 90,
+      "typical": 70,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:inconel625"
+    },
+    "fracture_toughness": {
+      "min": 110,
+      "max": 110,
+      "typical": 110,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 1.3,
+      "max": 1.3,
+      "typical": 1.3,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "max_service_temp": {
+      "min": 815,
+      "max": 815,
+      "typical": 815,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "thermal_expansion": {
+      "min": 12.8,
+      "max": 12.8,
+      "typical": 12.8,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "poisson_ratio": {
+      "min": 0.3,
+      "max": 0.3,
+      "typical": 0.3,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "specific_heat": {
+      "min": 410,
+      "max": 410,
+      "typical": 410,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "melting_point": {
+      "min": 1350,
+      "max": 1350,
+      "typical": 1350,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "price_per_kg": {
+      "min": 55,
+      "max": 55,
+      "typical": 55,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "price_per_cm3": {
+      "min": 0.4642,
+      "max": 0.4642,
+      "typical": 0.4642,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:inconel625"
+    },
+    "delivered_price_per_kg": {
+      "min": 220,
+      "max": 220,
+      "typical": 220,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 55 × condition 1.6 × form 2.5 × grade 1 = 220 USD/kg"
+    }
+  },
+  "composition": {
+    "Ni": "balance",
+    "Cr": "20.0~23.0",
+    "Mo": "8.0~10.0",
+    "Nb": "3.15~4.15",
+    "Fe": "≤5.0",
+    "C": "≤0.10",
+    "Si": "≤0.50"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Nonferrous Alloys (Ni & Co Superalloys)",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "Special Metals — Inconel Alloy 625",
+      "url": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf",
+      "verified": true
+    },
+    {
+      "label": "Nikon SLM IN625 MDS 2024-06.1",
+      "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf",
+      "verified": true
+    },
+    {
+      "label": "3D Systems LaserForm Ni625(A) MDS",
+      "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni625a-mds-letter-us-revb-web.pdf",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      8.44,
+      381,
+      831,
+      56.2,
+      207,
+      null,
+      9.8
+    ],
+    [
+      8.44,
+      381,
+      831,
+      56.2,
+      207,
+      null,
+      9.8
+    ]
+  ],
+  "machinability": "Poor",
+  "weldability": "Excellent",
+  "corrosion_resistance": "Excellent",
+  "meta": {
+    "applications": "Marine / Chemical / Exhaust manifolds",
+    "magnetic": "non-magnetic",
+    "melt_C": 1290,
+    "cte": 12.8,
+    "cp": 410,
+    "poisson": 0.31,
+    "vendor_count": 46,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_reduced": true,
+    "price_verified_date": "2026-04",
+    "price_verified_source": "Inconel 625",
+    "_r173_note_applied": true,
+    "specs": [
+      {
+        "id": "AMS 5599",
+        "org": "AMS"
+      },
+      {
+        "id": "ASTM B443",
+        "org": "ASTM"
+      }
+    ]
+  },
+  "fracture_toughness": 110,
+  "fatigue_strength": 415,
+  "density": 8.44,
+  "yield_strength": 381,
+  "uts": 831,
+  "elongation": 56.2,
+  "modulus": 207,
+  "hardness": null,
+  "thermal_conductivity": 9.8,
+  "impact_strength": 70,
+  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
+  "process": "LPBF",
+  "source": "Special Metals — Inconel Alloy 625",
+  "aliases": [
+    "UNS N06625",
+    "EN 2.4856",
+    "NiCr22Mo9Nb",
+    "Alloy 625",
+    "NCF625",
+    "IN625"
+  ],
+  "families": [
+    "Metal",
+    "Nickel Superalloy",
+    "Nickel-based",
+    "Superalloy"
+  ],
+  "fatigue_estimated": false,
+  "elevated_temp": [
+    {
+      "temp": 20,
+      "ys": 490,
+      "uts": 930,
+      "E": 207
+    },
+    {
+      "temp": 540,
+      "ys": 410,
+      "uts": 780,
+      "E": null
+    },
+    {
+      "temp": 650,
+      "ys": 400,
+      "uts": 760,
+      "E": null
+    },
+    {
+      "temp": 815,
+      "ys": 330,
+      "uts": 550,
+      "E": 154
+    }
+  ],
+  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
+  "electrical_conductivity": 1.3,
+  "max_service_temp": 815,
+  "thermal_expansion": 12.8,
+  "poisson_ratio": 0.3,
+  "specific_heat": 410,
+  "melting_point": 1350,
+  "price_per_kg": 55,
+  "price_per_cm3": 0.4642,
+  "popularity": 3.5,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.65,
+  "price_condition_factor": 1.6,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 220,
+  "total_cost_estimate": 616,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "creep_rupture": [
+    {
+      "temp": 650,
+      "stress": 450,
+      "hours": 1000
+    },
+    {
+      "temp": 760,
+      "stress": 240,
+      "hours": 1000
+    },
+    {
+      "temp": 800,
+      "stress": 200,
+      "hours": 100
+    },
+    {
+      "temp": 900,
+      "stress": 100,
+      "hours": 1000
+    }
+  ],
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Special Metals — Inconel Alloy 625",
+          "url": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf",
+          "verified": true
+        },
+        {
+          "label": "Nikon SLM IN625 MDS 2024-06.1",
+          "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf",
+          "verified": true
+        },
+        {
+          "label": "3D Systems LaserForm Ni625(A) MDS",
+          "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni625a-mds-letter-us-revb-web.pdf",
+          "verified": true
+        }
+      ]
+    },
+    "aliases": {
+      "from": [
+        "UNS N06625",
+        "EN 2.4856",
+        "NiCr22Mo9Nb",
+        "Alloy 625"
+      ]
+    }
+  }
+}

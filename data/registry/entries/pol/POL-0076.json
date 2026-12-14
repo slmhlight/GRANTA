@@ -18,7 +18,7 @@
   ],
   "machines": [],
   "processes": [
-    "Injection-Molded"
+    "Injection Molding"
   ],
   "heat_treatment": "Dry as-molded (30% GF)",
   "ranges": {
@@ -211,7 +211,7 @@
   "fatigue_strength": null,
   "impact_strength": null,
   "manufacturer": "Reference data",
-  "process": "Injection-Molded",
+  "process": "Injection Molding",
   "source": "EOS/Arkema — PA12 (Nylon 12) for SLS",
   "aliases": [
     "Glass-filled Nylon 12",

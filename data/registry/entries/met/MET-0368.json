@@ -2,7 +2,7 @@
   "stable_id": "MET-0368",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-pure",
     "alloy_base": "F-AB-c10200-oxygen-free-copper-ks-c1020",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0282_0",
   "name": "C10200 (Oxygen-Free Copper, KS C1020) — Annealed (Annealed)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Pure",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -286,6 +286,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "KS C1020",

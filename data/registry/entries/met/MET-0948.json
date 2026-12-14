@@ -18,7 +18,8 @@
   "manufacturers": [
     "EOS",
     "GE Additive",
-    "Nikon SLM Solutions"
+    "Nikon SLM Solutions",
+    "Renishaw"
   ],
   "machines": [
     "M290",
@@ -26,7 +27,8 @@
     "SLM 280 PREC",
     "SLM 280 PRIM (Argon)",
     "SLM 280 PRIM (Nitrogen)",
-    "SLM 280 PROD"
+    "SLM 280 PROD",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -43,22 +45,22 @@
     "yield_strength": {
       "min": 1380,
       "max": 1540,
-      "typical": 1485,
-      "n": 14,
+      "typical": 1490,
+      "n": 16,
       "confidence": "measured"
     },
     "uts": {
-      "min": 1725,
+      "min": 1670,
       "max": 1890,
       "typical": 1840,
-      "n": 20,
+      "n": 22,
       "confidence": "measured"
     },
     "elongation": {
       "min": 1,
-      "max": 11.5,
+      "max": 10,
       "typical": 9,
-      "n": 22,
+      "n": 25,
       "confidence": "measured"
     },
     "modulus": {
@@ -222,20 +224,38 @@
   "points": [
     [
       7.8,
-      1472.5,
+      1490,
       1840,
-      10,
+      9,
       200,
-      555,
+      560,
       28.6
     ],
     [
       7.8,
-      1485,
-      1815,
-      11.5,
+      1492.5,
+      1832.5,
+      7,
       200,
-      555,
+      560,
+      28.6
+    ],
+    [
+      7.8,
+      1480,
+      1670,
+      9,
+      200,
+      null,
+      28.6
+    ],
+    [
+      7.8,
+      1490,
+      1680,
+      9,
+      200,
+      null,
       28.6
     ],
     [
@@ -303,7 +323,7 @@
     "cte": 11.5,
     "cp": 460,
     "poisson": 0.3,
-    "vendor_count": 10,
+    "vendor_count": 12,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -313,14 +333,14 @@
   "fracture_toughness": 30,
   "fatigue_strength": 620,
   "density": 7.8,
-  "yield_strength": 1485,
+  "yield_strength": 1490,
   "uts": 1840,
   "elongation": 9,
   "modulus": 200,
   "hardness": 560,
   "thermal_conductivity": 28.6,
   "impact_strength": 18,
-  "manufacturer": "EOS, GE Additive, Nikon SLM Solutions",
+  "manufacturer": "EOS, GE Additive, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Böhler-Uddeholm — H13 / W302 Tool Steel",
   "aliases": [

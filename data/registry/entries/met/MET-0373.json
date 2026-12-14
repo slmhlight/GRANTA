@@ -2,7 +2,7 @@
   "stable_id": "MET-0373",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-pure",
     "alloy_base": "F-AB-c10300-phosphorus-deoxidized-low-p-copper-dlp",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0283_3",
   "name": "C10300 (Phosphorus-Deoxidized Low-P Copper, DLP) — H (Full-Hard)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Pure",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -265,6 +265,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

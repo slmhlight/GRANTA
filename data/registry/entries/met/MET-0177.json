@@ -24,7 +24,7 @@
   "machines": [
     "DMP Flex 350",
     "SLM 280",
-    "M2 cusing",
+    "M2 Series 5",
     "Sapphire (1kW)"
   ],
   "processes": [
@@ -43,21 +43,21 @@
       "min": 475,
       "max": 505,
       "typical": 490,
-      "n": 8,
+      "n": 10,
       "confidence": "measured"
     },
     "uts": {
       "min": 505,
-      "max": 535,
+      "max": 540,
       "typical": 520,
-      "n": 10,
+      "n": 14,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 13.1,
+      "min": 10.1,
       "max": 18.5,
       "typical": 15.8,
-      "n": 12,
+      "n": 16,
       "confidence": "measured"
     },
     "modulus": {
@@ -251,9 +251,9 @@
     ],
     [
       2.67,
-      490,
-      520,
-      15.8,
+      500,
+      530,
+      14,
       70,
       null,
       130
@@ -262,7 +262,7 @@
       2.67,
       490,
       520,
-      15.8,
+      13.1,
       70,
       null,
       130

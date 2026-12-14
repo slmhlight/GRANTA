@@ -59,13 +59,6 @@
       "n": 20,
       "confidence": "measured"
     },
-    "hardness": {
-      "min": 252,
-      "max": 305.2,
-      "typical": 268.8,
-      "n": 20,
-      "confidence": "measured"
-    },
     "thermal_conductivity": {
       "min": 31,
       "max": 31,
@@ -132,7 +125,7 @@
       465,
       25,
       128,
-      268.8,
+      null,
       31
     ]
   ],
@@ -155,7 +148,6 @@
   "uts": 465,
   "elongation": 25,
   "modulus": 128,
-  "hardness": 268.8,
   "thermal_conductivity": 31,
   "fatigue_strength": 209,
   "impact_strength": 50.5,
@@ -208,12 +200,22 @@
         }
       ]
     },
-    "fields": {
-      "heat_treatment": {
-        "from": "Mill-annealed (ASTM default)"
-      }
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 252,
+        "max": 305.2,
+        "typical": 268.8,
+        "n": 20,
+        "confidence": "measured"
+      },
+      "had_scalar": true,
+      "val_scalar": 268.8,
+      "range_pos": 5,
+      "scalar_pos": 27
     },
-    "_fbasis": "mill-annealed(astm default) placeholder → Annealed (단일조건 alloy)",
+    "_basis": "generic Vanadium As-supplied 의 HV 268.8 은 같은 행 UTS 465 MPa 와 양립하지 않고(UTS/HV 1.7 — 연성 금속의 ~3 에서 크게 벗어남) 어느 출처와도 맞지 않는다: ATI 순 V 데이터시트 HB 60(EB 잉곳), MatWeb 진공 소둔 판 HV 159(HRB 환산). 근거 있는 단일 대체값이 없어 비운다 — 인장 값은 출처 간 편차(200~800 MPa)가 커 손대지 않는다.",
+    "_src": "ATI Vanadium technical data sheet (https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/vanadium/vanadium_v1.pdf) · MatWeb 'Vanadium, V; Vacuum Annealed Sheet'",
     "points": {
       "from": [
         [
@@ -398,6 +400,11 @@
         ]
       ]
     },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    "fields": {
+      "heat_treatment": {
+        "from": "Mill-annealed (ASTM default)"
+      }
+    },
+    "_fbasis": "mill-annealed(astm default) placeholder → Annealed (단일조건 alloy)"
   }
 }

@@ -64,11 +64,11 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 146,
-      "max": 213,
-      "typical": 213,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 140,
+      "max": 146,
+      "typical": 143,
+      "n": 3,
+      "confidence": "measured"
     },
     "thermal_conductivity": {
       "min": 10.5,
@@ -225,18 +225,18 @@
       8.1,
       367.5,
       452.5,
-      35,
+      33,
       141,
-      213,
+      143,
       10.5
     ],
     [
       8.1,
-      340,
-      420,
-      40,
+      335,
+      405,
+      38.5,
       141,
-      213,
+      143,
       10.5
     ],
     [
@@ -245,7 +245,7 @@
       460,
       35,
       141,
-      null,
+      140,
       10.5
     ],
     [
@@ -254,7 +254,7 @@
       420,
       40,
       141,
-      null,
+      140,
       10.5
     ],
     [
@@ -304,7 +304,7 @@
   "uts": 430,
   "elongation": 35,
   "modulus": 141,
-  "hardness": 213,
+  "hardness": 143,
   "thermal_conductivity": 10.5,
   "fatigue_strength": 220,
   "impact_strength": 90,

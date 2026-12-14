@@ -20,7 +20,7 @@
   ],
   "machines": [],
   "processes": [
-    "TMCP (Thermomechanical Controlled Process)"
+    "TMCP"
   ],
   "heat_treatment": "TMCP + accelerated cooling",
   "ranges": {
@@ -260,7 +260,7 @@
   "thermal_conductivity": 45,
   "impact_strength": 35,
   "manufacturer": "Reference data",
-  "process": "TMCP (Thermomechanical Controlled Process)",
+  "process": "TMCP",
   "source": "Datasheet 1",
   "aliases": [],
   "families": [

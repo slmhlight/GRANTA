@@ -2,7 +2,7 @@
   "stable_id": "MET-0429",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-cu-ni",
     "alloy_base": "F-AB-cuni30-copper-nickel-70-30",
     "element_families": [
       "F-EL-copper-based"
@@ -13,18 +13,16 @@
   "id": "C_0055",
   "name": "CuNi30 (Copper-Nickel 70/30) — Heat-Treated",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Cu-Ni",
   "tier": "curated",
   "manufacturers": [
     "3D Systems",
-    "EOS",
     "Nikon SLM Solutions",
+    "EOS",
     "Velo3D"
   ],
   "machines": [
     "DMP Flex 350",
-    "M290",
-    "M400-1",
     "NXG XII 600",
     "EOS M 290",
     "EOS M 400-1",
@@ -43,24 +41,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 295,
+      "min": 424,
       "max": 560,
-      "typical": 431,
-      "n": 18,
+      "typical": 454,
+      "n": 13,
       "confidence": "measured"
     },
     "uts": {
-      "min": 420,
+      "min": 558,
       "max": 700,
-      "typical": 564,
-      "n": 22,
+      "typical": 606,
+      "n": 15,
       "confidence": "measured"
     },
     "elongation": {
       "min": 22,
-      "max": 39,
-      "typical": 29.1,
-      "n": 28,
+      "max": 31,
+      "typical": 28,
+      "n": 19,
       "confidence": "measured"
     },
     "modulus": {
@@ -71,11 +69,11 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 154,
-      "max": 185,
-      "typical": 174,
-      "n": 6,
-      "confidence": "measured"
+      "min": 203,
+      "max": 203,
+      "typical": 203,
+      "n": 1,
+      "confidence": "handbook"
     },
     "thermal_conductivity": {
       "min": 29,
@@ -85,9 +83,9 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 121,
-      "max": 181,
-      "typical": 151,
+      "min": 127,
+      "max": 191,
+      "typical": 159,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
@@ -226,7 +224,7 @@
       700,
       22,
       130,
-      174,
+      null,
       29
     ],
     [
@@ -235,61 +233,16 @@
       610,
       28,
       130,
-      174,
+      null,
       29
     ],
     [
       8.94,
-      420,
-      500,
-      30,
+      440,
+      595,
+      31,
       130,
-      185,
-      29
-    ],
-    [
-      8.94,
-      370,
-      450,
-      35,
-      130,
-      185,
-      29
-    ],
-    [
-      8.94,
-      410,
-      470,
-      30,
-      130,
-      185,
-      29
-    ],
-    [
-      8.94,
-      370,
-      420,
-      34,
-      130,
-      185,
-      29
-    ],
-    [
-      8.94,
-      365,
-      505,
-      32,
-      130,
-      154,
-      29
-    ],
-    [
-      8.94,
-      310,
-      450,
-      39,
-      130,
-      154,
+      203,
       29
     ],
     [
@@ -298,7 +251,7 @@
       700,
       22,
       130,
-      174,
+      null,
       29
     ],
     [
@@ -307,7 +260,7 @@
       610,
       28,
       130,
-      174,
+      null,
       29
     ],
     [
@@ -316,7 +269,7 @@
       700,
       22,
       130,
-      174,
+      null,
       29
     ],
     [
@@ -325,7 +278,7 @@
       610,
       28,
       130,
-      174,
+      null,
       29
     ],
     [
@@ -357,22 +310,22 @@
     "cte": 16,
     "cp": 376,
     "poisson": 0.32,
-    "vendor_count": 11,
+    "vendor_count": 9,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 151,
+  "fatigue_strength": 159,
   "density": 8.94,
-  "yield_strength": 431,
-  "uts": 564,
-  "elongation": 29.1,
+  "yield_strength": 454,
+  "uts": 606,
+  "elongation": 28,
   "modulus": 130,
-  "hardness": 174,
+  "hardness": 203,
   "thermal_conductivity": 29,
   "impact_strength": 80,
-  "manufacturer": "3D Systems, EOS, Nikon SLM Solutions, Velo3D",
+  "manufacturer": "3D Systems, Nikon SLM Solutions, EOS, Velo3D",
   "process": "LPBF",
   "source": "Copper.org — C71500 70-30 Cupronickel",
   "aliases": [
@@ -413,6 +366,9 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

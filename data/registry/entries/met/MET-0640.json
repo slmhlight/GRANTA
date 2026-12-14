@@ -17,11 +17,13 @@
   "tier": "curated",
   "manufacturers": [
     "3D Systems",
-    "Nikon SLM Solutions"
+    "Nikon SLM Solutions",
+    "EOS"
   ],
   "machines": [
     "DMP Flex 350",
-    "SLM 280 PREC"
+    "SLM 280 PREC",
+    "EOS M 290"
   ],
   "processes": [
     "LPBF"
@@ -36,24 +38,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 461,
+      "min": 460,
       "max": 500,
       "typical": 480,
-      "n": 7,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
-      "min": 560,
+      "min": 520,
       "max": 580,
       "typical": 574,
-      "n": 7,
+      "n": 8,
       "confidence": "measured"
     },
     "elongation": {
       "min": 24,
-      "max": 28,
-      "typical": 27.5,
-      "n": 9,
+      "max": 30,
+      "typical": 28,
+      "n": 11,
       "confidence": "measured"
     },
     "modulus": {
@@ -64,11 +66,11 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 120,
-      "max": 170,
-      "typical": 140,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 170,
+      "max": 180,
+      "typical": 175,
+      "n": 3,
+      "confidence": "measured"
     },
     "thermal_conductivity": {
       "min": 41,
@@ -112,9 +114,9 @@
       "provenance": "alloy:c-103"
     },
     "max_service_temp": {
-      "min": 1300,
-      "max": 1480,
-      "typical": 1400,
+      "min": 1500,
+      "max": 1500,
+      "typical": 1500,
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
@@ -226,10 +228,55 @@
     [
       8.85,
       480,
-      574,
-      27.5,
+      550,
+      28,
       89,
-      140,
+      175,
+      41
+    ],
+    [
+      8.85,
+      461,
+      574,
+      28,
+      89,
+      175,
+      41
+    ],
+    [
+      8.85,
+      461,
+      574,
+      28,
+      89,
+      null,
+      41
+    ],
+    [
+      8.85,
+      500,
+      580,
+      27,
+      89,
+      180,
+      41
+    ],
+    [
+      8.85,
+      480,
+      550,
+      30,
+      89,
+      170,
+      41
+    ],
+    [
+      8.85,
+      460,
+      520,
+      30,
+      89,
+      170,
       41
     ]
   ],
@@ -243,7 +290,7 @@
     "cte": 7.9,
     "cp": 271,
     "poisson": 0.39,
-    "vendor_count": 2,
+    "vendor_count": 4,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -251,10 +298,6 @@
     "specs": [
       {
         "id": "ASTM B652",
-        "org": "ASTM"
-      },
-      {
-        "id": "ASTM B654",
         "org": "ASTM"
       }
     ]
@@ -264,12 +307,12 @@
   "density": 8.85,
   "yield_strength": 480,
   "uts": 574,
-  "elongation": 27.5,
+  "elongation": 28,
   "modulus": 89,
-  "hardness": 140,
+  "hardness": 175,
   "thermal_conductivity": 41,
   "impact_strength": 50,
-  "manufacturer": "3D Systems, Nikon SLM Solutions",
+  "manufacturer": "3D Systems, Nikon SLM Solutions, EOS",
   "process": "LPBF",
   "source": "MatWeb — Pure Niobium / Nb-Hf-Ti C-103",
   "aliases": [
@@ -284,7 +327,7 @@
   ],
   "fatigue_estimated": false,
   "electrical_conductivity": 12,
-  "max_service_temp": 1400,
+  "max_service_temp": 1500,
   "thermal_expansion": 7.3,
   "poisson_ratio": 0.39,
   "specific_heat": 265,
@@ -305,57 +348,5 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
-  "industry_note": "UNS R04295 / Niobium C-103 / Nb-10Hf-1Ti — high-strength refractory alloy (Nb 88 bal, Hf 10, Ti 1, Zr 0.7). Hf+Ti 첨가로 σy 2× boost (pure Nb 대비) + Hf-Nb solid solution oxidation 저항. Tmax 1400-1500°C (silicide coating 도포 시 oxidation 저항). 우주 rocket nozzle / RCS thruster (Atlas V Centaur engine nozzle), satellite thermal radiator, hypersonic leading edge. ⚠ 매우 비싸 ($1000-2000/kg) — 우주만 사용. Plansee, ATI 의 공급.",
-  "_corrections": {
-    "points": {
-      "from": [
-        [
-          8.85,
-          461,
-          574,
-          27.5,
-          89,
-          180,
-          41
-        ],
-        [
-          8.85,
-          480.5,
-          577,
-          27.5,
-          89,
-          180,
-          41
-        ],
-        [
-          8.85,
-          461,
-          574,
-          28,
-          89,
-          null,
-          41
-        ],
-        [
-          8.85,
-          461,
-          574,
-          28,
-          89,
-          null,
-          41
-        ],
-        [
-          8.85,
-          500,
-          580,
-          27,
-          89,
-          180,
-          41
-        ]
-      ]
-    },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
-  }
+  "industry_note": "UNS R04295 / Niobium C-103 / Nb-10Hf-1Ti — high-strength refractory alloy (Nb 88 bal, Hf 10, Ti 1, Zr 0.7). Hf+Ti 첨가로 σy 2× boost (pure Nb 대비) + Hf-Nb solid solution oxidation 저항. Tmax 1400-1500°C (silicide coating 도포 시 oxidation 저항). 우주 rocket nozzle / RCS thruster (Atlas V Centaur engine nozzle), satellite thermal radiator, hypersonic leading edge. ⚠ 매우 비싸 ($1000-2000/kg) — 우주만 사용. Plansee, ATI 의 공급."
 }

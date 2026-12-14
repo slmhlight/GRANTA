@@ -1,0 +1,354 @@
+{
+  "stable_id": "MET-1071",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-stainless-steel-ph",
+    "alloy_base": "F-AB-cr-ph-ph-13-8-mo-type",
+    "element_families": [
+      "F-EL-iron-based"
+    ]
+  },
+  "legacy_id": "C_0133",
+  "origin": "curated(material_db)",
+  "id": "C_0133",
+  "name": "CR-PH (PH 13-8 Mo type) — As-built",
+  "category": "Metal",
+  "subcategory": "Stainless Steel - PH",
+  "tier": "curated",
+  "manufacturers": [
+    "GE Additive"
+  ],
+  "machines": [
+    "M2 Series 5"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "As-built",
+  "ranges": {
+    "density": {
+      "min": 7.76,
+      "typical": 7.76,
+      "max": 7.76,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+    },
+    "yield_strength": {
+      "min": 640,
+      "max": 700,
+      "typical": 700,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1075,
+      "max": 1090,
+      "typical": 1090,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 14,
+      "max": 15,
+      "typical": 15,
+      "n": 5,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 195,
+      "typical": 195,
+      "max": 195,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+    },
+    "hardness": {
+      "min": 345,
+      "max": 345,
+      "typical": 345,
+      "n": 2,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 280,
+      "max": 406,
+      "typical": 350,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.5·σy (ASM Vol.19 Martensitic SS)"
+    },
+    "impact_strength": {
+      "min": 19.5,
+      "max": 65,
+      "typical": 39,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:PH stainless × HT:as-built martensitic (i×1.3)",
+      "base_value": 30,
+      "base_range": [
+        15,
+        50
+      ],
+      "factor": 1.3,
+      "condition": "as-built martensitic",
+      "model": "ht-multiplier:impact"
+    },
+    "fracture_toughness": {
+      "min": 110,
+      "max": 110,
+      "typical": 110,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "base_value": 100,
+      "factor": 1.1,
+      "condition": "as-built martensitic",
+      "model": "ht-multiplier:kic",
+      "provenance": "alloy-specific KIC × HT:as-built martensitic (k×1.1)"
+    },
+    "electrical_conductivity": {
+      "min": 2,
+      "max": 2,
+      "typical": 2,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "max_service_temp": {
+      "min": 425,
+      "max": 425,
+      "typical": 425,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "thermal_expansion": {
+      "min": 11.1,
+      "max": 11.1,
+      "typical": 11.1,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "poisson_ratio": {
+      "min": 0.3,
+      "max": 0.3,
+      "typical": 0.3,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "specific_heat": {
+      "min": 450,
+      "max": 450,
+      "typical": 450,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "melting_point": {
+      "min": 1400,
+      "max": 1400,
+      "typical": 1400,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "price_per_kg": {
+      "min": 12,
+      "max": 12,
+      "typical": 12,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:13-8 mo"
+    },
+    "delivered_price_per_kg": {
+      "min": 30,
+      "max": 30,
+      "typical": 30,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 12 × condition 1 × form 2.5 × grade 1 = 30 USD/kg"
+    }
+  },
+  "composition": {},
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.1 — Properties & Selection: Irons, Steels, High-Performance Alloys",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High",
+      "verified": true
+    },
+    {
+      "label": "ASTM A564/A564M — 석출경화 스테인리스 봉·형강 규격",
+      "url": "https://www.astm.org/a0564_a0564m-19a.html",
+      "verified": false
+    },
+    {
+      "label": "Colibrium Additive M2 Series 5 Tool Steel CR-PH CMDS",
+      "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CR-PH_400W_CMDS_20241111_RevC.pdf",
+      "verified": true
+    },
+    {
+      "label": "KIC fallback: ASM Vol.1 15-5PH H900",
+      "url": null,
+      "verified": false
+    },
+    {
+      "label": "Fatigue fallback: σf ≈ 0.5·σy (ASM Vol.19 Martensitic SS)",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      7.76,
+      700,
+      1090,
+      15,
+      195,
+      345,
+      null
+    ]
+  ],
+  "machinability": "Fair",
+  "weldability": "Fair",
+  "corrosion_resistance": "Excellent",
+  "meta": {
+    "applications": "Molds for corrosive plastics, extrusion dies and engineering parts; conformal-cooled injection molds. Precipitation-hardening stainless tool steel, up to 50 HRC after aging (Colibrium CMDS).",
+    "magnetic": "-",
+    "melt_C": null,
+    "cte": null,
+    "cp": null,
+    "poisson": null,
+    "vendor_count": 2,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+  },
+  "fracture_toughness": 110,
+  "fatigue_strength": 350,
+  "density": 7.76,
+  "yield_strength": 700,
+  "uts": 1090,
+  "elongation": 15,
+  "modulus": 195,
+  "hardness": 345,
+  "thermal_conductivity": null,
+  "impact_strength": 39,
+  "manufacturer": "GE Additive",
+  "process": "LPBF",
+  "source": "Colibrium Additive M2 Series 5 Tool Steel CR-PH CMDS",
+  "aliases": [
+    "PH 13-8 Mo type"
+  ],
+  "families": [
+    "Metal",
+    "PH Stainless",
+    "Stainless Steel"
+  ],
+  "electrical_conductivity": 2,
+  "max_service_temp": 425,
+  "thermal_expansion": 11.1,
+  "poisson_ratio": 0.3,
+  "specific_heat": 450,
+  "melting_point": 1400,
+  "price_per_kg": 12,
+  "popularity": 1.42,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 30,
+  "total_cost_estimate": 84,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "medium",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Colibrium Additive M2 Series 5 Tool Steel CR-PH CMDS",
+          "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CR-PH_400W_CMDS_20241111_RevC.pdf",
+          "verified": true
+        },
+        {
+          "label": "KIC fallback: ASM Vol.1 15-5PH H900",
+          "url": null,
+          "verified": false
+        },
+        {
+          "label": "Fatigue fallback: σf ≈ 0.5·σy (ASM Vol.19 Martensitic SS)",
+          "url": null,
+          "verified": false
+        }
+      ]
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "modulus": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도.",
+    "_src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf",
+    "points": {
+      "from": [
+        [
+          null,
+          640,
+          1075,
+          15,
+          null,
+          345,
+          null
+        ],
+        [
+          null,
+          700,
+          1090,
+          14,
+          null,
+          345,
+          null
+        ],
+        [
+          null,
+          640,
+          1075,
+          15,
+          null,
+          345,
+          null
+        ],
+        [
+          null,
+          700,
+          1090,
+          14,
+          null,
+          345,
+          null
+        ]
+      ]
+    }
+  }
+}

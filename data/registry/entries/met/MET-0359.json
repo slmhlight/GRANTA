@@ -37,7 +37,7 @@
     },
     "yield_strength": {
       "min": 275,
-      "max": 380,
+      "max": 320,
       "typical": 305,
       "n": 10,
       "confidence": "measured"
@@ -51,8 +51,8 @@
     },
     "elongation": {
       "min": 29,
-      "max": 41,
-      "typical": 35,
+      "max": 42,
+      "typical": 36,
       "n": 15,
       "confidence": "measured"
     },
@@ -63,7 +63,13 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 140,
+      "max": 140,
+      "typical": 140,
+      "n": 3,
+      "confidence": "measured"
+    },
     "thermal_conductivity": {
       "min": 10.5,
       "max": 10.5,
@@ -219,36 +225,36 @@
       8.1,
       305,
       450,
-      35,
+      36,
       141,
-      null,
+      140,
       10.5
     ],
     [
       8.1,
       295,
       420,
-      40,
+      41,
       141,
-      null,
+      140,
       10.5
     ],
     [
       8.1,
-      380,
+      320,
       460,
-      35,
+      36,
       141,
-      null,
+      140,
       10.5
     ],
     [
       8.1,
-      340,
+      310,
       420,
-      40,
+      42,
       141,
-      null,
+      140,
       10.5
     ],
     [
@@ -257,7 +263,7 @@
       450,
       37,
       141,
-      null,
+      140,
       10.5
     ],
     [
@@ -266,7 +272,7 @@
       430,
       40,
       141,
-      null,
+      140,
       10.5
     ],
     [
@@ -314,9 +320,9 @@
   "density": 8.1,
   "yield_strength": 305,
   "uts": 430,
-  "elongation": 35,
+  "elongation": 36,
   "modulus": 141,
-  "hardness": null,
+  "hardness": 140,
   "thermal_conductivity": 10.5,
   "fatigue_strength": 220,
   "impact_strength": 90,

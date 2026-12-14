@@ -2,7 +2,7 @@
   "stable_id": "MET-0446",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-silicon-bronze-c65500",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0137",
   "name": "Silicon Bronze C65500",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -306,6 +306,9 @@
     "industry_note": {
       "from": null,
       "had": true
+    },
+    "subcategory": {
+      "from": "Copper Alloy"
     }
   }
 }

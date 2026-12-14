@@ -20,21 +20,28 @@
     "EOS",
     "Nikon SLM Solutions",
     "3D Systems",
-    "BLT"
+    "BLT",
+    "Renishaw"
   ],
   "machines": [
-    "M2 cusing",
+    "M2 Series 5",
     "M290",
     "M400-4",
-    "SLM 280",
+    "SLM 280 PREC (Argon)",
+    "SLM 280 PREC (Nitrogen)",
     "NXG XII 600",
+    "SLM 500 PRIM",
     "M300-4",
     "M Line",
     "X Line 2000R",
-    "DMP Flex 350",
-    "ProX DMP 200",
+    "DMP Flex 350 Triple",
+    "ProX DMP 320 [discontinued]",
+    "DMP Flex 350 Dual",
+    "ProX DMP 200 [discontinued]",
     "EOS M 290",
-    "BLT (any)"
+    "BLT (any)",
+    "M400",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -51,22 +58,22 @@
     "yield_strength": {
       "min": 385,
       "max": 610,
-      "typical": 507.5,
-      "n": 8,
+      "typical": 460,
+      "n": 16,
       "confidence": "measured"
     },
     "uts": {
-      "min": 600,
+      "min": 540,
       "max": 790,
-      "typical": 690,
-      "n": 10,
+      "typical": 660,
+      "n": 20,
       "confidence": "measured"
     },
     "elongation": {
       "min": 29,
       "max": 59.5,
       "typical": 42,
-      "n": 12,
+      "n": 25,
       "confidence": "measured"
     },
     "modulus": {
@@ -79,8 +86,8 @@
     "hardness": {
       "min": 187,
       "max": 230,
-      "typical": 208.5,
-      "n": 3,
+      "typical": 203.5,
+      "n": 5,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -243,20 +250,56 @@
   "points": [
     [
       7.99,
-      507.5,
-      695,
-      42.5,
+      530,
+      675,
+      39,
       190,
-      208.5,
+      203.5,
       16.2
     ],
     [
       7.99,
-      457.5,
-      630,
-      46.8,
+      440,
+      610,
+      49,
       190,
-      208.5,
+      203.5,
+      16.2
+    ],
+    [
+      7.99,
+      550,
+      715,
+      32.5,
+      190,
+      212,
+      16.2
+    ],
+    [
+      7.99,
+      455,
+      610,
+      43,
+      190,
+      212,
+      16.2
+    ],
+    [
+      7.99,
+      530,
+      660,
+      39,
+      190,
+      null,
+      16.2
+    ],
+    [
+      7.99,
+      440,
+      570,
+      49,
+      190,
+      null,
       16.2
     ],
     [
@@ -294,6 +337,24 @@
       190,
       230,
       16.2
+    ],
+    [
+      7.99,
+      440,
+      675,
+      43.5,
+      190,
+      195,
+      16.2
+    ],
+    [
+      7.99,
+      415,
+      625,
+      51.5,
+      190,
+      195,
+      16.2
     ]
   ],
   "machinability": "Fair",
@@ -306,7 +367,7 @@
     "cte": 16,
     "cp": 500,
     "poisson": 0.27,
-    "vendor_count": 22,
+    "vendor_count": 43,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -322,15 +383,15 @@
   },
   "fracture_toughness": 200,
   "density": 7.99,
-  "yield_strength": 507.5,
-  "uts": 690,
+  "yield_strength": 460,
+  "uts": 660,
   "elongation": 42,
   "modulus": 190,
-  "hardness": 208.5,
+  "hardness": 203.5,
   "thermal_conductivity": 16.2,
   "fatigue_strength": 255,
   "impact_strength": 140,
-  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT",
+  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT, Renishaw",
   "process": "LPBF",
   "source": "Outokumpu — Stainless Steel 316L (1.4404)",
   "aliases": [

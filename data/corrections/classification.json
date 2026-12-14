@@ -1,35 +1,163 @@
 {
- "_note": "Ti subcategory 재분류 (R226b) — 빌드 분류 깨져 33 Ti 합금 전부 'Pure / CP Grades'에 떨어졌던 것을 ASM 미세조직 분류(CP·α/near-α·α+β·β)로 교정. CP 10종은 유지. 'Titanium - α+β'는 build-materials anomaly 정규식이 이미 기대하던 명칭. H6 E15e — 듀플렉스 3 base(2304·Superduplex·Zeron 100)가 Austenitic 오분류 → Duplex 교정 (UNS S32304/S32750/S32760 는 ASTM A240 듀플렉스 등급; mach/insight/corr 연쇄 파생도 자동 치유). | A3 Ni(2026-09-22): Nickel 200 조성 — 제거된 중복 entry(MET-0501)가 갖고 있던 ASTM B160/Special Metals Nickel 200 bulletin Table 1 한계 조성을 잔존 entry 로 승계(기존 'Ni 99~99.9' 단일 원소 표기 대체).",
+ "_note": "Ti subcategory 재분류 (R226b) — 빌드 분류 깨져 33 Ti 합금 전부 'Pure / CP Grades'에 떨어졌던 것을 ASM 미세조직 분류(CP·α/near-α·α+β·β)로 교정. CP 10종은 유지. 'Titanium - α+β'는 build-materials anomaly 정규식이 이미 기대하던 명칭. H6 E15e — 듀플렉스 3 base(2304·Superduplex·Zeron 100)가 Austenitic 오분류 → Duplex 교정 (UNS S32304/S32750/S32760 는 ASTM A240 듀플렉스 등급; mach/insight/corr 연쇄 파생도 자동 치유). | A3 Ni(2026-09-22): Nickel 200 조성 — 제거된 중복 entry(MET-0501)가 갖고 있던 ASTM B160/Special Metals Nickel 200 bulletin Table 1 한계 조성을 잔존 entry 로 승계(기존 'Ni 99~99.9' 단일 원소 표기 대체). | 분류 일관성(2026-12): 구리는 이름의 UNS 번호로 CDA 계열(build-registry copperUnsSubcategory)에 자동 배정 — 여기에는 UNS 번호가 이름에 없는 base 만 둔다: Be-Cu = C17200(r205 조성 교정 근거 Materion) → High-Copper · CuNi2SiCr = DIN 2.0855/EN CW111C(≈C18000) → High-Copper · NARLOY-Z(Cu-3Ag-0.5Zr, NASA TM-100371) → High-Copper · Cu (Pure) LPBF → Pure · LPBF CuCr1Zr(별칭 C18150) → High-Copper · LPBF CuNi30(별칭 C71500) → Cu-Ni · GRCop-42/84(NASA Cu-Cr-Nb, UNS 미등록) → Other (non-UNS). 코발트: CoCrMo F1537/F75 의 bare 'Cobalt Alloy' 를 같은 합금의 다른 행과 같은 'Cobalt Alloy - Chrome' 으로, MP159 는 MP35N 과 같은 다상(multiphase) Co-Ni-Cr-Mo 합금(SPS MP159 datasheet) → 'Cobalt Alloy - Multiphase'. 지르코늄: Zircaloy-2·Zr 702·Zr 705 가 'Refractory Metal' 에 있어 Zircaloy-4 와 갈라져 있던 것을 'Zirconium Alloy' 로. | NSLMDB 동기화(2026-12): 갈라진 LPBF Al-Cu 두 base — Al2139(AA 2139, Al-Cu-Mg-Ag 등록 합금)와 A205(AA A205.0, Al-Cu-Ag 주조) — 를 'Pure/Other' 에서 'Cu Alloys (2xxx)' 로. CuCr2.4 는 3D Systems 데이터시트(3DS-10126A)에 조성이 공개되지 않고 UNS 대응도 없어 GRCop 과 같은 'Other (non-UNS)', 조성은 Cu balance 만. 비어 있던 조성 두 건: remanium star CL = Dentaurum IFU 989-803-35 '1. Zusammensetzung' Co 60,5 · Cr 28,0 · W 9,0 · Si 1,5 (Mn·N·Nb 각 1% 미만), A6061-RAM2 = Elementum 3D MDS 가 'Proprietary A6061 w/2% ceramic' 로만 밝혀 Al balance 만. Al5x1 조성의 원소 아닌 키('composition': 'EOS proprietary …')를 빼고 Al balance 만 둔다(EOS 는 나머지 조성을 공개하지 않음). 어떤 재료 이름과도 맞지 않던 죽은 키 5개(Zeron 100 · Ti-15V-3Cr-3Al-3Sn · Ti-6Al-2Sn-4Zr-2Mo (Ti-6242) · Ti Grade 23 · Ti-6Al-4V (Gr5))는 지웠다 — 대상 재료는 정식 이름 키(ZERON 100 은 Duplex 로 이미 상류 분류, Ti-15-3-3-3 (β-Ti) · Ti6242 · Ti-6Al-4V Grade 23 ELI (UNS R56401) · Ti-6Al-4V (Grade 5))로 같은 분류를 받는다. | 조성(2026-12): generic CSV 강 조성이 원소마다 근사 한 숫자였고 Fe 까지 숫자라 합이 100% 를 넘거나(405·410·430·434) 원소가 틀렸다(D2 C 0.5 — 실제 1.5 · O1·H11 C 누락). 1차 출처 표로 교체 — 316·430·434: Cleveland-Cliffs Product Data Bulletin 조성 한계(316/316L 2021-05 · 430 Ultra Form 2022-03 · Ferritic Auto Trim 2021-05) / 321·347·410: CarTech 321·347·410 Stainless Type Analysis 한계 / H11·D2·O1: CarTech No.882(H11)·No.610(D2)·O1 Type Analysis 대표 조성. 405 는 공개 1차 출처가 없어 값은 두고 Fe 만 balance 로. 304 는 같은 base 에 출처 있는 reference 조성(1/4·1/2 Hard)이 함께 있어 base 단위 교체를 하지 않았다. 5140(generic 의 Mo 0.15 는 SAE 5140 에 없는 원소)·310 은 공개 1차 출처를 찾지 못해 남겼다.",
  "subcategoryByBase": {
+  "Be-Cu": "Copper Alloy - High-Copper",
+  "CuNi2SiCr": "Copper Alloy - High-Copper",
+  "NARLOY-Z (Cu-3Ag-0.5Zr)": "Copper Alloy - High-Copper",
+  "Cu (Pure)": "Copper Alloy - Pure",
+  "Al2139 AM": "Aluminum - Cu Alloys (2xxx)",
+  "A205 (Al-Cu)": "Aluminum - Cu Alloys (2xxx)",
+  "CuCr1Zr": "Copper Alloy - High-Copper",
+  "CuCr2.4": "Copper Alloy - Other (non-UNS)",
+  "CuNi30 (Copper-Nickel 70/30)": "Copper Alloy - Cu-Ni",
+  "GRCop-42 (Cu-Cr-Nb)": "Copper Alloy - Other (non-UNS)",
+  "GRCop-84 (Cu-8Cr-4Nb, NASA dispersion-strengthened)": "Copper Alloy - Other (non-UNS)",
+  "CoCrMo (ASTM F1537)": "Cobalt Alloy - Chrome",
+  "CoCrMo (ASTM F75)": "Cobalt Alloy - Chrome",
+  "MP159": "Cobalt Alloy - Multiphase",
+  "Zircaloy-2": "Zirconium Alloy",
+  "Zirconium": "Zirconium Alloy",
+  "Zirconium 705": "Zirconium Alloy",
   "2304 lean duplex": "Stainless Steel - Duplex",
   "Superduplex Stainless": "Stainless Steel - Duplex",
-  "Zeron 100": "Stainless Steel - Duplex",
   "Beta-21S": "Titanium - β",
   "Beta-C (Ti-3Al-8V-6Cr-4Mo-4Zr)": "Titanium - β",
   "Ti-10V-2Fe-3Al": "Titanium - β",
   "Ti-13V-11Cr-3Al (B120-VCA, 1st-gen β-titanium)": "Titanium - β",
   "Ti-15-3-3-3 (β-Ti)": "Titanium - β",
-  "Ti-15V-3Cr-3Al-3Sn": "Titanium - β",
   "Ti-5553 (Ti-5Al-5V-5Mo-3Cr)": "Titanium - β",
   "TA15 (Ti-6.5Al-1Mo-1V-2Zr)": "Titanium - α / near-α",
   "Ti Grade 12": "Titanium - α / near-α",
   "Ti-5-2-5": "Titanium - α / near-α",
   "Ti-6Al-2Sn-4Zr-2Mo": "Titanium - α / near-α",
-  "Ti-6Al-2Sn-4Zr-2Mo (Ti-6242)": "Titanium - α / near-α",
   "Ti-8-1-1": "Titanium - α / near-α",
   "Ti6242 (Ti-6Al-2Sn-4Zr-2Mo)": "Titanium - α / near-α",
-  "Ti Grade 23": "Titanium - α+β",
   "Ti Grade 9 (Ti-3Al-2.5V)": "Titanium - α+β",
   "Ti-6-2-4-6": "Titanium - α+β",
   "Ti-6Al-2Mo-2Nb-2Zr-2Sn-1.5Cr (BLT)": "Titanium - α+β",
-  "Ti-6Al-4V (AM)": "Titanium - α+β",
-  "Ti-6Al-4V (Gr5)": "Titanium - α+β",
+  "Ti-6Al-4V Grade 5 (AM)": "Titanium - α+β",
+  "Ti-6Al-4V ELI Grade 23 (AM)": "Titanium - α+β",
   "Ti-6Al-4V (Grade 5)": "Titanium - α+β",
   "Ti-6Al-4V Grade 23 ELI (UNS R56401)": "Titanium - α+β",
   "Ti-6Al-7Nb": "Titanium - α+β",
   "Ti-6Al-4V Cast (Grade C-5, ASTM B367)": "Titanium - α+β"
  },
  "compositionByBase": {
+  "AISI 316": {
+   "Fe": "balance",
+   "C": "≤0.08",
+   "Mn": "≤2.00",
+   "P": "≤0.045",
+   "S": "≤0.030",
+   "Si": "≤0.75",
+   "Cr": "16.0~18.0",
+   "Ni": "10.0~14.0",
+   "Mo": "2.00~3.00",
+   "N": "≤0.10"
+  },
+  "AISI 321": {
+   "Fe": "balance",
+   "C": "≤0.08",
+   "Mn": "≤2.00",
+   "P": "≤0.045",
+   "S": "≤0.030",
+   "Si": "≤1.00",
+   "Cr": "17.00~19.00",
+   "Ni": "9.00~12.00",
+   "Ti": "≥5×C"
+  },
+  "AISI 347": {
+   "Fe": "balance",
+   "C": "≤0.08",
+   "Mn": "≤2.00",
+   "P": "≤0.045",
+   "S": "≤0.030",
+   "Si": "≤1.00",
+   "Cr": "17.00~19.00",
+   "Ni": "9.00~13.00",
+   "Nb+Ta": "≥10×C"
+  },
+  "AISI 405": {
+   "Fe": "balance",
+   "C": "0.08",
+   "Cr": "13",
+   "Mn": "1",
+   "Si": "1",
+   "Al": "0.2"
+  },
+  "AISI 410": {
+   "Fe": "balance",
+   "C": "≤0.15",
+   "Mn": "≤1.00",
+   "P": "≤0.040",
+   "S": "≤0.030",
+   "Si": "≤1.00",
+   "Cr": "11.50~13.50"
+  },
+  "AISI 430": {
+   "Fe": "balance",
+   "C": "≤0.12",
+   "Mn": "≤1.00",
+   "P": "≤0.040",
+   "S": "≤0.030",
+   "Si": "≤1.00",
+   "Cr": "16.0~18.0",
+   "Ni": "≤0.75"
+  },
+  "AISI 434": {
+   "Fe": "balance",
+   "C": "≤0.12",
+   "Mn": "≤1.00",
+   "P": "≤0.04",
+   "S": "≤0.03",
+   "Si": "≤1.00",
+   "Cr": "16.00~18.00",
+   "Mo": "0.75~1.25"
+  },
+  "H11": {
+   "Fe": "balance",
+   "C": "0.40",
+   "Mn": "0.35",
+   "Si": "0.90",
+   "Cr": "5.00",
+   "Mo": "1.35",
+   "V": "0.45"
+  },
+  "D2": {
+   "Fe": "balance",
+   "C": "1.50",
+   "Mn": "0.50",
+   "Si": "0.30",
+   "Cr": "12.00",
+   "Mo": "0.80",
+   "V": "0.90"
+  },
+  "O1": {
+   "Fe": "balance",
+   "C": "0.90",
+   "Mn": "1.20",
+   "Cr": "0.50",
+   "V": "0.20",
+   "W": "0.50"
+  },
+  "Al5x1 (Al-X)": {
+   "Al": "balance"
+  },
+  "A6061-RAM2 (Al MMC ceramic)": {
+   "Al": "balance"
+  },
+  "CuCr2.4": {
+   "Cu": "balance"
+  },
+  "remanium star CL (CoCrW)": {
+   "Co": "60.5",
+   "Cr": "28.0",
+   "W": "9.0",
+   "Si": "1.5",
+   "Mn": "<1",
+   "N": "<1",
+   "Nb": "<1"
+  },
   "Ti-5-2-5": {
    "Ti": "balance",
    "Al": "4~6",

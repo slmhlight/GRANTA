@@ -62,7 +62,7 @@
       "min": 588,
       "max": 588,
       "typical": 588,
-      "n": 2,
+      "n": 1,
       "confidence": "handbook"
     },
     "thermal_conductivity": {

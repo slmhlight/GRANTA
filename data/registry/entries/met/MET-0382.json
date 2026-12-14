@@ -2,7 +2,7 @@
   "stable_id": "MET-0382",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-c18000-cunisicr",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0160",
   "name": "C18000 (CuNiSiCr)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -291,6 +291,9 @@
   ],
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

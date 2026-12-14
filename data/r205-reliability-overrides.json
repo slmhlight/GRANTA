@@ -342,21 +342,6 @@
   },
   {
    "ranges": {
-    "hardness": {
-     "typical": 180,
-     "min": 160,
-     "max": 210,
-     "confidence": "handbook"
-    }
-   },
-   "reason": "E24: HV=5 불가능 값.",
-   "stableIds": [
-    "MET-0863"
-   ],
-   "_namePattern_ref": "^Ti CP Gr2 — Heat-Treated"
-  },
-  {
-   "ranges": {
     "yield_strength": {
      "typical": 515,
      "min": 515,
@@ -1535,9 +1520,8 @@
      "confidence": "handbook"
     }
    },
-   "reason": "G7: 중복 base HV 모순 (180 vs 90) → annealed ~140 통일 + Tmax 1400 통일. [ATI Wah Chang C-103]",
+   "reason": "G7: 중복 base HV 모순 (180 vs 90) → annealed ~140 통일 + Tmax 1400 통일. [ATI Wah Chang C-103] — 2026-12 NSLMDB 동기화: LPBF as-built(MET-0640)는 뺐다(EOS C-103 as-built 실측 HV 175, 가공재 어닐 값을 덮지 않는다).",
    "stableIds": [
-    "MET-0640",
     "MET-0641",
     "MET-0654"
    ],
@@ -1639,33 +1623,6 @@
     "MET-0942"
    ],
    "_namePattern_ref": "^CPM 3V"
-  },
-  {
-   "ranges": {
-    "yield_strength": {
-     "typical": 1050,
-     "min": 990,
-     "max": 1110,
-     "confidence": "handbook"
-    },
-    "uts": {
-     "typical": 1150,
-     "min": 1090,
-     "max": 1210,
-     "confidence": "handbook"
-    },
-    "elongation": {
-     "typical": 14,
-     "min": 11,
-     "max": 17,
-     "confidence": "handbook"
-    }
-   },
-   "reason": "E1: as-built 에 aged 값 (1600/1700). EOS CX as-built ~1050/1150. [EOS CX MDS]",
-   "stableIds": [
-    "MET-0838"
-   ],
-   "_namePattern_ref": "^CX \\(PH Tool Stainless\\) — As-built"
   },
   {
    "ranges": {
@@ -2042,7 +1999,7 @@
    "_namePattern_ref": "^Be-Cu — As-supplied"
   },
   {
-   "subcategory": "Cobalt Alloy - Chromium",
+   "subcategory": "Cobalt Alloy - Chrome",
    "reason": "L14: Co balance (39%) 합금이 Nickel Superalloy 로 오분류. 188 은 Co-base. [Haynes 188]",
    "stableIds": [
     "MET-0351"

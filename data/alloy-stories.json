@@ -5,7 +5,8 @@
    "display": "15-5 PH Stainless",
    "stable_ids": [
     "MET-0821",
-    "MET-0822"
+    "MET-0822",
+    "MET-1074"
    ],
    "refs": [
     "ASTM A564 \"Standard Specification for Hot-Rolled and Cold-Finished Age-Hardening Stainless Steel Bars and Shapes\"",
@@ -29,7 +30,11 @@
     "MET-0825",
     "MET-0826",
     "MET-0839",
-    "MET-0841"
+    "MET-0841",
+    "MET-1037",
+    "MET-1038",
+    "MET-1075",
+    "MET-1076"
    ],
    "refs": [
     "Murphy W J (1944) US Patent 2,432,832 (Armco) \"Stainless precipitation-hardening alloy\"",
@@ -224,7 +229,10 @@
     "MET-0224",
     "MET-0225",
     "MET-1024",
-    "MET-1023"
+    "MET-1023",
+    "MET-1048",
+    "MET-1049",
+    "MET-1050"
    ],
    "refs": [
     "ASTM B26 / B108 \"Standard Specification for Aluminum-Alloy Sand / Permanent Mold Castings\"",
@@ -1458,7 +1466,8 @@
     "MET-0218",
     "MET-0219",
     "MET-0220",
-    "MET-0221"
+    "MET-0221",
+    "MET-1047"
    ],
    "refs": [
     "Aboulkhair N T et al. (2019) \"3D printing of Aluminium alloys: Additive Manufacturing of Aluminium alloys using selective laser melting\", Prog Mater Sci 106",
@@ -1563,7 +1572,15 @@
     "MET-0174",
     "MET-0175",
     "MET-0176",
-    "MET-0177"
+    "MET-0177",
+    "MET-1039",
+    "MET-1040",
+    "MET-1041",
+    "MET-1042",
+    "MET-1043",
+    "MET-1044",
+    "MET-1045",
+    "MET-1090"
    ],
    "refs": [
     "ASM Handbook Vol.2: Properties and Selection — Nonferrous Alloys",
@@ -1968,7 +1985,6 @@
    "display": "C18000",
    "stable_ids": [
     "MET-0382",
-    "MET-0423",
     "MET-0424",
     "MET-0425",
     "MET-0426"
@@ -2203,7 +2219,10 @@
     "MET-0609",
     "MET-0610",
     "MET-0612",
-    "MET-1025"
+    "MET-1025",
+    "MET-1056",
+    "MET-1057",
+    "MET-1068"
    ],
    "refs": [
     "Reed R C (2006) The Superalloys: Fundamentals and Applications, Cambridge University Press",
@@ -2382,7 +2401,10 @@
     "MET-0338",
     "MET-0339",
     "MET-0340",
-    "MET-0346"
+    "MET-0346",
+    "MET-1051",
+    "MET-1052",
+    "MET-1053"
    ],
    "refs": [
     "Haynes E (1913) US Patent 1,057,423 \"Metal Alloy\"",
@@ -2482,7 +2504,8 @@
     "MET-0868",
     "MET-0874",
     "MET-0883",
-    "MET-0887"
+    "MET-0887",
+    "MET-1078"
    ],
    "refs": [
     "Kroll W J (1940) 'The Production of Ductile Titanium', Trans. Electrochem. Soc. 78",
@@ -2572,7 +2595,8 @@
     "MET-0419",
     "MET-0420",
     "MET-0421",
-    "MET-0422"
+    "MET-0422",
+    "MET-1054"
    ],
    "refs": [
     "ASTM B105 \"Standard Specification for Hard-Drawn Copper Alloy Wires for Electric Conductors\"",
@@ -3083,6 +3107,90 @@
     }
    ]
   },
+  "compacted-graphite-iron": {
+   "display": "Compacted Graphite Iron (CGI, ISO 16112)",
+   "stable_ids": [
+    "MET-1033"
+   ],
+   "refs": [
+    "Dawson S, Indra F (SinterCast, 2014) \"Compacted Graphite Iron – A New Material for Highly Stressed Cylinder Blocks and Cylinder Heads\"",
+    "ISO 16112 — Compacted (vermicular) graphite cast irons — Classification"
+   ],
+   "sections": {
+    "hook": "흑연을 조각도 공도 아닌 '벌레'로 키운 주철 — 회주철 엔진 블록이 버티지 못하는 고압 디젤을 맡는다.",
+    "origin": "CGI(컴팩티드·버미큘러 흑연주철)는 흑연이 짧고 두꺼우며 끝이 둥근 벌레 모양으로 굳는 주철이다. 1948년에 처음 관찰됐지만, 이 조직이 안정적으로 나오는 조성 범위가 매우 좁아 복잡한 실린더 블록을 대량으로 만들 수 없었다.",
+    "breakthrough": "SEM 으로 보면 벌레 모양 흑연은 공정 셀 안에서 산호처럼 서로 이어져 있고, 둥근 끝과 울퉁불퉁한 표면 덕에 기지와의 결합이 강해 균열 시작을 억제한다. 1990년대 측정 전자장비와 공정 제어 기술이 갖춰지면서 이 좁은 창을 양산에서 맞출 수 있게 됐다.",
+    "adoption": "1999년 첫 CGI 실린더 블록 양산이 시작됐고, 2014년 기준 Audi·DAF·Ford·Hyundai·MAN·Mercedes·PSA·Volkswagen 용으로 매달 4만 개 이상 생산된다. 회주철·알루미늄 대비 약 2배의 피로 한도로 주 베어링부를 키우지 않고 내구성을 확보한다.",
+    "today": "고출력 디젤 실린더 블록·헤드가 본령이고, 구상화율을 높인(최대 약 50%) 사양으로 배기 매니폴드에도 쓰인다. 구상화율이 오르면 강도·강성은 오르지만 주조성·절삭성·열전도는 떨어져, 제품별로 조직 사양을 정한다.",
+    "fun_fact": "SinterCast 비교에서 CGI 블록을 쓴 Audi 4.2 L V8 TDI 엔진은 알루미늄 블록의 Mercedes 4.0 L V8 CDI 엔진보다 4 kg 가볍고 작았다 — 블록 소재가 무거워도 벽을 얇게 해 엔진 전체는 가벼워질 수 있다."
+   },
+   "timeline": [
+    {
+     "year": 1948,
+     "event": "버미큘러(컴팩티드) 흑연 조직 첫 관찰",
+     "ref": 1
+    },
+    {
+     "year": 1999,
+     "event": "첫 CGI 실린더 블록 양산 시작",
+     "ref": 1
+    }
+   ]
+  },
+  "elektron-21": {
+   "display": "Elektron 21 (Mg-Nd-Gd, UNS M12310)",
+   "stable_ids": [
+    "MET-1036"
+   ],
+   "refs": [
+    "Luxfer MEL Technologies — Elektron 21 Datasheet 455",
+    "SAE AMS 4429 · ASTM B80 · ISO 16220 MC65410"
+   ],
+   "sections": {
+    "hook": "200°C 에서도 버티는 Mg 주조합금 — 네오디뮴과 가돌리늄으로 무게 대비 강도를 끌어올렸다.",
+    "origin": "Elektron 21 은 Luxfer MEL Technologies(구 Magnesium Elektron)가 모터스포츠와 항공을 겨냥해 개발한 고강도 Mg 주조합금이다. Nd 2.6~3.1%, Gd 1.0~1.7%, 소량의 Zn 과 포화 Zr 을 넣은 완전 열처리형 합금이다.",
+    "breakthrough": "T6 열처리(520°C Solution treatment(용체화) 후 200°C Aging(시효))로 희토류 석출 강화를 얻어 200°C 까지 사용할 수 있다. 산화가 적어 주조성이 뛰어나고 결정립이 미세하며 기밀성도 좋다. 같은 조성 필러로 TIG 용접이 가능하고 용접 후 다시 열처리해 강도를 회복한다.",
+    "adoption": "SAE AMS 4429, ASTM B80, ISO 16220 에 등재됐고 MMPDS 설계 데이터도 있다. 모터스포츠와 항공의 경량 고온 주조품이 주 시장이다.",
+    "today": "기어박스·트랜스미션 하우징처럼 무게를 줄이면서 고온 강도와 내식성이 필요한 복잡 주조품에 쓰인다. Mg 공통의 갈바닉 부식 관리(절연·화성처리·도장)는 그대로 필요하다.",
+    "fun_fact": "제조사 datasheet 는 Mg 주물의 절삭 속도를 공구 재질이 아니라 공작기계의 출력과 회전수가 제한한다고 적는다 — 그만큼 빨리 깎인다."
+   }
+  },
+  "glidcop-al-15": {
+   "display": "GlidCop AL-15 (C15715, dispersion-strengthened copper)",
+   "stable_ids": [
+    "MET-1035"
+   ],
+   "refs": [
+    "Höganäs — GLIDCOP AL-15 datasheet",
+    "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C15715)"
+   ],
+   "sections": {
+    "hook": "순동에 세라믹 가루를 넣어 뜨거워도 무르지 않게 만든 구리.",
+    "origin": "GlidCop AL-15 는 순동 기지에 서브마이크론 크기의 Al₂O₃ 입자를 고르게 분산시킨 분산강화 동이다. UNS 에서는 C15715 로, CDA 분류상 순동 계열(C10100–C15999)에 속하는 'dispersion strengthened alloy' 다.",
+    "breakthrough": "석출물과 달리 Al₂O₃ 입자는 고온에서 녹거나 커지지 않는다. 입자가 전위 이동을 막고 재결정을 늦추므로, 고온에 노출된 뒤에도 크게 연화되지 않으면서 전기·열전도도는 일반 구리합금보다 높게 남는다.",
+    "adoption": "Höganäs 는 진공관·마이크로파관 부품, X선관 양극·그리드·히트싱크, 차단기·릴레이 블레이드, 정류자·발전기·모터 부품, 고출력 자석 권선을 대표 용도로 든다. 냉간가공성이 좋아 가는 선과 얇은 판으로도 공급된다.",
+    "today": "고온 노출 후에도 강도를 지켜야 하는 저항용접 전극·고열유속 부품에 쓰인다. 수소 분위기나 진공에서 브레이징하거나 장시간 고온에 노출할 때는 붕소를 넣은 저산소(LOX) 등급을 권장한다.",
+    "fun_fact": "별도 지정('declad')이 없으면 GlidCop 은 무산소동 피복을 입힌 상태로 공급된다."
+   }
+  },
+  "toughmet-3": {
+   "display": "ToughMet 3 (C72900, Cu-15Ni-8Sn)",
+   "stable_ids": [
+    "MET-1034"
+   ],
+   "refs": [
+    "Materion — ToughMet 3 TS Alloy Plate & Flat Products Data Sheet (DS-AM-459)",
+    "Copper Development Association — Standard Designation for Wrought and Cast Copper Alloys (UNS C72900)"
+   ],
+   "sections": {
+    "hook": "베릴륨 없이 베릴륨동급 일을 하는 구리 — 스피노달 분해로 굳힌 Cu-Ni-Sn.",
+    "origin": "ToughMet 3 은 Materion 의 Cu-15Ni-8Sn 합금(UNS C72900)이다. CDA 분류로는 구리-니켈 계열(C70000–C73499)에 속하지만, 강도는 고용 강화가 아니라 스피노달 분해에서 나온다.",
+    "breakthrough": "냉간가공한 뒤 스피노달 경화하면 조성이 나노 스케일로 주기적으로 갈라지며 강해진다. Materion 은 이 TS 템퍼를 충격과 동하중이 가장 큰 용도를 위해 설계했다고 설명한다 — 높은 인장강도와 인성을 함께 낸다.",
+    "adoption": "내갤링성과 높은 베어링 성능, 해수·다수의 사워(H₂S) 환경 호환성을 앞세워 무거운 장비의 부싱·베어링과 해양·유전 부품에 쓰인다. 비자성이고 복잡한 형상으로도 쉽게 가공된다.",
+    "today": "판재는 여러 TS 템퍼로 공급되고, 템퍼 번호가 클수록 강하고 덜 늘어난다. 베릴륨동이 필요 없는 자리에서 독성 원소 관리 부담을 덜면서 비슷한 내마모 부싱 성능을 노린다.",
+    "fun_fact": "Materion 은 두꺼운 TS95 판재(12.7~44.45 mm)의 샤르피 충격을 평균 40 J 로 제시하면서, 어느 한 시편도 32 J 아래로 떨어지지 않아야 한다는 조건을 함께 붙인다."
+   }
+  },
   "gray-cast-iron": {
    "display": "Gray Cast Iron",
    "stable_ids": [
@@ -3139,7 +3247,9 @@
     "MET-0965",
     "MET-0966",
     "MET-0967",
-    "MET-0968"
+    "MET-0968",
+    "MET-1085",
+    "MET-1086"
    ],
    "refs": [
     "Roberts G, Krauss G, Kennedy R (1998) Tool Steels, 5th ed., ASM International",
@@ -3204,7 +3314,9 @@
     "MET-0506",
     "MET-0507",
     "MET-0511",
-    "MET-0513"
+    "MET-0513",
+    "MET-1058",
+    "MET-1059"
    ],
    "refs": [
     "Haynes International, HASTELLOY® corrosion-resistant alloys 기술 자료 (Haynes Stellite, 1921)",
@@ -3231,7 +3343,8 @@
    "stable_ids": [
     "MET-0514",
     "MET-0515",
-    "MET-0520"
+    "MET-0520",
+    "MET-1060"
    ],
    "refs": [
     "Haynes International \"Hastelloy X Alloy Brochure\" (2020)",
@@ -3289,7 +3402,8 @@
     "MET-0528",
     "MET-0529",
     "MET-0534",
-    "MET-0535"
+    "MET-0535",
+    "MET-1061"
    ],
    "refs": [
     "Haynes International, HAYNES® 282®·214® 기술 자료",
@@ -3423,7 +3537,8 @@
     "MET-0917",
     "MET-0918",
     "MET-0934",
-    "MET-0938"
+    "MET-0938",
+    "MET-1084"
    ],
    "refs": [
     "Donachie M J (2000) Titanium: A Technical Guide, 2nd ed., ASM International",
@@ -3527,7 +3642,8 @@
     "MET-0556",
     "MET-0557",
     "MET-0558",
-    "MET-0560"
+    "MET-0560",
+    "MET-1062"
    ],
    "refs": [
     "Eiselstein H L & Tillack D J (1991) \"The Invention and Definition of Alloy 625\", Superalloys 718, 625 and Various Derivatives, TMS",
@@ -3559,7 +3675,12 @@
     "MET-0568",
     "MET-0569",
     "MET-0570",
-    "MET-0571"
+    "MET-0571",
+    "MET-1063",
+    "MET-1064",
+    "MET-1065",
+    "MET-1066",
+    "MET-1067"
    ],
    "refs": [
     "Eiselstein H L (1965) ASTM STP 369 \"Advances in the Technology of Stainless Steels and Related Alloys\"",
@@ -3977,7 +4098,10 @@
     "MET-0952",
     "MET-0953",
     "MET-0954",
-    "MET-0955"
+    "MET-0955",
+    "MET-1087",
+    "MET-1088",
+    "MET-1089"
    ],
    "refs": [
     "AMS 6514 (SAE 2017) \"Steel, Bars, Maraging 18% Ni\"",
@@ -4791,7 +4915,8 @@
     "MET-0830",
     "MET-0831",
     "MET-0832",
-    "MET-0838"
+    "MET-0838",
+    "MET-1091"
    ],
    "refs": [
     "ASM Handbook Vol.1: Properties and Selection — Irons, Steels, and High-Performance Alloys",
@@ -4809,7 +4934,9 @@
   "ph13-8-mo": {
    "display": "PH13-8 Mo",
    "stable_ids": [
-    "MET-0808"
+    "MET-0808",
+    "MET-1071",
+    "MET-1072"
    ],
    "refs": [
     "ASTM A564 \"Standard Specification for Hot-Rolled and Cold-Finished Age-Hardening Stainless Steel Bars and Shapes\"",
@@ -5686,7 +5813,8 @@
    "stable_ids": [
     "MET-0694",
     "MET-0705",
-    "MET-0752"
+    "MET-0752",
+    "MET-1070"
    ],
    "refs": [
     "ASM Handbook Vol.1: Properties and Selection — Irons, Steels, and High-Performance Alloys",
@@ -5750,7 +5878,8 @@
     "MET-0658",
     "MET-0659",
     "MET-0661",
-    "MET-0662"
+    "MET-0662",
+    "MET-1069"
    ],
    "refs": [
     "ASM Handbook Vol.2: Properties and Selection — Nonferrous Alloys (Refractory Metals)",
@@ -5823,7 +5952,12 @@
     "MET-0930",
     "MET-0931",
     "MET-0932",
-    "MET-0999"
+    "MET-0999",
+    "MET-1079",
+    "MET-1080",
+    "MET-1081",
+    "MET-1082",
+    "MET-1083"
    ],
    "refs": [
     "Kroll W J (1940) US Patent 2,205,854 \"Method for manufacturing titanium and alloys thereof\"",

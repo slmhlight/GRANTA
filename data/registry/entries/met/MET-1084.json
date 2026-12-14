@@ -1,0 +1,352 @@
+{
+  "stable_id": "MET-1084",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-titanium-near",
+    "alloy_base": "F-AB-ti6242-ti-6al-2sn-4zr-2mo",
+    "element_families": [
+      "F-EL-titanium-based"
+    ]
+  },
+  "legacy_id": "C_0125",
+  "origin": "curated(material_db)",
+  "id": "C_0125",
+  "name": "Ti6242 (Ti-6Al-2Sn-4Zr-2Mo) — Stress-relieved",
+  "category": "Metal",
+  "subcategory": "Titanium - α / near-α",
+  "tier": "curated",
+  "manufacturers": [
+    "GE Additive"
+  ],
+  "machines": [
+    "M2 Series 5"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "Stress-relieved",
+  "ranges": {
+    "density": {
+      "min": 4.54,
+      "max": 4.54,
+      "typical": 4.54,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 910,
+      "max": 985,
+      "typical": 985,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1060,
+      "max": 1065,
+      "typical": 1065,
+      "n": 4,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 12,
+      "max": 15,
+      "typical": 12,
+      "n": 5,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 114,
+      "max": 114,
+      "typical": 114,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": {
+      "min": 349,
+      "max": 349,
+      "typical": 349,
+      "n": 2,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": {
+      "min": 7,
+      "max": 7,
+      "typical": 7,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "fatigue_strength": {
+      "min": 400,
+      "max": 560,
+      "typical": 480,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:ti6242"
+    },
+    "impact_strength": {
+      "min": 12,
+      "max": 20,
+      "typical": 16,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:ti6242",
+      "min_spec_value": 17,
+      "min_spec_source": "ASTM F136 ELI minimum (vs typical 24 J)",
+      "spec_type": "typical"
+    },
+    "fracture_toughness": {
+      "min": 76,
+      "max": 76,
+      "typical": 76,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 0.9,
+      "max": 0.9,
+      "typical": 0.9,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "max_service_temp": {
+      "min": 540,
+      "max": 540,
+      "typical": 540,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "thermal_expansion": {
+      "min": 7.7,
+      "max": 7.7,
+      "typical": 7.7,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "poisson_ratio": {
+      "min": 0.36,
+      "max": 0.36,
+      "typical": 0.36,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "specific_heat": {
+      "min": 490,
+      "max": 490,
+      "typical": 490,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "melting_point": {
+      "min": 1650,
+      "max": 1650,
+      "typical": 1650,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "price_per_kg": {
+      "min": 28,
+      "max": 28,
+      "typical": 28,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "price_per_cm3": {
+      "min": 0.1271,
+      "max": 0.1271,
+      "typical": 0.1271,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:ti6242"
+    },
+    "delivered_price_per_kg": {
+      "min": 70,
+      "max": 70,
+      "typical": 70,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 28 × condition 1 × form 2.5 × grade 1 = 70 USD/kg"
+    }
+  },
+  "composition": {
+    "Ti": "balance",
+    "Al": "5.5~6.5",
+    "Sn": "1.8~2.2",
+    "Zr": "3.6~4.4",
+    "Mo": "1.8~2.2",
+    "Si": "0.06~0.10",
+    "Fe": "≤0.25",
+    "O": "≤0.15",
+    "C": "≤0.05",
+    "N": "≤0.05",
+    "H": "≤0.0125"
+  },
+  "sources": [
+    {
+      "label": "MatWeb — Ti-6Al-2Sn-4Zr-2Mo",
+      "url": "https://www.matweb.com/search/QuickText.aspx?SearchText=Ti-6242",
+      "verified": false
+    },
+    {
+      "label": "GE Additive M2 Ti6242 CMDS",
+      "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti6242_400W_CMDS_20241108_RevA.pdf",
+      "verified": true
+    },
+    {
+      "label": "AMS 4975 — Ti-6Al-2Sn-4Zr-2Mo titanium alloy",
+      "url": "https://www.sae.org/standards/ams4975-titanium-alloy-bars-6al-2sn-4zr-2mo-solution-precipitation-heat-treated",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      4.54,
+      985,
+      1065,
+      12,
+      114,
+      349,
+      7
+    ],
+    [
+      4.54,
+      910,
+      1060,
+      15,
+      114,
+      349,
+      7
+    ],
+    [
+      4.54,
+      985,
+      1065,
+      12,
+      114,
+      349,
+      7
+    ],
+    [
+      4.54,
+      910,
+      1060,
+      15,
+      114,
+      349,
+      7
+    ]
+  ],
+  "machinability": "Poor",
+  "weldability": "Good",
+  "corrosion_resistance": "Excellent",
+  "meta": {
+    "applications": "Near-alpha titanium alloy — elevated-temperature service (up to ~540°C), aero engine compressor disks",
+    "magnetic": "non-magnetic",
+    "melt_C": 1700,
+    "cte": 8.6,
+    "cp": 528,
+    "poisson": 0.32,
+    "vendor_count": 2,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "specs": [
+      {
+        "id": "AMS 4975",
+        "org": "AMS"
+      }
+    ]
+  },
+  "fracture_toughness": 76,
+  "fatigue_strength": 480,
+  "density": 4.54,
+  "yield_strength": 985,
+  "uts": 1065,
+  "elongation": 12,
+  "modulus": 114,
+  "hardness": 349,
+  "thermal_conductivity": 7,
+  "impact_strength": 16,
+  "manufacturer": "GE Additive",
+  "process": "LPBF",
+  "source": "MatWeb — Ti-6Al-2Sn-4Zr-2Mo",
+  "aliases": [
+    "Ti-6Al-2Sn-4Zr-2Mo",
+    "UNS R54620",
+    "Ti-6242",
+    "Ti-6-2-4-2"
+  ],
+  "families": [
+    "Metal",
+    "Titanium",
+    "Titanium-based"
+  ],
+  "fatigue_estimated": false,
+  "elevated_temp": [
+    {
+      "temp": 20,
+      "ys": 900,
+      "uts": 1010
+    },
+    {
+      "temp": 200,
+      "ys": 740,
+      "uts": 870
+    },
+    {
+      "temp": 400,
+      "ys": 620,
+      "uts": 760
+    },
+    {
+      "temp": 540,
+      "ys": 540,
+      "uts": 690
+    }
+  ],
+  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
+  "electrical_conductivity": 0.9,
+  "max_service_temp": 540,
+  "thermal_expansion": 7.7,
+  "poisson_ratio": 0.36,
+  "specific_heat": 490,
+  "melting_point": 1650,
+  "price_per_kg": 28,
+  "price_per_cm3": 0.1271,
+  "popularity": 1.97,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 70,
+  "total_cost_estimate": 196,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Titanium - Pure / CP Grades"
+    }
+  }
+}

@@ -14,7 +14,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(__dirname, '..');
-const read = (p: string) => readFileSync(resolve(ROOT, p), 'utf8');
+// Windows core.autocrlf 체크아웃은 CRLF — 워크플로 패턴은 \n 기준이라 줄바꿈을 통일해 읽는다.
+const read = (p: string) => readFileSync(resolve(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 
 /** 워크플로별로 반드시 존재해야 하는 산출물 생성 스텝. */
 const REQUIRED_STEPS: Record<string, string[]> = {

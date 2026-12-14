@@ -1,0 +1,322 @@
+{
+  "stable_id": "MET-1045",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
+    "alloy_base": "F-AB-al2139-am",
+    "element_families": [
+      "F-EL-aluminum-based"
+    ]
+  },
+  "legacy_id": "C_0139",
+  "origin": "curated(material_db)",
+  "id": "C_0139",
+  "name": "Al2139 AM — Heat-Treated",
+  "category": "Metal",
+  "subcategory": "Aluminum - Cu Alloys (2xxx)",
+  "tier": "curated",
+  "manufacturers": [
+    "EOS"
+  ],
+  "machines": [
+    "M290",
+    "M400-4"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "Heat-Treated",
+  "ranges": {
+    "density": null,
+    "yield_strength": {
+      "min": 450,
+      "max": 460,
+      "typical": 460,
+      "n": 6,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 520,
+      "max": 550,
+      "typical": 540,
+      "n": 6,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 4,
+      "max": 7,
+      "typical": 6,
+      "n": 8,
+      "confidence": "measured"
+    },
+    "modulus": null,
+    "hardness": null,
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 138,
+      "max": 212,
+      "typical": 175,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
+    },
+    "impact_strength": {
+      "min": 5,
+      "max": 18,
+      "typical": 10,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Al-based"
+    },
+    "fracture_toughness": {
+      "min": 18,
+      "max": 30,
+      "typical": 24,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:AA 2xxx Al-Cu"
+    },
+    "electrical_conductivity": {
+      "min": 20,
+      "max": 60,
+      "typical": 40,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "max_service_temp": {
+      "min": 85,
+      "max": 255,
+      "typical": 170,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "thermal_expansion": {
+      "min": 11.5,
+      "max": 34.5,
+      "typical": 23,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "poisson_ratio": {
+      "min": 0.29,
+      "max": 0.37,
+      "typical": 0.33,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "specific_heat": {
+      "min": 450,
+      "max": 1350,
+      "typical": 900,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "melting_point": {
+      "min": 325,
+      "max": 975,
+      "typical": 650,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "price_per_kg": {
+      "min": 2,
+      "max": 6,
+      "typical": 4,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "1st_family:Aluminum"
+    },
+    "delivered_price_per_kg": {
+      "min": 10,
+      "max": 10,
+      "typical": 10,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 4 × condition 1 × form 2.5 × grade 1 = 10 USD/kg"
+    }
+  },
+  "composition": {
+    "Al": "balance",
+    "Cu": "4.5~5.5",
+    "Mg": "≤0.8",
+    "Ag": "0.15~0.6",
+    "Mn": "0.2~0.6",
+    "Zn": "≤0.25",
+    "Si": "≤0.1",
+    "Fe": "≤0.15",
+    "Cr": "≤0.05",
+    "V": "≤0.05"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys (properties & selection)",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "EOS MDS summary — aluminium al2139 am",
+      "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am",
+      "verified": true
+    },
+    {
+      "label": "EOS",
+      "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um",
+      "verified": true
+    },
+    {
+      "label": "EOS",
+      "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-400-4-50um",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      null,
+      460,
+      545,
+      6.5,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      455,
+      525,
+      5,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      460,
+      540,
+      6,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      460,
+      520,
+      4,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      460,
+      550,
+      7,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      450,
+      530,
+      6,
+      null,
+      null,
+      null
+    ]
+  ],
+  "machinability": "Excellent",
+  "weldability": "Good",
+  "corrosion_resistance": "Good",
+  "meta": {
+    "applications": "2000-series high-strength alloy designed for AM: aerospace, racing, transportation and mobility, lightweight designs. Strength at 50-200 °C, yield and tensile strength around 500 MPa heat treated; electropolishing and anodizing possible (EOS MDS). Part density ≥ 2.84 g/cm³, EN ISO 3369 (EOS PDS).",
+    "magnetic": "-",
+    "melt_C": null,
+    "cte": null,
+    "cp": null,
+    "poisson": null,
+    "vendor_count": 4,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+  },
+  "fracture_toughness": 24,
+  "fatigue_strength": 175,
+  "density": null,
+  "yield_strength": 460,
+  "uts": 540,
+  "elongation": 6,
+  "modulus": null,
+  "hardness": null,
+  "thermal_conductivity": null,
+  "impact_strength": 10,
+  "manufacturer": "EOS",
+  "process": "LPBF",
+  "source": "EOS MDS summary — aluminium al2139 am",
+  "aliases": [],
+  "families": [
+    "Metal",
+    "Aluminum",
+    "Aluminum-based"
+  ],
+  "electrical_conductivity": 40,
+  "max_service_temp": 170,
+  "thermal_expansion": 23,
+  "poisson_ratio": 0.33,
+  "specific_heat": 900,
+  "melting_point": 650,
+  "price_per_kg": 4,
+  "popularity": 3.2,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 10,
+  "total_cost_estimate": 28,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Aluminum - Pure/Other"
+    },
+    "sources": {
+      "from": [
+        {
+          "label": "EOS MDS summary — aluminium al2139 am",
+          "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am",
+          "verified": true
+        },
+        {
+          "label": "EOS",
+          "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um",
+          "verified": true
+        },
+        {
+          "label": "EOS",
+          "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-400-4-50um",
+          "verified": true
+        }
+      ]
+    }
+  }
+}

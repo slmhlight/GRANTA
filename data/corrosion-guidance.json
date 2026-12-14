@@ -2766,6 +2766,26 @@
    "t": "회주철 — 흑연 부식(철만 녹고 흑연 골격 잔존)의 주인공: 겉은 멀쩡해 보여 매설관 진단은 타격음·초음파 — 절삭면 즉시 점녹(방청유).",
    "src": "ASM Handbook Vol.13B · AWWA"
   },
+  "CGI GJV-450 (compacted graphite iron, ISO 16112)": {
+   "t": "CGI — 흑연이 산호처럼 이어진 비합금 주철이라 부식 성격은 회주철 축(대기 녹·흑연 부식)과 같다: 냉각수 계통은 부동액·방청제, 외면은 도장으로 관리한다.",
+   "src": "ASM Handbook Vol.13B (cast irons) · SinterCast CGI paper (흑연 형태)"
+  },
+  "Elektron 21 (Mg-Nd-Gd casting alloy, UNS M12310)": {
+   "t": "Elektron 21 — 제조사 염수분무(ASTM B117) 부식속도 <90 mpy 로 Mg 주조합금 중 좋은 편이지만 방호 체계는 Mg 공통: 이종금속 절연·화성처리·도장이 전제.",
+   "src": "Luxfer MEL Elektron 21 Datasheet 455 · ASM Vol.13B (Mg)"
+  },
+  "GlidCop AL-15 (C15715, Al2O3 dispersion-strengthened copper)": {
+   "t": "GlidCop AL-15 — 기지가 순동이라 부식 성격도 순동과 같다(대기·담수 양호, 암모니아·산화성 산 주의). 수소 분위기 브레이징·장시간 고온 노출엔 저산소(LOX) 등급이 권장된다.",
+   "src": "Höganäs GLIDCOP AL-15 datasheet · ASM Vol.13B (Cu)"
+  },
+  "ToughMet 3 TS95 (C72900, Cu-15Ni-8Sn spinodal alloy)": {
+   "t": "ToughMet 3 — 제조사가 해수와 다수의 사워(H₂S) 환경 호환을 명시한 고강도 Cu-Ni-Sn: 해양·유전 부싱 자리에서 베릴륨동·고강도강의 SCC 부담을 덜어 준다.",
+   "src": "Materion ToughMet 3 TS datasheet DS-AM-459"
+  },
+  "MIM 17-4PH (MPIF 35)": {
+   "t": "MIM 17-4PH — 부식 성격은 17-4 PH 와 같고(H900 해양 사용 금지 관행·H1025+ 권장) 제조사 염수분무 96h 에서 간헐 점녹이 보고된다: 소결 표면·잔류 기공은 패시베이션으로 관리한다.",
+   "src": "Alliance MIM 17-4PH data sheet · ASM Vol.13B · NACE MR0175(PH SCC)"
+  },
   "Ductile Iron 65-45-12": {
    "t": "구상흑연주철 기본 급 — 구상 흑연은 연속 골격을 안 만들어 회주철보다 흑연 부식 저항 우수: 상수도관은 PE 슬리브 매설 관례.",
    "src": "AWWA C105 · ASM Vol.13B"
@@ -3003,6 +3023,10 @@
    "src": "ASM Vol.13B · NACE MR0175(PH SCC)"
   },
   "15-5PH": {
+   "t": "15-5 — 17-4 의 δ페라이트 제거판(단조·인성 개선) — 내식·SCC 성격은 17-4 와 동일(H1025+ 권장).",
+   "src": "ASM Vol.13B · NACE MR0175(PH SCC)"
+  },
+  "Stainless Steel 15-5PH": {
    "t": "15-5 — 17-4 의 δ페라이트 제거판(단조·인성 개선) — 내식·SCC 성격은 17-4 와 동일(H1025+ 권장).",
    "src": "ASM Vol.13B · NACE MR0175(PH SCC)"
   },
@@ -3442,6 +3466,14 @@
    "t": "Gr9 — 관재 전용(자전거·유압) — 내식 CP 급, 환원성 산 동일 회피.",
    "src": "ASM Vol.13B(Ti) · TIMET"
   },
+  "Ti-6Al-4V Grade 5": {
+   "t": "AM Ti-6Al-4V(ASTM F2924) — 내식은 전신재 6-4 와 같다(해수 OK, 70°C+ 염화물 틈새만 Gr7/Gr12 영역). as-built 표면의 부분 용융 분말은 피로·틈새 기점이라 기계가공·연마 마감이 관례.",
+   "src": "ASTM F2924 · ASM Vol.13B(Ti)"
+  },
+  "Ti-6Al-4V ELI Grade 23": {
+   "t": "AM Ti-6Al-4V ELI(ASTM F3001) — 저산소 인성판의 AM 판: 임플란트 적층의 표준 — 체액 내식은 전신재 Gr23 과 같고, 다공 격자 표면은 세척·패시베이션 검증이 관건.",
+   "src": "ASTM F3001 · ASM Vol.13B(Ti)"
+  },
   "Ti-6Al-4V Grade 23 ELI": {
    "t": "Gr23(6-4 ELI) — 저산소 인성판: 임플란트 표준 — 체액 내식 수십 년 실적.",
    "src": "ASM Vol.13B(Ti) · ASTM B265"
@@ -3646,9 +3678,37 @@
    "t": "A20X(A205) — AM 용 Al-Cu: 2xxx 성격(도장 전제) — as-built 표면 공식 기점 주의.",
    "src": "Eck Industries/A20X datasheet"
   },
-  "A20X / A6061-RAM2": {
-   "t": "A20X(A205) — AM 용 Al-Cu: 2xxx 성격(도장 전제) — as-built 표면 공식 기점 주의.",
-   "src": "Eck Industries/A20X datasheet"
+  "A6061-RAM2": {
+   "t": "A6061-RAM2 — 6061 기지 + 세라믹 2%: 6xxx 기지라 Al-Cu 계(A205·2024)보다 내식이 낫다 — 일반 대기·담수는 양극산화로 충분, 해수 침지는 도장 병행.",
+   "src": "Elementum 3D A6061-RAM2 MDS · ASM Vol.13B(Al)"
+  },
+  "A2024-RAM2C": {
+   "t": "A2024-RAM2C — 2024 기지 + 세라믹: 기지가 Al-Cu-Mg 라 내식은 Al 중 하위권 — 도장·양극산화·실링 없는 노출 사용은 피한다.",
+   "src": "Nikon SLM A2024-RAM2C MDS · ASM Vol.13B(Al)"
+  },
+  "Al2139 AM": {
+   "t": "Al2139 AM(Al-Cu-Mg-Ag) — 2xxx 계라 내식은 하위권: 도장·양극산화 전제, 용체화·시효 조건에 따라 입계부식 민감도가 달라진다.",
+   "src": "EOS Aluminium Al2139 AM MDS · ASM Vol.13B(Al)"
+  },
+  "CuCr2.4": {
+   "t": "CuCr2.4 — AM 열교환기·유도코일용 석출경화 Cu-Cr: 부식 성격은 구리 기지(CuCrZr 와 같은 계열) — 냉각수 채널의 침식과 이종금속 접촉 전식 관리가 핵심.",
+   "src": "3D Systems Certified CuCr2.4 datasheet(3DS-10126A) · ASM Vol.13B(Cu)"
+  },
+  "CM247LC": {
+   "t": "CM247LC — Cr 8%·Al 5.6% 계 블레이드 초합금: 고온 산화는 알루미나 피막으로 강하지만 Cr 이 낮아 황화(hot corrosion) 저항은 IN-738(Cr 16%)보다 약하다 — 알루미나이드·MCrAlY 코팅 전제.",
+   "src": "Cannon-Muskegon CM 247 LC · ASM Handbook(초합금)"
+  },
+  "M789": {
+   "t": "M789 — Cr 12% 의 Co-free 스테인리스 마레이징: Cr 없는 1.2709 와 달리 기본 방청이 되지만, 고강도 시효 상태는 수소취성·SCC 에 민감 — 도금하면 수소 베이킹.",
+   "src": "voestalpine BÖHLER M789 AMPO datasheet · ASM Vol.1(마레이징)"
+  },
+  "CR-PH": {
+   "t": "CR-PH(PH 13-8 Mo 형 AM 분말) — 내식·SCC 성격은 PH13-8Mo 와 같은 PH 계 상위권. AM 표면 거칠기·기공은 공식 기점이라 기계가공 후 패시베이션.",
+   "src": "Colibrium CR-PH CMDS · ASM Vol.13B · NACE MR0175(PH SCC)"
+  },
+  "remanium star CL": {
+   "t": "remanium star CL — 치과용 CoCrW(Ni·Be 무첨가, ISO 22674 Type 5): 구강 내 내식은 Cr 28% 부동태 피막이 본체 — 포세린 소성 전 산화막 처리와 연마 마감이 관례.",
+   "src": "Dentaurum remanium star CL IFU · ISO 22674"
   },
   "A356": {
    "t": "A356(Al-7Si-Mg) — 휠·섀시 주조 표준: Cu 무함유라 주조 Al 내식 상위 — 휠 클리어코트 손상부 필리폼 부식이 필드 단골.",

@@ -24,8 +24,10 @@ const v = (m: Mat, p: string) => {
 const baseOf = (n: string) => String(n).split(/\s+—\s+/)[0].trim();
 
 /* 인용을 확보하지 못해 남긴 것 — 백로그 D10. 고치면 여기서 지우면 된다.
-   (환산계수가 합금계마다 달라 그 합금 자신의 앵커가 필요하다 — Al 2건은 공개 앵커가 있어 교정했다.) */
-const KNOWN_OPEN = new Set(['CuNi2SiCr', 'C-103 (Nb-Hf-Ti)']);
+   (환산계수가 합금계마다 달라 그 합금 자신의 앵커가 필요하다 — Al 2건은 공개 앵커가 있어 교정했다.)
+   CuNi2SiCr·C-103 은 NSLMDB 동기화(2026-12)로 조건별 실측 경도(GE CuNi2SiCr as-built HV 85 / SOLN+AGE HV 201,
+   EOS C-103 as-built HV 175)가 들어와 해소됐다. */
+const KNOWN_OPEN = new Set<string>([]);
 
 describe('D10 — 경도가 조건을 따라가지 않는 합금', () => {
   const offenders = (() => {

@@ -2,7 +2,7 @@
   "stable_id": "MET-0412",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-bronze",
     "alloy_base": "F-AB-c95820-cu-al-fe-ni-nickel-aluminum-bronze",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0030_0",
   "name": "C95820 (Cu-Al-Fe-Ni nickel-aluminum bronze) — As-cast (CC333G / CuAl10Fe5Ni4)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Bronze",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -277,6 +277,9 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

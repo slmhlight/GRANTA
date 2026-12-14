@@ -129,7 +129,8 @@
    "MET-0762",
    "MET-0806",
    "MET-0759",
-   "MET-0840"
+   "MET-0840",
+   "MET-0423"
   ],
   "_reasons_note": "AUD Q03 (2026-09-22) — 제거 사유 원장(stable_id 키): reason·date·ref·superseded_by(선택, 같은 합금의 살아남은 entry). build-registry 가 data/registry/removed.json 으로 구조화 출력(값 동일 시 duplicate 로 표기), 앱은 ?d=<옛 id> 딥링크에서 이를 안내한다. 이전 회차 제거(R226b~A17)는 _ids_note 서술만 있고 여기 미기재 — 자동 분류 코드만 붙는다.",
   "reasons": {
@@ -542,6 +543,12 @@
     "date": "2026-09-29",
     "ref": "docs/audits/stainless-reverify-2027Q4.md · A3 스테인리스",
     "superseded_by": "MET-0841"
+   },
+   "MET-0423": {
+    "reason": "타 합금 값 혼입 — CuNi2SiCr \"Aged\" 요약 305/275 MPa·16 % 는 어느 CuNi2SiCr 벤더 행에도 없고, Aheadd CP1 의 Nikon SLM 500 aged(90 μm) 행과 같은 값이다. NSLMDB(MDS_VIEWER material_db 2026-12-01)도 이 상태를 비웠다. CuNi2SiCr 의 실제 시효재는 GE M2 Series 5 SOLN+AGE 620/485 MPa·HV 201 (Solution Age 항목).",
+    "date": "2026-12-08",
+    "ref": "NSLMDB 동기화 2026-12 — D:\\MDS_VIEWER\\data\\material_db.json (CuNi2SiCr · Aheadd CP1 vendors)",
+    "superseded_by": "MET-0426"
    }
   }
  }

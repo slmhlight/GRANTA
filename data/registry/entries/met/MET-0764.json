@@ -16,10 +16,12 @@
   "subcategory": "Stainless Steel - Duplex",
   "tier": "curated",
   "manufacturers": [
-    "EOS"
+    "EOS",
+    "Renishaw"
   ],
   "machines": [
-    "EOS M 290"
+    "EOS M 290",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -36,22 +38,22 @@
     "yield_strength": {
       "min": 880,
       "max": 1170,
-      "typical": 1030,
-      "n": 6,
+      "typical": 1075,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
       "min": 1050,
       "max": 1260,
-      "typical": 1180,
-      "n": 6,
+      "typical": 1206,
+      "n": 8,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 13,
+      "min": 12,
       "max": 20,
       "typical": 17,
-      "n": 8,
+      "n": 11,
       "confidence": "measured"
     },
     "modulus": {
@@ -61,7 +63,6 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
     "thermal_conductivity": {
       "min": 14.6,
       "max": 14.6,
@@ -72,7 +73,7 @@
     "fatigue_strength": {
       "min": 472.5,
       "max": 567,
-      "typical": 531,
+      "typical": 542.7,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
@@ -221,54 +222,9 @@
   "points": [
     [
       7.8,
-      1100,
-      1195,
-      15,
-      200,
-      null,
-      14.6
-    ],
-    [
-      7.8,
-      950,
-      1115,
-      18,
-      200,
-      null,
-      14.6
-    ],
-    [
-      7.8,
-      1170,
-      1260,
-      13,
-      200,
-      null,
-      14.6
-    ],
-    [
-      7.8,
-      1020,
-      1180,
-      16,
-      200,
-      null,
-      14.6
-    ],
-    [
-      7.8,
-      1030,
-      1130,
+      1075,
+      1206,
       17,
-      200,
-      null,
-      14.6
-    ],
-    [
-      7.8,
-      880,
-      1050,
-      20,
       200,
       null,
       14.6
@@ -284,22 +240,21 @@
     "cte": 13,
     "cp": 480,
     "poisson": 0.3,
-    "vendor_count": 4,
+    "vendor_count": 8,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
   },
   "fracture_toughness": 100,
   "density": 7.8,
-  "yield_strength": 1030,
-  "uts": 1180,
+  "yield_strength": 1075,
+  "uts": 1206,
   "elongation": 17,
   "modulus": 200,
-  "hardness": null,
   "thermal_conductivity": 14.6,
-  "fatigue_strength": 531,
+  "fatigue_strength": 542.7,
   "impact_strength": 35,
-  "manufacturer": "EOS",
+  "manufacturer": "EOS, Renishaw",
   "process": "LPBF",
   "source": "Outokumpu — Super Duplex 2507 (1.4410)",
   "aliases": [],
@@ -355,6 +310,98 @@
           "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/saf-2507/",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 190,
+        "max": 190,
+        "typical": 190,
+        "n": 2,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 190,
+      "range_pos": 5,
+      "scalar_pos": 27
+    },
+    "_basis": "LPBF Superduplex as-built 의 HV 190 은 같은 행의 UTS 1238 MPa 와 양립하지 않는다(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖; UTS 1238 이면 HV ~375 대). LPBF 2507 as-built 문헌 경도도 HV 374~417 이다. 원 행(Renishaw RenAM 500 as-built)의 경도는 다른 값으로 바꿀 근거가 없어 비운다 — 인장 값은 유지.",
+    "_src": "NSLMDB Superduplex Stainless vendors 'Renishaw [RenAM 500 series] @ as-built' · 대조: Springer SN Appl. Sci. 2026 (LPBF 2507 as-built ~374-381 HV) · ISO 18265",
+    "points": {
+      "from": [
+        [
+          7.8,
+          1149,
+          1238,
+          17,
+          200,
+          190,
+          14.6
+        ],
+        [
+          7.8,
+          1020,
+          1180,
+          16,
+          200,
+          190,
+          14.6
+        ],
+        [
+          7.8,
+          1170,
+          1260,
+          13,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          1020,
+          1180,
+          16,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          1030,
+          1130,
+          17,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          880,
+          1050,
+          20,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          1149,
+          1238,
+          17,
+          200,
+          190,
+          14.6
+        ],
+        [
+          7.8,
+          1075,
+          1206,
+          12,
+          200,
+          190,
+          14.6
+        ]
       ]
     }
   }

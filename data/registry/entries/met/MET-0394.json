@@ -2,7 +2,7 @@
   "stable_id": "MET-0394",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-brass",
     "alloy_base": "F-AB-c23000-red-brass-85cu-15zn",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0287_0",
   "name": "C23000 (Red Brass 85Cu-15Zn) — Annealed (Annealed)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Brass",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -191,6 +191,9 @@
   "rohs_basis": "declared_within_limits",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "Red Brass 85Cu-15Zn"

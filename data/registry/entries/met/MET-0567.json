@@ -18,13 +18,14 @@
   "manufacturers": [
     "GE Additive",
     "EOS",
-    "Nikon SLM Solutions",
     "3D Systems",
     "BLT",
-    "Velo3D"
+    "Velo3D",
+    "Nikon SLM Solutions",
+    "Renishaw"
   ],
   "machines": [
-    "M2 cusing",
+    "M2 Series 5 (1kW)",
     "M2 Series 5",
     "X Line 2000R",
     "EOS M 290",
@@ -32,13 +33,6 @@
     "EOS M 300-4",
     "EOS M 300-4 HiPro",
     "EOS M 400-4 HiPro",
-    "SLM 280 PREC",
-    "SLM 280 PRIM",
-    "SLM 500 PREC",
-    "SLM 500 PRIM",
-    "NXG XII 600 PREC",
-    "NXG XII 600 PRIM",
-    "NXG XII 600 PROD",
     "DMP Flex 350",
     "DMP Factory 500",
     "BLT (any)",
@@ -47,7 +41,17 @@
     "Sapphire (1kW)",
     "EOS M 290 API",
     "M Line (400W)",
-    "M Line (1kW)"
+    "M Line (1kW)",
+    "SLM 280 PREC",
+    "SLM 280 PRIM",
+    "SLM 500 PREC",
+    "SLM 500 PRIM",
+    "NXG XII 600 PREC",
+    "NXG XII 600 PRIM",
+    "NXG XII 600 PROD",
+    "RenAM 500 series",
+    "EOS M 400",
+    "EOS M 400-4"
   ],
   "processes": [
     "LPBF"
@@ -62,24 +66,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 540,
-      "max": 1370,
-      "typical": 1190,
-      "n": 20,
+      "min": 865,
+      "max": 1300,
+      "typical": 1200,
+      "n": 28,
       "confidence": "measured"
     },
     "uts": {
-      "min": 905,
+      "min": 1236,
       "max": 1531,
-      "typical": 1430,
-      "n": 20,
+      "typical": 1440,
+      "n": 28,
       "confidence": "measured"
     },
     "elongation": {
       "min": 12,
-      "max": 37,
+      "max": 28,
       "typical": 15,
-      "n": 29,
+      "n": 41,
       "confidence": "measured"
     },
     "modulus": {
@@ -90,10 +94,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 262,
+      "min": 456,
       "max": 479,
       "typical": 465,
-      "n": 9,
+      "n": 7,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -253,38 +257,38 @@
   "points": [
     [
       8.19,
-      841,
-      1179.5,
-      25,
+      1240,
+      1500,
+      14,
       200,
       465,
       11.4
     ],
     [
       8.19,
-      762.5,
-      1123,
-      29,
+      1180,
+      1420,
+      16,
       200,
       465,
       11.4
     ],
     [
       8.19,
-      555,
-      910,
-      37,
+      1145,
+      1330,
+      22,
       200,
-      262,
+      465,
       11.4
     ],
     [
       8.19,
-      540,
-      905,
-      34.5,
+      1180,
+      1395,
+      18.5,
       200,
-      262,
+      465,
       11.4
     ],
     [
@@ -293,7 +297,7 @@
       1505,
       12,
       200,
-      469,
+      null,
       11.4
     ],
     [
@@ -302,7 +306,7 @@
       1375,
       17,
       200,
-      469,
+      null,
       11.4
     ],
     [
@@ -343,7 +347,7 @@
     ],
     [
       8.19,
-      1370,
+      1267,
       1531,
       15,
       200,
@@ -353,7 +357,7 @@
     [
       8.19,
       1141,
-      1267,
+      1370,
       20,
       200,
       null,
@@ -419,7 +423,7 @@
       1267,
       26,
       200,
-      372,
+      null,
       11.4
     ],
     [
@@ -428,7 +432,79 @@
       1236,
       28,
       200,
-      372,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1240,
+      1510,
+      14,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1150,
+      1420,
+      16,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1300,
+      1510,
+      15,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1220,
+      1420,
+      16,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1270,
+      1530,
+      17,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1190,
+      1390,
+      15,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1230,
+      1490,
+      14,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1200,
+      1440,
+      16,
+      200,
+      null,
       11.4
     ]
   ],
@@ -442,10 +518,11 @@
     "cte": 13,
     "cp": 435,
     "poisson": 0.29,
-    "vendor_count": 38,
+    "vendor_count": 67,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true,
     "price_verified_date": "2026-04",
     "price_verified_source": "Inconel 718",
     "_r173_note_applied": true,
@@ -463,14 +540,14 @@
   "fracture_toughness": 100,
   "fatigue_strength": 535,
   "density": 8.19,
-  "yield_strength": 1190,
-  "uts": 1430,
+  "yield_strength": 1200,
+  "uts": 1440,
   "elongation": 15,
   "modulus": 200,
   "hardness": 465,
   "thermal_conductivity": 11.4,
   "impact_strength": 40,
-  "manufacturer": "GE Additive, EOS, Nikon SLM Solutions, 3D Systems, BLT, Velo3D",
+  "manufacturer": "GE Additive, EOS, 3D Systems, BLT, Velo3D, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Special Metals — Inconel Alloy 718",
   "aliases": [

@@ -2,7 +2,7 @@
   "stable_id": "MET-0414",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-pure",
     "alloy_base": "F-AB-copper-pure-c11000",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0262",
   "name": "Copper (Pure, C11000) — Wrought, Annealed",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Pure",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -256,7 +256,8 @@
   "process": "Wrought",
   "source": "Copper.org — C11000 ETP Copper",
   "aliases": [
-    "C11000"
+    "C11000",
+    "C1100"
   ],
   "families": [
     "Metal",
@@ -288,6 +289,9 @@
       "from": null,
       "had": true
     },
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {
@@ -305,6 +309,11 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "aliases": {
+      "from": [
+        "C11000"
       ]
     }
   }

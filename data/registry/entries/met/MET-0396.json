@@ -2,7 +2,7 @@
   "stable_id": "MET-0396",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-brass",
     "alloy_base": "F-AB-c26800-yellow-brass-66cu-34zn",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0288_2",
   "name": "C26800 (Yellow Brass 66Cu-34Zn) — 1/2H",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Brass",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -282,6 +282,9 @@
   "rohs_basis": "declared_within_limits",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "Yellow Brass 66Cu-34Zn"

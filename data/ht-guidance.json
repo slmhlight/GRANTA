@@ -9,7 +9,7 @@
   },
   "h02-aa": {
    "sources": ["AMS 2772","MMPDS 2018"],
-   "pattern": "^aa[\\s-]?(2|6|7)\\d{3}|^alsi|^a3[12456]\\d|^a380|^a2(?:0[15]|139)|^al5x|^adc\\d|^aluminum",
+   "pattern": "^aa[\\s-]?(2|6|7)\\d{3}|^alsi|^a3[12456]\\d|^a380|^a2(?:0[15]|139)|^al2139|^a(?:6061|2024)-ram|^al5x|^adc\\d|^aluminum",
    "field": "name",
    "text": "⚠ Aluminum T6 / T7 Aging — Heat-Treatable Al Alloys (2xxx / 6xxx / 7xxx)\n표준 절차:\n  ① Solution Heat Treat (SHT): 495-540°C / 30 min - 4 h (합금별 상이)\n  ② Quench: water (가장 빠름) 또는 polymer quench (5-10% PAG)\n  ③ Artificial Aging: 120-200°C / 4-24 h / AC (합금·temper 별 상이)\n\n【⚠ 주의 1 — Quench Delay (가장 critical)】\nSHT 후 quench 까지의 시간 통제 절대 중요:\n• 시간 한계: 5-15 초 (응용 별)\n• 한계 초과 시:\n  - Grain boundary 에 precipitate 형성 (재 dissolve 어려움)\n  - 부식 저항 손실 (입계 anodic site)\n  - 강도 손실 10-20%\n\n【권장 대응】\n• Quench tank 가 furnace 직속 (transfer time < 5 초)\n• Conveyor system (자동 transfer)\n• 큰 부품: forced air quench 또는 spray quench\n• Quench medium temperature 통제 (water RT, polymer 60°C)\n\n【⚠ 주의 2 — Quench Distortion (Thin Sheet)】\n얇은 sheet (< 3 mm) 의 water quench:\n• Differential cooling rate → warping (1° 이상)\n• Twist (sheet 형상 변형)\n• Final dimension 손실\n\n【권장 대응】\n• Polymer quench (PAG 25%):\n  - Cooling rate 약 50% 감소 (water 대비)\n  - 강도 손실 5% 미만\n  - Distortion 70-80% 감소\n• Spray quench (uniform cooling)\n• 큰 부품·압출재: oil quench (왜곡 저감, 강도 소폭 손실)\n\n【⚠ 주의 3 — Over-aging vs Peak Aging 선택】\n응용별 condition 선택:\n• T6 (peak strength): 일반 구조 부품 — 최고 강도, SCC 취약\n• T73 (over-aged, SCC-resistant): 해양 / 부식 환경\n  - σy 는 T6 대비 약 15% 손실\n  - SCC 저항: T6 대비 약 100배 향상\n• T7351 (T73 + stretched): 정밀 부품\n  - 잔류응력 < 30 MPa\n• T87 (NASA Space Shuttle): controlled aging\n\n【⚠ 주의 4 — Natural Aging (T4) 안정】\nT4 (solution + natural aging at RT) 의 시간 의존성:\n• Quench 직후: W condition (unstable)\n• 1 day: σy 의 60% 회복\n• 5 days: σy 의 95% 회복 (stable)\n• T4 stock 은 5 일 후 사용 가능\n• Cold forming 후 T6 aging 으로 강화 가능\n\n【표준】\nAA T-temper system · AMS 2772 (Al heat treatment) · MMPDS-2018",
    "by_grade": {
@@ -30,7 +30,7 @@
   },
   "h03-17": {
    "sources": ["AMS 5604","ASTM A564/A693"],
-   "pattern": "^17-?4 ?ph|^15-?5 ?ph|^17-?7 ?ph|^15-?7 ?ph|^ph ?13-?8|^custom 4(?:55|65)|^cx \\(ph|^stainless steel 415",
+   "pattern": "^17-?4 ?ph|^15-?5 ?ph|^17-?7 ?ph|^15-?7 ?ph|^ph ?13-?8|^custom 4(?:55|65)|^cx \\(ph|^cr-ph|^stainless steel 415",
    "field": "name",
    "text": "⚠ PH (Precipitation Hardening) Stainless Steel — H-Treatment\n마르텐사이트계 석출경화 스테인리스 — 아래 H900~H1150 는 Aging(시효) 온도별 condition(동일 재료).\n\n표준 condition:\n• Condition A: Solution treated 1040°C / 30 min / AC\n  - σy 415 MPa, HRC 35 (가공 가능 condition)\n• H900: 482°C / 1 h / AC — peak strength 1170 MPa, HRC 44\n• H925: 496°C / 4 h / AC — 1140 MPa\n• H1025: 552°C / 4 h / AC — 1000 MPa, KIC 108 (balanced)\n• H1075: 580°C / 4 h / AC — 860 MPa, KIC 130 (toughness ↑)\n• H1100: 593°C / 4 h / AC — 795 MPa, SCC-resistant\n• H1150: 621°C / 4 h / AC — 720 MPa, max ductility\n\n【⚠ 주의 1 — SCC (Stress Corrosion Cracking) 위험】\nH900 peak-aged condition + chloride 환경:\n• σy 1170 MPa 의 high tensile stress\n• Cl⁻ ion 의 입계 침투\n• SCC 진행 (수개월 내 가시화)\n\n【응용별 권장 condition】\n  ┌──────────────┬──────────────┐\n  │ 환경         │ 권장 condition │\n  ├──────────────┼──────────────┤\n  │ Dry indoor   │ H900-H925    │\n  │ Marine spray │ H1075        │\n  │ Marine 침수  │ H1100+       │\n  │ Sour gas     │ H1150        │\n  │ 의료 implant │ H950 (peak-strength grade) │\n  └──────────────┴──────────────┘\n\n【⚠ 주의 2 — Hydrogen Embrittlement】\nElectroplating 또는 acid pickling 후 H 흡수:\n• HCl / H₂SO₄ pickling 시 H₂ 가 매트릭스로 침투\n• 입계의 H₂ 가 pressure pocket 형성 → 균열\n• 사용 중 brittle failure\n\n【권장 De-Hydrogen Baking】\n• Process: 280°C / 4 h / AC\n• 권장 sequence:\n  ① Heat treatment (H900-H1150)\n  ② Passivation (HNO₃)\n  ③ Hydrogen bake (280°C / 4 h) — 24 시간 이내\n  ④ Application service\n\n【표준】\nAMS 5604·5659·5629·5936 · ASTM A564/A693 (PH grade·condition 별)"
   },
@@ -48,7 +48,7 @@
   },
   "h06-maraging": {
    "sources": ["AMS 6512/6514/6515","ASTM A579"],
-   "pattern": "^maraging|^vascomax|^18ni-?\\d",
+   "pattern": "^maraging|^vascomax|^18ni-?\\d|^m789",
    "field": "name",
    "text": "✓ Maraging Steel Aging — 18Ni-7Co-5Mo-Ti (C-Free Martensitic)\nFusion welding 우수 + 가장 easy HT (C-free 라 quench crack 없음).\n\n표준 절차:\n  ① Solution: 815°C / 1 h / AC (soft martensite 형성)\n  ② Aging: 480-500°C / 3-8 h / AC (Ni₃Mo / Ni₃Ti precipitate — 등급별 상이)\n\n【⚠ 주의 1 — Aged 후 가공 불가】\nAged condition 의 hardness:\n• HRC 50-53 (peak strength)\n• 일반 carbide tool 매우 빠르게 마모\n• 가공 거의 불가\n\n【권장 sequence】\n  ① Solution annealed condition (HRC 30, σy 800 MPa)\n  ② CNC machining (carbide insert, 일반 cutting)\n  ③ Aging (480°C / 3-6 h)\n  ④ Final grinding (light, dimensional adjustment)\n\n【⚠ 주의 2 — Dimensional Change】\nAging 시 contraction:\n• Aging shrinkage: 약 0.05% (~ 0.05 mm per 100 mm)\n• Mechanism: Ni₃Mo / Ni₃Ti precipitate 형성으로 atomic rearrangement\n• Precision 부품 (aerospace landing gear) 의 경우 critical\n\n【권장 대응】\n• 가공 시 tolerance allowance (+ 0.05% over-size)\n• Aging 후 final grinding (dimensional QC)\n• 정밀 부품: pre-aging + post-aging dimensional 측정 + 보정\n\n【표준】\nAMS 6512/6514/6515 · ASTM A579 (18Ni-250/300/350 grade별)",
    "by_grade": {
@@ -136,7 +136,7 @@
    "text": "⚠ 티타늄 — CP · α/near-α · α+β 열처리\n\n티타늄은 계열마다 열처리로 얻을 수 있는 것이 다르다. 먼저 내 재료가 어느 쪽인지 볼 것.\n\n【① CP Ti (Grade 1-4) — 열처리로 굳지 않는다】\n  단상 α 라서 Aging(시효)할 상이 없다. 강도는 산소 함량(Grade 번호)과 냉간가공이 정한다.\n  • Annealing(어닐링) 650-760°C / 공랭 — 냉간가공 회복\n  • Stress relief(응력제거) 480-595°C / 1-4 h — 강도 유지한 채 잔류응력만\n\n【② α / near-α (Ti-6242 · Ti-8-1-1 · Ti-5-2-5 · TA15) — Aging(시효) 효과가 제한적】\n  • Mill Annealing(밀 어닐링) 700-815°C — 표준 납품 상태\n  • β Annealing(β 어닐링) — β 변태점 위로 올린 뒤 냉각. 결정립이 커져 **연성은 잃고 크리프·파괴인성은 얻는다.**\n    고온 크리프가 지배하는 부품(압축기 디스크)이 이 조직을 노린다.\n\n【③ α+β (Ti-6-2-4-6 등) — Solution treatment(용체화) + Aging(시효)로 강도가 오른다】\n  Solution treatment(용체화) β변태점 −30~−60°C → 급랭 → Aging(시효) 480-595°C / 4-8 h\n  • 강도는 오르지만 두께가 두꺼우면 중심부까지 경화되지 않는다(Hardenability(경화능) 제한 — 대개 25 mm 이하).\n\n【⚠ 주의 1 — β 변태점(β transus)이 모든 온도의 기준이다】\n합금마다 다르다(Ti-6Al-4V ≈995°C · Ti-6242 ≈995°C · CP Ti ≈890-920°C).\n\"몇 도\"가 아니라 \"β 변태점 대비 몇 도 아래\"로 지정해야 한다.\n\n【⚠ 주의 2 — 산소·수소 오염(알파 케이스)】\n600°C 이상 대기 중 가열하면 표면이 산소를 빨아들여 단단하고 부서지는 α-case 층이 생긴다.\n• 대책: 진공·아르곤 분위기. 대기 열처리를 했다면 산세(pickling) 또는 기계 가공으로 제거.\n• 수소는 더 위험 — 수소취화는 되돌리려면 진공 탈수소 처리가 필요하다.\n\n【⚠ 주의 3 — Stress relief(응력제거)는 생략하지 말 것】\n티타늄은 탄성계수가 강의 절반(약 110 GPa)이라 스프링백이 크고 잔류응력이 남기 쉽다.\n가공 후 Stress relief(응력제거)를 건너뛰면 후속 가공에서 치수가 틀어진다."
   },
   "h19-ni-cast-gp": {
-   "pattern": "^(?:in-?(?:100|713|738|792|939)|inconel ?(?:100|706|713|738|740|751|783|792|939)|(?:inconel ?)?x-?750|allvac|718 ?plus|mar-?m|b-?1900|gtd-?111|rene ?(?:80|88)|nimonic ?(?:80|90|105|115|263)|haynes ?282|udimet ?(?:500|700))",
+   "pattern": "^(?:cm ?247|in-?(?:100|713|738|792|939)|inconel ?(?:100|706|713|738|740|751|783|792|939)|(?:inconel ?)?x-?750|allvac|718 ?plus|mar-?m|b-?1900|gtd-?111|rene ?(?:80|88)|nimonic ?(?:80|90|105|115|263)|haynes ?282|udimet ?(?:500|700))",
    "field": "name",
    "text": "⚠ γ′ 석출강화 초합금 — Solution treatment(용체화) + 다단 Aging(시효)\n\nNi₃(Al,Ti) 즉 γ′ 로 굳는 합금이다. 열처리의 목적은 **γ′ 의 크기와 분포를 만드는 것** 하나뿐이다.\n\n【표준 3단계】\n  ① Solution treatment(용체화) 1080-1200°C — γ′ 를 전부 녹여 기지에 되돌린다.\n  ② 1차 Aging(시효) 840-1080°C / 2-4 h — 굵은 γ′ 와 입계 탄화물(M₂₃C₆)을 만든다.\n  ③ 2차 Aging(시효) 700-870°C / 8-24 h — 그 사이에 미세 γ′ 를 채운다.\n  → 굵은 것과 미세한 것이 함께 있는 이중 분포가 고온 강도의 정체다.\n\n【⚠ 주의 1 — Solution treatment(용체화) 온도가 좁다】\nγ′ 완전 고용 온도와 초기 용융(incipient melting) 온도 사이가 좁게는 20-30°C 다.\n• 넘기면 입계가 녹아 되돌릴 수 없다(주조재는 특히). 노 온도 균일도 ±5-10°C 관리 필요.\n\n【⚠ 주의 2 — 변형 Aging(시효) 균열(strain-age cracking)】\nγ′ 합금은 용접·가공 후 승온 중에 γ′ 가 빠르게 석출하며 응력을 못 풀어 HAZ 가 갈라진다.\n• 대책: 용접 전 과시효(연화) 처리 → 용접 → 전체 Solution treatment(용체화)·Aging(시효). 급속 승온도 유효.\n• Al+Ti 합이 클수록 위험하다(Waspaloy·René 41 은 대표적 고위험).\n\n【⚠ 주의 3 — 주조재는 HIP 을 먼저】\n주조 초합금은 내부 수축공이 피로 수명을 지배한다.\n• 순서: HIP(1180-1200°C / 100-175 MPa) → Solution treatment(용체화) → Aging(시효). HIP 을 Aging(시효) 뒤에 걸면 조직이 풀린다.\n\n【⚠ 주의 4 — 사용 중에도 열처리는 계속된다】\n운전 온도에서 γ′ 가 서서히 조대해져(coarsening) 강도가 떨어진다.\n• 장기 부품은 초기값이 아니라 **Aging(시효) 후 물성**으로 설계하고, 정비 시 재열처리(rejuvenation)를 검토."
   },
@@ -313,19 +313,28 @@
    "sources": ["ASTM F3301","AMS 5604/5643"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) 17-4/15-5 PH — 후처리\nAs-built 는 잔류 오스테나이트 분율이 분말·분위기 따라 크게 변동 — 직접 Aging(시효)만 하면 물성 산포 큼:\n  ① Solution (Condition A): 1040°C / 30 min-1 h / 급냉 — 마르텐사이트 재확립 (권장 선행)\n  ② Aging: H900 482°C/1h (peak) ~ H1150 (고인성) — 재래 규격과 동일 눈금\n  ③ HIP 옵션 (피로 임계)\n【표준】 ASTM F3301 · AMS 5604/5643 준용 · 제조사(EOS 17-4PH 등) 데이터시트"
+   "text": "⚠ AM (LPBF) 17-4/15-5 PH — 후처리\nAs-built 는 잔류 오스테나이트 분율이 분말·분위기 따라 크게 변동 — 직접 Aging(시효)만 하면 물성 산포 큼:\n  ① Solution (Condition A): 1040°C / 30 min-1 h / 급냉 — 마르텐사이트 재확립 (권장 선행)\n  ② Aging: H900 482°C/1h (peak) ~ H1150 (고인성) — 재래 규격과 동일 눈금\n  ③ HIP 옵션 (피로 임계)\n【표준】 ASTM F3301 · AMS 5604/5643 준용 · 제조사(EOS 17-4PH 등) 데이터시트",
+   "by_grade": {
+    "cr-ph": "【CR-PH (PH 13-8 Mo 형)】 17-4 의 1040°C 눈금이 아니다 — Solution treatment(용체화) 850°C / 0.5 h (Ar) + Aging(시효) 530°C / 3 h 공랭. (Colibrium CR-PH CMDS)"
+   }
   },
   "am-cocr": {
    "sources": ["ASTM F3213"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) CoCrMo — 후처리\n의료·치과 관행: HIP + Solution treatment(용체화)로 주조 결함·이방성 해소:\n  ① Stress Relief (플레이트 분리 전)\n  ② HIP: ~1200°C / ≥100 MPa (F75 주조 준용 — 기공 폐쇄)\n  ③ Solution Anneal: 1150-1230°C (탄화물 조절·연성 회복)\n【표준】 ASTM F3213 (CoCr PBF) · F75/F1537 준용"
+   "text": "⚠ AM (LPBF) CoCr (CoCrMo·CoCrW) — 후처리\n의료·치과 관행: HIP + Solution treatment(용체화)로 주조 결함·이방성 해소:\n  ① Stress Relief (플레이트 분리 전)\n  ② HIP: ~1200°C / ≥100 MPa (F75 주조 준용 — 기공 폐쇄)\n  ③ Solution Anneal: 1150-1230°C (탄화물 조절·연성 회복)\n【표준】 ASTM F3213 (CoCr PBF) · F75/F1537 준용",
+   "by_grade": {
+    "remanium star cl": "【remanium star CL (치과용 CoCrW, ISO 22674 Type 5)】 제조사 사용설명서(IFU)의 Stress relief(응력제거): SR1 1150°C / 1 h Ar 노냉 또는 SR2 1050°C / 1 h Ar 공랭. 포세린 소성 사이클이 다시 물성을 바꾼다(SR1+소성 σy 635-655 MPa). (Dentaurum remanium star CL IFU · Colibrium CMDS)"
+   }
   },
   "am-maraging": {
    "sources": ["ASTM F3301"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) Maraging 300 (1.2709/MS1) — 후처리\nAs-built 가 이미 저탄소 마르텐사이트 — Solution treatment(용체화) 없이 직접 Aging이 표준:\n  ① Direct Aging: 490°C ± 10°C / 6 h / AC → ~54 HRC · UTS ~1950 MPa (as-built ~1100 대비 약 1.8배)\n  ② 치수 임계 금형: Aging 전 Stress Relief 병행 검토\n  ③ Solution treatment(815-840°C)는 조직 리셋 필요시에만\n【표준】 EOS MS1 데이터시트 (490°C/6h) · ASTM F3301"
+   "text": "⚠ AM (LPBF) Maraging 300 (1.2709/MS1) — 후처리\nAs-built 가 이미 저탄소 마르텐사이트 — Solution treatment(용체화) 없이 직접 Aging이 표준:\n  ① Direct Aging: 490°C ± 10°C / 6 h / AC → ~54 HRC · UTS ~1950 MPa (as-built ~1100 대비 약 1.8배)\n  ② 치수 임계 금형: Aging 전 Stress Relief 병행 검토\n  ③ Solution treatment(815-840°C)는 조직 리셋 필요시에만\n【표준】 EOS MS1 데이터시트 (490°C/6h) · ASTM F3301",
+   "by_grade": {
+    "m789": "【M789 (Co-free 스테인리스 마레이징, Cr 12%)】 1.2709 의 490°C / 6 h 눈금이 아니다 — Solution treatment(용체화) 1000°C / 1 h → 32°C 이하로 급냉(>75°C/min) → Aging(시효) 500°C / 3 h 공랭(3D Systems MDS). Direct aging(직접 시효) 500°C / 3 h 공랭도 쓰인다 — Nikon SLM MDS."
+   }
   },
   "am-cu": {
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
@@ -356,7 +365,10 @@
    "field": "am",
    "text": "⚠ AM 특수 Al(Sc·Zr 분산 / MMC·Al-Cu) — 계열이 다르면 절차도 반대다\n  ① Sc·Zr 분산형(Scalmalloy·Aheadd CP1): **Solution treatment(용체화) 없이 직접 Aging(시효)** ~300-400°C.\n     급속 응고로 Sc·Zr 이 이미 과포화라, 통상 T6 를 걸면 석출물이 조대해져 오히려 약해진다.\n  ② 세라믹 강화·Al-Cu 계(A20X 등): 통상 T6/T7 — 다만 급랭 잔류응력이 크므로 Stress relief(응력제거)를 함께.\n【표준】 APWorks Scalmalloy TDS · Constellium Aheadd 가이드 · 제조사 TDS",
    "by_grade": {
-    "a205": "【A205 / Al2139 AM (Al-Cu)】 Solution treatment(용체화)가 필수인 계열 — AlSi 의 \"T6 무익\" 과 반대. EOS Al2139 AM 권장 T4: Solution treatment 490°C / 45 min → 즉시 WQ → Natural aging(자연시효) 3일(단일 단계). GE Additive A205: T7 SOLN+AGE(세부 조건은 Colibrium 문의) — σy ~395-400 · UTS 465-470 MPa. (EOS Aluminium Al2139 AM MDS · Colibrium M2 A205 CMDS 2025-08)",
+    "a205": "【A205 (Al-Cu)】 Solution treatment(용체화)가 필수인 계열 — AlSi 의 \"T6 무익\" 과 반대. GE Additive A205: T7 SOLN+AGE(세부 조건은 Colibrium 문의) — σy ~395-400 · UTS 465-470 MPa. (Colibrium M2 A205 CMDS 2025-08)",
+    "al2139": "【Al2139 AM (Al-Cu-Mg-Ag)】 Solution treatment(용체화)가 필수인 계열 — AlSi 의 \"T6 무익\" 과 반대. EOS 권장 T4: Solution treatment 490°C / 45 min → 즉시 WQ → Natural aging(자연시효) 3일(단일 단계). (EOS Aluminium Al2139 AM MDS)",
+    "a6061-ram2": "【A6061-RAM2 (6061 + 세라믹 2%)】 6061 기지라 Solution treatment(용체화)+Aging(시효)형 — 3D Systems 는 'Modified T6' 로 σy ~306-316 · UTS ~333-344 MPa(as-built 230/290)를 낸다. 세부 사이클은 제조사 MDS 기준. (3D Systems A6061-RAM2 MDS · Elementum 3D A6061-RAM2 MDS)",
+    "a2024-ram2c": "【A2024-RAM2C (2024 + 세라믹)】 2024 와 같은 T6: Solution treatment(용체화) 500°C / 1.5 h → Aging(시효) 165°C / 24 h. (Nikon SLM A2024-RAM2C MDS)",
     "al5x1": "【Al5X1 (Al-Mg-Zr, Sc-free)】 Scalmalloy 형 분산강화 — Solution treatment(용체화) 없이 Direct aging(직접 시효) 400°C / 6 h → 강제 공랭(가스 급냉), 수냉 불필요. Solution treatment 를 걸면 Zr 분산이 조대해져 손해. (EOS Aluminium Al5X1 MDS)"
    }
   },
@@ -404,7 +416,7 @@
   }
  },
  "am_map": {
-  "_note": "AM entry 판정은 런타임에서 m.process/processes(구조 필드)로. 조회 순서 byHt(합금 특정) → byHtg(열처리 가족, H6 W3-3 신설) → byMach(거친 폴백). byHtg 는 mach 축이 후처리를 가르기엔 거칠어(al-cast-am 에 AlSi10Mg 와 Scalmalloy 공존) 도입. | D8 확장(2026-09-22): 조회 순서를 byHt → **byMach(명시 키만)** → byHtg 로 — byMach 는 ti-cp·cu-crzr 처럼 합금 특정 키만 담으므로 가족(byHtg)보다 특이하다. 이전 순서에선 CP-Ti(htg h18-ti-general)가 am-ti-alloy(HIP·STA 처방)로 갔다. h02-aa(AA 2xxx Al-Cu) → am-al-advanced(용체화 필수 계열) — AlSi 블록의 \"T6 무익\" 문구가 A205/Al2139 에 붙던 오적용 교정. byHt 'Monel K-500' → am-k500(γ′ 시효, HIP 불요 — am-ni-gammaprime 의 HIP 1180°C 처방은 주조 γ′ 초합금용).",
+  "_note": "AM entry 판정은 런타임에서 m.process/processes(구조 필드)로. 조회 순서 byHt(합금 특정) → byHtg(열처리 가족, H6 W3-3 신설) → byMach(거친 폴백). byHtg 는 mach 축이 후처리를 가르기엔 거칠어(al-cast-am 에 AlSi10Mg 와 Scalmalloy 공존) 도입. | D8 확장(2026-09-22): 조회 순서를 byHt → **byMach(명시 키만)** → byHtg 로 — byMach 는 ti-cp·cu-crzr 처럼 합금 특정 키만 담으므로 가족(byHtg)보다 특이하다. 이전 순서에선 CP-Ti(htg h18-ti-general)가 am-ti-alloy(HIP·STA 처방)로 갔다. h02-aa(AA 2xxx Al-Cu) → am-al-advanced(용체화 필수 계열) — AlSi 블록의 \"T6 무익\" 문구가 A205/Al2139 에 붙던 오적용 교정. byHt 'Monel K-500' → am-k500(γ′ 시효, HIP 불요 — am-ni-gammaprime 의 HIP 1180°C 처방은 주조 γ′ 초합금용). | NSLMDB 동기화(2026-12): 갈라진 LPBF base 연결 — h06-maraging → am-maraging(M789 는 by_grade 로 자기 사이클), byMach 'cobalt' → am-cocr(AM Co 는 CoCrMo 와 치과 CoCrW 뿐이고 CoCrMo 는 byHt 가 먼저 잡는다 — remanium star CL 용).",
   "byHtg": {
    "h19-ni-cast-gp": "am-ni-gammaprime",
    "h04-inconel": "am-ni-gammaprime",
@@ -420,6 +432,7 @@
    "h38-duplex": "am-duplex",
    "h14-ss-aust": "am-316l",
    "h03-17": "am-ph",
+   "h06-maraging": "am-maraging",
    "h11-cu": "am-cu",
    "h16-refractory": "am-refractory",
    "h30-invar": "am-invar"
@@ -442,7 +455,8 @@
   },
   "byMach": {
    "ti-cp": "am-ti-cp",
-   "cu-crzr": "am-cu"
+   "cu-crzr": "am-cu",
+   "cobalt": "am-cocr"
   }
  }
 }

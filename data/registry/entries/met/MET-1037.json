@@ -1,0 +1,310 @@
+{
+  "stable_id": "MET-1037",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-stainless-steel-ph",
+    "alloy_base": "F-AB-mim-17-4ph-mpif-35",
+    "element_families": [
+      "F-EL-iron-based"
+    ]
+  },
+  "legacy_id": "R_0491",
+  "origin": "reference(supplementary)",
+  "id": "R_0491",
+  "name": "MIM 17-4PH (MPIF 35) — As-sintered",
+  "category": "Metal",
+  "subcategory": "Stainless Steel - PH",
+  "tier": "reference",
+  "manufacturers": [
+    "Reference data"
+  ],
+  "machines": [],
+  "processes": [
+    "MIM"
+  ],
+  "heat_treatment": "As-sintered",
+  "ranges": {
+    "density": {
+      "min": 7.65,
+      "max": 7.65,
+      "typical": 7.65,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "yield_strength": {
+      "min": 720,
+      "max": 720,
+      "typical": 720,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "uts": {
+      "min": 950,
+      "max": 950,
+      "typical": 950,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "elongation": {
+      "min": 6,
+      "max": 6,
+      "typical": 6,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "modulus": {
+      "min": 190,
+      "max": 190,
+      "typical": 190,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "hardness": {
+      "min": 320,
+      "max": 320,
+      "typical": 320,
+      "n": 1,
+      "confidence": "handbook"
+    },
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 288,
+      "max": 418,
+      "typical": 360,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.5·σy (ASM Vol.19 Martensitic SS)"
+    },
+    "impact_strength": {
+      "min": 15,
+      "max": 50,
+      "typical": 30,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:PH stainless"
+    },
+    "fracture_toughness": {
+      "min": 85,
+      "max": 110,
+      "typical": 95,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASM Vol.1 17-4PH H900"
+    },
+    "electrical_conductivity": {
+      "min": 2.5,
+      "max": 2.5,
+      "typical": 2.5,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "max_service_temp": {
+      "min": 315,
+      "max": 315,
+      "typical": 315,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "thermal_expansion": {
+      "min": 11,
+      "max": 11,
+      "typical": 11,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "poisson_ratio": {
+      "min": 0.27,
+      "max": 0.27,
+      "typical": 0.27,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "specific_heat": {
+      "min": 460,
+      "max": 460,
+      "typical": 460,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "melting_point": {
+      "min": 1404,
+      "max": 1404,
+      "typical": 1404,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "price_per_kg": {
+      "min": 6.5,
+      "max": 6.5,
+      "typical": 6.5,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "price_per_cm3": {
+      "min": 0.0497,
+      "max": 0.0497,
+      "typical": 0.0497,
+      "n": 0,
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy:174ph"
+    },
+    "delivered_price_per_kg": {
+      "min": 6.5,
+      "max": 6.5,
+      "typical": 6.5,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 6.5 × condition 1 × form 1 × grade 1 = 6.5 USD/kg"
+    }
+  },
+  "composition": {
+    "Fe": "balance",
+    "Cr": "15.0~17.5",
+    "Ni": "3~5",
+    "Cu": "3~5",
+    "Nb": "0.15~0.45",
+    "Mn": "≤1.0",
+    "Si": "≤1.0",
+    "C": "≤0.07"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.1 — Properties & Selection: Irons, Steels, High-Performance Alloys",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High",
+      "verified": true
+    },
+    {
+      "label": "ASTM A564/A564M — 석출경화 스테인리스 봉·형강 규격",
+      "url": "https://www.astm.org/a0564_a0564m-19a.html",
+      "verified": false
+    },
+    {
+      "label": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
+      "url": "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20630%20(17-4%20PH).pdf",
+      "verified": true
+    },
+    {
+      "label": "Alliance MIM — 17-4 PH data sheet DOC 04-45 rev B (as sintered: Rm 950 MPa · Rp0.2 720 MPa · A 6% · 320 HV10; density min 7.65 / theoretical 7.78)",
+      "url": "https://alliance-mim.com/wp-content/uploads/2021/08/17-4PH.pdf",
+      "verified": true
+    },
+    {
+      "label": "Markforged — 17-4 PH Stainless Steel datasheet (MIM 열 = MPIF Standard 35 typical reference: E 190 GPa)",
+      "url": "https://static.markforged.com/downloads/markforged_datasheet_17-4_ph_stainless_steel.pdf",
+      "verified": true
+    }
+  ],
+  "points": [
+    [
+      7.65,
+      720,
+      950,
+      6,
+      190,
+      320,
+      null
+    ]
+  ],
+  "machinability": "Fair",
+  "weldability": "Good",
+  "corrosion_resistance": "Good",
+  "industry_note": "미세 분말과 바인더를 사출한 뒤 탈지·소결해 그물형상에 가까운 소형 복잡 부품을 대량 생산하는 금속사출성형(MIM) 17-4PH. 소결 상태는 저탄소 마르텐사이트에 입계 페라이트가 섞인 조직이고, 잔류 기공 때문에 단조재보다 연성과 피로가 낮다. 의료기기, 총기 부품, 소비가전 힌지에 쓰인다.",
+  "meta": {
+    "reference": true
+  },
+  "related": [
+    "17-4 PH",
+    "Stainless Steel 17-4PH"
+  ],
+  "aliases": [
+    "MIM 17-4 PH",
+    "MIM 17-4PH",
+    "metal injection molded 17-4PH",
+    "1.4542 MIM",
+    "MPIF 35",
+    "UNS S17400",
+    "EN 1.4542",
+    "AISI 630",
+    "JIS SUS630",
+    "KS STS630"
+  ],
+  "fracture_toughness": 95,
+  "fatigue_strength": 360,
+  "density": 7.65,
+  "yield_strength": 720,
+  "uts": 950,
+  "elongation": 6,
+  "modulus": 190,
+  "hardness": 320,
+  "thermal_conductivity": null,
+  "impact_strength": 30,
+  "manufacturer": "Reference data",
+  "process": "MIM",
+  "source": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
+  "families": [
+    "Metal",
+    "Stainless Steel - PH",
+    "Iron-based",
+    "Stainless Steel"
+  ],
+  "electrical_conductivity": 2.5,
+  "max_service_temp": 315,
+  "thermal_expansion": 11,
+  "poisson_ratio": 0.27,
+  "specific_heat": 460,
+  "melting_point": 1404,
+  "price_per_kg": 6.5,
+  "price_per_cm3": 0.0497,
+  "popularity": 4.35,
+  "machining_cost_factor": 1.5,
+  "ht_cost_factor": 1.05,
+  "price_condition_factor": 1,
+  "price_form_factor": 1,
+  "price_grade_premium": 1,
+  "delivered_price_per_kg": 6.5,
+  "total_cost_estimate": 16.25,
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "svhc_concerns": [
+    "Ni 5% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
+  ],
+  "confidence_tier": "high",
+  "_corrections": {
+    "sources": {
+      "from": [
+        {
+          "label": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
+          "url": "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20630%20(17-4%20PH).pdf",
+          "verified": true
+        },
+        {
+          "label": "Alliance MIM — 17-4 PH data sheet DOC 04-45 rev B (as sintered: Rm 950 MPa · Rp0.2 720 MPa · A 6% · 320 HV10; density min 7.65 / theoretical 7.78)",
+          "url": "https://alliance-mim.com/wp-content/uploads/2021/08/17-4PH.pdf",
+          "verified": true
+        },
+        {
+          "label": "Markforged — 17-4 PH Stainless Steel datasheet (MIM 열 = MPIF Standard 35 typical reference: E 190 GPa)",
+          "url": "https://static.markforged.com/downloads/markforged_datasheet_17-4_ph_stainless_steel.pdf",
+          "verified": true
+        }
+      ]
+    }
+  }
+}

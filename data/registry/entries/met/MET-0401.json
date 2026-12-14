@@ -2,7 +2,7 @@
   "stable_id": "MET-0401",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-brass",
     "alloy_base": "F-AB-c36000",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "G_0280",
   "name": "C36000 — As-supplied (Wrought)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Brass",
   "tier": "generic",
   "manufacturers": [
     "Generic"
@@ -201,7 +201,7 @@
   },
   "sources": [
     {
-      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys & Special-Purpose Materials",
+      "label": "ASM Handbook Vol.2 — Nonferrous Alloys (Copper & Copper Alloys)",
       "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
       "verified": true
     },
@@ -358,6 +358,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

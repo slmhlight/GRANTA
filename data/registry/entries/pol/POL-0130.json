@@ -18,7 +18,7 @@
   ],
   "machines": [],
   "processes": [
-    "Casting"
+    "Cast"
   ],
   "heat_treatment": null,
   "ranges": {
@@ -211,7 +211,7 @@
   "fatigue_strength": null,
   "impact_strength": null,
   "manufacturer": "Reference data",
-  "process": "Casting",
+  "process": "Cast",
   "source": "Material datasheets — cast polyurethane",
   "aliases": [],
   "families": [

@@ -21,18 +21,20 @@
     "EOS",
     "Nikon SLM Solutions",
     "BLT",
-    "Velo3D"
+    "Velo3D",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
-    "M2 cusing",
+    "ProX DMP 320 [discontinued]",
+    "M2 Series 5",
     "M290",
-    "M400-4",
+    "M400",
     "SLM 280",
     "NXG XII 600",
     "M Line",
     "BLT (any)",
-    "Sapphire (1kW)"
+    "Sapphire (1kW)",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -49,22 +51,22 @@
     "yield_strength": {
       "min": 180,
       "max": 290,
-      "typical": 255,
-      "n": 39,
+      "typical": 245,
+      "n": 45,
       "confidence": "measured"
     },
     "uts": {
       "min": 332,
-      "max": 430,
-      "typical": 410,
-      "n": 51,
+      "max": 439,
+      "typical": 405,
+      "n": 53,
       "confidence": "measured"
     },
     "elongation": {
       "min": 2,
       "max": 18,
       "typical": 8,
-      "n": 63,
+      "n": 69,
       "confidence": "measured"
     },
     "modulus": {
@@ -75,10 +77,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 110,
+      "min": 109,
       "max": 120,
-      "typical": 111.5,
-      "n": 9,
+      "typical": 110.5,
+      "n": 13,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -259,16 +261,16 @@
       410,
       11,
       73,
-      111.5,
+      110.5,
       145
     ],
     [
       2.68,
-      250,
+      239,
       400,
-      7.5,
+      7.3,
       73,
-      111.5,
+      110.5,
       145
     ],
     [
@@ -323,6 +325,24 @@
       7.5,
       73,
       110,
+      145
+    ],
+    [
+      2.68,
+      245,
+      415,
+      11,
+      73,
+      109,
+      145
+    ],
+    [
+      2.68,
+      225,
+      405,
+      6.5,
+      73,
+      109,
       145
     ],
     [
@@ -403,7 +423,7 @@
       385,
       7,
       73,
-      113,
+      110,
       145
     ],
     [
@@ -412,43 +432,25 @@
       395,
       5,
       73,
-      113,
-      145
-    ],
-    [
-      2.68,
-      290,
-      420,
-      11,
-      73,
       110,
       145
     ],
     [
       2.68,
-      265,
-      430,
+      275,
+      425,
       8,
       73,
-      110,
+      119,
       145
     ],
     [
       2.68,
-      280,
-      415,
-      8,
-      73,
-      120,
-      145
-    ],
-    [
-      2.68,
-      260,
-      420,
+      255,
+      400,
       5,
       73,
-      120,
+      113,
       145
     ],
     [
@@ -471,11 +473,65 @@
     ],
     [
       2.68,
+      240,
+      400,
+      11,
+      73,
+      109,
+      145
+    ],
+    [
+      2.68,
+      230,
+      390,
+      6,
+      73,
+      109,
+      145
+    ],
+    [
+      2.68,
       238,
       350,
       7.09,
       73,
       null,
+      145
+    ],
+    [
+      2.68,
+      280,
+      439,
+      15,
+      73,
+      111,
+      145
+    ],
+    [
+      2.68,
+      241,
+      432,
+      9,
+      73,
+      111,
+      145
+    ],
+    [
+      2.68,
+      262,
+      421,
+      13,
+      73,
+      111,
+      145
+    ],
+    [
+      2.68,
+      233,
+      425,
+      11,
+      73,
+      111,
       145
     ]
   ],
@@ -489,23 +545,24 @@
     "cte": 22,
     "cp": 900,
     "poisson": 0.33,
-    "vendor_count": 19,
+    "vendor_count": 27,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_reduced": true,
     "_r173_note_applied": true
   },
   "fracture_toughness": 19,
   "fatigue_strength": 110,
   "density": 2.68,
-  "yield_strength": 255,
-  "uts": 410,
+  "yield_strength": 245,
+  "uts": 405,
   "elongation": 8,
   "modulus": 73,
-  "hardness": 111.5,
+  "hardness": 110.5,
   "thermal_conductivity": 145,
   "impact_strength": 6,
-  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D",
+  "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
   "process": "LPBF",
   "source": "MatWeb — Aluminum A356 / AlSi7Mg cast",
   "aliases": [

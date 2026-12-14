@@ -112,6 +112,9 @@ function familyTags(category, subcategory, composition) {
 const NUM_PROPS = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity', 'fatigue_strength', 'impact_strength'];
 const ELEMENTS = ['C', 'O', 'Fe', 'Cr', 'Ni', 'Mo', 'Mn', 'Si', 'Cu', 'Al', 'Ti', 'V', 'Co', 'W', 'Nb', 'N', 'P', 'S', 'Mg', 'Zn', 'Sn', 'Be', 'Ta', 'La', 'Ce'];
 const AM_PROC = new Set(['LPBF', 'DMLS', 'SLM', 'EBM', 'Binder Jetting', 'SLS', 'MJF', 'DED', 'Powder', 'Directed Energy Deposition']);
+/* 소결 잔류 기공이 남는 MIM 재에는 합금 단위 실측 피로·충격·KIC(단조재 기준)를 붙이지 않는다 —
+   같은 이름 키(예: 17-4PH)의 단조재 피로가 0.63·UTS 물리 상한을 넘겨 실렸다. 그 축은 계열 폴백(derived)으로 남는다. */
+const isPorousPM = (m) => (m.processes || [m.process]).includes('MIM');
 /* R213 — DMLS·SLM 은 LPBF 와 동일한 laser powder-bed fusion 공정(벤더 상표명일 뿐) → LPBF 로 canon.
    비-curated grouping(alloy×process×condition) 에서 같은 alloy×condition 의 DMLS/SLM/LPBF 변종이 하나로 병합됨. */
 const PROCESS_CANON = { 'Casting': 'Cast', 'Die Casting': 'Cast', 'Sand Casting': 'Cast', 'Investment Casting': 'Cast', 'Cast/Wrought': 'Wrought', 'DMLS': 'LPBF', 'SLM': 'LPBF' };
@@ -1456,13 +1459,9 @@ function applyStandardSource(m) {
 }
 
 // ───────── curated tier ─────────
-const curatedAlias = new Set();
-function addAliases(key, m) {
-  curatedAlias.add(norm(key)); curatedAlias.add(norm(alloyOf(key)));
-  if (m._original_name) curatedAlias.add(norm(alloyOf(m._original_name)));
-  if (m.composition_family) curatedAlias.add(norm(m.composition_family.replace(/_family$/, '')));
-  for (const tok of String(key).split(/[\s(),/]+/)) if (/\d/.test(tok) && tok.length >= 2) curatedAlias.add(norm(tok));
-}
+/* CSV(G_/V_)·참조 AM 행의 큐레이티드 중복 제거 기준은 동결 목록이다 (data/curated-dedupe-aliases.json).
+   그 행들의 id 도 위치 번호라, material_db 가 NSLMDB 를 따라 바뀔 때마다 별칭이 달라지면 걸러지는 행이 바뀌어 뒤 id 가 밀린다. */
+const curatedAlias = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'curated-dedupe-aliases.json'), 'utf8')).aliases);
 function curatedSources(m) {
   const out = [];
   for (const pair of (m.ref_urls || [])) if (Array.isArray(pair)) out.push({ label: pair[0], url: pair[1], verified: true });
@@ -1535,11 +1534,28 @@ function curatedPointsForHT(m, htKey) {
   return out.filter(t => (t[1] > 0) || (t[2] > 0)); // keep points with a yield or UTS value
 }
 // Curated AM alloys → one entry PER heat-treatment (different heat treatment = different material).
+/* C_ id 는 위치가 아니라 이름으로 정한다 (2026-12, NSLMDB 동기화). material_db.json 은 MDS_VIEWER(NSLMDB)를
+   따라가는 사본이라 합금·열처리 상태가 중간에 늘어난다 — 위치 번호면 그 뒤 id 가 전부 밀린다.
+   registry-id-freeze.json 의 fp(부여 시점의 최종 이름)에서 같은 이름을 찾아 기존 id 를 쓰고, 처음 보는 이름만 새 번호.
+   최종 이름 = r173-name-overrides 적용 후 이름(아래 후처리와 같은 표). 이름이 어긋나면 build-registry fp 게이트가 멈춘다. */
+const curatedIdByName = (() => {
+  try {
+    const fp = JSON.parse(fs.readFileSync(path.join(DATA, 'registry-id-freeze.json'), 'utf8')).fp || {};
+    return new Map(Object.entries(fp).filter(([id]) => id.startsWith('C_')).map(([id, n]) => [n, id]));
+  } catch { return new Map(); }
+})();
+const curatedFinalName = (() => {
+  try {
+    const ov = JSON.parse(fs.readFileSync(path.join(DATA, 'r173-name-overrides.json'), 'utf8')).overrides || [];
+    const to = new Map(ov.map((o) => [o.from, o.to]));
+    return (n) => to.get(n) ?? n;
+  } catch { return (n) => n; }
+})();
+let nextCuratedIdx = 1 + Math.max(-1, ...[...curatedIdByName.values()].map((id) => parseInt(id.slice(2), 10)));
+const curatedId = (name) => curatedIdByName.get(curatedFinalName(name)) ?? 'C_' + String(nextCuratedIdx++).padStart(4, '0');
 const curated = [];
-let cidx = 0;
 for (const key of dbKeys) {
   const m = db.materials[key];
-  addAliases(key, m);
   const vendors = Object.values(m.vendors || {});
   const composition = Object.fromEntries((m.composition || []).filter(Array.isArray));
   const subcategory = dbCatToSub[m.category] || m.category || 'Metal - Other';
@@ -1552,9 +1568,10 @@ for (const key of dbKeys) {
     const ranges = htKey ? curatedRangesForHT(m, htKey) : curatedRanges(m);
     if (!ranges.yield_strength && !ranges.uts && !ranges.hardness && !ranges.elongation) continue; // no mechanical data for this condition
     const htLabel = htKey ? prettyHT(htKey) : 'AM (combined)';
+    const name = htKey ? `${key} — ${htLabel}` : key;
     curated.push({
-      id: 'C_' + String(cidx++).padStart(4, '0'),
-      name: htKey ? `${key} — ${htLabel}` : key,
+      id: curatedId(name),
+      name,
       category: 'Metal', subcategory, tier: 'curated',
       manufacturers, machines, processes: ['LPBF'], heat_treatment: htLabel,
       ranges, composition, sources, points: curatedPointsForHT(m, htKey),
@@ -3136,7 +3153,7 @@ for (const m of all) {
   // measured fatigue/impact/elevated-temp overrides for key alloys (take precedence over estimates)
   /* R129 — realProps lookup 도 HT multiplier 적용 (피크 baseline 가정).
             elevated_temp 은 HT-independent (온도 의존) → 그대로 유지. */
-  const rp = realPropsFor(m.name);
+  const rp = isPorousPM(m) ? null : realPropsFor(m.name);
   if (rp) {
     const multRp = htConditionMultiplier(m);
     const rpTag = (multRp.condTag && (multRp.f !== 1 || multRp.i !== 1))
@@ -3165,7 +3182,7 @@ for (const m of all) {
   /* R109 — alloy-specific fatigue + impact (handbook) 적용. realPropsFor 없을 때만 (realPropsFor 는 핵심 11종 고정밀).
      R129 — HT condition multiplier 적용: peak-aged baseline 대비 condition-scaled.
             provenance 필드로 출처/조정 명시. */
-  const fi = alloyFatigueImpact(m.name);
+  const fi = isPorousPM(m) ? null : alloyFatigueImpact(m.name);
   if (fi) {
     const mult = htConditionMultiplier(m);
     const tag = (mult.condTag && (mult.f !== 1 || mult.i !== 1 || mult.k !== 1))
@@ -3303,7 +3320,7 @@ for (const m of all) {
       setSp('price_per_kg', sp.price);
       if (m.density) setSp('price_per_cm3', +(sp.price * m.density / 1000).toFixed(4));
     }
-    if (sp.kic != null && (m.ranges.fracture_toughness == null || !(m.ranges.fracture_toughness.typical > 0) || m.ranges.fracture_toughness.confidence === 'class')) {
+    if (sp.kic != null && !isPorousPM(m) && (m.ranges.fracture_toughness == null || !(m.ranges.fracture_toughness.typical > 0) || m.ranges.fracture_toughness.confidence === 'class')) {
       /* R129 — HT-aware KIC: peak-aged baseline 의 sp.kic 에 condition multiplier 곱. */
       const multK = htConditionMultiplier(m);
       const scaledKic = +(sp.kic * multK.k).toFixed(1);
@@ -3589,8 +3606,8 @@ const METAL_SUB_RULES = [
   // Refractory
   [/^refractory(\s+metal)?$/i, 'Refractory Metal'],
   // Misc
-  [/iron[\s-]?nickel|^invar/i, 'Controlled Expansion (Invar/Kovar)'],
-  [/controlled expansion|^kovar/i, 'Controlled Expansion (Invar/Kovar)'],
+  [/iron[\s-]?nickel|^invar/i, 'Controlled Expansion Alloy'],
+  [/controlled expansion|^kovar/i, 'Controlled Expansion Alloy'],
   [/^beryllium\s+alloy$/i, 'Beryllium Alloy'],
   [/shape memory|nitinol|niti/i, 'Shape Memory Alloy'],
 ];
@@ -4601,7 +4618,8 @@ try {
  *   비-curated 는 PROCESS_CANON/canonManufacturer 로 grouping 단계에서 이미 LPBF 병합 + 사명 통합됨.
  *   이 pass 는 curated 등 grouping 을 거치지 않는 entry 의 process(DMLS·SLM→LPBF) 와 manufacturer('SLM Solutions'→'Nikon SLM Solutions') 잔여를 정규화. */
 {
-  const PROC = { DMLS: 'LPBF', SLM: 'LPBF' };
+  /* 같은 공정의 표기 변형도 여기서 하나로 — 공정 필터에서 'Injection Molding'·'Injection-Molded' 가 다른 값으로 갈라지지 않게. */
+  const PROC = { DMLS: 'LPBF', SLM: 'LPBF', 'Injection-Molded': 'Injection Molding', Casting: 'Cast', 'TMCP (Thermomechanical Controlled Process)': 'TMCP' };
   let procFixed = 0, mfrFixed = 0;
   for (const m of all) {
     if (m.process && PROC[m.process]) { m.process = PROC[m.process]; procFixed++; }

@@ -1,0 +1,287 @@
+{
+  "stable_id": "MET-1052",
+  "family": {
+    "category": "F-MET",
+    "subcategory": "F-MET-cobalt-alloy-chrome",
+    "alloy_base": "F-AB-remanium-star-cl-cocrw",
+    "element_families": [
+      "F-EL-cobalt-based"
+    ]
+  },
+  "legacy_id": "C_0147",
+  "origin": "curated(material_db)",
+  "id": "C_0147",
+  "name": "remanium star CL (CoCrW) — As-built",
+  "category": "Metal",
+  "subcategory": "Cobalt Alloy - Chrome",
+  "tier": "curated",
+  "manufacturers": [
+    "GE Additive"
+  ],
+  "machines": [
+    "M2 Series 5"
+  ],
+  "processes": [
+    "LPBF"
+  ],
+  "heat_treatment": "As-built",
+  "ranges": {
+    "density": {
+      "min": 8.6,
+      "typical": 8.6,
+      "max": 8.6,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04), Technische Daten · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+    },
+    "yield_strength": {
+      "min": 775,
+      "max": 980,
+      "typical": 915,
+      "n": 6,
+      "confidence": "measured"
+    },
+    "uts": {
+      "min": 1070,
+      "max": 1310,
+      "typical": 1235,
+      "n": 6,
+      "confidence": "measured"
+    },
+    "elongation": {
+      "min": 13.5,
+      "max": 29.5,
+      "typical": 15,
+      "n": 8,
+      "confidence": "measured"
+    },
+    "modulus": {
+      "min": 230,
+      "typical": 230,
+      "max": 230,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04), Technische Daten · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+    },
+    "hardness": {
+      "min": 368,
+      "max": 384,
+      "typical": 376,
+      "n": 3,
+      "confidence": "measured"
+    },
+    "thermal_conductivity": null,
+    "fatigue_strength": {
+      "min": 366,
+      "max": 503,
+      "typical": 439,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "family:σf≈0.48·σy (ASM Vol.2 Co alloys)"
+    },
+    "impact_strength": null,
+    "fracture_toughness": {
+      "min": 45,
+      "max": 99,
+      "typical": 72,
+      "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASM Vol.2 Cobalt alloys × HT:as-built (fine grain) (k×0.9)",
+      "estimated": true,
+      "base_value": 80,
+      "base_range": [
+        50,
+        110
+      ],
+      "factor": 0.9,
+      "condition": "as-built (fine grain)",
+      "model": "ht-multiplier:kic"
+    }
+  },
+  "composition": {
+    "Co": "60.5",
+    "Cr": "28.0",
+    "W": "9.0",
+    "Si": "1.5",
+    "Mn": "<1",
+    "N": "<1",
+    "Nb": "<1"
+  },
+  "sources": [
+    {
+      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys and Special-Purpose Materials",
+      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+      "verified": true
+    },
+    {
+      "label": "ASTM F75 / F1537 — Co-Cr-Mo 주조·단조 의료용 합금 규격",
+      "url": "https://www.astm.org/f0075-18.html",
+      "verified": false
+    },
+    {
+      "label": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+      "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf",
+      "verified": true
+    },
+    {
+      "label": "KIC fallback: ASM Vol.2 Cobalt alloys",
+      "url": null,
+      "verified": false
+    },
+    {
+      "label": "Fatigue fallback: σf ≈ 0.48·σy (ASM Vol.2 Co alloys)",
+      "url": null,
+      "verified": false
+    }
+  ],
+  "points": [
+    [
+      8.6,
+      915,
+      1235,
+      15,
+      230,
+      376,
+      null
+    ]
+  ],
+  "machinability": null,
+  "weldability": null,
+  "corrosion_resistance": null,
+  "meta": {
+    "applications": "Dental: fixed and removable prosthetic restorations, appliances and metal-ceramic frameworks (DIN EN ISO 22674 type 5 / DIN EN ISO 9693). Melting range 1320-1420 °C (Colibrium CMDS).",
+    "magnetic": "-",
+    "melt_C": null,
+    "cte": 14.4,
+    "cp": null,
+    "poisson": null,
+    "vendor_count": 8,
+    "anisotropy": true,
+    "anisotropic": true,
+    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+  },
+  "fracture_toughness": 72,
+  "fatigue_strength": 439,
+  "density": 8.6,
+  "yield_strength": 915,
+  "uts": 1235,
+  "elongation": 15,
+  "modulus": 230,
+  "hardness": 376,
+  "thermal_conductivity": null,
+  "impact_strength": null,
+  "manufacturer": "GE Additive",
+  "process": "LPBF",
+  "source": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+  "aliases": [],
+  "families": [
+    "Metal",
+    "Cobalt Chrome"
+  ],
+  "popularity": 1.42,
+  "machining_cost_factor": 1.8,
+  "ht_cost_factor": 1,
+  "price_condition_factor": 1,
+  "price_form_factor": 2.5,
+  "price_grade_premium": 1,
+  "min_wall_thickness": 0.4,
+  "surface_finish_typical": 12,
+  "tolerance_class": "IT13-14",
+  "rohs_compliant": null,
+  "rohs_basis": "no_regulated_element_data",
+  "confidence_tier": "high",
+  "_corrections": {
+    "composition": {
+      "from": {}
+    },
+    "sources": {
+      "from": [
+        {
+          "label": "Colibrium Additive M2 Series 5 remanium star CL CMDS",
+          "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf",
+          "verified": true
+        },
+        {
+          "label": "KIC fallback: ASM Vol.2 Cobalt alloys",
+          "url": null,
+          "verified": false
+        },
+        {
+          "label": "Fatigue fallback: σf ≈ 0.48·σy (ASM Vol.2 Co alloys)",
+          "url": null,
+          "verified": false
+        }
+      ]
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "modulus": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "NSLMDB 동기화로 갈라진 remanium star CL — 밀도·탄성계수 공백. 제조사 사용설명서 기술 데이터: ρ 8,6 g/cm³ · E 230 GPa.",
+    "_src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04), Technische Daten · https://www.dentaurum.com/files/989-803-35_2026-04.pdf",
+    "points": {
+      "from": [
+        [
+          null,
+          947.5,
+          1272.5,
+          14.2,
+          null,
+          376,
+          null
+        ],
+        [
+          null,
+          787.5,
+          1110,
+          26.8,
+          null,
+          376,
+          null
+        ],
+        [
+          null,
+          915,
+          1235,
+          15,
+          null,
+          368,
+          null
+        ],
+        [
+          null,
+          775,
+          1150,
+          24,
+          null,
+          368,
+          null
+        ],
+        [
+          null,
+          980,
+          1310,
+          13.5,
+          null,
+          384,
+          null
+        ],
+        [
+          null,
+          800,
+          1070,
+          29.5,
+          null,
+          384,
+          null
+        ]
+      ]
+    }
+  }
+}

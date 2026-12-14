@@ -2,7 +2,7 @@
   "stable_id": "MET-0361",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-be-cu",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "G_0319",
   "name": "Be-Cu — As-supplied (Wrought)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "generic",
   "manufacturers": [
     "Generic"
@@ -167,6 +167,9 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "sources": {
       "from": [
         {

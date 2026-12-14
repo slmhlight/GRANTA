@@ -3,7 +3,7 @@
   "family": {
     "category": "F-MET",
     "subcategory": "F-MET-tool-steel",
-    "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300-m789",
+    "alloy_base": "F-AB-maraging-steel-1-2709-ms1-m300",
     "element_families": [
       "F-EL-iron-based"
     ]
@@ -11,32 +11,30 @@
   "legacy_id": "C_0076",
   "origin": "curated(material_db)",
   "id": "C_0076",
-  "name": "Maraging Steel (1.2709/MS1/M300/M789) — Solution Age",
+  "name": "Maraging Steel (1.2709/MS1/M300) — Solution Age",
   "category": "Metal",
   "subcategory": "Tool Steel",
   "tier": "curated",
   "manufacturers": [
     "Nikon SLM Solutions",
     "3D Systems",
-    "EOS",
     "GE Additive",
-    "Velo3D"
+    "EOS",
+    "Velo3D",
+    "Renishaw"
   ],
   "machines": [
     "SLM 280",
     "NXG XII 600",
-    "ProX DMP 320",
-    "M290-5",
-    "M300-4",
-    "M400-5",
-    "M290-4",
+    "ProX DMP 320 [discontinued]",
     "M2 Series 5",
     "EOS M 290",
-    "EOS M 300-4",
     "EOS M 400-4",
-    "EOS M 400-1",
-    "DMP Flex 350",
-    "Sapphire (1kW)"
+    "Sapphire (1kW)",
+    "M290",
+    "M300-4",
+    "M400",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -51,25 +49,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1690,
-      "max": 1730,
-      "typical": 1730,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 2090,
+      "max": 2220,
+      "typical": 2145,
+      "n": 10,
+      "confidence": "measured"
     },
     "uts": {
-      "min": 1830,
-      "max": 1880,
-      "typical": 1880,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 2165,
+      "max": 2290,
+      "typical": 2222.5,
+      "n": 10,
+      "confidence": "measured"
     },
     "elongation": {
-      "min": 9,
-      "max": 12,
-      "typical": 12,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 2,
+      "max": 3.5,
+      "typical": 3,
+      "n": 14,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 180,
@@ -78,7 +76,13 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 636,
+      "max": 641,
+      "typical": 636,
+      "n": 4,
+      "confidence": "measured"
+    },
     "thermal_conductivity": {
       "min": 20,
       "typical": 20,
@@ -123,17 +127,21 @@
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 94.3,
-      "max": 94.3,
-      "typical": 94.3,
+      "min": 21.8,
+      "max": 58,
+      "typical": 36.3,
       "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASM Vol.1 Tool Steels × HT:solution treated (k×1.45)",
       "estimated": true,
-      "confidence": "derived",
-      "base_value": 65,
+      "base_value": 25,
+      "base_range": [
+        15,
+        40
+      ],
       "factor": 1.45,
       "condition": "solution treated",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:solution treated (k×1.45)"
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 3,
@@ -192,13 +200,13 @@
       "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
     },
     "delivered_price_per_kg": {
-      "min": 25,
-      "max": 25,
-      "typical": 25,
+      "min": 46.88,
+      "max": 46.88,
+      "typical": 46.88,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 8 × condition 1.25 × form 2.5 × grade 1 = 25 USD/kg"
+      "provenance": "raw 15 × condition 1.25 × form 2.5 × grade 1 = 46.88 USD/kg"
     }
   },
   "composition": {
@@ -234,11 +242,11 @@
   "points": [
     [
       8,
-      1730,
-      1880,
-      12,
+      2145,
+      2222.5,
+      3,
       180,
-      null,
+      636,
       20
     ]
   ],
@@ -252,29 +260,28 @@
     "cte": 10.3,
     "cp": 450,
     "poisson": 0.3,
-    "vendor_count": 25,
+    "vendor_count": 32,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
   },
-  "fracture_toughness": 94.3,
+  "fracture_toughness": 36.3,
   "fatigue_strength": 293,
   "density": 8,
-  "yield_strength": 1730,
-  "uts": 1880,
-  "elongation": 12,
+  "yield_strength": 2145,
+  "uts": 2222.5,
+  "elongation": 3,
   "modulus": 180,
-  "hardness": null,
+  "hardness": 636,
   "thermal_conductivity": 20,
   "impact_strength": 60,
-  "manufacturer": "Nikon SLM Solutions, 3D Systems, EOS, GE Additive, Velo3D",
+  "manufacturer": "Nikon SLM Solutions, 3D Systems, GE Additive, EOS, Velo3D, Renishaw",
   "process": "LPBF",
   "source": "Carpenter Technology — VascoMax C300 (Maraging 300)",
   "aliases": [
     "1.2709",
     "MS1",
     "M300",
-    "M789",
     "18Ni-300",
     "DIN 1.2709",
     "UNS K93120"
@@ -317,8 +324,8 @@
   "price_condition_factor": 1.25,
   "price_form_factor": 2.5,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 25,
-  "total_cost_estimate": 70,
+  "delivered_price_per_kg": 46.88,
+  "total_cost_estimate": 131.25,
   "min_wall_thickness": 0.4,
   "surface_finish_typical": 12,
   "tolerance_class": "IT13-14",
@@ -357,114 +364,114 @@
     "price_per_cm3": {
       "had_range": true,
       "val_range": {
-        "min": 0.064,
-        "max": 0.064,
-        "typical": 0.064,
+        "min": 0.102,
+        "max": 0.138,
+        "typical": 0.12,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 0.064
+      "val_scalar": 0.12
     },
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 6.2,
-        "max": 6.2,
-        "typical": 6.2,
+        "min": 2.55,
+        "max": 3.45,
+        "typical": 3,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 6.2
+      "val_scalar": 3
     },
     "thermal_expansion": {
       "had_range": true,
       "val_range": {
-        "min": 12,
-        "max": 12,
-        "typical": 12,
+        "min": 8.755,
+        "max": 11.845,
+        "typical": 10.3,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 12
+      "val_scalar": 10.3
     },
     "poisson_ratio": {
       "had_range": true,
       "val_range": {
-        "min": 0.29,
-        "max": 0.29,
-        "typical": 0.29,
+        "min": 0.28,
+        "max": 0.32,
+        "typical": 0.3,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 0.29
+      "val_scalar": 0.3
     },
     "specific_heat": {
       "had_range": true,
       "val_range": {
-        "min": 472,
-        "max": 472,
-        "typical": 472,
+        "min": 382.5,
+        "max": 517.5,
+        "typical": 450,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 472
+      "val_scalar": 450
     },
     "melting_point": {
       "had_range": true,
       "val_range": {
-        "min": 1425,
-        "max": 1425,
-        "typical": 1425,
+        "min": 1215.5,
+        "max": 1644.5,
+        "typical": 1430,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 1425
+      "val_scalar": 1430
     },
     "max_service_temp": {
       "had_range": true,
       "val_range": {
-        "min": 425,
-        "max": 425,
-        "typical": 425,
+        "min": 340,
+        "max": 460,
+        "typical": 400,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 425
+      "val_scalar": 400
     },
     "price_per_kg": {
       "had_range": true,
       "val_range": {
-        "min": 8,
-        "max": 8,
-        "typical": 8,
+        "min": 12.75,
+        "max": 17.25,
+        "typical": 15,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:300m"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel"
       },
       "had_scalar": true,
-      "val_scalar": 8
+      "val_scalar": 15
     },
     "thermal_conductivity": {
       "had_range": true,
@@ -484,20 +491,92 @@
       "from": [
         [
           8,
-          1730,
-          1880,
-          12,
+          2137.5,
+          2215,
+          3,
+          180,
+          636,
+          14.2
+        ],
+        [
+          8,
+          2145,
+          2222.5,
+          2.8,
+          180,
+          636,
+          14.2
+        ],
+        [
+          8,
+          2175,
+          2255,
+          3,
           180,
           null,
           14.2
         ],
         [
           8,
-          1690,
-          1830,
-          9,
+          2175,
+          2255,
+          3,
           180,
           null,
+          14.2
+        ],
+        [
+          8,
+          2100,
+          2175,
+          3,
+          180,
+          636,
+          14.2
+        ],
+        [
+          8,
+          2115,
+          2190,
+          2,
+          180,
+          636,
+          14.2
+        ],
+        [
+          8,
+          2090,
+          2165,
+          3.5,
+          180,
+          641,
+          14.2
+        ],
+        [
+          8,
+          2100,
+          2175,
+          3.5,
+          180,
+          641,
+          14.2
+        ],
+        [
+          8,
+          2200,
+          2270,
+          3,
+          180,
+          636,
+          14.2
+        ],
+        [
+          8,
+          2220,
+          2290,
+          2.5,
+          180,
+          636,
           14.2
         ]
       ]

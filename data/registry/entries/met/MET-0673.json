@@ -2,7 +2,7 @@
   "stable_id": "MET-0673",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-refractory-metal",
+    "subcategory": "F-MET-zirconium-alloy",
     "alloy_base": "F-AB-zirconium-705",
     "element_families": [
       "F-EL-refractory"
@@ -13,7 +13,7 @@
   "id": "R_0174",
   "name": "Zirconium 705",
   "category": "Metal",
-  "subcategory": "Refractory Metal",
+  "subcategory": "Zirconium Alloy",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -192,5 +192,10 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "subcategory": {
+      "from": "Refractory Metal"
+    }
+  }
 }

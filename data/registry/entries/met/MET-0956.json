@@ -185,10 +185,12 @@
     }
   },
   "composition": {
-    "Fe": "98.4",
-    "Cr": "0.5",
-    "Mn": "0.9",
-    "V": "0.2"
+    "Fe": "balance",
+    "C": "0.90",
+    "Mn": "1.20",
+    "Cr": "0.50",
+    "V": "0.20",
+    "W": "0.50"
   },
   "sources": [
     {
@@ -275,6 +277,14 @@
   "confidence_tier": "medium-low",
   "fatigue_estimated": true,
   "_corrections": {
+    "composition": {
+      "from": {
+        "Fe": "98.4",
+        "Cr": "0.5",
+        "Mn": "0.9",
+        "V": "0.2"
+      }
+    },
     "sources": {
       "from": [
         {

@@ -11,7 +11,7 @@
   "legacy_id": "C_0093",
   "origin": "curated(material_db)",
   "id": "C_0093",
-  "name": "Haynes 214",
+  "name": "Haynes 214 — HIP",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -25,7 +25,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "AM (combined)",
+  "heat_treatment": "HIP",
   "ranges": {
     "density": {
       "min": 8.05,
@@ -35,25 +35,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 640,
-      "max": 687,
-      "typical": 680,
-      "n": 6,
-      "confidence": "measured"
+      "min": 666.5,
+      "max": 666.5,
+      "typical": 666.5,
+      "n": 1,
+      "confidence": "handbook"
     },
     "uts": {
-      "min": 955,
-      "max": 985,
-      "typical": 975,
-      "n": 6,
-      "confidence": "measured"
+      "min": 972.5,
+      "max": 972.5,
+      "typical": 972.5,
+      "n": 1,
+      "confidence": "handbook"
     },
     "elongation": {
-      "min": 34,
-      "max": 37.5,
-      "typical": 35.8,
-      "n": 8,
-      "confidence": "measured"
+      "min": 36.6,
+      "max": 36.6,
+      "typical": 36.6,
+      "n": 2,
+      "confidence": "handbook"
     },
     "modulus": {
       "min": 218,
@@ -71,9 +71,9 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 272,
-      "max": 374,
-      "typical": 326,
+      "min": 267,
+      "max": 367,
+      "typical": 320,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.48·σy (Special Metals fatigue data)"
@@ -168,13 +168,13 @@
       "provenance": "3rd_family:Nickel Superalloy"
     },
     "delivered_price_per_kg": {
-      "min": 200,
-      "max": 200,
-      "typical": 200,
+      "min": 320,
+      "max": 320,
+      "typical": 320,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 80 × condition 1 × form 2.5 × grade 1 = 200 USD/kg"
+      "provenance": "raw 80 × condition 1.6 × form 2.5 × grade 1 = 320 USD/kg"
     }
   },
   "composition": {
@@ -200,7 +200,7 @@
     },
     {
       "label": "Velo3D",
-      "url": "https://www.velo3d.com/materials",
+      "url": "https://velo3d.com/pdfs/haynes-214-datasheet.pdf",
       "verified": true
     },
     {
@@ -212,18 +212,9 @@
   "points": [
     [
       8.05,
-      646,
-      960,
-      37.5,
-      218,
-      null,
-      12.4
-    ],
-    [
-      8.05,
-      687,
-      985,
-      35.8,
+      666.5,
+      972.5,
+      36.6,
       218,
       null,
       12.4
@@ -242,14 +233,15 @@
     "vendor_count": 2,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_reduced": true
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 326,
+  "fatigue_strength": 320,
   "density": 8.05,
-  "yield_strength": 680,
-  "uts": 975,
-  "elongation": 35.8,
+  "yield_strength": 666.5,
+  "uts": 972.5,
+  "elongation": 36.6,
   "modulus": 218,
   "hardness": null,
   "thermal_conductivity": 12.4,
@@ -274,14 +266,14 @@
   "melting_point": 1290,
   "price_per_kg": 80,
   "price_per_cm3": 0.644,
-  "popularity": 2,
+  "popularity": 2.04,
   "machining_cost_factor": 1.8,
-  "ht_cost_factor": 1.05,
-  "price_condition_factor": 1,
+  "ht_cost_factor": 1.65,
+  "price_condition_factor": 1.6,
   "price_form_factor": 2.5,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 200,
-  "total_cost_estimate": 560,
+  "delivered_price_per_kg": 320,
+  "total_cost_estimate": 896,
   "min_wall_thickness": 0.4,
   "surface_finish_typical": 12,
   "tolerance_class": "IT13-14",
@@ -298,7 +290,7 @@
         },
         {
           "label": "Velo3D",
-          "url": "https://www.velo3d.com/materials",
+          "url": "https://velo3d.com/pdfs/haynes-214-datasheet.pdf",
           "verified": true
         },
         {

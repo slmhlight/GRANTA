@@ -2,7 +2,7 @@
   "stable_id": "MET-0408",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-cu-ni-zn",
     "alloy_base": "F-AB-c75200-nickel-silver-65cu-18ni-17zn-german-silver",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0422_0",
   "name": "C75200 (Nickel Silver 65Cu-18Ni-17Zn, German Silver) — Annealed (Annealed)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Cu-Ni-Zn",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -195,6 +195,9 @@
   ],
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    },
     "aliases": {
       "from": [
         "Nickel Silver 65Cu-18Ni-17Zn"

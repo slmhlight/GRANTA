@@ -2,7 +2,7 @@
   "stable_id": "MET-0671",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-refractory-metal",
+    "subcategory": "F-MET-zirconium-alloy",
     "alloy_base": "F-AB-zircaloy-2",
     "element_families": [
       "F-EL-refractory"
@@ -13,7 +13,7 @@
   "id": "G_0325",
   "name": "Zircaloy-2 — As-supplied (Wrought)",
   "category": "Metal",
-  "subcategory": "Refractory Metal",
+  "subcategory": "Zirconium Alloy",
   "tier": "generic",
   "manufacturers": [
     "Generic"
@@ -113,9 +113,14 @@
   },
   "sources": [
     {
-      "label": "ASM Handbook Vol.2 — Refractory Metals & Alloys (W, Mo, Nb, Ta)",
+      "label": "ASM Handbook Vol.2 — Properties & Selection: Nonferrous Alloys and Special-Purpose Materials",
       "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
       "verified": true
+    },
+    {
+      "label": "ASTM B551 / B550 — 지르코늄 판·봉 규격",
+      "url": "https://www.astm.org/b0551_b0551m-12r17.html",
+      "verified": false
     },
     {
       "label": "ATI Wah Chang Zircaloy-2 / -4 reference",
@@ -377,6 +382,9 @@
   "confidence_tier": "high",
   "industry_note": "Zircaloy-2 (UNS R60802, Zr-1.5Sn-0.15Fe-0.10Cr-0.05Ni) for BWR / Zircaloy-4 (UNS R60804, Zr-1.5Sn-0.21Fe-0.10Cr, low-Ni) for PWR. Tmax 350-400°C continuous (reactor coolant 300°C standard, accident scenarios 1200°C+). 가장 흔한 nuclear reactor fuel cladding — 한국 핵발전소 / 일본 / 미국 / 프랑스 모두 표준. CANDU reactor: pressure tube 도 Zircaloy. 저 thermal neutron absorption (σ ≈ 0.2 barn — 핵반응 효율).",
   "_corrections": {
+    "subcategory": {
+      "from": "Refractory Metal"
+    },
     "sources": {
       "from": [
         {

@@ -674,7 +674,7 @@
    }
   },
   {
-   "pattern": "Stainless Steel 17-4PH (CR-PH) — H900",
+   "pattern": "Stainless Steel 17-4PH — H900",
    "std": "ASTM A564 H900 (17-4 PH)",
    "min": {
     "yield_strength": 1170,
@@ -739,6 +739,21 @@
    "min": {
     "yield_strength": 235,
     "uts": 590
+   }
+  },
+  {
+   "pattern": "Elektron 21",
+   "std": "SAE AMS 4429 / Luxfer DS-455 design minimum",
+   "min": {
+    "yield_strength": 145,
+    "uts": 248
+   }
+  },
+  {
+   "pattern": "GJV-450",
+   "std": "ISO 16112 GJV-450",
+   "min": {
+    "uts": 450
    }
   },
   {

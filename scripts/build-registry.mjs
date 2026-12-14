@@ -157,6 +157,30 @@ const ensure = (id, label, kind, parent) => { if (!families[id]) families[id] = 
 
 // alloy-base = 이름의 " — " 앞부분 (condition/process 제거). slug 충돌 시 -2,-3 …
 const baseOf = (n) => String(n || '').split(' — ')[0].trim();
+
+/* 구리 하위분류 = UNS 계열. 범위는 CDA "Standard Designation for Wrought and Cast Copper Alloys"
+   (Rev. 2026-05-13, datasheets.copper.org/all-alloys.pdf) 의 계열 표 그대로 — 가공재 C10000–C79999, 주조재 C80000–C99999.
+   니켈실버를 'Cu-Ni-Zn' 으로 부르는 이유: 계열 판정기(subcatElFam·tier2OfMetal)가 'nickel' 토큰을 구리보다 먼저 본다.
+   이름에 UNS 번호가 없거나 서로 다른 계열 번호가 섞이면 null — corrections/classification.json subcategoryByBase 가 지정한다. */
+const CU_UNS_FAMILIES = [
+  [10100, 15999, 'Copper Alloy - Pure'], [16000, 19999, 'Copper Alloy - High-Copper'],
+  [20000, 49999, 'Copper Alloy - Brass'], [50000, 69999, 'Copper Alloy - Bronze'],
+  [70000, 73499, 'Copper Alloy - Cu-Ni'], [73500, 79999, 'Copper Alloy - Cu-Ni-Zn'],
+  [80000, 81399, 'Copper Alloy - Pure'], [81400, 83299, 'Copper Alloy - High-Copper'],
+  [83300, 89999, 'Copper Alloy - Brass'], [90000, 95999, 'Copper Alloy - Bronze'],
+  [96000, 96999, 'Copper Alloy - Cu-Ni'], [97000, 97999, 'Copper Alloy - Cu-Ni-Zn'],
+  [98000, 98999, 'Copper Alloy - Copper-Lead'], [99000, 99999, 'Copper Alloy - Special'],
+];
+function copperUnsSubcategory(r) {
+  if (r.category !== 'Metal' || !/^Copper Alloy/.test(r.subcategory || '')) return null;
+  const labels = new Set();
+  for (const mm of String(r.name || '').matchAll(/\bC(\d{5})\b/g)) {
+    const n = Number(mm[1]);
+    const hit = CU_UNS_FAMILIES.find(([lo, hi]) => n >= lo && n <= hi);
+    if (hit) labels.add(hit[2]);
+  }
+  return labels.size === 1 ? [...labels][0] : null;
+}
 const baseFamId = {}; const usedAb = new Set();
 for (const m of all) {
   const b = baseOf(m.name);
@@ -222,7 +246,7 @@ try {
       r.industry_note = noteFix.t;
     }
     // subcategory 교정 (Ti 미세조직 재분류 등) — family tree 노드도 이동해 일관성 유지.
-    const subFix = corr.subcategoryByBase && corr.subcategoryByBase[baseOf(r.name)];
+    const subFix = (corr.subcategoryByBase && corr.subcategoryByBase[baseOf(r.name)]) || copperUnsSubcategory(r);
     if (subFix && r.subcategory !== subFix) {
       ch.subcategory = { from: r.subcategory };
       const cc = CATCODE[r.category] || 'OTH';
@@ -281,9 +305,14 @@ try {
     if (rg) {
       r.ranges = r.ranges ? { ...r.ranges } : {};
       for (const p of Object.keys(rg)) {
-        if (p === 'basis' || p === 'src' || typeof rg[p] !== 'number') continue;   // 임의 수치 prop (yield/uts/elongation/fatigue_strength …)
+        if (p === 'basis' || p === 'src' || (typeof rg[p] !== 'number' && rg[p] !== null)) continue;   // 임의 수치 prop (yield/uts/elongation/fatigue_strength …)
         // had_* 로 "키 없음" vs "키 있고 값 null" 구분 (revert 정확성).
         ch[p] = { had_range: (p in r.ranges), val_range: r.ranges[p], had_scalar: (p in r), val_scalar: r[p] };
+        // null = 근거 없는 원자료 값을 비운다 (대체값을 지어내지 않는다). 원값은 ch 로 라운드트립 복원.
+        if (rg[p] === null) {
+          ch[p].range_pos = Object.keys(r.ranges).indexOf(p); ch[p].scalar_pos = Object.keys(r).indexOf(p);
+          delete r.ranges[p]; delete r[p]; continue;
+        }
         // R226g/축1b — per-property 인용: 기존 스키마의 provenance(R129, UI tooltip 노출)에 교정 출처(src)를 스탬프.
         //   spec-min 교정(basis_kind)은 basis 필드(R139b 'min_spec')로 의미 명시 — A/B-basis(축4a) 실사용 시작.
         r.ranges[p] = { min: rg[p], typical: rg[p], max: rg[p], confidence: 'handbook', provenance: rg.src ? `교정: ${rg.src}` : 'r226-correction', ...(rg.basis_kind ? { basis: rg.basis_kind } : {}) };
@@ -402,18 +431,38 @@ const kindCount = {}; for (const f of famOut) kindCount[f.kind] = (kindCount[f.k
 fs.writeFileSync(path.join(OUT, 'families.json'), JSON.stringify({ count: famOut.length, kinds: kindCount, families: famOut }, null, 2) + '\n');
 
 // per-entry 파일 전체 생성: data/registry/<catcode>/<stable_id>.json
+/* 내용이 같은 entry 는 다시 쓰지 않는다 — Windows core.autocrlf=true 체크아웃(CRLF)을 LF 로 덮어쓰면
+   git 이 크기 차이만 보고 1천여 파일을 '수정됨'으로 표시했다. 비교는 줄바꿈을 무시하고, 레코드에 없는 파일만 지운다. */
 const entriesRoot = path.join(OUT, 'entries');
-fs.rmSync(entriesRoot, { recursive: true, force: true });
+const keepFiles = new Set();
 for (const r of records) {
   const cc = r.stable_id.split('-')[0].toLowerCase();
   const dir = path.join(entriesRoot, cc);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, `${r.stable_id}.json`), JSON.stringify(r, null, 2) + '\n');
+  const file = path.join(dir, `${r.stable_id}.json`);
+  keepFiles.add(file);
+  const body = JSON.stringify(r, null, 2) + '\n';
+  const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : null;
+  if (cur !== body) fs.writeFileSync(file, body);
+}
+for (const cc of fs.readdirSync(entriesRoot)) {
+  for (const f of fs.readdirSync(path.join(entriesRoot, cc))) {
+    const file = path.join(entriesRoot, cc, f);
+    if (!keepFiles.has(file)) fs.rmSync(file);
+  }
 }
 
 // 무손실 라운드트립 검증: 파일을 다시 읽어 _corrections 를 되돌린 뒤 원본(현재 entry)과 deep-equal.
 //   → "무손실 + 문서화된 교정만 적용"임을 증명 (교정 외 어떤 변형도 없음).
 const ADDED = new Set(['stable_id', 'family', 'legacy_id', 'origin', '_corrections']);
+/* 값 비우기(null) 교정은 키를 지운다 — 복원은 기록한 원래 위치에 넣어야 키 순서까지 원본과 같다. */
+const putAt = (obj, key, val, pos) => {
+  if (pos == null || pos < 0 || key in obj) { obj[key] = val; return; }
+  const ent = Object.entries(obj);
+  ent.splice(pos, 0, [key, val]);
+  for (const k of Object.keys(obj)) delete obj[k];
+  for (const [k, v] of ent) obj[k] = v;
+};
 let readBack = 0, mismatch = 0; const badEx = [];
 for (const cc of fs.readdirSync(entriesRoot)) {
   for (const fn of fs.readdirSync(path.join(entriesRoot, cc))) {
@@ -425,8 +474,8 @@ for (const cc of fs.readdirSync(entriesRoot)) {
       if (c.composition) { if (c.composition.from == null) delete rec.composition; else rec.composition = c.composition.from; }
       for (const p of Object.keys(c)) {
         if (['composition', 'subcategory', 'points', 'sources', 'aliases', 'fields', 'industry_note', '_basis', '_src', 'points_stale'].includes(p) || !c[p] || c[p].had_range === undefined) continue;
-        if (c[p].had_range) rec.ranges[p] = (c[p].val_range === undefined ? null : c[p].val_range); else delete rec.ranges[p];
-        if (c[p].had_scalar) rec[p] = (c[p].val_scalar === undefined ? null : c[p].val_scalar); else delete rec[p];
+        if (c[p].had_range) putAt(rec.ranges, p, c[p].val_range === undefined ? null : c[p].val_range, c[p].range_pos); else delete rec.ranges[p];
+        if (c[p].had_scalar) putAt(rec, p, c[p].val_scalar === undefined ? null : c[p].val_scalar, c[p].scalar_pos); else delete rec[p];
       }
       if (c.fields) for (const k of [...FIELD_CORR_KEYS, 'processes']) if (c.fields[k]) { const cf = c.fields[k]; const had = ('had' in cf) ? cf.had : cf.from != null; if (!had) delete rec[k]; else rec[k] = cf.from; }
       if (c.subcategory) rec.subcategory = c.subcategory.from;   // Ti 재분류 등 — 원본 subcat 복원

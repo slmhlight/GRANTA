@@ -2,7 +2,7 @@
   "stable_id": "MET-0435",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-other-non-uns",
     "alloy_base": "F-AB-grcop-84-cu-8cr-4nb-nasa-dispersion-strengthened",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0383_0",
   "name": "GRCop-84 (Cu-8Cr-4Nb, NASA dispersion-strengthened) — SPS-consolidated + Extruded (RT)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - Other (non-UNS)",
   "tier": "reference",
   "manufacturers": [
     "NASA Glenn Research Center"
@@ -263,5 +263,10 @@
   "tolerance_class": "IT12-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

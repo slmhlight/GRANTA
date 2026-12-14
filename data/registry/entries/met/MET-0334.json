@@ -18,17 +18,19 @@
   "manufacturers": [
     "3D Systems",
     "GE Additive",
-    "EOS"
+    "EOS",
+    "Renishaw"
   ],
   "machines": [
-    "ProX DMP 320",
-    "M2 cusing",
+    "ProX DMP 320 [discontinued]",
     "M2 Series 5",
-    "DMP Flex 350",
+    "DMP Flex 100",
+    "DMP Flex 200",
     "EOS M 290",
     "EOS M 300-4",
     "M Line (400W)",
-    "M Line (1kW)"
+    "M Line (1kW)",
+    "RenAM 500 series"
   ],
   "processes": [
     "LPBF"
@@ -44,23 +46,23 @@
     },
     "yield_strength": {
       "min": 590,
-      "max": 1060,
+      "max": 1080,
       "typical": 820,
-      "n": 17,
+      "n": 18,
       "confidence": "measured"
     },
     "uts": {
       "min": 1050,
-      "max": 1385,
-      "typical": 1220,
-      "n": 19,
+      "max": 1400,
+      "typical": 1230,
+      "n": 20,
       "confidence": "measured"
     },
     "elongation": {
       "min": 4,
-      "max": 24,
+      "max": 25,
       "typical": 15,
-      "n": 26,
+      "n": 28,
       "confidence": "measured"
     },
     "modulus": {
@@ -71,10 +73,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 368,
+      "min": 365,
       "max": 408,
-      "typical": 398,
-      "n": 5,
+      "typical": 402,
+      "n": 6,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -243,20 +245,20 @@
   "points": [
     [
       8.3,
-      1030,
-      1270,
-      14,
+      1032.5,
+      1310,
+      13.8,
       230,
-      368,
+      402,
       13
     ],
     [
       8.3,
-      785,
-      1175,
-      21.5,
+      805,
+      1210,
+      20,
       230,
-      368,
+      402,
       13
     ],
     [
@@ -266,24 +268,6 @@
       16,
       230,
       408,
-      13
-    ],
-    [
-      8.3,
-      915,
-      1235,
-      15,
-      230,
-      368,
-      13
-    ],
-    [
-      8.3,
-      775,
-      1150,
-      24,
-      230,
-      368,
       13
     ],
     [
@@ -360,6 +344,24 @@
     ],
     [
       8.3,
+      1080,
+      1400,
+      14.5,
+      230,
+      405,
+      13
+    ],
+    [
+      8.3,
+      890,
+      1315,
+      20.5,
+      230,
+      405,
+      13
+    ],
+    [
+      8.3,
       1000,
       1255,
       12,
@@ -375,6 +377,15 @@
       230,
       398,
       13
+    ],
+    [
+      8.3,
+      689,
+      1193,
+      25,
+      230,
+      365,
+      13
     ]
   ],
   "machinability": "Poor",
@@ -387,7 +398,7 @@
     "cte": 13.6,
     "cp": 450,
     "poisson": 0.3,
-    "vendor_count": 12,
+    "vendor_count": 18,
     "anisotropy": true,
     "anisotropic": true,
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
@@ -405,13 +416,13 @@
   "fatigue_strength": 473,
   "density": 8.3,
   "yield_strength": 820,
-  "uts": 1220,
+  "uts": 1230,
   "elongation": 15,
   "modulus": 230,
-  "hardness": 398,
+  "hardness": 402,
   "thermal_conductivity": 13,
   "impact_strength": 43,
-  "manufacturer": "3D Systems, GE Additive, EOS",
+  "manufacturer": "3D Systems, GE Additive, EOS, Renishaw",
   "process": "LPBF",
   "source": "ASTM F75 / F1537 — Cobalt-Chromium-Molybdenum Implant",
   "aliases": [

@@ -2,7 +2,7 @@
   "stable_id": "MET-0364",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-copper-alloy",
+    "subcategory": "F-MET-copper-alloy-high-copper",
     "alloy_base": "F-AB-beryllium-copper-c17200-cube2",
     "element_families": [
       "F-EL-copper-based"
@@ -13,7 +13,7 @@
   "id": "R_0057_1",
   "name": "Beryllium Copper C17200 (CuBe2) — TH04 — cold rolled 37% + peak age hardened (high strength)",
   "category": "Metal",
-  "subcategory": "Copper Alloy",
+  "subcategory": "Copper Alloy - High-Copper",
   "tier": "reference",
   "manufacturers": [
     "Materion (BeCu)"
@@ -335,5 +335,10 @@
     }
   ],
   "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "subcategory": {
+      "from": "Copper Alloy"
+    }
+  }
 }

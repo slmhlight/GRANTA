@@ -16,13 +16,11 @@
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
   "manufacturers": [
-    "EOS",
     "Nikon SLM Solutions",
+    "EOS",
     "Velo3D"
   ],
   "machines": [
-    "M290",
-    "M400-4",
     "NXG XII 600",
     "EOS M 290",
     "EOS M 400-4",
@@ -43,21 +41,21 @@
     "yield_strength": {
       "min": 547,
       "max": 729,
-      "typical": 623,
+      "typical": 585,
       "n": 14,
       "confidence": "measured"
     },
     "uts": {
       "min": 805,
       "max": 1010,
-      "typical": 915,
+      "typical": 910,
       "n": 14,
       "confidence": "measured"
     },
     "elongation": {
       "min": 33.9,
       "max": 49,
-      "typical": 36.3,
+      "typical": 39.7,
       "n": 19,
       "confidence": "measured"
     },
@@ -252,16 +250,16 @@
       8.27,
       729,
       1010,
-      33.9,
+      35.4,
       215,
       280,
       11
     ],
     [
       8.27,
-      623,
-      915,
-      36.3,
+      585,
+      910,
+      39.7,
       215,
       280,
       11
@@ -349,10 +347,11 @@
     "cte": 12.2,
     "cp": 426,
     "poisson": 0.31,
-    "vendor_count": 15,
+    "vendor_count": 11,
     "anisotropy": true,
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_reduced": true,
     "price_verified_date": "2026-04",
     "price_verified_source": "Haynes 282",
     "_r173_note_applied": true,
@@ -366,14 +365,14 @@
   "fracture_toughness": 120,
   "fatigue_strength": 380,
   "density": 8.27,
-  "yield_strength": 623,
-  "uts": 915,
-  "elongation": 36.3,
+  "yield_strength": 585,
+  "uts": 910,
+  "elongation": 39.7,
   "modulus": 215,
   "hardness": 280,
   "thermal_conductivity": 11,
   "impact_strength": 104,
-  "manufacturer": "EOS, Nikon SLM Solutions, Velo3D",
+  "manufacturer": "Nikon SLM Solutions, EOS, Velo3D",
   "process": "LPBF",
   "source": "Haynes International — Haynes 282 Alloy",
   "aliases": [
