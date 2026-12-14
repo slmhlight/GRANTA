@@ -119,9 +119,9 @@
       "verified": false
     },
     {
-      "label": "3M — Boron Carbide (B₄C)",
-      "url": "https://www.3m.com/3M/en_US/p/d/b40065023/",
-      "verified": true
+      "label": "3M — Boron Carbide Powders 제품 페이지 (분말 — 소결체 수치 없음)",
+      "url": "https://www.3m.com/3M/en_US/p/d/b49000152/",
+      "verified": false
     },
     {
       "label": "CoorsTek Boron Carbide datasheet",
@@ -173,7 +173,7 @@
   "tolerance_class": "IT12-13",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high",
+  "confidence_tier": "medium",
   "industry_note": "B₄C (Boron Carbide, rhombohedral B₁₂C₃) — 3rd hardest material (Diamond > c-BN > B₄C). ρ 2.52 g/cc (very light), σf 280-410, E 460 GPa, Mohs 9.3.",
   "price_per_kg": 350,
   "delivered_price_per_kg": 525,
@@ -181,9 +181,9 @@
     "sources": {
       "from": [
         {
-          "label": "3M — Boron Carbide (B₄C)",
-          "url": "https://www.3m.com/3M/en_US/p/d/b40065023/",
-          "verified": true
+          "label": "3M — Boron Carbide Powders 제품 페이지 (분말 — 소결체 수치 없음)",
+          "url": "https://www.3m.com/3M/en_US/p/d/b49000152/",
+          "verified": false
         },
         {
           "label": "CoorsTek Boron Carbide datasheet",

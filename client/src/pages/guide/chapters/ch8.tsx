@@ -186,7 +186,7 @@ export default function ch8Body() {
                 <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals (Inconel/Incoloy)</ExtLink></li>
                 <li><ExtLink href="https://haynesintl.com/alloys/">Haynes International (Haynes/Hastelloy)</ExtLink></li>
                 <li><ExtLink href="https://www.carpentertechnology.com/">Carpenter Technology (PH/maraging)</ExtLink></li>
-                <li><ExtLink href="https://www.eos.info/en/3d-printing-materials">EOS (LPBF 분말 spec)</ExtLink></li>
+                <li><ExtLink href="https://www.eos.info/metal-solutions/metal-materials">EOS (LPBF 분말 spec)</ExtLink></li>
                 <li><ExtLink href="https://www.renishaw.com/en/metal-3d-printing-materials--32084">Renishaw (AM 분말)</ExtLink></li>
                 <li><ExtLink href="https://www.alcoa.com/global/en/products/aerospace/aerospace-resources">Alcoa Aerospace (Al alloys)</ExtLink></li>
               </ul>

@@ -202,6 +202,8 @@ const BOT_BLOCKED_DOMAINS = new Set([
   /* 2026-09-28 — GitHub 러너(데이터센터 IP)에서만 403: MDPI(Appl. Sci. 7(10) 1009 B4C-Al 논문 — 브라우저로 본문 확인).
      로컬 가정 회선에서는 200 이 나온다. doi.org 링크도 여기로 이어진다. */
   'www.mdpi.com', 'mdpi.com',
+  /* 2026-12-14 — curl·Node 요청만 403, 별도 페처로는 제품 페이지 본문이 열린다(B4C 분말 b49000152). */
+  'www.3m.com',
 ]);
 
 async function checkUrl(url) {

@@ -1,71 +1,71 @@
 {
  "_note": "AUD F11 — 출처 URL 접근 상태 원장 (pnpm verify:urls [--all] 이 갱신). status = link_access_status; verified(내용 검증)와 별개. dead 는 404/410(브라우저 UA 재시도 포함).",
- "checked_at": "2026-09-28",
+ "checked_at": "2026-12-14",
  "results": {
   "http://specialmetals.ir/images/technical_info/Fer-base/Incoloy-alloy-MA956.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://specialmetals.ir/images/technical_info/nickel-base-alloy/Inconel-alloy-MA754.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://steeljis.com/jis_steel_datasheet.php?name_id=189": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://steeljis.com/jis_steel_datasheet.php?name_id=191": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://steeljis.com/jis_steel_datasheet.php?name_id=22": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://steeljis.com/jis_steel_datasheet.php?name_id=238": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://steeljis.com/jis_steel_datasheet.php?name_id=246": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://web.archive.org/web/20240714185430/https://www.specialmetals.com/documents/technical-bulletins/nickel-200.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "http://www.metalspiping.com/astm-a335-p92.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "http://www.steelnumber.com/en/steel_composition_eu.php?name_id=245": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://3d.nice-cdn.com/upload/file/TDS_E_ColorFabb_allPHA.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://acnis-usa.com/wp-content/uploads/2020/06/UK-TA6VNb7_-FT009.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://ahssinsights.org/": {
    "status": "ok",
@@ -77,110 +77,116 @@
    "code": 200,
    "checked_at": "2026-09-28"
   },
+  "https://alliance-mim.com/wp-content/uploads/2021/08/17-4PH.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
   "https://alloys.copper.org/": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
   },
   "https://alloys.copper.org/alloy/C10100": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C10200": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C11000": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C12200": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C18150": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C19400": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C26000": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C36000": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C46400": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C51000": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C61400": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C63020": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked-candidate",
+   "code": 520,
+   "checked_at": "2026-12-14",
+   "browser_code": 200
   },
   "https://alloys.copper.org/alloy/C65500": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C70600": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C71500": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C93200": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C95400": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C95800": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://alloys.copper.org/alloy/C95820": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://aocresins.com/products": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://aocformulations.com/products"
   },
   "https://apps.dtic.mil/sti/citations/AD1027541": {
@@ -196,7 +202,7 @@
   "https://automotive.arcelormittal.com/products/flat/PHS/usibor_ductibor": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://badgeralloys.com/casting-alloys/carbon-low-alloy-steel/low-carbon-steel/wcc/": {
    "status": "ok",
@@ -206,7 +212,7 @@
   "https://bgh.de/en": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://cannonmuskegon.com/": {
    "status": "redirected",
@@ -222,27 +228,32 @@
   "https://castritemetal.com/PDF/319_T6.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://colorfabb.com/media/datasheets/tds/colorfabb/TDS_E_ColorFabb_ASA.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://confluentmedical.com/wp-content/uploads/2020/05/CONF-WDS-V3.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://copperalloys.net/alloys/c95400/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://datasheets.copper.org/all-alloys.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://diab-media.azureedge.net/eyajkrhd/diab-divinycell-h-may-2026-rev26-si.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/alloy-digest/article-abstract/17/10/SS-215/1593/AISI-TYPE-440AHigh-Carbon-Chromium-Stainless-Steel": {
    "status": "bot-blocked",
@@ -267,7 +278,7 @@
   "https://dl.asminternational.org/alloy-digest/article/43/3/Ni-447/5729/CMSX-4-ALLOYSecond-Generation-Single-Crystal": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/14/": {
    "status": "bot-blocked",
@@ -277,7 +288,7 @@
   "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/14/chapter-abstract/204970/Aramid-Fiber-Composites": {
    "status": "bot-blocked",
@@ -297,17 +308,17 @@
   "https://dl.asminternational.org/handbooks/edited-volume/15/chapter-abstract/204965/Tool-Steels": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/16/chapter-abstract/205013/Magnesium-Alloys": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/16/chapter-abstract/205017/Refractory-Metals": {
    "status": "bot-blocked",
@@ -317,12 +328,12 @@
   "https://dl.asminternational.org/handbooks/edited-volume/16/chapter-abstract/205020/Titanium-Alloys": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/17/chapter-abstract/204984/Steel-Heat-Treating-Fundamentals": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://dl.asminternational.org/handbooks/edited-volume/18/": {
    "status": "bot-blocked",
@@ -369,7 +380,7 @@
   "https://doi.org/10.3390/app7101009": {
    "status": "redirected",
    "code": 302,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.mdpi.com/2076-3417/7/10/1009"
   },
   "https://en.wikipedia.org/wiki/Inconel": {
@@ -382,20 +393,15 @@
    "code": 200,
    "checked_at": "2026-09-28"
   },
-  "https://energy-steel.com/product/astm-a553-a553m-7ni-8ni-9ni-steel-plates-for-pressure-vessel/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
   "https://etd.lib.metu.edu.tr/upload/12622106/index.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-A/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-DTL/MIL-DTL-46100E_20495/": {
    "status": "ok",
@@ -405,117 +411,117 @@
   "https://everyspec.com/MIL-SPECS/MIL-SPECS-MIL-S/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://gen3csp.gatech.edu/inconel-alloy-740h/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://global.kyocera.com/prdct/fc/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://hascelik.com/eng/20mncr5-material-1-7147-sae-aisi-5120": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/corrosion-resistant-alloys/hastelloy-b-3/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/corrosion-resistant-alloys/hastelloy-c-2000/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/corrosion-resistant-alloys/hastelloy-c-22/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/corrosion-resistant-alloys/hastelloy-c-276/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/corrosion-resistant-alloys/hastelloy-n/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/hastelloy-x/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-188/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-214/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-230/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-25/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-263/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-282/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/en/alloys/alloy-portfolio/high-temperature-alloys/haynes-waspaloy/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://haynesintl.com/wp-content/uploads/2024/08/ultimet.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://hkvxni.files.cmp.optimizely.com/download/e36362a6a04211ee899a9e94e00554a4": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://hpp.arkema.com/en/product-families/kepstan-pekk-polymers/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://hpp.arkema.com/en/product-families/kynar-fluoropolymer-family/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://hpp.arkema.com/en/product-families/kynar-fluoropolymer-family/contact-physical-and-mechanical-properties/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://hpp.arkema.com/en/product-families/rilsamid-pa12-polyamide12/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://hpp.arkema.com/en/product-families/rilsan-polyamide-11-resins/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://iacs.org.uk/resolutions/unified-requirements/ur-w/": {
    "status": "ok",
@@ -525,22 +531,12 @@
   "https://imsteel.com/dc53/": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://kist.re.kr/eng/index.do": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://lookpolymers.com/polymer_TIMET-TIMETAL-6-2-4-2-Ti-6Al-2Sn-4Zr-2Mo-008Si-Titanium-Alloy.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://markforged.com/materials/plastics/onyx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://materion.com/": {
    "status": "redirected",
@@ -551,19 +547,19 @@
   "https://materion.com/-/media/files/alloy/datasheets/copper-beryllium/alloy-25-strip-rod.pdf": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.materion.com/-/media/files/alloy/datasheets/copper-beryllium/alloy-25-strip-rod.pdf"
   },
   "https://materion.com/-/media/files/alloy/datasheets/copper/c18150-elbrodur-cuyc-rolled-datasheet.pdf": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.materion.com/-/media/files/alloy/datasheets/copper/c18150-elbrodur-cuyc-rolled-datasheet.pdf"
   },
   "https://megamex.com/zeron-100/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://my.asminternational.org/asm-store?store-path=/products/06009G": {
    "status": "ok",
@@ -583,37 +579,37 @@
   "https://mykin.com/epdm-properties": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nathantrotter.com/wp-content/uploads/2020/06/Zamak-3-TDS.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://natureworksllc.com/applications/3d-printing": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nickelinstitute.org/media/1707/in_100alloyengineeringproperties_483_.pdf": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/materials/cobalt/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/materials/copper/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/materials/nickel/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/materials/steel/": {
    "status": "ok",
@@ -623,132 +619,139 @@
   "https://nikon-slm-solutions.com/materials/titanium/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-6-1-EN.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_1.2709_2026-04.1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_CuNi30_2026-03_1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_H13_2026-02.1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5143.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5144.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5146.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5147.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5148.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5125.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5129.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/07/mds5142.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5128.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_316L_2026-01.1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_AlSi10Mg_2026-01.1_EN.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-physical-mechanical-and-irradiation-behavior-of-niobium-and-niobium-base-alloys.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 301,
+   "checked_at": "2026-12-14",
+   "location": "https://www.niobium.tech/-/media/niobiumtech/attachments-biblioteca-tecnica/nt_the-physical-mechanical-and-irradiation-behavior-of-niobium-and-niobium-base-alloys.pdf"
   },
   "https://ntrs.nasa.gov/api/citations/19920002923/downloads/19920002923.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "https://sti-public.s3.us-gov-west-1.amazonaws.com/19920002923/19920002923.pdf?AWSAccessKeyId=AKIASEVSKC455OUWOA4Z&Expires=1797260563&Signature=kl4%2Fx1TRajbjXVMhLyv9vUs2YEM%3D"
   },
   "https://ntrs.nasa.gov/citations/20030063084": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://ntrs.nasa.gov/citations/20140003291": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://ntrs.nasa.gov/citations/20140011717": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://ntrs.nasa.gov/citations/20170002953": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://ntrs.nasa.gov/citations/20190032615": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1015/Kaiser_Aluminum_6061_Sheet_Coil_and_Plate.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1016/Kaiser_Aluminum_7050_Sheet_Coil_and_Plate.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1017/Kaiser_Aluminum_7075_Sheet_Coil_and_Plate.pdf": {
    "status": "ok",
@@ -756,29 +759,29 @@
    "checked_at": "2026-09-28"
   },
   "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1018/Kaiser_Aluminum_7175-7475_Sheet_Coil_and_Plate.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://optimumspring.com/technical_resources/materials/steel_alloys/chrome_silicon_401_spring_wire.aspx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://otaisteel.com/products/spring-steel-sup10/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://pacificalloy.com/austempered-ductile-iron/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://patents.google.com/patent/WO2014058491A2/en": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://pbipolymer.com/": {
    "status": "ok",
@@ -793,28 +796,28 @@
   "https://plastics-rubber.basf.com/global/en/performance_polymers/products/elastollan.html": {
    "status": "redirected",
    "code": 308,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/global/en/performance_polymers/products/elastollan"
   },
   "https://plastics-rubber.basf.com/global/en/performance_polymers/products/ultramid": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://plastics-rubber.basf.com/global/en/performance_polymers/products/ultrason": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10751844/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10862689/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://polymaker.com/": {
    "status": "ok",
@@ -824,32 +827,37 @@
   "https://poongsan.co.kr/include/images/cs/%EC%A0%9C%ED%92%88%EA%B8%B0%EC%88%A0%EC%9E%90%EB%A3%8C_Copper%20Alloy%20Products_2024.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://s3.amazonaws.com/mf.product.doc.images/Datasheets/Material+Datasheets/PX100/M247NickelSuperalloy.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://s7d2.scene7.com/is/content/Kennametal/stellite-6-am-k_data-sheetpdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://saflex-vanceva.eastman.com/en": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://salesplastics.com/polycaprolactone-pcl/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://shspecialsteel.com/wp-content/uploads/2020/01/AAR_M-107-for-Train-Wheels-of-carbon_steel.pdf": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
+  },
+  "https://sintercast.com/media/gqdnmktt/compacted-graphite-iron-a-new-material-for-highly-stressed-cylinder-blocks-and-cylinder-heads.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://solutions.covestro.com/": {
    "status": "ok",
@@ -857,14 +865,15 @@
    "checked_at": "2026-09-28"
   },
   "https://solutions.covestro.com/en/brands/makrolon": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "https://www.covestro.com/en/brands/makrolon"
   },
   "https://spinoff.nasa.gov/3D-Printable-Alloy-Can-Take-the-Heat": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?tmprKsNo=KSD3701&ksNo=KSD3701": {
    "status": "ok",
@@ -876,15 +885,20 @@
    "code": 200,
    "checked_at": "2026-09-28"
   },
+  "https://static.markforged.com/downloads/markforged_datasheet_17-4_ph_stainless_steel.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
   "https://steelprogroup.com/mold-steel/s35c/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0029_a0029m-20.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0036_a0036m-19.html": {
    "status": "ok",
@@ -894,17 +908,17 @@
   "https://store.astm.org/a0108-18.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0128_a0128m-19.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0216_a0216m-21.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0228_a0228m-18.html": {
    "status": "ok",
@@ -914,7 +928,7 @@
   "https://store.astm.org/a0240_a0240m-23.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0295_a0295m-14r20.html": {
    "status": "ok",
@@ -924,7 +938,7 @@
   "https://store.astm.org/a0335_a0335m-24.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0335_a0335m-26.html": {
    "status": "ok",
@@ -934,12 +948,12 @@
   "https://store.astm.org/a0336_a0336m-23.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0351_a0351m-24.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0401_a0401m-24.html": {
    "status": "ok",
@@ -954,12 +968,12 @@
   "https://store.astm.org/a0532_a0532m-10r19.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0537_a0537m-20.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0553_a0553m-22.html": {
    "status": "ok",
@@ -994,7 +1008,7 @@
   "https://store.astm.org/a0897_a0897m-22.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/a0992_a0992m-20.html": {
    "status": "ok",
@@ -1004,7 +1018,7 @@
   "https://store.astm.org/a0992_a0992m-22.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/b0019-20.html": {
    "status": "ok",
@@ -1059,7 +1073,7 @@
   "https://store.astm.org/b0367-13r17.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/b0387-18.html": {
    "status": "ok",
@@ -1099,7 +1113,7 @@
   "https://store.astm.org/b0652_b0652m-25.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/b0654-03.html": {
    "status": "ok",
@@ -1114,7 +1128,7 @@
   "https://store.astm.org/b0708-25.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/b0776-12r24.html": {
    "status": "ok",
@@ -1184,7 +1198,7 @@
   "https://store.astm.org/f0075-18.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/f0138-19.html": {
    "status": "ok",
@@ -1199,7 +1213,7 @@
   "https://store.astm.org/f1537-20.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://store.astm.org/f1684-06.html": {
    "status": "ok",
@@ -1214,7 +1228,7 @@
   "https://technology.nasa.gov/patent/LEW-TOPS-114": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://teijin-mobility.com/en/new_tech/gf-smc/": {
    "status": "ok",
@@ -1234,22 +1248,51 @@
   "https://us.abrams-industries.com/steel/tool-steel/s7": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://velo3d.com/pdfs/grcop-42-datasheet.pdf": {
+   "status": "redirected",
+   "code": 307,
+   "checked_at": "2026-12-14",
+   "location": "https://www.velo3d.com/pdfs/grcop-42-datasheet.pdf"
+  },
+  "https://velo3d.com/pdfs/hastelloy-c22-datasheet.pdf": {
+   "status": "redirected",
+   "code": 307,
+   "checked_at": "2026-12-14",
+   "location": "https://www.velo3d.com/pdfs/hastelloy-c22-datasheet.pdf"
+  },
+  "https://velo3d.com/pdfs/haynes-214-datasheet.pdf": {
+   "status": "redirected",
+   "code": 307,
+   "checked_at": "2026-12-14",
+   "location": "https://www.velo3d.com/pdfs/haynes-214-datasheet.pdf"
+  },
+  "https://velo3d.com/pdfs/stainless-415-datasheet.pdf": {
+   "status": "redirected",
+   "code": 307,
+   "checked_at": "2026-12-14",
+   "location": "https://www.velo3d.com/pdfs/stainless-415-datasheet.pdf"
   },
   "https://warco.com/understanding-fluoroelastomer-fkm-viton-rubber/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://web.archive.org/web/20190211135212/http://lookpolymers.com/polymer_Bohler-Uddeholm-AISI-A2-Cold-Work-Tool-Steel.php": {
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20220225015003/http://www.rohacell.com/product/rohacell/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20220709063849/https://www.aksteel.com/sites/default/files/2018-01/155ph201706.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20220709122817/https://www.refractories.saint-gobain.com/": {
    "status": "ok",
@@ -1257,35 +1300,54 @@
    "checked_at": "2026-09-28"
   },
   "https://web.archive.org/web/20231205082428/https://www.dsm.com/engineering-materials/en_US/products/stanyl.html": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20240627174631/https://techcenter.lanxess.com/scp/emea/en/products/description/47/index.jsp?pid=47": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20240716132323/https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-800h-800ht.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20240802135800/https://www.tms.org//superalloys/10.7449/1984/superalloys_1984_43_52.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20250429205024/https://www.tms.org/Superalloys/10.7449/2000/Superalloys_2000_135_142.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
+  },
+  "https://web.archive.org/web/20250513165050/https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf": {
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://web.archive.org/web/20251116140636/https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf": {
-   "status": "redirected",
-   "code": 302,
-   "checked_at": "2026-09-28",
-   "location": "https://web.archive.org/web/20230802180739/https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
+  },
+  "https://web.archive.org/web/20260612054113/https://www.metalpowder.sandvik/en/products/metal-powder-alloys/superalloys/osprey-713c/": {
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
+  },
+  "https://web.archive.org/web/20260712030206/https://www.lookpolymers.com/polymer_Kaiser-7068-T6-T6511-Rod-Bar.php": {
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
+  },
+  "https://web.archive.org/web/20261017100006/https://www.jisc.go.jp/eng/index.html": {
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://ww2.eagle.org/": {
    "status": "redirected",
@@ -1296,74 +1358,89 @@
   "https://ww2.eagle.org/en/rules-and-resources/rules-and-guides.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/en/rules-and-resources/rules-and-guides-v2.html"
   },
   "https://www.3dsystems.com/sites/default/files/2017-03/3D-Systems_LaserForm_CoCrF75%28A%29_DATASHEET_USEN_2017.03.13_WEB.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.3dsystems.com/sites/default/files/2021-08/3d-systems-certified-m789%28a%29-datasheet-usen-2021-08-27-a-print.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2023-07/3d-systems-certified-cucr1zra-material-datasheet-usen-2023-07-14-a-web_0.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2023-07/3d-systems-certified-grcop-42a-datasheet-usen-2023-07-14-a-web.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-aheadd-cp1a-mds-letter-us-reva-web.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-certifiedhxa-mds-letter-us-revb-web.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni625a-mds-letter-us-revb-web.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni718a-mds-letter-us-revd-web.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2024-07/3d-systems-certified-a6061-ram2-a-mds-letter-us-web.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2024-08/3d-systems-certified-c-103-a-mds-a4-us-rev-b.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.3dsystems.com/sites/default/files/2024-09/3d-systems-certified-cuni30-a-mds-a4-us-rev-b.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.3m.com/3M/en_US/p/d/b40065023/": {
-   "status": "error",
-   "code": null,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.aalco.co.uk/datasheets/Aluminium-Alloy-6005A-T6-Extrusion_157.ashx": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.acxesspring.com/music-wire-spring-properties.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.advancedlasermaterials.com/catalog": {
    "status": "ok",
@@ -1378,12 +1455,12 @@
   "https://www.aeromet.co.uk/a20x": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.aerospacemetals.com/wp-content/uploads/2023/06/TIMETAL%C2%AE-10-2-3-Titanium-Alloy-Ti-10V-2Fe-3Al-Aged-Billet-Bar-per-ASTM-4984.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.agy.com/": {
    "status": "ok",
@@ -1448,7 +1525,7 @@
   "https://www.aisc.org/aisc/publications/steel-construction-manual/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.aisc.org/publications/": {
    "status": "redirected",
@@ -1459,7 +1536,7 @@
   "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/saf-2507/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.alloycasting.com/alloys/austenitic-stainless/a351-cf8": {
    "status": "ok",
@@ -1474,43 +1551,38 @@
   "https://www.aluminum.org/standards": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ansys.com/products/materials/granta-mi": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://ansys.synopsys.com/products/materials/granta-mi"
   },
   "https://www.api.org/products-and-services/standards": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5ct": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.api.org/products-and-services/standards/important-standards-announcements/standard-5l": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.apworks.de/scalmalloy": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.arlanxeo.com/en/brands/therban": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.asme.org/codes-standards/find-codes-standards": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.asme.org/codes-standards/find-codes-standards/bpvc-iia-bpvc-section-ii-materials-part-ferrous-materials-specifications": {
    "status": "ok",
@@ -1525,13 +1597,13 @@
   "https://www.asminternational.org/handbooks": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.asminternational.org/handbooks/"
   },
   "https://www.asminternational.org/results/-/journal_content/56/16883557/PUBLICATION/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://my.asminternational.org/asm-store?store-path=/products/06912G"
   },
   "https://www.astm.org/a0029_a0029m-20.html": {
@@ -1597,7 +1669,7 @@
   "https://www.astm.org/f0136-13r21e01.html": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://store.astm.org/f0136-13r21e01.html"
   },
   "https://www.astm.org/f0562-13r20.html": {
@@ -1621,12 +1693,12 @@
   "https://www.astmsteel.com/product/d3-cold-work-steel-1-2080-x210cr12-skd1/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.astmsteel.com/product/tool-steel-m35-1-3243-hs6-5-2-5-skh55/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com": {
    "status": "ok",
@@ -1641,67 +1713,72 @@
   "https://www.atimaterials.com/Products/Documents/datasheets/nickel-cobalt/nickel-based/ati_718plus_tds_en_v3.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/hafnium/hafnium_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/niobium/niobium_1zr_alloy_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/tantalum/ati_Ta10W_v5.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/vanadium/vanadium_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/stainless-specialty-steel/specialtysteel/ati_c-200-250-300-350_tds_en1_v1.pdf": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
   },
+  "https://www.atimaterials.com/Products/Documents/datasheets/stainless-specialty-steel/superaustenitic/al-6xn_tds_en_V2.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
   "https://www.atimaterials.com/Products/Documents/datasheets/titanium/alloyed/ati_38-644_tds_en_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/zirconium/alloy/Zr_nuke_waste_disposal_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Documents/datasheets/zirconium/alloy/zircadyne_702_705_1_v1.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Pages/ati-astroloy.aspx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Pages/ati-c103.aspx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Pages/niobium-type-1.aspx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.atimaterials.com/Products/Pages/titanium.aspx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.avivametals.com/collections/copper-alloys/chromium-copper/c18150-copper-chromium-zirconium": {
    "status": "bot-blocked",
@@ -1711,22 +1788,22 @@
   "https://www.azom.com/article.aspx?ArticleID=1023": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=2047": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=2260": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=421": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=5053": {
    "status": "ok",
@@ -1736,47 +1813,47 @@
   "https://www.azom.com/article.aspx?ArticleID=54": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6199": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6323": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6415": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6441": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6604": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6649": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6710": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6762": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=6797": {
    "status": "ok",
@@ -1806,12 +1883,12 @@
   "https://www.azom.com/article.aspx?ArticleID=6846": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=7644": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=7648": {
    "status": "ok",
@@ -1821,22 +1898,22 @@
   "https://www.azom.com/article.aspx?ArticleID=770": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=7812": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=798": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=812": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8261": {
    "status": "ok",
@@ -1846,82 +1923,82 @@
   "https://www.azom.com/article.aspx?ArticleID=8262": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8541": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8551": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8585": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8593": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8715": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=8789": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9237": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9255": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9279": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9280": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9337": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9365": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9395": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9396": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=9423": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/article.aspx?ArticleID=959": {
    "status": "ok",
@@ -1931,17 +2008,17 @@
   "https://www.azom.com/article.aspx?ArticleID=971": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/properties.aspx?ArticleID=594": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.azom.com/properties.aspx?ArticleID=798": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.basf.com/": {
    "status": "redirected",
@@ -1952,22 +2029,22 @@
   "https://www.bebonchina.com/steel/Steel-plate/JIS/S55C.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.bohler-edelstahl.com/en/products/k110/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.bohler-edelstahl.com/en/products/m238/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.bohler-edelstahl.com/en/products/r250/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.bohler.at/": {
    "status": "redirected",
@@ -1978,7 +2055,7 @@
   "https://www.bohler.com/en/products/w302": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.bohler.com/en/products/w302/"
   },
   "https://www.borealisgroup.com/": {
@@ -1999,19 +2076,14 @@
   "https://www.cannonmuskegon.com/products/vacuum-melt-alloy/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/422": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.carpentertechnology.com/alloy-finder/440c": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
@@ -2019,112 +2091,140 @@
   "https://www.carpentertechnology.com/alloy-finder/a-286": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/aermet-100": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/biodur-ccm-bioblu-acube-100": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/custom-455": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/custom-465": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.carpentertechnology.com/alloy-finder/custom-630-17-4": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/invar-36": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/kovar": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/mp35n": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/302.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/303.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/309.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/440A.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/440B%20.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/440C.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20630%20(17-4%20PH).pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/MP35N.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/Data%20Sheets/A-286.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.celanese.com/products/Celazole-PBI": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "/404?item=%2fproducts%2fcelazole-pbi&user=extranet%5cAnonymous&site=cewebjssapp"
   },
   "https://www.celanese.com/products/Fortron-PPS": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "/404?item=%2fproducts%2ffortron-pps&user=extranet%5cAnonymous&site=cewebjssapp"
   },
   "https://www.celanese.com/products/crastin-celanex-pbt-pulybutylene-terephtalate": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.celanese.com/products/fortron.html": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.celanese.com/products/hostaform-pom": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.celanese.com/products/hostaform.html": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "/404?item=%2fproducts%2fhostaform-pom&user=extranet%5cAnonymous&site=cewebjssapp"
   },
   "https://www.celanese.com/products/nylon-compounds-ecomid-frianyl-celanyl/zytel-pa": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.celanese.com/products/rynite-pet": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.celanese.com/products/vectra.html": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.cen.eu/": {
    "status": "redirected",
@@ -2140,7 +2240,7 @@
   "https://www.ceramicsrefractories.saint-gobain.com/materials/silicon-carbide-sic/hexoloy-silicon-carbide-material/hexoloy-sa-sic-material": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ceramtec-industrial.com/en/materials/aluminum-nitride": {
    "status": "ok",
@@ -2155,12 +2255,12 @@
   "https://www.chemours.com/en/brands/teflon": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10501/file/CLF_ProductData_15-5_PHSS_052021.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10503/file/CLF_ProductData_17-4-PHSS_052021.pdf": {
    "status": "ok",
@@ -2170,17 +2270,22 @@
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10504/file/CLF_ProductData_17-7-PH+Stainless+Steel_72024.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10509/file/CLF_ProductData_301SS_052021.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10511/file/CLF_ProductData_305SS_092025.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10513/file/CLF_ProductData_316-316LSS_052021.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10518/file/CLF_ProductData_MartensiticStainlessSteelComparator_052021.pdf": {
    "status": "ok",
@@ -2190,42 +2295,67 @@
   "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10520/file/CLF_ProductData_430+Ultra+Form_032022.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10521/file/CLF_ProductData_FerriticAutoTrim_052021.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.clevelandcliffs.com/_assets/_e92903cf6b440037c11763de7babb6fa/clevelandcliffs/db/1190/10533/file/CLF_ProductData_15-7-PH+Stainless+Steel_052021.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_A205_400W_CMDS_20250821_RevF%20%281%29.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_AlSi7Mg_400W_CMDS_20241113_RevG.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CR-PH_400W_CMDS_20241111_RevC.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ta_400W_CMDS_20241106_RevA.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti6242_400W_CMDS_20241108_RevA.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.colibriumadditive.com/sites/default/files/MLINE_A205_MLine_CMDS_20250821_RevC.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.concast.com/c93200.php": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.constellium.com/markets-products": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/": {
    "status": "ok",
@@ -2233,45 +2363,44 @@
    "checked_at": "2026-09-28"
   },
   "https://www.coorstek.com/en/materials/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/alumina/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/aluminum-nitride/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/boron-carbide/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/silicon-carbide/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/silicon-nitride/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/en/materials/zirconia/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.coorstek.com/english/products/": {
-   "status": "redirected",
-   "code": 301,
-   "checked_at": "2026-09-28",
-   "location": "https://www.coorstek.com/en/products/"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.copper.org/": {
    "status": "redirected",
@@ -2282,7 +2411,7 @@
   "https://www.corelitecomposites.com/files/BALSASUD%20Core%20Data%20Sheet.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.corning.com/": {
    "status": "bot-blocked",
@@ -2292,12 +2421,12 @@
   "https://www.corning.com/worldwide/en/products/advanced-optics/product-materials/semiconductor-laser-optic-components/hpfs-fused-silica-glass.html": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.corning.com/worldwide/en/products/advanced-optics/product-materials/specialty-glass-and-glass-ceramics/glass-ceramics/macor.html": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.crystran.com/optical-materials/sapphire-al2o3": {
    "status": "bot-blocked",
@@ -2307,12 +2436,12 @@
   "https://www.daido.co.jp/en/products/tool/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.daidodmsv.com/wp-content/uploads/2021/06/dc53.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.daikin.com/": {
    "status": "ok",
@@ -2322,7 +2451,7 @@
   "https://www.daikinchemicals.com/library/pb_common/pdf/tds/Fluoropolymers/NEOFLON_PCTFE/tds-m-300h-E_ver01_Mar_2018.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.delrin.com": {
    "status": "ok",
@@ -2347,12 +2476,12 @@
   "https://www.dinmedia.de/en/standard/din-en-iso-683-2/291176306": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dinmedia.de/en/standard/din-en-iso-683-3/346589543": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dla.mil/": {
    "status": "bot-blocked-candidate",
@@ -2368,7 +2497,7 @@
   "https://www.dow.com/en-us/market/mkt-packaging.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dsm-firmenich.com": {
    "status": "redirected",
@@ -2379,46 +2508,46 @@
   "https://www.dupont.com/brands/kevlar.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.arclin.com/kevlar/"
   },
   "https://www.dupont.com/content/dam/dupont/amer/us/en/vespel/public/documents/en/VPE-A10861-00-B0614.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dupont.com/products/rynite.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.mobility-materials.com/products/rynite.html"
   },
   "https://www.dupont.com/products/vespel.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.dupont.com/vespel.html"
   },
   "https://www.dupont.com/products/zytel.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.mobility-materials.com/products/zytel.html"
   },
   "https://www.dupont.com/vespel.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dura-bar.com/products/ductile-iron/65-45-12": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.dyneema.com/design-with-dyneema/dyneema-product-portfolio": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.e6.com/": {
    "status": "ok",
@@ -2428,7 +2557,7 @@
   "https://www.e6.com/en": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eastman.com/en/products/brands/tritan": {
    "status": "ok",
@@ -2438,7 +2567,7 @@
   "https://www.eazall.com/za27": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eccc-creep.com/": {
    "status": "ok",
@@ -2459,22 +2588,32 @@
   "https://www.eforu-materials.com/nickel-metal-and-alloys/22386.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.electralloy.com/images/pdf/Literature/Nitronic50_main_11-10-2025.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.electralloy.com/images/pdf/Literature/Nitronic60_main_11-20-2025.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.elgiloy.com/wp-content/uploads/2024/04/Wire_Elgiloy_R30003_APR2024.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.elgiloy.com/wp-content/uploads/2024/06/410S-Alloy-data-sheet-06042024.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.en-standard.eu/bs-en-10025-2-2019-hot-rolled-products-of-structural-steels-technical-delivery-conditions-for-non-alloy-structural-steels/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.en-standard.eu/bs-en-10083-3-2006-steels-for-quenching-and-tempering-technical-delivery-conditions-for-alloy-steels/": {
    "status": "ok",
@@ -2489,198 +2628,233 @@
   "https://www.en-standard.eu/csn-en-10025-2-hot-rolled-products-of-structural-steels-part-2-technical-delivery-conditions-for-non-alloy-structural-steels/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.en-standard.eu/csn-en-10025-6-hot-rolled-products-of-structural-steels-part-6-technical-delivery-conditions-for-flat-products-of-high-yield-strength-structural-steels-in-the-quenched-and-tempered-condition/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.en-standard.eu/csn-en-13674-1-railway-applications-track-rail-part-1-vignole-railway-rails-46-kg-m-and-above/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ensinger-pc.com/injection-molding-materials/our-plastic-stock-shapes/torlon-4203-polyamide-imide/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.ensingerplastics.com/en-us/thermoplastic-materials/torlon-pai-polyamid-imide"
   },
   "https://www.envalior.com/en-us/products/tepex": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-400-4-50um": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-400-4-40um": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-constellium-cp1-eos-m-290-60um": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copper-cu-eos-m-290-20um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copper-cucp-eos-m-290-1kw-40um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-c22-eos-m-290-40-80um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/other-steels/pds-eos-casehardeningsteel-20mncr5-eos-m-290-40-80um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/special-metal-materials/pds-eos-feni36-eos-m-290-40-80um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-40-80um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-ph1-eos-m-290-40-80um": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/data-sheets/toolsteel/pds-eos-toolsteel-cm55-eos-m-290-40-80um": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/aluminium": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al5x1": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-alsi10mg": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-case-hardening-steel-20mncr5": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-copper-cu": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-nickel-nicp": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-nickelalloy-247": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-nickelalloy-in738": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-nickelalloy-in939": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-254": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-cx": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-ph1": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-superduplex": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-steel-42crmo4": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-titanium-ticp-grade-2": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-toolsteel-cm55": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/stainless-steel": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/titanium": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/metal-solutions/metal-materials/tool-steel": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/polymer-solutions/polymer-materials": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/polymer-solutions/polymer-materials/data-sheets/mds-pa-1101": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/polymer-solutions/polymer-materials/data-sheets/mds-pa-2200": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/var/assets/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_HAYNES282/Material_DataSheet_EOS_NickelAlloy_Haynes282_en.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/var/assets/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_K500/Material_DataSheet_EOS_NickelAlloyK500_en.pdf?v=9": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.eos.info/var/assets/05-datasheet-images/Assets_MDS_Metal/EOS_Nickel_NiCP/Material_DataSheet_EOS_Nickel_NiCP_en.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.epri.com/": {
    "status": "ok",
@@ -2695,22 +2869,27 @@
   "https://www.espimetals.com/index.php/technical-data/63-Chromium": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.exxonmobilchemical.com/en/products/polymers": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.exxonmobilchemical.com/en/products/polymers-and-plastics/polyethylene": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.fluorotec.com/materials/ptfe/virgin-ptfe/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.gabrian.com/a383-aluminum-alloy-adc12/": {
    "status": "ok",
@@ -2720,7 +2899,7 @@
   "https://www.geaerospace.com/news/articles/manufacturing-technology/ge-aviation-fired-about-cmcs": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.geaviation.com/": {
    "status": "redirected",
@@ -2731,7 +2910,7 @@
   "https://www.gurit.com/corecell-m/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.heraeus-covantics.com/": {
    "status": "ok",
@@ -2746,94 +2925,88 @@
   "https://www.hexcel.com/Products/Carbon-Fiber/HexTow-Continuous-Carbon-Fiber/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hexcel.com/Products/Honeycomb/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.hexcel.com/Products/Industries": {
-   "status": "redirected",
-   "code": 301,
-   "checked_at": "2026-09-28",
-   "location": "https://www.hexcel.com/industries/"
+   "checked_at": "2026-12-14"
   },
   "https://www.hexcel.com/products/prepregs-resins/hexply-prepregs/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
-  "https://www.honeywell.com/us/en/products/services/spectra-fiber": {
-   "status": "bot-blocked",
-   "code": 500,
-   "checked_at": "2026-09-28"
+  "https://www.hoganas.com/globalassets/downloads/libary/glidcop_glidcop-al-15-applications_0667hog.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.hudsontoolsteel.com/technical-data/steelA2": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hudsontoolsteel.com/technical-data/steelC4": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hudsontoolsteel.com/technical-data/steelCPMS30V": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hudsontoolsteel.com/technical-data/steelM4": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hudsontoolsteel.com/technical-data/steelS7": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.hyundai-steel.com/en/product-tech/cold-rolled": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.hyundai-steel.com/en/product-tech/hot-rolled": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.hyundai-steel.com/en/product-tech/plate": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.hyundai-steel.com/en/product-tech/product-tech-home": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.hyundai-steel.com/en/product-tech/rebar": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.hyundai-steel.com/en/product-tech/sections": {
    "status": "bot-blocked-candidate",
    "code": 404,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "browser_code": 200
   },
   "https://www.indoramaventures.com/en/our-products/pet": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ineos.com/industry/products/polymers/polystyrene/": {
    "status": "ok",
@@ -2848,7 +3021,7 @@
   "https://www.iron-foundry.com/ASTM-A297-Standard-Specification-Steel-Casting-Alloy.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.iron-foundry.com/astm-a216-carbon-steel-casting.html": {
    "status": "ok",
@@ -2885,17 +3058,17 @@
    "code": 403,
    "checked_at": "2026-09-28"
   },
+  "https://www.jfe-steel.co.jp/en/products/energy/octg/material/13cr.html": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
   "https://www.jfs-steel.com/en/steelDetail/JIS-SCM445/JIS-SCM445-G4105.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.jisc.go.jp/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.jisc.go.jp/eng/index.html": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
@@ -2903,7 +3076,7 @@
   "https://www.jloncomposite.com/sheet-moulding-compound-SMC.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.jpl.nasa.gov/": {
    "status": "ok",
@@ -2918,12 +3091,12 @@
   "https://www.kennametal.com/us/en/about-us.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.kennametal.com/us/en/products/carbide-wear-parts.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.kraton.com/": {
    "status": "redirected",
@@ -2942,45 +3115,20 @@
    "code": 200,
    "checked_at": "2026-09-28"
   },
-  "https://www.leecosteel.com/products/a572-50/": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+  "https://www.leecosteel.com/structural/a572-steel-plate": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.lightmetalage.com/news/industry-news/aerospace/article-the-evolution-of-constellium-al-li-alloys-for-space-launch-and-crew-module-applications/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.lookpolymers.com/polymer_Bohler-Uddeholm-AISI-A2-Cold-Work-Tool-Steel.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.lookpolymers.com/polymer_Bohler-Uddeholm-COMPAX-AISI-S7-MOLD-QUALITY-Cold-Work-Steel.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.lookpolymers.com/polymer_Kaiser-7068-T6-T6511-Rod-Bar.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.lookpolymers.com/polymer_Special-Metals-INCONEL-Alloy-MA-754.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.lookpolymers.com/polymer_Special-Metals-UDIMET-alloy-720-Nickel-Base-Alloy.php": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.lubrizol.com/engineered-polymers": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/solutions/technologies/tpu"
   },
   "https://www.luxfermeltechnologies.com": {
@@ -2991,22 +3139,27 @@
   "https://www.luxfermeltechnologies.com/elektron-43/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.luxfermeltechnologies.com/elektron-az80/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.luxfermeltechnologies.com/elektron-rz5-ze41a/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
+  },
+  "https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.lyondellbasell.com/en/our-solutions/products/polymers/resin-type/hdpe/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.m-chemical.co.jp/en/products/departments/mcc/mcpp/product/1201924_7757.html": {
    "status": "ok",
@@ -3016,7 +3169,7 @@
   "https://www.m-chemical.co.jp/en/products/departments/mcc/mma_pmma/product/1201147_9386.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.magna.com/": {
    "status": "ok",
@@ -3115,19 +3268,19 @@
    "checked_at": "2026-09-28"
   },
   "https://www.materialdatacenter.com/ms/en/tradenames/Vectra/Celanese/VECTRA+A950/268267e7/2442": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.materion.com/en/products/performance-materials/beryllium-products/beryllium-metal": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.materion.com/en/products/performance-materials/high-performance-alloys/high-strength-copper-beryllium": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.matweb.com/": {
    "status": "bot-blocked",
@@ -3334,11 +3487,6 @@
    "code": 403,
    "checked_at": "2026-09-28"
   },
-  "https://www.matweb.com/search/QuickText.aspx?SearchText=17-7+PH": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
   "https://www.matweb.com/search/QuickText.aspx?SearchText=18CrNiMo7-6": {
    "status": "bot-blocked",
    "code": 403,
@@ -3390,11 +3538,6 @@
    "checked_at": "2026-09-28"
   },
   "https://www.matweb.com/search/QuickText.aspx?SearchText=7075+aluminum": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.matweb.com/search/QuickText.aspx?SearchText=A286": {
    "status": "bot-blocked",
    "code": 403,
    "checked_at": "2026-09-28"
@@ -3580,11 +3723,6 @@
    "checked_at": "2026-09-28"
   },
   "https://www.matweb.com/search/QuickText.aspx?SearchText=AISI+9310": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.matweb.com/search/QuickText.aspx?SearchText=AL-6XN": {
    "status": "bot-blocked",
    "code": 403,
    "checked_at": "2026-09-28"
@@ -4027,22 +4165,17 @@
   "https://www.mdpi.com/2076-3417/7/10/1009": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
-  },
-  "https://www.metalpowder.sandvik/en/products/metal-powder-alloys/superalloys/osprey-713c/": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.metalsusa.com/a588-grade-steel/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.metaltek.com/alloy/specialty-alloys-heat-resistant-stainless-steel-mtek-hk-40/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.mmpds.org/": {
    "status": "ok",
@@ -4052,17 +4185,17 @@
   "https://www.modulusmetal.com/aluminum-6005a-t6-mechanical-properties/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.modulusmetal.com/aluminum-a201-0-cast-t7-mechanical-properties/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.modulusmetal.com/aluminum-a357-0-permanent-mold-cast-t6/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.mxvrail.com": {
    "status": "ok",
@@ -4078,53 +4211,48 @@
   "https://www.nationalbronze.com/pdfs/C51000.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.newayaerotech.com/services/equiaxed-crystal-casting/rene-80": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.newayaerotech.com/services/equiaxed-crystal-casting/ti-5al-5v-5mo-3cr-ti5553": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.newayaerotech.com/services/single-crystal-casting/rene-n5": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.nfisteel.com/sa-508-gr3-cl1/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ngk-insulators.com/en/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.ngk-global.com/"
-  },
-  "https://www.niagaralasalle.com/steel-products/stressproof": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
   },
   "https://www.nipponsteel.com/": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
   },
-  "https://www.nipponsteel.com/product/catalog_download/pdf/E001.pdf": {
+  "https://www.nipponsteel.com/product/catalog_download/pdf/P008en.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.octalmetals.com/ah36-dh36-eh36-shipbuilding-steel-plate/": {
-   "status": "error",
-   "code": null,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.olin.com/": {
    "status": "ok",
@@ -4134,28 +4262,28 @@
   "https://www.otaisteel.com/products/spring-steel-sup9a/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://otaisteel.com/products/spring-steel-sup9a/"
   },
   "https://www.outokumpu.com/en/products/product-ranges/core": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/forta/forta-dx-2205": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/forta/forta-sdx-2507": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/therma": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/therma/therma-310s-4845": {
    "status": "ok",
@@ -4163,36 +4291,24 @@
    "checked_at": "2026-09-28"
   },
   "https://www.outokumpu.com/en/products/product-ranges/ultra": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/ultra/ultra-254-smo": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/product-ranges/ultra/ultra-904l": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 403,
+   "checked_at": "2026-12-14"
   },
   "https://www.outokumpu.com/en/products/stainless-steel-types/austenitic-stainless-steel": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
-  },
-  "https://www.owenscorning.com/composites": {
-   "status": "redirected",
-   "code": 302,
-   "checked_at": "2026-09-28",
-   "location": "https://www.owenscorning.com/en/composites"
-  },
-  "https://www.owenscorning.com/en-us/composites": {
-   "status": "redirected",
-   "code": 302,
-   "checked_at": "2026-09-28",
-   "location": "https://www.owenscorning.com/en/composites"
   },
   "https://www.pccfasteners.com/assets/local/documents/product-literature/superalloy_brochure.pdf": {
    "status": "ok",
@@ -4202,22 +4318,22 @@
   "https://www.pentictonfoundry.com/alloys/abrasion-resistant-cast-irons/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.pentictonfoundry.com/news/astm-a532-class-i-type-a/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.pentictonfoundry.com/news/astm-a897-grade-3-175-125-04/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.pentictonfoundry.com/news/gray-iron-astm-a48-class-30/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.pilkington.com/": {
    "status": "redirected",
@@ -4228,38 +4344,38 @@
   "https://www.plansee.com/en/materials.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.plansee.com/en/materials/molybdenum.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.plansee.com/en/materials/tantalum.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.plansee.com/en/materials/tungsten-heavy-metal.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.plansee.com/en/materials/w-mmc.html"
   },
   "https://www.plansee.com/en/materials/tungsten.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.plansee.com/en/materials/w-mmc.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.polymet.us/wp-content/uploads/2024/04/Pmet-914.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.polynt.com/en/": {
    "status": "ok",
@@ -4269,17 +4385,17 @@
   "https://www.portlandbolt.com/technical/specifications/astm-a536/": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.regentsteel.com/in939.html": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.renishaw.com/en/material-datasheet-maraging-steel-m300--17862": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.roditi.com/": {
    "status": "ok",
@@ -4289,27 +4405,32 @@
   "https://www.rolledalloys.ca/wp-content/uploads/400_Datasheet-rolled-alloys.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.rolledalloys.com/products/duplex-stainless/duplex-2205/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.rolledalloys.com/products/duplex-stainless/zeron-100/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.rolledalloys.com/products/stainless-steel/stainless-446/": {
    "status": "ok",
    "code": 200,
    "checked_at": "2026-09-28"
   },
+  "https://www.rolledalloys.com/wp-content/uploads/2022/07/ZERON-100_data-book-rolled-alloys.pdf": {
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
+  },
   "https://www.rolledalloys.com/wp-content/uploads/RENE-41_Data-sheet-rolled-alloys.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.rubicontechnology.com/": {
    "status": "ok",
@@ -4319,77 +4440,79 @@
   "https://www.sabic.com/en/products/polymers/polyethylene-pe": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/polymers/polyethylene-pe"
   },
   "https://www.sabic.com/en/products/polymers/polypropylene-pp": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/polymers/polypropylene-pp"
   },
   "https://www.sabic.com/en/products/specialties/cycolac-resin": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/cycolac-resin"
   },
   "https://www.sabic.com/en/products/specialties/cycoloy-resin": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/cycoloy-resin"
   },
   "https://www.sabic.com/en/products/specialties/lexan-resins": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/lexan-resins"
   },
   "https://www.sabic.com/en/products/specialties/lexan-resins/lexan-resin": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/lexan-resins/lexan-resin"
   },
   "https://www.sabic.com/en/products/specialties/lexan-resins/lexan-resin-101r": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/lexan-resins/lexan-resin-101r"
   },
   "https://www.sabic.com/en/products/specialties/ultem-resins": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/ultem-resins"
   },
   "https://www.sabic.com/en/products/specialties/ultem-resins/ultem-resin-1010": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/ultem-resins/ultem-resin-1010"
   },
   "https://www.sabic.com/en/products/specialties/valox-resins": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.sabic.com/en/products/specialties/valox-resins"
   },
   "https://www.sae.org/standards/ams4975-titanium-alloy-bars-6al-2sn-4zr-2mo-solution-precipitation-heat-treated": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.sae.org/standards/content/ams4219c/": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 301,
+   "checked_at": "2026-12-14",
+   "location": "/standards/ams4219c-aluminum-alloy-castings-70si-055mg-012ti-006be-a3570-t61-solution-precipitation-heat-treated/"
   },
   "https://www.sae.org/standards/content/ams4229/": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 301,
+   "checked_at": "2026-12-14",
+   "location": "/standards/ams4229-aluminum-alloy-castings-high-strength-45cu-070-ag-solution-heat-treated-overaged/"
   },
   "https://www.sae.org/standards/content/ams4332/": {
    "status": "bot-blocked",
@@ -4417,9 +4540,10 @@
    "checked_at": "2026-09-28"
   },
   "https://www.sae.org/standards/content/ams5397/": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 301,
+   "checked_at": "2026-12-14",
+   "location": "/standards/ams5397-alloys-castings-investment-corrosion-heat-resistant-nickel-base-10cr-15co-3mo-475ti-55al-095v-vacuum-melted-vacuum-cast/"
   },
   "https://www.sae.org/standards/content/ams5520/": {
    "status": "bot-blocked",
@@ -4537,24 +4661,25 @@
    "checked_at": "2026-09-28"
   },
   "https://www.sae.org/standards/content/ams6527/": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 301,
+   "checked_at": "2026-12-14",
+   "location": "/standards/ams6527-steel-bars-forgings-20cr-10ni-14co-10mo-013-017c-premium-quality-vacuum-melted/"
   },
   "https://www.sae.org/standards/content/j404/": {
-   "status": "bot-blocked",
-   "code": 202,
-   "checked_at": "2026-09-28"
+   "status": "ok",
+   "code": 200,
+   "checked_at": "2026-12-14"
   },
   "https://www.saglammetal.com/en/steel/tool-steel/high-speed-steel/13243-hs6-5-2-5": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.sandmeyersteel.com/wp-content/uploads/Alloy-410S-Spec-Sheet.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.sandvik.coromant.com/": {
    "status": "ok",
@@ -4568,14 +4693,14 @@
    "location": "/en-us"
   },
   "https://www.schott.com/en-us/products/borofloat-p1000314": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://www.schott.com/en-us/products/zerodur-p1000269": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "bot-blocked",
+   "code": 429,
+   "checked_at": "2026-12-14"
   },
   "https://www.shinetsusilicone-global.com/": {
    "status": "ok",
@@ -4590,27 +4715,27 @@
   "https://www.skchemicals.com/download/MSDS/SKYGREEN/SKYGREEN_S2008_Eng_20200810.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.smithmetal.com/7068.htm": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.smithshp.com/assets/pdf/titanium/ti3-al-2.5v-grade-9-titanium-english.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.spacematdb.com/spacemat/manudatasheets/15-7_Mo_Data_Sheet.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.spacematdb.com/spacemat/manudatasheets/Moly_TZM%20364.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/": {
    "status": "ok",
@@ -4620,129 +4745,129 @@
   "https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-825.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-909.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-925.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-600.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-601.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-617.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-686.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-690.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-740h.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-751.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-783.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-x-750.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/nimonic-alloy-105.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/nimonic-alloy-80a.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/nimonic-alloy-90.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.specialmetals.com/documents/technical-bulletins/udimet-alloy-r41.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ssa-corp.com/en/300M-4340-MOD_AMS-6417-UNSK44220.php": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ssab.com/en-us/brands-and-products/armox/product-offer/armox-600t": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ssab.com/en-us/brands-and-products/commercial-steel/pressure-vessel/astm-a516/grade-70": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.ssab.com/products/brands/armox": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/en/products/brands/armox"
   },
   "https://www.ssab.com/products/brands/hardox": {
    "status": "redirected",
    "code": 307,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/en/products/brands/hardox"
   },
   "https://www.steel-grades.com/Steel-Grades/Carbon-Steel/AISI-9260.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.steelnumber.com/en/steel_composition_eu.php?name_id=662": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stellite.com/": {
    "status": "ok",
@@ -4752,37 +4877,37 @@
   "https://www.stellite.com/us/en/alloys/stellite/stellite-12-alloy.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stellite.com/us/en/alloys/stellite/stellite-3-alloy.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stellite.com/us/en/alloys/stellite/stellite-6-alloy.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stellite.com/us/en/products/stellite-6b.html": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stratasys.com/en/materials/materials-catalog/fdm-materials/antero-800na/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stratasys.com/en/materials/materials-catalog/fdm-materials/ultem-1010/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.stratasys.com/en/materials/materials-catalog/fdm-materials/ultem-9085/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.sumitomoelectric.com/": {
    "status": "redirected",
@@ -4791,24 +4916,25 @@
    "location": "https://sumitomoelectric.com/"
   },
   "https://www.sunrise-metal.com/aluminum-alloy-a383/": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.sunrise-metal.com/aluminum-alloy-alsi12/": {
-   "status": "bot-blocked",
-   "code": 403,
-   "checked_at": "2026-09-28"
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.superiortube.com/-/media/ameteksuperiortube/files/products/materials/zirconium/stc-alloy-zircaloy-2.pdf": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
+   "status": "redirected",
+   "code": 302,
+   "checked_at": "2026-12-14",
+   "location": "/sitecore/service/notfound.aspx"
   },
   "https://www.sverdrupsteel.com/material/duplex-super-duplex/alloy-1-4362-lean-duplex-uns-s32304-edx-2304/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/brands/amodel-ppa": {
    "status": "bot-blocked",
@@ -4823,73 +4949,73 @@
   "https://www.syensqo.com/en/brands/novaspire-pekk": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/brands/radel-ppsu": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/brands/udel-psu": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/composite-materials": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/amodel-ppa": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/eviva-ev-25000": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/kepstan": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/ketaspire-peek": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/radel-ppsu": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/udel-psu": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.syensqo.com/en/product/veradel-pes": {
    "status": "bot-blocked",
    "code": 406,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.tandfonline.com/doi/full/10.1080/21870764.2023.2248714": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.teijinaramid.com/en/products/twaron/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.teijinaramid.com/en/products/twaron"
   },
   "https://www.timet.com/assets/local/documents/datasheets/metastablebetaalloys/21S.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.timet.com/assets/local/documents/technicalmanuals/TiAlloys.pdf": {
    "status": "ok",
@@ -4899,12 +5025,12 @@
   "https://www.timet.com/documents/datasheets/near-alpha-alloys/timetal-6242.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.timet.com/literature/datasheets.html": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "//www.timet.com/documents/datasheets"
   },
   "https://www.tisics.co.uk/": {
@@ -4915,23 +5041,23 @@
   "https://www.toraycma.com/products/carbon-fiber/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.toraytac.com/product-explorer/": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/product-explorer"
   },
   "https://www.tosoh.com/our-products/advanced-materials/zirconia-powders": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.totalmateria.com/en-us/material/1457603": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.treibacher.com/": {
    "status": "redirected",
@@ -4952,7 +5078,7 @@
   "https://www.tse-industries.com/wp-content/uploads/Rubber-Material-Properties-EPDM.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.uddeholm.com/": {
    "status": "ok",
@@ -4962,27 +5088,27 @@
   "https://www.uddeholm.com/app/uploads/sites/241/2024/08/Orvar-Supreme.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.uddeholm.com/en/products/uddeholm-stavax-esr/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.uddeholm.com/en/products/uddeholm-sverker-21/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.upmet.com/products/cobalt/alloy-159r": {
    "status": "bot-blocked",
    "code": 403,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.upmet.com/sites/default/files/datasheets/901.pdf": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.upmet.com/sites/default/files/products/datasheet/901-datasheet.pdf"
   },
   "https://www.ussteel.com/": {
@@ -4996,11 +5122,6 @@
    "checked_at": "2026-09-28",
    "location": "https://www.vdm-metals.com/en/"
   },
-  "https://www.velo3d.com/materials": {
-   "status": "ok",
-   "code": 200,
-   "checked_at": "2026-09-28"
-  },
   "https://www.vestamid.com/": {
    "status": "redirected",
    "code": 301,
@@ -5010,7 +5131,7 @@
   "https://www.vestamid.com/en/products": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "https://www.evonik.com/en/company/businesslines/hp/polyamides/vestamid.html"
   },
   "https://www.victrex.com/": {
@@ -5022,33 +5143,33 @@
   "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450ca30.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450g.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450gl30.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.victrex.com/en/products": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.victrex.com/en/products/victrex-peek-polymers": {
    "status": "redirected",
    "code": 301,
-   "checked_at": "2026-09-28",
+   "checked_at": "2026-12-14",
    "location": "/en/products/polymers/peek-polymers"
   },
   "https://www.viton.cn/-/media/files/viton/viton-selection-guide.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.voestalpine.com/highperformancemetals/en-gl/products/bohler-w302-isobloc/": {
    "status": "ok",
@@ -5056,60 +5177,59 @@
    "checked_at": "2026-09-28"
   },
   "https://www.wacker.com/h/en-us/silicone-rubber/solid-silicone-rubber-hcr": {
-   "status": "bot-blocked-candidate",
-   "code": 404,
-   "checked_at": "2026-09-28",
-   "browser_code": 200
+   "status": "error",
+   "code": null,
+   "checked_at": "2026-12-14"
   },
   "https://www.westlakeepoxy.com/en-us": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.whs-sondermetalle.de/images/pdf/Nb-Niobium.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.whs-sondermetalle.de/images/pdf/Ta-Tantalum.pdf": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.wieland-diversified.com/hy-80-100-steels/hy-80-steel/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.xa-blt.com/en/powder/420/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.xa-blt.com/en/powder/cp-ti-grade1/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.xa-blt.com/en/powder/ti-6-5al-1mo-1v-2zr/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.xa-blt.com/en/powder/ti-6al-2mo-2nb-2zr-2sn-1-5cr/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.yumpu.com/en/document/view/31873591/inconel-alloy-706-special-metals-corporation": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.zeon.co.jp/en/business/": {
    "status": "ok",
    "code": 200,
-   "checked_at": "2026-09-28"
+   "checked_at": "2026-12-14"
   },
   "https://www.zeonchemicals.com/": {
    "status": "ok",

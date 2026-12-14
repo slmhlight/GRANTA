@@ -117,19 +117,19 @@
   ],
   "sources": [
     {
-      "label": "Owens Corning — GFRP — E-glass/Epoxy (UD 0°)",
-      "url": "https://www.owenscorning.com/composites",
-      "verified": true
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "verified": false
     },
     {
-      "label": "Owens Corning E-glass / S-2 glass fiber data",
-      "url": "https://www.owenscorning.com/en-us/composites",
-      "verified": true
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "verified": false
     },
     {
-      "label": "Hexcel HexPly epoxy prepreg datasheets",
-      "url": "https://www.hexcel.com/Products/Industries",
-      "verified": true
+      "label": "Hexcel — HexPly 프리프레그 제품군 페이지 (등급별 수치는 개별 데이터시트)",
+      "url": "https://www.hexcel.com/products/prepregs-resins/hexply-prepregs/",
+      "verified": false
     },
     {
       "label": "ASM Engineered Materials Handbook Vol.1 — Composites: GFRP",
@@ -177,7 +177,7 @@
   "price_per_cm3": 0.016,
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high",
+  "confidence_tier": "low",
   "industry_note": "GFRP (Glass Fiber Reinforced Polymer). E-glass (가장 흔함, 저렴, σf fiber 3.4 GPa) / S-2 glass (고강도, σf fiber 4.9 GPa, 30% 강성↑).",
   "price_per_kg": 8,
   "delivered_price_per_kg": 8

@@ -20,9 +20,9 @@
       ],
       "ranges": {
         "density": { "min": 1.55, "max": 1.59, "typical": 1.57, "confidence": "measured", "provenance": "Hexcel HexPly 8552 datasheet (verified 2024)" },
-        "uts": { "min": 2700, "max": 2900, "typical": 2820, "confidence": "measured", "provenance": "Hexcel IM7/8552 UD 0° tension, AITM 1-0007" },
+        "uts": { "min": 2700, "max": 2900, "typical": 2724, "confidence": "measured", "provenance": "Hexcel HexPly 8552 Product Data Sheet — IM7 UD 0° tensile strength 2724 MPa (395 ksi), 25 °C dry" },
         "modulus": { "min": 161, "max": 167, "typical": 164, "confidence": "measured", "provenance": "Hexcel HexPly 8552 datasheet, UD 0°, ASTM D3039" },
-        "yield_strength": { "min": 2700, "max": 2900, "typical": 2820, "confidence": "measured", "provenance": "Brittle CFRP — UTS = effective yield (no Lüders)" },
+        "yield_strength": { "min": 2700, "max": 2900, "typical": 2724, "confidence": "measured", "provenance": "Brittle CFRP — UTS = effective yield (no Lüders)" },
         "elongation": { "min": 1.6, "max": 1.8, "typical": 1.7, "confidence": "measured", "provenance": "ASTM D3039 strain to break" },
         "max_service_temp": { "min": 105, "max": 121, "typical": 120, "confidence": "measured", "provenance": "Hexcel 8552 wet Tg (autoclave-cured)" },
         "thermal_expansion": { "min": -0.4, "max": 0.2, "typical": -0.1, "confidence": "measured", "provenance": "UD 0° longitudinal CTE (negligible). 90° = 28 e-6/K." }

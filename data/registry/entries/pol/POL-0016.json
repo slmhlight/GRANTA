@@ -156,9 +156,9 @@
   },
   "sources": [
     {
-      "label": "Datasheet 1",
-      "url": "https://www.celanese.com/products/vectra.html",
-      "verified": true
+      "label": "Celanese — Vectra/Zenite LCP 제품 페이지",
+      "url": "https://www.celanese.com/products/lcp-vectra-zenite",
+      "verified": false
     },
     {
       "label": "Celanese — Vectra A950 LCP 데이터시트 (Material Data Center)",
@@ -226,5 +226,5 @@
   "tolerance_class": "IT15",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "medium"
 }

@@ -204,9 +204,9 @@
       "verified": false
     },
     {
-      "label": "Bohler-Uddeholm COMPAX AISI S7 datasheet (composition, compressive yield, E, CTE, Charpy)",
-      "url": "https://www.lookpolymers.com/polymer_Bohler-Uddeholm-COMPAX-AISI-S7-MOLD-QUALITY-Cold-Work-Steel.php",
-      "verified": true
+      "label": "BÖHLER K320 (S7 상당, ~1.2357) — 제조사 제품 페이지 (조성·경도; 저장 수치와 대조하지 않음)",
+      "url": "https://www.bohler-edelstahl.com/en/products/k320/",
+      "verified": false
     },
     {
       "label": "S7 (DIN 1.2357 / 50CrMoV13-1) composition + working/annealed hardness",

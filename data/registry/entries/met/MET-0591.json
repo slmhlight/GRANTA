@@ -197,9 +197,9 @@
       "verified": true
     },
     {
-      "label": "LookPolymers (MatWeb 미러) — Special Metals INCONEL Alloy MA754: 조성·ρ 8.55·실온/550°C 인장(UTS 950/σy 570 MPa)·CTE 'Data provided by manufacturer Special Metals'",
-      "url": "https://www.lookpolymers.com/polymer_Special-Metals-INCONEL-Alloy-MA-754.php",
-      "verified": true
+      "label": "MatWeb — Special Metals INCONEL Alloy MA754: 조성·실온/550°C 인장·CTE 'Data provided by manufacturer Special Metals'",
+      "url": "https://www.matweb.com/search/datasheet.aspx?matguid=54c68277da7146aca1cc80ca15f51c2c",
+      "verified": false
     }
   ],
   "points": [
@@ -277,7 +277,7 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high",
+  "confidence_tier": "medium",
   "_corrections": {
     "sources": {
       "from": [
@@ -292,9 +292,9 @@
           "verified": true
         },
         {
-          "label": "LookPolymers (MatWeb 미러) — Special Metals INCONEL Alloy MA754: 조성·ρ 8.55·실온/550°C 인장(UTS 950/σy 570 MPa)·CTE 'Data provided by manufacturer Special Metals'",
-          "url": "https://www.lookpolymers.com/polymer_Special-Metals-INCONEL-Alloy-MA-754.php",
-          "verified": true
+          "label": "MatWeb — Special Metals INCONEL Alloy MA754: 조성·실온/550°C 인장·CTE 'Data provided by manufacturer Special Metals'",
+          "url": "https://www.matweb.com/search/datasheet.aspx?matguid=54c68277da7146aca1cc80ca15f51c2c",
+          "verified": false
         }
       ]
     }

@@ -1009,7 +1009,7 @@
      "verified": true
     }
    ],
-   "industry_note": "R173 — CFRP UD 0° (Vf 60% standard) tensile values:\n  • **T300/Epoxy**: σf 1800 / E 130 — 기본급 (Boeing 737/787 boards)\n  • **T700SC/Epoxy**: σf 2400 / E 135 — sporting goods (자전거 frame, 골프 shaft)\n  • **T800/Epoxy**: σf 2900 / E 165 — 항공 wing primary (B787 wing box partial)\n  • **IM7/8552 (Hexcel HexPly)**: σf 2820 / E 164 — 항공 표준 prepreg (F-35 wing, Boeing 787 fuselage barrel)\n  • **IM9/8552**: σf 3000 / E 170 — F-22 / F-35 inlet duct\n  • **M40J/Cyanate Ester**: σf 2250 / E 230 / **Tmax 350°C** — satellite dimensional stability (zero-CTE laminate balance)\n  • **HM55 / UHM (Pitch CFRP)**: σf 1800 / E 540 — 우주 mirror substrate\nMatrix 별 Tmax: epoxy 120, BMI 175, cyanate ester 350, PEEK 250. Tg 의 80% 가 service ceiling.",
+   "industry_note": "R173 — CFRP UD 0° (Vf 60% standard) tensile values:\n  • **T300/Epoxy**: σf 1800 / E 130 — 기본급 (Boeing 737/787 boards)\n  • **T700SC/Epoxy**: σf 2400 / E 135 — sporting goods (자전거 frame, 골프 shaft)\n  • **T800/Epoxy**: σf 2900 / E 165 — 항공 wing primary (B787 wing box partial)\n  • **IM7/8552 (Hexcel HexPly)**: σf 2724 / E 164 — 항공 표준 prepreg (F-35 wing, Boeing 787 fuselage barrel)\n  • **IM9/8552**: σf 3000 / E 170 — F-22 / F-35 inlet duct\n  • **M40J/Cyanate Ester**: σf 2250 / E 230 / **Tmax 350°C** — satellite dimensional stability (zero-CTE laminate balance)\n  • **HM55 / UHM (Pitch CFRP)**: σf 1800 / E 540 — 우주 mirror substrate\nMatrix 별 Tmax: epoxy 120, BMI 175, cyanate ester 350, PEEK 250. Tg 의 80% 가 service ceiling.",
    "_namePattern_ref": "^CFRP — (?:T[378]00|IM[78]|M[34]0J|HM55|UHM)|^CFRP T[378]00\\b|^CFRP IM7\\b",
    "_reI": true,
    "stableIds": [

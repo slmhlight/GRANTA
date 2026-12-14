@@ -214,9 +214,9 @@
       "verified": false
     },
     {
-      "label": "Hascelik — 20MnCr5 (1.7147 / SAE 5120) DIN EN 10084 조성+기계적 물성",
-      "url": "https://hascelik.com/eng/20mncr5-material-1-7147-sae-aisi-5120",
-      "verified": true
+      "label": "Hasçelik — 20MnCr5 (AISI 5120 / DIN 1.7147) 제품 페이지 보존본 (표가 스크립트로 그려져 보존본에 수치 없음)",
+      "url": "https://web.archive.org/web/20250712071040/https://hascelik.com/eng/20mncr5-aisi-5120-din-1-7147-celik",
+      "verified": false
     }
   ],
   "points": [
@@ -243,8 +243,8 @@
         "org": "AMS"
       },
       {
-        "id": "EN 10084",
-        "org": "EN"
+        "id": "DIN 1.7147",
+        "org": "DIN"
       }
     ]
   },
@@ -290,7 +290,7 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium",
+  "confidence_tier": "medium-low",
   "_corrections": {
     "industry_note": {
       "from": null,
@@ -314,9 +314,9 @@
           "verified": false
         },
         {
-          "label": "Hascelik — 20MnCr5 (1.7147 / SAE 5120) DIN EN 10084 조성+기계적 물성",
-          "url": "https://hascelik.com/eng/20mncr5-material-1-7147-sae-aisi-5120",
-          "verified": true
+          "label": "Hasçelik — 20MnCr5 (AISI 5120 / DIN 1.7147) 제품 페이지 보존본 (표가 스크립트로 그려져 보존본에 수치 없음)",
+          "url": "https://web.archive.org/web/20250712071040/https://hascelik.com/eng/20mncr5-aisi-5120-din-1-7147-celik",
+          "verified": false
         }
       ]
     }

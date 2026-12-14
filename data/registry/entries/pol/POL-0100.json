@@ -162,18 +162,13 @@
     },
     {
       "label": "Datasheet 2",
-      "url": "https://www.celanese.com/products/hostaform.html",
+      "url": "https://www.celanese.com/products/hostaform-pom",
       "verified": true
     },
     {
       "label": "DuPont Delrin POM technical guide",
       "url": "https://www.delrin.com/",
       "verified": false
-    },
-    {
-      "label": "Celanese Hostaform POM copolymer",
-      "url": "https://www.celanese.com/products/hostaform-pom",
-      "verified": true
     },
     {
       "label": "MatWeb — POM Homopolymer",
@@ -243,5 +238,5 @@
   "tolerance_class": "IT15",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "medium"
 }

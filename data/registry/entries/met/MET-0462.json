@@ -197,19 +197,14 @@
       "verified": true
     },
     {
-      "label": "Datasheet 1",
-      "url": "https://energy-steel.com/product/astm-a553-a553m-7ni-8ni-9ni-steel-plates-for-pressure-vessel/",
-      "verified": true
+      "label": "ASTM A553/A553M-22 — 7·8·9% Ni 압력용기 판재 (Q+T) 규격 페이지 (수치 대조 안 함)",
+      "url": "https://store.astm.org/a0553_a0553m-22.html",
+      "verified": false
     },
     {
       "label": "Datasheet 1",
       "url": "ASME Sec VIII Div 1 Para UHA-23 / IGC Code",
       "verified": true
-    },
-    {
-      "label": "ASTM A553 / A553M — 8% & 9% Ni Cryogenic Pressure Vessel",
-      "url": "https://store.astm.org/a0553_a0553m-22.html",
-      "verified": false
     },
     {
       "label": "Nippon Steel — 9% Ni LNG tank plate reference",

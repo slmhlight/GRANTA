@@ -166,9 +166,13 @@
     "https://www.solvay.com/en/product/radel-r-5000": "https://www.syensqo.com/en/product/radel-ppsu",
     "https://www.solvay.com/en/product/ketaspire-kt-820-scf30": "https://www.syensqo.com/en/product/ketaspire-peek",
     "https://www.solvay.com/en/product/amodel-a-1145-hs": "https://www.syensqo.com/en/product/amodel-ppa",
-    "https://www.celanese.com/products/hostaform-pom-c.html": "https://www.celanese.com/products/hostaform.html",
-    "https://www.celanese.com/products/vectra.html": "https://www.celanese.com/products/vectra.html",
-    "https://www.celanese.com/products/fortron-pps": "https://www.celanese.com/products/fortron.html",
+    "https://www.celanese.com/products/hostaform-pom-c.html": "https://www.celanese.com/products/hostaform-pom",
+    "https://www.celanese.com/products/vectra.html": {
+      "url": "https://www.celanese.com/products/lcp-vectra-zenite",
+      "label": "Celanese — Vectra/Zenite LCP 제품 페이지",
+      "verified": false
+    },
+    "https://www.celanese.com/products/fortron-pps": "https://www.celanese.com/products/Fortron-PPS",
     "https://www.eos.info/en/3d-printing-materials/plastics/pa-12": "https://www.eos.info/polymer-solutions/polymer-materials/data-sheets/mds-pa-2200",
     "https://www.evonik.com/vestamid/pa12.html": "https://www.vestamid.com/en/products",
     "https://www.arkema.com/global/en/products/product-finder/range-viewer/Rilsan-PA11/": "https://www.arkema.com/global/en/products/product-finder/range-viewer/Rilsan-PA11/",
@@ -180,7 +184,7 @@
     "https://www.zeon.co.jp/en/business/enterprise/specialty/nipol.html": "https://www.zeon.co.jp/en/business/",
     "https://www.aisc.org/aisc/publications/steel-construction-manual/15th-edition-steel-construction-manual": "https://www.aisc.org/aisc/publications/steel-construction-manual/",
     "https://www.aisc.org/publications/steel-construction-manual/": "https://www.aisc.org/aisc/publications/steel-construction-manual/",
-    "https://www.leecosteel.com/a572-steel-plate/": "https://www.leecosteel.com/products/a572-50/",
+    "https://www.leecosteel.com/a572-steel-plate/": "https://www.leecosteel.com/structural/a572-steel-plate",
     "https://poongsan.co.kr/include/images/cs/%EC%A0%9C%ED%92%88%EA%B8%B0%EC%88%A0%EC%9E%90%EB%A3%8C_Copper%20Alloy%20Products_2024.pdfcopper/": "https://poongsan.co.kr/include/images/cs/%EC%A0%9C%ED%92%88%EA%B8%B0%EC%88%A0%EC%9E%90%EB%A3%8C_Copper%20Alloy%20Products_2024.pdf",
     "https://velo3d.com/material-data-sheets/": "https://www.velo3d.com/materials",
     "https://www.beuth.de/en/standard/din-en-10084/": {
@@ -228,8 +232,16 @@
     "https://www.kennametal.com/us/en/resources/materials/sialon.html": "https://www.kennametal.com/us/en/products/carbide-wear-parts.html",
     "https://www.hexcel.com/datasheet-category/prepreg/": "https://www.hexcel.com/products/prepregs-resins/hexply-prepregs/",
     "https://www.cytec.com/products-and-services/composite-materials": "https://www.syensqo.com/en/composite-materials",
-    "https://www.owenscorning.com/en/composites/products/single-end-rovings": "https://www.owenscorning.com/composites",
-    "https://www.owenscorning.com/en/composites/products/woven-roving": "https://www.owenscorning.com/composites",
+    "https://www.owenscorning.com/en/composites/products/single-end-rovings": {
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "verified": false
+    },
+    "https://www.owenscorning.com/en/composites/products/woven-roving": {
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "verified": false
+    },
     "https://www.cytec.com/products-and-services/composite-materials/cycom-resins": "https://www.syensqo.com/en/composite-materials",
     "https://www.arkema.com/en/products/product-finder/range-viewer/Kynar-PVDF-fluoropolymer-resins/": "https://hpp.arkema.com/en/product-families/kynar-fluoropolymer-family/",
     "https://lanxess.com/en/Products-and-Solutions/Products/T/Therban": "https://www.arlanxeo.com/en/brands/therban",
@@ -764,7 +776,7 @@
       "verified": false
     },
     "ANSYS Granta — Carbon steel AISI 1144 normalized/Q+T (UNS G11440, BS 212M44)": {
-      "url": "https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf",
+      "url": "https://web.archive.org/web/20250513165050/https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf",
       "label": "Modern Steels and Their Properties (Bethlehem Steel Handbook 2757) — 1144 Oil-quenched MASS EFFECT (Annealed · Normalized · 1000/1100/1200 F 뜨임)",
       "verified": true
     },
@@ -842,7 +854,73 @@
       "url": "https://www.jfe-steel.co.jp/en/products/energy/octg/material/13cr.html",
       "label": "JFE Steel — 13CR OCTG 규격 물성 (JFE-13CR-80 = API 5CT L80 13Cr 상당: YS 552–655 · TS ≥655 MPa · ≤23 HRC)",
       "verified": true
-    }
+    },
+    "https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf": "https://web.archive.org/web/20250513165050/https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf",
+    "https://www.metalpowder.sandvik/en/products/metal-powder-alloys/superalloys/osprey-713c/": "https://web.archive.org/web/20260612054113/https://www.metalpowder.sandvik/en/products/metal-powder-alloys/superalloys/osprey-713c/",
+    "https://www.lookpolymers.com/polymer_Bohler-Uddeholm-AISI-A2-Cold-Work-Tool-Steel.php": "https://web.archive.org/web/20190211135212/http://lookpolymers.com/polymer_Bohler-Uddeholm-AISI-A2-Cold-Work-Tool-Steel.php",
+    "https://www.lookpolymers.com/polymer_Kaiser-7068-T6-T6511-Rod-Bar.php": "https://web.archive.org/web/20260712030206/https://www.lookpolymers.com/polymer_Kaiser-7068-T6-T6511-Rod-Bar.php",
+    "https://www.lookpolymers.com/polymer_Bohler-Uddeholm-COMPAX-AISI-S7-MOLD-QUALITY-Cold-Work-Steel.php": {
+      "url": "https://www.bohler-edelstahl.com/en/products/k320/",
+      "label": "BÖHLER K320 (S7 상당, ~1.2357) — 제조사 제품 페이지 (조성·경도; 저장 수치와 대조하지 않음)",
+      "verified": false
+    },
+    "https://lookpolymers.com/polymer_TIMET-TIMETAL-6-2-4-2-Ti-6Al-2Sn-4Zr-2Mo-008Si-Titanium-Alloy.php": {
+      "url": "https://www.timet.com/assets/local/documents/technicalmanuals/TiAlloys.pdf",
+      "label": "TIMET — TIMETAL Titanium Alloys (6-2-4-2 상온 — YS 895 / UTS 1000 / 신율 12% / E 115 GPa, AMS 4919)",
+      "verified": true
+    },
+    "https://www.lookpolymers.com/polymer_Special-Metals-UDIMET-alloy-720-Nickel-Base-Alloy.php": {
+      "url": "https://www.matweb.com/search/datasheet.aspx?matguid=205ba4b2490a481c95908800f21b7bc8",
+      "label": "MatWeb — Special Metals UDIMET alloy 720 (조성 + 1000h rupture strength)"
+    },
+    "https://www.lookpolymers.com/polymer_Special-Metals-INCONEL-Alloy-MA-754.php": {
+      "url": "https://www.matweb.com/search/datasheet.aspx?matguid=54c68277da7146aca1cc80ca15f51c2c",
+      "label": "MatWeb — Special Metals INCONEL Alloy MA754: 조성·실온/550°C 인장·CTE 'Data provided by manufacturer Special Metals'"
+    },
+    "https://cannonmuskegon.com/wp-content/uploads/2021/01/CM247LC.pdf": {
+      "url": "https://www.tms.org/superalloys/10.7449/1984/Superalloys_1984_221_230.pdf",
+      "label": "Harris et al. (Cannon-Muskegon), \"MAR M 247 Derivations — CM 247 LC DS Alloy …\", Superalloys 1984, pp. 221–230 (주조·DS 기준 — LPBF 값과 대조하지 않음)",
+      "verified": false
+    },
+    "https://www.leecosteel.com/products/a572-50/": "https://www.leecosteel.com/structural/a572-steel-plate",
+    "https://www.honeywell.com/us/en/products/services/spectra-fiber": {
+      "url": "https://www.solstice.com/us/en/brands/spectra-polyethylene-fiber",
+      "label": "Solstice Advanced Materials (옛 Honeywell 사업 승계) — Spectra® 폴리에틸렌 섬유 브랜드 페이지 (수치 대조 안 함)",
+      "verified": false
+    },
+    "https://hascelik.com/eng/20mncr5-material-1-7147-sae-aisi-5120": {
+      "url": "https://web.archive.org/web/20250712071040/https://hascelik.com/eng/20mncr5-aisi-5120-din-1-7147-celik",
+      "label": "Hasçelik — 20MnCr5 (AISI 5120 / DIN 1.7147) 제품 페이지 보존본 (표가 스크립트로 그려져 보존본에 수치 없음)",
+      "verified": false
+    },
+    "https://www.celanese.com/products/hostaform.html": "https://www.celanese.com/products/hostaform-pom",
+    "https://www.celanese.com/products/fortron.html": "https://www.celanese.com/products/Fortron-PPS",
+    "https://energy-steel.com/product/astm-a553-a553m-7ni-8ni-9ni-steel-plates-for-pressure-vessel/": {
+      "url": "https://store.astm.org/a0553_a0553m-22.html",
+      "label": "ASTM A553/A553M-22 — 7·8·9% Ni 압력용기 판재 (Q+T) 규격 페이지 (수치 대조 안 함)",
+      "verified": false
+    },
+    "https://www.3m.com/3M/en_US/p/d/b40065023/": {
+      "url": "https://www.3m.com/3M/en_US/p/d/b49000152/",
+      "label": "3M — Boron Carbide Powders 제품 페이지 (분말 — 소결체 수치 없음)",
+      "verified": false
+    },
+    "https://www.hexcel.com/Products/Industries": {
+      "url": "https://www.hexcel.com/products/prepregs-resins/hexply-prepregs/",
+      "label": "Hexcel — HexPly 프리프레그 제품군 페이지 (등급별 수치는 개별 데이터시트)",
+      "verified": false
+    },
+    "https://www.owenscorning.com/composites": {
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "verified": false
+    },
+    "https://www.owenscorning.com/en-us/composites": {
+      "url": "https://web.archive.org/web/20241106183917/https://www.owenscorning.com/en-us/composites",
+      "label": "Owens Corning — 복합재 사업 페이지 보존본 2024 (수치 없음)",
+      "verified": false
+    },
+    "https://www.jisc.go.jp/eng/index.html": "https://web.archive.org/web/20261017100006/https://www.jisc.go.jp/eng/index.html"
   },
   "downgrade_to_unverified": [
     "https://www.matweb.com/search/QuickText.aspx",
@@ -855,5 +933,6 @@
   "_url_health_2026_09_22": "URL 헬스 재점검(AUD-3 후속) — verify:urls Dead 82 를 브라우저 UA 로 재확인(81 실제 404, aisc.org 는 403 안티봇 → allowlist) 후 현행 페이지로 교체. 단종·이관 브랜드는 승계처로(Hastelloy B-2 → B-3 · Rynite → Celanese · Therban → ARLANXEO · NovaSpire → Syensqo · Airware → Constellium · 654 SMO → Outokumpu Ultra 계열 · 순 Nb → ATI Nb-1Zr TDS · A-286 → Carpenter · Waspaloy → Haynes).",
   "_note_aud_f11": "AUD F11 잔여 (2026-09-22): 추적보고서 54 dead(2회 404) 교체 — 값이 객체({url,label,verified?})면 라벨도 교체(문서 자체가 바뀐 경우). ASTM store 는 최신 판본 페이지로.",
   "_url_health_2026_09_28": "GitHub 주간 URL 점검(이슈 #1) 조치 — 59 URL. 로컬·CI 양쪽에서 DNS 부재(aksteel.com 16 · magnesium-elektron · mcc-tef · bohler.uddeholm · lasallesteel · cspresins · mc-21 · refractories.saint-gobain), 인증서 이름 불일치(styrolution · alleghenytechnologies · bucorp · spsfasteners · timetal), TLS 깨짐(kssa · reichhold), 연결 리셋(product.posco — 브라우저도), 사이트 첫 화면으로 튕기는 soft-404(solvay→분사 공지 · dsm → 홈 · alcoa · ceramtec · worldautosteel · eastman · nikon), 진짜 404(avivametals). 42 URL 은 웹 아카이브에 한 번도 기록되지 않았다 — 실재했는지부터 확인할 수 없는 주소다. 후속 문서의 수치를 대조한 것만 verified 유지(CLF 17-4·15-5 PH Table 3 규격 최소값 = 저장 강도 일치), 원문 보존본(14자리 웨이백)은 같은 문서라 유지, 나머지는 verified=false — 후속 문서로 가는 길이지 증거가 아니다.",
-  "_a3_stainless_2026_09_29": "A3 스테인리스 — URL 자리에 설명문이 들어간 'ANSYS Granta' 가짜 출처(301·302·303·305·309·317·436·446·440A·440B)와 \"Carpenter Custom 465 datasheet\"·\"ASTM A 240 / … S32760\" 설명문을 실제 문서로 바꿨다. Carpenter alloy-finder 가 없는 15-5 PH·Nitronic 50/60 을 Custom 630 페이지로 돌리던 매핑을 실제 문서(Carpenter 15Cr-5Ni·Electralloy)로, \"준비 중\" 빈 PDF(E001) 를 Nippon Steel P008en 으로 바꿨다. 값을 대조한 CLF 불리틴은 verified 로 올리고, 강종 수치가 없는 Outokumpu 개요 페이지는 내렸다."
+  "_a3_stainless_2026_09_29": "A3 스테인리스 — URL 자리에 설명문이 들어간 'ANSYS Granta' 가짜 출처(301·302·303·305·309·317·436·446·440A·440B)와 \"Carpenter Custom 465 datasheet\"·\"ASTM A 240 / … S32760\" 설명문을 실제 문서로 바꿨다. Carpenter alloy-finder 가 없는 15-5 PH·Nitronic 50/60 을 Custom 630 페이지로 돌리던 매핑을 실제 문서(Carpenter 15Cr-5Ni·Electralloy)로, \"준비 중\" 빈 PDF(E001) 를 Nippon Steel P008en 으로 바꿨다. 값을 대조한 CLF 불리틴은 verified 로 올리고, 강종 수치가 없는 Outokumpu 개요 페이지는 내렸다.",
+  "_url_health_2026_12_14": "URL 점검(이슈 #3) 조치 — 데이터시트 Dead 21. 같은 문서의 14자리 웹 아카이브 보존본이 있으면 그것으로(Akron 1144·Sandvik 713C·lookpolymers A2·7068 — verified 유지). lookpolymers 사이트 전체 503: 보존본 없는 U720·MA754 는 같은 데이터의 MatWeb 원본(자동 강등), S7 은 제조사 제품 페이지(verified=false), 6242 는 TIMET 기술 자료(상온 895/1000/12%/115 GPa — 옛 미러와 같은 수치라 verified 유지). Hascelik 옛 주소는 웹 아카이브에 한 번도 없던 주소 — 실제 페이지(20mncr5-aisi-5120-din-1-7147-celik) 보존본으로, 수치가 없어 verified=false. 3M b40065023 은 탄화붕소가 아니라 Scotch-Brite 연마 디스크였다 → 3M Boron Carbide Powders(verified=false). Cannon-Muskegon CM247LC PDF 는 브라우저도 403·보존본 없음 → 개발사 논문(Superalloys 1984). Hexcel·Owens Corning 산업 개요 페이지는 수치가 없어 verified=false. 옛 매핑이 죽은 주소로 보내던 값(Leeco·Celanese·Owens Corning·Akron)도 같이 바꿨다. JISC 사이트 전체 502 — 같은 페이지의 2026-10-17 보존본으로."
 }

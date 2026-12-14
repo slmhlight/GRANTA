@@ -2,6 +2,18 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-14 — URL 점검(이슈 #3) 조치: 데이터시트 Dead 21 → 0 · 가이드 Dead 1 → 0
+
+`verify:urls` 로컬 실행에서 데이터시트 Dead 21(기준 5 초과)·가이드 Dead 1. 브라우저 UA·웹 아카이브로 하나씩 재확인해 `data/r208-url-replacements.json` 에 등록했다(`_url_health_2026_12_14`).
+
+- **같은 문서 보존본(verified 유지)**: Akron 1144 핸드북 PDF · Sandvik Osprey 713C · lookpolymers A2·7068 · JISC 영문 첫 화면(사이트 전체 502).
+- **lookpolymers 사이트 전체 503**: 보존본이 없는 UDIMET 720·MA754 는 같은 데이터의 MatWeb 원본(자동 강등), S7 은 BÖHLER K320 제품 페이지(verified=false), Ti-6242 는 TIMET 기술 자료 — 상온 895/1000 MPa·12%·115 GPa·AMS 4919 가 옛 미러 라벨과 같아 verified 유지.
+- **잘못된 출처**: 탄화붕소(B₄C)의 3M 링크(b40065023)는 Scotch-Brite 연마 디스크 제품이었다 → 3M Boron Carbide Powders(분말 페이지라 verified=false). Hascelik 20MnCr5 주소는 웹 아카이브에 한 번도 없던 주소 → 실제 제품 페이지 보존본(수치가 스크립트로 그려져 보존본에 없음, verified=false).
+- **사라진 문서**: Cannon-Muskegon CM247LC PDF(브라우저도 403, 보존본 없음) → 개발사 논문 Superalloys 1984 pp.221–230 · Energy Steel A553 → ASTM A553 규격 페이지 · Honeywell Spectra → 사업 승계사 Solstice 브랜드 페이지 · Hexcel·Owens Corning 산업 개요 페이지 → HexPly 제품군 페이지·OC 2024 보존본(수치가 없어 모두 verified=false) · Leeco A572 · Celanese Hostaform/Vectra/Fortron 은 현행 주소로.
+- **옛 매핑 연쇄 6건**: 옛 주소를 지금 죽은 주소로 보내던 값(Leeco `/a572-steel-plate/` → 죽은 `/products/a572-50/` 등)도 새 주소로 바꿨다. 같은 주소로 모인 출처는 한 줄로 합쳐져 POL-0100 신뢰 등급이 high → medium.
+- **값 교정**: CFRP IM7/8552 UD 0° 인장강도 2820 → **2724 MPa** — Hexcel HexPly 8552 Product Data Sheet 25 °C dry 값(밀도 1.57·탄성 164 GPa 는 일치).
+- **점검기**: `www.3m.com` 을 안티봇 목록에 추가(curl·Node 만 403, 페이지 본문은 열림). 가이드 8장 EOS 링크 → `eos.info/metal-solutions/metal-materials`.
+
 ## 2026-12-08 — LPBF curated 원천을 NSLMDB 최신판(v2.965)과 동기화 · 가공재 값을 LPBF 에 덮던 보정 4건 해제
 
 `data/material_db.json` 은 NSLMDB(MDS_VIEWER) 의 옛 사본이었다(합금 46 / 행 439 → 최신 54 / 642). 54 합금을 병합하고 상태별로 하나씩 대조했다.

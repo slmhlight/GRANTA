@@ -188,9 +188,9 @@
       "verified": true
     },
     {
-      "label": "Cannon-Muskegon — CM247LC datasheet",
-      "url": "https://cannonmuskegon.com/wp-content/uploads/2021/01/CM247LC.pdf",
-      "verified": true
+      "label": "Harris et al. (Cannon-Muskegon), \"MAR M 247 Derivations — CM 247 LC DS Alloy …\", Superalloys 1984, pp. 221–230 (주조·DS 기준 — LPBF 값과 대조하지 않음)",
+      "url": "https://www.tms.org/superalloys/10.7449/1984/Superalloys_1984_221_230.pdf",
+      "verified": false
     },
     {
       "label": "NASA TM — CM247LC LPBF processing",
@@ -282,5 +282,5 @@
   "svhc_concerns": [
     "Co 10% — REACH SVHC 후보 (소비자 접촉 제품 제한)"
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "medium"
 }
