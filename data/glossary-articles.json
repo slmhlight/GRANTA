@@ -1669,6 +1669,10 @@
      "body": "용도에 맞춰 계열을 고른다. 일반 내식·성형·위생에는 오스테나이트계 AISI 304를, 염화물·해양·화학 환경에는 몰리브데넘을 넣은 AISI 316이나 더 강한 듀플렉스를 쓴다. 강도가 필요하면 마르텐사이트계나 석출경화계를, 비용·자성이 중요하면 페라이트계를 택한다. 적층제조에서는 AISI 316L 과 17-4 PH 가 대표적으로 쓰인다."
     },
     {
+     "heading": "석출경화(PH)계의 두 갈래",
+     "body": "마르텐사이트 PH(17-4 PH·15-5 PH·PH13-8 Mo·Custom 465)는 Solution treatment 뒤 식히면 이미 마르텐사이트가 되어 Aging만으로 굳는다. 석출상은 강종마다 달라 17-4·15-5 는 구리, PH13-8 Mo 는 NiAl, Custom 465 는 Ni₃Ti 이다. 세미오스테나이트 PH(17-7 PH·15-7 PH)는 Solution treatment 상태에서 오스테나이트로 남아 얇은 판을 부드럽게 성형할 수 있고, 성형 뒤 조건화 열처리 — TH1050 은 약 760 °C 가열 후 냉각, RH950 은 약 955 °C 가열 후 −73 °C 로 냉각 — 로 마르텐사이트로 바꾼 다음 Aging(566 °C·510 °C)한다. 강도와 가공성의 상충을 시간 순서로 갈라 놓은 설계라 항공 벨로우즈·다이어프램·판스프링에 쓰인다."
+    },
+    {
      "heading": "주의점",
      "body": "① 오스테나이트계는 500–800 °C 에서 입계에 크로뮴 탄화물이 석출하는 Sensitization(예민화)으로 입계부식에 취약해지므로 저탄소(L) 등급이나 안정화강(AISI 321·[[stabilized-austenitic|347]])을 쓴다.\n② 오스테나이트계는 염화물 환경의 응력부식균열에 민감하다(듀플렉스·페라이트계가 유리).\n③ 서로 다른 금속과 접촉 시 갈바닉 부식, 탄소강 오염에 의한 '녹 유발(rusting)'에 주의한다."
     }
@@ -1700,7 +1704,8 @@
     "ASM Handbook Vol.13 (Corrosion)",
     "ASTM A240 / A276",
     "ASTM A276 / A473 (bar) · A564 (석출경화강)",
-    "Outokumpu Stainless Steel Handbook — 계열별 조직·자성·강화"
+    "Outokumpu Stainless Steel Handbook — 계열별 조직·자성·강화",
+    "AK Steel (Armco) — 17-7 PH Stainless Steel Product Data Bulletin"
    ]
   },
   "duplex-stainless-steel": {
@@ -2578,6 +2583,10 @@
      "figure": "dislocation-precipitate"
     },
     {
+     "heading": "만드는 법 — 기계적 합금화에서 LPBF 까지",
+     "body": "산화물 입자는 녹인 금속에 넣으면 뭉치고 떠올라 고르게 퍼지지 않으므로, 녹이지 않고 섞어야 한다. MA754 같은 ODS 초합금은 금속 분말과 Y₂O₃ 를 고에너지 볼밀에서 오래 갈아 산화물을 기지 속에 박아 넣는 기계적 합금화(Benjamin, 1970)로 만든 뒤 압출·열간가공으로 굳힌다 — 1970~80년대 항공 엔진의 베인·연소기에 쓰였다. NASA 의 GRX-810 은 분말 표면에 나노 산화물을 입힌 뒤 LPBF 로 녹여 굳혀 산화물을 분산시켜, 이 까다로운 제조를 크게 단순화했다(Smith et al., 2023)."
+    },
+    {
      "heading": "주의점",
      "body": "① 입자를 미세·균일하게 분산시키기 어려워 분말야금 등 제조가 복잡하고 비싸다.\n② 분산이 고르지 못하면 응력집중원이 되어 오히려 성질이 나빠진다."
     }
@@ -2585,7 +2594,9 @@
    "refs": [
     "ASM Handbook Vol.7 (Powder Metallurgy)",
     "Dieter, Mechanical Metallurgy",
-    "R. C. Reed, The Superalloys"
+    "R. C. Reed, The Superalloys",
+    "J. S. Benjamin, \"Dispersion strengthened superalloys by mechanical alloying\", Metallurgical Transactions 1 (1970) 2943–2951",
+    "T. M. Smith et al., \"A 3D printable alloy designed for extreme environments\", Nature 617 (2023) 513–518"
    ]
   },
   "cold-work": {
@@ -4724,6 +4735,10 @@
      "body": "① 비강도는 우수하지만 탄성계수는 69 GPa(강의 1/3) — 무게당 강성은 강과 비슷해, 강성 설계는 단면 키우기로 푼다.\n② 피로한도가 없다 — 반복하중은 유한수명 설계.\n③ 열전도·전기전도 우수, 저온에서 인성 유지(FCC — 극저온 탱크).\n④ 용접하면 열처리형 합금의 HAZ 가 연화된다(6xxx σy -60%) — 용접 구조는 5xxx 를 쓰거나 as-welded 값으로 설계.\n⑤ 강·구리와 접촉하면 갈바닉 부식의 양극이 된다."
     },
     {
+     "heading": "Al-Li 와 Alclad — 무게와 부식을 다루는 두 방법",
+     "body": "리튬은 알루미늄에 넣으면 1% 당 약 3% 가벼워지면서 탄성계수는 오르는 거의 유일한 원소다. 1980년대 2세대 Al-Li(8090·AA 2090)는 이방성과 파괴인성 부족으로 쓰임이 제한됐고, 2000년대 3세대(2099·2196·2198·AA 2050)가 조성을 다듬어 이를 고쳤다 — AA 2050 은 AA 2024 대비 6% 가볍고 파괴인성은 25% 높아 A380 아래 날개 외피에 쓰였다. 우주왕복선 초경량 외부탱크는 AA 2219 대신 AA 2195 를 써서 탱크 무게를 4톤 덜었다. Alclad 는 부식을 다루는 방법으로, 구리 탓에 부식에 약한 AA 2024 판재 겉에 순알루미늄을 얇게 입혀 표면층이 먼저 희생 부식하게 한다 — 여객기 동체 외피의 표준 관행이다."
+    },
+    {
      "heading": "주의점",
      "body": "① 2xxx·7xxx 는 내식이 약해 clad(순Al 피복)나 도장으로 보호하고, 7xxx-T6 는 SCC 때문에 T73 계열로 낮춰 쓰는 관행이 있다.\n② 사용온도 상한이 낮다 — 150~200 °C 부터 과시효로 강도가 흘러내린다.\n③ 압출·압연재는 방향별 성질 차이(이방성)를 확인한다."
     }
@@ -4749,7 +4764,8 @@
    "refs": [
     "ASM Handbook Vol.2 (Nonferrous)",
     "Aluminum Association Teal Sheets",
-    "MMPDS"
+    "MMPDS",
+    "E. A. Starke & J. T. Staley, \"Application of modern aluminum alloys to aircraft\", Progress in Aerospace Sciences 32 (1996) 131–172"
    ]
   },
   "copper-alloy": {
@@ -5075,6 +5091,10 @@
      "body": "Co 기지는 적층결함 에너지가 낮아 가공경화가 극심하고(깎기 어려운 이유이자 강해지는 이유), HCP↔FCC 변태가 마찰 표면에서 일어나며 눌어붙음(galling)에 강하다 — 금속끼리 비비는 자리(밸브·베어링 면)에서 Stellite 가 왕좌를 지키는 근본 원리다. 여기에 Cr 이 내식·내산화를, W·Mo 가 고온 강도를 얹는다."
     },
     {
+     "heading": "하드페이싱 — 닳는 면에만 입히는 코발트",
+     "body": "Stellite 는 부품 전체를 코발트 합금으로 만들기보다 용접봉·분말로 닳는 면에만 덧씌우는 하드페이싱으로 가장 많이 쓰인다. 열처리가 아니라 조성 자체 — 코발트 기지에 박힌 크롬·텅스텐 탄화물 — 로 굳은 합금이라 덧살 용접한 상태 그대로 고온에서도 경도가 유지된다. 엔진 배기밸브 시트, 대형 밸브 트림, 보일러 튜브·펌프 임펠러의 마모면이 대표적이고, 2차 대전 항공엔진 배기밸브 시트에 대량 채택되며 이 쓰임이 굳어졌다."
+    },
+    {
      "heading": "주의점",
      "body": "① 가공은 초합금급 난삭 — 전용 지침(CBN·경화층 아래 절입)을 따른다.\n② Co 가격·수급 변동이 크다(전략 광물) — Ni 계 대체 검토가 잦다.\n③ 의료용은 Ni 용출 알레르기 이슈로 low-Ni 규격 관리.\n④ Stellite hardfacing 은 모재 희석률 관리가 품질의 절반이다."
     }
@@ -5100,7 +5120,8 @@
    "refs": [
     "ASM Handbook Vol.2 (Nonferrous)",
     "ASTM F75/F1537",
-    "Kennametal Stellite 기술자료"
+    "Kennametal Stellite 기술자료",
+    "Kennametal Stellite — Stellite 6 alloy datasheet"
    ]
   },
   "magnesium-alloy": {
@@ -5193,6 +5214,10 @@
      "body": "결정립 미세화는 강도와 인성을 '동시에' 올리는 유일한 강화 기구다(Hall-Petch). 그래서 TMCP 강은 합금을 아끼고도 강해진다 — 탄소당량(CE)이 낮아 예열 없이 용접되는 고강도강이 가능해진 것. 조선용 EH36/EH40 후판, API X70·X80 라인파이프가 대표 산물이다. 1980년대 일본 제철소들이 상용화해 조선 산업의 표준이 됐다."
     },
     {
+     "heading": "HSLA — 미세합금과 짝을 이루는 강",
+     "body": "고장력 저합금강(HSLA)은 탄소를 늘리지 않고 니오븀·바나듐을 0.05% 안팎만 넣어 강도를 올린 구조강이다. 미세한 탄질화물이 결정립 성장을 막아 결정립을 잘게 하므로(Hall-Petch) 강도가 오르고, 탄소를 안 늘렸으니 용접성은 탄소강과 비슷하게 남는다. ASTM A572 Grade 50 은 이 방법으로 항복 345 MPa 를 보증해 A36(250 MPa)보다 38% 높였다. TMCP 는 같은 미세합금강을 압연 온도와 냉각으로 더 잘게 다듬어, 송유관용 X70 처럼 강도와 −40 °C 인성을 함께 얻는다."
+    },
+    {
      "heading": "주의점",
      "body": "TMCP 강의 성질은 '공정이 만든 것'이라 열을 다시 가하면 사라진다 — 고입열 용접·열간 굽힘·화염 교정 남용은 미세조직을 풀어 강도·인성을 잃게 하며, 압연으로 만든 성질이라 재열처리로도 복구되지 않는다. 열간 성형이 필요하면 Normalizing 형(N-강)을 쓰거나 성형 후 성질을 재검증해야 한다."
     }
@@ -5210,7 +5235,8 @@
    "refs": [
     "ASM Handbook Vol.1 (Properties and Selection: Irons, Steels)",
     "JFE Technical Report — TMCP Steel Plates",
-    "ISO 630 / EN 10225 (구조용 강판 규격)"
+    "ISO 630 / EN 10225 (구조용 강판 규격)",
+    "ASTM A572/A572M — High-Strength Low-Alloy Columbium-Vanadium Structural Steel"
    ]
   },
   "galling": {
@@ -9277,6 +9303,363 @@
      "label": "AA 7075 — T6 (가공재)",
      "id": "R_0439_1"
     }
+   ]
+  },
+  "gamma-prime": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "gamma-prime-precipitates",
+     "body": "니켈기 초합금의 기지는 니켈에 크롬·코발트·몰리브데넘 등이 녹아든 면심입방(FCC) 고용체 γ 다. 여기에 알루미늄·티타늄을 넣고 Aging하면 Ni₃(Al,Ti) 조성의 γ′(감마 프라임)가 석출한다. γ′ 는 니켈 원자가 면 중심, 알루미늄·티타늄이 꼭짓점을 차지하는 규칙 구조(L1₂)이고 격자상수가 기지와 거의 같아, 경계가 어긋나지 않는 정합 상태로 수십~수백 nm 크기의 입자가 고르게 퍼진다. 니오븀을 많이 넣으면 Ni₃Nb 조성의 γ″(감마 더블프라임)가 원판 모양으로 석출하는데, Inconel 718 이 이 상으로 강해진다."
+    },
+    {
+     "heading": "왜 고온에서 강한가",
+     "body": "전위가 규칙 구조인 γ′ 를 자르고 지나가면 원자 배열이 어긋난 면(역위상 경계)이 생기므로, 전위는 둘씩 짝을 지어야만 통과할 수 있다. 이 저항이 강도의 바탕이다. 게다가 γ′ 는 온도가 올라가도 강도가 바로 떨어지지 않고 일정 온도까지는 오히려 오르는 드문 성질을 가져, 대부분의 석출물이 녹거나 굵어지는 온도에서도 하중을 받친다. 그래서 1941년 Nimonic 80 이 처음 γ′ 로 굳힌 단조 초합금이 된 뒤로, 터빈 블레이드·디스크의 강도는 거의 γ′ 의 양과 안정성으로 정해져 왔다."
+    },
+    {
+     "heading": "γ′ 를 늘리면 생기는 상충",
+     "body": "γ′ 의 부피 분율을 올릴수록 고온 강도와 크리프 저항은 오르지만, 단조할 수 있는 온도 구간이 좁아지고 용접할 때 균열이 잘 생긴다. 이 때문에 단조 디스크는 γ′ 를 적당히 두고, 가장 뜨거운 블레이드는 단조를 포기하고 γ′ 를 극대화한 주조 합금(IN738·CM247LC)과 단결정 합금으로 갈라졌다. Waspaloy 처럼 γ′ 가 빨리 석출하는 합금은 용접 열을 받는 동안 석출 수축이 겹쳐 균열이 생기는데(strain-age cracking), Inconel 718 은 니오븀 약 5% 로 석출이 느린 γ″ 를 써서 이 문제를 넘었다."
+    },
+    {
+     "heading": "γ″ 와 사용 온도의 한계",
+     "body": "γ″ 는 석출이 느려 용접·대형 단조에 유리하지만, 약 650~700 °C 를 넘어 오래 쓰면 굵어지면서 안정상인 δ(Ni₃Nb, 사방정)로 바뀌어 강도를 잃는다. 그래서 718 의 표준 열처리는 Solution treatment 뒤 두 단계 Aging(980 °C/1h + 720 °C/8h + 620 °C/8h)으로 γ″ 를 미세하게 뽑아내는 것이다. 718Plus 는 알루미늄·티타늄·코발트를 더해 더 안정한 γ′ 를 함께 석출시켜 사용 온도를 약 704 °C 까지 올렸다."
+    },
+    {
+     "heading": "주의점 — 열처리 상태와 LPBF",
+     "body": "γ′·γ″ 강화 합금의 강도는 석출물의 크기·분율로 정해지므로, 같은 합금이라도 Aging 조건에 따라 값이 크게 달라진다. LPBF as-built 상태는 급랭으로 석출이 거의 없어 강도가 낮고, 718 에서는 수지상 사이에 니오븀이 편석해 Laves 상이 생길 수 있어 Solution treatment(또는 HIP) 뒤 Aging한 값으로 단조재와 비교해야 한다. γ′ 분율이 높은 주조 조성(IN738·CM247LC)은 LPBF 에서 균열 감수성이 높아, 공정 조건과 HIP 여부를 먼저 확인한다. 장시간 고온 사용에서는 γ′ 가 서서히 굵어져(조대화) 크리프 강도가 떨어진다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Inconel 718 LPBF — Heat-Treated (γ″)",
+     "id": "C_0030"
+    },
+    {
+     "label": "Haynes 282 LPBF — Heat-Treated (γ′)",
+     "id": "C_0045"
+    },
+    {
+     "label": "CM247LC LPBF — HIP (고 γ′ 주조 조성)",
+     "id": "C_0120"
+    }
+   ],
+   "refs": [
+    "R. C. Reed, The Superalloys: Fundamentals and Applications, Cambridge University Press, 2006",
+    "M. J. Donachie & S. J. Donachie, Superalloys: A Technical Guide, 2nd ed., ASM International, 2002",
+    "H. L. Eiselstein, US Patent 3,046,108 \"Age-hardenable nickel alloy\" (1962)",
+    "C. T. Sims, N. S. Stoloff, W. C. Hagel (eds.), Superalloys II, Wiley, 1987"
+   ]
+  },
+  "directional-solidification": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "ds-sx-blades",
+     "body": "보통 주물은 주형 벽 여기저기서 결정이 동시에 생겨 사방으로 자라므로, 크기가 비슷한 결정립(등축정)이 모여 굳는다. 방향성응고(DS)는 주물 바닥만 강하게 식혀 열이 한 방향으로만 빠지게 해, 결정이 위쪽으로 길게 자란 주상정을 만든다. 여기서 결정 하나만 골라 키우면 블레이드 전체가 결정립계 없는 단결정(SX)이 된다. 1960년대 Pratt & Whitney 의 VerSnyder 등이 개발했고, 1970~80년대 군용 엔진에서 검증된 뒤 민항 엔진의 1단 터빈 블레이드 표준이 됐다."
+    },
+    {
+     "heading": "원리 — 주형을 천천히 빼낸다",
+     "body": "세라믹 주형을 가열로 안에서 쇳물로 채운 뒤, 바닥의 수랭 냉각판과 함께 가열로 밖으로 천천히 끌어내린다(Bridgman 법). 그러면 고체-액체 경계가 아래에서 위로 한 방향으로 움직이고, 온도구배(G)가 크고 성장 속도(R)가 작을수록 새 결정이 앞에서 생기지 않아 주상정이 끊기지 않는다. 단결정은 주형 아래에 나선형 통로(결정 선택기)를 두어, 여러 결정 가운데 성장 방향이 <001> 에 가장 가까운 하나만 통과시켜 블레이드 몸체로 올려 보낸다."
+    },
+    {
+     "heading": "왜 크리프에 유리한가",
+     "body": "고온에서 크리프 균열은 주로 하중에 수직한 결정립계에서 시작한다. 결정립끼리 경계를 따라 미끄러지고, 경계에 작은 빈 구멍인 공동(cavity)이 생겨 이어진다. DS 는 결정립계를 원심력 방향과 나란히 세워 이런 경계를 없애고, SX 는 결정립계 자체를 없앤다. 결정립계를 강화하려고 넣던 탄소·붕소·지르코늄을 빼도 되므로 합금의 국부 용융 온도가 올라가고, 그만큼 높은 온도에서 Solution treatment해 γ′ 를 더 많이 고르게 녹였다 석출시킬 수 있다. 또 <001> 방향은 탄성계수가 낮아 가열·냉각 반복에서 생기는 열응력이 작아져 열피로에도 유리하다."
+    },
+    {
+     "heading": "세대 — 레늄으로 온도를 올리다",
+     "body": "단결정 합금은 레늄을 넣어 기지의 원소 확산을 늦추는 방향으로 세대를 나눈다. 2세대 CMSX-4 는 레늄 약 3%, 3세대 CMSX-10 은 약 6% 를 넣고 텅스텐·탄탈럼·몰리브데넘을 높여 크리프 저항을 한 세대씩 올렸다. 대신 크롬을 약 2% 까지 낮춰야 해서 내산화는 표면 코팅(본드코트·열차폐 코팅)에 맡긴다. 레늄이 비싸고 주조가 어려워, 가장 뜨거운 자리에만 쓴다."
+    },
+    {
+     "heading": "주의점 — LPBF 로 대신할 수 있나",
+     "body": "LPBF 로 같은 조성(CM247LC·IN738)을 찍으면 빌드 방향으로 자란 주상정이 생겨 DS 와 비슷한 방향성을 띠지만, 결정립계가 많은 다결정이고 결정 방위도 블레이드 축에 맞춰져 있지 않다. 그래서 단결정 블레이드를 LPBF 부품으로 바로 대신할 수는 없고, 비교할 때는 하중 방향과 빌드 방향의 관계, HIP·열처리 상태를 함께 본다. 주조 쪽에서도 방위가 다른 결정립이 따로 자라난 떠돌이 결정(stray grain), 프레클 같은 결함과 열처리 중 재결정이 단결정의 이점을 지운다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "CMSX-10 — 단결정 + Aging",
+     "id": "R_0303_1"
+    },
+    {
+     "label": "Inconel 738 LPBF — HIP (다결정)",
+     "id": "C_0119"
+    },
+    {
+     "label": "CM247LC LPBF — HIP (다결정)",
+     "id": "C_0120"
+    }
+   ],
+   "refs": [
+    "F. L. VerSnyder & M. E. Shank, \"The development of columnar grain and single crystal high temperature materials through directional solidification\", Materials Science and Engineering 6 (1970) 213–247",
+    "M. Gell, D. N. Duhl, A. F. Giamei, \"The development of single crystal superalloy turbine blades\", Superalloys 1980, TMS",
+    "G. L. Erickson, \"The development and application of CMSX-10\", Superalloys 1996, TMS",
+    "R. C. Reed, The Superalloys: Fundamentals and Applications, Cambridge University Press, 2006"
+   ]
+  },
+  "weathering-steel": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "weathering-rust-layer",
+     "body": "보통 강의 녹은 부피가 늘며 들뜨고 갈라져 떨어지므로, 새 금속이 계속 드러나 부식이 안쪽으로 이어진다. 내후성강은 구리·크롬·니켈·인을 소량 넣은 저합금강으로, 같은 대기에서 녹이 치밀하고 단단하게 붙어 그 자체가 보호막이 된다. 1933년 US Steel 이 철도 화차용 Cor-Ten 으로 내놓았고, 1960년대 건축가들이 녹빛 외장을 받아들이면서 교량·건축·조형물로 퍼졌다."
+    },
+    {
+     "heading": "기구 — 녹이 녹을 막는다",
+     "body": "처음 몇 년은 보통 강처럼 녹슬지만, 젖음과 건조가 되풀이되는 동안 합금원소가 녹층 안쪽에 모여 미세하고 치밀한 산화물 층을 만든다. 이 층이 산소와 물이 금속까지 닿는 길을 막아, 시간이 지날수록 부식 속도가 줄어든다. 그래서 내후성은 \"녹슬지 않는다\"가 아니라 \"녹이 일정 두께에서 멈춘다\"에 가깝다. ASTM G101 은 구리·니켈·크롬·규소·인 함량으로 내후성 지수를 계산해 강종을 비교하는 방법을 정해 두었다."
+    },
+    {
+     "heading": "쓸 수 있는 곳과 없는 곳",
+     "body": "보호 녹층은 마를 틈이 있어야 생긴다. 늘 젖어 있는 곳, 물이 고이는 틈과 겹침부, 바닷바람이나 제설 염화물이 쌓이는 곳, 터널처럼 비에 씻기지 않고 염분만 쌓이는 곳에서는 녹층이 보호막이 되지 못하고 보통 강처럼 계속 부식한다. 미국 연방도로청(FHWA)의 기술 권고 T 5140.22 는 이런 환경을 무도장 내후성강을 피해야 할 조건으로 정리했다. 초기 몇 년 동안 녹물이 흘러 아래 콘크리트·석재를 물들이는 것도 설계에서 막아야 할 점이다."
+    },
+    {
+     "heading": "규격과 대표 강종",
+     "body": "미국은 ASTM A588(항복 345 MPa 급 구조강)과 A242, 교량용 ASTM A709 Grade 50W 를, 한국·일본은 KS D 3542·JIS G 3125 의 SPA-H 를 쓴다. 강도는 같은 급의 HSLA 구조강과 비슷하고, 차이는 대기 내식이다. 용접할 때는 용접부도 같은 녹층을 만들도록 내후성 용가재를 쓴다."
+    },
+    {
+     "heading": "주의점 — 다른 소재로 바꿀 때",
+     "body": "내후성강은 대기 노출 구조물을 위한 재료라, 기계 부품을 바꿀 때 기준이 되는 일은 드물다. 같은 자리에서 도장 없이 더 높은 내식이 필요하면 스테인리스(예: 304L·316L)로 넘어가지만, 탄소강·내후성강과 닿는 곳에서는 갈바닉 부식과 틈부식을 따로 따져야 한다. 염화물 환경이라 내후성강을 쓸 수 없는 경우가 바로 스테인리스·도장 강으로 바꾸는 이유가 된다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "ASTM A588 Grade A",
+     "id": "R_0432_0"
+    },
+    {
+     "label": "SPA-H (KS D 3542 / JIS G 3125)",
+     "id": "R_0414_0"
+    }
+   ],
+   "refs": [
+    "ASTM A588/A588M — High-Strength Low-Alloy Structural Steel, up to 50 ksi [345 MPa] Minimum Yield Point, with Atmospheric Corrosion Resistance",
+    "ASTM G101 — Standard Guide for Estimating the Atmospheric Corrosion Resistance of Low-Alloy Steels",
+    "FHWA Technical Advisory T 5140.22 — Uncoated Weathering Steel in Structures (1989)",
+    "KS D 3542 / JIS G 3125 — 고내후성 압연 강재 (SPA-H)"
+   ]
+  },
+  "heat-resistant-steel": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "heat-resistant-steel-ladder",
+     "body": "발전 보일러의 과열기 튜브와 주증기관, 정유 수소화 반응기는 수백 °C 에서 증기압·수소를 수십 년 견뎌야 한다. 탄소강은 이 온도에서 크리프로 서서히 늘어나므로, 크롬·몰리브데넘을 넣어 안정한 탄화물과 고용강화로 크리프 강도를 높인 Cr-Mo 강이 쓰인다. 전간기에 보일러·발전 산업이 채택해 ASME 보일러 코드에 오른 뒤, 증기 온도가 오를 때마다 다음 세대가 나왔다."
+    },
+    {
+     "heading": "세대 — 증기 온도를 따라 올라간 조성",
+     "body": "1.25Cr-0.5Mo(T/P11)와 2.25Cr-1Mo(T/P22)가 첫 세대다. 발전 효율을 올리려 증기 온도를 600 °C 부근까지 올리자 이들의 크리프 강도가 모자랐고, 미국 ORNL 이 기존 9Cr-1Mo 에 바나듐·니오븀을 균형 있게 넣고 질소를 의도적으로 합금화한 개질 9Cr-1Mo(Grade 91)를 내놓았다(1982년 상용, 1984년 ASME 승인). 텅스텐을 더한 Grade 92 가 그 위를 잇고, 700 °C 를 넘는 초초임계(A-USC) 보일러는 오스테나이트강과 니켈 합금(Inconel 740H)의 영역이다."
+    },
+    {
+     "heading": "강화 기구 — Tempering된 마르텐사이트와 MX",
+     "body": "Grade 91 은 Normalizing(약 1040 °C) 후 Tempering(약 760 °C)해 Tempering된 마르텐사이트로 쓴다. 바나듐·니오븀이 만드는 아주 미세한 탄질화물(MX)이 라스 경계와 전위를 오래 붙잡아, 600 °C 부근에서 크리프 파단강도를 앞 세대보다 크게 올렸다. 이 때문에 크리프 강도 강화 페라이트강(CSEF)이라 부른다. 같은 이유로 성질이 열처리에 매우 민감해, 온도가 조금만 어긋나도 크리프 강도가 크게 떨어진다."
+    },
+    {
+     "heading": "용접과 수소 — 현장에서 깨지는 곳",
+     "body": "CSEF 강은 용접 후 반드시 정해진 온도로 용접 후 열처리(PWHT)를 해야 하고, 그래도 열영향부 가장자리의 미세립 구역이 크리프에 약해 장시간 운전 뒤 그곳에서 균열이 생기는 일(Type IV 균열)이 알려져 있다. 정유·석유화학의 고온 수소 환경에서는 수소가 강 속 탄소와 반응해 메탄을 만들며 강을 상하게 하므로(고온 수소 침식), API RP 941 의 Nelson 곡선으로 온도·수소 분압에 맞는 Cr-Mo 강을 고르고, 대형 반응기에는 바나듐을 더한 2.25Cr-1Mo-V(F22V)를 쓴다."
+    },
+    {
+     "heading": "주의점 — 다른 소재로 바꿀 때",
+     "body": "내열강 부품의 설계 근거는 상온 강도가 아니라 사용 온도의 크리프 파단강도와 규격 허용응력이다. LPBF 재료로 이 자리를 대신하려면 같은 온도·시간의 크리프 데이터와 규격 허용응력이 있어야 하며, 상온 인장값만으로 비교하면 안 된다. 더 높은 온도는 계보를 따라 오스테나이트 스테인리스(347H)나 니켈 합금으로 넘어간다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "SA213 T22 (2.25Cr-1Mo)",
+     "id": "R_0340_0"
+    },
+    {
+     "label": "Grade 91 (P91) — N 1040 °C + T 760 °C",
+     "id": "R_0330_0"
+    },
+    {
+     "label": "Grade P92 (9Cr-2W)",
+     "id": "R_0474"
+    },
+    {
+     "label": "SA336 F22V — 수소화 반응기",
+     "id": "R_0357_0"
+    }
+   ],
+   "refs": [
+    "ASTM A335/A335M — Seamless Ferritic Alloy-Steel Pipe for High-Temperature Service (P11·P22·P91·P92)",
+    "ASME Boiler and Pressure Vessel Code, Section II Part A (SA-213·SA-335·SA-336) and Part D (allowable stresses)",
+    "API RP 941 — Steels for Hydrogen Service at Elevated Temperatures and Pressures in Petroleum Refineries and Petrochemical Plants",
+    "V. K. Sikka, C. T. Ward, K. C. Thomas, \"Modified 9Cr-1Mo steel — an improved alloy for steam generator application\", Ferritic Steels for High-Temperature Applications, ASM, 1983",
+    "ASME Code Case 2702 — Inconel 740H (2011)"
+   ]
+  },
+  "high-temperature-oxidation": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "oxide-scales",
+     "body": "상온의 부동태막은 나노미터 두께로 물속에서 스스로 아무는 막이지만, 수백~천 °C 대에서는 산화물이 마이크로미터 단위로 계속 자라는 층(스케일)이 된다. 스케일이 자라려면 금속 이온이나 산소가 그 층을 뚫고 확산해야 하므로, 치밀한 스케일일수록 두꺼워질수록 성장이 느려진다 — 두께의 제곱이 시간에 비례한다는, Wagner 가 정리한 포물선 법칙이다. 내산화 설계는 결국 이 느린 보호 스케일을 만들고 지키는 일이다."
+    },
+    {
+     "heading": "보호 스케일 — 크로미아와 알루미나",
+     "body": "니켈·코발트·철 합금은 크롬을 충분히 넣으면 Cr₂O₃(크로미아) 스케일을, 알루미늄을 넣으면 Al₂O₃(알루미나) 스케일을 만든다. Hastelloy X(크롬 22%)·Haynes 230 같은 크로미아 형성 합금은 1100 °C 급까지 쓰이지만, 1000 °C 를 넘는 산화 분위기에서는 크로미아가 휘발성 산화물로 날아가 보호력이 줄어든다. 더 높은 온도는 알루미나 형성 합금 — 알루미늄을 넣은 Haynes 214, FeCrAl 계 — 이 맡는다."
+    },
+    {
+     "heading": "벗겨짐과 반응성 원소",
+     "body": "실제 부품은 데워졌다 식기를 되풀이한다. 금속과 스케일의 열팽창 차이로 냉각 때마다 응력이 생겨 스케일이 벗겨지면(박리), 드러난 금속이 다시 크롬·알루미늄을 소모하고, 이것이 바닥나면 보호 스케일 대신 빠르게 자라는 산화물이 생기며 급격히 손상된다. 란타넘·이트륨·하프늄 같은 반응성 원소를 극미량 넣으면 스케일의 밀착이 크게 좋아진다 — Haynes 230 의 란타넘 0.02%, Haynes 188 의 란타넘이 그 예다."
+    },
+    {
+     "heading": "실무 — 데이터 읽는 법",
+     "body": "내산화 데이터는 일정 온도에 오래 두는 등온 시험과 가열·냉각을 반복하는 반복 시험으로 나뉘며, 무게 변화나 금속 손실·내부 산화 깊이로 보고된다. 반복 시험이 실제 연소기·열처리로 부품에 가깝다. 얇은 벽일수록 같은 손실 깊이가 단면의 큰 비율이 되므로, LPBF 로 만든 얇은 벽·격자 구조는 같은 합금의 두꺼운 판보다 산화 여유가 작다는 점을 염두에 둔다."
+    },
+    {
+     "heading": "주의점 — 산화만이 고온 부식은 아니다",
+     "body": "황산염 침착물이 녹아 스케일을 녹이는 열부식, 황이 많은 분위기의 황화, Carburizing 분위기에서의 탄소 침투는 산화와 기구가 다르고, 크로미아·알루미나 스케일이 있어도 따로 대비해야 한다. 크롬을 낮춰 고온 강도를 올린 단결정 초합금처럼 합금 자체의 내산화가 모자란 경우에는 알루미나이드·MCrAlY 코팅과 열차폐 코팅으로 표면을 보호한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Haynes 230 (La 도프 크로미아 형성)",
+     "id": "R_0011"
+    },
+    {
+     "label": "Hastelloy X LPBF — Annealed",
+     "id": "C_0095"
+    },
+    {
+     "label": "Haynes 214 LPBF — HIP (알루미나 형성)",
+     "id": "C_0093"
+    }
+   ],
+   "refs": [
+    "N. Birks, G. H. Meier, F. S. Pettit, Introduction to the High Temperature Oxidation of Metals, 2nd ed., Cambridge University Press, 2006",
+    "ASM Handbook Vol.13A, Corrosion: Fundamentals, Testing, and Protection, ASM International, 2003",
+    "C. Wagner, \"Beitrag zur Theorie des Anlaufvorgangs\", Z. Phys. Chem. B21 (1933) 25",
+    "Haynes International — HAYNES 230 alloy / HAYNES 214 alloy technical brochures"
+   ]
+  },
+  "remelting": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "remelting-processes",
+     "body": "강과 초합금 속의 산화물·황화물 같은 비금속 개재물은 크기가 수십 µm 에 불과해도 반복 하중에서 피로 균열이 시작되는 자리가 된다. 강도를 높일수록 같은 개재물에 더 민감해지므로, 착륙장치·베어링·터빈 디스크용 재료는 용해 단계에서부터 개재물과 가스를 줄인다. 진공유도용해(VIM), 진공아크재용해(VAR), 일렉트로슬래그 재용해(ESR)가 그 방법이고, 얼마나 깨끗한가를 청정도라 부른다."
+    },
+    {
+     "heading": "세 공정이 하는 일",
+     "body": "VIM 은 진공 속에서 유도 가열로 녹여 녹아 있던 산소·질소·수소를 빼고, 알루미늄·티타늄처럼 공기와 쉽게 반응하는 원소를 정확한 양으로 넣는다 — γ′ 로 굳히는 초합금에 꼭 필요하다. VAR 은 이렇게 만든 봉을 전극으로 삼아 진공 속 아크로 조금씩 녹여 수랭 구리 주형에서 아래부터 굳힌다. 한 방향으로 천천히 굳으므로 편석과 수축공이 줄고 개재물이 떠오른다. ESR 은 전극을 녹은 슬래그(불화칼슘계) 층에 담가 저항열로 녹이는데, 녹은 방울이 슬래그를 지나며 산화물·황이 걸러진다."
+    },
+    {
+     "heading": "어디에 쓰이나",
+     "body": "VIM 뒤 VAR 을 하는 이중 진공용해는 AerMet 100·Custom 465 같은 초고강도강의 표준이고, 터빈 디스크처럼 파손이 허용되지 않는 회전체 초합금은 VIM·ESR·VAR 을 모두 거치는 삼중 용해를 쓰기도 한다. H13 열간 금형강은 ESR 등급이 열피로 수명을 몇 배 늘려 상급 표준이 됐고, 항공 기어강 AISI 9310 과 베어링강 M50 도 진공 용해 등급으로 공급된다. 미국 항공 규격은 자분 탐상으로 청정도를 등급화해(AMS 2300 프리미엄 항공 품질, AMS 2304 특수 항공 품질) 재료 주문서에 못 박는다."
+    },
+    {
+     "heading": "LPBF 와 비교할 때",
+     "body": "LPBF 분말도 대개 진공 유도 용해한 쇳물을 불활성 가스로 분무해 만들므로 원료의 청정도는 높지만, 부품에서는 개재물 대신 기공·미용융 결함과 거친 표면이 피로 균열의 시작점이 되는 일이 많다. 그래서 재용해 등급의 단조재와 피로를 비교할 때는 LPBF 쪽의 HIP 여부와 표면 가공 상태를 맞춰야 하고, 분말의 산소 함량도 함께 확인한다."
+    },
+    {
+     "heading": "주의점",
+     "body": "재용해는 원가와 납기를 크게 늘리므로 도면·주문서에 등급(VIM-VAR·ESR·AMS 2300 등)을 명시한 경우에만 그 성질을 기대할 수 있다. 같은 강종 이름이라도 대기 용해재와 진공 재용해재는 피로·횡방향 인성이 다르고, 데이터시트의 값이 어느 용해 등급의 것인지 확인해야 한다. 개재물의 양과 형태는 ASTM E45 의 현미경 등급법으로 비교한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AerMet 100 — VIM-VAR, Aged 475 °C",
+     "id": "R_0020_1"
+    },
+    {
+     "label": "Custom 465 — H950 (VIM+VAR)",
+     "id": "R_0065_0"
+    },
+    {
+     "label": "PH13-8 Mo — H950 (진공 재용해)",
+     "id": "R_0089"
+    }
+   ],
+   "refs": [
+    "ASM Handbook Vol.15, Casting, ASM International, 2008 (vacuum melting and remelting processes)",
+    "SAE AMS 2300 — Steel Cleanliness, Premium Aircraft-Quality, Magnetic Particle Inspection Procedure",
+    "SAE AMS 2304 — Steel Cleanliness, Special Aircraft-Quality, Magnetic Particle Inspection Procedure",
+    "ASTM E45 — Standard Test Methods for Determining the Inclusion Content of Steel",
+    "Carpenter Technology — AerMet 100 Alloy / Custom 465 Stainless datasheets"
+   ]
+  },
+  "twinning": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "twin-boundary",
+     "body": "금속이 소성 변형하는 주된 방법은 전위가 미끄러지는 슬립이다. 쌍정은 다른 방법으로, 결정의 한 영역이 특정 결정면을 거울면으로 삼아 원자 배열을 한꺼번에 비틀어 뒤집는다. 뒤집힌 부분과 원래 부분 사이의 경계가 쌍정 경계다. Annealing 중에 생기는 쌍정(annealing twin)은 304 스테인리스·구리 조직 사진에서 흔히 보이는 곧은 띠이고, 변형 중에 생기는 기계적(변형) 쌍정은 강도와 연성에 직접 영향을 준다."
+    },
+    {
+     "heading": "언제 슬립 대신 쌍정이 생기나",
+     "body": "면심입방 금속에서는 적층결함에너지(SFE)가 기구를 가른다. 적층결함에너지가 높으면 전위가 쉽게 미끄러져 슬립만 일어나고, 낮아지면 변형 쌍정이, 아주 낮으면 변형 중에 오스테나이트가 마르텐사이트로 바뀌는 변태유기소성(TRIP)이 일어난다. 고망간강은 망간·알루미늄·규소 함량으로 적층결함에너지를 조절해 이 세 기구 가운데 하나를 고르는데, 1990년대 후반 독일 막스플랑크 철강연구소(Frommeyer·Grässel 등)가 Fe-Mn-Al-Si 계로 이를 체계화했다. 조밀육방 금속(티타늄·마그네슘)은 슬립계가 적어 상온에서도 쌍정이 쉽게 생긴다."
+    },
+    {
+     "heading": "TWIP — 늘어날수록 단단해지는 강",
+     "body": "망간 15~30% 로 상온에서도 오스테나이트를 유지한 TWIP 강은 변형이 진행될수록 결정립 안에 쌍정이 촘촘히 생긴다. 쌍정 경계가 결정립을 더 잘게 나누는 것과 같은 효과를 내어(동적 Hall-Petch) 전위가 움직일 거리가 계속 줄어들고, 가공경화가 끝까지 이어져 목 줄임(넥킹)이 늦게 온다. 그 결과 TWIP1180 같은 강은 인장강도 1000 MPa 를 넘기면서도 연신 50 % 안팎을 낸다 — 보통 강에서는 강도와 연신이 반비례하는 관계를 정면으로 깬 조합이다."
+    },
+    {
+     "heading": "실무 — 어디에 쓰이고 무엇이 걸리나",
+     "body": "TWIP 강의 표적은 충돌 에너지를 흡수해야 하는 차체 부재(크래시박스·B필러)다. 다만 망간을 대량으로 넣는 합금 비용, 딥드로잉한 부품이 시간이 지나 갈라지는 지연파괴(수소취화) 민감성, 용접 관리 부담 때문에 핫스탬핑·DP 강과 비교해 적소에만 채택됐다. 티타늄·마그네슘 부품에서는 쌍정이 인장과 압축의 항복강도 차이와 이방성을 만들어, 하중 방향에 따라 값이 달라지는 원인이 된다."
+    },
+    {
+     "heading": "주의점",
+     "body": "쌍정 경계 자체는 에너지가 낮아 부식·균열에 특별히 약하지 않지만, 변형 쌍정이 많이 생긴 조직은 가공경화가 커서 다음 공정(성형·절삭) 부하가 커진다. 같은 합금이라도 변형 온도·속도에 따라 쌍정이 생기는 정도가 달라지므로, 상온 인장 데이터를 고속 충돌이나 저온 조건으로 그대로 옮기지 않는다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "TWIP1180 — Annealed",
+     "id": "R_0429_0"
+    }
+   ],
+   "refs": [
+    "O. Grässel, L. Krüger, G. Frommeyer, L. W. Meyer, \"High strength Fe–Mn–(Al, Si) TRIP/TWIP steels development — properties — application\", International Journal of Plasticity 16 (2000) 1391–1409",
+    "B. C. De Cooman, Y. Estrin, S. K. Kim, \"Twinning-induced plasticity (TWIP) steels\", Acta Materialia 142 (2018) 283–362",
+    "J. W. Christian & S. Mahajan, \"Deformation twinning\", Progress in Materials Science 39 (1995) 1–157"
+   ]
+  },
+  "biocompatibility": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "osseointegration",
+     "body": "몸속은 37 °C 의 염화물 용액이고, 금속은 그 속에서 수십 년을 버텨야 한다. 생체적합성은 한 가지 물성이 아니라 여러 조건의 묶음이다 — 부식과 금속 이온 용출이 적을 것, 녹아 나온 이온이 독성·알레르기를 일으키지 않을 것, 마모 입자가 염증을 만들지 않을 것, 그리고 뼈에 쓰는 경우 뼈와 단단히 붙을 것. 오늘의 의료 금속은 사실상 세 가족 — 316L 계 스테인리스, 코발트-크롬-몰리브데넘, 티타늄과 그 합금 — 이다."
+    },
+    {
+     "heading": "부동태막이 첫 번째 조건",
+     "body": "세 가족 모두 표면에 스스로 생기는 산화막(티타늄은 TiO₂, 스테인리스·코발트 합금은 Cr₂O₃)이 체액 부식을 막는다. 1936년 Vitallium(Co-Cr-Mo)이 치과·정형외과에 이식되며 몸속에서 부식되지 않는 금속이 처음 검증됐고, 316L 은 진공 용해로 개재물을 줄인 316LVM 이 정형외과 규격(ASTM F138)이 됐다. 같은 합금이라도 개재물·표면 상태·틈이 부식을 좌우하므로, 의료 규격은 조성과 함께 청정도와 조직을 정한다."
+    },
+    {
+     "heading": "골유착 — 뼈가 금속에 직접 붙는다",
+     "body": "1965년 브로네마르크는 티타늄 표면에 뼈가 섬유 조직을 사이에 두지 않고 직접 붙는 현상을 보고했고, 이것이 골유착(osseointegration)이다. 이 발견으로 순티타늄 치과 임플란트 시대가 열렸다. 표면이 적당히 거칠거나 뼈가 자라 들어갈 구멍이 있으면 붙는 힘이 커지므로, LPBF 는 다공 격자를 부품과 한 몸으로 만드는 방법으로 인공 고관절 컵·척추 케이지에 쓰인다."
+    },
+    {
+     "heading": "규격 — 같은 합금도 의료용 등급이 따로 있다",
+     "body": "순티타늄은 ASTM F67, Ti-6Al-4V 는 산소를 낮춘 ELI 등급(ASTM F136, Grade 23)이 파괴인성 때문에 임플란트의 기준이다. 코발트 합금은 주조 ASTM F75 와 단조 ASTM F1537 두 갈래이고, 스테인리스는 316LVM(ASTM F138)이다. 적층제조 쪽에는 분말층 용융(PBF)으로 만든 Ti-6Al-4V ELI 를 다루는 ASTM F3001 같은 규격이 따로 있다. 최종 기기의 생체적합성은 재료 이름이 아니라 완성품 단위로 ISO 10993 시험 체계에 따라 평가한다."
+    },
+    {
+     "heading": "주의점 — 강성과 잔류물",
+     "body": "티타늄 합금의 탄성계수(약 110 GPa)는 뼈보다 훨씬 커서 하중을 임플란트가 대신 받으면 주변 뼈가 약해지는 응력 차폐가 생긴다 — β 티타늄·다공 구조가 강성을 낮추려는 시도다. 금속끼리 비비는 관절면에서는 코발트·크롬 마모 입자가 문제가 되어 관절면이 세라믹으로 옮겨 가는 중이다. LPBF 부품은 표면에 붙은 분말과 세척 잔류물을 제거하는 후처리까지 포함해 평가해야 하고, 니켈 알레르기가 걱정되면 니켈 함량이 높은 합금을 피한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI Grade 23 LPBF — Annealed",
+     "id": "C_0100"
+    },
+    {
+     "label": "Ti CP Gr2 LPBF — As-built",
+     "id": "C_0011"
+    },
+    {
+     "label": "CoCrMo LPBF — HIP",
+     "id": "C_0033"
+    },
+    {
+     "label": "AISI 316L LPBF — Annealed",
+     "id": "C_0001"
+    }
+   ],
+   "refs": [
+    "ISO 10993-1 — Biological evaluation of medical devices — Part 1: Evaluation and testing within a risk management process",
+    "ASTM F67 (unalloyed Ti) · F136 (Ti-6Al-4V ELI) · F75 (cast Co-28Cr-6Mo) · F1537 (wrought Co-28Cr-6Mo) · F138 (316LVM) · F3001 (Ti-6Al-4V ELI by powder bed fusion)",
+    "P.-I. Brånemark et al., \"Osseointegrated implants in the treatment of the edentulous jaw. Experience from a 10-year period\", Scandinavian Journal of Plastic and Reconstructive Surgery Suppl. 16 (1977) 1–132",
+    "M. Niinomi, \"Recent metallic materials for biomedical applications\", Metallurgical and Materials Transactions A 33 (2002) 477–486"
    ]
   }
  }

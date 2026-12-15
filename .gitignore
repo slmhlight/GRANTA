@@ -49,6 +49,9 @@ data/validation-report.md
 client/public/wiki-index.json
 client/public/wiki-backlinks.json
 client/public/wiki-meta.json
+# 재료 개발 계보 해석본 — build:wiki 가 data/alloy-lineage.json + materials + wiki-index 로 생성.
+client/public/alloy-lineage.json
+client/public/alloy-lineage-index.json
 
 # R100 — Hyundai Steel catalog OCR 산출 텍스트 (각 ~500 KB, source = PDF).
 #         의사 결정 근거 자료로 보관하지만 repo tracking 은 불필요.

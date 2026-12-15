@@ -14,6 +14,19 @@ import { X } from 'lucide-react';
 import { Link } from 'wouter';
 import { F, Note, ExtLink, Chapter, H3 } from '../components';
 
+/** 절 끝의 계보 페이지 링크. 계보 데이터(수백 KB)를 이 챕터 청크에 싣지 않으려고 경로·이름만 쓴다 — 실재는 alloy-lineage 테스트가 확인. */
+function lineageLinks(fams: Record<string, string>) {
+  return (
+    <p className="text-[12.5px] text-muted-foreground mt-1.5 pl-6" data-lineage-links="">
+      개발 계보:{' '}
+      {Object.entries(fams).map(([id, label], i) => (
+        <span key={id}>{i > 0 && ' · '}<Link href={`/guide/lineage/${id}`} className="text-accent hover:underline">{label}</Link></span>
+      ))}
+      {' '}— 각 합금이 어떤 문제를 풀려고 나왔는지
+    </p>
+  );
+}
+
 export default function ch15Body() {
   return (<>
           <Note tone="tip" title="이 챕터의 출처">
@@ -31,6 +44,7 @@ export default function ch15Body() {
             <li><b>한국·일본·EU 매핑</b>: SUS304 (JIS) = STS304 (KS) = AISI 304 = EN 1.4301. SCM440 (JIS/KS) = AISI 4140.</li>
             <li className="text-muted-foreground">출처: ASM Desk Edition Section "Carbon and Alloy Steels" + "Stainless Steels" + ASTM E140 + KS D 3705/3753.</li>
           </ul>
+          {lineageLinks({ steel: '구조·합금강', stainless: '스테인리스강', 'tool-maraging': '공구강·마레이징강' })}
 
           {/* 14.2 — Aluminum */}
           <H3>14.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3</H3>
@@ -42,6 +56,7 @@ export default function ch15Body() {
             <li><b>Cl⁻ 환경 추천</b>: AA 5083/5086 (해양 hull) · AA 5052 (자동차 외부) · AA 6063 (건축 외장). 회피: AA 2024 (T3 시 SCC 위험), AA 7075 (T6).</li>
             <li className="text-muted-foreground">출처: ASM Desk Edition Section "Aluminum and Aluminum Alloys" + MMPDS-08 Chapter 3 intro + Aluminum Association datasheets.</li>
           </ul>
+          {lineageLinks({ aluminum: '알루미늄 합금' })}
 
           {/* 14.3 — Titanium */}
           <H3>14.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)</H3>
@@ -53,6 +68,7 @@ export default function ch15Body() {
             <li><b>표준</b>: CP Grades 1-12 (ASTM B265 sheet) · ASTM F-series 의료 (F67 CP, F136 Ti-6Al-4V ELI) · AMS 항공.</li>
             <li className="text-muted-foreground">출처: ASM Desk Edition "Titanium and Titanium Alloys" (Boyer 1998) + ASTM F67/F136 + AMS 4928/4965.</li>
           </ul>
+          {lineageLinks({ titanium: '티타늄 합금' })}
 
           {/* 14.4 — Ni superalloy */}
           <H3>14.4 Nickel superalloy (γ + γ' + γ") — ASM Vol.6 (Matt Donachie)</H3>
@@ -65,6 +81,7 @@ export default function ch15Body() {
             <li><b>AM 표준 powder</b>: Inconel 718 (LPBF 가장 흔함), 625 (절삭), Hastelloy X (LPBF + HIP). EOS · Renishaw · SLM Solutions 표준.</li>
             <li className="text-muted-foreground">출처: ASM Desk Edition "Superalloys" (Donachie 1998) + Special Metals tech bulletins + Renishaw/EOS AM datasheets.</li>
           </ul>
+          {lineageLinks({ nickel: '니켈 합금·초합금', cobalt: '코발트 합금' })}
 
           {/* 14.5 — Copper */}
           <H3>14.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2</H3>
@@ -77,6 +94,7 @@ export default function ch15Body() {
             <li><b>한국·일본·미국·EN 매핑</b>: C10200 = OFC = JIS C1020 = KS C1020 = Cu-OFE. C26800 = JIS C2680 = KS C2680 = CuZn35.</li>
             <li className="text-muted-foreground">출처: 풍산 카탈로그 2025 + ASM Vol.2 "Copper Alloys" + KS D 5101/5102/5506.</li>
           </ul>
+          {lineageLinks({ copper: '구리 합금' })}
 
           {/* 14.6 — Korean KS grades */}
           <H3>14.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)</H3>

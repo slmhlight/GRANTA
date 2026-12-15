@@ -3698,6 +3698,263 @@ def fig_hardness_conversion():
     save(fig, "hardness-conversion")
 
 
+def fig_gamma_prime():
+    """γ 기지 속 입방체 γ′ · L1₂ 단위정 [001] 투영 · 원판형 γ″ — 개략."""
+    from matplotlib.patches import Ellipse
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.0, 3.4), gridspec_kw=dict(width_ratios=[1.25, 1, 1]))
+    rng = np.random.default_rng(3)
+    ax1.add_patch(Rectangle((0, 0), 6, 6, facecolor="#eef1f4", edgecolor=C_AX, lw=1.0))
+    for i in range(5):
+        for j in range(5):
+            s = 0.78 + rng.uniform(-0.08, 0.08)
+            ax1.add_patch(Rectangle((0.35 + i * 1.15, 0.35 + j * 1.15), s, s, facecolor=C_G, alpha=0.85, edgecolor="none"))
+    ax1.set_xlim(-0.2, 6.2); ax1.set_ylim(-0.9, 6.2); ax1.set_aspect("equal"); ax1.axis("off")
+    ax1.text(3.0, -0.55, "γ 기지(FCC, 회색) 속 입방체 γ′(주황)", ha="center", fontsize=8.6, color=C_AX)
+    ax1.set_title("(a) γ′ 석출 — 정합·고분율", fontsize=10, color=C_AX)
+    ax2.add_patch(Rectangle((0, 0), 4, 4, facecolor="white", edgecolor=C_AX, lw=1.2))
+    for (x, y) in ((0, 0), (4, 0), (0, 4), (4, 4)):
+        ax2.add_patch(Circle((x, y), 0.42, facecolor=C_A, edgecolor=C_AX, lw=0.8, zorder=3))
+    for (x, y) in ((2, 2), (2, 0), (0, 2), (4, 2), (2, 4)):
+        ax2.add_patch(Circle((x, y), 0.36, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.8, zorder=3))
+    ax2.set_xlim(-0.8, 4.8); ax2.set_ylim(-1.5, 4.8); ax2.set_aspect("equal"); ax2.axis("off")
+    ax2.add_patch(Circle((0.2, -1.05), 0.2, facecolor=C_A, edgecolor=C_AX, lw=0.6))
+    ax2.text(0.55, -1.05, "Al·Ti", va="center", fontsize=8.4, color=C_AX)
+    ax2.add_patch(Circle((2.3, -1.05), 0.18, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.6))
+    ax2.text(2.65, -1.05, "Ni", va="center", fontsize=8.4, color=C_AX)
+    ax2.set_title("(b) γ′ Ni₃(Al,Ti) — L1₂ 규칙 구조\n([001] 투영)", fontsize=10, color=C_AX)
+    ax3.add_patch(Rectangle((0, 0), 6, 6, facecolor="#eef1f4", edgecolor=C_AX, lw=1.0))
+    for k in range(14):
+        x, y = rng.uniform(0.7, 5.3), rng.uniform(0.7, 5.3)
+        ang = rng.choice([0, 60, 120])
+        ax3.add_patch(Ellipse((x, y), 1.0, 0.22, angle=ang, facecolor=C_M, alpha=0.8, edgecolor="none"))
+    ax3.set_xlim(-0.2, 6.2); ax3.set_ylim(-0.9, 6.2); ax3.set_aspect("equal"); ax3.axis("off")
+    ax3.text(3.0, -0.55, "얇은 원판이 세 방향으로 배열", ha="center", fontsize=8.6, color=C_AX)
+    ax3.set_title("(c) γ″ Ni₃Nb — 원판형 (718)", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.82, bottom=0.03, wspace=0.08)
+    save(fig, "gamma-prime-precipitates")
+
+
+def fig_ds_sx_blades():
+    """등축정 · 방향성응고(DS) 주상정 · 단결정(SX) 블레이드 — 결정립계와 하중 방향, 결정 선택기."""
+    fig, axes = plt.subplots(1, 3, figsize=(8.6, 4.4))
+    titles = ["등축정 (보통 주조)", "방향성응고 (DS)\n주상정", "단결정 (SX)"]
+    notes = ["하중에 수직한 결정립계 多", "결정립계가 하중과 나란함", "결정립계 없음"]
+    for k, (ax, tt, nt) in enumerate(zip(axes, titles, notes)):
+        ax.set_xlim(0, 4); ax.set_ylim(-1.3, 7.2); ax.set_aspect("equal"); ax.axis("off")
+        body = (1.0, 1.0, 2.0, 5.0)
+        if k == 0:
+            _poly_grains(ax, n=16, bbox=body, color="#f1e6d8", edge=C_AX, lw=0.9, seed=4)
+        elif k == 1:
+            ax.add_patch(Rectangle(body[:2], body[2], body[3], facecolor="#f1e6d8", edgecolor="none"))
+            for x in (1.35, 1.62, 2.0, 2.3, 2.7):
+                ax.plot([x, x + 0.04], [1.0, 6.0], color=C_AX, lw=0.9)
+        else:
+            ax.add_patch(Rectangle(body[:2], body[2], body[3], facecolor="#e9d3b8", edgecolor="none"))
+            t = np.linspace(0, 4 * np.pi, 200)
+            ax.plot(2.0 + 0.28 * np.sin(t), 0.15 + 0.8 * t / (4 * np.pi), color=C_G, lw=1.6)
+            ax.text(2.55, 0.4, "결정 선택기", fontsize=7.8, color=C_G)
+        ax.add_patch(Rectangle(body[:2], body[2], body[3], facecolor="none", edgecolor=C_AX, lw=1.4))
+        ax.annotate("", xy=(3.55, 6.3), xytext=(3.55, 4.6), arrowprops=dict(arrowstyle="->", color=C_M, lw=1.4))
+        ax.text(3.65, 5.4, "원심\n하중", fontsize=7.6, color=C_M, va="center")
+        ax.text(2.0, -0.55 if k < 2 else -0.75, nt, ha="center", fontsize=8.4, color=C_AX)
+        ax.set_title(tt, fontsize=10, color=C_AX)
+    fig.suptitle("터빈 블레이드의 결정 구조 (개략) — 크리프 균열은 하중에 수직한 결정립계에서 시작", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.83, bottom=0.03, wspace=0.05)
+    save(fig, "ds-sx-blades")
+
+
+def fig_weathering_rust():
+    """내후성강 — 부식 깊이의 시간 변화(개략)와 녹층 단면: 탄소강의 들뜬 녹 vs 내후성강의 치밀한 내층."""
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.7), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    t = np.linspace(0, 10, 200)
+    ax.plot(t, 0.11 * t, color=C_M, lw=1.8, label="탄소강 — 녹이 들떠 계속 진행")
+    ax.plot(t, 0.30 * (1 - np.exp(-t / 3.0)) + 0.01 * t, color=C_A, lw=1.8, label="내후성강 — 녹층이 자리 잡으며 둔화")
+    ax.set_xlabel("대기 노출 시간 (개략)", fontsize=9.5, color=C_AX); ax.set_ylabel("부식 깊이 (개략)", fontsize=9.5, color=C_AX)
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_ylim(0, 1.25)
+    ax.spines[["top", "right"]].set_visible(False); ax.legend(fontsize=8.2, frameon=False, loc="upper left")
+    ax.set_title("젖음·건조가 반복되는 대기", fontsize=10.5, color=C_AX)
+    ax2.set_xlim(0, 8); ax2.set_ylim(0, 5.4); ax2.axis("off")
+    for x0, lab, col in ((0.3, "탄소강", C_M), (4.3, "내후성강", C_A)):
+        ax2.add_patch(Rectangle((x0, 0.5), 3.4, 1.6, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.8))
+        ax2.text(x0 + 1.7, 1.3, "강", ha="center", va="center", fontsize=9, color="white")
+        ax2.text(x0 + 1.7, 4.95, lab, ha="center", fontsize=9.5, color=col, fontweight="bold")
+    for i, x in enumerate(np.linspace(0.35, 3.25, 6)):
+        ax2.add_patch(Polygon([(x, 2.1 + 0.15 * (i % 2)), (x + 0.45, 2.25), (x + 0.5, 2.9 + 0.3 * (i % 2)), (x + 0.05, 2.75)],
+                              closed=True, facecolor="#b5651d", edgecolor=C_AX, lw=0.6))
+    ax2.text(2.0, 3.6, "들뜨고 갈라진 녹\n— 산소·물이 계속 닿음", ha="center", fontsize=8.2, color=C_M)
+    ax2.add_patch(Rectangle((4.3, 2.1), 3.4, 0.45, facecolor="#5a2e12", edgecolor="none"))
+    ax2.add_patch(Rectangle((4.3, 2.55), 3.4, 0.55, facecolor="#b5651d", edgecolor="none", alpha=0.75))
+    ax2.text(6.0, 3.6, "치밀한 내층(패티나)\n— 확산을 막음", ha="center", fontsize=8.2, color=C_A)
+    ax2.set_title("녹층 단면 (개략)", fontsize=10.5, color=C_AX)
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.88, bottom=0.12, wspace=0.08)
+    save(fig, "weathering-rust-layer")
+
+
+def fig_heat_resistant_ladder():
+    """내열강·고온 재료의 대표 사용 온도역(개략) — 탄소강 → 2.25Cr-1Mo → Grade 91 → 92 → 오스테나이트·Ni 합금."""
+    fig, ax = plt.subplots(figsize=(8.6, 3.8))
+    rows = [
+        ("탄소강", 300, 430, "#9aa5b1", ""),
+        ("2.25Cr-1Mo (T/P22)", 400, 600, C_A, "Cr·Mo 탄화물 · 고용강화"),
+        ("Grade 91 (개질 9Cr-1Mo)", 500, 620, C_G, "V·Nb MX 석출 + Tempering된 마르텐사이트 — CSEF"),
+        ("Grade 92 (+W)", 520, 640, "#a35a1c", "텅스텐 고용으로 크리프 강도 추가"),
+        ("오스테나이트강 · Ni 합금 (740H)", 600, 760, C_M, "A-USC 목표 증기 760 °C"),
+    ]
+    for i, (lab, a, b, c, note) in enumerate(rows):
+        y = len(rows) - 1 - i
+        ax.barh(y, b - a, left=a, height=0.5, color=c, alpha=0.85)
+        ax.text(a - 8, y, lab, ha="right", va="center", fontsize=8.8, color=C_AX)
+        if note:
+            ax.text(b + 8, y, note, ha="left", va="center", fontsize=8.0, color=C_MUTE)
+    ax.axvline(600, color=C_MUTE, lw=0.8, ls=":")
+    ax.text(602, len(rows) - 0.45, "600 °C", fontsize=8, color=C_MUTE)
+    ax.set_xlim(120, 1080); ax.set_ylim(-0.6, len(rows) - 0.2)
+    ax.set_xticks([300, 400, 500, 600, 700, 800]); ax.set_yticks([])
+    ax.set_xlabel("대표 사용 온도역 (°C, 개략)", fontsize=9.5, color=C_AX)
+    ax.spines[["top", "right", "left"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=8.5)
+    ax.set_title("증기 온도를 따라 올라간 내열 재료 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "heat-resistant-steel-ladder")
+
+
+def fig_oxide_scales():
+    """고온 산화 — 포물선 성장 법칙, 크로미아·알루미나 보호 스케일, 열 반복에 의한 박리(개략)."""
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.0, 3.5), gridspec_kw=dict(width_ratios=[1, 1, 1]))
+    t = np.linspace(0, 10, 200)
+    ax1.plot(t, np.sqrt(t), color=C_A, lw=1.8, label="치밀한 보호 스케일 (x² ∝ t)")
+    ax1.plot(t, 0.55 * t, color=C_M, lw=1.6, ls="--", label="보호막 없음 — 선형")
+    ax1.set_ylim(0, 4.2)
+    ax1.set_xticks([]); ax1.set_yticks([]); ax1.set_xlabel("시간", fontsize=9, color=C_AX); ax1.set_ylabel("스케일 두께", fontsize=9, color=C_AX)
+    ax1.spines[["top", "right"]].set_visible(False); ax1.legend(fontsize=7.6, frameon=False, loc="upper left")
+    ax1.set_title("(a) 성장 — 포물선 법칙", fontsize=10, color=C_AX)
+    ax2.set_xlim(0, 6); ax2.set_ylim(0, 6); ax2.axis("off")
+    for x0, lab, col, note in ((0.2, "Cr₂O₃", "#3f7d4f", "약 1000 °C 이상 산화 분위기\n에서 휘발해 얇아짐"), (3.2, "Al₂O₃", "#6b7fa8", "더 높은 온도까지\n안정")):
+        ax2.add_patch(Rectangle((x0, 0.6), 2.6, 2.4, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.8))
+        ax2.add_patch(Rectangle((x0, 3.0), 2.6, 0.35, facecolor=col, edgecolor="none"))
+        ax2.text(x0 + 1.3, 3.75, lab, ha="center", fontsize=9, color=col, fontweight="bold")
+        ax2.text(x0 + 1.3, 1.8, "합금", ha="center", va="center", fontsize=8.6, color="white")
+        ax2.text(x0 + 1.3, 4.8, note, ha="center", fontsize=7.6, color=C_AX)
+    ax2.set_title("(b) 보호 스케일 두 가지", fontsize=10, color=C_AX)
+    ax3.set_xlim(0, 6); ax3.set_ylim(0, 6); ax3.axis("off")
+    ax3.add_patch(Rectangle((0.3, 0.6), 5.4, 2.0, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.8))
+    for x, lift, rot in ((0.4, 0.0, 0), (1.5, 0.35, 8), (2.6, 0.0, 0), (3.7, 0.5, -10), (4.8, 0.0, 0)):
+        ax3.add_patch(Polygon([(x, 2.6 + lift), (x + 0.95, 2.6 + lift + np.tan(np.radians(rot)) * 0.95),
+                               (x + 0.95, 2.9 + lift + np.tan(np.radians(rot)) * 0.95), (x, 2.9 + lift)], closed=True,
+                              facecolor="#3f7d4f", edgecolor="none"))
+    ax3.text(3.0, 4.2, "가열·냉각 반복 → 열팽창 차이로 박리\n드러난 금속이 Cr·Al 을 다시 소모", ha="center", fontsize=7.8, color=C_M)
+    ax3.text(3.0, 0.15, "La·Y·Hf 극미량 → 스케일 밀착↑", ha="center", fontsize=8, color=C_OK)
+    ax3.set_title("(c) 박리와 반응성 원소", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.04, right=0.99, top=0.86, bottom=0.08, wspace=0.12)
+    save(fig, "oxide-scales")
+
+
+def fig_remelting():
+    """VIM · VAR · ESR 장치 개략과 흐름 — 진공 용해 후 전극으로 다시 녹여 굳힘."""
+    fig, axes = plt.subplots(1, 3, figsize=(9.0, 4.0))
+    for ax in axes:
+        ax.set_xlim(0, 4); ax.set_ylim(-0.9, 5.6); ax.set_aspect("equal"); ax.axis("off")
+    a = axes[0]
+    a.add_patch(Rectangle((0.2, 0.2), 3.6, 4.6, facecolor="none", edgecolor=C_MUTE, lw=1.0, ls="--"))
+    a.text(2.0, 4.95, "진공 용기", ha="center", fontsize=8, color=C_MUTE)
+    a.add_patch(Polygon([(1.0, 3.4), (3.0, 3.4), (2.7, 1.0), (1.3, 1.0)], closed=True, facecolor="#e0e4e8", edgecolor=C_AX, lw=1.0))
+    a.add_patch(Polygon([(1.15, 2.7), (2.85, 2.7), (2.68, 1.15), (1.32, 1.15)], closed=True, facecolor=C_G, alpha=0.8, edgecolor="none"))
+    for y in np.linspace(1.2, 3.2, 5):
+        a.add_patch(Circle((0.8, y), 0.11, facecolor="#b87333", edgecolor="none")); a.add_patch(Circle((3.2, y), 0.11, facecolor="#b87333", edgecolor="none"))
+    a.text(2.0, -0.5, "가스 제거 · Al·Ti 정밀 첨가", ha="center", fontsize=8.2, color=C_AX)
+    a.set_title("VIM — 진공 유도 용해", fontsize=10, color=C_AX)
+    b = axes[1]
+    b.add_patch(Rectangle((1.55, 2.9), 0.9, 2.2, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.9))
+    b.text(2.0, 4.0, "전극", ha="center", va="center", fontsize=8, color="white", rotation=90)
+    b.add_patch(Rectangle((0.9, 0.3), 2.2, 2.4, facecolor="#cfd6de", edgecolor="#b87333", lw=2.4))
+    b.add_patch(Rectangle((1.0, 0.4), 2.0, 1.5, facecolor="#9aa5b1", edgecolor="none"))
+    b.add_patch(Rectangle((1.0, 1.9), 2.0, 0.3, facecolor=C_G, edgecolor="none"))
+    b.plot([1.8, 2.0, 2.2], [2.85, 2.35, 2.85], color="#e0b000", lw=1.4)
+    b.text(3.25, 1.4, "수랭\n구리 주형", fontsize=7.6, color="#b87333", va="center")
+    b.text(2.0, -0.5, "진공 아크 · 아래부터 응고 → 편석·개재물↓", ha="center", fontsize=8.0, color=C_AX)
+    b.set_title("VAR — 진공 아크 재용해", fontsize=10, color=C_AX)
+    c = axes[2]
+    c.add_patch(Rectangle((1.55, 2.6), 0.9, 2.5, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.9))
+    c.text(2.0, 3.9, "전극", ha="center", va="center", fontsize=8, color="white", rotation=90)
+    c.add_patch(Rectangle((0.9, 0.3), 2.2, 2.6, facecolor="#cfd6de", edgecolor="#b87333", lw=2.4))
+    c.add_patch(Rectangle((1.0, 0.4), 2.0, 1.2, facecolor="#9aa5b1", edgecolor="none"))
+    c.add_patch(Rectangle((1.0, 1.6), 2.0, 0.3, facecolor=C_G, edgecolor="none"))
+    c.add_patch(Rectangle((1.0, 1.9), 2.0, 0.85, facecolor="#e8c46a", edgecolor="none"))
+    c.text(3.25, 2.3, "녹은\n슬래그", fontsize=7.6, color="#a07a10", va="center")
+    c.text(2.0, -0.5, "슬래그가 산화물·황을 걸러냄", ha="center", fontsize=8.2, color=C_AX)
+    c.set_title("ESR — 일렉트로슬래그 재용해", fontsize=10, color=C_AX)
+    fig.suptitle("VIM 으로 만든 봉을 전극으로 VAR·ESR 에서 다시 녹여 굳힌다 (개략)", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.84, bottom=0.03, wspace=0.06)
+    save(fig, "remelting-processes")
+
+
+def fig_twin_boundary():
+    """쌍정 — 거울면(쌍정 경계)을 사이에 둔 원자 배열과, 변형이 진행되며 쌍정이 결정립을 나누는 모습(개략)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.8), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    sh = 0.45
+    xat = lambda i, j: i + (sh * j if j < 0 else -sh * j) + 4 * sh
+    for i in range(-1, 9):
+        js = np.arange(-4, 5)
+        ax1.plot([xat(i, j) for j in js], js, color="#cfd6de", lw=0.9, zorder=1)
+    for j in range(-4, 5):
+        for i in range(-1, 9):
+            col = C_A if j < 0 else (C_G if j > 0 else C_AX)
+            ax1.add_patch(Circle((xat(i, j), j), 0.2, facecolor=col, edgecolor="none", zorder=2))
+    ax1.plot([-1.0, 10.0], [0, 0], color=C_M, lw=1.4, ls="--")
+    ax1.text(10.1, 0, "쌍정 경계\n(거울면)", fontsize=8.2, color=C_M, va="center")
+    ax1.text(4.0, -5.1, "아래: 원래 결정 · 위: 거울상으로 뒤집힌 쌍정", ha="center", fontsize=8.3, color=C_AX)
+    ax1.set_xlim(-1.2, 12.0); ax1.set_ylim(-5.6, 4.8); ax1.set_aspect("equal"); ax1.axis("off")
+    ax1.set_title("(a) 쌍정 — 원자 배열이 면 하나를 기준으로 뒤집힌다", fontsize=9.6, color=C_AX)
+    for k, (n, lab) in enumerate(((0, "변형 전"), (3, "변형 중"), (8, "변형 후"))):
+        x0 = k * 3.4
+        box = Rectangle((x0, 0), 2.8, 2.8, facecolor="#f1e6d8", edgecolor=C_AX, lw=1.2)
+        ax2.add_patch(box)
+        for m in range(n):
+            y = 0.1 + m * (2.1 / max(n - 1, 1)) if n > 1 else 1.1
+            band = Polygon([(x0, y), (x0 + 2.8, y + 0.5), (x0 + 2.8, y + 0.62), (x0, y + 0.12)], closed=True,
+                           facecolor=C_G, alpha=0.85, edgecolor="none")
+            ax2.add_patch(band)
+            band.set_clip_path(box)
+        ax2.text(x0 + 1.4, -0.45, lab, ha="center", fontsize=8.8, color=C_AX)
+        if k < 2:
+            ax2.annotate("", xy=(x0 + 3.3, 1.4), xytext=(x0 + 2.9, 1.4), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.2))
+    ax2.text(5.0, 3.35, "쌍정 경계가 결정립을 잘게 나눔 → 전위 이동 거리↓ → 가공경화 지속", ha="center", fontsize=8.3, color=C_M)
+    ax2.set_xlim(-0.2, 10.2); ax2.set_ylim(-0.9, 3.8); ax2.set_aspect("equal"); ax2.axis("off")
+    ax2.set_title("(b) TWIP — 늘어날수록 쌍정이 늘어난다", fontsize=9.6, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.88, bottom=0.04, wspace=0.08)
+    save(fig, "twin-boundary")
+
+
+def fig_osseointegration():
+    """골유착 — 뼈가 산화막 표면에 직접 붙는 경우 vs 섬유 조직이 끼는 경우, 다공 격자로의 뼈 성장(개략)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.8))
+    for ax, ok in ((ax1, True), (ax2, None)):
+        ax.set_xlim(0, 6); ax.set_ylim(-0.8, 5.2); ax.set_aspect("equal"); ax.axis("off")
+    for x0, ok in ((0.2, True), (3.2, False)):
+        ax1.add_patch(Rectangle((x0, 0.4), 1.1, 4.0, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.9))
+        ax1.add_patch(Rectangle((x0 + 1.1, 0.4), 0.08, 4.0, facecolor="#3f7d4f", edgecolor="none"))
+        if not ok:
+            ax1.add_patch(Rectangle((x0 + 1.18, 0.4), 0.35, 4.0, facecolor="#e7a3a3", edgecolor="none"))
+        bx = x0 + (1.18 if ok else 1.53)
+        ax1.add_patch(Rectangle((bx, 0.4), 2.6 - (bx - x0 - 0.0) + 0.1, 4.0, facecolor="#efe2c4", edgecolor="none"))
+        rng = np.random.default_rng(7 if ok else 8)
+        for _ in range(9):
+            ax1.add_patch(Circle((rng.uniform(bx + 0.3, x0 + 2.55), rng.uniform(0.8, 4.0)), 0.16, facecolor="white", edgecolor="#c9b48a", lw=0.6))
+        ax1.text(x0 + 1.4, 4.75, "골유착 — 뼈가 직접 닿음" if ok else "섬유 조직이 끼어 흔들림", ha="center", fontsize=8.2,
+                 color=C_OK if ok else C_M, fontweight="bold")
+    ax1.text(3.0, -0.4, "회색 = 금속 · 초록 = 산화막(TiO₂ 등) · 분홍 = 섬유 조직 · 베이지 = 뼈", ha="center", fontsize=7.6, color=C_AX)
+    ax1.set_title("(a) 금속–뼈 계면", fontsize=10, color=C_AX)
+    ax2.add_patch(Rectangle((0.4, 0.4), 5.2, 4.0, facecolor="#efe2c4", edgecolor="none"))
+    for i in range(5):
+        for j in range(4):
+            ax2.add_patch(Rectangle((0.6 + i * 1.0, 0.6 + j * 0.95), 0.18, 0.95, facecolor="#9aa5b1", edgecolor="none"))
+            ax2.add_patch(Rectangle((0.6 + i * 1.0, 0.6 + j * 0.95), 1.0, 0.16, facecolor="#9aa5b1", edgecolor="none"))
+    ax2.add_patch(Rectangle((0.4, 4.4), 5.2, 0.35, facecolor="#9aa5b1", edgecolor=C_AX, lw=0.8))
+    ax2.text(3.0, 4.95, "치밀한 몸체", ha="center", fontsize=8, color=C_AX)
+    ax2.text(3.0, -0.4, "LPBF 다공 격자 — 구멍 사이로 뼈가 자라 들어가 고정", ha="center", fontsize=8.2, color=C_AX)
+    ax2.set_title("(b) 다공 격자와 뼈 성장", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.88, bottom=0.04, wspace=0.06)
+    save(fig, "osseointegration")
+
+
 if __name__ == "__main__":
     fig_modulus_temperature()
     fig_conductivity_strength()
@@ -3791,4 +4048,12 @@ if __name__ == "__main__":
     fig_powder_psd()
     fig_lpbf_substitution_flow()
     fig_hardness_conversion()
+    fig_gamma_prime()
+    fig_ds_sx_blades()
+    fig_weathering_rust()
+    fig_heat_resistant_ladder()
+    fig_oxide_scales()
+    fig_remelting()
+    fig_twin_boundary()
+    fig_osseointegration()
     print("done →", os.path.abspath(OUT))

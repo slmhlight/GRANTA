@@ -237,6 +237,12 @@ describe('§3.1 확장 — 공정노트·인사이트·코팅·프로파일·스
     expect(bad, bad.slice(0, 20).join('\n')).toEqual([]);
   });
 
+  it('재료 개발 계보 (family 해설·노드·연결·문제 표)', () => {
+    const bad: string[] = [];
+    scanTree(readJSON('data/alloy-lineage.json'), 'lineage', bad);
+    expect(bad, bad.slice(0, 20).join('\n')).toEqual([]);
+  });
+
   it('Guide.tsx 본문 (JSX 텍스트 + 한글 문자열 리터럴)', () => {
     const tsx = readGuideProse();   // F1 — Guide.tsx + chapters/*
     const bad: string[] = [];

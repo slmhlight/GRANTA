@@ -30,6 +30,7 @@ import { SpecBadgeList } from '@/components/material-detail/SpecBadgeList';
 import { SimilarMaterialsCard } from '@/components/material-detail/SimilarMaterialsCard';
 import { WikiBacklinksCard } from '@/components/material-detail/WikiBacklinksCard';
 import { StoryLinkedText } from '@/components/material-detail/StoryLinkedText';
+import { LineageLink } from '@/components/material-detail/LineageLink';
 import { TermText } from '@/components/TermLink';
 import { useWikiRefs } from '@/hooks/useWikiRefs';
 import { buildAutolinkMap } from '@/lib/wiki-link';
@@ -1038,6 +1039,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     ))}
                   </div>
                 )}
+                <LineageLink storyKey={material.story_key} color={famColor} />
                 {Array.isArray(material.story_refs) && material.story_refs.length > 0 && (
                   <div className="mt-2 pt-2 border-t" style={{ borderColor: `${famColor}33` }}>
                     <p className="text-[10px] font-semibold mb-1" style={{ color: famColor }}>출처 · References</p>

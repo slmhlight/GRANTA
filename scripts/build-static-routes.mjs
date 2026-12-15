@@ -7,7 +7,8 @@
  * 해법: vite build 뒤 각 정상 라우트에 `<route>/index.html` 을 실제 파일로 둔다(Pages 가 200 으로 서빙). 없는 경로만 404.
  * 같은 김에 페이지별 <title>·description·canonical·OG 메타를 심는다(감사 R13) — 초기 HTML 이 공통 제목만 갖고 있었다.
  *
- * 라우트 SSOT: App.tsx 의 Route 목록과 같다 — /tools · /guide · /guide/<chapter id> (pages/guide/toc.ts) · /guide/term/<slug> (data/glossary.json).
+ * 라우트 SSOT: App.tsx 의 Route 목록과 같다 — /tools · /guide · /guide/<chapter id> (pages/guide/toc.ts) · /guide/term/<slug> (data/glossary.json)
+ *   · /guide/lineage/<family> (data/alloy-lineage.json).
  * 사용: node scripts/build-static-routes.mjs [distDir=dist/public]   (deploy-pages.yml 이 vite build 직후 호출)
  */
 import fs from 'node:fs';
@@ -24,6 +25,11 @@ export const basePath = () => {
   const seg = raw.split('/').filter(Boolean).pop();
   return seg && seg !== '.' ? `/${seg}` : '';
 };
+
+/** /guide/lineage/<family> — data/alloy-lineage.json 의 family 목록 */
+export function lineageFamilies() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/alloy-lineage.json'), 'utf8')).families;
+}
 
 /** 라우트 목록 — App.tsx 와 동일 (게이트: tests/static-routes.test.ts) */
 export function listRoutes() {
@@ -43,6 +49,7 @@ export function listRoutes() {
     { route: 'guide', title: 'Guide — AM Materials Explorer', desc: `재료 선택 학습 가이드 ${chapters.length} 챕터 — 실전 사례 · Ashby 선택법 · 물성 사전 · 단면·보·좌굴 · AM 특화 · 데이터 해석 · 글로서리.` },
     ...chapters.map((c) => ({ route: `guide/${c.id}`, title: `${c.label} — Guide · AM Materials Explorer`, desc: `학습 가이드: ${c.label}.` })),
     ...terms.map((t) => ({ route: `guide/term/${t.slug}`, title: `${t.display} — 기술용어 · AM Materials Explorer`, desc: t.short.slice(0, 160) })),
+    ...lineageFamilies().map((f) => ({ route: `guide/lineage/${f.id}`, title: `${f.display} 계보 — Guide · AM Materials Explorer`, desc: f.hook.slice(0, 160) })),
   ];
   for (const r of routes) {
     if (/\$\{/.test(`${r.title}\n${r.desc}`)) throw new Error(`build-static-routes: 미치환 템플릿 토큰 — ${r.route}: ${r.title} / ${r.desc}`);

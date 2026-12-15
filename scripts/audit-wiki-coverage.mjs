@@ -64,6 +64,7 @@ for (const [srcFile, label] of [
   ['data/selection-insights.json', 'insights'],
   ['data/coating-recommendations.json', 'coating'],
   ['data/ht-guidance.json', 'ht'],
+  ['data/alloy-lineage.json', 'lineage'],
 ]) {
   try {
     const collect = [];
@@ -157,6 +158,7 @@ const DOCUMENTED_ABSENT = new Map([
   ['unsr58210', 'Beta-21S(R58210) — DB entry 수록(UNS 필드)'],
   ['unsm16600', 'ZK60A UNS — ZK60 별칭으로 검색 가능(H5 W8)'],
   ['unsk93160', 'Maraging 350(K93160) — C350 별칭으로 검색 가능(H5 W8)'],
+  ['a242', 'ASTM 내후성 구조강 규격 — 내후성강 용어 글의 규격 예시. 등가재 SPA-H(KS D 3542)가 entry 로 수록'],
   /* H6 마감(2026-09-11) — ② 잔여 전건 판정. */
   ['a276', 'ASTM 규격번호(스테인리스 봉) — 재료가 아니다. "판은 A240, 봉은 A276" 처럼 '
            + '앞 문장의 ASTM 을 승계하는 표기라 기관명 lookbehind 가 닿지 않는다'],
@@ -274,7 +276,6 @@ const DOCUMENTED_UNDEFINED = new Map([
   ['unzipping', 'POM 스토리 전용 — 해지 반응, 말단봉지와 한 쌍으로 설명됨'],
   ['gouging', '백주철 스토리 전용 — 큰 입자가 파내는 마모 형태'],
   ['incipientmelting', 'Ni 주조 열처리 블록 전용 — 용체화 온도 초과 시 입계 초기 용융'],
-  ['strainagecracking', 'Ni 주조 열처리 블록 전용 — 시효 중 변형시효 균열'],
   ['rejuvenation', 'Ni 주조 열처리 블록 전용 — 사용 후 조직 회복 재열처리'],
   ['bakehardening', 'AHSS 블록이 온도·시간과 함께 도장 건조로에서 일어남을 설명'],
   ['watertoughening', 'Hadfield 블록이 "탄화물을 녹여 오스테나이트로 얼린다"로 설명'],
@@ -285,6 +286,9 @@ const DOCUMENTED_UNDEFINED = new Map([
      둘 다 나중에 다른 문서에서도 쓰이면 용어로 승격할 후보다. */
   ['homogenization', '수지상정 #4 — "녹는점 아래에서 오래 유지해 편석을 펴는 열처리"로 정의와 함께 설명'],
   ['inoculant', '수지상정 #3 — 등축정을 얻는 방법(핵 공급)으로 그 자리에서 설명'],
+  ['cavity', '방향성응고 #2 — "경계에 생기는 작은 빈 구멍"으로 크리프 손상 기구와 함께 설명'],
+  ['straygrain', '방향성응고 #4 — "방위가 다른 결정립이 따로 자라난 것"으로 단결정 주조 결함 설명'],
+  ['fhwa', '기관명(미국 연방도로청) — 내후성강 #2 가 권고 문서 출처로 인용'],
 ]);
 const DU_HITS = new Map();
 const documentedUndef = new Map();

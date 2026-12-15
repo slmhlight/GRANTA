@@ -3,7 +3,7 @@
  *
  * glossary.json 의 autolink 폼(동음이의 공식/공정 등은 이미 제외)을 allowlist 로,
  * 텍스트에서 용어 등장 위치를 찾아 용어 페이지(/guide/term/:slug) 링크 span 을 만든다.
- *   - 라틴 폼(creep·martensite): 영단어 경계 \b (대소문자 무시).
+ *   - 라틴 폼(creep·martensite): 영단어 경계(영숫자 끝에만) · 대소문자 무시.
  *   - 한글 폼(마르텐사이트·석출경화): 단어 시작 경계(앞 글자가 한글 아님) + 동음이의 가드.
  *   - 최장 우선·중첩 제거·블록당 첫 등장 1회.
  * 한글은 형태소 분석 없이 조사가 자유롭게 붙으므로 보수적(앞 경계 + 소수 가드)으로 정밀도 우선.
@@ -43,8 +43,11 @@ function build() {
     }
   }
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // 영단어 경계는 폼의 끝 글자가 영숫자일 때만 건다 — γ′·%IACS·CE(IIW) 처럼 기호로 시작·끝나는 폼에 \b 를 걸면
+  // 앞뒤가 공백일 때 경계가 성립하지 않아 링크되지 않는다.
+  const bounded = (f: string) => `${/^\w/.test(f) ? '(?<!\\w)' : ''}${esc(f)}${/\w$/.test(f) ? '(?!\\w)' : ''}`;
   latin.sort((a, b) => b.length - a.length);
-  LATIN_RE = latin.length ? new RegExp(`\\b(${latin.map(esc).join('|')})\\b`, 'gi') : /$^/g;
+  LATIN_RE = latin.length ? new RegExp(`(?:${latin.map(bounded).join('|')})`, 'gi') : /$^/g;
   ko.sort((a, b) => b.form.length - a.form.length); // 최장 우선(잔류 오스테나이트 > 오스테나이트)
   KO_FORMS = ko;
 }

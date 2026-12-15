@@ -27,6 +27,12 @@ describe('정적 라우트 (F28)', () => {
     const termRoutes = routes.filter((r) => /^guide\/term\//.test(r.route)).map((r) => r.route.replace('guide/term/', ''));
     expect(new Set(termRoutes)).toEqual(slugs);
   });
+  it('계보 라우트는 alloy-lineage.json 의 모든 family 와 1:1 (App.tsx 의 /guide/lineage/:family)', () => {
+    expect(app).toContain('/guide/lineage/:family');
+    const lineage = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/alloy-lineage.json'), 'utf8'));
+    const famRoutes = routes.filter((r) => /^guide\/lineage\//.test(r.route)).map((r) => r.route.replace('guide/lineage/', ''));
+    expect(new Set(famRoutes)).toEqual(new Set(lineage.families.map((f: { id: string }) => f.id)));
+  });
   it('renderPage — 제목 교체 + description/canonical/og 주입, 프로젝트 base 반영 (R13)', () => {
     const shell = '<!doctype html><html><head><title>Shell</title><meta name="description" content="old" /></head><body></body></html>';
     process.env.VITE_BASE = '/GRANTA/';

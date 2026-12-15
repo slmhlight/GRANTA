@@ -52,6 +52,7 @@ import ch12Body from './guide/chapters/ch12';
 import ch14Body from './guide/chapters/ch14';
 import ch8Body from './guide/chapters/ch8';
 import ch15Body from './guide/chapters/ch15';
+import ch16Body from './guide/chapters/ch16';
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 import { explorerHref } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
@@ -643,6 +644,19 @@ export default function Guide() {
 
         <Chapter
           n={15}
+          id="ch16"
+          title="재료 개발 계보 — 대체 후보는 같은 가계도 안에 있다"
+          learn={[
+            '합금 하나하나가 앞 합금의 어떤 한계(녹·공식·용접·고온)를 풀려고 태어났는지',
+            '기존 부품 소재의 부모·형제·후손 가운데 LPBF 재료로 들어와 있는 것은 무엇인지',
+            'LPBF 로 그대로 찍히지 않는 합금은 왜 그렇고, 무엇으로 갈아타는지',
+          ]}
+        >
+          {() => ch16Body()}
+        </Chapter>
+
+        <Chapter
+          n={16}
           id="chGloss"
           title="기술용어 사전 (글로서리)"
           learn={[

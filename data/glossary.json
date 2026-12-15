@@ -173,7 +173,9 @@
    "surface_forms": [
     "잔류 오스테나이트",
     "잔류오스테나이트",
-    "retained austenite"
+    "retained austenite",
+    "TRIP",
+    "변태유기소성"
    ],
    "autolink": [
     "잔류 오스테나이트",
@@ -388,14 +390,19 @@
     "오로완",
     "Orowan",
     "mechanical alloying",
-    "기계적 합금화"
+    "기계적 합금화",
+    "MA754",
+    "GRX-810"
    ],
    "autolink": [
     "분산강화",
     "분산 강화",
     "dispersion strengthening",
     "오로완",
-    "Orowan"
+    "Orowan",
+    "ODS",
+    "기계적 합금화",
+    "mechanical alloying"
    ],
    "short": "고온에서도 고용되지 않는 미세한 산화물 등 입자를 분산시켜 전위·입계 이동을 막는 강화. 산화물 분산강화(ODS) 합금이 대표적.",
    "sources": [
@@ -453,13 +460,17 @@
     "tempered martensite",
     "뜨임 마르텐사이트",
     "untempered",
-    "미뜨임"
+    "미뜨임",
+    "뜨임취성",
+    "조질"
    ],
    "autolink": [
     "뜨임",
     "소려",
     "tempering",
-    "2차경화"
+    "2차경화",
+    "뜨임취성",
+    "조질"
    ],
    "short": "담금질한 강을 A1 이하로 재가열하여 마르텐사이트의 과도한 취성을 낮추고 인성을 회복시키는 처리. 온도로 강도-인성 균형을 조절한다.",
    "sources": [
@@ -833,7 +844,9 @@
    "related": [
     "dispersion-strengthening",
     "grain-refinement",
-    "deformation-mechanism-map"
+    "deformation-mechanism-map",
+    "directional-solidification",
+    "heat-resistant-steel"
    ]
   },
   "fracture-toughness": {
@@ -1225,7 +1238,9 @@
    "related": [
     "corrosion-resistance",
     "pitting",
-    "sensitization"
+    "sensitization",
+    "high-temperature-oxidation",
+    "biocompatibility"
    ]
   },
   "hydrogen-embrittlement": {
@@ -1433,11 +1448,13 @@
     "sintered",
     "net shape",
     "wrought",
-    "전신재"
+    "전신재",
+    "분말야금"
    ],
    "autolink": [
     "소결",
-    "sintering"
+    "sintering",
+    "분말야금"
    ],
    "short": "분말을 융점 이하로 가열해 원자 확산으로 입자를 결합·치밀화하는 공정. 분말야금·세라믹·바인더젯 AM의 핵심 단계.",
    "sources": [
@@ -1852,12 +1869,19 @@
     "스테인리스강",
     "스테인리스 강",
     "스테인레스강",
-    "stainless steel"
+    "stainless steel",
+    "세미오스테나이트",
+    "semi-austenitic",
+    "17-7 PH",
+    "15-7 PH",
+    "마르텐사이트 PH"
    ],
    "autolink": [
     "스테인리스강",
     "스테인리스 강",
-    "stainless steel"
+    "stainless steel",
+    "세미오스테나이트",
+    "semi-austenitic"
    ],
    "short": "크로뮴을 약 10.5% 이상 넣어 표면 부동태 피막으로 내식성을 얻은 강. 조직에 따라 오스테나이트계(304·316)·페라이트계·마르텐사이트계·듀플렉스로 나뉘며, 내식·위생·미관으로 가장 널리 쓰인다.",
    "sources": [
@@ -1931,7 +1955,11 @@
    "related": [
     "creep",
     "precipitation-hardening",
-    "corrosion-resistance"
+    "corrosion-resistance",
+    "gamma-prime",
+    "directional-solidification",
+    "high-temperature-oxidation",
+    "remelting"
    ]
   },
   "high-speed-steel": {
@@ -1950,7 +1978,9 @@
     "고속도강",
     "고속도 강",
     "high-speed steel",
-    "high speed steel"
+    "high speed steel",
+    "Red hardness",
+    "적열경도"
    ],
    "short": "텅스텐·몰리브데넘·바나듐·크로뮴을 다량 함유한 공구강. Tempering(뜨임) 시 이차경화로 Red hardness(적열경도)를 얻어, 절삭 중 고온에서도 경도를 유지하므로 고속 절삭공구에 쓰인다(M2·M42).",
    "sources": [
@@ -2199,7 +2229,10 @@
     "quenching",
     "tempering",
     "martensite",
-    "tool-steel"
+    "tool-steel",
+    "heat-resistant-steel",
+    "weathering-steel",
+    "remelting"
    ]
   },
   "aluminum-alloy": {
@@ -2209,11 +2242,17 @@
     "알루미늄 합금",
     "aluminum alloy",
     "aluminium alloy",
-    "Al 합금"
+    "Al 합금",
+    "Al-Li",
+    "알루미늄-리튬",
+    "Alclad",
+    "클래드 판재"
    ],
    "autolink": [
     "알루미늄 합금",
-    "aluminum alloy"
+    "aluminum alloy",
+    "Al-Li",
+    "Alclad"
    ],
    "short": "밀도 2.7 g/cm³(강의 1/3)에 자연 산화막의 내식성을 갖춘 경량 구조재. 1xxx~7xxx 시리즈로 나뉘며, 2xxx·6xxx·7xxx 는 석출경화(열처리형), 3xxx·5xxx 는 가공·고용강화(비열처리형)로 강도를 얻는다 — 항공기와 음료 캔이 같은 가족이다.",
    "sources": [
@@ -2276,11 +2315,15 @@
     "Ti 합금",
     "티타늄합금",
     "Kroll process",
-    "CP-Ti"
+    "CP-Ti",
+    "근α",
+    "near-α"
    ],
    "autolink": [
     "티타늄 합금",
-    "titanium alloy"
+    "titanium alloy",
+    "근α",
+    "near-α"
    ],
    "short": "강의 60% 무게로 비슷한 강도를 내고, 바닷물에도 견디는 산화막을 가진 항공·의료의 주력 금속. 상온 결정구조에 따라 α(내식·용접성)·α+β(균형 — Ti-6Al-4V)·β(고강도 열처리형)로 나뉜다. 비싼 이유는 원료가 아니라 추출·가공의 어려움이다.",
    "sources": [
@@ -2292,7 +2335,8 @@
     "hip",
     "creep",
     "passivation",
-    "aluminum-alloy"
+    "aluminum-alloy",
+    "biocompatibility"
    ]
   },
   "refractory-metal": {
@@ -2329,12 +2373,18 @@
     "cobalt alloy",
     "Co 합금",
     "코발트기",
-    "Stellite"
+    "Stellite",
+    "하드페이싱",
+    "hardfacing",
+    "덧살 용접",
+    "경화육성"
    ],
    "autolink": [
     "코발트 합금",
     "cobalt alloy",
-    "Stellite"
+    "Stellite",
+    "하드페이싱",
+    "hardfacing"
    ],
    "short": "마모·부식·고온·인체를 동시에 견디는 특수 가족. Stellite(내마모 hardfacing)·CoCrMo(인공관절)·Haynes 188/L-605(가스터빈 연소기)·MP35N(초고강도 체결구)이 대표다. 비싸고 가공이 어려워 '다른 재료가 못 버티는 자리' 전용이다.",
    "sources": [
@@ -2345,7 +2395,9 @@
     "carbide",
     "nickel-superalloy",
     "work-hardening",
-    "high-speed-steel"
+    "high-speed-steel",
+    "high-temperature-oxidation",
+    "biocompatibility"
    ]
   },
   "magnesium-alloy": {
@@ -2384,11 +2436,18 @@
     "controlled rolling",
     "HSLA",
     "microalloyed",
-    "미세합금"
+    "미세합금",
+    "고장력 저합금강",
+    "미세합금강",
+    "microalloyed steel",
+    "A572"
    ],
    "autolink": [
     "TMCP",
-    "제어압연"
+    "제어압연",
+    "HSLA",
+    "미세합금강",
+    "고장력 저합금강"
    ],
    "short": "압연 온도·압하량·냉각 속도를 정밀하게 제어해, 합금원소를 더 넣지 않고 결정립 미세화만으로 강도와 인성을 함께 올리는 후판 제조 기술. Thermo-Mechanical Controlled Processing 의 약자다.",
    "sources": [
@@ -2942,11 +3001,15 @@
     "기가스틸",
     "edge cracking",
     "Dual-Phase",
-    "TWIP"
+    "TWIP",
+    "핫스탬핑",
+    "hot stamping"
    ],
    "autolink": [
     "초고장력강",
-    "AHSS"
+    "AHSS",
+    "핫스탬핑",
+    "hot stamping"
    ],
    "short": "자동차 차체를 위해 태어난 강 가족 — 두 상 이상을 섞은 미세조직 설계(DP·TRIP·MART)로 UTS 600~2000 MPa 를 내면서 프레스 성형이 가능하게 만든 강이다. '더 강한 강으로 더 얇게'가 차체 경량화의 제1 전략이다.",
    "sources": [
@@ -2958,7 +3021,8 @@
     "retained-austenite",
     "phase-transformation",
     "carbon-steel",
-    "tmcp"
+    "tmcp",
+    "twinning"
    ]
   },
   "commodity-polymer": {
@@ -4389,6 +4453,355 @@
     "material-index",
     "metal-powder",
     "hot-cracking"
+   ]
+  },
+  "gamma-prime": {
+   "display": "감마 프라임 γ′ · γ″ (Gamma prime)",
+   "category": "microstructure",
+   "surface_forms": [
+    "γ′",
+    "γ″",
+    "γ'",
+    "γ\"",
+    "감마 프라임",
+    "감마프라임",
+    "감마 더블프라임",
+    "gamma prime",
+    "gamma double prime",
+    "gamma'",
+    "Ni3Al",
+    "Ni₃Al",
+    "Ni₃Nb",
+    "L1₂",
+    "strain-age cracking"
+   ],
+   "autolink": [
+    "γ′",
+    "γ″",
+    "감마 프라임",
+    "gamma prime"
+   ],
+   "short": "니켈기 초합금을 고온에서 강하게 만드는 석출상. γ′ 는 Ni₃(Al,Ti) 조성의 규칙 구조(L1₂)로 기지 γ 와 정합을 이루며 미세하게 분산되고, γ″ 는 Ni₃Nb 조성의 체심정방 원판형 석출물로 Inconel 718 의 주 강화상이다.",
+   "sources": [
+    "R. C. Reed, The Superalloys: Fundamentals and Applications (Cambridge, 2006)",
+    "M. Donachie & S. Donachie, Superalloys: A Technical Guide 2nd ed. (ASM, 2002)"
+   ],
+   "related": [
+    "nickel-superalloy",
+    "precipitation-hardening",
+    "coherency",
+    "intermetallic",
+    "aging",
+    "coarsening",
+    "creep",
+    "directional-solidification"
+   ]
+  },
+  "directional-solidification": {
+   "display": "방향성응고 · 단결정 (Directional solidification · Single crystal)",
+   "category": "processing",
+   "surface_forms": [
+    "방향성응고",
+    "방향성 응고",
+    "단결정",
+    "단결정 주조",
+    "주상정 주조",
+    "directional solidification",
+    "directionally solidified",
+    "single crystal",
+    "single-crystal",
+    "DS",
+    "SX",
+    "Bridgman",
+    "브리지만",
+    "grain selector"
+   ],
+   "autolink": [
+    "방향성응고",
+    "방향성 응고",
+    "단결정",
+    "directional solidification",
+    "single crystal",
+    "single-crystal"
+   ],
+   "short": "주물을 한쪽 끝에서부터 식혀 결정을 한 방향으로만 자라게 하는 주조법. 결정립계가 하중 방향과 나란한 주상정(DS)이나 결정립계가 아예 없는 단결정(SX)을 만들어, 터빈 블레이드의 고온 크리프 수명을 크게 늘린다.",
+   "sources": [
+    "F. L. VerSnyder & M. E. Shank, Mater. Sci. Eng. 6 (1970) 213–247",
+    "R. C. Reed, The Superalloys (Cambridge, 2006)"
+   ],
+   "related": [
+    "solidification-g-r",
+    "creep",
+    "nickel-superalloy",
+    "gamma-prime",
+    "casting",
+    "anisotropy",
+    "dendrite"
+   ]
+  },
+  "weathering-steel": {
+   "display": "내후성강 (Weathering steel)",
+   "category": "alloy-family",
+   "surface_forms": [
+    "내후성강",
+    "내후성 강",
+    "내후강",
+    "weathering steel",
+    "Cor-Ten",
+    "COR-TEN",
+    "코르텐",
+    "코르텐강",
+    "패티나",
+    "patina",
+    "SPA-H",
+    "A588",
+    "A242",
+    "50W"
+   ],
+   "autolink": [
+    "내후성강",
+    "내후성 강",
+    "weathering steel",
+    "Cor-Ten",
+    "코르텐",
+    "패티나"
+   ],
+   "short": "구리·크롬·니켈·인을 소량 넣은 저합금 구조강. 젖음과 건조가 반복되는 대기에서 치밀하게 밀착한 녹층(패티나)이 생겨 그 아래의 부식을 늦추므로, 도장 없이 교량·철골·건축 외장에 쓴다(ASTM A588·A242, KS D 3542 SPA-H, Cor-Ten).",
+   "sources": [
+    "ASTM A588/A588M",
+    "ASTM G101",
+    "FHWA Technical Advisory T 5140.22 (1989)"
+   ],
+   "related": [
+    "corrosion-resistance",
+    "alloy-steel",
+    "carbon-steel",
+    "galvanic",
+    "crevice"
+   ]
+  },
+  "heat-resistant-steel": {
+   "display": "내열강 · Cr-Mo 강 (Heat-resistant Cr-Mo steel)",
+   "category": "alloy-family",
+   "surface_forms": [
+    "내열강",
+    "Cr-Mo 내열강",
+    "크롬-몰리브데넘강",
+    "CSEF",
+    "creep strength enhanced ferritic",
+    "P91",
+    "T91",
+    "P92",
+    "P22",
+    "T22",
+    "F22",
+    "Grade 91",
+    "9Cr-1Mo",
+    "2.25Cr-1Mo",
+    "Type IV",
+    "Nelson curve"
+   ],
+   "autolink": [
+    "내열강",
+    "CSEF",
+    "9Cr-1Mo",
+    "2.25Cr-1Mo"
+   ],
+   "short": "보일러·배관·반응기처럼 수백 °C 에서 압력을 수십 년 견뎌야 하는 자리에, 크롬·몰리브데넘(+바나듐·니오븀·텅스텐)으로 크리프 강도를 높인 페라이트계 저합금강. 2.25Cr-1Mo(T/P22)에서 개질 9Cr-1Mo(Grade 91)·Grade 92 같은 크리프 강도 강화 페라이트강(CSEF)으로 발전했다.",
+   "sources": [
+    "ASTM A335/A335M",
+    "ASME BPVC Section II",
+    "API RP 941"
+   ],
+   "related": [
+    "creep",
+    "alloy-steel",
+    "tempering",
+    "pwht",
+    "carbide",
+    "martensite",
+    "normalizing"
+   ]
+  },
+  "high-temperature-oxidation": {
+   "display": "고온 산화 · 내산화 (High-temperature oxidation)",
+   "category": "corrosion",
+   "surface_forms": [
+    "고온 산화",
+    "고온산화",
+    "내산화",
+    "내산화성",
+    "산화 스케일",
+    "스케일 박리",
+    "oxidation resistance",
+    "high-temperature oxidation",
+    "chromia",
+    "alumina scale",
+    "Cr₂O₃ 스케일",
+    "Al₂O₃ 스케일",
+    "spallation",
+    "reactive element effect",
+    "반응성 원소"
+   ],
+   "autolink": [
+    "고온 산화",
+    "내산화",
+    "산화 스케일",
+    "oxidation resistance",
+    "high-temperature oxidation"
+   ],
+   "short": "고온에서 금속이 공기·연소가스의 산소와 반응해 표면에 산화물 층(스케일)을 키우는 현상. 크롬(Cr₂O₃)이나 알루미늄(Al₂O₃)이 치밀한 보호 스케일을 만들면 성장이 느려지고, 가열·냉각을 반복해도 스케일이 벗겨지지 않아야 내산화성이 유지된다.",
+   "sources": [
+    "N. Birks, G. H. Meier, F. S. Pettit, Introduction to the High Temperature Oxidation of Metals (Cambridge, 2006)",
+    "ASM Handbook Vol.13A"
+   ],
+   "related": [
+    "passivation",
+    "nickel-superalloy",
+    "cobalt-alloy",
+    "thermal-expansion",
+    "creep",
+    "corrosion-resistance"
+   ]
+  },
+  "remelting": {
+   "display": "진공 재용해 · 청정도 (VIM · VAR · ESR)",
+   "category": "processing",
+   "surface_forms": [
+    "진공 재용해",
+    "진공재용해",
+    "재용해",
+    "VIM",
+    "VAR",
+    "ESR",
+    "진공유도용해",
+    "진공아크재용해",
+    "일렉트로슬래그 재용해",
+    "이중 진공용해",
+    "삼중 용해",
+    "triple melt",
+    "vacuum arc remelting",
+    "electroslag remelting",
+    "vacuum induction melting",
+    "청정도",
+    "청정강",
+    "비금속 개재물",
+    "inclusion"
+   ],
+   "autolink": [
+    "진공 재용해",
+    "VIM",
+    "VAR",
+    "ESR",
+    "진공아크재용해",
+    "일렉트로슬래그 재용해",
+    "이중 진공용해",
+    "청정도",
+    "vacuum arc remelting",
+    "electroslag remelting"
+   ],
+   "short": "대기 중 용해로는 걸러 내지 못하는 산소·질소·황과 비금속 개재물을 줄이려고, 진공에서 녹이거나(VIM) 만든 잉곳을 다시 녹여 굳히는(VAR·ESR) 정련 공정. 개재물이 피로 균열의 시작점이 되는 항공·회전체 부품용 초고강도강·초합금의 필수 공정이다.",
+   "sources": [
+    "ASM Handbook Vol.15 Casting",
+    "SAE AMS 2300 / AMS 2304",
+    "ASTM E45"
+   ],
+   "related": [
+    "fatigue",
+    "fatigue-limit",
+    "toughness",
+    "nickel-superalloy",
+    "maraging-steel",
+    "metal-powder",
+    "porosity"
+   ]
+  },
+  "twinning": {
+   "display": "쌍정 · TWIP (Twinning)",
+   "category": "strengthening",
+   "surface_forms": [
+    "쌍정",
+    "기계적 쌍정",
+    "변형 쌍정",
+    "쌍정 경계",
+    "twinning",
+    "deformation twin",
+    "annealing twin",
+    "twin boundary",
+    "TWIP",
+    "TWIP강",
+    "TWIP 강",
+    "twinning-induced plasticity",
+    "적층결함에너지",
+    "stacking fault energy",
+    "SFE"
+   ],
+   "autolink": [
+    "쌍정",
+    "TWIP",
+    "twinning",
+    "twinning-induced plasticity",
+    "적층결함에너지",
+    "stacking fault energy"
+   ],
+   "short": "결정의 한 영역이 특정 면을 거울면 삼아 원자 배열을 한꺼번에 뒤집으며 변형하는 기구. 새로 생긴 쌍정 경계가 전위의 길을 막아, 고망간 오스테나이트 TWIP 강은 늘어날수록 계속 단단해지며 인장강도 1 GPa 이상에서 연신 50 % 안팎을 낸다.",
+   "sources": [
+    "O. Grässel et al., Int. J. Plasticity 16 (2000) 1391–1409",
+    "B. C. De Cooman, Y. Estrin, S. K. Kim, Acta Mater. 142 (2018) 283–362"
+   ],
+   "related": [
+    "work-hardening",
+    "grain-refinement",
+    "austenite",
+    "ahss",
+    "dislocation",
+    "hydrogen-embrittlement",
+    "crystal-structure"
+   ]
+  },
+  "biocompatibility": {
+   "display": "생체적합성 · 골유착 (Biocompatibility · Osseointegration)",
+   "category": "corrosion",
+   "surface_forms": [
+    "생체적합성",
+    "생체 적합성",
+    "골유착",
+    "골융합",
+    "osseointegration",
+    "biocompatibility",
+    "biocompatible",
+    "ISO 10993",
+    "ASTM F67",
+    "ASTM F136",
+    "ASTM F75",
+    "ASTM F1537",
+    "ASTM F138",
+    "ASTM F3001",
+    "stress shielding",
+    "응력 차폐",
+    "임플란트 금속"
+   ],
+   "autolink": [
+    "생체적합성",
+    "생체 적합성",
+    "골유착",
+    "osseointegration",
+    "biocompatibility"
+   ],
+   "short": "몸속에 넣은 금속이 주변 조직과 탈 없이 지내는 성질 — 체액에서 부식·금속 이온 용출이 적고 독성·알레르기가 없으며, 뼈에 쓰는 경우 표면에 뼈가 직접 붙는 골유착까지 포함한다. 의료용 금속은 조성·청정도를 정한 ASTM F 계열 규격과 ISO 10993 생물학적 평가로 확인한다.",
+   "sources": [
+    "ISO 10993-1",
+    "ASTM F67 · F136 · F75 · F1537 · F138 · F3001",
+    "P.-I. Brånemark et al., Scand. J. Plast. Reconstr. Surg. Suppl. 16 (1977)"
+   ],
+   "related": [
+    "titanium-alloy",
+    "cobalt-alloy",
+    "stainless-steel",
+    "passivation",
+    "corrosion-resistance",
+    "elastic-modulus",
+    "porosity"
    ]
   }
  }

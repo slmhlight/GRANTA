@@ -209,6 +209,10 @@ describe('glossary-link — 라틴 경계', () => {
   it('부분문자열 오탐 없음 ("creepy" 는 creep 아님)', () => {
     expect(linkedSlugs('a creepy result')).not.toContain('creep');
   });
+  it('기호로 끝나는 폼도 공백 사이에서 링크된다 ("γ′", "%IACS")', () => {
+    expect(linkedSlugs('Ni 기지에 γ′ 가 석출된다')).toContain('gamma-prime');
+    expect(linkedSlugs('전도율 45 %IACS 수준')).toContain('electrical-conductivity');
+  });
 });
 
 describe('glossary-link — 중첩·첫등장', () => {

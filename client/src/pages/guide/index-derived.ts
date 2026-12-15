@@ -1731,6 +1731,104 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "자료"
     ],
     "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.9 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC) › 노트: 더 자세히 — 외부 학습 자료"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.1 합금은 앞 합금의 한계에서 태어난다",
+    "keywords": [
+      "합금은 앞 합금의 한계에서 태어난다",
+      "합금은",
+      "합금의",
+      "한계에서",
+      "태어난다"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.1 합금은 앞 합금의 한계에서 태어난다"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "지도 읽는 법",
+    "kind": "note",
+    "keywords": [
+      "지도 읽는 법",
+      "지도",
+      "읽는"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.1 합금은 앞 합금의 한계에서 태어난다 › 노트: 지도 읽는 법"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.3 갈래를 만든 문제들",
+    "keywords": [
+      "갈래를 만든 문제들",
+      "갈래를",
+      "만든",
+      "문제들"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.3 갈래를 만든 문제들"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.4 family 별 계보",
+    "keywords": [
+      "family 별 계보",
+      "family",
+      "계보"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.4 family 별 계보"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.5 LPBF 가 계보에 낸 세 갈래",
+    "keywords": [
+      "LPBF 가 계보에 낸 세 갈래",
+      "LPBF",
+      "계보에",
+      "갈래",
+      "lpbf"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.5 LPBF 가 계보에 낸 세 갈래"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.6 계보로 대체 후보 찾기 — 예제 3개",
+    "keywords": [
+      "계보로 대체 후보 찾기 — 예제 3개",
+      "계보로",
+      "대체",
+      "후보",
+      "찾기",
+      "예제",
+      "3개"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.6 계보로 대체 후보 찾기 — 예제 3개"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 15,
+    "chapterLabel": "재료 개발 계보",
+    "section": "15.7 계보 지도 밖의 LPBF 재료",
+    "keywords": [
+      "계보 지도 밖의 LPBF 재료",
+      "계보",
+      "지도",
+      "밖의",
+      "LPBF",
+      "재료",
+      "lpbf"
+    ],
+    "snippet": "Ch.15 재료 개발 계보 › 15.7 계보 지도 밖의 LPBF 재료"
   }
 ];
 
@@ -1975,6 +2073,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch14",
       "chapterN": 12,
       "chapterLabel": "산업 case study 5선"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "fracture-toughness": [
@@ -2016,6 +2119,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch2",
       "chapterN": 5,
       "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "tensile-strength": [
@@ -2088,6 +2196,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch9",
       "chapterN": 10,
       "chapterLabel": "AM (적층제조) 특화 주의사항"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "forging": [
@@ -2105,6 +2218,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch12",
       "chapterN": 11,
       "chapterLabel": "인증·가공·시제품 시험"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "casting": [
@@ -2117,9 +2235,19 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch12",
       "chapterN": 11,
       "chapterLabel": "인증·가공·시제품 시험"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "sintering": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
+    },
     {
       "ch": "ch9",
       "chapterN": 10,
@@ -2231,6 +2359,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 4,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "maraging-steel": [
@@ -2238,6 +2371,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch10",
       "chapterN": 3,
       "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "tensile-stress": [
@@ -2252,6 +2390,13 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch11",
       "chapterN": 9,
       "chapterLabel": "흔한 설계 실수 10선"
+    }
+  ],
+  "stainless-steel": [
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "duplex-stainless-steel": [
@@ -2281,6 +2426,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch9",
       "chapterN": 10,
       "chapterLabel": "AM (적층제조) 특화 주의사항"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "carbon-steel": [
@@ -2337,6 +2487,25 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 4,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
+    }
+  ],
+  "copper-alloy": [
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
+    }
+  ],
+  "titanium-alloy": [
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "cobalt-alloy": [
@@ -2344,6 +2513,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch7",
       "chapterN": 1,
       "chapterLabel": "실전 사례 16선"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 14,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
     }
   ],
   "magnesium-alloy": [
@@ -2403,6 +2577,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 4,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
     }
   ],
   "impact-strength": [
@@ -2539,6 +2718,46 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch9",
       "chapterN": 10,
       "chapterLabel": "AM (적층제조) 특화 주의사항"
+    }
+  ],
+  "gamma-prime": [
+    {
+      "ch": "ch1",
+      "chapterN": 4,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
+    }
+  ],
+  "directional-solidification": [
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
+    }
+  ],
+  "heat-resistant-steel": [
+    {
+      "ch": "ch16",
+      "chapterN": 15,
+      "chapterLabel": "재료 개발 계보"
+    }
+  ],
+  "high-temperature-oxidation": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
+    }
+  ],
+  "biocompatibility": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
     }
   ]
 };

@@ -10,6 +10,7 @@ import Home from "./pages/Home";
 // R186 — Wizard 기능 영구 제거. 사용자: 너무 낮은 레벨 즉시 사용 배제, Guide 차근차근 학습 유도.
 const Guide = lazy(() => import("./pages/Guide"));
 const GuideTermPage = lazy(() => import("./pages/guide/GuideTermPage"));
+const GuideLineagePage = lazy(() => import("./pages/guide/GuideLineagePage"));
 const Tools = lazy(() => import("./pages/Tools"));
 const RouteLoader = () => <div className="flex items-center justify-center min-h-screen text-sm text-muted-foreground">Loading…</div>;
 
@@ -26,6 +27,7 @@ function AppRouter() {
           <Route path={"/"} component={Home} />
           <Route path={"/guide"} component={Guide} />
           <Route path={"/guide/term/:slug"} component={GuideTermPage} />
+          <Route path={"/guide/lineage/:family"} component={GuideLineagePage} />
           <Route path={"/guide/:section"} component={Guide} />
           <Route path={"/tools"} component={Tools} />
           <Route path={"/404"} component={NotFound} />
