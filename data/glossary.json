@@ -2286,12 +2286,22 @@
     "nickel silver",
     "니켈 실버",
     "non-sparking",
-    "비발화"
+    "비발화",
+    "tough pitch",
+    "터프피치동",
+    "전기동",
+    "무산소동",
+    "탈산동",
+    "ETP"
    ],
    "autolink": [
     "구리 합금",
     "copper alloy",
-    "동합금"
+    "동합금",
+    "전기동",
+    "무산소동",
+    "탈산동",
+    "ETP"
    ],
    "short": "전기·열전도(순동)와 내식·내해수(청동·백동), 스프링 강도(BeCu)까지 아우르는 오래된 합금 가족. 아연을 넣으면 황동, 주석·알루미늄을 넣으면 청동, 니켈을 넣으면 백동 — 첨가 원소가 이름과 용도를 정한다. 전도도와 강도는 대체로 반비례한다.",
    "sources": [
@@ -2303,7 +2313,9 @@
     "galvanic",
     "drawing",
     "solid-solution-strengthening",
-    "uns-numbering"
+    "uns-numbering",
+    "electrical-conductivity",
+    "hydrogen-embrittlement"
    ]
   },
   "titanium-alloy": {
@@ -4599,13 +4611,22 @@
     "9Cr-1Mo",
     "2.25Cr-1Mo",
     "Type IV",
-    "Nelson curve"
+    "Nelson curve",
+    "초초임계",
+    "초초임계압",
+    "USC",
+    "A-USC",
+    "ultra-supercritical",
+    "advanced ultra-supercritical"
    ],
    "autolink": [
     "내열강",
     "CSEF",
     "9Cr-1Mo",
-    "2.25Cr-1Mo"
+    "2.25Cr-1Mo",
+    "초초임계",
+    "A-USC",
+    "ultra-supercritical"
    ],
    "short": "보일러·배관·반응기처럼 수백 °C 에서 압력을 수십 년 견뎌야 하는 자리에, 크롬·몰리브데넘(+바나듐·니오븀·텅스텐)으로 크리프 강도를 높인 페라이트계 저합금강. 2.25Cr-1Mo(T/P22)에서 개질 9Cr-1Mo(Grade 91)·Grade 92 같은 크리프 강도 강화 페라이트강(CSEF)으로 발전했다.",
    "sources": [
@@ -4802,6 +4823,99 @@
     "corrosion-resistance",
     "elastic-modulus",
     "porosity"
+   ]
+  },
+  "weldability": {
+   "display": "용접성 (Weldability)",
+   "category": "processing",
+   "surface_forms": [
+    "용접성",
+    "용접 균열",
+    "weldability",
+    "weld cracking",
+    "응고 균열",
+    "solidification cracking",
+    "점용접",
+    "저항 점용접",
+    "spot welding",
+    "resistance spot welding",
+    "Prager-Shira"
+   ],
+   "autolink": [
+    "용접성",
+    "weldability",
+    "점용접",
+    "spot welding"
+   ],
+   "short": "재료를 녹여 붙였을 때 균열·취화 없이 필요한 성질을 내는 정도. 강은 탄소당량이 높을수록 열영향부의 저온(수소) 균열이, 알루미늄 고강도 합금·완전 오스테나이트 합금은 응고 균열이, γ′ 가 많은 니켈 합금은 변형시효 균열이 문제다. LPBF 는 작은 용접을 수없이 반복하는 공정이라, 용접이 어려운 합금은 대개 LPBF 로도 균열 없이 만들기 어렵다.",
+   "sources": [
+    "ASM Handbook Vol. 6 — Welding, Brazing, and Soldering",
+    "S. Kou, Welding Metallurgy, 2nd ed., Wiley (2003)",
+    "J. C. Lippold, S. D. Kiser, J. N. DuPont, Welding Metallurgy and Weldability of Nickel-Base Alloys, Wiley (2009)",
+    "J. H. Martin et al., Nature 549 (2017) 365–369"
+   ],
+   "related": [
+    "carbon-equivalent",
+    "hot-cracking",
+    "pwht",
+    "hydrogen-embrittlement",
+    "gamma-prime",
+    "lpbf",
+    "nickel-superalloy",
+    "aluminum-alloy"
+   ]
+  },
+  "wear": {
+   "display": "마모 · 내마모성 (Wear)",
+   "category": "mechanical",
+   "surface_forms": [
+    "마모",
+    "내마모",
+    "내마모성",
+    "마모 저항",
+    "연삭 마모",
+    "침식 마모",
+    "wear resistance",
+    "abrasive wear",
+    "adhesive wear",
+    "erosive wear",
+    "Archard",
+    "마모 계수",
+    "wear coefficient",
+    "트라이볼로지",
+    "tribology",
+    "ASTM G65",
+    "ASTM G99",
+    "핀-온-디스크",
+    "pin-on-disk"
+   ],
+   "autolink": [
+    "마모",
+    "내마모",
+    "내마모성",
+    "연삭 마모",
+    "침식 마모",
+    "wear resistance",
+    "abrasive wear",
+    "트라이볼로지",
+    "tribology"
+   ],
+   "short": "맞닿아 움직이는 표면에서 재료가 조금씩 떨어져 나가는 현상과, 그에 버티는 성질. 단단한 입자가 긁어 파는 연삭 마모, 맞닿은 돌기가 붙었다 뜯기는 응착 마모, 입자·액적이 부딪히는 침식 마모로 나뉜다. 대체로 경도가 높고 단단한 탄화물이 많을수록 덜 닳지만, 상대 재료·윤활·하중이 함께 정하는 시스템 성질이다.",
+   "sources": [
+    "J. F. Archard, J. Appl. Phys. 24 (1953) 981–988",
+    "M. M. Khruschov, Wear 28 (1974) 69–88",
+    "I. M. Hutchings, P. Shipway, Tribology, 2nd ed., Butterworth-Heinemann (2017)",
+    "ASTM G65 · ASTM G99"
+   ],
+   "related": [
+    "hardness",
+    "carbide",
+    "tool-steel",
+    "galling",
+    "cobalt-alloy",
+    "high-speed-steel",
+    "cemented-carbide",
+    "work-hardening"
    ]
   }
  }

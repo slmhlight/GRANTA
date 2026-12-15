@@ -45,6 +45,8 @@ describe('재료 개발 계보 — 데이터', () => {
       ['TWIP', 'twinning'], ['쌍정', 'twinning'], ['골유착', 'biocompatibility'], ['진공 재용해', 'remelting'],
       ['Al-Li', 'aluminum-alloy'], ['세미오스테나이트', 'stainless-steel'], ['기계적 합금화', 'dispersion-strengthening'],
       ['하드페이싱', 'cobalt-alloy'], ['제어압연', 'tmcp'], ['핫스탬핑', 'ahss'], ['뜨임취성', 'tempering'],
+      ['용접성', 'weldability'], ['점용접', 'weldability'], ['내마모', 'wear'], ['전기동', 'copper-alloy'],
+      ['무산소동', 'copper-alloy'], ['초초임계', 'heat-resistant-steel'],
     ];
     // 같은 용어는 글마다 첫 등장 한 번만 링크되므로, 그 표기가 든 글에 해당 용어 링크가 있는지를 본다.
     const missing = expected.filter(([form, slug]) => {

@@ -2759,5 +2759,44 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 1,
       "chapterLabel": "실전 사례 16선"
     }
+  ],
+  "weldability": [
+    {
+      "ch": "ch11",
+      "chapterN": 9,
+      "chapterLabel": "흔한 설계 실수 10선"
+    }
+  ],
+  "wear": [
+    {
+      "ch": "ch7",
+      "chapterN": 1,
+      "chapterLabel": "실전 사례 16선"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 3,
+      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택"
+    },
+    {
+      "ch": "ch1",
+      "chapterN": 4,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 10,
+      "chapterLabel": "AM (적층제조) 특화 주의사항"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 11,
+      "chapterLabel": "인증·가공·시제품 시험"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 12,
+      "chapterLabel": "산업 case study 5선"
+    }
   ]
 };

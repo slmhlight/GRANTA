@@ -3955,6 +3955,97 @@ def fig_osseointegration():
     save(fig, "osseointegration")
 
 
+def fig_weldability():
+    """용접 균열 세 갈래(개략)와 γ′ 니켈 합금의 Al·Ti 함량 — 조성은 DB 조성 범위의 중간값."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.0), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    t = np.linspace(0, np.pi, 60)
+    ax1.add_patch(Rectangle((0, 0), 8, 2, facecolor="#e6e9ed", edgecolor=C_AX, lw=1.0))
+    ax1.add_patch(Polygon(np.column_stack([4 + 2.25 * np.cos(t), 2 - 1.8 * np.sin(t)]), closed=True,
+                          facecolor="#f1dfc4", edgecolor="none"))
+    ax1.add_patch(Polygon(np.column_stack([4 + 1.5 * np.cos(t), 2 - 1.25 * np.sin(t)]), closed=True,
+                          facecolor="#e9b98d", edgecolor=C_AX, lw=0.9))
+    ax1.add_patch(Polygon(np.column_stack([4 + 1.5 * np.cos(t), 2 + 0.35 * np.sin(t)]), closed=True,
+                          facecolor="#e9b98d", edgecolor=C_AX, lw=0.9))
+    zig = lambda x0, y0, y1, n=6, a=0.07: (x0 + a * (-1) ** np.arange(n), np.linspace(y0, y1, n))
+    for (xs, ys) in (zig(4.0, 0.9, 2.25), zig(2.05, 1.95, 1.05), zig(5.85, 1.9, 1.1)):
+        ax1.plot(xs, ys, color=C_M, lw=1.6)
+    ax1.text(4.0, 0.45, "용착금속", ha="center", fontsize=7.8, color=C_AX)
+    ax1.text(6.9, 0.35, "열영향부(HAZ)", ha="center", fontsize=7.8, color="#a07a10")
+    ax1.annotate("응고 균열\nAl 합금 · 완전 오스테나이트", xy=(4.05, 2.15), xytext=(4.0, 3.35), ha="center", fontsize=8.0,
+                 color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
+    ax1.annotate("저온(수소) 균열\n탄소당량 높은 강", xy=(2.05, 1.5), xytext=(0.9, 3.35), ha="center", fontsize=8.0,
+                 color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
+    ax1.annotate("변형시효 균열\nγ′ 니켈 합금", xy=(5.85, 1.5), xytext=(7.1, 3.35), ha="center", fontsize=8.0,
+                 color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
+    ax1.set_xlim(-0.3, 8.3); ax1.set_ylim(-0.1, 4.3); ax1.set_aspect("equal"); ax1.axis("off")
+    ax1.set_title("(a) 용접부 단면 — 재료마다 깨지는 곳이 다르다 (개략)", fontsize=9.6, color=C_AX)
+    ti = np.linspace(0, 4.6, 10)
+    ax2.fill_between(ti, 3 - 0.5 * ti, 6.2, color="#f4d6d3", alpha=0.7, lw=0)
+    ax2.plot(ti, 3 - 0.5 * ti, color=C_M, lw=1.4, ls="--")
+    ax2.text(0.15, 5.85, "균열 민감 — 용접·LPBF 가 어렵다", fontsize=8.0, color=C_M, va="top")
+    ax2.text(0.15, 0.25, "용접 가능", fontsize=8.0, color=C_OK)
+    pts = [("718", 0.90, 0.50, (6, 4)), ("282", 2.10, 1.50, (6, -10)), ("Waspaloy", 3.00, 1.40, (-14, -13)),
+           ("René 41", 3.15, 1.60, (-46, 8)), ("IN939", 3.70, 1.90, (5, 5)), ("IN738", 3.45, 3.45, (6, 3)),
+           ("CM247LC", 0.70, 5.50, (7, -3))]
+    for name, x, y, off in pts:
+        ok = y + 0.5 * x < 3
+        ax2.plot(x, y, "o", ms=6, color=C_OK if ok else C_M)
+        ax2.annotate(name, (x, y), xytext=off, textcoords="offset points", fontsize=8.0, color=C_AX)
+    ax2.set_xlim(0, 4.6); ax2.set_ylim(0, 6.2)
+    ax2.set_xlabel("Ti (wt%)", fontsize=8.6); ax2.set_ylabel("Al (wt%)", fontsize=8.6)
+    ax2.tick_params(labelsize=7.8)
+    ax2.set_title("(b) γ′ 합금의 Al·Ti 와 용접성 경계(개략)", fontsize=9.6, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.98, top=0.88, bottom=0.13, wspace=0.18)
+    save(fig, "weldability-cracks")
+
+
+def fig_wear_modes():
+    """마모의 세 형태(개략)와 Archard 관계 — 경도가 높을수록 같은 거리에서 덜 닳는다."""
+    fig, axes = plt.subplots(1, 4, figsize=(10.0, 3.4), gridspec_kw=dict(width_ratios=[1, 1, 1, 1.25]))
+    for ax in axes[:3]:
+        ax.set_xlim(0, 4); ax.set_ylim(0, 3.2); ax.set_aspect("equal"); ax.axis("off")
+    a = axes[0]
+    a.add_patch(Polygon([(0, 0), (4, 0), (4, 1.4), (2.6, 1.4), (2.4, 1.05), (0.0, 1.05)], closed=True,
+                        facecolor="#cfd6de", edgecolor=C_AX, lw=1.0))
+    a.add_patch(Polygon([(2.55, 1.4), (2.85, 2.2), (3.35, 1.95), (3.2, 1.4)], closed=True, facecolor="#5b6b7a", edgecolor="none"))
+    a.annotate("", xy=(3.9, 2.5), xytext=(2.2, 2.5), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.2))
+    a.text(3.0, 2.75, "단단한 입자", ha="center", fontsize=7.8, color=C_AX)
+    a.text(1.1, 0.55, "지나간 자리의 홈", ha="center", fontsize=7.6, color=C_AX)
+    a.set_title("연삭 마모", fontsize=9.6, color=C_AX)
+    b = axes[1]
+    xs = np.linspace(0, 4, 9)
+    b.add_patch(Polygon([(0, 0)] + [(x, 1.0 + (0.25 if i % 2 else 0)) for i, x in enumerate(xs)] + [(4, 0)], closed=True,
+                        facecolor="#cfd6de", edgecolor=C_AX, lw=1.0))
+    b.add_patch(Polygon([(0, 2.6)] + [(x, 1.5 - (0.25 if i % 2 else 0)) for i, x in enumerate(xs)] + [(4, 2.6)], closed=True,
+                        facecolor="#e9b98d", edgecolor=C_AX, lw=1.0))
+    b.add_patch(Circle((1.5, 1.27), 0.1, facecolor=C_M, edgecolor="none"))
+    b.annotate("붙었다 뜯겨 옮겨 간 조각", xy=(1.5, 1.27), xytext=(2.0, 0.3), ha="center", fontsize=7.6, color=C_M,
+               arrowprops=dict(arrowstyle="->", color=C_M, lw=0.9))
+    b.annotate("", xy=(3.6, 2.85), xytext=(1.9, 2.85), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.2))
+    b.set_title("응착 마모", fontsize=9.6, color=C_AX)
+    c = axes[2]
+    c.add_patch(Rectangle((0, 0), 4, 1.0, facecolor="#cfd6de", edgecolor=C_AX, lw=1.0))
+    for x in (0.9, 2.0, 3.1):
+        c.add_patch(Polygon(np.column_stack([x + 0.22 * np.cos(np.linspace(0, np.pi, 12)),
+                                             1.0 - 0.14 * np.sin(np.linspace(0, np.pi, 12))]), closed=True,
+                            facecolor="white", edgecolor=C_AX, lw=0.6))
+        c.add_patch(Circle((x - 0.55, 2.3), 0.1, facecolor="#5b6b7a", edgecolor="none"))
+        c.annotate("", xy=(x - 0.05, 1.15), xytext=(x - 0.5, 2.2), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.0))
+    c.text(2.0, 2.75, "입자·액적이 부딪힘", ha="center", fontsize=7.8, color=C_AX)
+    c.set_title("침식 마모", fontsize=9.6, color=C_AX)
+    d = axes[3]
+    s = np.linspace(0, 1, 10)
+    d.plot(s, 0.9 * s, color=C_M, lw=1.8, label="무른 금속 (H 낮음)")
+    d.plot(s, 0.25 * s, color=C_A, lw=1.8, label="경화강·탄화물 (H 높음)")
+    d.text(0.05, 0.88, "V = K·F·s / H", fontsize=9.4, color=C_AX, va="top")
+    d.set_xlim(0, 1); d.set_ylim(0, 1); d.set_xticks([]); d.set_yticks([])
+    d.set_xlabel("미끄럼 거리 s", fontsize=8.6); d.set_ylabel("마모 부피 V", fontsize=8.6)
+    d.legend(fontsize=7.6, loc="upper left", bbox_to_anchor=(0.0, 0.8), frameon=False)
+    d.set_title("Archard 관계 (개략)", fontsize=9.6, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.86, bottom=0.1, wspace=0.12)
+    save(fig, "wear-modes")
+
+
 if __name__ == "__main__":
     fig_modulus_temperature()
     fig_conductivity_strength()
@@ -4056,4 +4147,6 @@ if __name__ == "__main__":
     fig_remelting()
     fig_twin_boundary()
     fig_osseointegration()
+    fig_weldability()
+    fig_wear_modes()
     print("done →", os.path.abspath(OUT))

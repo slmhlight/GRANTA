@@ -4844,6 +4844,10 @@
      "body": "순동은 σy ~70 MPa(연질)로 약하다. 강화하려면 무언가를 넣어야 하는데, 넣는 순간 전자를 산란시켜 전도도가 깎인다. 이 딜레마의 우아한 해법이 석출경화 — CuCrZr·BeCu 는 석출물이 강도를 만들고 기지는 비교적 순수하게 남아, '강한데 전도되는' 예외를 만든다. 로켓 연소실(GRCop)과 저항용접 전극이 이 원리 위에 서 있다."
     },
     {
+     "heading": "순동의 등급 — 전기동·무산소동·탈산동",
+     "body": "순동도 산소를 어떻게 다뤘느냐에 따라 등급이 갈린다. 가장 흔한 전기동(ETP, C11000)은 전해 정련한 구리를 녹여 산소를 0.04 % 이하로 남긴 것으로, 이 산소가 불순물을 산화물로 묶어 전도도 100 %IACS 를 낸다. 대신 산소가 만든 Cu₂O 는 수소 분위기에서 가열하면 수소와 반응해 결정립계에 수증기를 만들고, 그 압력으로 구리가 안에서 갈라진다(수소취화). 브레이징·용접·수소 분위기 Annealing 에서 문제가 되는 이유다. 그래서 산소를 거의 없앤 무산소동(OF, C10200)과 순도 99.99 % 의 OFE(C10100)가 진공 부품·초전도·고주파 도체에 쓰이고, 인으로 산소를 잡은 탈산동(DHP, C12200)은 남은 인 때문에 전도도가 85 %IACS 로 낮지만 용접·브레이징이 쉬워 배관·열교환기에 쓴다. 점용접 전극처럼 열과 압력을 함께 받는 자리는 순동이 금방 물러지므로 석출경화한 CuCrZr 로 넘어간다."
+    },
+    {
      "heading": "주의점",
      "body": "① 황동의 탈아연(dezincification)·암모니아 SCC — 고Zn 황동은 수질·환경을 가린다.\n② 해수용 백동·NAB 도 유속 한계(침식부식)가 있다.\n③ BeCu 가공은 발암성 분진 규정(전용 지침 참조)이 따른다.\n④ 강 구조물과 접촉 시 구리가 음극이 되어 상대를 부식시킨다(갈바닉 — 면적비 주의).\n⑤ 고온 강도는 낮다 — 200 °C 넘는 구조엔 부적합(석출경화동 예외적 ~450 °C)."
     }
@@ -4869,7 +4873,10 @@
    "refs": [
     "ASM Handbook Vol.2 (Nonferrous)",
     "CDA Standards Handbook",
-    "ASTM B152/B16"
+    "ASTM B152/B16",
+    "ASTM B170 — Oxygen-Free Electrolytic Copper — Refinery Shapes",
+    "ASTM F68 — Oxygen-Free Copper in Wrought Forms for Electron Devices",
+    "Copper Development Association, UNS C10100 · C10200 · C11000 · C12200 data sheets"
    ]
   },
   "titanium-alloy": {
@@ -5215,7 +5222,7 @@
     },
     {
      "heading": "HSLA — 미세합금과 짝을 이루는 강",
-     "body": "고장력 저합금강(HSLA)은 탄소를 늘리지 않고 니오븀·바나듐을 0.05% 안팎만 넣어 강도를 올린 구조강이다. 미세한 탄질화물이 결정립 성장을 막아 결정립을 잘게 하므로(Hall-Petch) 강도가 오르고, 탄소를 안 늘렸으니 용접성은 탄소강과 비슷하게 남는다. ASTM A572 Grade 50 은 이 방법으로 항복 345 MPa 를 보증해 A36(250 MPa)보다 38% 높였다. TMCP 는 같은 미세합금강을 압연 온도와 냉각으로 더 잘게 다듬어, 송유관용 X70 처럼 강도와 −40 °C 인성을 함께 얻는다."
+     "body": "고장력 저합금강(HSLA)은 탄소를 늘리지 않고 니오븀·바나듐을 0.05% 안팎만 넣어 강도를 올린 구조강이다. 미세한 탄질화물이 결정립 성장을 막아 결정립을 잘게 하므로(Hall-Petch) 강도가 오르고, 탄소를 안 늘렸으니 용접성은 탄소강과 비슷하게 남는다. ASTM [[a572-grade-50|A572 Grade 50]] 은 이 방법으로 항복 345 MPa 를 보증해 A36(250 MPa)보다 38% 높였다. TMCP 는 같은 미세합금강을 압연 온도와 냉각으로 더 잘게 다듬어, 송유관용 X70 처럼 강도와 −40 °C 인성을 함께 얻는다."
     },
     {
      "heading": "주의점",
@@ -9445,7 +9452,7 @@
     },
     {
      "heading": "세대 — 증기 온도를 따라 올라간 조성",
-     "body": "1.25Cr-0.5Mo(T/P11)와 2.25Cr-1Mo(T/P22)가 첫 세대다. 발전 효율을 올리려 증기 온도를 600 °C 부근까지 올리자 이들의 크리프 강도가 모자랐고, 미국 ORNL 이 기존 9Cr-1Mo 에 바나듐·니오븀을 균형 있게 넣고 질소를 의도적으로 합금화한 개질 9Cr-1Mo(Grade 91)를 내놓았다(1982년 상용, 1984년 ASME 승인). 텅스텐을 더한 Grade 92 가 그 위를 잇고, 700 °C 를 넘는 초초임계(A-USC) 보일러는 오스테나이트강과 니켈 합금(Inconel 740H)의 영역이다."
+     "body": "1.25Cr-0.5Mo(T/P11)와 2.25Cr-1Mo(T/P22)가 첫 세대다. 발전 효율을 올리려 증기 온도를 600 °C 부근까지 올리자 이들의 크리프 강도가 모자랐고, 미국 ORNL 이 기존 9Cr-1Mo 에 바나듐·니오븀을 균형 있게 넣고 질소를 의도적으로 합금화한 개질 9Cr-1Mo([[grade-91|Grade 91]])를 내놓았다(1982년 상용, 1984년 ASME 승인). 텅스텐을 더한 Grade 92 가 그 위를 잇고, 700 °C 를 넘는 초초임계(A-USC) 보일러는 오스테나이트강과 니켈 합금([[inconel-740h|Inconel 740H]])의 영역이다."
     },
     {
      "heading": "강화 기구 — Tempering된 마르텐사이트와 MX",
@@ -9630,7 +9637,7 @@
     },
     {
      "heading": "규격 — 같은 합금도 의료용 등급이 따로 있다",
-     "body": "순티타늄은 ASTM F67, Ti-6Al-4V 는 산소를 낮춘 ELI 등급(ASTM F136, Grade 23)이 파괴인성 때문에 임플란트의 기준이다. 코발트 합금은 주조 ASTM F75 와 단조 ASTM F1537 두 갈래이고, 스테인리스는 316LVM(ASTM F138)이다. 적층제조 쪽에는 분말층 용융(PBF)으로 만든 Ti-6Al-4V ELI 를 다루는 ASTM F3001 같은 규격이 따로 있다. 최종 기기의 생체적합성은 재료 이름이 아니라 완성품 단위로 ISO 10993 시험 체계에 따라 평가한다."
+     "body": "순티타늄은 ASTM F67, Ti-6Al-4V 는 산소를 낮춘 ELI 등급(ASTM F136, [[ti-6al-4v|Grade 23]])이 파괴인성 때문에 임플란트의 기준이다. 코발트 합금은 주조 ASTM F75 와 단조 ASTM F1537 두 갈래이고, 스테인리스는 316LVM(ASTM F138)이다. 적층제조 쪽에는 분말층 용융(PBF)으로 만든 Ti-6Al-4V ELI 를 다루는 ASTM F3001 같은 규격이 따로 있다. 최종 기기의 생체적합성은 재료 이름이 아니라 완성품 단위로 ISO 10993 시험 체계에 따라 평가한다."
     },
     {
      "heading": "주의점 — 강성과 잔류물",
@@ -9660,6 +9667,123 @@
     "ASTM F67 (unalloyed Ti) · F136 (Ti-6Al-4V ELI) · F75 (cast Co-28Cr-6Mo) · F1537 (wrought Co-28Cr-6Mo) · F138 (316LVM) · F3001 (Ti-6Al-4V ELI by powder bed fusion)",
     "P.-I. Brånemark et al., \"Osseointegrated implants in the treatment of the edentulous jaw. Experience from a 10-year period\", Scandinavian Journal of Plastic and Reconstructive Surgery Suppl. 16 (1977) 1–132",
     "M. Niinomi, \"Recent metallic materials for biomedical applications\", Metallurgical and Materials Transactions A 33 (2002) 477–486"
+   ]
+  },
+  "weldability": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "weldability-cracks",
+     "body": "용접은 좁은 부위를 순간적으로 녹였다가 빠르게 식히는 일이다. 녹았다 굳은 용착금속은 주조 조직이 되고, 그 옆의 열영향부(HAZ)는 녹지는 않았지만 급하게 가열·냉각된 조직이 된다. 용접성은 한 가지 물성값이 아니라 \"이 재료를 이 방법으로 붙였을 때 균열 없이 필요한 강도·인성·내식성이 나오는가\"에 대한 판정이다. 깨지는 기구가 재료 가족마다 달라서, 어떤 합금이 용접이 어렵다고 할 때는 무엇 때문인지부터 구분해야 한다."
+    },
+    {
+     "heading": "강 — 탄소당량과 저온 균열",
+     "body": "탄소와 합금 원소가 많을수록 열영향부가 Quenching 된 것처럼 단단한 마르텐사이트가 되고, 용접 중 들어온 수소가 그곳에 모여 용접 후 몇 시간에서 며칠 뒤에 균열이 생긴다(지연 균열). 그래서 탄소당량(CE)이 높은 강은 예열, 저수소 용접봉, 용접 후 열처리(PWHT)로 관리한다. 구조강이 탄소를 낮추고 니오븀·바나듐 미세합금과 제어압연으로 강도를 올린 것(A572·A992)도 용접성을 지키기 위해서였다. 4140·4340 같은 조질강은 예열과 용접 후 Tempering 없이는 용접하지 않는 것이 원칙이다."
+    },
+    {
+     "heading": "알루미늄·오스테나이트 — 응고 균열",
+     "body": "응고 온도 범위가 넓은 합금은 마지막까지 남은 얇은 액막이 수축을 버티지 못해 결정립계를 따라 갈라진다. 7075 같은 2xxx·7xxx 고강도 알루미늄 합금이 아크 용접에서 깨지는 이유이고, 그래서 이 합금들은 리벳·볼트나 용융 없이 붙이는 방법으로 접합해 왔다. 스테인리스는 응고 초기에 δ 페라이트가 조금 생기도록 조성을 맞추면 δ 페라이트가 황·인을 녹여 담아 균열을 막는다. 페라이트가 생기지 않는 완전 오스테나이트 합금이 용접에서 더 까다로운 이유다."
+    },
+    {
+     "heading": "니켈 합금 — γ′ 와 변형시효 균열",
+     "body": "γ′ 를 만드는 알루미늄·티타늄이 많을수록, 용접 후 열처리나 다층 용접의 재가열 중에 γ′ 가 빠르게 석출하며 열영향부가 수축·경화하고, 잔류응력이 풀리기 전에 균열이 난다. 1960년대 Prager 와 Shira 가 알루미늄·티타늄 함량으로 용접성 경계를 그린 도표가 지금도 출발점으로 쓰인다. Inconel 718 은 니오븀으로 석출이 느린 γ″ 를 강화상으로 써서 이 문제를 피했고, Haynes 282 는 γ′ 양을 조절해 용접할 수 있는 강도를 확보했다. 반대로 IN738LC·CM247LC 같은 주조 합금은 경계 위쪽에 있어 용접 보수가 어렵다."
+    },
+    {
+     "heading": "LPBF 와 용접성 — 대체할 때 먼저 볼 것",
+     "body": "LPBF 는 수십 μm 크기의 용융풀을 수백만 번 반복하는, 아주 작은 용접의 연속이다. 그래서 아크 용접이 쉬운 합금(316L·625·718·AlSi10Mg·Ti-6Al-4V)이 먼저 LPBF 표준 재료가 됐고, 7075·IN738LC·CM247LC 처럼 응고 균열이나 변형시효 균열에 민감한 합금은 공정 조건·예열·조성 보정 없이는 미세 균열이 남는다. 2017년 Martin 등은 7075 분말에 지르코늄 핵생성 입자를 입혀 주상정을 등축정으로 바꿈으로써 균열 없이 찍었다. 기존 부품의 재료가 용접이 어려운 합금이면, 같은 합금의 LPBF 균열·HIP 이후 상태를 먼저 확인하고, 없으면 용접성이 좋은 이웃 합금(IN738 대신 Haynes 282, 7075 대신 Al-Mg-Sc 계 Scalmalloy 등)을 후보로 본다."
+    },
+    {
+     "heading": "점용접과 주의점",
+     "body": "자동차 차체 강판은 아크 대신 구리 전극으로 눌러 큰 전류를 흘리는 저항 점용접으로 잇는다. 강도가 높은 핫스탬핑강은 너깃(녹았다 굳은 점)이 단단하고 취약해지기 쉬워 전류·가압 조건을 따로 잡고, 전극은 매 타점마다 달궈져도 무르지 않는 CuCrZr 를 쓴다. 용접성은 조건부 판정이라 판 두께, 구속, 이음 형상, 용접법, 예열·입열량에 따라 같은 합금도 결과가 달라진다. 실제 부품은 규격의 용접 절차 시험(WPS·PQR)으로 확인한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AlSi10Mg LPBF — As-built",
+     "id": "C_0015"
+    },
+    {
+     "label": "Inconel 718 LPBF — Solution Age",
+     "id": "C_0113"
+    },
+    {
+     "label": "Haynes 282 LPBF — As-built",
+     "id": "C_0043"
+    },
+    {
+     "label": "Inconel 738 (IN738) LPBF — HIP",
+     "id": "C_0119"
+    },
+    {
+     "label": "Scalmalloy LPBF — Stress-relieved",
+     "id": "C_0024"
+    }
+   ],
+   "refs": [
+    "ASM Handbook, Vol. 6 — Welding, Brazing, and Soldering, ASM International (1993)",
+    "S. Kou, Welding Metallurgy, 2nd ed., Wiley (2003)",
+    "J. C. Lippold, S. D. Kiser, J. N. DuPont, Welding Metallurgy and Weldability of Nickel-Base Alloys, Wiley (2009)",
+    "M. Prager, C. S. Shira, \"Welding of precipitation-hardening nickel-base alloys\", Welding Research Council Bulletin 128 (1968)",
+    "J. H. Martin et al., \"3D printing of high-strength aluminium alloys\", Nature 549 (2017) 365–369",
+    "AWS D1.1 — Structural Welding Code — Steel"
+   ]
+  },
+  "wear": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "wear-modes",
+     "body": "마모는 표면이 맞닿아 움직일 때 재료가 조금씩 떨어져 나가는 현상이다. 크게 세 형태가 있다. 연삭 마모는 단단한 입자나 돌기가 무른 표면을 긁어 홈을 파는 것으로, 흙·모래·광석을 다루는 부품과 절삭공구에서 생긴다. 응착 마모는 맞닿은 돌기가 압력으로 붙었다가 뜯기며 조각이 상대 쪽으로 옮겨 가는 것이고, 심해지면 표면이 뜯겨 눌어붙는 갈링이 된다. 침식 마모는 입자나 액적이 부딪혀 표면을 떼어 내는 것으로 펌프 임펠러·증기 터빈 날개에서 생긴다. 이 밖에 반복 접촉 응력으로 표면이 패는 피팅, 미세한 진동으로 생기는 프레팅이 있다."
+    },
+    {
+     "heading": "Archard 식 — 경도가 출발점",
+     "body": "1953년 Archard 는 미끄럼 마모량 V 가 하중 F 와 미끄럼 거리 s 에 비례하고 경도 H 에 반비례한다는 식(V = K·F·s / H)을 정리했다. 마모 계수 K 는 재료 쌍·윤활·환경에 따라 몇 자릿수나 달라지므로, 이 식은 절대값을 계산하기보다 같은 조건에서 재료를 비교하는 데 쓴다. 순금속의 연삭 마모 저항이 경도에 거의 비례한다는 Khruschov 의 측정도 있지만, 열처리한 강은 같은 경도라도 조직에 따라 결과가 달라진다. 경도만 맞추면 된다는 판단이 위험한 이유다."
+    },
+    {
+     "heading": "탄화물과 기지 — 공구강·코발트 합금의 방법",
+     "body": "연삭 마모에서는 마모를 일으키는 입자(대개 석영 모래)보다 단단한 상이 표면에 있느냐가 결과를 가른다. D2 의 크롬 탄화물, 고속도강·CPM 강의 바나듐 탄화물, Stellite 의 크롬 탄화물이 그 역할을 한다. 탄화물을 붙잡고 충격을 견디는 것은 기지의 몫이라, 탄화물이 크고 많을수록 내마모성은 오르지만 인성은 떨어진다. 분말야금 CPM 강은 탄화물을 잘고 고르게 퍼뜨려 이 상충을 줄였다. 하드필드 망간강은 반대로, 충격을 받으면 표면이 가공경화되어 내마모성이 생기는 경우다."
+    },
+    {
+     "heading": "닳는 면만 단단하게 — 표면 처리와 피복",
+     "body": "부품 전체를 단단하게 하면 깨지기 쉬우므로 마모가 생기는 면만 처리하는 방법이 많다. Carburizing·Nitriding·고주파 표면 Quenching 으로 표층만 굳히거나, 경질 크롬 도금, 열용사 탄화텅스텐 코팅, Stellite 덧살용접(하드페이싱)으로 단단한 층을 입힌다. LPBF 부품도 같은 후처리를 쓸 수 있으므로, 통째로 단단한 재료를 찾기보다 찍기 쉬운 재료에 표면 처리를 더하는 조합을 함께 검토한다."
+    },
+    {
+     "heading": "대체 판단에서 — 시험 조건을 맞춘다",
+     "body": "내마모 데이터는 시험법마다 값이 달라 서로 비교하기 어렵다. 연삭 마모는 ASTM G65(건식 모래·고무 휠), 미끄럼 마모는 ASTM G99(핀-온-디스크)가 대표 시험이고, 결과는 상대 재료·하중·속도·윤활과 함께 읽는다. 기존 부품을 LPBF 재료로 바꿀 때는 경도를 먼저 맞추되, LPBF 의 급랭으로 탄화물이 매우 잘아진다는 점, 표면 거칠기와 붙은 분말이 초기 마모를 바꾼다는 점을 함께 본다. 탄소가 많은 냉간 공구강(D2 등)은 LPBF 에서 균열이 나기 쉬워, H13·마레이징강·CoCr 처럼 찍기 쉬운 재료에 표면 처리를 더하는 쪽을 먼저 검토하는 경우가 많다."
+    },
+    {
+     "heading": "주의점",
+     "body": "마모는 재료 하나가 아니라 시스템의 성질이다. 같은 재료 쌍이라도 윤활이 끊기거나 온도가 오르면 마모 형태가 바뀐다. 같은 금속끼리, 특히 스테인리스끼리나 티타늄끼리 비비면 응착과 갈링이 쉬우므로 상대 재료를 다르게 고른다. 인공관절이나 식품 설비처럼 마모 입자 자체가 문제인 용도에서는 마모량과 함께 떨어져 나온 입자가 무엇인지도 본다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "D2 공구강 — Hardened (1020°C + 200°C T)",
+     "id": "R_0380_1"
+    },
+    {
+     "label": "CPM 3V",
+     "id": "R_0120"
+    },
+    {
+     "label": "H13 LPBF — Tempered",
+     "id": "C_0098"
+    },
+    {
+     "label": "CoCr (CoCrMo) LPBF — HIP",
+     "id": "C_0033"
+    },
+    {
+     "label": "Hadfield 망간강 — 가공경화 표면",
+     "id": "R_0361_2"
+    }
+   ],
+   "refs": [
+    "J. F. Archard, \"Contact and rubbing of flat surfaces\", Journal of Applied Physics 24 (1953) 981–988",
+    "M. M. Khruschov, \"Principles of abrasive wear\", Wear 28 (1974) 69–88",
+    "I. M. Hutchings, P. Shipway, Tribology: Friction and Wear of Engineering Materials, 2nd ed., Butterworth-Heinemann (2017)",
+    "ASTM G65 — Standard Test Method for Measuring Abrasion Using the Dry Sand/Rubber Wheel Apparatus",
+    "ASTM G99 — Standard Test Method for Wear Testing with a Pin-on-Disk Apparatus"
    ]
   }
  }
