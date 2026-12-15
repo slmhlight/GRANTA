@@ -2,6 +2,16 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-15 — LPBF 경도·물리 상수 공백 보충 (제조사 데이터시트, 같은 제조사·같은 상태만)
+
+LPBF 140 entry 중 경도 공백 63건은 빌드 누락이 아니라 NSLMDB 원 행 자체의 공백이었다(열처리 행은 as-built 경도만 있음). 각 상태 값을 만든 제조사 행의 데이터시트를 받아, **같은 제조사·같은 열처리 상태**로 명시된 경도만 넣었다(`corrections/values.json` `hardness_src` — 원 스케일 보존 + ASTM E140-12b 환산).
+
+- **경도 10**: IN625 heat-treated HRC 27(EOS MDS 4 공정 중앙값) → HV 276 · IN625 HIP HRB 88(Velo3D) → 179 · IN939 as-built HRC 33 → 318 / heat-treated HRC 48 → 481(EOS MDS) · CX as-built HRC 33 → 327 / heat-treated HRC 50 → 513 · CM55 'heat treated to 55 HRC' → 595 · Al5X1 as-built HRB 40 → 92 / heat-treated HRB 71 → 133 · AlSi7Mg stress-relieved HRB 39(3D Systems, 열 순서 NHT·SR·DA) → 91. 공백 63 → 53.
+- **넣지 않은 경도**: CoCr(HRC 25~39)·Ti CP(HRB)는 E140 에 해당 재료 표가 없고, Aheadd CP1·Al2139 의 HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 환산하지 않았다 — 원 스케일로 넣으면 HV 기준 정렬·차트가 틀어진다.
+- **물리 상수**: remanium star CL 2 entry 열팽창 14.4×10⁻⁶/K(25–500 °C)·액상선 1,420 °C(Dentaurum 사용설명서) · 15-5PH H900 열전도도 17.9 W/m·K(Carpenter 15Cr-5Ni H900, 149 °C).
+- **남긴 공백**: A205 물리 상수(공개 1차 출처 없음) · CR-PH 열전도도(준용 문서 Carpenter 13-8Mo 에도 없음) · 15-5PH·304L 'As-supplied (LPBF)' UTS(출처 URL 없는 CSV 행 — 어느 상태인지 특정 불가) · CuCr2.4(아래).
+- **CuCr2.4 — Heat-Treated 는 실재하지 않는 상태**: 3D Systems MDS 는 500 °C(UTS 790·약 61 %IACS)와 700 °C(UTS 330·약 93 %IACS)를 별개 상태로 주는데, NSLMDB 가 한 'heat-treated' 행에 두 제조사 행을 묶어 중앙값(YS 473.5·UTS 560)이 됐다. 나누려면 원본(NSLMDB) 행 분리가 필요해 손대지 않았다.
+
 ## 2026-12-14 — URL 점검(이슈 #3) 조치: 데이터시트 Dead 21 → 0 · 가이드 Dead 1 → 0
 
 `verify:urls` 로컬 실행에서 데이터시트 Dead 21(기준 5 초과)·가이드 Dead 1. 브라우저 UA·웹 아카이브로 하나씩 재확인해 `data/r208-url-replacements.json` 에 등록했다(`_url_health_2026_12_14`).

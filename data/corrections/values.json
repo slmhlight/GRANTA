@@ -8,6 +8,56 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-0556": {
+   "hardness_src": { "scale": "HRC", "value": 27, "family": "nickel" },
+   "basis": "경도 공백 — 이 상태(heat-treated)의 원 행은 전부 EOS IN625 MDS 다. MDS 의 heat treated 공정별 경도 HRC 28·27·26·27(M 290 40 µm·HiPro·M 400-4)의 중앙값. as-manufactured 표(HRC 27)와는 별개.",
+   "src": "EOS NickelAlloy IN625 Material Data Sheet — 'Tensile properties heat treated … Hardness as per ISO 6508' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN625/Material_DataSheet_EOS_NickelAlloy_IN625_en.pdf"
+  },
+  "MET-1062": {
+   "hardness_src": { "scale": "HRB", "value": 88, "family": "nickel" },
+   "basis": "경도 공백 — 이 상태(HIP)의 원 행은 Velo3D Sapphire 1 kW / 50 µm 하나다. 같은 데이터시트의 HIP 경도 평균 HRB 88(n=4).",
+   "src": "Velo3D Inconel 625 datasheet DS-In625 2024-03-26 — Hardness, HRB: HIP mean 88 · https://velo3d.com/pdfs/inconel-625-datasheet.pdf"
+  },
+  "MET-0583": {
+   "hardness_src": { "scale": "HRC", "value": 33, "family": "nickel" },
+   "basis": "경도 공백 — 원 행은 EOS IN939 MDS(as-built). MDS 'Mechanical Properties As-Manufactured' 의 경도 HRC 33(n=10).",
+   "src": "EOS NickelAlloy IN939 Material Data Sheet — 'Hardness as manufactured ISO 6508, HRC 33' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf"
+  },
+  "MET-0584": {
+   "hardness_src": { "scale": "HRC", "value": 48, "family": "nickel" },
+   "basis": "경도 공백 — 원 행은 EOS IN939 MDS(heat-treated). MDS 'Mechanical Properties in Heat Treated Condition' 의 상온 경도 HRC 48(n=10, YS 1100~1130 / UTS 1500~1520 과 같은 표).",
+   "src": "EOS NickelAlloy IN939 Material Data Sheet — 'Hardness at room temperature ISO 6508, HRC 48' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf"
+  },
+  "MET-0838": {
+   "hardness_src": { "scale": "HRC", "value": 33, "family": "steel" },
+   "basis": "경도 공백 — 원 행은 EOS M 290 30 µm(as-built). 같은 PDS 의 As Manufactured 경도 33 HRC.",
+   "src": "EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 As Manufactured 33 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um"
+  },
+  "MET-1091": {
+   "hardness_src": { "scale": "HRC", "value": 50, "family": "steel" },
+   "basis": "경도 공백 — 원 행은 EOS CX heat-treated(M 290·M 400-4). EOS PDS 의 Heat Treated 경도 50 HRC.",
+   "src": "EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 Heat Treated 50 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um"
+  },
+  "MET-0941": {
+   "hardness_src": { "scale": "HRC", "value": 55, "family": "steel" },
+   "basis": "경도 공백 — 원 행은 EOS CM55 MDS·PDS(heat-treated). 인장값이 실린 상태가 'Heat treated to 55 HRC'(950 °C 2 h 경화 + 550 °C 4 h 시효, 피크 상태)로 명시돼 있다.",
+   "src": "EOS ToolSteel CM55 Material Data Sheet — 'Typical mechanical properties, Heat treated to 55 HRC' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_ToolSteel_CM55/EOS_Material_DataSheet_ToolSteel_CM55_en.pdf"
+  },
+  "MET-0175": {
+   "hardness_src": { "scale": "HRB", "value": 40, "family": "aluminum" },
+   "basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산).",
+   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+  },
+  "MET-1090": {
+   "hardness_src": { "scale": "HRB", "value": 71, "family": "aluminum" },
+   "basis": "경도 공백 — 원 행은 EOS Al5X1 heat-treated. M 290 PDS 의 Heat Treated 71 HRB(같은 표 127 HBW 2.5/62.5).",
+   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness Heat Treated 71 HRB / 127 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+  },
+  "MET-0224": {
+   "hardness_src": { "scale": "HRB", "value": 39, "family": "aluminum" },
+   "basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa).",
+   "src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
+  },
   "MET-0162": {
    "density": 2.74,
    "modulus": 76,
@@ -23,20 +73,25 @@
   "MET-1052": {
    "density": 8.6,
    "modulus": 230,
-   "basis": "NSLMDB 동기화로 갈라진 remanium star CL — 밀도·탄성계수 공백. 제조사 사용설명서 기술 데이터: ρ 8,6 g/cm³ · E 230 GPa.",
+   "thermal_expansion": 14.4,
+   "melting_point": 1420,
+   "basis": "NSLMDB 동기화로 갈라진 remanium star CL — 물리 상수 공백. 제조사 사용설명서 기술 데이터: ρ 8,6 g/cm³ · E 230 GPa · 열팽창계수(WAK) 14,4×10⁻⁶ K⁻¹(25–500 °C) · 고상선 1.320 °C / 액상선 1.420 °C(녹는점 칸은 액상선).",
    "src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04), Technische Daten · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
   },
   "MET-1053": {
    "density": 8.6,
    "modulus": 230,
-   "basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E 를 준다.",
+   "thermal_expansion": 14.4,
+   "melting_point": 1420,
+   "basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E·열팽창·고상/액상선을 준다.",
    "src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
   },
   "MET-1074": {
    "density": 7.8,
    "modulus": 198,
-   "basis": "LPBF 15-5PH(EOS PH1) — 분말 조성이 UNS S15500 에 부합(EOS MDS)하므로 같은 합금 H900 의 물리 상수를 쓴다: ρ 7800 kg/m³ · E 28.7×10³ ksi(198 GPa, 72°F 종방향).",
-   "src": "EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
+   "thermal_conductivity": 17.9,
+   "basis": "LPBF 15-5PH(EOS PH1) — 분말 조성이 UNS S15500 에 부합(EOS MDS)하므로 같은 합금 H900 의 물리 상수를 쓴다: ρ 7800 kg/m³ · E 28.7×10³ ksi(198 GPa, 72°F 종방향) · 열전도도 17.9 W/m·K(데이터시트의 가장 낮은 측정 온도 149 °C, Condition H 900).",
+   "src": "EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity·Thermal Conductivity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
   },
   "MET-1071": {
    "density": 7.76,

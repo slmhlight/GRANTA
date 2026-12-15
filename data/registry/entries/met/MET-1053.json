@@ -85,6 +85,20 @@
       "n": 0,
       "confidence": "class",
       "provenance": "class:ASM Vol.2 Cobalt alloys"
+    },
+    "thermal_expansion": {
+      "min": 14.4,
+      "typical": 14.4,
+      "max": 14.4,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
+    },
+    "melting_point": {
+      "min": 1420,
+      "typical": 1420,
+      "max": 1420,
+      "confidence": "handbook",
+      "provenance": "교정: Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
     }
   },
   "composition": {
@@ -179,6 +193,8 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "thermal_expansion": 14.4,
+  "melting_point": 1420,
   "_corrections": {
     "composition": {
       "from": {}
@@ -214,7 +230,15 @@
       "had_scalar": true,
       "val_scalar": null
     },
-    "_basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E 를 준다.",
+    "thermal_expansion": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "melting_point": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "_basis": "MET-1052 와 같은 합금(응력제거) — 사용설명서는 열처리 상태별로 같은 ρ·E·열팽창·고상/액상선을 준다.",
     "_src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf",
     "points": {
       "from": [

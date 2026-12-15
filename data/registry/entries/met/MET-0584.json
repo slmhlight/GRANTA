@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 481,
+      "typical": 481,
+      "max": 481,
+      "confidence": "handbook",
+      "provenance": "교정: EOS NickelAlloy IN939 Material Data Sheet — 'Hardness at room temperature ISO 6508, HRC 48' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 48,
+      "conversion": "ASTM E140-12b Table 3"
+    },
     "thermal_conductivity": {
       "min": 9.8,
       "max": 9.8,
@@ -224,56 +234,11 @@
   "points": [
     [
       8.16,
-      1145,
-      1540,
-      10.2,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      1090,
-      1480,
-      12,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
       1130,
       1520,
       11,
       207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      1100,
-      1500,
-      13,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      1160,
-      1560,
-      9.5,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      1080,
-      1460,
-      11,
-      207,
-      null,
+      481,
       9.8
     ]
   ],
@@ -299,7 +264,7 @@
   "uts": 1520,
   "elongation": 11,
   "modulus": 207,
-  "hardness": null,
+  "hardness": 481,
   "thermal_conductivity": 9.8,
   "impact_strength": 14,
   "manufacturer": "EOS",
@@ -368,6 +333,72 @@
           "url": "https://www.regentsteel.com/in939.html",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS IN939 MDS(heat-treated). MDS 'Mechanical Properties in Heat Treated Condition' 의 상온 경도 HRC 48(n=10, YS 1100~1130 / UTS 1500~1520 과 같은 표).",
+    "_src": "EOS NickelAlloy IN939 Material Data Sheet — 'Hardness at room temperature ISO 6508, HRC 48' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf",
+    "points": {
+      "from": [
+        [
+          8.16,
+          1145,
+          1540,
+          10.2,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          1090,
+          1480,
+          12,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          1130,
+          1520,
+          11,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          1100,
+          1500,
+          13,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          1160,
+          1560,
+          9.5,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          1080,
+          1460,
+          11,
+          207,
+          null,
+          9.8
+        ]
       ]
     }
   }

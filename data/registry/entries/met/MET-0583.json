@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 318,
+      "typical": 318,
+      "max": 318,
+      "confidence": "handbook",
+      "provenance": "교정: EOS NickelAlloy IN939 Material Data Sheet — 'Hardness as manufactured ISO 6508, HRC 33' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 33,
+      "conversion": "ASTM E140-12b Table 3"
+    },
     "thermal_conductivity": {
       "min": 9.8,
       "max": 9.8,
@@ -257,52 +267,7 @@
       1160,
       24,
       207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      740,
-      1090,
-      28,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      880,
-      1160,
-      24,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      740,
-      1090,
-      28,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      880,
-      1160,
-      24,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.16,
-      740,
-      1090,
-      28,
-      207,
-      null,
+      318,
       9.8
     ]
   ],
@@ -328,7 +293,7 @@
   "uts": 1160,
   "elongation": 24,
   "modulus": 207,
-  "hardness": null,
+  "hardness": 318,
   "thermal_conductivity": 9.8,
   "impact_strength": 17,
   "manufacturer": "EOS",
@@ -420,6 +385,72 @@
           "url": "https://www.regentsteel.com/in939.html",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS IN939 MDS(as-built). MDS 'Mechanical Properties As-Manufactured' 의 경도 HRC 33(n=10).",
+    "_src": "EOS NickelAlloy IN939 Material Data Sheet — 'Hardness as manufactured ISO 6508, HRC 33' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN939/Material_DataSheet_EOS_NickelAlloy_IN939_en.pdf",
+    "points": {
+      "from": [
+        [
+          8.16,
+          880,
+          1160,
+          24,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          740,
+          1090,
+          28,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          880,
+          1160,
+          24,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          740,
+          1090,
+          28,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          880,
+          1160,
+          24,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.16,
+          740,
+          1090,
+          28,
+          207,
+          null,
+          9.8
+        ]
       ]
     }
   }

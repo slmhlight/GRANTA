@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 327,
+      "typical": 327,
+      "max": 327,
+      "confidence": "handbook",
+      "provenance": "교정: EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 As Manufactured 33 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 33,
+      "conversion": "ASTM E140-12b Table 1"
+    },
     "thermal_conductivity": {
       "min": 14,
       "max": 14,
@@ -245,34 +255,7 @@
       1110,
       16,
       200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      770,
-      1050,
-      12,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      810,
-      1110,
-      16,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      770,
-      1050,
-      12,
-      200,
-      null,
+      327,
       14
     ]
   ],
@@ -298,7 +281,7 @@
   "uts": 1110,
   "elongation": 16,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 327,
   "thermal_conductivity": 14,
   "fatigue_strength": 440,
   "impact_strength": 39,
@@ -362,6 +345,54 @@
           "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-stainlesssteel-cx",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS M 290 30 µm(as-built). 같은 PDS 의 As Manufactured 경도 33 HRC.",
+    "_src": "EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 As Manufactured 33 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+    "points": {
+      "from": [
+        [
+          7.7,
+          810,
+          1110,
+          16,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          770,
+          1050,
+          12,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          810,
+          1110,
+          16,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          770,
+          1050,
+          12,
+          200,
+          null,
+          14
+        ]
       ]
     }
   }

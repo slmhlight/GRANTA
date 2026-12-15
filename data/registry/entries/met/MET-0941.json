@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 595,
+      "typical": 595,
+      "max": 595,
+      "confidence": "handbook",
+      "provenance": "교정: EOS ToolSteel CM55 Material Data Sheet — 'Typical mechanical properties, Heat treated to 55 HRC' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_ToolSteel_CM55/EOS_Material_DataSheet_ToolSteel_CM55_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 55,
+      "conversion": "ASTM E140-12b Table 1"
+    },
     "thermal_conductivity": {
       "min": 20,
       "max": 20,
@@ -216,88 +226,7 @@
       2030,
       3.2,
       210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1715,
-      2020,
-      3.2,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1740,
-      2040,
-      4,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1730,
-      2030,
-      4,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1710,
-      2020,
-      2.5,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1700,
-      2010,
-      2.5,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1740,
-      2040,
-      4,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1730,
-      2030,
-      4,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1710,
-      2020,
-      2.5,
-      210,
-      null,
-      20
-    ],
-    [
-      7.65,
-      1700,
-      2010,
-      2.5,
-      210,
-      null,
+      595,
       20
     ]
   ],
@@ -323,7 +252,7 @@
   "uts": 2030,
   "elongation": 3.2,
   "modulus": 210,
-  "hardness": null,
+  "hardness": 595,
   "thermal_conductivity": 20,
   "impact_strength": 12,
   "manufacturer": "EOS",
@@ -375,6 +304,108 @@
           "url": "https://www.eos.info/metal-solutions/data-sheets/toolsteel/pds-eos-toolsteel-cm55-eos-m-290-40-80um",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS CM55 MDS·PDS(heat-treated). 인장값이 실린 상태가 'Heat treated to 55 HRC'(950 °C 2 h 경화 + 550 °C 4 h 시효, 피크 상태)로 명시돼 있다.",
+    "_src": "EOS ToolSteel CM55 Material Data Sheet — 'Typical mechanical properties, Heat treated to 55 HRC' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_ToolSteel_CM55/EOS_Material_DataSheet_ToolSteel_CM55_en.pdf",
+    "points": {
+      "from": [
+        [
+          7.65,
+          1725,
+          2030,
+          3.2,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1715,
+          2020,
+          3.2,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1740,
+          2040,
+          4,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1730,
+          2030,
+          4,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1710,
+          2020,
+          2.5,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1700,
+          2010,
+          2.5,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1740,
+          2040,
+          4,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1730,
+          2030,
+          4,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1710,
+          2020,
+          2.5,
+          210,
+          null,
+          20
+        ],
+        [
+          7.65,
+          1700,
+          2010,
+          2.5,
+          210,
+          null,
+          20
+        ]
       ]
     }
   }

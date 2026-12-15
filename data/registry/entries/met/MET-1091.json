@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 513,
+      "typical": 513,
+      "max": 513,
+      "confidence": "handbook",
+      "provenance": "교정: EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 Heat Treated 50 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 50,
+      "conversion": "ASTM E140-12b Table 1"
+    },
     "thermal_conductivity": {
       "min": 14,
       "max": 14,
@@ -219,110 +229,11 @@
   "points": [
     [
       7.7,
-      1630,
-      1720,
-      6.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
       1640,
       1720,
-      5.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1650,
-      1720,
-      7.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1670,
-      1730,
-      6,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1590,
-      1700,
       6.5,
       200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1600,
-      1680,
-      5.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1630,
-      1720,
-      7,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1640,
-      1720,
-      6,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1610,
-      1700,
-      5.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1600,
-      1690,
-      4.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1650,
-      1720,
-      6.5,
-      200,
-      null,
-      14
-    ],
-    [
-      7.7,
-      1650,
-      1720,
-      5.5,
-      200,
-      null,
+      513,
       14
     ]
   ],
@@ -348,7 +259,7 @@
   "uts": 1720,
   "elongation": 6.5,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 513,
   "thermal_conductivity": 14,
   "fatigue_strength": 774,
   "impact_strength": 30,
@@ -406,6 +317,126 @@
           "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-40-80um",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS CX heat-treated(M 290·M 400-4). EOS PDS 의 Heat Treated 경도 50 HRC.",
+    "_src": "EOS StainlessSteel CX — EOS M 290 30 µm Product Data Sheet, Hardness EN ISO 6508 Heat Treated 50 HRC · https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-cx-eos-m-290-30um",
+    "points": {
+      "from": [
+        [
+          7.7,
+          1630,
+          1720,
+          6.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1640,
+          1720,
+          5.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1650,
+          1720,
+          7.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1670,
+          1730,
+          6,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1590,
+          1700,
+          6.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1600,
+          1680,
+          5.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1630,
+          1720,
+          7,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1640,
+          1720,
+          6,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1610,
+          1700,
+          5.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1600,
+          1690,
+          4.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1650,
+          1720,
+          6.5,
+          200,
+          null,
+          14
+        ],
+        [
+          7.7,
+          1650,
+          1720,
+          5.5,
+          200,
+          null,
+          14
+        ]
       ]
     }
   }

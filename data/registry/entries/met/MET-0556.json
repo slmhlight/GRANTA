@@ -81,7 +81,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 276,
+      "typical": 276,
+      "max": 276,
+      "confidence": "handbook",
+      "provenance": "교정: EOS NickelAlloy IN625 Material Data Sheet — 'Tensile properties heat treated … Hardness as per ISO 6508' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN625/Material_DataSheet_EOS_NickelAlloy_IN625_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 27,
+      "conversion": "ASTM E140-12b Table 3"
+    },
     "thermal_conductivity": {
       "min": 9.8,
       "max": 9.8,
@@ -235,110 +245,11 @@
   "points": [
     [
       8.44,
-      695,
-      1020,
-      36,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      655,
-      955,
-      43,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
       680,
       1000,
-      34,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      640,
-      890,
-      49,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      735,
-      1065,
-      36,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      680,
-      955,
-      42,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      695,
-      1040,
-      36,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      655,
-      965,
-      42,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      695,
-      1020,
       39,
       207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      660,
-      960,
-      43,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      665,
-      1005,
-      41,
-      207,
-      null,
-      9.8
-    ],
-    [
-      8.44,
-      635,
-      945,
-      45,
-      207,
-      null,
+      276,
       9.8
     ]
   ],
@@ -378,7 +289,7 @@
   "uts": 1000,
   "elongation": 39,
   "modulus": 207,
-  "hardness": null,
+  "hardness": 276,
   "thermal_conductivity": 9.8,
   "impact_strength": 70,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
@@ -451,6 +362,126 @@
         "EN 2.4856",
         "NiCr22Mo9Nb",
         "Alloy 625"
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 이 상태(heat-treated)의 원 행은 전부 EOS IN625 MDS 다. MDS 의 heat treated 공정별 경도 HRC 28·27·26·27(M 290 40 µm·HiPro·M 400-4)의 중앙값. as-manufactured 표(HRC 27)와는 별개.",
+    "_src": "EOS NickelAlloy IN625 Material Data Sheet — 'Tensile properties heat treated … Hardness as per ISO 6508' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN625/Material_DataSheet_EOS_NickelAlloy_IN625_en.pdf",
+    "points": {
+      "from": [
+        [
+          8.44,
+          695,
+          1020,
+          36,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          655,
+          955,
+          43,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          680,
+          1000,
+          34,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          640,
+          890,
+          49,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          735,
+          1065,
+          36,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          680,
+          955,
+          42,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          695,
+          1040,
+          36,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          655,
+          965,
+          42,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          695,
+          1020,
+          39,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          660,
+          960,
+          43,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          665,
+          1005,
+          41,
+          207,
+          null,
+          9.8
+        ],
+        [
+          8.44,
+          635,
+          945,
+          45,
+          207,
+          null,
+          9.8
+        ]
       ]
     }
   }

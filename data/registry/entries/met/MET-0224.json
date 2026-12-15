@@ -76,7 +76,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 91,
+      "typical": 91,
+      "max": 91,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
+      "scale": "HV",
+      "source_scale": "HRB",
+      "source_value": 39,
+      "conversion": "ASTM E140-12b Table 9"
+    },
     "thermal_conductivity": {
       "min": 145,
       "max": 145,
@@ -231,38 +241,11 @@
   "points": [
     [
       2.68,
-      160,
-      280,
-      18,
-      73,
-      null,
-      145
-    ],
-    [
-      2.68,
       180,
       290,
-      11,
+      17,
       73,
-      null,
-      145
-    ],
-    [
-      2.68,
-      160,
-      280,
-      18,
-      73,
-      null,
-      145
-    ],
-    [
-      2.68,
-      180,
-      290,
-      11,
-      73,
-      null,
+      91,
       145
     ]
   ],
@@ -290,7 +273,7 @@
   "uts": 290,
   "elongation": 17,
   "modulus": 73,
-  "hardness": null,
+  "hardness": 91,
   "thermal_conductivity": 145,
   "impact_strength": 6,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
@@ -346,5 +329,55 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa).",
+    "_src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
+    "points": {
+      "from": [
+        [
+          2.68,
+          160,
+          280,
+          18,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          180,
+          290,
+          11,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          160,
+          280,
+          18,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          180,
+          290,
+          11,
+          73,
+          null,
+          145
+        ]
+      ]
+    }
+  }
 }

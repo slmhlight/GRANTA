@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 133,
+      "typical": 133,
+      "max": 133,
+      "confidence": "handbook",
+      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness Heat Treated 71 HRB / 127 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
+      "scale": "HV",
+      "source_scale": "HRB",
+      "source_value": 71,
+      "conversion": "ASTM E140-12b Table 9"
+    },
     "thermal_conductivity": {
       "min": 130,
       "max": 130,
@@ -209,70 +219,7 @@
       410,
       13.5,
       75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      380,
-      410,
-      13,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      385,
-      415,
-      14.5,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      380,
-      415,
-      14.5,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      380,
-      410,
-      13.5,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      380,
-      410,
-      13,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      385,
-      405,
-      13.5,
-      75,
-      null,
-      130
-    ],
-    [
-      2.7,
-      385,
-      405,
-      13,
-      75,
-      null,
+      133,
       130
     ]
   ],
@@ -298,7 +245,7 @@
   "uts": 410,
   "elongation": 13.5,
   "modulus": 75,
-  "hardness": null,
+  "hardness": 133,
   "thermal_conductivity": 130,
   "impact_strength": 10,
   "manufacturer": "EOS",
@@ -356,6 +303,90 @@
           "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-400-4-40um",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 원 행은 EOS Al5X1 heat-treated. M 290 PDS 의 Heat Treated 71 HRB(같은 표 127 HBW 2.5/62.5).",
+    "_src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness Heat Treated 71 HRB / 127 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
+    "points": {
+      "from": [
+        [
+          2.7,
+          385,
+          410,
+          13.5,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          380,
+          410,
+          13,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          385,
+          415,
+          14.5,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          380,
+          415,
+          14.5,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          380,
+          410,
+          13.5,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          380,
+          410,
+          13,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          385,
+          405,
+          13.5,
+          75,
+          null,
+          130
+        ],
+        [
+          2.7,
+          385,
+          405,
+          13,
+          75,
+          null,
+          130
+        ]
       ]
     }
   }
