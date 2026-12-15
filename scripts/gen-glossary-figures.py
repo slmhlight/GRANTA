@@ -3436,6 +3436,268 @@ def fig_lpbf_process_window():
     save(fig, "lpbf-process-window")
 
 
+C_POW = "#dccba0"   # 분말
+C_PART = "#5b6b7a"  # 굳은 부품
+C_OK = "#2f6d3a"
+
+
+def fig_lpbf_machine():
+    """LPBF(PBF-LB/M) 장비 단면 개략 — 레이저·스캐너·리코터·공급/빌드 실린더·불활성 가스."""
+    fig, ax = plt.subplots(figsize=(8.4, 5.2))
+    ax.set_xlim(0, 10.4); ax.set_ylim(-0.5, 6.6); ax.set_aspect("equal"); ax.axis("off")
+    for x0, w in ((0.6, 2.4), (3.4, 3.2), (7.0, 1.6)):
+        ax.plot([x0, x0, x0 + w, x0 + w], [3.0, 0.4, 0.4, 3.0], color=C_AX, lw=1.4)
+    ax.plot([0.2, 9.0], [3.0, 3.0], color=C_AX, lw=0.8, ls=":")
+    # 분말 공급 실린더
+    ax.add_patch(Rectangle((0.6, 1.4), 2.4, 1.6, facecolor=C_POW, edgecolor="none"))
+    ax.add_patch(Rectangle((0.6, 1.2), 2.4, 0.2, facecolor=C_AX))
+    ax.annotate("", xy=(1.8, 1.05), xytext=(1.8, 0.5), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.3))
+    ax.text(1.8, 0.0, "분말 공급 피스톤 ↑", ha="center", fontsize=8.8, color=C_AX)
+    # 빌드 실린더: 분말 베드 · 부품 · 지지대 · 플레이트
+    ax.add_patch(Rectangle((3.4, 1.0), 3.2, 2.0, facecolor=C_POW, edgecolor="none"))
+    ax.add_patch(Rectangle((3.4, 0.8), 3.2, 0.2, facecolor=C_AX))
+    ax.add_patch(Polygon([(3.9, 1.0), (3.9, 2.9), (6.1, 2.9), (6.1, 2.35), (4.6, 2.35), (4.6, 1.0)],
+                         closed=True, facecolor=C_PART, edgecolor="none"))
+    for xs in np.linspace(4.75, 5.95, 7):
+        ax.plot([xs, xs], [1.0, 2.35], color=C_PART, lw=0.9)
+    ax.annotate("지지대", xy=(5.35, 1.6), xytext=(5.35, 1.6), ha="center", va="center", fontsize=8, color="white",
+                bbox=dict(boxstyle="round,pad=0.15", fc=C_PART, ec="none"))
+    ax.annotate("", xy=(5.0, 0.45), xytext=(5.0, 0.75), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.3))
+    ax.text(5.0, 0.0, "빌드 플레이트 ↓ (층마다 t 만큼)", ha="center", fontsize=8.8, color=C_AX)
+    # 오버플로
+    ax.add_patch(Rectangle((7.0, 0.4), 1.6, 0.7, facecolor=C_POW, edgecolor="none"))
+    ax.text(7.8, 0.0, "넘친 분말", ha="center", fontsize=8.8, color=C_AX)
+    # 리코터
+    ax.add_patch(Rectangle((3.05, 3.0), 0.2, 0.5, facecolor=C_A))
+    ax.annotate("", xy=(3.9, 3.25), xytext=(3.3, 3.25), arrowprops=dict(arrowstyle="->", color=C_A, lw=1.4))
+    ax.text(2.0, 3.75, "리코터(recoater)\n→ 분말을 얇게 편다", ha="center", fontsize=8.8, color=C_A)
+    # 레이저 · 스캐너 · 빔
+    ax.add_patch(Rectangle((0.6, 5.3), 1.7, 0.7, facecolor="#f3e1df", edgecolor=C_M, lw=1.2))
+    ax.text(1.45, 5.65, "레이저", ha="center", va="center", fontsize=9.5, color=C_M, fontweight="bold")
+    ax.plot([2.3, 4.9], [5.65, 5.65], color=C_M, lw=2.0)
+    ax.add_patch(Polygon([(4.75, 5.45), (5.15, 5.85), (5.25, 5.75), (4.85, 5.35)], closed=True, facecolor=C_AX))
+    ax.text(5.05, 6.1, "갈바노 스캐너", ha="center", fontsize=8.8, color=C_AX)
+    ax.plot([5.0, 5.45], [5.55, 2.95], color=C_M, lw=2.0)
+    ax.add_patch(Circle((5.45, 2.93), 0.09, facecolor="#f2a33a", edgecolor=C_M, lw=0.8, zorder=5))
+    ax.annotate("맨 위 분말층 = 층 두께 t\n(수록 제조사 데이터 30–120 µm)", xy=(5.9, 2.97), xytext=(6.4, 4.5),
+                fontsize=8.5, color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
+    # 불활성 가스 흐름
+    for y in (3.55, 3.85):
+        ax.annotate("", xy=(9.3, y), xytext=(6.9, y), arrowprops=dict(arrowstyle="->", color=C_A, lw=1.0, ls="--"))
+    ax.text(9.4, 3.7, "Ar·N₂ 흐름\n(스패터·매연 제거)", fontsize=8.3, color=C_A, va="center")
+    ax.set_title("LPBF(PBF-LB/M) 장비 단면 — 한 층씩: 하강 → 분말 펴기 → 단면 용융 (개략)", fontsize=10.5, color=C_AX)
+    save(fig, "lpbf-machine")
+
+
+def fig_as_built_cells():
+    """LPBF as-built 조직 — (a) 용융풀 경계 + 주상정, (b) 셀 구조 확대."""
+    from matplotlib.patches import RegularPolygon
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 4.6), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    ax1.set_xlim(-0.2, 11.4); ax1.set_ylim(-1.9, 8.4); ax1.set_aspect("equal"); ax1.axis("off")
+    ax1.add_patch(Rectangle((0, 0), 10, 8, facecolor="#eef1f4", edgecolor=C_AX, lw=1.0))
+    y = np.linspace(0, 8, 60)
+    for i, x in enumerate(np.linspace(0.7, 9.3, 8)):
+        ax1.plot(np.clip(x + 0.28 * np.sin(y * 0.8 + i) + 0.05 * y, 0, 10), y, color=C_A, lw=1.2, alpha=0.9)
+    th = np.linspace(np.pi, 2 * np.pi, 40)
+    for row, yb in enumerate(np.arange(0.2, 7.6, 1.2)):
+        off = 0.6 if row % 2 else 0.0
+        for xc in np.arange(off, 10.7, 1.2):
+            xx = xc + 0.72 * np.cos(th); yy = yb + 0.95 + 0.72 * np.sin(th)
+            m = (xx >= 0) & (xx <= 10) & (yy <= 8)
+            ax1.plot(xx[m], yy[m], color=C_G, lw=0.9, alpha=0.9)
+    ax1.annotate("", xy=(10.7, 7.6), xytext=(10.7, 0.4), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.4))
+    ax1.text(10.95, 4.0, "빌드 방향 Z", rotation=90, va="center", fontsize=9, color=C_AX)
+    ax1.text(0.0, -0.7, "주황 = 용융풀 경계(비늘 모양)", fontsize=8.8, color=C_G)
+    ax1.text(0.0, -1.45, "파랑 = 주상정 경계 — 에피택셜 성장으로 여러 층을 관통", fontsize=8.8, color=C_A)
+    ax1.set_title("(a) 측면 단면", fontsize=10.5, color=C_AX)
+
+    ax2.set_xlim(0, 6); ax2.set_ylim(-1.2, 6); ax2.set_aspect("equal"); ax2.axis("off")
+    r = 0.62
+    for j in range(7):
+        for i in range(6):
+            cx = 0.55 + i * r * 1.75 + (r * 0.875 if j % 2 else 0); cy = 0.55 + j * r * 1.5
+            if cx > 5.7 or cy > 5.6:
+                continue
+            ax2.add_patch(RegularPolygon((cx, cy), 6, radius=r, orientation=0.0, facecolor="#f6f0e6",
+                                         edgecolor=C_M, lw=2.6, alpha=0.9))
+    ax2.annotate("셀 벽 = 용질 편석 + 전위 망", xy=(2.3, 3.5), xytext=(0.2, -0.45), fontsize=8.8, color=C_M,
+                 arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
+    ax2.plot([4.3, 5.4], [-0.95, -0.95], color=C_AX, lw=2.2)
+    ax2.text(4.85, -0.75, "약 1 µm", ha="center", fontsize=8.5, color=C_AX)
+    ax2.set_title("(b) 주상정 내부 셀 구조 (확대)", fontsize=10.5, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.02, wspace=0.08)
+    save(fig, "as-built-cells")
+
+
+def fig_am_surface_roughness():
+    """LPBF 표면 거칠기 — 계단 효과·부착 분말 개략 + 제조사 경사각별 Ra 실측(Colibrium CMDS)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 4.2), gridspec_kw=dict(width_ratios=[1.1, 1]))
+    ax1.set_xlim(-0.3, 8.3); ax1.set_ylim(-0.9, 6.0); ax1.set_aspect("equal"); ax1.axis("off")
+    h, n = 0.5, 9
+    top = [(0.0, 0.0)]; bot = []
+    for k in range(n):
+        x0 = 0.75 * k
+        top += [(x0, (k + 1) * h + 1.2), (x0 + 0.75, (k + 1) * h + 1.2)]
+        bot += [(x0 + 1.2, k * h), (x0 + 1.95, k * h)]
+    poly = [(0.0, 0.0)] + top[1:] + list(reversed([(x, y + h) for x, y in bot])) + [(1.2, 0.0)]
+    ax1.add_patch(Polygon(poly, closed=True, facecolor=C_PART, edgecolor="none"))
+    rng = np.random.default_rng(7)
+    for x, yv in bot[1:]:
+        for _ in range(2):
+            ax1.add_patch(Circle((x + rng.uniform(-0.3, 0.3), yv + h - 0.12), rng.uniform(0.08, 0.15),
+                                 facecolor=C_POW, edgecolor=C_AX, lw=0.4))
+    for x, yv in top[2::2][:-1]:
+        ax1.add_patch(Circle((x - 0.2, yv + 0.06), 0.07, facecolor=C_POW, edgecolor=C_AX, lw=0.4))
+    ax1.plot([0.0, 6.75], [1.2, 1.2 + 6.75 * h / 0.75], color=C_OK, lw=1.0, ls="--")
+    ax1.text(1.0, 5.3, "upskin — 계단 효과", fontsize=9, color=C_OK)
+    ax1.text(5.0, 0.4, "downskin — 처짐 +\n부착 분말 (가장 거칠다)", fontsize=8.8, color=C_M)
+    ax1.text(3.6, -0.75, "파선 = 설계 면 · 층 두께가 계단 높이", ha="center", fontsize=8.3, color=C_MUTE)
+    ax1.set_title("거칠기의 원인 (개략)", fontsize=10.5, color=C_AX)
+
+    ang = [45, 60, 75]
+    data = [("A205 upskin", [14, 12, 10], C_A, "-", "o"), ("A205 downskin", [20, 12, 8], C_A, "--", "s"),
+            ("CoCrMo upskin", [9, 7, 7], C_G, "-", "o"), ("CoCrMo downskin", [26, 15, 7], C_G, "--", "s")]
+    for lab, v, c, ls, mk in data:
+        ax2.plot(ang, v, color=c, ls=ls, marker=mk, lw=1.4, ms=5, label=lab)
+    ax2.set_xticks(ang); ax2.set_xlim(40, 80); ax2.set_ylim(0, 30)
+    ax2.set_xlabel("경사 각도 (빌드 플레이트 기준, °)", fontsize=9.5, color=C_AX)
+    ax2.set_ylabel("Ra (µm, as-built)", fontsize=9.5, color=C_AX)
+    ax2.legend(fontsize=8, frameon=False, loc="upper right")
+    ax2.spines[["top", "right"]].set_visible(False); ax2.tick_params(colors=C_AX, labelsize=8.5)
+    ax2.set_title("제조사 실측 — Colibrium M2 Series 5 CMDS", fontsize=10, color=C_AX)
+    fig.subplots_adjust(left=0.01, right=0.98, top=0.9, bottom=0.14, wspace=0.12)
+    save(fig, "am-surface-roughness")
+
+
+def fig_am_overhang():
+    """오버행 각도와 지지대 — 60°(자기지지) · 30°(지지대) · 수평 오버행(지지대 필수)."""
+    fig, ax = plt.subplots(figsize=(8.8, 3.9))
+    ax.set_xlim(-0.2, 12.2); ax.set_ylim(-0.9, 3.9); ax.set_aspect("equal"); ax.axis("off")
+    ax.add_patch(Rectangle((0.0, 0.2), 11.6, 0.3, facecolor=C_AX))
+    ax.text(5.8, -0.25, "빌드 플레이트", ha="center", fontsize=8.8, color=C_AX)
+    t60 = 2.0 / np.tan(np.radians(60))
+    ax.add_patch(Polygon([(0.4, 0.5), (1.4, 0.5), (1.4 + t60, 2.5), (0.4, 2.5)], closed=True, facecolor=C_PART))
+    ax.plot([1.4, 1.4 + t60], [0.5, 2.5], color=C_OK, lw=2.4)
+    ax.text(1.6, 3.0, "60° — 자기지지", fontsize=9, color=C_OK, fontweight="bold")
+    t30 = 1.6 / np.tan(np.radians(30))
+    ax.add_patch(Polygon([(3.6, 0.5), (4.4, 0.5), (4.4 + t30, 2.1), (3.6, 2.1)], closed=True, facecolor=C_PART))
+    for xs in np.linspace(4.65, 4.4 + t30 - 0.15, 9):
+        ax.plot([xs, xs], [0.5, 0.5 + (xs - 4.4) * np.tan(np.radians(30))], color=C_M, lw=0.9)
+    ax.plot([4.4, 4.4 + t30], [0.5, 2.1], color=C_M, lw=2.4)
+    ax.text(4.5, 2.6, "30° — 지지대 필요", fontsize=9, color=C_M, fontweight="bold")
+    ax.add_patch(Rectangle((8.4, 0.5), 0.6, 1.7, facecolor=C_PART))
+    ax.add_patch(Rectangle((8.0, 2.2), 3.2, 0.35, facecolor=C_PART))
+    for xs in np.linspace(9.2, 11.05, 8):
+        ax.plot([xs, xs], [0.5, 2.2], color=C_M, lw=0.9)
+    ax.plot([9.0, 11.2], [2.2, 2.2], color=C_M, lw=2.4)
+    ax.text(8.3, 3.0, "수평 오버행 — 지지대 필수", fontsize=9, color=C_M, fontweight="bold")
+    ax.annotate("", xy=(11.9, 3.3), xytext=(11.9, 0.6), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.3))
+    ax.text(12.05, 1.9, "Z", fontsize=9, color=C_AX)
+    ax.text(5.8, -0.75, "경험칙: 수평에서 약 45° 보다 누운 아랫면은 지지대 — 한계는 재료·장비·파라미터마다 다르다",
+            ha="center", fontsize=8.5, color=C_MUTE)
+    ax.set_title("오버행 각도와 지지대 (측면 개략)", fontsize=10.5, color=C_AX)
+    save(fig, "am-overhang")
+
+
+def fig_powder_psd():
+    """LPBF 분말 입도분포 개략 — 로그정규 부피분포, D10·D50·D90, 63 µm 체 + 구형/위성 입자."""
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.9), gridspec_kw=dict(width_ratios=[1.7, 1]))
+    d = np.logspace(np.log10(5), np.log10(150), 400)
+    med, sg = 32.0, 0.35
+    pdf = np.exp(-(np.log(d / med)) ** 2 / (2 * sg ** 2))
+    cdf = np.cumsum(pdf * np.gradient(np.log(d))); cdf /= cdf[-1]
+    ax.fill_between(d, 0, pdf, color=C_POW, alpha=0.8)
+    ax.plot(d, pdf, color=C_AX, lw=1.4)
+    for p, lab in ((0.1, "D10"), (0.5, "D50"), (0.9, "D90")):
+        x = float(np.interp(p, cdf, d))
+        ax.plot([x, x], [0, 1.08], color=C_A, lw=1.0, ls="--")
+        ax.text(x, 1.11, f"{lab}\n약 {x:.0f} µm", ha="center", fontsize=8.3, color=C_A)
+    ax.plot([63, 63], [0, 1.0], color=C_M, lw=1.4, ls=":")
+    ax.text(66, 0.62, "63 µm 체", fontsize=8.5, color=C_M)
+    ax.set_xscale("log"); ax.set_xlim(5, 150); ax.set_ylim(0, 1.35)
+    ax.set_xticks([10, 20, 45, 63, 100]); ax.set_xticklabels(["10", "20", "45", "63", "100"])
+    ax.set_yticks([])
+    ax.set_xlabel("입자 지름 (µm, log)", fontsize=9.5, color=C_AX); ax.set_ylabel("부피 빈도 (개략)", fontsize=9.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=8.5)
+    ax.set_title("입도분포 (개략)", fontsize=10.5, color=C_AX)
+    ax2.set_xlim(0, 6); ax2.set_ylim(0, 4.6); ax2.set_aspect("equal"); ax2.axis("off")
+    for (x, yv, rr) in ((1.0, 2.9, 0.65), (2.4, 3.2, 0.5), (1.5, 1.4, 0.55)):
+        ax2.add_patch(Circle((x, yv), rr, facecolor="#cfd6de", edgecolor=C_AX, lw=0.8))
+    ax2.text(1.6, 0.35, "구형 — 잘 흐름", ha="center", fontsize=8.8, color=C_OK)
+    ax2.add_patch(Circle((4.4, 2.6), 0.75, facecolor="#cfd6de", edgecolor=C_AX, lw=0.8))
+    for a in (0.3, 1.4, 2.6, 4.0, 5.2):
+        ax2.add_patch(Circle((4.4 + 0.82 * np.cos(a), 2.6 + 0.82 * np.sin(a)), 0.16, facecolor="#cfd6de", edgecolor=C_AX, lw=0.6))
+    ax2.text(4.4, 0.35, "위성 입자 — 유동성↓", ha="center", fontsize=8.8, color=C_M)
+    ax2.set_title("입자 형상", fontsize=10.5, color=C_AX)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.86, bottom=0.15, wspace=0.08)
+    save(fig, "powder-psd")
+
+
+def fig_lpbf_substitution_flow():
+    """LPBF 소재 대체 판단 흐름도 — 4단계 + 이 DB 의 예."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(8.8, 6.2))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 7.2); ax.axis("off")
+    steps = [
+        ("기존 부품의 요구\n하중 · 온도 · 환경 · 전도도 · 규격", C_AX, ""),
+        ("① 같은 합금이 LPBF 로 있나?\n없으면 같은 계열의 대체 합금", C_A, "AA 7075-T6 → Al2139 · Scalmalloy · A205\n(7075 는 LPBF 에서 응고균열)"),
+        ("② 사용 상태를 맞춘다\nas-built · Stress relief · HIP · Aging", C_G, "CuCr2.4: 500 °C 790 MPa · 61 %IACS\n      ↔ 700 °C 330 MPa · 93 %IACS"),
+        ("③ 방향 · 표면 · 결함 보정\nXY / Z 값 · as-built 표면 · 기공", C_M, "하중이 빌드 방향이면 Z 값으로\n피로면은 가공 · 필요하면 HIP"),
+        ("④ 근거의 종류 확인\n규격 최소값 · 허용 하한 · 분말 사양", "#6b4fa0", "데이터시트 = 전형값(typical)\n설계는 규격 최소값 · tolerance interval"),
+        ("후보 금속 · 상태 결정", C_OK, ""),
+    ]
+    ys = np.linspace(6.55, 0.55, len(steps))
+    for (txt, col, note), yv in zip(steps, ys):
+        ax.add_patch(FancyBboxPatch((0.3, yv - 0.42), 4.6, 0.84, boxstyle="round,pad=0.05", facecolor="white",
+                                    edgecolor=col, lw=1.6))
+        ax.text(2.6, yv, txt, ha="center", va="center", fontsize=9, color=col)
+        if note:
+            ax.text(5.4, yv, note, ha="left", va="center", fontsize=8.4, color=C_MUTE)
+            ax.plot([4.95, 5.3], [yv, yv], color=C_MUTE, lw=0.8, ls=":")
+    for y0, y1 in zip(ys[:-1], ys[1:]):
+        ax.annotate("", xy=(2.6, y1 + 0.47), xytext=(2.6, y0 - 0.47), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.3))
+    ax.text(5.4, 7.05, "수록 재료의 예", fontsize=9, color=C_MUTE, fontweight="bold")
+    ax.set_title("LPBF 소재 대체 판단 — 네 단계", fontsize=11, color=C_AX)
+    save(fig, "lpbf-substitution-flow")
+
+
+def fig_hardness_conversion():
+    """ASTM E140-12b 환산표(data/hardness-conversion-e140.json) — 재료군별 HV 대 HRC·HRB 실제 표 값."""
+    import json
+    src = os.path.join(os.path.dirname(__file__), "..", "data", "hardness-conversion-e140.json")
+    e = json.load(open(src, encoding="utf-8"))
+
+    def cols(tbl, a, b):
+        ia, ib = tbl["columns"].index(a), tbl["columns"].index(b)
+        pts = sorted((r[ia], r[ib]) for r in tbl["rows"] if r[ia] is not None and r[ib] is not None)
+        return [p[0] for p in pts], [p[1] for p in pts]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 4.0))
+    for tbl, lab, c in ((e["steel"]["hrc"], "강 (Table 1)", C_A), (e["nickel"], "니켈 합금 (Table 3)", C_G)):
+        x, yv = cols(tbl, "HRC", "HV"); ax1.plot(x, yv, color=c, lw=1.6, label=lab)
+    for x, yv, lab, c in ((50, 513, "CX HT  HRC 50 → 513", C_A), (48, 481, "IN939 HT  HRC 48 → 481", C_G)):
+        ax1.plot([x], [yv], "o", color=c, ms=5)
+    ax1.annotate("CX heat-treated\nHRC 50 → HV 513", xy=(50, 513), xytext=(26, 640), fontsize=8, color=C_A,
+                 arrowprops=dict(arrowstyle="->", color=C_A, lw=0.8))
+    ax1.annotate("IN939 heat-treated\nHRC 48 → HV 481", xy=(48, 481), xytext=(52, 300), fontsize=8, color=C_G,
+                 arrowprops=dict(arrowstyle="->", color=C_G, lw=0.8))
+    ax1.set_xlabel("HRC", fontsize=9.5, color=C_AX); ax1.set_ylabel("HV", fontsize=9.5, color=C_AX)
+    ax1.legend(fontsize=8, frameon=False, loc="upper left")
+    for tbl, lab, c in ((e["steel"]["hrb"], "강 (Table 2)", C_A), (e["nickel"], "니켈 합금 (Table 3)", C_G),
+                        (e["brass"], "황동 (Table 4)", "#8a6d3b"), (e["aluminum"], "알루미늄 (Table 9)", C_M)):
+        x, yv = cols(tbl, "HRB", "HV"); ax2.plot(x, yv, color=c, lw=1.6, label=lab)
+    ax2.plot([71], [133], "o", color=C_M, ms=5)
+    ax2.annotate("Al5X1 heat-treated\nHRB 71 → HV 133", xy=(71, 133), xytext=(25, 200), fontsize=8, color=C_M,
+                 arrowprops=dict(arrowstyle="->", color=C_M, lw=0.8))
+    ax2.set_xlabel("HRB", fontsize=9.5, color=C_AX); ax2.set_ylabel("HV", fontsize=9.5, color=C_AX)
+    ax2.legend(fontsize=8, frameon=False, loc="lower right")
+    for ax in (ax1, ax2):
+        ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=8.5)
+    fig.suptitle("ASTM E140-12b 환산표 — 같은 HRC·HRB 라도 재료군마다 HV 가 다르다", fontsize=10.5, color=C_AX)
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.88, bottom=0.13, wspace=0.22)
+    save(fig, "hardness-conversion")
+
+
 if __name__ == "__main__":
     fig_modulus_temperature()
     fig_conductivity_strength()
@@ -3522,4 +3784,11 @@ if __name__ == "__main__":
     fig_mim_process()
     fig_g_r_map()
     fig_lpbf_process_window()
+    fig_lpbf_machine()
+    fig_as_built_cells()
+    fig_am_surface_roughness()
+    fig_am_overhang()
+    fig_powder_psd()
+    fig_lpbf_substitution_flow()
+    fig_hardness_conversion()
     print("done →", os.path.abspath(OUT))

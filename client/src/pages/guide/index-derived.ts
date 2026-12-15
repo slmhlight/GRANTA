@@ -2502,5 +2502,43 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 13,
       "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ"
     }
+  ],
+  "lpbf": [
+    {
+      "ch": "ch9",
+      "chapterN": 10,
+      "chapterLabel": "AM (적층제조) 특화 주의사항"
+    }
+  ],
+  "surface-roughness": [
+    {
+      "ch": "ch2",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 9,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 10,
+      "chapterLabel": "AM (적층제조) 특화 주의사항"
+    }
+  ],
+  "support-structure": [
+    {
+      "ch": "ch9",
+      "chapterN": 10,
+      "chapterLabel": "AM (적층제조) 특화 주의사항"
+    }
+  ],
+  "metal-powder": [
+    {
+      "ch": "ch9",
+      "chapterN": 10,
+      "chapterLabel": "AM (적층제조) 특화 주의사항"
+    }
   ]
 };

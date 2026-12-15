@@ -2,6 +2,13 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-15 — CuCr2.4 상태 분리 · AM 용어 6 + 경도 환산 절(도표 7)
+
+- **CuCr2.4 를 두 상태로 분리**: NSLMDB 원본(`D:\MDS_VIEWER\data\material_db.json`, 백업 `.bak.cucr-split.20261215_133034`)과 사본 양쪽에서 한 'heat-treated' 행에 묶였던 3D Systems 500 °C·700 °C 행을 `heat-treated 500°C`(YS 725 · UTS 790 · El 11 %, ~61 %IACS)와 `heat-treated 700°C`(222 · 330 · 27 %, ~93 %IACS)로 나눴다. 두 행의 중앙값(473.5/560)은 어느 상태도 아니었다. 기존 ID C_0136(MET-1054)은 500 °C 가 잇고 700 °C 는 새 ID(C_0153/MET-1092). 재료 1,085 → **1,086**. 상태별 전기전도도(61·93 %IACS)와 700 °C 의 열전도도 390 W/m·K(MDS 가 Wiedemann-Franz 로 계산해 밝힌 값)를 교정으로 넣었다.
+- **AM 용어 6(글·도표 포함)**: LPBF 공정(장비 단면도) · As-built 조직(용융풀 경계·주상정·셀 구조) · 표면 거칠기(upskin/downskin — Colibrium CMDS 실측 Ra 그래프) · 지지대·오버행 · 금속 분말(입도분포 D10/D50/D90) · LPBF 소재 대체 판단(4단계 흐름도와 기존 소재 → LPBF 후보 표). 수치 예시는 수록 재료 값과 1차 출처(데이터시트·규격·논문)만 썼다.
+- **경도 글에 'ASTM E140 스케일 환산' 절**: `data/hardness-conversion-e140.json` 실제 표로 그린 재료군별 HRC·HRB→HV 곡선 — 코발트·티타늄 합금은 표가 없어 환산하지 않는 이유를 설명한다.
+- 감사 필터에 D10·D50·D90(입도 백분위, 합금명 아님)을 사유와 함께 등록. 가이드 용어→챕터 파생 재생성.
+
 ## 2026-12-15 — LPBF 경도·물리 상수 공백 보충 (제조사 데이터시트, 같은 제조사·같은 상태만)
 
 LPBF 140 entry 중 경도 공백 63건은 빌드 누락이 아니라 NSLMDB 원 행 자체의 공백이었다(열처리 행은 as-built 경도만 있음). 각 상태 값을 만든 제조사 행의 데이터시트를 받아, **같은 제조사·같은 열처리 상태**로 명시된 경도만 넣었다(`corrections/values.json` `hardness_src` — 원 스케일 보존 + ASTM E140-12b 환산).

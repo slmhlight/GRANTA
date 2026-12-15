@@ -11,7 +11,7 @@
   "legacy_id": "C_0136",
   "origin": "curated(material_db)",
   "id": "C_0136",
-  "name": "CuCr2.4 — Heat-Treated",
+  "name": "CuCr2.4 — Heat-Treated 500°C",
   "category": "Metal",
   "subcategory": "Copper Alloy - Other (non-UNS)",
   "tier": "curated",
@@ -24,37 +24,37 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "Heat-Treated",
+  "heat_treatment": "Heat-Treated 500°C",
   "ranges": {
     "density": null,
     "yield_strength": {
-      "min": 222,
+      "min": 725,
       "max": 725,
-      "typical": 473.5,
-      "n": 6,
+      "typical": 725,
+      "n": 4,
       "confidence": "measured"
     },
     "uts": {
-      "min": 330,
+      "min": 790,
       "max": 790,
-      "typical": 560,
-      "n": 6,
+      "typical": 790,
+      "n": 4,
       "confidence": "measured"
     },
     "elongation": {
       "min": 11,
-      "max": 27,
-      "typical": 19,
-      "n": 8,
+      "max": 11,
+      "typical": 11,
+      "n": 5,
       "confidence": "measured"
     },
     "modulus": null,
     "hardness": null,
     "thermal_conductivity": null,
     "fatigue_strength": {
-      "min": 133,
-      "max": 199,
-      "typical": 166,
+      "min": 203,
+      "max": 305,
+      "typical": 254,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
@@ -67,6 +67,13 @@
       "n": 0,
       "confidence": "class",
       "provenance": "class:Cu-Cr-Zr / Cu-Ni-Si-Cr family"
+    },
+    "electrical_conductivity": {
+      "min": 61,
+      "typical": 61,
+      "max": 61,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
     }
   },
   "composition": {
@@ -97,54 +104,9 @@
   "points": [
     [
       null,
-      473.5,
-      560,
-      19,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      473.5,
-      560,
-      19,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
       725,
       790,
       11,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      725,
-      790,
-      11,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      222,
-      330,
-      27,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      222,
-      330,
-      27,
       null,
       null,
       null
@@ -166,11 +128,11 @@
     "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
   },
   "fracture_toughness": 60,
-  "fatigue_strength": 166,
+  "fatigue_strength": 254,
   "density": null,
-  "yield_strength": 473.5,
-  "uts": 560,
-  "elongation": 19,
+  "yield_strength": 725,
+  "uts": 790,
+  "elongation": 11,
   "modulus": null,
   "hardness": null,
   "thermal_conductivity": null,
@@ -195,6 +157,7 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
+  "electrical_conductivity": 61,
   "_corrections": {
     "composition": {
       "from": {}
@@ -219,6 +182,52 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "_basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다.",
+    "_src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf",
+    "points": {
+      "from": [
+        [
+          null,
+          725,
+          790,
+          11,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          725,
+          790,
+          11,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          725,
+          790,
+          11,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          725,
+          790,
+          11,
+          null,
+          null,
+          null
+        ]
       ]
     }
   }

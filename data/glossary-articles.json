@@ -3200,6 +3200,11 @@
      "body": "모든 경도시험은 '압입자를 정해진 힘으로 눌러 자국을 재는' 같은 원리다.\n① Brinell(HB) — 지름 10 mm 구를 눌러 압흔 지름 측정. 압흔이 커서 조직이 거친 주물·모재의 평균 경도에 적합. 측정 상한 ~650 HB.\n② Vickers(HV) — 다이아몬드 피라미드로 대각선 측정. 미세 압흔이라 얇은 경화층·개별 상(펄라이트 vs 페라이트)까지 잴 수 있고, 연질부터 초경질까지 한 척도로 통한다.\n③ Rockwell(HRC·HRB) — 압입 깊이를 다이얼로 직독. 빠르고 간편해 열처리 검사의 현장 표준. 경화강은 HRC, 연질재는 HRB.\n대략의 환산: 60 HRC ≈ 700 HV, 40 HRC ≈ 390 HV, 200 HB ≈ 210 HV (정확한 환산은 ASTM E140 표)."
     },
     {
+     "heading": "스케일 환산 — ASTM E140",
+     "figure": "hardness-conversion",
+     "body": "HV·HRC·HRB·HB 는 압자와 하중이 달라 같은 재료라도 숫자가 다르다. 서로 바꿀 때는 ASTM E140 의 재료군별 경험 환산표를 쓴다 — 강(Table 1·2), 니켈 합금(Table 3), 황동(Table 4), 알루미늄(Table 9) 등. 표는 재료군마다 달라 다른 군에 쓰면 오차가 커지고, 코발트·티타늄 합금처럼 표가 없는 재료는 환산하지 않는 것이 원칙이다. Brinell 도 하중과 압자 지름의 비가 다르면(예: HBW 2.5/62.5 와 500 kgf/10 mm) 같은 표를 쓸 수 없다. 이 DB 는 원래 스케일·값을 남기고 E140 표 안에서만 HV 로 환산한다."
+    },
+    {
      "heading": "경도를 결정하는 것",
      "body": "경도는 독립된 성질이 아니라 강도의 표면 발현이다 — 전위 이동을 막는 모든 강화 기구(마르텐사이트·석출물·가공경화·미세립)가 경도를 올린다. 강에서는 탄소량과 마르텐사이트 분율이 지배적이어서, Quenching 직후 최대 경도는 거의 탄소량만으로 정해진다(0.6%C 부근 ~65 HRC). 탄화물·질화물 같은 경질상 부피분율이 큰 재료(공구강·백주철·초경합금)는 경도가 더 올라간다."
     },
@@ -8945,6 +8950,332 @@
     {
      "label": "Ti-6Al-4V (AM) — as-built",
      "id": "C_0006"
+    }
+   ]
+  },
+  "lpbf": {
+   "sections": [
+    {
+     "heading": "정의",
+     "figure": "lpbf-machine",
+     "body": "LPBF 는 분말 베드 위에서 레이저가 부품 단면만 녹여 한 층씩 쌓는 공정이다. ISO/ASTM 52900 은 이 방식을 PBF-LB/M(Powder Bed Fusion – Laser Beam / Metals)이라 부르며, 업계에서 흔히 쓰는 SLM(selective laser melting)·DMLS 는 장비사 이름에서 온 같은 계열의 명칭이다. 이 시스템의 LPBF 재료값은 모두 이 공정으로 만든 시편의 값이다."
+    },
+    {
+     "heading": "한 층이 만들어지는 순서",
+     "body": "① 빌드 플레이트가 층 두께만큼 내려간다 → ② 리코터(recoater)가 분말을 얇게 편다 → ③ 갈바노 스캐너가 레이저를 움직여 그 층의 단면을 녹인다 → ④ 녹은 부분이 아래 층과 붙으며 굳는다. 이 과정을 수천 번 반복한다. 산화를 막으려고 챔버를 아르곤·질소 같은 불활성 가스로 채우고, 가스 흐름으로 스패터와 매연을 걷어낸다. 이 DB 에 수록된 제조사 데이터의 층 두께는 30–120 µm 범위다."
+    },
+    {
+     "heading": "물성을 정하는 변수",
+     "figure": "lpbf-process-window",
+     "body": "레이저 출력·주사 속도·해치 간격·층 두께가 용융풀 크기와 결함을 정하고(체적 에너지 밀도), 빌드 방향이 이방성을, 분말 품질이 기공과 산소 함량을, 후처리(Stress relief·HIP·Solution treatment·Aging)가 최종 조직을 정한다. 그래서 같은 합금이라도 장비·파라미터 세트·후처리가 다르면 다른 재료처럼 값이 달라진다 — 이 DB 가 같은 합금을 상태별로 따로 두는 이유다."
+    },
+    {
+     "heading": "장점과 제약",
+     "body": "장점은 내부 유로·격자·부품 일체화처럼 가공으로 만들기 어려운 형상, 금형 없는 소량 생산, 급랭이 만드는 미세 조직이다. 제약은 빌드 부피(대부분 수백 mm 급), 느린 적층 속도, 지지대가 필요한 오버행, 거친 as-built 표면, 잔류응력과 이방성이다. 대부분의 부품은 지지대 제거·후처리·기능면 가공을 거쳐 완성된다."
+    },
+    {
+     "heading": "대체 판단에서의 의미",
+     "body": "LPBF 값은 합금 이름만으로 비교할 수 없다. 기존 가공재 부품과 비교할 때는 같은 합금의 어느 상태(as-built·Stress relief·HIP·Aging)인지, 어느 방향(XY·Z)인지, 표면을 가공했는지를 함께 맞춰야 한다. 절차는 'LPBF 소재 대체 판단' 용어에 정리돼 있다."
+    }
+   ],
+   "refs": [
+    "ISO/ASTM 52900:2021 Additive manufacturing — General principles — Fundamentals and vocabulary",
+    "DebRoy, T. et al., Additive manufacturing of metallic components — Process, structure and properties, Prog. Mater. Sci. 92 (2018) 112",
+    "ASM Handbook Vol.24, Additive Manufacturing Processes (2020)",
+    "Gibson, I., Rosen, D., Stucker, B., Khorasani, M., Additive Manufacturing Technologies, 3rd ed., Springer (2021)"
+   ],
+   "example_materials": [
+    {
+     "label": "AISI 316L (AM) — as-built",
+     "id": "C_0000"
+    },
+    {
+     "label": "Inconel 718 — as-built (LPBF)",
+     "id": "C_0029"
+    },
+    {
+     "label": "AlSi10Mg — as-built (LPBF)",
+     "id": "C_0015"
+    }
+   ]
+  },
+  "as-built-microstructure": {
+   "sections": [
+    {
+     "heading": "개요",
+     "body": "LPBF 는 폭 100 µm 안팎의 작은 용융풀이 빠르게 움직이며 굳기 때문에 냉각속도가 대략 10³–10⁶ K/s 로 주조보다 몇 자릿수 크다. 그래서 as-built 조직은 같은 합금의 주조재·가공재와 전혀 다르게 생겼고, 이 조직이 as-built 상태의 물성을 결정한다."
+    },
+    {
+     "heading": "용융풀 경계와 주상정",
+     "figure": "as-built-cells",
+     "body": "단면을 보면 용융풀이 겹친 비늘 모양 경계가 보인다. 새 층의 결정은 아래 층의 결정을 그대로 이어 자라는 에피택셜 성장(epitaxial growth)을 해서, 여러 층을 관통하는 주상정이 빌드 방향(Z)으로 길게 늘어선다. 이 방향성이 XY·Z 방향 물성 차이, 즉 이방성의 주된 원인이다."
+    },
+    {
+     "heading": "셀 구조 — 가공재보다 강한 이유",
+     "body": "주상정 안은 다시 0.3–1 µm 크기의 셀로 나뉜다. 셀 벽에는 빠르게 굳으며 밀려난 용질(316L 의 Mo·Cr 등)과 전위가 모여 있어 전위 이동을 막는다(Wang 등, 2018). 그래서 이 DB 에서 as-built 316L 의 항복강도는 520 MPa 로, 같은 합금 가공재 Annealing 상태(240 MPa)의 두 배를 넘는다. Ti-6Al-4V 는 셀 대신 급랭으로 생긴 침상 α′ 마르텐사이트가 같은 역할을 한다."
+    },
+    {
+     "heading": "후처리에 따른 변화",
+     "body": "Stress relief 정도의 낮은 온도에서는 셀이 상당 부분 남아 강도가 유지되지만, 높은 온도의 Annealing·HIP·Solution treatment 는 셀과 편석을 없애고 재결정을 일으켜 강도를 낮추고 연성을 높인다. 이 DB 에서 AlSi10Mg 는 as-built 항복강도 245 MPa 가 Stress relief 후 170 MPa 로, Ti-6Al-4V 는 as-built 1160 MPa(연신율 8.7 %)가 HIP 후 910 MPa(16 %)로 바뀐다."
+    },
+    {
+     "heading": "대체 판단에서의 의미",
+     "body": "as-built 값이 높다고 그 값으로 설계하면 안 된다. 실제 부품은 거의 언제나 Stress relief 이상의 후처리를 거치고 그때 값이 달라진다. 비교는 '최종 사용 상태'의 값끼리 해야 하며, 이 DB 는 그래서 같은 합금을 상태별 항목으로 나눠 둔다."
+    }
+   ],
+   "refs": [
+    "Wang, Y.M. et al., Nature Materials 17 (2018) 63",
+    "DebRoy, T. et al., Additive manufacturing of metallic components — Process, structure and properties, Prog. Mater. Sci. 92 (2018) 112",
+    "Kok, Y. et al., Mater. Des. 139 (2018) 565",
+    "ASM Handbook Vol.24, Additive Manufacturing Processes (2020)"
+   ],
+   "example_materials": [
+    {
+     "label": "AISI 316L (AM) — as-built",
+     "id": "C_0000"
+    },
+    {
+     "label": "AISI 316L (Wrought) — Annealed",
+     "id": "R_0003_0"
+    },
+    {
+     "label": "AlSi10Mg — as-built",
+     "id": "C_0015"
+    },
+    {
+     "label": "AlSi10Mg — Stress-relieved",
+     "id": "C_0017"
+    },
+    {
+     "label": "Ti-6Al-4V (AM) — HIP",
+     "id": "C_0008"
+    }
+   ]
+  },
+  "surface-roughness": {
+   "sections": [
+    {
+     "heading": "정의",
+     "body": "표면 거칠기는 표면 요철의 크기다. 가장 흔한 지표 Ra 는 평가 길이 안에서 평균선으로부터의 높이 편차 절댓값을 산술평균한 값(µm)이고, Rz 는 최대 높이에 가까운 지표다. 정의는 ISO 21920-2(구 ISO 4287)를 따른다. 일반 기계가공면은 대체로 Ra 0.8–3.2 µm 수준이다."
+    },
+    {
+     "heading": "LPBF 표면이 거친 이유",
+     "figure": "am-surface-roughness",
+     "body": "① 층을 쌓으니 기울어진 면에 계단이 생긴다(계단 효과, staircase effect). ② 용융풀 가장자리에 반쯤 녹은 분말이 달라붙는다(부착 분말). ③ 아래를 향한 면(downskin)은 녹은 금속을 받쳐 줄 고체가 없어 분말 쪽으로 처지며 가장 거칠어진다. 위를 향한 면(upskin)과 수직면은 상대적으로 매끈하다."
+    },
+    {
+     "heading": "방향 의존 — 제조사 실측",
+     "body": "Colibrium M2 Series 5 데이터시트에서 A205 의 45°·60°·75° 경사면 Ra 는 upskin 14·12·10 µm, downskin 20·12·8 µm 이고, CoCrMo 는 upskin 9·7·7 µm, downskin 26·15·7 µm 이다. 면이 누울수록(45° 쪽) downskin 이 빠르게 거칠어진다. 이 DB 에서도 표면 거칠기는 제조사 데이터의 as-built 값이다."
+    },
+    {
+     "heading": "피로에 주는 영향",
+     "body": "거친 as-built 표면의 골은 노치처럼 작용해 피로 균열이 거기서 시작한다. Ti-6Al-4V 에서는 as-built 표면 그대로의 피로강도가 가공한 표면보다 크게 낮다는 보고가 일관된다(Kahlin 등, 2017). HIP 은 내부 기공만 닫으므로 표면에서 시작하는 피로 저하는 HIP 만으로 없어지지 않는다."
+    },
+    {
+     "heading": "대체 판단에서의 의미",
+     "body": "기존 가공 부품의 기능면(끼워맞춤·밀봉·베어링·피로 위험부)은 LPBF 후 가공 여유를 두고 가공한다고 전제한다. 제조사 피로 데이터가 가공 시편인지 as-built 표면인지 확인해야 하며, 내부 유로처럼 가공할 수 없는 면은 거칠기를 설계(압력손실·피로)에 반영한다."
+    }
+   ],
+   "refs": [
+    "ISO 21920-2:2021 Surface texture: Profile — Terms, definitions and parameters",
+    "ISO/ASTM 52911-1:2019 Additive manufacturing — Design — Part 1: Laser-based powder bed fusion of metals",
+    "Kahlin, M. et al., Int. J. Fatigue 101 (2017) 51",
+    "Colibrium Additive M2 Series 5 A205 CMDS RevF (2025-08) — https://www.colibriumadditive.com/sites/default/files/M2SERIES5_A205_400W_CMDS_20250821_RevF%20%281%29.pdf",
+    "Colibrium Additive M2 Series 5 CoCrMo CMDS RevA (2024-10) — https://www.colibriumadditive.com/sites/default/files/M2SERIES5_COCRMO_400W_CMDS_20241030_RevA_1.pdf"
+   ],
+   "example_materials": [
+    {
+     "label": "A205 (Al-Cu) — as-built",
+     "id": "C_0084"
+    },
+    {
+     "label": "CoCr (CoCrMo) — as-built",
+     "id": "C_0031"
+    },
+    {
+     "label": "Ti-6Al-4V (AM) — as-built",
+     "id": "C_0006"
+    }
+   ]
+  },
+  "support-structure": {
+   "sections": [
+    {
+     "heading": "왜 필요한가",
+     "figure": "am-overhang",
+     "body": "분말은 녹은 금속을 받쳐 주지 못한다. 그래서 아래가 빈 면을 그대로 녹이면 처지거나 뒤틀린다. 지지대(support structure)는 ① 오버행을 받치고 ② 분말보다 훨씬 잘 열을 빼고 ③ 잔류응력으로 부품이 휘어 올라가는 것을 빌드 플레이트에 붙잡아 두는 세 가지 일을 한다."
+    },
+    {
+     "heading": "45° 경험칙과 예외",
+     "body": "흔히 수평에서 45° 보다 누운 아랫면에는 지지대가 필요하다고 본다. 실제 한계는 재료·장비·파라미터에 따라 달라, 제조사가 저각 전용 파라미터로 더 낮은 각도를 보증하기도 한다 — EOS 의 IN625 데이터시트는 한 공정에서 20° 까지의 저각 적층을 밝힌다. 수평 구멍은 윗부분이 처지므로, 지름이 크면 물방울(teardrop) 모양으로 바꿔 스스로 서게 만든다."
+    },
+    {
+     "heading": "비용과 품질",
+     "body": "지지대는 재료·적층 시간·제거 공수(와이어 방전·톱·수작업)를 늘리고, 떼어낸 자리는 거칠어 추가 가공이 필요하다. 내부 유로처럼 손이 닿지 않는 곳의 지지대는 제거할 수 없으므로 설계 단계에서 없애야 한다."
+    },
+    {
+     "heading": "대체 판단에서의 의미",
+     "body": "기존 부품을 형상 그대로 LPBF 로 옮기면 지지대가 많이 필요한 경우가 흔하다. 빌드 방향을 정하면 지지대·표면 거칠기·이방성(Z 방향 물성)이 함께 정해지므로, 소재 비교와 동시에 방향을 정해야 어느 방향 값으로 설계할지 판단할 수 있다."
+    }
+   ],
+   "refs": [
+    "ISO/ASTM 52911-1:2019 Additive manufacturing — Design — Part 1: Laser-based powder bed fusion of metals",
+    "Gibson, I., Rosen, D., Stucker, B., Khorasani, M., Additive Manufacturing Technologies, 3rd ed., Springer (2021)",
+    "EOS NickelAlloy IN625 Material Data Sheet — https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN625/Material_DataSheet_EOS_NickelAlloy_IN625_en.pdf"
+   ],
+   "example_materials": [
+    {
+     "label": "Inconel 625 — as-built",
+     "id": "C_0025"
+    },
+    {
+     "label": "AlSi10Mg — as-built",
+     "id": "C_0015"
+    }
+   ]
+  },
+  "metal-powder": {
+   "sections": [
+    {
+     "heading": "제조 방법",
+     "figure": "powder-psd",
+     "body": "LPBF 분말은 대부분 가스 분무(gas atomization)로 만든다 — 녹인 금속 줄기를 고압의 아르곤·질소로 쪼개 날리면 표면장력으로 구형이 된다. 작은 입자가 큰 입자에 달라붙은 위성 입자(satellite)는 유동성을 떨어뜨린다. 반응성이 큰 티타늄 합금은 도가니 오염을 피하려고 전극 유도 용해 가스 분무(EIGA)나 플라즈마 분무(plasma atomization)를 쓰기도 한다."
+    },
+    {
+     "heading": "입도분포 — D10·D50·D90",
+     "body": "입도분포는 누적 부피가 10·50·90 % 가 되는 지름 D10·D50·D90 으로 나타낸다(레이저 회절, ASTM B822). LPBF 용은 대체로 15–45 µm 또는 20–63 µm 범위로 체거름하며, EOS 데이터시트들은 63 µm 체를 명시한다. 미분이 많으면 뭉쳐서 잘 퍼지지 않고, 조대 입자가 많으면 층 두께보다 큰 입자가 남아 융합 불량이 생긴다."
+    },
+    {
+     "heading": "품질 지표",
+     "body": "유동성(flowability, Hall 유량계 ASTM B213), 겉보기·탭 밀도, 화학 조성 특히 산소·질소·수소, 입자 형상(구형도·위성 입자), 입자 내부 기공(가스 갇힘)이 기본 지표이며 ISO/ASTM 52907·ASTM F3049 에 측정법이 정리돼 있다."
+    },
+    {
+     "heading": "재사용과 산소",
+     "body": "녹지 않은 분말은 체거름해 다시 쓰지만, 쓸수록 입도가 바뀌고 산소를 흡수한다. 산소 상한이 낮은 재료(예: Ti-6Al-4V ELI — ASTM F3001 산소 0.13 % 이하)는 재사용 횟수와 새 분말 혼합 비율을 관리해야 규격을 지킨다."
+    },
+    {
+     "heading": "대체 판단에서의 의미",
+     "body": "LPBF 소재 사양은 합금명만이 아니라 분말 사양(입도·화학·제조법)과 파라미터 세트까지 포함한다. 제조사 데이터시트의 값은 그 회사의 분말·장비 조합에서 나온 값이므로, 다른 분말로 같은 값을 기대할 수 없다."
+    }
+   ],
+   "refs": [
+    "ISO/ASTM 52907:2019",
+    "ASTM F3049-14",
+    "ASTM B213 · ASTM B822",
+    "ASTM F3001 (Ti-6Al-4V ELI with powder bed fusion)",
+    "DebRoy, T. et al., Additive manufacturing of metallic components — Process, structure and properties, Prog. Mater. Sci. 92 (2018) 112"
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI Grade 23 (AM) — as-built",
+     "id": "C_0099"
+    },
+    {
+     "label": "Ti-6Al-4V Grade 5 (AM) — as-built",
+     "id": "C_0006"
+    }
+   ]
+  },
+  "lpbf-substitution": {
+   "sections": [
+    {
+     "heading": "목적",
+     "figure": "lpbf-substitution-flow",
+     "body": "기존 가공·주조 부품을 LPBF 로 바꿀 때의 질문은 '이 금속을 LPBF 로 만들 수 있나'가 아니라 '이 부품의 요구를 만족하는 LPBF 금속·상태가 무엇인가'다. 하중·온도·환경·전도도·규격 요구에서 출발해 아래 네 단계로 후보를 좁힌다."
+    },
+    {
+     "heading": "① 같은 합금이 있는가 — 없으면 같은 계열",
+     "body": "같은 합금이 LPBF 로 검증돼 있으면 그것이 1순위다. 없으면 같은 계열에서 찾는다. 대표적인 예가 고강도 7xxx 알루미늄이다. AA 7075 는 응고 구간이 넓어 LPBF 에서 응고균열(hot cracking)이 생기므로(Martin 등, 2017) Al-Cu 계·Sc 첨가 계 같은 AM 전용 합금이 대안이 된다. 아래 표는 이 DB 에 있는 대응 예다.",
+     "table": {
+      "headers": [
+       "기존 소재",
+       "LPBF 후보(이 DB)",
+       "메모"
+      ],
+      "rows": [
+       [
+        "AISI 316L 가공재",
+        "AISI 316L (AM)",
+        "같은 합금 — 상태만 맞추면 된다"
+       ],
+       [
+        "17-4 PH 가공재(H900–H1150)",
+        "17-4PH · 15-5PH · CX",
+        "같은 PH 계열 — Aging 조건을 맞춘다"
+       ],
+       [
+        "AA 7075-T6",
+        "Al2139 AM · Scalmalloy · A205",
+        "7075 는 LPBF 에서 응고균열 — 계열 대체"
+       ],
+       [
+        "A356 · A357 주조",
+        "AlSi10Mg · AlSi7Mg",
+        "주조 Al-Si 와 같은 계열"
+       ],
+       [
+        "Inconel 718 가공재",
+        "Inconel 718 (LPBF)",
+        "HIP·Aging 조건 확인"
+       ],
+       [
+        "Ti-6Al-4V 가공재",
+        "Ti-6Al-4V Grade 5 · Grade 23 (AM)",
+        "의료·저온 인성은 ELI(Grade 23)"
+       ],
+       [
+        "H13 열간 공구강",
+        "H13 · CM55 · Maraging Steel (1.2709)",
+        "H13 은 균열 관리가 필요 — 마레이징 계열이 흔한 대안"
+       ],
+       [
+        "CuCrZr 동합금",
+        "CuCr1Zr · CuCr2.4 · GRCop-42",
+        "강도와 전도도를 후처리로 맞바꾼다"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "② 사용 상태를 맞춘다",
+     "body": "LPBF 값은 상태에 따라 크게 달라진다. 이 DB 에서 17-4PH 의 항복강도는 as-built 780 MPa, H900 1245 MPa 이고, CuCr2.4 는 500 °C 열처리에서 790 MPa(전도도 61 %IACS), 700 °C 열처리에서 330 MPa(93 %IACS)로 갈린다. 기존 부품이 요구하는 것이 강도인지, 연성·인성인지, 전도도인지에 따라 상태를 고르고 그 상태의 값끼리 비교한다."
+    },
+    {
+     "heading": "③ 방향·표면·결함을 보정한다",
+     "body": "제조사 값은 보통 XY(수평)와 Z(수직)를 따로 주며 Z 방향 연신율이 낮은 경우가 많다. 하중 방향이 빌드 방향과 겹치면 Z 값으로 판단한다. 피로가 중요하면 as-built 표면과 내부 기공의 영향을 고려하고, 필요하면 HIP·표면 가공을 공정에 넣는다."
+    },
+    {
+     "heading": "④ 근거의 종류를 확인한다",
+     "body": "제조사 데이터시트의 값은 대개 전형값(typical)이다. 설계에는 규격 최소값(ASTM F3184·F3055·F3001 등)이나 데이터시트가 밝힌 허용 하한을 쓴다 — 예를 들어 EOS 데이터시트는 '모집단 90 % 가 95 % 신뢰도로 넘는' tolerance interval 하한을 따로 준다. 이 DB 도 출처와 검증 여부를 출처 칸에 표시한다."
+    }
+   ],
+   "refs": [
+    "Martin, J.H. et al., Nature 549 (2017) 365",
+    "ASTM F3184 · F3055 · F3001 · F3301",
+    "ISO/ASTM 52900:2021 Additive manufacturing — General principles — Fundamentals and vocabulary",
+    "DebRoy, T. et al., Additive manufacturing of metallic components — Process, structure and properties, Prog. Mater. Sci. 92 (2018) 112",
+    "EOS NickelAlloy IN625 Material Data Sheet — https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN625/Material_DataSheet_EOS_NickelAlloy_IN625_en.pdf"
+   ],
+   "example_materials": [
+    {
+     "label": "Stainless Steel 17-4PH — H900 (LPBF)",
+     "id": "C_0079"
+    },
+    {
+     "label": "CuCr2.4 — Heat-Treated 500°C",
+     "id": "C_0136"
+    },
+    {
+     "label": "CuCr2.4 — Heat-Treated 700°C",
+     "id": "C_0153"
+    },
+    {
+     "label": "Al2139 AM — Heat-Treated",
+     "id": "C_0139"
+    },
+    {
+     "label": "AA 7075 — T6 (가공재)",
+     "id": "R_0439_1"
     }
    ]
   }

@@ -2751,9 +2751,10 @@
       "label": "CuCr2.4",
       "kind": "alloy-base",
       "parent": "F-MET-copper-alloy",
-      "member_count": 1,
+      "member_count": 2,
       "members": [
-        "MET-1054"
+        "MET-1054",
+        "MET-1092"
       ]
     },
     {
@@ -7564,7 +7565,7 @@
       "label": "Copper-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 90,
+      "member_count": 91,
       "members": [
         "MET-0360",
         "MET-0361",
@@ -7627,6 +7628,7 @@
         "MET-0422",
         "MET-0419",
         "MET-1054",
+        "MET-1092",
         "MET-0424",
         "MET-0425",
         "MET-0426",
@@ -8348,7 +8350,7 @@
       "label": "Metal",
       "kind": "category",
       "parent": null,
-      "member_count": 877
+      "member_count": 878
     },
     {
       "id": "F-MET-advanced-high-strength-steel",
@@ -8544,7 +8546,7 @@
       "label": "Copper Alloy - Other (non-UNS)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 4
+      "member_count": 5
     },
     {
       "id": "F-MET-copper-alloy-pure",

@@ -8,6 +8,17 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-1054": {
+   "electrical_conductivity": 61,
+   "basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다.",
+   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+  },
+  "MET-1092": {
+   "electrical_conductivity": 93,
+   "thermal_conductivity": 390,
+   "basis": "CuCr2.4 700 °C 열처리 — MDS 의 전기전도도 ~93 %IACS(ASTM B193)와, 같은 측정값에서 Wiedemann-Franz 법칙으로 계산해 MDS 가 밝힌 열전도도 'up to 390 W/mK'(측정값 아님).",
+   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 700 °C ~93 %IACS · 'Thermal Conductivity up to 390 W/mK (calculated with the Wiedemann-Franz law based on 93% IACS)' · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+  },
   "MET-0556": {
    "hardness_src": { "scale": "HRC", "value": 27, "family": "nickel" },
    "basis": "경도 공백 — 이 상태(heat-treated)의 원 행은 전부 EOS IN625 MDS 다. MDS 의 heat treated 공정별 경도 HRC 28·27·26·27(M 290 40 µm·HiPro·M 400-4)의 중앙값. as-manufactured 표(HRC 27)와는 별개.",

@@ -1,5 +1,5 @@
 {
-  "count": 1085,
+  "count": 1086,
   "generated_from": "client/public/materials (1198)",
   "entries": [
     {
@@ -8066,7 +8066,7 @@
     },
     {
       "stable_id": "MET-1054",
-      "name": "CuCr2.4 — Heat-Treated",
+      "name": "CuCr2.4 — Heat-Treated 500°C",
       "category": "Metal",
       "subcategory": "Copper Alloy - Other (non-UNS)",
       "family": {
@@ -8080,6 +8080,24 @@
       "tier": "curated",
       "popularity": 3.5,
       "legacy_id": "C_0136",
+      "origin": "curated(material_db)"
+    },
+    {
+      "stable_id": "MET-1092",
+      "name": "CuCr2.4 — Heat-Treated 700°C",
+      "category": "Metal",
+      "subcategory": "Copper Alloy - Other (non-UNS)",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-copper-alloy-other-non-uns",
+        "alloy_base": "F-AB-cucr2-4",
+        "element_families": [
+          "F-EL-copper-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0153",
       "origin": "curated(material_db)"
     },
     {

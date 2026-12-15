@@ -21046,20 +21046,35 @@
         ]
       ],
       "heat_treatments": {
-        "heat-treated": {
-          "uts": 560.0,
-          "uts_z": 560.0,
-          "ys": 473.5,
-          "ys_z": 473.5,
-          "elong": 19.0,
-          "elong_z": 19.0,
+        "heat-treated 500°C": {
+          "uts": 790.0,
+          "uts_z": 790.0,
+          "ys": 725.0,
+          "ys_z": 725.0,
+          "elong": 11.0,
+          "elong_z": 11.0,
           "hardness_HV": null,
           "hardness_HRC": null,
           "hardness_HB": null,
           "surface_ra_lo": 20,
           "surface_ra_hi": 20,
           "surface_ra_um": null,
-          "notes": "Heat treatment 500 °C (~61% IACS) or 700 °C (~93% IACS) (3D Systems MDS)"
+          "notes": "Heat treatment 500 °C (~61% IACS) — 3D Systems Certified CuCr2.4 (A) MDS, tested at 23 °C"
+        },
+        "heat-treated 700°C": {
+          "uts": 330.0,
+          "uts_z": 330.0,
+          "ys": 222.0,
+          "ys_z": 222.0,
+          "elong": 27.0,
+          "elong_z": 27.0,
+          "hardness_HV": null,
+          "hardness_HRC": null,
+          "hardness_HB": null,
+          "surface_ra_lo": 20,
+          "surface_ra_hi": 20,
+          "surface_ra_um": null,
+          "notes": "Heat treatment 700 °C (~93% IACS) — 3D Systems Certified CuCr2.4 (A) MDS, tested at 23 °C"
         }
       },
       "vendors": {
