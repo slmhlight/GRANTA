@@ -71,8 +71,12 @@ export function guideChapters() {
     /* 여는 태그부터 다음 챕터까지 = learn[] 등 인라인 부분. 분리된 본문이 있으면 이어 붙인다
        (chGloss 처럼 본문이 한 줄이라 안 뺀 챕터는 인라인만으로 충분하다). */
     const inline = guide.slice(c.at, i + 1 < chaps.length ? chaps[i + 1].at : guide.length);
-    const f = path.join(CHAPTERS, c.id + '.tsx');
-    const body = fs.existsSync(f) ? [inline, fs.readFileSync(f, 'utf8')].join('\n') : inline;
+    /* 긴 챕터는 chapters/<id>-<part>.tsx 로 나눠 쓴다 — <id>.tsx 다음에 부분 파일을 이름순으로 붙인다. */
+    const files = fs.existsSync(CHAPTERS)
+      ? fs.readdirSync(CHAPTERS).filter((f) => f === `${c.id}.tsx` || (f.startsWith(`${c.id}-`) && f.endsWith('.tsx')))
+        .sort((a, b) => (a === `${c.id}.tsx` ? -1 : b === `${c.id}.tsx` ? 1 : a.localeCompare(b)))
+      : [];
+    const body = [inline, ...files.map((f) => fs.readFileSync(path.join(CHAPTERS, f), 'utf8'))].join('\n');
     return { n: c.n, id: c.id, title: c.title, body };
   });
 }

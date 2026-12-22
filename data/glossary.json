@@ -1136,13 +1136,17 @@
     "stress corrosion cracking",
     "SCC",
     "season cracking",
-    "계절균열"
+    "계절균열",
+    "응력부식",
+    "내응력부식"
    ],
    "autolink": [
     "응력부식균열",
     "응력 부식 균열",
     "stress corrosion cracking",
-    "SCC"
+    "SCC",
+    "응력부식",
+    "내응력부식"
    ],
    "short": "인장응력과 특정 부식환경이 동시에 작용해 균열이 성장하는 취성 파괴. 오스테나이트계 SS의 염화물 SCC, 황동의 암모니아 균열이 대표적.",
    "sources": [
@@ -2689,11 +2693,15 @@
     "solidification cracking",
     "hot tearing",
     "액화균열",
-    "crater fill"
+    "crater fill",
+    "응고 균열"
    ],
    "autolink": [
     "고온균열",
-    "hot cracking"
+    "hot cracking",
+    "응고균열",
+    "응고 균열",
+    "solidification cracking"
    ],
    "short": "응고가 끝나기 직전, 결정립 사이에 마지막으로 남은 액체 막이 수축 응력에 찢어지며 생기는 균열. 용접의 크레이터 균열과 주조의 hot tearing 이 같은 병의 두 이름이다.",
    "sources": [
@@ -4153,13 +4161,9 @@
     "체적 에너지 밀도",
     "volumetric energy density",
     "VED",
-    "키홀",
-    "keyhole",
     "balling",
     "스패터",
-    "spatter",
-    "해치 간격",
-    "hatch spacing"
+    "spatter"
    ],
    "short": "LPBF에서 단위 부피 분말에 들어가는 레이저 에너지의 어림값 VED = P/(v·h·t). 너무 낮으면 융합 불량 기공, 너무 높으면 키홀 기공·증발이 생긴다. 다만 같은 VED라도 출력·속도 조합에 따라 결과가 달라 공정창의 1차 지표로만 쓴다.",
    "sources": [
@@ -4833,19 +4837,23 @@
     "용접 균열",
     "weldability",
     "weld cracking",
-    "응고 균열",
-    "solidification cracking",
     "점용접",
     "저항 점용접",
     "spot welding",
     "resistance spot welding",
-    "Prager-Shira"
+    "Prager-Shira",
+    "HAZ",
+    "열영향부",
+    "heat-affected zone"
    ],
    "autolink": [
     "용접성",
     "weldability",
     "점용접",
-    "spot welding"
+    "spot welding",
+    "HAZ",
+    "열영향부",
+    "heat-affected zone"
    ],
    "short": "재료를 녹여 붙였을 때 균열·취화 없이 필요한 성질을 내는 정도. 강은 탄소당량이 높을수록 열영향부의 저온(수소) 균열이, 알루미늄 고강도 합금·완전 오스테나이트 합금은 응고 균열이, γ′ 가 많은 니켈 합금은 변형시효 균열이 문제다. LPBF 는 작은 용접을 수없이 반복하는 공정이라, 용접이 어려운 합금은 대개 LPBF 로도 균열 없이 만들기 어렵다.",
    "sources": [
@@ -4916,6 +4924,334 @@
     "high-speed-steel",
     "cemented-carbide",
     "work-hardening"
+   ]
+  },
+  "relative-density": {
+   "display": "상대밀도 · 아르키메데스 밀도 (Relative density)",
+   "category": "am",
+   "surface_forms": [
+    "상대밀도",
+    "상대 밀도",
+    "relative density",
+    "아르키메데스 밀도",
+    "아르키메데스법",
+    "Archimedes density",
+    "Archimedes method",
+    "ASTM B311",
+    "ASTM B962",
+    "ISO 3369"
+   ],
+   "autolink": [
+    "상대밀도",
+    "relative density",
+    "아르키메데스 밀도",
+    "Archimedes density"
+   ],
+   "short": "측정한 밀도를 기공이 없는 같은 조성의 기준 밀도로 나눈 백분율. LPBF 는 시편의 공기 중 질량 A 와 물속 질량 F 로 부피를 구해 D = A·ρw/(A−F) 로 밀도를 얻는다(ASTM B311). 기준 밀도가 달라지면 상대밀도도 달라지고, 평균만 주므로 기공의 크기·위치는 알 수 없다.",
+   "sources": [
+    "ASTM B311-22 (식·절차·정밀도)",
+    "ASTM B962",
+    "ISO 3369:2006",
+    "A. du Plessis 외, 3D Print. Addit. Manuf. 5(3), 2018"
+   ],
+   "related": [
+    "porosity",
+    "lpbf",
+    "hip",
+    "surface-roughness",
+    "metal-powder"
+   ]
+  },
+  "build-orientation": {
+   "display": "시편 방향 표기 (Orientation designation)",
+   "category": "am",
+   "surface_forms": [
+    "시편 방향 표기",
+    "방향 표기",
+    "직교 방향 표기",
+    "orthogonal orientation notation",
+    "build orientation",
+    "orientation designation",
+    "ISO/ASTM 52921",
+    "ISO 17295",
+    "ISO/ASTM 52909"
+   ],
+   "autolink": [
+    "시편 방향 표기",
+    "직교 방향 표기",
+    "orientation designation"
+   ],
+   "short": "적층 부품·시편이 빌드 플레이트 위에 놓인 방향을 쓰는 약속. Z 는 층에 수직, X 는 장비 앞면에 나란한 방향이며, 가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에 쓴다(XY·XZ·ZX). 둥근 막대는 축 방향 한 글자(Z 등)로 쓴다. 데이터시트의 XY·Z 를 읽을 때 기준이 된다.",
+   "sources": [
+    "ISO/ASTM 52921:2013 (철회, ISO 17295:2023 으로 대체)",
+    "ISO/ASTM 52909:2024",
+    "ASTM F2971",
+    "ASTM F3122"
+   ],
+   "related": [
+    "anisotropy",
+    "lpbf",
+    "porosity",
+    "hardness",
+    "tensile-strength"
+   ]
+  },
+  "x-ray-ct": {
+   "display": "X선 CT · 마이크로 CT (X-ray computed tomography)",
+   "category": "am",
+   "surface_forms": [
+    "X선 CT",
+    "X-ray CT",
+    "X선 컴퓨터 단층촬영",
+    "마이크로 CT",
+    "micro-CT",
+    "microCT",
+    "computed tomography",
+    "CT 스캔",
+    "voxel",
+    "복셀",
+    "ASTM E1441",
+    "ASTM E1570"
+   ],
+   "autolink": [
+    "X선 CT",
+    "X-ray CT",
+    "마이크로 CT",
+    "micro-CT",
+    "CT 스캔",
+    "voxel"
+   ],
+   "short": "시편을 돌리며 여러 각도의 X선 투과 사진을 찍어 내부를 3차원 영상(voxel 단위)으로 만드는 비파괴 검사. LPBF 에서는 내부 기공·덜 녹은 부위의 크기와 위치를 본다. 이상적인 스캔에서 믿고 잡히는 최소 기공은 약 3 voxel 폭이고, 얻을 수 있는 최선의 voxel 은 부품 폭의 약 1/2000 이라 큰 부품일수록 작은 기공을 놓친다.",
+   "sources": [
+    "A. du Plessis 외, 3D Print. Addit. Manuf. 5(3), 2018",
+    "ASTM E1441",
+    "ASTM E1570",
+    "ASTM E3166"
+   ],
+   "related": [
+    "porosity",
+    "lpbf",
+    "relative-density",
+    "surface-roughness",
+    "metal-powder"
+   ]
+  },
+  "melt-pool": {
+   "display": "용융풀 · 키홀 (Melt pool · Keyhole)",
+   "category": "am",
+   "surface_forms": [
+    "용융풀",
+    "용융 풀",
+    "멜트풀",
+    "melt pool",
+    "meltpool",
+    "키홀",
+    "키홀 모드",
+    "keyhole",
+    "keyhole mode",
+    "전도 모드",
+    "conduction mode",
+    "키홀 기공",
+    "keyhole porosity",
+    "normalized enthalpy"
+   ],
+   "autolink": [
+    "용융풀",
+    "melt pool",
+    "키홀",
+    "keyhole",
+    "전도 모드",
+    "conduction mode",
+    "normalized enthalpy"
+   ],
+   "short": "레이저가 닿아 순간적으로 녹은 금속 덩어리. 열이 고체 쪽으로 전도만으로 퍼지면 넓고 얕은 반원(전도 모드)이고, 출력이 높고 느리면 금속이 끓어 증기 구멍이 깊게 파이는 키홀 모드가 된다. 키홀이 흔들리다 닫히면 둥근 기공이 남는다. 풀의 폭·깊이가 해치 간격·층 두께와 맞물려 융합 불량 여부를 정한다.",
+   "sources": [
+    "W. E. King et al., J. Mater. Process. Technol. 214 (2014) 2915–2925",
+    "R. Cunningham et al., Science 363 (2019) 849–852",
+    "J.-B. Forien et al., Addit. Manuf. 35 (2020) 101336",
+    "M. Tang, P. C. Pistorius, J. L. Beuth, Addit. Manuf. 14 (2017) 39–48"
+   ],
+   "related": [
+    "lpbf",
+    "energy-density",
+    "porosity",
+    "scan-strategy",
+    "residual-stress",
+    "surface-roughness"
+   ]
+  },
+  "scan-strategy": {
+   "display": "스캔 전략 · 해치 간격 (Scan strategy · Hatch spacing)",
+   "category": "am",
+   "surface_forms": [
+    "스캔 전략",
+    "scan strategy",
+    "스캔 패턴",
+    "해치 간격",
+    "hatch spacing",
+    "hatch distance",
+    "스트라이프",
+    "stripe",
+    "아일랜드 스캔",
+    "island scanning",
+    "upskin",
+    "downskin",
+    "윤곽 스캔",
+    "contour scan"
+   ],
+   "autolink": [
+    "스캔 전략",
+    "scan strategy",
+    "해치 간격",
+    "hatch spacing",
+    "island scanning",
+    "아일랜드 스캔"
+   ],
+   "short": "LPBF 에서 레이저가 한 층을 어떤 순서·방향으로 훑는지(스트라이프, 아일랜드, 층마다 회전)와 이웃 스캔선 사이 간격(해치 간격)의 묶음. 열과 잔류응력이 한 곳에 쌓이는 것을 흩고, 코어·윤곽·upskin·downskin 에 서로 다른 조건을 준다. 간격이 풀 폭에 비해 크면 융합 불량이 생긴다.",
+   "sources": [
+    "N. Read et al., Mater. Des. 65 (2015) 417–424",
+    "C. Kamath et al., Int. J. Adv. Manuf. Technol. 74 (2014) 65–78",
+    "P. Mercelis, J.-P. Kruth, Rapid Prototyp. J. 12 (2006) 254–265",
+    "L. N. Carter et al., J. Alloys Compd. 615 (2014) 338–347"
+   ],
+   "related": [
+    "lpbf",
+    "melt-pool",
+    "energy-density",
+    "residual-stress",
+    "hot-cracking",
+    "support-structure",
+    "surface-roughness"
+   ]
+  },
+  "diffusion": {
+   "display": "확산 (Diffusion)",
+   "category": "phase",
+   "surface_forms": [
+    "확산",
+    "원자 확산",
+    "원자확산",
+    "확산 계수",
+    "확산계수",
+    "확산 거리",
+    "침입형 확산",
+    "치환형 확산",
+    "자기확산",
+    "diffusion",
+    "diffusivity",
+    "diffusion coefficient",
+    "self-diffusion",
+    "Fick",
+    "Arrhenius"
+   ],
+   "autolink": [
+    "원자 확산",
+    "원자확산",
+    "확산 계수",
+    "확산계수",
+    "확산 거리",
+    "침입형 확산",
+    "치환형 확산",
+    "자기확산",
+    "diffusion",
+    "diffusivity",
+    "diffusion coefficient",
+    "self-diffusion"
+   ],
+   "short": "고체 속에서 원자가 열 에너지로 자리를 옮겨 농도 차이를 줄이는 방향으로 퍼지는 현상. 이동 거리는 대략 √(D·t) 이고 확산 계수 D 는 온도에 지수적으로 민감하다. Solution treatment·Aging·균질화·재결정·HIP 의 접합이 모두 이 현상으로 일어나므로, 열처리의 온도와 시간은 원자에게 주는 확산 기회의 크기로 읽으면 된다.",
+   "sources": [
+    "D. A. Porter, K. E. Easterling, M. Sherif, Phase Transformations in Metals and Alloys, 4th ed., CRC Press (2021)",
+    "P. G. Shewmon, Diffusion in Solids, 2nd ed., TMS (1989)",
+    "W. D. Callister, D. G. Rethwisch, Materials Science and Engineering: An Introduction, Wiley"
+   ],
+   "related": [
+    "precipitation",
+    "recrystallization",
+    "hip",
+    "solution-treatment",
+    "aging",
+    "as-built-microstructure",
+    "lpbf"
+   ]
+  },
+  "witness-coupon": {
+   "display": "증인 시편 (Witness coupon)",
+   "category": "am",
+   "surface_forms": [
+    "증인 시편",
+    "증인시편",
+    "witness coupon",
+    "witness specimen",
+    "witness 시편",
+    "witness 시험",
+    "증인 시험",
+    "증인 시험편"
+   ],
+   "autolink": [
+    "증인 시편",
+    "witness coupon",
+    "witness specimen",
+    "witness 시편"
+   ],
+   "short": "부품과 같은 빌드에서 같은 분말·같은 파라미터로 함께 만들어, 부품 대신 시험(인장·밀도·조직 등)하는 시편. LPBF 부품은 파괴 시험을 할 수 없으므로 빌드마다 증인 시편을 플레이트의 여러 위치·높이에 두고, 미리 정한 합격 기준과 비교해 그 빌드의 부품을 받아들일지 정한다.",
+   "sources": [
+    "A. Glendening, R. Russell, NASA's Standards and Qualification for Additive Manufacturing, TRISMAC 2021 (NTRS 20210013995)",
+    "M. Walter (EOS), D. Bauer (Linde), The Influence of Process Gas on Additively Manufactured AlSi10Mg, whitepaper",
+    "A. B. Anwar, Q.-C. Pham, J. Mater. Process. Technol. 240 (2017) 388–396"
+   ],
+   "related": [
+    "lpbf",
+    "process-qualification",
+    "porosity",
+    "relative-density",
+    "anisotropy",
+    "metal-powder"
+   ]
+  },
+  "process-qualification": {
+   "display": "공정 자격 · 파라미터 고정 (QMP · PCRD · SPC)",
+   "category": "am",
+   "surface_forms": [
+    "QMP",
+    "Qualified Metallurgical Process",
+    "PCRD",
+    "Process Control Reference Distribution",
+    "SPC",
+    "통계적 공정 관리",
+    "통계적 공정관리",
+    "statistical process control",
+    "QPP",
+    "Qualified Part Process",
+    "공정 자격",
+    "파라미터 고정",
+    "MSFC-SPEC-3717",
+    "NASA-STD-6030",
+    "NASA-STD-6033"
+   ],
+   "autolink": [
+    "QMP",
+    "Qualified Metallurgical Process",
+    "PCRD",
+    "Process Control Reference Distribution",
+    "통계적 공정 관리",
+    "statistical process control",
+    "NASA-STD-6030"
+   ],
+   "short": "LPBF 에서 파라미터 세트를 한 번 찾는 데서 끝내지 않고, 분말·용융 공정·열처리·장비를 하나의 인증된 공정(QMP)으로 정의해 고정하고, 증인 시편 결과의 분포(PCRD)에서 합격 기준을 정하고 통계적 공정 관리(SPC)로 장비 상태를 계속 감시하는 방식. NASA 문서(MSFC-SPEC-3717, NASA-STD-6030)가 대표적이며, 고정한 것을 바꾸면 재인증이 필요하고 장비마다 따로 인증한다.",
+   "sources": [
+    "A. Glendening, R. Russell, NASA's Standards and Qualification for Additive Manufacturing, TRISMAC 2021 (NTRS 20210013995)",
+    "NASA MSFC-SPEC-3717 Specification for Control and Qualification of Laser Powder Bed Fusion Metallurgical Processes (2017)",
+    "NASA-STD-6030, NASA-STD-6033 (2021)",
+    "ISO/ASTM 52941:2020"
+   ],
+   "related": [
+    "lpbf",
+    "witness-coupon",
+    "melt-pool",
+    "scan-strategy",
+    "metal-powder",
+    "energy-density",
+    "lpbf-substitution"
    ]
   }
  }

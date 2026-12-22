@@ -638,10 +638,10 @@ export const IconMaxTemp = () => (
 /** AM 빌드 방향 이방성 — XY vs Z 피로 강도 차이 시각화 */
 export const SvgAMAnisotropy = () => (
   <svg viewBox="0 0 480 240" className="w-full h-full">
-    <text x="240" y="22" fontSize="14" fontWeight="800" fill="#374151" textAnchor="middle">AM 이방성 — 같은 alloy, 빌드 방향에 따라 피로 강도 차이</text>
+    <text x="240" y="22" fontSize="14" fontWeight="800" fill="#374151" textAnchor="middle">AM 이방성 — 같은 부품, 하중과 층의 방향에 따라 피로 차이</text>
     {/* XY plane 빌드 — 좋은 방향 */}
     <g>
-      <text x="100" y="50" fontSize="13" fontWeight="700" fill="#047857" textAnchor="middle">XY 방향 빌드 (좋음)</text>
+      <text x="100" y="50" fontSize="13" fontWeight="700" fill="#047857" textAnchor="middle">하중 ∥ 층 (XY)</text>
       <rect x="40" y="60" width="120" height="100" fill="#d1fae5" stroke="#059669" strokeWidth="2" />
       {/* layers - horizontal */}
       {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
@@ -655,12 +655,12 @@ export const SvgAMAnisotropy = () => (
         <polyline points="166,106 162,110 166,114" />
       </g>
       <text x="100" y="180" fontSize="12" fontWeight="700" fill="#e11d48" textAnchor="middle">하중 ∥ layer</text>
-      <text x="100" y="200" fontSize="14" fontWeight="800" fill="#047857" textAnchor="middle">σf ≈ 100%</text>
-      <text x="100" y="218" fontSize="11" fill="#374151" textAnchor="middle">(기준)</text>
+      <text x="100" y="200" fontSize="13" fontWeight="800" fill="#047857" textAnchor="middle">층 경계 결함이 하중과 나란함</text>
+      <text x="100" y="218" fontSize="11" fill="#374151" textAnchor="middle">(대개 유리)</text>
     </g>
     {/* Z direction build - bad */}
     <g>
-      <text x="340" y="50" fontSize="13" fontWeight="700" fill="#b45309" textAnchor="middle">Z 방향 빌드 (위험)</text>
+      <text x="340" y="50" fontSize="13" fontWeight="700" fill="#b45309" textAnchor="middle">하중 ⟂ 층 (Z)</text>
       <rect x="280" y="60" width="120" height="100" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
       {/* layers - horizontal still (same build), but load is perpendicular */}
       {[0, 1, 2, 3, 4, 5, 6, 7].map(i => (
@@ -673,8 +673,8 @@ export const SvgAMAnisotropy = () => (
         <line x1="340" y1="162" x2="340" y2="180" />
         <polyline points="336,176 340,180 344,176" />
       </g>
-      <text x="340" y="200" fontSize="14" fontWeight="800" fill="#b45309" textAnchor="middle">σf ≈ 30~70%</text>
-      <text x="340" y="218" fontSize="11" fill="#374151" textAnchor="middle">(layer interface 균열)</text>
+      <text x="340" y="200" fontSize="13" fontWeight="800" fill="#b45309" textAnchor="middle">층 경계 결함이 하중에 수직</text>
+      <text x="340" y="218" fontSize="11" fill="#374151" textAnchor="middle">(차이 크기는 합금·후처리별)</text>
     </g>
   </svg>
 );
@@ -695,7 +695,7 @@ export const SvgHIPEffect = () => (
       ].map(([cx, cy, r], i) => (
         <circle key={i} cx={cx} cy={cy} r={r} fill="#1f2937" opacity="0.7" />
       ))}
-      <text x="100" y="183" fontSize="11" fill="#b45309" textAnchor="middle">미세 기공 ~1-3% 부피분율</text>
+      <text x="100" y="183" fontSize="11" fill="#b45309" textAnchor="middle">미세 기공 (융합 불량·가스 기공)</text>
       <text x="100" y="200" fontSize="13" fontWeight="800" fill="#b45309" textAnchor="middle">피로 강도 ↓ (균열 시발점)</text>
     </g>
     {/* Arrow */}
@@ -704,12 +704,12 @@ export const SvgHIPEffect = () => (
       <polyline points="282,103 290,110 282,117" />
     </g>
     <text x="237" y="100" fontSize="13" fontWeight="800" fill="#6d28d9" textAnchor="middle">HIP</text>
-    <text x="237" y="128" fontSize="10" fill="#6d28d9" textAnchor="middle">1100°C / 100MPa</text>
+    <text x="237" y="128" fontSize="10" fill="#6d28d9" textAnchor="middle">합금별 온도 · ≥100 MPa</text>
     {/* After — clean */}
     <g>
       <text x="380" y="50" fontSize="13" fontWeight="700" fill="#047857" textAnchor="middle">HIP 후</text>
       <rect x="310" y="60" width="140" height="100" fill="#d1fae5" stroke="#059669" strokeWidth="2" />
-      <text x="380" y="183" fontSize="11" fill="#047857" textAnchor="middle">기공 0.5% 미만 (압축 소거)</text>
+      <text x="380" y="183" fontSize="11" fill="#047857" textAnchor="middle">내부 닫힌 기공 압착 (표면 연결 기공 제외)</text>
       <text x="380" y="200" fontSize="13" fontWeight="800" fill="#047857" textAnchor="middle">피로 ↑·연신 ↑·σy 약간 ↓</text>
     </g>
   </svg>

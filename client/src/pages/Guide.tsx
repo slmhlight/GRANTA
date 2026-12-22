@@ -53,6 +53,7 @@ import ch14Body from './guide/chapters/ch14';
 import ch8Body from './guide/chapters/ch8';
 import ch15Body from './guide/chapters/ch15';
 import ch16Body from './guide/chapters/ch16';
+import ch17Body from './guide/chapters/ch17';
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 import { explorerHref } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
@@ -657,6 +658,19 @@ export default function Guide() {
 
         <Chapter
           n={16}
+          id="ch17"
+          title="LPBF 로 옮기기 — 파라미터 개발 · 열처리 · 측정과 검증"
+          learn={[
+            '레이저 출력·속도·해치·층 두께가 기공·균열을 만드는 원리와, 새 재료·장비에서 공정 창을 찾아 고정하는 순서',
+            'As-built 조직이 단조·주조품과 왜 다르고, 기존 열처리 사양을 LPBF 부품에 맞게 어떻게 바꾸는지',
+            '시편 방향·위치·표면 상태를 정해 밀도·인장·피로·분말을 재고, 데이터시트와 같은 조건에서 비교하는 법',
+          ]}
+        >
+          {() => ch17Body()}
+        </Chapter>
+
+        <Chapter
+          n={17}
           id="chGloss"
           title="기술용어 사전 (글로서리)"
           learn={[

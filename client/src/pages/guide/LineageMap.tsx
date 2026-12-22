@@ -3,29 +3,22 @@
  * 위→아래 시대 띠, 왼→오 열(개요: family / family 페이지: 갈래), 맨 아래 LPBF 도착점.
  * 개요는 핵심 노드만 보이고 "전체"로 펼친다 — 숨긴 노드를 건너는 연결은 하나로 접어 그린다.
  * 노드·칩을 고르면 이어진 갈래만 진하게 하고, 아래 패널에 개발 사유·근거 인용·DB 재료 링크를 연다.
- * 본문 폭(max-w-3xl)에 맞춘 viewBox 720 — 좁은 화면은 가로 스크롤.
+ * 개요(family 8열)는 viewBox 960, family 페이지(갈래 열)는 720 — 넓은 화면에서는 본문 폭 밖으로 넓히고, 좁은 화면은 가로 스크롤.
  */
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'wouter';
 import {
   LINEAGE, ROUTE_LABEL, computeLayout, familyColumns, branchColumns, lineageFocus, lineageLabel, lineageNode, lpbfGroup,
-  membersByBase, materialsByProcess, hasLpbf, explorerHref, familyHref, nodeHref,
+  membersByBase, materialsByProcess, hasLpbf, explorerHref, familyHref, nodeHref, fitText, wrapLabel, NAME_PX, nameWidth,
   type LineageEdge, type LpbfGroup, type LineageFamily, type LineageNode,
 } from '@/lib/alloy-lineage';
 import { GlossaryText } from './components';
 
-const W = 720;
+const W_OVERVIEW = 960;
+const W_FAMILY = 720;
+/** 연도·부제·연결 라벨·시대 라벨 — 개요(960)가 xl 화면 프레임(약 920px)에 줄어도 10px 이상 남는 크기. */
+const SMALL_PX = 10.5;
 const ROUTE_STROKE: Record<string, string> = { direct: 'oklch(0.55 0.14 220)', cast: 'oklch(0.55 0.12 170)', am: 'oklch(0.6 0.15 50)' };
-
-/** 글자 폭 근사(한글 0.92em · 그 외 0.56em)로 상자에 맞게 자른다. 자른 전체 이름은 <title> 로 남긴다. */
-function fitText(text: string, maxPx: number, fontPx: number): string {
-  let w = 0;
-  for (let i = 0; i < text.length; i++) {
-    w += (/[가-힣]/.test(text[i]) ? 0.92 : 0.56) * fontPx;
-    if (w > maxPx) return text.slice(0, Math.max(1, i - 1)) + '…';
-  }
-  return text;
-}
 
 const edgeKey = (e: LineageEdge) => `${e.from}>${e.to}`;
 
@@ -34,9 +27,10 @@ const CORE_COUNT = LINEAGE.nodes.filter((n) => n.core).length;
 /** family 를 주면 그 family 의 갈래 열로 모든 노드를, 안 주면 family 열 개요(핵심/전체 토글)를 그린다. */
 export function LineageMap({ family, initialSelected = null }: { family?: string; initialSelected?: string | null }) {
   const [coreOnly, setCoreOnly] = useState(!family);
+  const W = family ? W_FAMILY : W_OVERVIEW;
   const layout = useMemo(
     () => computeLayout(family ? branchColumns(family) : familyColumns(), W, { coreOnly: !family && coreOnly }),
-    [family, coreOnly],
+    [family, coreOnly, W],
   );
   const [selected, setSelected] = useState<string | null>(initialSelected);
   const [, navigate] = useLocation();
@@ -74,12 +68,12 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
           <span className="text-muted-foreground">열 제목을 누르면 그 family 의 갈래별 지도로 갑니다.</span>
         </div>
       )}
-      <div className="overflow-x-auto rounded-lg border border-border bg-card">
-        <svg viewBox={`0 0 ${W} ${layout.height}`} className="block w-full min-w-[680px]" role="group" aria-label="재료 개발 계보 흐름도">
+      <div className="overflow-x-auto rounded-lg border border-border bg-card xl:-mx-24" data-testid="lineage-map-frame">
+        <svg viewBox={`0 0 ${W} ${layout.height}`} className={`block w-full xl:min-w-0 ${family ? 'min-w-[720px]' : 'min-w-[960px]'}`} role="group" aria-label="재료 개발 계보 흐름도">
           {layout.eras.map((era, i) => (
             <g key={era.label}>
               {i % 2 === 0 && <rect x={0} y={era.y} width={W} height={era.h} fill="oklch(0.975 0.004 250)" />}
-              <text x={6} y={era.y + 12} fontSize={10} fontFamily="var(--font-mono)" fill="oklch(0.48 0.04 250)">{era.label}</text>
+              <text x={6} y={era.y + 12} fontSize={SMALL_PX} fontFamily="var(--font-mono)" fill="oklch(0.48 0.04 250)">{era.label}</text>
             </g>
           ))}
           <rect x={0} y={layout.lpbfTop} width={W} height={layout.height - layout.lpbfTop} fill="oklch(0.97 0.02 220)" />
@@ -146,9 +140,9 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
                   <title>{`${lineageLabel(e.from)} → ${lineageLabel(e.to)}${e.label ? ` · ${e.label}` : ''}${e.via ? ` (${e.via.map(lineageLabel).join(' → ')} 경유)` : ''}`}</title>
                 </path>
                 {label && e.label && (
-                  <text x={label.x} y={label.y} textAnchor="middle" fontSize={10} fill={hot ? 'oklch(0.22 0.055 250)' : 'oklch(0.45 0.04 250)'} fontWeight={hot ? 700 : 400}
+                  <text x={label.x} y={label.y} textAnchor="middle" fontSize={SMALL_PX} fill={hot ? 'oklch(0.22 0.055 250)' : 'oklch(0.45 0.04 250)'} fontWeight={hot ? 700 : 400}
                     stroke="oklch(1 0 0)" strokeWidth={3} paintOrder="stroke">
-                    {fitText(e.label, a.w - 4, 10)}
+                    {fitText(e.label, a.w - 4, SMALL_PX)}
                   </text>
                 )}
               </g>
@@ -177,17 +171,21 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
                   stroke={sel ? 'oklch(0.62 0.17 220)' : 'oklch(0.82 0.015 250)'} strokeWidth={sel ? 2.2 : 1.1}
                   strokeDasharray={n.kind === 'event' ? '4 3' : undefined} />
                 <title>{`${n.year_label ?? n.year} ${n.name} — ${n.sub}${hasLpbf(n) ? ' · LPBF 재료 있음' : ''}`}</title>
-                <text x={bx.x + 5} y={bx.y + 12} fontSize={9.5} fontFamily="var(--font-mono)" fill="oklch(0.48 0.04 250)">
-                  {fitText(String(n.year_label ?? n.year), bx.w - 10 - (hasLpbf(n) ? 28 : 0), 9.5)}
+                <text x={bx.x + 5} y={bx.y + 12} fontSize={SMALL_PX} fontFamily="var(--font-mono)" fill="oklch(0.45 0.04 250)">
+                  {fitText(String(n.year_label ?? n.year), bx.w - 10 - (hasLpbf(n) ? 31 : 0), SMALL_PX)}
                 </text>
                 {hasLpbf(n) && (
                   <g data-lpbf-badge="">
-                    <rect x={bx.x + bx.w - 29} y={bx.y + 3} width={26} height={11} rx={3} fill="oklch(0.93 0.04 220)" />
-                    <text x={bx.x + bx.w - 16} y={bx.y + 11.5} textAnchor="middle" fontSize={7.5} fontWeight={700} fill="oklch(0.42 0.13 220)">LPBF</text>
+                    <rect x={bx.x + bx.w - 32} y={bx.y + 3} width={29} height={12} rx={3} fill="oklch(0.93 0.04 220)" />
+                    <text x={bx.x + bx.w - 17.5} y={bx.y + 12} textAnchor="middle" fontSize={8.5} fontWeight={700} fill="oklch(0.42 0.13 220)">LPBF</text>
                   </g>
                 )}
-                <text x={bx.x + 5} y={bx.y + 26} fontSize={11.5} fontWeight={700} fill="oklch(0.18 0.05 250)">{fitText(n.name, bx.w - 8, 11.5)}</text>
-                <text x={bx.x + 5} y={bx.y + 38} fontSize={9} fill="oklch(0.48 0.04 250)">{fitText(n.sub, bx.w - 8, 9)}</text>
+                <text x={bx.x + 5} y={bx.y + 26} fontSize={NAME_PX} fontWeight={700} fill="oklch(0.18 0.05 250)">
+                  {wrapLabel(n.name, nameWidth(bx.w), NAME_PX).map((line, li) => (
+                    <tspan key={li} x={bx.x + 5} dy={li ? 13 : 0}>{line}</tspan>
+                  ))}
+                </text>
+                <text x={bx.x + 5} y={bx.y + bx.h - 4} fontSize={SMALL_PX} fill="oklch(0.45 0.04 250)">{fitText(n.sub, bx.w - 8, SMALL_PX)}</text>
               </g>
             );
           })}

@@ -166,9 +166,47 @@ export const branchColumns = (familyId: string, data: LineageData = LINEAGE): Li
   (data.families.find((f) => f.id === familyId)?.branches ?? []).map((b) => ({ key: b.id, label: b.label, family: familyId, branch: b.id }));
 
 export interface Box { x: number; y: number; w: number; h: number }
+
+/** 글자 폭 근사 — 한글 0.92em · 그 외 0.56em. SVG 는 글자 폭을 재지 못해 배치와 그리기가 같은 근사를 쓴다. */
+export const textWidth = (text: string, fontPx: number): number =>
+  Array.from(text).reduce((w, ch) => w + (/[가-힣]/.test(ch) ? 0.92 : 0.56) * fontPx, 0);
+
+/** maxPx 안에 들도록 자른다(끝에 …). */
+export function fitText(text: string, maxPx: number, fontPx: number): string {
+  if (textWidth(text, fontPx) <= maxPx) return text;
+  const chars = Array.from(text);
+  let out = '';
+  for (const ch of chars) {
+    if (textWidth(out + ch + '…', fontPx) > maxPx) break;
+    out += ch;
+  }
+  return out.trimEnd() + '…';
+}
+
+/** 공백·가운뎃점 뒤에서 끊어 maxLines 줄 안에 담는다. 그래도 넘치는 마지막 줄만 자른다. */
+export function wrapLabel(text: string, maxPx: number, fontPx: number, maxLines = 2): string[] {
+  if (textWidth(text, fontPx) <= maxPx) return [text];
+  const words = text.split(/(?<=[ ·])/);
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    if (cur && textWidth(cur + w, fontPx) > maxPx) { lines.push(cur.trimEnd()); cur = ''; }
+    cur += w;
+  }
+  if (cur) lines.push(cur.trimEnd());
+  if (lines.length > maxLines) lines.splice(maxLines - 1, lines.length, lines.slice(maxLines - 1).join(' '));
+  return lines.map((l, i) => (i === lines.length - 1 || textWidth(l, fontPx) > maxPx ? fitText(l, maxPx, fontPx) : l));
+}
+
+export const NAME_PX = 11.5;
+/** 노드 상자 안 왼쪽 여백 5 + 오른쪽 3 — 이름 줄이 쓸 수 있는 폭. */
+export const nameWidth = (boxW: number) => boxW - 8;
+
 export interface LineageLayout {
   width: number;
   height: number;
+  /** 이 배치의 노드 상자 높이 — 이름이 두 줄인 노드가 있으면 커진다. */
+  nodeH: number;
   columns: Array<LineageColumnSpec & { x: number; w: number }>;
   eras: Array<{ label: string; y: number; h: number }>;
   lpbfTop: number;
@@ -181,8 +219,9 @@ export interface LineageLayout {
   adjacent: Set<string>;
 }
 
-export const NODE_H = 42;
-const NODE_PITCH = 66;   // 노드 사이 24px 은 연결 라벨 자리
+export const NODE_H = 43;
+const NAME_LINE = 13;    // 이름 두 번째 줄이 더하는 높이
+const NODE_GAP = 24;     // 노드 사이 연결 라벨 자리
 const ERA_HEAD = 16;     // 띠 머리의 시대 라벨 줄
 const HEAD = 28;         // 열 제목 줄
 const CHIP_H = 22;
@@ -231,15 +270,18 @@ export function computeLayout(
   const eras: LineageLayout['eras'] = [];
   const nodeW = Math.min(colW - 12, 220);
   const xIn = (ci: number) => columns[ci].x + (colW - nodeW) / 2;
+  const nameLines = Math.max(1, ...nodes.map((n) => wrapLabel(n.name, nameWidth(nodeW), NAME_PX).length));
+  const nodeH = NODE_H + (nameLines - 1) * NAME_LINE;
+  const pitch = nodeH + NODE_GAP;
   let y = HEAD;
   ERAS.forEach((era, ei) => {
     const inEra = nodes.filter((n) => eraOf(n.year) === ei);
     if (!inEra.length) return;
     const perCol = columns.map((_, ci) => inEra.filter((n) => colIndex(n.family, n.branch) === ci));
-    const h = ERA_HEAD + Math.max(...perCol.map((l) => l.length)) * NODE_PITCH;
+    const h = ERA_HEAD + Math.max(...perCol.map((l) => l.length)) * pitch;
     eras.push({ label: era.label, y, h });
     perCol.forEach((list, ci) => list.forEach((n, i) => {
-      boxes.set(n.id, { x: xIn(ci), y: y + ERA_HEAD + 4 + i * NODE_PITCH, w: nodeW, h: NODE_H });
+      boxes.set(n.id, { x: xIn(ci), y: y + ERA_HEAD + 4 + i * pitch, w: nodeW, h: nodeH });
       colOf.set(n.id, ci);
     }));
     y += h;
@@ -272,5 +314,5 @@ export function computeLayout(
     const between = Array.from(boxes.entries()).some(([id, bx]) => !id.startsWith('lpbf:') && bx.x === a.x && bx.y > a.y && bx.y < b.y);
     if (!between) adjacent.add(`${e.from}>${e.to}`);
   }
-  return { width, height, columns, eras, lpbfTop, boxes, colOf, edges, adjacent };
+  return { width, height, nodeH, columns, eras, lpbfTop, boxes, colOf, edges, adjacent };
 }

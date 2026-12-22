@@ -6,6 +6,28 @@
 import { describe, it, expect } from 'vitest';
 import { buildLineage, buildStoryIndex, loadInputs, isLpbfMetal } from '../scripts/build-alloy-lineage.mjs';
 import { findTermSpans } from '@/lib/glossary-link';
+import { LINEAGE, computeLayout, familyColumns, branchColumns, wrapLabel, nameWidth, NAME_PX } from '@/lib/alloy-lineage';
+
+describe('계보 지도 배치', () => {
+  it('노드 이름은 개요(960)와 family 지도(720) 어디서도 잘리지 않고 두 줄 안에 든다', () => {
+    const layouts = [
+      computeLayout(familyColumns(), 960, { coreOnly: true }),
+      computeLayout(familyColumns(), 960),
+      ...LINEAGE.families.map((f) => computeLayout(branchColumns(f.id), 720)),
+    ];
+    const cut: string[] = [];
+    for (const l of layouts) {
+      for (const n of LINEAGE.nodes) {
+        const bx = l.boxes.get(n.id);
+        if (!bx) continue;
+        const lines = wrapLabel(n.name, nameWidth(bx.w), NAME_PX);
+        if (lines.length > 2 || lines.some((s) => s.endsWith('…'))) cut.push(`${n.name} → ${lines.join(' / ')}`);
+        expect(bx.h).toBe(l.nodeH);
+      }
+    }
+    expect(cut).toEqual([]);
+  });
+});
 
 const inputs = loadInputs();
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -46,7 +68,7 @@ describe('재료 개발 계보 — 데이터', () => {
       ['Al-Li', 'aluminum-alloy'], ['세미오스테나이트', 'stainless-steel'], ['기계적 합금화', 'dispersion-strengthening'],
       ['하드페이싱', 'cobalt-alloy'], ['제어압연', 'tmcp'], ['핫스탬핑', 'ahss'], ['뜨임취성', 'tempering'],
       ['용접성', 'weldability'], ['점용접', 'weldability'], ['내마모', 'wear'], ['전기동', 'copper-alloy'],
-      ['무산소동', 'copper-alloy'], ['초초임계', 'heat-resistant-steel'],
+      ['무산소동', 'copper-alloy'], ['초초임계', 'heat-resistant-steel'], ['응력부식', 'scc'], ['응고 균열', 'hot-cracking'],
     ];
     // 같은 용어는 글마다 첫 등장 한 번만 링크되므로, 그 표기가 든 글에 해당 용어 링크가 있는지를 본다.
     const missing = expected.filter(([form, slug]) => {

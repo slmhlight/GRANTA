@@ -1,7 +1,7 @@
 /*
  * R227/E14/H7 — 가이드 챕터 목차(TOC) SSOT. Guide 본문·사이드바·용어 페이지가 공유.
  */
-import { LineChart, ListChecks, Compass, BookOpen, Target, Sigma, AlertTriangle, Lightbulb, BookText, BookMarked, GitBranch, type LucideIcon } from 'lucide-react';
+import { LineChart, ListChecks, Compass, BookOpen, Target, Sigma, AlertTriangle, Lightbulb, BookText, BookMarked, GitBranch, Layers, type LucideIcon } from 'lucide-react';
 import { GLOSSARY } from '@/lib/glossary';
 
 export interface TocItem {
@@ -30,5 +30,6 @@ export const TOC: TocItem[] = [
   { id: 'ch8', n: 13, label: '데이터 해석·datasheet·출처·단위·FAQ', icon: BookText },
   { id: 'ch15', n: 14, label: '재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS)', icon: BookOpen },
   { id: 'ch16', n: 15, label: '재료 개발 계보 — 기존 소재에서 LPBF 까지', icon: GitBranch },
-  { id: 'chGloss', n: 16, label: `기술용어 사전 (글로서리 ${GLOSS_COUNT}종)`, icon: BookMarked },
+  { id: 'ch17', n: 16, label: 'LPBF 로 옮기기 — 파라미터 개발·열처리·측정', icon: Layers },
+  { id: 'chGloss', n: 17, label: `기술용어 사전 (글로서리 ${GLOSS_COUNT}종)`, icon: BookMarked },
 ];

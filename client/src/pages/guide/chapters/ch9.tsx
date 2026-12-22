@@ -10,6 +10,7 @@
  *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
  * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
  */
+import { Link } from 'wouter';
 import { Note, ExtLink, H3 } from '../components';
 import { SvgAMAnisotropy, SvgHIPEffect } from '../svgs';
 
@@ -32,7 +33,7 @@ export default function ch9Body() {
               {/* Z arrow */}
               <line x1="170" y1="155" x2="170" y2="25" stroke="oklch(0.55 0.18 30)" strokeWidth="2" markerEnd="url(#amArrZ)" />
               <text className="svg-text-bg-sm" x="178" y="100" fontSize="11" fill="oklch(0.4 0.18 30)" fontWeight="bold">Z (빌드 방향)</text>
-              <text className="svg-text-bg-sm" x="178" y="115" fontSize="9" fill="oklch(0.4 0.18 30)" fontStyle="italic">σy ↓5-15% · σf ↓30-70%</text>
+              <text className="svg-text-bg-sm" x="178" y="115" fontSize="9" fill="oklch(0.4 0.18 30)" fontStyle="italic">하중 ⟂ 층 경계 · 차이는 합금별</text>
               {/* XY arrow */}
               <line x1="60" y1="80" x2="80" y2="80" stroke="oklch(0.55 0.12 220)" strokeWidth="2" markerEnd="url(#amArrXY)" />
               <text className="svg-text-bg-sm" x="30" y="78" fontSize="11" fill="oklch(0.4 0.12 220)" fontWeight="bold">XY</text>
@@ -58,9 +59,9 @@ export default function ch9Body() {
             </svg>
           </div>
           <ul className="list-disc pl-6 mt-1 text-sm leading-relaxed">
-            <li><b>인장강도 (σy·UTS)</b>: Z 방향이 XY 보다 5~15% 낮음 (column grain 경계가 응력과 수직)</li>
-            <li><b>연신율 El.</b>: Z 방향이 XY 의 50~80% (취성 ↑)</li>
-            <li><b>피로 강도 σf</b>: Z 방향이 XY 의 30~70%, surface roughness + Z-pore 영향</li>
+            <li><b>강도 (σy·UTS)</b>: 방향 차이의 크기와 부호가 합금·열처리 상태에 따라 다르다. 하나의 비율로 일반화하지 않는다.</li>
+            <li><b>연신율 El.</b>: 층 경계의 융합 불량이 하중과 수직이면 세로(Z) 시편이 먼저 끊어진다. 반대로 316L · CoCrMo · Inconel 718 의 As-built 데이터시트는 세로 시편의 연신이 가로보다 높다(<Link href="/guide/ch17" className="text-accent hover:underline">16.3</Link>의 합금별 값). 어느 방향이 약한지는 합금별 데이터로 확인한다.</li>
+            <li><b>피로 강도 σf</b>: 표면 거칠기와 층 경계 결함에 민감하다. 같은 결함이라도 하중과 수직일 때 더 불리하다. 가공·HIP 후에는 방향 차이가 줄어든다.</li>
             <li><b>탄성계수 E</b>: 거의 등방 (1~3% 차이)</li>
           </ul>
           <div className="rounded-lg border border-border bg-card p-3 my-3 h-[280px]"><SvgAMAnisotropy /></div>
@@ -87,7 +88,7 @@ export default function ch9Body() {
                   <text x={72 + i * 138} y="76" textAnchor="middle" fontSize="14" fontWeight="800" fill="oklch(0.20 0.04 250)">{i + 1}. {s.label}</text>
                   <text x={72 + i * 138} y="95" textAnchor="middle" fontSize="11" fontWeight="600" fill="oklch(0.30 0.04 250)">{s.sub}</text>
                   <text x={72 + i * 138} y="118" textAnchor="middle" fontSize="10" fill="oklch(0.40 0.04 250)" fontStyle="italic" fontFamily="monospace">
-                    {['as-built', '650-815°C', '와이어컷', '1100°C/100MPa', 'alloy 별', 'Ra 0.5-3μm', 'porosity 0.5%'][i]}
+                    {['as-built', '합금별 온도', '와이어컷', '합금별 · ≥100 MPa', 'alloy 별', 'Ra 0.5-3μm', 'porosity 0.5%'][i]}
                   </text>
                   {i < 6 && <line x1={134 + i * 138} y1="88" x2={148 + i * 138} y2="88" stroke="oklch(0.55 0.14 220)" strokeWidth="2.5" markerEnd="url(#wfArr)" />}
                 </g>
@@ -101,9 +102,9 @@ export default function ch9Body() {
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
               <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">단계</th><th className="p-2 font-semibold">처리</th><th className="p-2 font-semibold">목적</th></tr></thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2">①</td><td className="p-2 font-medium">Stress relief (650–815 °C · 1–2 h · 노 냉각)</td><td className="p-2">건축 잔류응력 완화. 빌드플레이트 분리 전 필수.</td></tr>
+                <tr><td className="p-2">①</td><td className="p-2 font-medium">Stress relief (온도는 합금별 — 예: AlSi10Mg 270–300 °C, Ti-6Al-4V 480–650 °C)</td><td className="p-2">빌드 잔류응력 완화. 대부분 빌드플레이트 분리 전에 한다. 제조사가 생략을 허용하는 합금만 예외.</td></tr>
                 <tr><td className="p-2">②</td><td className="p-2 font-medium">서포트 제거 · 빌드플레이트 와이어컷</td><td className="p-2">기계적 분리. 표면 거칠기 ~30 µm Ra 잔류.</td></tr>
-                <tr><td className="p-2">③</td><td className="p-2 font-medium">HIP (Hot Isostatic Press, 1100–1200 °C / 100–200 MPa / 2–4 h)</td><td className="p-2">미세 기공 압축 소거 → 피로 ↑ · 연신 ↑ · σy 약간 ↓. 항공·의료 표준.</td></tr>
+                <tr><td className="p-2">③</td><td className="p-2 font-medium">HIP (Hot Isostatic Press, ≥100 MPa · 온도는 합금별 — 예: AlSi10Mg 510–520 °C, Ti-6Al-4V 약 920 °C, Inconel 718 1120–1185 °C)</td><td className="p-2">내부의 닫힌 기공을 압착 → 피로 ↑ · 연신 ↑ · 강도는 대개 약간 ↓. 표면과 이어진 기공은 닫지 못한다. 항공·의료 표준.</td></tr>
                 <tr><td className="p-2">④</td><td className="p-2 font-medium">Solution + Aging (alloy-specific)</td><td className="p-2">Ti-6Al-4V STA · Inconel 718 STA·DSA · 17-4 PH H900/H1025 · AlSi10Mg T6</td></tr>
                 <tr><td className="p-2">⑤</td><td className="p-2 font-medium">기계가공 · 연마 (Ra 0.5–3 µm)</td><td className="p-2">치수 정밀 · 피로 강도 ↑ (표면 노치 효과 ↓)</td></tr>
                 <tr><td className="p-2">⑥</td><td className="p-2 font-medium">표면 처리 (PVD·CVD·micro arc oxidation·anodize)</td><td className="p-2">내마모·내식·외관. 의료·항공 표준.</td></tr>
@@ -111,6 +112,7 @@ export default function ch9Body() {
               </tbody>
             </table>
           </div>
+          <p className="text-sm leading-relaxed mt-2">온도·시간은 합금과 규격마다 다르다. 합금별 경로와 근거는 <Link href="/guide/ch17" className="text-accent hover:underline">16.3 LPBF 부품 열처리</Link>에 있다.</p>
 
           <H3>10.3 AM 공정별 비교</H3>
           <div className="overflow-x-auto mt-2">
@@ -130,7 +132,7 @@ export default function ch9Body() {
             <li><b>입도 (PSD)</b>: LPBF 15–45 µm · EBM 45–100 µm · Binder Jet 5–25 µm. 입도 변동 → 적층 밀도·표면 거칠기 차이.</li>
             <li><b>산소 함량 (O)</b>: Ti 합금 &lt;0.13 wt% (Grade 23 ELI), Inconel 718 &lt;0.005 wt%. 산소 ↑ → 취성 ↑.</li>
             <li><b>유동성·구형도</b>: 분말 재사용 시 위성 입자·oxidation 증가 → 빌드 결함 ↑. <b>vendor lot · re-use cycle 추적</b> 필수.</li>
-            <li><b>표준</b>: ASTM F3049 (Ti) · F3056 (Ni) · F3055 (Stainless) · F3184 (Co alloys) — 데이터시트와 함께 lot certificate 확보.</li>
+            <li><b>표준</b>: 분말 특성 평가는 ASTM F3049 (가이드). PBF 부품 규격은 F2924 (Ti-6Al-4V) · F3001 (Ti-6Al-4V ELI) · F3055 (Inconel 718) · F3056 (Inconel 625) · F3184 (316L) · F3213 (Co-28Cr-6Mo) — 데이터시트와 함께 lot certificate 확보. 측정 방법은 Ch.16 16.4 참고.</li>
           </ul>
 
           <Note tone="warn" title="AM 데이터 한계">

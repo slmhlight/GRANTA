@@ -9785,6 +9785,331 @@
     "ASTM G65 — Standard Test Method for Measuring Abrasion Using the Dry Sand/Rubber Wheel Apparatus",
     "ASTM G99 — Standard Test Method for Wear Testing with a Pin-on-Disk Apparatus"
    ]
+  },
+  "relative-density": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "relative-density-ref",
+     "body": "상대밀도는 \"이 시편이 기공 없는 같은 재료의 몇 %인가\"를 나타내는 수다. 밀도는 질량을 부피로 나눈 값이고, 기공이 있으면 같은 부피에 질량이 덜 들어 밀도가 낮아진다. 그래서 상대밀도 99.8 % 라고 하면 기공이 평균 0.2 % 정도라는 뜻으로 읽는다(기공률 ≈ 100 % − 상대밀도). LPBF 의 파라미터 개발과 빌드마다의 합격 판정에 가장 흔히 쓰이지만, 밀도 하나로 부품의 건전함을 판단할 수는 없다. ASTM B311 도 조성과 열처리가 기공이 없을 때의 밀도를 바꾸므로 밀도만으로 치밀한 정도를 평가할 수 없다고 적는다."
+    },
+    {
+     "heading": "아르키메데스 원리와 계산",
+     "body": "물체를 물에 담그면 밀어낸 물의 무게만큼 부력이 작용한다. 공기 중 질량 A 와 물속에서 매달아 잰 질량 F 의 차(A−F)가 밀어낸 물의 질량이고, 이를 그 온도의 물 밀도 ρw 로 나누면 시편의 부피가 된다. 따라서 밀도는 D = A·ρw/(A−F) 이다(ASTM B311 식 3). 예를 들어 A = 14.930 g, F = 11.560 g, 물 22 °C(ρw = 0.9978 g/cm³)이면 D = 4.4205 g/cm³ 이고, 기준 4.43 g/cm³ 대비 상대밀도는 99.79 % 이다."
+    },
+    {
+     "heading": "어느 규격을 쓰나",
+     "body": "기공률이 2 % 미만인 거의 치밀한 재료는 물 치환법인 ASTM B311 을 쓴다. 시편이 물속에서 질량이 늘면(B311 은 A 의 0.01 % 초과) 표면과 연결된 기공이 있다는 뜻이라 기공을 봉한 뒤 재는 ASTM B962 를 쓴다. ISO 쪽은 투과성이 없는 소결 금속과 초경합금의 밀도를 정한 ISO 3369:2006 이고, 투과성이 있는 재료는 ISO 2738 이다. 두 ASTM 규격 모두 분말야금 재료용으로 쓰여 있어 LPBF 시편에 적용할 때는 시편 질량과 조건이 규격 요건에 맞는지 확인한다."
+    },
+    {
+     "heading": "오차의 주범과 기준 밀도",
+     "body": "표면에 붙은 기포는 부피를 부풀려 밀도를 낮게, 표면과 연결된 틈에 들어간 물은 부피를 줄여 밀도를 높게 보이게 한다. B311 은 물에 젖음제를 넣고 탈기하며 시편 표면을 연마하라고 하고, 실험실 사이 재현 한계를 0.03 g/cm³ 로 적는다(질량 5 g 초과). 기준 밀도도 오차원이다. Ti-6Al-4V 의 기준을 4.42 로 잡으면 같은 측정값이 100.01 %, 4.43 으로 잡으면 99.79 % 가 된다. 보고서에는 기준 밀도의 출처를 적는다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — Annealed",
+     "id": "C_0100"
+    },
+    {
+     "label": "AISI 316L (AM) — As-built",
+     "id": "C_0000"
+    },
+    {
+     "label": "AlSi10Mg — As-built",
+     "id": "C_0015"
+    }
+   ],
+   "refs": [
+    "ASTM B311-22, Standard Test Method for Density of Powder Metallurgy (PM) Materials Containing Less Than Two Percent Porosity",
+    "ASTM B962, Standard Test Methods for Density of Compacted or Sintered Powder Metallurgy (PM) Products Using Archimedes' Principle",
+    "ISO 3369:2006, Impermeable sintered metal materials and hardmetals — Determination of density",
+    "A. du Plessis, I. Yadroitsev, I. Yadroitsava, S. G. Le Roux, \"X-Ray Microcomputed Tomography in Additive Manufacturing: A Review of the Current Technology and Applications\", 3D Printing and Additive Manufacturing 5(3), 2018",
+    "A. B. Spierings, M. Schneider, R. Eggenberger, \"Comparison of density measurement techniques for additive manufactured metallic parts\", Rapid Prototyping Journal 17(5), 2011"
+   ]
+  },
+  "build-orientation": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "orientation-designation",
+     "body": "LPBF 부품은 층을 쌓는 방향(Z)과 층 면(XY)에서 성질이 다르다. 그래서 \"XY 시편의 항복강도\"와 \"Z 시편의 항복강도\"는 다른 숫자이고, 데이터시트를 읽으려면 시편이 어느 방향으로 놓였는지 약속된 표기로 알아야 한다. 그 약속이 ISO/ASTM 52921(철회, ISO 17295:2023 으로 대체)과 이를 금속 AM 시험으로 넓힌 ISO/ASTM 52909 다."
+    },
+    {
+     "heading": "좌표계",
+     "body": "Z 축은 층에 수직이며 첫 층에서 다음 층으로 가는 방향이 +Z(위)다. X 축은 Z 에 수직이고 장비 앞면에 나란하며 앞에서 볼 때 왼쪽에서 오른쪽이 +X 다. Y 축은 오른손 좌표계가 되도록 정해 보통 앞에서 뒤쪽이 +Y 다. 원점은 빌드 플레이트 면의 중심이다."
+    },
+    {
+     "heading": "직교 방향 표기",
+     "body": "부품을 감싸는 직육면체의 가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에, 가장 짧은 변의 축을 마지막에 쓴다. 가장 긴 변이 Z, 둘째가 X, 가장 짧은 변이 Y 면 ZXY 이다. 대칭 때문에 하나로 정해지면 줄여 쓴다. 납작한 인장 시편은 XY(눕힘)·XZ(모서리로 세움)·ZX(세움)로 쓰고, 둥근 막대는 X·Y·Z 한 글자로 쓴다. 기울여 놓았다면 처음 방향에서 돌린 각도(예: B+45 from Z)를 덧붙인다."
+    },
+    {
+     "heading": "균열 시험과 위치",
+     "body": "파괴인성이나 균열 성장 시험에서는 첫 글자가 균열면에 수직인 축, 둘째 글자가 균열이 나아가는 방향이다. S·E·M·B 는 빌드의 시작·끝·중간·양쪽을 뜻하고, ZX1/4 처럼 높이 위치를 덧붙일 수 있다. 시편의 위치는 최소 직육면체 중심의 (X, Y, Z) 좌표로 적는다. 제조사의 \"수평·수직\" 표기가 이 약속과 같은 뜻인지는 데이터시트마다 확인한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — Annealed",
+     "id": "C_0100"
+    },
+    {
+     "label": "AISI 316L (AM) — Stress-relieved",
+     "id": "C_0002"
+    }
+   ],
+   "refs": [
+    "ISO/ASTM 52921:2013, Standard terminology for additive manufacturing — Coordinate systems and test methodologies (철회)",
+    "ISO 17295:2023, Additive manufacturing — General principles — Part positioning, coordinates and orientation",
+    "ISO/ASTM 52909:2024, Additive manufacturing of metals — Finished part properties — Orientation and location dependence of mechanical properties for metal parts",
+    "ASTM F2971, Standard Practice for Reporting Data for Test Specimens Prepared by Additive Manufacturing",
+    "ASTM F3122, Standard Guide for Evaluating Mechanical Properties of Metal Materials Made via Additive Manufacturing Processes"
+   ]
+  },
+  "x-ray-ct": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "xray-ct-principle",
+     "body": "X선 CT 는 병원의 CT 와 같은 원리를 부품에 쓴다. X선은 재료를 지나며 약해지는데 기공이 있는 길은 덜 약해진다. 시편을 돌리며 여러 각도의 투과 사진을 찍고 컴퓨터가 계산해 3차원 영상을 만든다. 영상의 최소 단위가 voxel(3차원 화소)이다. 부품을 자르지 않고 내부 기공의 개수·크기·위치를 볼 수 있다는 점이 아르키메데스 밀도나 단면 관찰과 다르다."
+    },
+    {
+     "heading": "무엇이 보이고 무엇이 안 보이나",
+     "body": "du Plessis 외(2018)는 이상적인 스캔에서 믿고 식별되는 최소 기공이 약 3 voxel 폭(3차원으로 27 voxel)이라고 정리했다. voxel 이 10 µm 이면 30 µm 보다 큰 기공을 정량한다는 뜻이다. 확대형 마이크로 CT 에서 달성 가능한 최선의 voxel 크기는 부품에서 가장 넓은 치수의 약 1/2000 이다(20 mm 부품이면 10 µm). 그러므로 20 mm 부품의 신뢰 가능한 최소 기공은 약 30 µm 이고 100 mm 부품은 약 150 µm 이다. 해상도가 모자라면 작은 기공과 미세 균열을 놓친다."
+    },
+    {
+     "heading": "규격과 사용법",
+     "body": "ASTM E1441 은 CT 의 용어와 성능 정의를 정리한 가이드이고, ASTM E1570 은 팬빔 CT 검사의 실무를 정한다. 금속 AM 부품의 비파괴 검사 방법과 시기(빌드 직후·중간 가공·완성 단계)는 ASTM E3166 이 안내하는데, 이 가이드는 합격 기준을 정하지 않는다. 필요한 해상도를 얻으려고 시편이나 부품의 일부를 잘라 스캔하기도 한다. 결과는 밀도·단면 관찰·인장 결과와 함께 읽는다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — Annealed",
+     "id": "C_0100"
+    },
+    {
+     "label": "AISI 316L (AM) — As-built",
+     "id": "C_0000"
+    }
+   ],
+   "refs": [
+    "A. du Plessis, I. Yadroitsev, I. Yadroitsava, S. G. Le Roux, \"X-Ray Microcomputed Tomography in Additive Manufacturing: A Review of the Current Technology and Applications\", 3D Printing and Additive Manufacturing 5(3), 2018",
+    "ASTM E1441, Standard Guide for Computed Tomography (CT)",
+    "ASTM E1570, Standard Practice for Fan Beam Computed Tomographic (CT) Examination",
+    "ASTM E3166, Standard Guide for Nondestructive Examination of Metal Additively Manufactured Aerospace Parts After Build"
+   ]
+  },
+  "melt-pool": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "am-melt-pool",
+     "body": "LPBF 에서 레이저가 한 번 지나가면 분말과 그 아래 고체 일부가 녹았다 굳는다. 녹아 있는 동안의 금속 덩어리가 용융풀이다. 풀은 폭 W, 깊이 D, 길이로 말하고, 레이저가 움직이므로 앞은 녹고 뒤는 굳는 길쭉한 모양이다. 새 층이 아래 층과 붙으려면 풀이 분말층 두께보다 깊어야 하고, 이웃 트랙과 이어지려면 풀 폭이 해치 간격보다 충분히 커야 한다."
+    },
+    {
+     "heading": "전도 모드와 키홀 모드",
+     "body": "전도 모드에서는 열이 표면에서 고체 속으로 열전도로만 퍼져 풀이 넓고 얕은 반원에 가깝다. 공정이 안정적이고 결과를 예측하기 쉽다. 출력 밀도가 높거나 속도가 느려지면 표면이 끓어 생긴 증기가 용융 금속을 밀어 깊고 좁은 구멍(키홀)을 판다. 구멍 안에서 빛이 여러 번 반사되어 흡수가 늘고 풀은 더 깊어진다. 구멍이 불안정하게 흔들리다 바닥이 닫히면 증기가 갇혀 둥근 키홀 기공이 남는다.\n키홀 모드로 들어가는 것과 키홀 기공이 생기는 것은 다른 사건이다. 316L 단일 트랙 연구에서 전도→키홀 전이는 기공이 급증하는 불안정 시작보다 낮은 에너지에서 일어났고, 많은 LPBF 공정이 그 사이에서 운용된다(Forien 등, 2020)."
+    },
+    {
+     "heading": "정규화 엔탈피 — 풀을 가르는 무차원 지표",
+     "body": "정규화 엔탈피 ΔH/hs = A·P / (hs·√(π·α·v·a³)) 는 풀에 들어가는 에너지를 금속을 녹는점까지 데우는 데 필요한 에너지(hs = ρ·cp·Tm)로 나눈 값이다. A 흡수율, P 출력, α 열확산율, v 속도, a 빔 반지름이다. 출력에는 비례하고 속도에는 제곱근으로 반비례해, 체적 에너지 밀도(VED)가 속도에 단순 반비례하는 것과 다르다.\n키홀 문턱으로 보고된 숫자(King 등 실험 약 30, 이론 약 6, Forien 등 전이 7.3·불안정 약 11)는 흡수율·빔 반지름·상수의 정의가 서로 달라 직접 비교할 수 없다. 자기 장비에서 같은 정의로 단일 트랙 깊이의 기울기 변화를 찾아야 한다."
+    },
+    {
+     "heading": "해치·층 겹침 판정",
+     "body": "풀 단면을 반타원으로 보면, 이웃 풀 사이 골이 분말층 맨 아래보다 깊이 녹아야 융합 불량이 없다. 조건은 (h/W)² + (t/D)² ≤ 1 이다(h 해치 간격, W 풀 폭, t 층 두께, D 풀 깊이). 이 식을 넘으면 풀 사이 골에 분말이 남는다. 키홀·볼링·균열은 이 식이 다루지 않는다."
+    },
+    {
+     "heading": "대체 판단에서",
+     "body": "같은 합금이라도 풀의 크기와 모드는 출력·속도·빔 지름·분말 흡수율에 달려 있어, 장비와 파라미터 세트가 바뀌면 달라진다. 데이터시트의 물성은 그 세트의 풀로 만든 시편의 값이다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AISI 316L (AM) — as-built",
+     "id": "C_0000"
+    },
+    {
+     "label": "AlSi10Mg — as-built (LPBF)",
+     "id": "C_0015"
+    },
+    {
+     "label": "Ti-6Al-4V (AM) — as-built",
+     "id": "C_0006"
+    }
+   ],
+   "refs": [
+    "W. E. King et al., \"Observation of keyhole-mode laser melting in laser powder-bed fusion additive manufacturing\", J. Mater. Process. Technol. 214 (2014) 2915–2925",
+    "R. Cunningham et al., \"Keyhole threshold and morphology in laser melting revealed by ultrahigh-speed x-ray imaging\", Science 363 (2019) 849–852",
+    "J.-B. Forien et al., \"Detecting keyhole pore defects and monitoring process signatures during laser powder bed fusion\", Addit. Manuf. 35 (2020) 101336",
+    "M. Tang, P. C. Pistorius, J. L. Beuth, \"Prediction of lack-of-fusion porosity for powder bed fusion\", Addit. Manuf. 14 (2017) 39–48"
+   ]
+  },
+  "scan-strategy": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "scan-strategy-hatch",
+     "body": "스캔 전략은 레이저가 한 층의 단면을 훑는 순서와 방향이다. 가장 단순한 스트라이프는 같은 방향의 평행선으로 채우고, 층마다 각도를 돌려 열이 한 방향으로만 쌓이는 것을 막는다(67° 회전이 쓰인 사례가 있다). 아일랜드는 단면을 수 mm 크기의 정사각형 구역으로 나눠 구역별로 채워, 한 번에 가열되는 길이를 줄인다. Concept Laser 장비에서는 5 mm 아일랜드를 쓰고 층마다 1 mm 옮기는 설정이 문헌에 나온다."
+    },
+    {
+     "heading": "해치 간격",
+     "body": "해치 간격은 이웃 스캔선의 중심 간 거리다. 장비에 따라 mm 로 직접 넣거나 트랙 폭·빔 지름에 대한 비율(예: 0.62~0.65)로 넣는다. 너무 넓으면 풀 사이 골에 분말이 남아 융합 불량이 되고, 너무 좁으면 같은 자리를 되풀이해 데워 과입열과 빌드레이트 저하가 생긴다. 빌드레이트는 v·h·t 이므로 해치를 줄이면 생산성이 같은 비율로 준다."
+    },
+    {
+     "heading": "영역별 조건",
+     "body": "한 부품은 코어(내부), 윤곽(바깥 둘레), upskin(위가 분말에 덮이지 않는 윗면 근처), downskin(아래가 분말뿐인 아랫면 근처)에서 열 사정이 달라 영역마다 출력·속도·보정 거리를 따로 둔다. 코어는 생산성, 윤곽·upskin 은 표면 품질, downskin 은 처짐 억제가 목표다."
+    },
+    {
+     "heading": "균열·잔류응력과의 관계",
+     "body": "스캔 전략은 결정립 구조와 잔류응력에 영향을 준다. 니켈 초합금 CM247LC 에서 아일랜드 전략이 결정립 구조와 균열에 영향을 주었고(Carter 등, 2014), SLM 부품의 잔류응력은 스캔 전략과 가열 조건에 크게 좌우된다(Mercelis·Kruth, 2006). 다만 효과의 크기는 합금과 장비마다 달라, 개발 단계의 DOE 에서 직접 확인한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AlSi10Mg — as-built (LPBF)",
+     "id": "C_0015"
+    },
+    {
+     "label": "Inconel 718 — as-built (LPBF)",
+     "id": "C_0029"
+    },
+    {
+     "label": "AISI 316L (AM) — as-built",
+     "id": "C_0000"
+    }
+   ],
+   "refs": [
+    "N. Read, W. Wang, K. Essa, M. M. Attallah, \"Selective laser melting of AlSi10Mg alloy: Process optimisation and mechanical properties development\", Mater. Des. 65 (2015) 417–424",
+    "C. Kamath et al., \"Density of additively-manufactured, 316L SS parts using laser powder-bed fusion at powers up to 400 W\", Int. J. Adv. Manuf. Technol. 74 (2014) 65–78",
+    "P. Mercelis, J.-P. Kruth, \"Residual stresses in selective laser sintering and selective laser melting\", Rapid Prototyp. J. 12 (2006) 254–265",
+    "L. N. Carter, C. Martin, P. J. Withers, M. M. Attallah, \"The influence of the laser scan strategy on grain structure and cracking behaviour in SLM powder-bed fabricated nickel superalloy\", J. Alloys Compd. 615 (2014) 338–347"
+   ]
+  },
+  "diffusion": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "diffusion-overview",
+     "body": "금속 결정 안의 원자는 가만히 있지 않고 열로 계속 진동한다. 가끔 이웃에 빈자리(vacancy)가 있으면 그쪽으로 한 칸 옮겨 가는데, 이런 이동이 쌓여 농도가 높은 쪽에서 낮은 쪽으로 물질이 퍼지는 현상이 확산이다. 큰 원자(치환형 원소: Cr, Ni, Nb 등)는 빈자리를 통해 천천히 움직이고, 작은 원자(침입형 원소: C, N, H, O)는 결정 틈새를 건너 훨씬 빠르게 움직인다. 유체의 흐름과 달리 고체에서는 확산 말고는 합금 원소를 이동시킬 방법이 없어서, 열처리로 일어나는 변화의 속도는 대부분 확산이 정한다."
+    },
+    {
+     "heading": "온도와 시간 — 확산 계수와 이동 거리",
+     "body": "확산 속도는 확산 계수 D 로 나타내고 D = D0·exp(-Q/RT) 로 온도에 지수적으로 달라진다(Arrhenius 식; Q 는 활성화 에너지, R 은 기체 상수, T 는 절대온도). 원자가 퍼지는 거리는 대략 √(D·t) 라서, 같은 거리를 가려면 D·t 가 같아야 한다. 온도를 올려 D 가 두 배가 되면 시간은 절반이면 되고, 반대로 온도를 낮추면 이를 보충하려 시간을 크게 늘려야 한다. D 가 온도에 지수적으로 민감하므로 온도의 작은 차이가 확산 결과의 큰 차이가 된다. 그래서 열처리 규격은 온도 허용오차를 좁게 두고, 유지 시간을 부품이 목표 온도에 도달한 뒤부터 센다."
+    },
+    {
+     "heading": "열처리에서 확산이 하는 일",
+     "body": "균질화는 편석된 원소가 멀리 퍼져 고르게 되는 것이고, Solution treatment 는 석출물을 이루던 원자가 기지로 퍼져 녹아 들어가는 것이다. Aging 은 반대로 과포화 기지의 용질 원자가 모여 미세한 석출물이 되는 일이며, 시간이 지나치면 큰 석출물이 작은 것을 먹으며 굵어지는 Overaging 도 확산이 만든다. 재결정과 결정립 성장은 결정립계가 원자 확산으로 이동하는 것이고, HIP 에서 기공이 닫힌 면이 서로 붙는 확산 접합도 같은 현상이다. 티타늄을 대기 중에서 가열하면 산소가 침입형으로 표면에서 안쪽으로 퍼져 α-case 라는 취성 표층이 생긴다. 침입형 원자는 빠르게 움직이므로 고온에서 노 분위기가 중요하다."
+    },
+    {
+     "heading": "LPBF 에서 — 확산 시간을 얻지 못한 조직",
+     "body": "LPBF 의 용융풀은 매우 빠르게 식어서 합금 원소가 퍼질 시간이 없다. 그 결과 셀 벽·수지상 사이에 용질이 몰린 미세 편석(Inconel 718 의 Nb 와 Laves 상, AlSi10Mg 의 Si 그물)과 평형보다 많은 원소가 녹아 있는 과포화가 남는다. 열처리는 이 조직에 확산할 기회를 주는 일이다. 편석 원소가 느린 합금은 시간이 더 필요한데, Inconel 718 을 LPBF 로 만든 시편의 연구에서는 1080 °C 에서 1 시간으로는 편석과 Laves 가 다 풀리지 않았고 4 시간에서 훨씬 더 풀렸으며 7 시간에서는 결정립이 자랐다. 필요한 만큼만 확산시키는 것이 열처리 설계다."
+    },
+    {
+     "heading": "대체 판단에서",
+     "body": "기존 가공재 열처리 사이클을 LPBF 부품에 그대로 쓰면 안 되는 이유의 대부분이 확산이다. LPBF 조직은 편석 간격이 가공재와 다르고 과포화 정도가 다르므로 같은 온도·시간이라도 확산 결과가 달라진다. 반대로 노 안 온도가 부품 위치마다 다르면 확산 거리가 위치마다 달라져 물성 산포가 생긴다. 사양서에는 온도와 시간뿐 아니라 부품 온도 기준, 승온·냉각 방식, 증인 시편의 위치를 함께 적는다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Inconel 718 — As-built",
+     "id": "C_0029"
+    },
+    {
+     "label": "AlSi10Mg — As-built",
+     "id": "C_0015"
+    },
+    {
+     "label": "AlSi10Mg — Annealed",
+     "id": "C_0016"
+    }
+   ],
+   "refs": [
+    "D. A. Porter, K. E. Easterling, M. Sherif, Phase Transformations in Metals and Alloys, 4th ed., CRC Press (2021) — 확산 장",
+    "P. G. Shewmon, Diffusion in Solids, 2nd ed., TMS (1989)",
+    "H. V. Atkinson, S. Davies, Fundamental aspects of hot isostatic pressing: an overview, Metall. Mater. Trans. A 31 (2000) 2981–3000",
+    "Influence of Homogenization and Solution Treatments Time on the Microstructure and Hardness of Inconel 718 Fabricated by Laser Powder Bed Fusion, Materials (2020), PMC7321592"
+   ]
+  },
+  "witness-coupon": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "witness-coupon-layout",
+     "body": "부품을 잘라 인장이나 피로 시험을 하면 부품은 쓸 수 없게 된다. 그래서 같은 빌드에서 같은 조건으로 시편을 따로 만들어 대신 시험한다. 이것이 증인 시편이다. 증인 시편이 합격이면 같은 빌드의 부품도 같은 품질이라고 본다는 것이 전제다. 이 전제가 성립하려면 시편이 부품과 같은 분말, 같은 파라미터 세트, 같은 챔버 환경을 겪어야 하고, 시험 방법과 합격 기준이 빌드 전에 정해져 있어야 한다."
+    },
+    {
+     "heading": "어디에 몇 개를 두나",
+     "body": "LPBF 의 결과는 플레이트 위 위치에 따라 달라질 수 있다. 가스 흐름의 상류와 하류에서 스패터가 쌓이는 양이 다르고, AlSi10Mg 에서는 부품 위치와 가스 속도가 인장강도에 영향을 준다는 보고가 있다(Anwar·Pham, 2017). 그래서 증인 시편은 구석·중앙·가스 상류와 하류, 낮은 곳과 높은 곳에 나눠 둔다. EOS 와 Linde 의 산소 시험은 밀도 큐브 7개, 인장 봉 수십 개, 분말 캡슐 등을 250 mm 급 플레이트 전체에 퍼뜨린 배치를 썼다. 시편의 종류·수량·방향은 부품 등급과 적용 규격이 정하며, 방향 표기는 16.4 에 있다."
+    },
+    {
+     "heading": "합격 판정 — 설계값이 아니라 장비의 분포와 비교",
+     "body": "NASA 의 방식에서 증인 시편 시험의 합격 기준은 설계 최소값이 아니라 그 장비의 정상 시험 결과 분포(PCRD)에서 정한다. 제안된 방식은 평균의 허용 범위, 흩어짐(표준편차)의 허용 범위, 가장 낮은 한 개 값의 하한을 함께 두는 것이다. 평균이 기준을 넘어도 흩어짐이 커졌거나 낮은 값 하나가 하한 밑이면 장비나 분말에 이상이 생긴 신호로 읽는다. 시험 결과는 관리도에 쌓아 장비 성능을 시간에 따라 추적한다."
+    },
+    {
+     "heading": "한계와 주의점",
+     "body": "증인 시편은 부품 대신 시험하는 것이어서 부품 속의 국소 결함까지 대표하지는 못한다. 시편은 작고 단순한 형상이라 큰 부품이나 얇은 벽, 오버행처럼 열 이력이 다른 부위는 같은 조건을 겪지 않을 수 있다. 그래서 부품마다 비파괴 검사(CT 등)를 함께 쓰고, 증인 시편은 공정이 정상 범위에 있다는 증거로 읽는다. 증인 시편 시험을 하려면 시편을 부품과 같은 열처리까지 거쳐야 하는 경우가 많다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AlSi10Mg — as-built (LPBF)",
+     "id": "C_0015"
+    },
+    {
+     "label": "Inconel 718 — as-built (LPBF)",
+     "id": "C_0029"
+    },
+    {
+     "label": "AISI 316L (AM) — as-built",
+     "id": "C_0000"
+    }
+   ],
+   "refs": [
+    "A. Glendening, R. Russell, \"NASA's Standards and Qualification for Additive Manufacturing\", TRISMAC 2021 (NTRS 20210013995)",
+    "M. Walter (EOS), D. Bauer (Linde), \"The Influence of Process Gas on Additively Manufactured AlSi10Mg\", whitepaper",
+    "A. B. Anwar, Q.-C. Pham, \"Selective laser melting of AlSi10Mg: Effects of scan direction, part placement and inert gas flow velocity on tensile strength\", J. Mater. Process. Technol. 240 (2017) 388–396"
+   ]
+  },
+  "process-qualification": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "process-qualification-chain",
+     "body": "파라미터 개발이 끝나면 숫자 몇 개가 생긴다. 이 숫자가 다음 빌드, 다른 분말 lot, 정비를 거친 장비에서도 같은 결과를 내려면 숫자 말고도 고정해야 할 것이 많다. NASA 의 MSFC-SPEC-3717 은 이를 인증된 금속학적 공정(Qualified Metallurgical Process, QMP)으로 묶는다. QMP 는 부품과 무관하게 정하는 기본 공정으로, 분말 규격, 용융 공정, 열처리, 이를 가능하게 하는 장비 조건을 포함한다. 부품은 이 QMP 위에서 부품별 공정(Qualified Part Process, QPP)을 따로 인증받는다."
+    },
+    {
+     "heading": "PCRD 와 통계적 공정 관리",
+     "body": "재료 물성 묶음(Material Property Suite)은 데이터 저장소, 설계값, 공정관리 기준 분포(PCRD), 증인 시험의 합격 기준 네 요소로 이루어진다. PCRD 는 한 장비에서 나온 정상 증인 시편 데이터의 통계적 분포이고, 합격 기준은 여기서 도출한다. 통계적 공정 관리(SPC)는 빌드마다 증인 시험 결과를 이 기준과 비교해 장비가 정상 상태인지 감시하는 방법이다. 합격 기준을 설계값이나 규격 최소값에서 잡지 않는 이유는, 증인 시험의 목적이 설계 안전율을 확인하는 것이 아니라 이 장비가 설계값을 만들던 때와 같은 상태인지 감시하는 것이기 때문이다. 제안된 방식은 평균의 허용 범위, 흩어짐의 허용 범위, 가장 낮은 값의 하한이다."
+    },
+    {
+     "heading": "바꾸면 다시, 장비마다 따로",
+     "body": "NASA 의 자료는 부품 생산 중에는 계획을 따르고, 인증된 부품 공정을 재인증 없이 바꾸지 말라고 한다. 장비는 인증과 재인증의 대상이며(ISO/ASTM 52941 이 정비 후 점검에도 쓰인다), 각 기계가 하나의 주조 공장과 같다고 표현한다. 장비 한 대마다 재료가 새로 만들어지므로 같은 모델이어도 장비별로 등록하고 인증한다. 기반(장비 관리, 교육, 공정 인증, 물성, 통계적 공정 관리)을 만드는 데는 수년이 걸릴 수 있고, 높은 등급의 부품은 이미 있는 기반 위에서 시작해야 한다."
+    },
+    {
+     "heading": "대체 판단에서",
+     "body": "LPBF 부품의 물성 데이터는 어느 장비에서 어떤 공정으로 나왔는지에 묶여 있다. 공급사가 고정된 공정 문서(분말 규격, 파라미터 파일, 소프트웨어 버전)와 증인 시편 관리, 변경 시 재검증 규칙을 갖췄는지가 데이터시트 숫자만큼 중요하다. 공급사 검증 세트를 쓰면 개발 부담을 줄일 수 있지만, 자기 장비에서의 확인은 여전히 필요하다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Inconel 718 — as-built (LPBF)",
+     "id": "C_0029"
+    },
+    {
+     "label": "Ti-6Al-4V (AM) — as-built",
+     "id": "C_0006"
+    },
+    {
+     "label": "AlSi10Mg — as-built (LPBF)",
+     "id": "C_0015"
+    }
+   ],
+   "refs": [
+    "A. Glendening, R. Russell, \"NASA's Standards and Qualification for Additive Manufacturing\", TRISMAC 2021 (NTRS 20210013995)",
+    "NASA MSFC-SPEC-3717, \"Specification for Control and Qualification of Laser Powder Bed Fusion Metallurgical Processes\" (2017)",
+    "NASA-STD-6030 \"Additive Manufacturing Requirements for Spaceflight Systems\"; NASA-STD-6033 \"Additive Manufacturing Requirements for Equipment and Facility Control\" (2021)",
+    "ISO/ASTM 52941:2020 Additive manufacturing — System performance and reliability — Acceptance tests for laser metal powder-bed fusion machines for metallic materials for aerospace application"
+   ]
   }
  }
 }

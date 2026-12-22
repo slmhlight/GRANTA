@@ -5,6 +5,7 @@
  * 실제 현미경 사진 등은 추후 같은 폴더에 추가하고 CAPTIONS·article 에서 참조 가능.
  */
 import type { ReactElement } from 'react';
+import { ZoomFigure, captionHead } from './ZoomFigure';
 
 // Vite: 폴더의 PNG 를 번들 (경로 → url). glob 패턴은 현재 파일 기준 상대경로 리터럴.
 const pngs = import.meta.glob('../../assets/glossary/*.png', { eager: true, import: 'default' }) as Record<string, string>;
@@ -163,7 +164,7 @@ export const CAPTIONS: Record<string, string> = {
   'fractography-plate':
     '그림 · 파면 4종의 생김새(개략). 파단면은 파괴가 어떻게 일어났는지를 적어 놓은 기록이다 — ① 연성 파면은 컵 모양 미세공동(딤플)이 빽빽하고 바닥에 균열을 틔운 개재물이 남는다(소성변형이 컸다는 뜻), ② 취성 벽개는 평탄한 결정면과 리버 패턴이 보이고 소성변형이 거의 없다(지류가 합류하는 쪽이 균열 진행 방향), ③ 피로 파면은 기점에서 퍼져나간 비치마크(육안 크기, 하중 변동·정지 이력)와 스트라이에이션(1 줄이 1 사이클, 전자현미경 크기)이 함께 나온다, ④ 입계 파면은 결정립이 통째로 드러나 입계가 약해졌음을 알린다(예민화·수소취성·뜨임취성).',
   'am-melt-pool':
-    '그림 · LPBF 부품의 수직 단면(개략). 레이저가 분말을 녹인 자리마다 용융풀이 층·트랙으로 겹쳐 물고기 비늘(fish-scale) 무늬를 남기고, 결정립은 용융풀 경계에서 안쪽을 향해 주상으로 자라 층을 가로지른다 — AM 이방성의 뿌리다. 결함은 셋으로 갈린다: 구형 가스 기공(분말 속 갇힌 가스), 용융풀 바닥의 뾰족한 키홀 기공(입열 과다), 트랙 사이의 불규칙한 미용융(lack-of-fusion — 입열 부족·해치 과다로 분말이 녹지 않고 남는다). HIP 은 내부에 닫힌 기공은 압착하지만 표면으로 열린 결함은 닫지 못한다.',
+    '그림 · LPBF 부품의 수직 단면(개략). 레이저가 분말을 녹인 자리마다 용융풀이 층·트랙으로 겹쳐 물고기 비늘(fish-scale) 무늬를 남기고, 결정립은 용융풀 경계에서 안쪽을 향해 주상으로 자라 층을 가로지른다 — AM 이방성의 뿌리다. 결함은 셋으로 갈린다: 구형 가스 기공(분말 속 갇힌 가스), 깊어진 용융풀 바닥에 남는 키홀 기공(입열 과다), 트랙 사이의 불규칙한 미용융(lack-of-fusion — 입열 부족·해치 과다로 분말이 녹지 않고 남는다). HIP 은 내부에 닫힌 기공은 압착하지만 표면으로 열린 결함은 닫지 못한다.',
   'haz-zones':
     '그림 · 용접부 단면의 조직 구역(개략, 탄소강 기준). 용접은 한 번의 국부 열처리다 — 같은 모재라도 도달한 최고온도에 따라 조직이 층을 이룬다. 용융부는 융합선에서 안쪽으로 자란 주상 수지상이고, 바로 옆 조립 HAZ(1100 °C 이상)는 결정립이 크게 자라 인성이 가장 낮은 구역이며, 세립 HAZ(약 900~1100 °C)는 오히려 재결정으로 미세해진다. 부분변태역(약 730~900 °C)은 일부만 오스테나이트화되고 그 바깥은 압연 조직 그대로인 모재다. 용접 결함·취화가 왜 특정 위치에서만 나오는지가 이 배열로 설명된다.',
   'graphite-forms':
@@ -263,6 +264,20 @@ export const CAPTIONS: Record<string, string> = {
     '그림 · 용접 균열의 세 갈래와 γ′ 합금의 Al·Ti. (a) 강은 열영향부의 저온(수소) 균열, 알루미늄 고강도 합금·완전 오스테나이트는 용착금속 중앙의 응고 균열, γ′ 니켈 합금은 열영향부의 변형시효 균열이 대표적이다. (b) 점은 수록 재료 조성 범위의 중간값이고, 점선은 Prager–Shira 도표에서 흔히 인용하는 Al + ½Ti ≈ 3 wt% 개략 경계다.',
   'wear-modes':
     '그림 · 마모의 세 형태와 Archard 관계 개략. 연삭 마모는 단단한 입자가 홈을 파고, 응착 마모는 붙었던 돌기가 뜯겨 옮겨 가며, 침식 마모는 입자·액적이 부딪혀 표면을 떼어 낸다. 오른쪽은 같은 하중에서 경도가 높을수록 같은 거리에서 덜 닳는다는 관계를 보인 개략이며 측정값이 아니다.',
+  'relative-density-ref':
+    '그림 · 상대밀도는 측정 밀도를 기준 밀도로 나눈 값이다. 기공이 늘수록 100 % 에서 멀어지고, 같은 측정값도 기준 밀도(Ti-6Al-4V 4.42 와 4.43 g/cm³)에 따라 100.01 % 와 99.79 % 로 달라진다. 기공 모양은 개략도다.',
+  'orientation-designation':
+    '그림 · 시편 방향 표기는 가장 긴 변의 축부터 쓴다. 옆에서 본 빌드에서 XY·XZ 는 층 면 안으로, ZX 는 층을 가로질러 하중이 걸리며 Z 는 층을 쌓는 방향이다. 둥근 막대는 한 글자로 쓴다.',
+  'xray-ct-principle':
+    '그림 · X선 CT 는 시편을 돌리며 찍은 투과 사진으로 내부를 3차원 영상으로 만든다. (a) 기공을 지나는 X선은 덜 약해져 밝게 찍힌다. (b) 영상의 최소 단위인 voxel 로 보면 기공이 약 3 voxel 폭은 되어야 믿고 식별된다.',
+  'scan-strategy-hatch':
+    '그림 · 스캔 전략과 해치 간격(위에서 본 개략). ① 이웃 스캔선 사이 간격 h 와 녹은 폭 W 의 겹침 ② 층마다 해치 방향을 돌려 쌓는 모습(예: 67°) ③ 층을 정사각형 구역으로 나눠 번갈아 채우는 아일랜드. 열과 잔류응력이 한 곳에 쌓이지 않게 흩는 것이 목적이고, h 가 W 에 비해 크면 이웃 트랙 사이에 융합 불량이 남는다.',
+  'diffusion-overview':
+    '그림 · 고체 속 확산의 세 얼굴(개략). ① 용질 원자가 이웃 빈자리로 한 칸 옮겨 가는 이동 ② 같은 경계가 시간이 지나며 퍼지는 농도 분포 — 퍼진 폭은 대략 √(D·t) ③ 온도가 오르면 확산 계수 D 가 지수적으로 커지는 Arrhenius 직선. 열처리의 온도와 시간은 원자에게 주는 확산 기회의 크기다.',
+  'witness-coupon-layout':
+    '그림 · 증인 시편의 배치와 판정 흐름(개략). ① 같은 빌드의 플레이트 구석·중앙·가스 상류/하류에 시편을 나눠 둔다 ② 높이도 바꿔 두고 시험 결과를 미리 정한 평균·흩어짐·최저값 기준과 비교해 합격이면 부품을 인도하고 불합격이면 원인을 조사한다.',
+  'process-qualification-chain':
+    '그림 · 공정 자격과 파라미터 고정의 구조(NASA 방식 개략). ① 분말·용융 공정·열처리·장비를 하나의 QMP 로 고정하고 증인 시편 시험 결과를 합격 기준과 비교하는 통계적 공정 관리(SPC)로 감시한다 ② 합격 기준은 설계값이 아니라 그 장비의 정상 증인 시편 분포(PCRD)에서 평균·흩어짐·최저값으로 정한다. 분포 모양은 설명용이다.',
 };
 
 /* H5 W14 — 도표 접근성. img alt = 캡션 첫 문장(한 줄 요약), 전체 캡션은 aria-describedby 로
@@ -273,10 +288,7 @@ const ALTS: Record<string, string> = {
 export function figureAlt(id: string, caption?: string): string {
   if (ALTS[id]) return ALTS[id];
   if (!caption) return id;
-  // "그림 · " 접두 제거 → 첫 문장(소수점 오인 방지: 마침표 뒤 공백/끝만 문장경계).
-  const s = caption.replace(/^그림\s*·\s*/, '');
-  const m = s.match(/^(.*?[.。](?:\s|$))/);
-  return (m ? m[1] : s).trim();
+  return captionHead(caption);
 }
 
 /** 도표 id 로 렌더 (없으면 null). PNG + 캡션. */
@@ -284,13 +296,7 @@ export function GlossaryFigure({ id }: { id: string }): ReactElement | null {
   const src = URLS[id];
   if (!src) return null;
   const cap = CAPTIONS[id];
-  const capId = cap ? `figcap-${id}` : undefined;
-  return (
-    <figure className="my-4 rounded-lg border border-border bg-card/60 p-3">
-      <img src={src} alt={figureAlt(id, cap)} aria-describedby={capId} className="w-full h-auto rounded" loading="lazy" />
-      {cap && <figcaption id={capId} className="text-[11px] text-muted-foreground mt-1.5 leading-snug">{cap}</figcaption>}
-    </figure>
-  );
+  return <ZoomFigure src={src} alt={figureAlt(id, cap)} caption={cap} zoomId={id} />;
 }
 
 export const GLOSSARY_FIGURE_IDS = Object.keys(URLS);

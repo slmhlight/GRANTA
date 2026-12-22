@@ -21,7 +21,7 @@
     "6063": "【6063】 SHT ~520 °C → Aging 175~185 °C. 압출 전용 — 큰 형상은 oil quench 로 왜곡 저감.",
     "6082": "【6082】 SHT ~530 °C·Aging 175 °C (6xxx 표준). EU 구조용, 압출은 oil quench 가능.",
     "7075": "【7075】 SHT 460-490 °C → WQ → T6 120 °C/24 h(peak, σy 503). SCC 환경은 T73(120+165 °C 2단 — σy ~430·SCC 100배↑).",
-    "alsi10mg": "【AlSi10Mg (AM/cast)】 SHT 520-540 °C + aging — 단 AM 은 조직 조대화로 주조 T6 이득 적음. Direct aging 160-170 °C 옵션(am-alsi 블록 참조).",
+    "alsi10mg": "【AlSi10Mg (AM/cast)】 SHT 520-540 °C + aging — 단 AM 은 셀 조직이 사라져 강도 면의 이득이 적다(연성·열전도 목적이면 유효). Direct aging 160-170 °C 옵션.",
     "alsi7mg": "【AlSi7Mg / A356】 T6: SHT 540 °C/WQ + aging 155 °C. 항공·자동차 정밀 주조.",
     "a356": "【A356 (AlSi7Mg cast)】 T6: SHT 540 °C/WQ + aging 155 °C. 항공 주조.",
     "a357": "【A357 (AlSi7Mg premium cast)】 T6: SHT 540 °C + aging 155-170 °C. 항공 premium 주조.",
@@ -247,10 +247,10 @@
    "text": "⚠ 아연 다이캐스트 — 열처리하지 않는다 (그리고 그 이유가 중요하다)\n\nZamak · ZA 계열은 융점이 낮아(약 380-430°C) 강화 열처리를 걸 온도 여유 자체가 없다.\n강도는 다이캐스팅의 급속 응고로 만들어진 미세 조직에서 나온다.\n\n【열처리 대신 알아야 할 것 — 자연 Aging(시효)】\n  주조 직후부터 상온에서 조직이 서서히 변해 **치수가 줄고(수축) 강도·경도가 변한다.**\n  • 대부분의 변화는 수 주 안에 일어나고, 이후 완만해진다.\n  • 정밀 치수가 필요하면 주조 후 안정화 기간을 두거나, 저온(약 100°C) 인공 Aging(시효)로\n    변화를 미리 끝낸 뒤 마무리 가공한다.\n\n【⚠ 주의 1 — 고온에 두지 말 것】 100°C 를 넘는 상시 사용은 크리프와 강도 저하로 이어진다.\n【⚠ 주의 2 — 습열 부식(inter-granular corrosion)】 불순물(Pb·Cd·Sn)이 규격을 넘으면\n고온다습에서 입계가 부풀며 부서진다. 순도 관리가 곧 수명이다.\n【⚠ 주의 3 — ZA-27 은 다르게 다룬다】 Al 이 많아 응고 구간이 넓고 편석이 크다.\n치수 안정이 필요하면 320°C 부근 균질화 + 서냉을 적용하기도 한다(제조사 지침 확인)."
   },
   "hip": {
-   "sources": ["ASTM F3318","MMPDS 2020"],
+   "sources": ["ASTM F2924","ASTM F3055","ASTM F3318"],
    "pattern": "hip|hot.?isostatic",
    "field": "heat_treatment",
-   "text": "⚠ HIP (Hot Isostatic Pressing) — AM Part Post-Processing\nAr 가스 1000-2000 bar + 1100-1200°C / 2-4 h.\nAM (Additive Manufacturing) 부품의 표준 post-treatment.\n\n표준 cycle:\n  ① Pressurize: Ar gas to 1500 bar (15 시간)\n  ② Heat: 1100°C (LPBF metal) 또는 1200°C (titanium)\n  ③ Hold: 2-4 h\n  ④ Cool: controlled cool (50°C/min)\n  ⑤ Depressurize: ambient\n• Total cycle: 12-24 h\n\n【⚠ 주의 1 — Cycle 시간 + Cost】\nHIP 의 비용:\n• Cycle 시간: 12-24 h (specialty equipment)\n• AM part cost 추가: $5-20 / kg\n• Volume 별 cost (HIP chamber 크기 의존):\n  - Small (Ø 200 mm): 가장 비쌈 (low batch)\n  - Large (Ø 1500 mm): 가장 효율 (high batch)\n• 응용:\n  - AM aerospace part: 필수 (fatigue 강도)\n  - AM medical implant: 권장 (biocompatibility)\n  - Cast 부품: 권장 (porosity 해소)\n\n【⚠ 주의 2 — Specialty 화로 Limited】\nHIP equipment vendor:\n• Bodycote (UK / US, 가장 큰 vendor)\n• Quintus Technologies (Sweden, equipment supply)\n• ALD (Germany, vacuum furnace + HIP)\n• EOS (specialty AM HIP service)\n• Korea: 제한적 (대학교 / specialty supplier)\n\n【⚠ 주의 3 — Effect (Critical)】\nHIP 의 핵심 효과:\n• Micro-porosity 제거 (95%+ density 회복)\n• Fatigue 강도 2-3배 향상\n• Ductility 향상 (El 5% → 10-15%)\n• Surface integrity 향상 (sub-surface void 제거)\n• AM part 의 service 신뢰도 critical\n\n【응용】\n• AM aerospace part: GE LEAP fuel nozzle, SpaceX rocket combustion chamber\n• AM medical implant: Stryker hip implant\n• AM dental crown / bridge\n• Cast turbine blade (단결정 초합금)\n\n【표준】\nASTM F3318 (AM Al / Ti / Ni post-processing) · MMPDS-2020 (HIP density spec)"
+   "text": "⚠ HIP (Hot Isostatic Pressing) — AM Part Post-Processing\n고압 Ar 가스(보통 100 MPa = 1000 bar 이상)와 고온을 함께 걸어 내부의 닫힌 기공을 압착한다.\nAM (Additive Manufacturing) 부품과 주조품의 대표적인 치밀화 처리.\n\n【온도는 합금마다 다르다 — 한 값을 옮겨 쓰지 말 것】\n• Ti-6Al-4V: 약 920°C / ≥100 MPa / 2 h (ASTM F2924 권장 925 ±30°C). β 변태점(약 995°C)을 넘기지 않는다\n• AlSi10Mg: 510-520°C / ≥100 MPa / 약 3 h → 이어서 T6 (ASTM F3318 요약 — 규격 원문 확인)\n• Inconel 718: 1120-1185°C / ≥100 MPa / 약 4 h → Solution treatment + 2단 Aging (ASTM F3055)\n• γ′ 강화 Ni 합금: 약 1180-1200°C / 100-170 MPa\n• 그 밖의 합금(Cu·CP-Ti·Co 등)은 제조사 데이터시트의 HIP 조건을 따른다\n\n표준 cycle:\n  ① 장입 후 Ar 치환\n  ② 승온·가압 — 합금별 온도와 압력까지\n  ③ Hold: 보통 2-4 h (부품이 온도에 도달한 뒤부터)\n  ④ Cool: 냉각 속도는 합금별로 지정 — 서냉에서 석출·탄화물이 생기는 합금은 뒤에 Solution treatment 를 한다\n  ⑤ Depressurize: 상온·상압\n\n【⚠ 주의 1 — Cycle 시간 + Cost】\n비용은 정해진 단가가 아니라 아래 조건이 정한다 — 견적으로 확인:\n• 승온·유지·냉각을 합친 시간 (급냉 기능이 있는 장비는 짧다)\n• 용기 크기와 적재율 — 소량이면 개당 비용이 크다\n• HIP 뒤 Solution treatment·Aging 을 별도 노에서 하는지\n• 응용:\n  - AM aerospace part: 피로 임계 부품에 주로 적용\n  - AM medical implant: 규격·고객 요구에 따라 적용\n  - Cast 부품: 내부 수축공·기공 해소\n\n【⚠ 주의 2 — Specialty 화로 Limited】\nHIP 은 고압 용기가 필요해 할 수 있는 업체가 제한적이다. 발주 전에 용기 크기·최고 온도·냉각 속도와 노 자격을 확인한다.\n\n【⚠ 주의 3 — Effect (Critical)】\n• 닫힌 내부 기공은 크게 줄지만, 표면에 이어진 기공·균열은 닫히지 않는다(가스가 틈으로 들어가 압력이 같아진다)\n• Ar 이 갇힌 기공은 완전히 없어지지 않고, 이후 고온에 다시 노출되면 커질 수 있다\n• 대체로 연신율은 오르고 강도는 as-built 보다 내려간다 — 폭은 합금과 as-built 상태에 따라 다르다\n• 피로 개선 폭도 일정하지 않다: 같은 HIP(920°C / 100 MPa / 2 h)를 거친 LPBF Ti-6Al-4V 세 그룹의 평균 수명이 약 3.4만~41만 회로 갈렸다. β 변태점 위(1050°C)에서 HIP 한 그룹은 조직이 굵어져 가장 나빴다 (Moran 외, Materials 2022)\n• 거친 as-built 표면이 남아 있으면 이득이 줄어든다 — 피로 부품은 표면 가공과 NDT 를 함께 지정\n\n【표준】\nASTM F2924 (Ti-6Al-4V PBF) · ASTM F3055 (Inconel 718 PBF) · ASTM F3318 (AlSi10Mg PBF)"
   },
   "case": {
    "sources": ["ASM Vol.4","SAE J1268","AMS 2759"],
@@ -274,13 +274,13 @@
    "sources": ["ASTM F3318"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) AlSi 주조합금 — 후처리 (전통 T6 관행과 다름!)\nAs-built 가 가장 강함 (미세 셀 조직 + Si 네트워크, UTS ~430-490 MPa).\n  ① Stress Relief 270-300°C / 2 h: 잔류응력·이방성 완화 — 단 Si 네트워크 분해로 강도 20-40% ↓, 연성 ↑ (강도 중요 부품엔 신중)\n  ② 전통 T6 (SHT 520-540°C + Aging(시효)): AM 에선 조직 조대화로 주조 T6 만큼의 이득 없음 — 관행적 T6 지시를 그대로 옮기지 말 것\n  ③ Direct aging 160-170°C: 강도 유지하며 응력 일부 완화 (제조사 옵션)\n【표준】 ASTM F3318 (AlSi10Mg PBF) · EOS/SLM 제조사 데이터시트"
+   "text": "⚠ AM (LPBF) AlSi 주조합금 — 후처리 (전통 T6 관행과 다름!)\nAs-built 가 가장 강함 (미세 셀 조직 + Si 네트워크, UTS ~430-490 MPa).\n  ① Stress Relief 270-300°C / 2 h: 잔류응력·이방성 완화 — 단 Si 네트워크 분해로 강도 20-40% ↓, 연성 ↑ (강도 중요 부품엔 신중)\n  ② T6 는 목적을 보고 고른다: 강도는 셀 조직이 사라져 as-built 보다 내려가므로 주조 T6 만큼의 이득 없음. 대신 연성·열전도가 좋아지고 방향 차가 준다 — EOS AlSi10Mg(530°C / 30 min 수냉 + Aging(시효) 165°C / 6 h): UTS 450-460 → 310-320 MPa, 세로 연신 6.3 → 11%, 열전도 100-110 → 155-165 W/m·K. 주조용 T6 사이클을 그대로 옮기지 말 것\n  ③ Direct aging 160-170°C: 강도 유지하며 응력 일부 완화 (제조사 옵션)\n【표준】 ASTM F3318 (AlSi10Mg PBF) · EOS/SLM 제조사 데이터시트"
   },
   "am-ni718": {
    "sources": ["AMS 5662","ASTM F3055","AMS 5662/5664"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) Inconel 718 — 후처리\nAs-built 는 Laves 상 + 미세편석 상태 — 시효만으로 부족, 균질화/Solution treatment(용체화)가 선행돼야 함.\n  ① Stress Relief: 950-980°C / 1 h (플레이트 분리 전)\n  ② 균질화/Solution treatment: 954-1065°C (δ·Laves 제어 목적별 선택)\n  ③ 2단 Aging(시효): 718°C / 8 h → 노랭 → 621°C / 8-10 h / AC (γ″·γ′ 석출 — AMS 5662 계열)\n  ④ HIP 옵션: 1120-1185°C / ≥100 MPa — 피로 임계 부품 기공 폐쇄\n【표준】 ASTM F3055 (IN718 PBF) · AMS 5662/5664 준용 · F3301"
+   "text": "⚠ AM (LPBF) Inconel 718 — 후처리\nAs-built 는 Laves 상 + 미세편석 상태 — 시효만으로 부족, 균질화/Solution treatment(용체화)가 선행돼야 함.\n  ① Stress Relief: 1065 ±15°C / 약 1.5 h (ASTM F3055, 플레이트 분리 전). 응력만 푸는 온도가 아니라 조직도 일부 바뀐다\n  ② 균질화/Solution treatment: 954-1065°C (δ·Laves 제어 목적별 선택)\n  ③ 2단 Aging(시효): 718°C / 8 h → 노랭 → 621°C / 8-10 h / AC (γ″·γ′ 석출 — AMS 5662 계열)\n  ④ HIP 옵션: 1120-1185°C / ≥100 MPa — 피로 임계 부품 기공 폐쇄 (순서는 ① 다음, ② 앞)\n【표준】 ASTM F3055 (IN718 PBF) · AMS 5662/5664 준용 · F3301"
   },
   "am-ni625": {
    "sources": ["ASTM F3056"],
@@ -304,9 +304,9 @@
    "sources": ["ASTM F3184"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) 오스테나이트 스테인리스 — 후처리 (as-built 사용이 흔함)\nAs-built 의 미세 셀 조직이 강도원 (σy 가 어닐 판재보다 높음) — 열처리가 오히려 강도를 낮춤:\n  ① 통상: as-built 또는 Stress Relief 550-650°C / 1-2 h (응력·치수 안정, 조직 대체로 유지)\n  ② Solution Anneal 1050-1100°C: 셀 조직 소실 → 강도 ↓ 연성·내식 ↑ (요구 시에만)\n  ③ HIP 1120-1150°C: 기공 폐쇄 (피로·기밀 임계) — 강도 트레이드오프 동반\n【표준】 ASTM F3184 (316L PBF) · F3301",
+   "text": "⚠ AM (LPBF) 오스테나이트 스테인리스 — 후처리 (as-built 사용이 흔함)\nAs-built 의 미세 셀 조직이 강도원 (σy 가 어닐 판재보다 높음) — 열처리가 오히려 강도를 낮춤:\n  ① 통상: as-built 사용. Stress Relief 가 필요하면 목적에 따라 고른다\n     • 셀 조직(강도) 유지: 650°C / 2 h 이내 — 잔류응력은 일부만 풀린다(연구 보고 약 35-65%). 더 오래 두면 탄화물이 석출할 수 있다\n     • 응력을 충분히 제거: 900°C / ≥2 h / 수냉 또는 고속 가스 급냉 (EOS 316L) — 셀 조직이 풀려 강도 ↓. σ상 구간(600-900°C)의 상단이라 유지 시간의 상한과 급냉을 지정\n  ② Solution Anneal: EOS 316L 은 1150°C / ≥1.5 h / 수냉 또는 고속 가스 급냉 — 셀 조직 소실 → 강도 ↓ 연성·내식 ↑ (요구 시에만)\n  ③ HIP 1120-1150°C: 기공 폐쇄 (피로·기밀 임계) — 강도 트레이드오프 동반\n【표준】 ASTM F3184 (316L PBF) · F3301 · EOS StainlessSteel 316L 데이터시트",
    "by_grade": {
-    "254 smo": "【254 SMO】 EOS: 선택적 Solution treatment(용체화) 1180°C / 2 h → WQ (치수 변화 ~0.06%). 6Mo 초오스테나이트는 σ/χ 상 회피에 1150°C 이상 + 급냉이 관건 — 316L 의 1050-1100°C 보다 높다. (EOS StainlessSteel 254 MDS · Outokumpu Ultra 254 SMO)"
+    "254 smo": "【254 SMO】 EOS: 선택적 Solution treatment(용체화) 1180°C / 2 h → WQ (치수 변화 ~0.06%). 6Mo 초오스테나이트는 σ/χ 상 회피에 1150°C 이상 + 급냉이 관건 — 위의 316L 용 Stress relief(650·900°C)는 σ/χ 상 석출 구간이라 옮겨 쓰지 않는다. (EOS StainlessSteel 254 MDS · Outokumpu Ultra 254 SMO)"
    }
   },
   "am-ph": {
@@ -331,7 +331,7 @@
    "sources": ["ASTM F3301"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) Maraging 300 (1.2709/MS1) — 후처리\nAs-built 가 이미 저탄소 마르텐사이트 — Solution treatment(용체화) 없이 직접 Aging이 표준:\n  ① Direct Aging: 490°C ± 10°C / 6 h / AC → ~54 HRC · UTS ~1950 MPa (as-built ~1100 대비 약 1.8배)\n  ② 치수 임계 금형: Aging 전 Stress Relief 병행 검토\n  ③ Solution treatment(815-840°C)는 조직 리셋 필요시에만\n【표준】 EOS MS1 데이터시트 (490°C/6h) · ASTM F3301",
+   "text": "⚠ AM (LPBF) Maraging 300 (1.2709/MS1) — 후처리\nAs-built 가 이미 저탄소 마르텐사이트라 연하고(UTS ~1100 MPa) 가공하기 쉽다. 강도는 Aging(시효)에서 나온다. 경로는 두 가지:\n  ① Solution treatment(용체화) + Aging — EOS MS1 데이터시트의 절차: 940 ±10°C / 2 h → 32°C 아래까지 공랭(5-60°C/min) → 490 ±10°C / 6 h / 공랭 → 54 HRC · UTS 2085-2100 MPa · El 4-4.5%. 상온까지 내린 뒤 Aging 을 시작해야 한다\n  ② Direct Aging — Solution treatment 를 생략하고 490°C 안팎에서 바로 Aging. 공정이 짧지만 ①과 비교한 강도·연신은 연구마다 엇갈리므로 시편으로 확인\n  ③ 가공재 18Ni-300 의 Solution treatment 온도(815-840°C)와 EOS 의 940°C 는 다르다 — 사양서에 경로(①/②)와 온도를 함께 적는다\n  ④ 치수 임계 금형: Aging 뒤 치수 변화(EOS 약 +0.1%)를 정삭 여유에 반영\n【표준】 EOS MS1 데이터시트 · ASTM F3301",
    "by_grade": {
     "m789": "【M789 (Co-free 스테인리스 마레이징, Cr 12%)】 1.2709 의 490°C / 6 h 눈금이 아니다 — Solution treatment(용체화) 1000°C / 1 h → 32°C 이하로 급냉(>75°C/min) → Aging(시효) 500°C / 3 h 공랭(3D Systems MDS). Direct aging(직접 시효) 500°C / 3 h 공랭도 쓰인다 — Nikon SLM MDS."
    }
@@ -341,7 +341,7 @@
    "field": "am",
    "text": "⚠ AM 고전도 Cu — 후처리 (grade별 상이)\n  석출경화 Cu(CuCrZr·CuNi2SiCr)는 Solution treatment(용체화)+Aging(시효) 또는 Direct aging(직접 시효)으로 강도·전도도를 회복하고, 고용체·순 Cu(CuNi30·순 Cu)는 어닐/Stress relief(응력제거)뿐 — 강화 열처리가 없다.\n【주의】 고온 대기 노출 시 산화 — 진공/환원/Ar 분위기.\n【표준】 제조사(EOS·Nikon SLM·GE Additive·3D Systems) MDS · NASA 공정 문헌 (grade별)",
    "by_grade": {
-    "cucrzr": "【CuCrZr】 Solution treatment(용체화) 970-1000°C 급냉 + Aging(시효) 450-480°C / 2-4 h — 또는 as-built 직접 Aging(제조사 옵션). Aging으로 전도도·강도 동시 회복.",
+    "cucrzr": "【CuCrZr】 두 경로가 있고 온도가 다르다 — 섞어 쓰지 말 것. ① as-built 직접 Aging(시효) (EOS 현행 데이터시트, 불활성 분위기 → 100°C 아래까지 서냉): 전도도 우선 550°C / 3 h (~88% IACS), 강도 우선 490°C / 1 h (UTS 540-590 MPa · ~76% IACS). ② Solution treatment(용체화) 약 980°C / 0.5 h / Ar → 수냉 + Aging 약 430°C / 3 h / Ar (EOS 이전 판·AMCM M 290 1 kW 데이터시트). (EOS CopperAlloy CuCrZr MDS)",
     "grcop": "【GRCop-42/84】 석출이 응고 중 형성 — 별도 Aging 불필요, HIP(기공 폐쇄·연소실 기밀)가 관행 (NASA RAMPT).",
     "cuni30": "【CuNi30】 Cu-30Ni 고용체 — 석출 Aging(시효) 개념 없음. Nikon SLM 의 'Direct Aging' 600°C / 1 h / 진공 → 노랭(100°C) → N₂ 급냉은 실질적 Stress relief(응력제거)·회복 어닐이다(σy·El 조정). 3D Systems Certified CuNi30(A)는 열처리 없이 as-built 상태의 데이터. (Nikon SLM CuNi30 MDS(2026-03) · 3D Systems CuNi30(A) MDS)",
     "cuni2sicr": "【CuNi2SiCr】 Solution treatment(용체화) 950°C / 0.5 h / Ar → WQ → Aging(시효) 540°C / 1.25 h / AC (SOLN+AGE) — Ni₂Si 석출로 강도·전도도(~40% IACS) 회복. (GE Additive/Colibrium M2 Series 5 CuNi2SiCr CMDS 2024-11)",
@@ -365,8 +365,8 @@
    "field": "am",
    "text": "⚠ AM 특수 Al(Sc·Zr 분산 / MMC·Al-Cu) — 계열이 다르면 절차도 반대다\n  ① Sc·Zr 분산형(Scalmalloy·Aheadd CP1): **Solution treatment(용체화) 없이 직접 Aging(시효)** ~300-400°C.\n     급속 응고로 Sc·Zr 이 이미 과포화라, 통상 T6 를 걸면 석출물이 조대해져 오히려 약해진다.\n  ② 세라믹 강화·Al-Cu 계(A20X 등): 통상 T6/T7 — 다만 급랭 잔류응력이 크므로 Stress relief(응력제거)를 함께.\n【표준】 APWorks Scalmalloy TDS · Constellium Aheadd 가이드 · 제조사 TDS",
    "by_grade": {
-    "a205": "【A205 (Al-Cu)】 Solution treatment(용체화)가 필수인 계열 — AlSi 의 \"T6 무익\" 과 반대. GE Additive A205: T7 SOLN+AGE(세부 조건은 Colibrium 문의) — σy ~395-400 · UTS 465-470 MPa. (Colibrium M2 A205 CMDS 2025-08)",
-    "al2139": "【Al2139 AM (Al-Cu-Mg-Ag)】 Solution treatment(용체화)가 필수인 계열 — AlSi 의 \"T6 무익\" 과 반대. EOS 권장 T4: Solution treatment 490°C / 45 min → 즉시 WQ → Natural aging(자연시효) 3일(단일 단계). (EOS Aluminium Al2139 AM MDS)",
+    "a205": "【A205 (Al-Cu)】 Solution treatment(용체화)가 필수인 계열 — T6 로 강도가 오르지 않는 AlSi 와 반대. GE Additive A205: T7 SOLN+AGE(세부 조건은 Colibrium 문의) — σy ~395-400 · UTS 465-470 MPa. (Colibrium M2 A205 CMDS 2025-08)",
+    "al2139": "【Al2139 AM (Al-Cu-Mg-Ag)】 Solution treatment(용체화)가 필수인 계열 — T6 로 강도가 오르지 않는 AlSi 와 반대. EOS 권장 T4: Solution treatment 490°C / 45 min → 즉시 WQ → Natural aging(자연시효) 3일(단일 단계). (EOS Aluminium Al2139 AM MDS)",
     "a6061-ram2": "【A6061-RAM2 (6061 + 세라믹 2%)】 6061 기지라 Solution treatment(용체화)+Aging(시효)형 — 3D Systems 는 'Modified T6' 로 σy ~306-316 · UTS ~333-344 MPa(as-built 230/290)를 낸다. 세부 사이클은 제조사 MDS 기준. (3D Systems A6061-RAM2 MDS · Elementum 3D A6061-RAM2 MDS)",
     "a2024-ram2c": "【A2024-RAM2C (2024 + 세라믹)】 2024 와 같은 T6: Solution treatment(용체화) 500°C / 1.5 h → Aging(시효) 165°C / 24 h. (Nikon SLM A2024-RAM2C MDS)",
     "al5x1": "【Al5X1 (Al-Mg-Zr, Sc-free)】 Scalmalloy 형 분산강화 — Solution treatment(용체화) 없이 Direct aging(직접 시효) 400°C / 6 h → 강제 공랭(가스 급냉), 수냉 불필요. Solution treatment 를 걸면 Zr 분산이 조대해져 손해. (EOS Aluminium Al5X1 MDS)"

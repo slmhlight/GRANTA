@@ -11,6 +11,10 @@
  */
 import { GLOSSARY } from '@/lib/glossary';
 import { HEADING_ENTRIES } from './index-derived';
+import { TOC } from './toc';
+
+/** 용어 사전의 장 번호 — 목차가 SSOT(장이 늘면 번호가 밀린다). */
+const GLOSS_N = TOC.find((t) => t.id === 'chGloss')!.n;
 
 export interface GuideIndexEntry {
   ch: string;       // anchor id (e.g. 'ch10')
@@ -93,8 +97,8 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
   { ch: 'ch15', chapterN: 14, chapterLabel: '재료 family 기본론', section: '14.8 순금속 물성표', keywords: ['순금속', 'pure metal', 'physical', '밀도', '융점', '열전도', 'ASM Desk'], snippet: '순금속 물리 물성 조견표 — ASM Desk Edition' },
   { ch: 'ch15', chapterN: 14, chapterLabel: '재료 family 기본론', section: '14.9 MMPDS Steel allowables', keywords: ['4130', '4340', '8740', '300M', 'allowable', '항공강', 'MMPDS-08'], snippet: '항공 강재 설계 허용치 — AISI 4130·4340·8740·300M' },
 
-  // Ch.15 (chGloss) — 기술용어 사전 (글로서리). 개별 용어는 아래 GLOSSARY_ENTRIES 에서 자동 파생.
-  { ch: 'chGloss', chapterN: 15, chapterLabel: '기술용어 사전 (글로서리)', keywords: ['글로서리', 'glossary', '용어', '용어사전', 'term', '정의', 'definition', '전문용어'], snippet: '금속·재료 전문용어 — 미세조직·강화·열처리·부식·파괴·성형·AM 표준 정의 + 검색' },
+  // 기술용어 사전 (chGloss). 개별 용어는 아래 GLOSSARY_ENTRIES 에서 자동 파생.
+  { ch: 'chGloss', chapterN: GLOSS_N, chapterLabel: '기술용어 사전 (글로서리)', keywords: ['글로서리', 'glossary', '용어', '용어사전', 'term', '정의', 'definition', '전문용어'], snippet: '금속·재료 전문용어 — 미세조직·강화·열처리·부식·파괴·성형·AM 표준 정의 + 검색' },
 ];
 
 /* H5-D2 (W6+) — 글로서리 용어 자동 파생 검색 엔트리.
@@ -102,7 +106,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
  * termSlug 로 /guide/term/:slug 이동. GLOSSARY.terms 가 SSOT 이므로 신규 용어는 자동 편입. */
 export const GLOSSARY_ENTRIES: GuideIndexEntry[] = Object.entries(GLOSSARY.terms).map(([slug, t]) => ({
   ch: 'chGloss',
-  chapterN: 15,
+  chapterN: GLOSS_N,
   chapterLabel: '기술용어 사전',
   section: t.display,
   termSlug: slug,

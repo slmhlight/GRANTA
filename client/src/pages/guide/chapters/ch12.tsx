@@ -58,7 +58,7 @@ export default function ch12Body() {
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
               <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[18%]">시험</th><th className="p-2 font-semibold w-[20%]">표준</th><th className="p-2 font-semibold">목적·해석</th></tr></thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-medium">인장 (Tensile)</td><td className="p-2">ASTM E8/E8M · ISO 6892</td><td className="p-2">σy · UTS · El 측정. 시편 5 개 이상으로 평균 ± 표준편차. 데이터시트 minimum 의 ±5% 이내면 정상.</td></tr>
+                <tr><td className="p-2 font-medium">인장 (Tensile)</td><td className="p-2">ASTM E8/E8M · ISO 6892</td><td className="p-2">σy · UTS · El 측정. 시편 5 개 이상으로 평균 ± 표준편차. 데이터시트 범위 안·밖만으로는 합격·불합격을 정하지 않는다. 도면·규격이 요구하는 하한(개별 또는 평균)과 비교한다 (<Link href="/guide/ch17" className="text-accent hover:underline">16.4.8</Link>).</td></tr>
                 <tr><td className="p-2 font-medium">압축 (Compression)</td><td className="p-2">ASTM E9</td><td className="p-2">취성 재료 · cellular structure · AM lattice 평가.</td></tr>
                 <tr><td className="p-2 font-medium">충격 (Charpy)</td><td className="p-2">ASTM E23 · ISO 148-1</td><td className="p-2">노치 인성 (J). 저온 (-40 °C) 시험으로 DBTT 평가. 27 J 이상 = ductile.</td></tr>
                 <tr><td className="p-2 font-medium">경도 (Hardness)</td><td className="p-2">ASTM E384 (HV) · E18 (HRC) · E10 (HB)</td><td className="p-2">10 회 측정 후 표준편차. 경화층 깊이 (case depth) 도 마이크로 비커스로.</td></tr>
@@ -76,7 +76,7 @@ export default function ch12Body() {
               <li><b>시험 조건 확인</b>: 시편 크기, 변형 속도, 온도, 표면 마감 — 표준 어겼는지.</li>
               <li><b>제조 조건 확인</b>: heat treatment, build direction (AM), batch, vendor lot.</li>
               <li><b>데이터시트 base 확인</b>: typical 또는 A-basis (99%) 또는 B-basis (90%). Confidence 라벨 도 확인.</li>
-              <li><b>샘플 수 확인</b>: n=3 측정으로 ±10% 변동은 정상. n &gt; 10 이어야 통계적 신뢰.</li>
+              <li><b>샘플 수 확인</b>: n = 3 이면 평균의 95 % 신뢰구간이 ±2.48 s 로 넓어 작은 차이를 가려낼 수 없다. 필요한 개수는 원하는 오차폭과 예비 시험의 표준편차로 정한다 (<Link href="/guide/ch17" className="text-accent hover:underline">16.4.2</Link>).</li>
               <li><b>vendor 확인</b>: 같은 alloy 도 vendor 간 ±5–20% 차이 일반.</li>
             </ol>
           </Note>
