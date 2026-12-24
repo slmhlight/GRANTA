@@ -86,6 +86,7 @@ export default function ch12Body() {
           {eq('σa = σmax · (1 − R) / 2        σm = σmax · (1 + R) / 2', 'Goodman:  σa(R = −1) = σa / ( 1 − σm / σu )')}
           <Step n={1} title="LPBF 자료: R = 0.1, 최대응력 600 MPa, 인장강도 1050 MPa (가정)" formula="σa = 600 × 0.9 / 2 = 270,   σm = 600 × 1.1 / 2 = 330" result="진폭은 270 MPa 다. 600 이 아니다" />
           <Step n={2} title="R = −1 로 옮긴다" formula="270 / ( 1 − 330 / 1050 )" result="약 394 MPa. 단조재의 R = −1 자료와는 이 숫자를 견준다" note="600 과 견줬다면 LPBF 재료가 1.5배 좋아 보였을 것이다." />
+          <GuideFigure id="ex-ratio" caption="그림 · 자료에 적힌 600 MPa 가 견줄 수 있는 394 MPa 로 바뀌는 과정. (a) 최대응력 600 을 평균 330 과 진폭 270 으로 나눈다. (b) 시험한 점 ①과 인장강도를 잇는 직선을 평균이 0 인 세로축까지 늘리면 ②가 R = -1 로 옮긴 진폭이다." />
           <p className={P}>Goodman 은 직선이라 계산이 쉽고 대체로 안전 쪽이다. 단, <b>R = 0.1 자료를 R = −1 로 거꾸로 옮길 때</b>는 숫자를 크게 만들어 위험 쪽이 될 수 있다. 두 자료의 표면과 시험 횟수까지 같아야 비교가 뜻을 갖는다. 세 가지 보정선의 모양은 <Link href="/guide/ch7#7.1" className="text-accent hover:underline">7.1</Link>에 있다. 계산: {tool('/tools?calc=meanstress', '평균응력 보정')}</p>
 
           <Note tone="warn" title="Murakami 의 R 보정과 섞지 않는다">

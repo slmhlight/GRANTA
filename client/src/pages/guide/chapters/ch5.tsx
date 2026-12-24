@@ -2,6 +2,7 @@
 import { Lightbulb } from 'lucide-react';
 import { F, Note, ExtLink, H3, Step } from '../components';
 import { SvgSafetyFactor } from '../svgs';
+import { GuideFigure } from '../guide-figures';
 
 export default function ch5Body() {
   return (<>
@@ -49,6 +50,7 @@ export default function ch5Body() {
           <Note tone="tip">
             <b>강성 직관.</b> 강성이 부족하면 보통 <b>단면을 키우는 게 재료를 바꾸는 것보다 효과적</b>입니다 (<F>I</F> 는 두께의 <b>세제곱</b>에 비례 — 6.1 참고). 무게·공간 제약이 빡빡할 때만 “더 단단한 재료”로 갑니다.
           </Note>
+          <GuideFigure id="ex-stiffness" caption="그림 · 보를 조금만 높이면 E 가 낮은 재료로도 같은 처짐을 맞춘다. 위 예제의 보를 폭 12 mm 로 두고 높이만 바꾼 계산이다. (a) 높이 10 mm 에서는 강만 0.5 mm 안에 들지만, 티타늄은 10.5 mm, 알루미늄은 12.5 mm 로 높이면 들어온다. (b) 그렇게 맞춘 알루미늄 보의 무게는 강의 절반이다." />
 
           <H3><Lightbulb className="w-4 h-4 text-amber-500"/> 5.3 그 밖의 흔한 변환 (치트시트)</H3>
           <div className="overflow-x-auto mt-2">

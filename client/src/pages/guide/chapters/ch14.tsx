@@ -352,6 +352,7 @@ export default function ch14Body() {
 
           <H3>14.8 HIP 자세히</H3>
           <p className="text-sm leading-relaxed"><b>원리.</b> HIP(열간정수압성형)은 부품을 아르곤이 채워진 압력 용기에 넣고 고온·고압(보통 100 MPa 이상)을 동시에 건다. 압력은 모든 방향에서 같아서 부품 모양은 거의 유지되고, 고온에서 금속이 약해져 내부의 닫힌 빈 곳을 소성변형·크리프·확산 접합으로 메운다(Atkinson·Davies, 2000, <i>Metall. Mater. Trans. A</i> 31). 내부 기공은 부피가 줄어드는 것이므로 부품이 기공률만큼 치수가 조금 줄 수 있다.</p>
+          <GuideFigure id="ex-hip" caption="그림 · HIP 는 속에 갇힌 기공은 닫지만 표면으로 열린 틈은 닫지 못한다. (a) Ti-6Al-4V 의 사이클 예. 올리고 내리는 구간의 길이는 개략이다. (b) 열린 틈에는 고압 가스가 함께 들어가 양쪽 압력이 같아지므로 누를 힘이 생기지 않는다." />
           <div className="overflow-x-auto mt-2">
             <table className={TABLE}>
               <thead className="bg-muted/50 text-left"><tr><th className={`${TH} w-[16%]`}>합금</th><th className={`${TH} w-[40%]`}>사이클</th><th className={TH}>근거 · 주의</th></tr></thead>

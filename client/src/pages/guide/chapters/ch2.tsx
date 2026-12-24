@@ -1,6 +1,7 @@
 /* Guide ch2. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { F, Note, ExtLink, H3 } from '../components';
 import { SvgAshbyChart, SvgFCOF } from '../svgs';
+import { GuideFigure } from '../guide-figures';
 
 export default function ch2Body() {
   return (<>
@@ -31,6 +32,7 @@ export default function ch2Body() {
             <p>질량: <F>m = b² · L · ρ ∝ ρ / √E</F> → <F>E^½/ρ</F> 를 <b>최대화</b>. 단면적이 E 의 제곱근으로 줄기 때문에 지수가 ½ 이 됩니다. 폭이 정해진 패널은 두께만 바꿀 수 있고 <F>I ∝ h³</F> 이라 <F>E^⅓/ρ</F> 이 됩니다.</p>
             <p className="mt-1">뜻은 분명합니다. 휘는 부품일수록 E 보다 <b>가벼움</b>의 몫이 커져, 같은 비강성(E/ρ)인 알루미늄이 강보다 유리해집니다.</p>
           </Note>
+          <GuideFigure id="ex-index" caption="그림 · 휘는 부품일수록 가벼운 금속이 강보다 유리해진다. (a) 이 앱에 실린 금속과, 강을 지나는 세 개의 등지수선. 선의 왼쪽 위에 있는 재료는 같은 강성을 더 가볍게 낸다. (b) 같은 강성을 낼 때의 무게를 강을 1 로 두고 계산했다. 당기는 봉에서는 네 금속이 거의 같지만, 휘는 보에서 알루미늄은 0.59배, 판에서는 0.49배가 된다." />
 
           <div className="overflow-x-auto mt-3">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
@@ -78,6 +80,8 @@ export default function ch2Body() {
           <p className="text-sm leading-relaxed mt-3">
             <b>정의:</b> 어떤 후보 A 가 있을 때, "A 보다 ρ 가 작으면서 σy 가 같거나 크다" 거나 "ρ 가 같거나 작은데 σy 가 크다" 는 후보 B 가 <b>없으면</b> A 는 <b>Pareto 최적</b>. 모든 Pareto 최적 점을 연결한 곡선이 Pareto frontier 입니다.
           </p>
+
+          <GuideFigure id="ex-pareto" caption="그림 · 가볍고 강한 쪽의 외곽선 위에 있는 재료만 후보로 남는다. 이 앱에 실린 LPBF 금속의 밀도와 항복강도다. 회색 점은 그보다 가볍고 강한 재료가 따로 있고, 별표는 그런 재료가 없다. 별표끼리는 무게와 강도를 맞바꾼 관계라, 어느 쪽이 나은지는 설계가 정한다." />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
             <div className="rounded border border-amber-400/40 bg-amber-50/60 p-3">

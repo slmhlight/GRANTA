@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 import BM from '../../../../public/build-meta.json';
 import { F, Note, ExtLink, H3 } from '../components';
+import { GuideFigure } from '../guide-figures';
 
 export default function ch19Body() {
   return (<>
@@ -43,6 +44,7 @@ export default function ch19Body() {
               </tbody>
             </table>
           </div>
+          <GuideFigure id="ex-basis" caption="그림 · 같은 재료도 어느 통계를 쓰느냐에 따라 숫자가 세 개 나온다. (a) 평균 950 MPa, 표준편차 30 MPa 인 정규분포를 가정한 값이다. (b) 시편이 적으면 같은 95 % 신뢰를 지키려고 더 낮춰 적는다. MMPDS 의 정식 A·B-basis 는 정해진 시편 수와 lot 수까지 채워야 하므로 이 계산만으로 그 이름을 붙일 수 없다." />
           <Note tone="tip" title="실무 의사결정">
             <p><b>학생·시제품:</b> typical 사용 (이 앱 default).<br/>
               <b>양산:</b> spec minimum 또는 vendor lot certificate 사용.<br/>

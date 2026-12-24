@@ -92,6 +92,7 @@ export default function ch7Body() {
             <p className="mt-1 text-[12px]">필렛의 K_t 는 반지름과 단 높이의 비로 정해진다. 형상을 골라 바로 구하려면 <Link href="/tools?calc=kt" className="text-accent hover:underline">응력 집중 Kt</Link> 도구를 쓴다.</p>
             <p className="mt-1 text-[12px]">피로 노치 인자 K_f = 1 + q·(K_t − 1) — q는 재료 민감도 (강 ≈ 0.9, Al ≈ 0.6, cast iron ≈ 0).</p>
           </Note>
+          <GuideFigure id="ex-notch" caption="그림 · 응력이 몰리는 자리는 좁고, 모서리를 조금만 둥글려도 크게 준다. (a) 넓은 판의 둥근 구멍 옆 응력. 가장자리에서 3배지만 반지름만큼 떨어지면 1.22배다. (b) 지름이 15 mm 에서 10 mm 로 줄어드는 축을 굽힐 때 필렛 반경을 0.3 mm 에서 2 mm 로 키우면 Kt 가 2.57 에서 1.47 로 준다." />
           <p className={P}><b>LPBF 의 As-built 표면은 작은 노치가 이어진 면이다.</b> 층 계단과 붙은 분말의 골마다 응력이 몰려, 같은 재료라도 가공한 면보다 피로 한도가 크게 낮다. 그래서 하중이 걸리는 면은 가공하거나 다듬는 것을 전제로 설계하고, 다듬지 못하는 안쪽 유로는 As-built 표면의 피로 값을 쓴다({sec('17.5')}). 골의 깊이를 결함 크기로 보고 피로 한도를 어림하는 방법은 {sec('12.2')}에 있다.</p>
 
           <H3>7.3 균열이 있는 부품 — 얼마나 커지면 위험한가</H3>

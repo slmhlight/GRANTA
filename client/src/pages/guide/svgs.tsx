@@ -277,7 +277,7 @@ export const SvgStressStrain = () => (
       <polyline points="292,176 302,180 292,184" />
     </g>
     <text x="28" y="24" textAnchor="end" fontSize="11" className="fill-foreground font-semibold">σ</text>
-    <text x="308" y="184" fontSize="11" className="fill-foreground font-semibold">ε</text>
+    <text x="305" y="184" fontSize="11" className="fill-foreground font-semibold">ε</text>
     <line x1="40" y1="70" x2="100" y2="70" className="stroke-emerald-600" strokeDasharray="3 2" strokeWidth="1.2" />
     <line x1="100" y1="70" x2="100" y2="180" className="stroke-emerald-600" strokeDasharray="3 2" strokeWidth="1.2" />
     <line x1="40" y1="40" x2="220" y2="40" className="stroke-violet-600" strokeDasharray="3 2" strokeWidth="1.2" />
@@ -514,8 +514,8 @@ export const SvgPressureVessel = () => (
       <line x1="72" y1="80" x2="50" y2="80" /><polyline points="56,76 49,80 56,84" />
       <line x1="238" y1="80" x2="260" y2="80" /><polyline points="254,76 261,80 254,84" />
     </g>
-    <text x="45" y="84" textAnchor="end" fontSize="10" className="fill-emerald-700 font-semibold">σ_a (축)</text>
-    <text x="266" y="84" fontSize="10" className="fill-emerald-700 font-semibold">σ_a (축)</text>
+    <text x="45" y="84" textAnchor="end" fontSize="9" className="fill-emerald-700 font-semibold">σ_a (축)</text>
+    <text x="265" y="84" fontSize="9" className="fill-emerald-700 font-semibold">σ_a (축)</text>
     <line x1="220" y1="80" x2="220" y2="120" className="stroke-foreground/60" strokeWidth="1" />
     <text x="223" y="105" fontSize="9" className="fill-foreground/70">r</text>
     <line x1="190" y1="121" x2="200" y2="130" className="stroke-foreground/50" strokeWidth="0.8" />
@@ -712,7 +712,7 @@ export const SvgHIPEffect = () => (
     <g>
       <text x="380" y="50" fontSize="13" fontWeight="700" fill="#047857" textAnchor="middle">HIP 후</text>
       <rect x="310" y="60" width="140" height="100" fill="#d1fae5" stroke="#059669" strokeWidth="2" />
-      <text x="380" y="183" fontSize="11" fill="#047857" textAnchor="middle">내부 닫힌 기공 압착 (표면 연결 기공 제외)</text>
+      <text x="380" y="183" fontSize="11" fill="#047857" textAnchor="middle">속에 갇힌 기공만 닫힌다</text>
       <text x="380" y="200" fontSize="13" fontWeight="800" fill="#047857" textAnchor="middle">피로 ↑·연신 ↑·σy 약간 ↓</text>
     </g>
   </svg>

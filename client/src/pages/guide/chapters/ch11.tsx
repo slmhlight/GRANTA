@@ -1,6 +1,7 @@
 /* Guide ch11 — LPBF 로 옮기는 순서와 관문. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { Link } from 'wouter';
-import { Note, H3, Step } from '../components';
+import { Note, H3, Step, ExtLink } from '../components';
+import { GuideFigure } from '../guide-figures';
 import { SvgAMAnisotropy, SvgHIPEffect } from '../svgs';
 
 export default function ch11Body() {
@@ -126,6 +127,8 @@ export default function ch11Body() {
               </tbody>
             </table>
           </div>
+          <GuideFigure id="ex-dfm" caption="그림 · LPBF 로 만들 수 있는 모양에는 최소 크기와 각도가 있다. 장비 제조사의 설계 안내서에 나온 출발값이다. 각도는 빌드 플레이트를 기준으로 잰다. 그림의 크기는 이해를 돕기 위한 것으로 실제 비율이 아니다." />
+          <p className="text-sm leading-relaxed mt-2">벽, 틈, 작은 구멍, 45° 기준은 <ExtLink href="https://www.fama3d.com/wp-content/uploads/2023/05/guidelines-lpbf-3d-print.pdf">Fama3D 안내서</ExtLink>, 5 mm 구멍과 3 mm 분말 구멍은 <ExtLink href="https://xactmetal.com/wp-content/uploads/2020/04/Xact-Metal-Design-Guide.pdf">Xact Metal 안내서</ExtLink>의 값이다. 한계는 장비마다 다르다. Xact Metal 은 조건을 맞추면 벽 0.1 mm, 구멍 0.2 mm 까지 된다고 적고, 30~45° 면은 지지대 없이 서지만 아랫면이 거칠어진다고 적는다. 벽이 0.3 mm 에 가까운 부품은 같은 두께의 시험 조각을 먼저 찍어 본다.</p>
 
           <Note tone="warn" title="AM 데이터 한계">
             <p>이 앱의 AM 합금 데이터는 vendor datasheet (EOS · Renishaw · Sandvik · SLM Solutions · GE Additive 등) 기반이며, <b>특정 build orientation · 후처리 condition</b> 의 측정값입니다. 다른 vendor·다른 machine 으로 같은 합금을 빌드하면 결과가 ±20% 변동 가능합니다.</p>

@@ -172,7 +172,7 @@ function CTEIllust({ a, b, dT }: { a: number; b: number; dT: number }) {
       <text x="212" y="77" textAnchor="middle" fontSize="9" fill={TXT} fontStyle="italic">L₀</text>
       <text x={Math.max(wA, 100) + 167} y="32" fontSize="9.5" fill={RED_TXT} fontWeight="bold">ΔL_A</text>
       <text x={Math.max(wB, 100) + 167} y="52" fontSize="9.5" fill="oklch(0.4 0.15 220)" fontWeight="bold">ΔL_B</text>
-      <text x="170" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">ΔL = α · L₀ · ΔT → 완전 구속이면 |σ| = E·|α_A − α_B|·|ΔT|</text>
+      <text x="170" y="98" textAnchor="middle" fontSize="9.5" fill={TXT} fontStyle="italic">ΔL = α · L₀ · ΔT → 완전 구속이면 |σ| = E·|α_A − α_B|·|ΔT|</text>
     </svg>
   );
 }

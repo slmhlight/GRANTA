@@ -1,6 +1,7 @@
 /* Guide ch3. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { X } from 'lucide-react';
 import { Note, H3 } from '../components';
+import { GuideFigure } from '../guide-figures';
 
 export default function ch3Body() {
   return (<>
@@ -47,6 +48,7 @@ export default function ch3Body() {
             </table>
           </div>
           <p className="text-[11px] text-muted-foreground mt-2">출처: ASM Handbook Vol. 13 (Corrosion); NACE MR0175 (Sulfide stress cracking); ASME B&PV Sec. VIII; NASA TM-2001-210803 (Cryogenic alloys).</p>
+          <GuideFigure id="ex-temp" caption="그림 · 사용온도를 정하면 검토할 family 가 먼저 줄어든다. 이 앱에 실린 금속의 최고 사용온도 안내값이다. 색 띠는 가운데 80 %, 굵은 선은 가운데값, 마름모는 LPBF 재료다. 같은 family 안에서도 폭이 넓으므로 마지막에는 그 온도에서 잰 강도와 크리프 값으로 확인한다." />
 
           <Note tone="warn" title="환경 조건이 복잡하면">
             여러 환경 (예: 해수 + 고온 + 마모) 이 동시에 발생하면 위 표의 교집합 + 표면 처리 (PVD · DLC · anodize) + 정기 검사 (NDT) 까지 함께 고려하세요. 단일 합금 만으로 모든 환경 대응 불가능.

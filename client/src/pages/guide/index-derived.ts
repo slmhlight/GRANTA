@@ -5812,6 +5812,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+    },
+    {
       "ch": "ch5",
       "chapterN": 5,
       "chapterLabel": "설계 요구를 숫자로 바꾸기"
@@ -7382,6 +7388,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch2",
       "chapterN": 2,
       "chapterLabel": "Ashby 재료 선택법"
+    },
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
     },
     {
       "ch": "ch4",
