@@ -43,10 +43,10 @@ export function listRoutes() {
     if (!(name in tokenValues)) throw new Error(`build-static-routes: toc.ts 라벨의 알 수 없는 템플릿 토큰 ${all} — tokenValues 에 추가하라`);
     return tokenValues[name];
   });
-  const chapters = [...toc.matchAll(/\{\s*id:\s*'([^']+)',\s*n:\s*\d+,\s*label:\s*[`'"]([^`'"]+)/g)].map((m) => ({ id: m[1], label: fillTokens(m[2]) }));
+  const chapters = [...toc.matchAll(/\{\s*id:\s*'([^']+)',\s*n:\s*\d+,\s*part:\s*\d+,\s*label:\s*[`'"]([^`'"]+)/g)].map((m) => ({ id: m[1], label: fillTokens(m[2]) }));
   const routes = [
     { route: 'tools', title: 'Engineering Tools — AM Materials Explorer', desc: '판단·계산·환산 도구 20 개 — LPBF 대체 후보 비교 · 공정 지표 · 빌드 시간 · 시편 통계 · 결함 피로 · 임계 균열 · 응력집중 Kt · 좌굴 · 압력용기 · Larson-Miller · Schaeffler · 단위·경도·연신율·전도도 환산.' },
-    { route: 'guide', title: 'Guide — AM Materials Explorer', desc: `재료 선택 학습 가이드 ${chapters.length} 챕터 — 실전 사례 · Ashby 선택법 · 물성 사전 · 단면·보·좌굴 · AM 특화 · 데이터 해석 · 글로서리.` },
+    { route: 'guide', title: 'Guide — AM Materials Explorer', desc: `재료 선택 학습 가이드 ${chapters.length - 1}장 — 고르기 · 계산하기 · 재료 알기 · LPBF 로 옮기기 · 재고 판정하기 · 데이터시트 읽기, 그리고 기술용어 사전.` },
     ...chapters.map((c) => ({ route: `guide/${c.id}`, title: `${c.label} — Guide · AM Materials Explorer`, desc: `학습 가이드: ${c.label}.` })),
     ...terms.map((t) => ({ route: `guide/term/${t.slug}`, title: `${t.display} — 기술용어 · AM Materials Explorer`, desc: t.short.slice(0, 160) })),
     ...lineageFamilies().map((f) => ({ route: `guide/lineage/${f.id}`, title: `${f.display} 계보 — Guide · AM Materials Explorer`, desc: f.hook.slice(0, 160) })),

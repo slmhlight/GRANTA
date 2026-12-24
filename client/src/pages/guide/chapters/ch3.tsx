@@ -1,15 +1,4 @@
-/*
- * Guide ch3 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
+/* Guide ch3. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { X } from 'lucide-react';
 import { Note, H3 } from '../components';
 

@@ -1,5 +1,5 @@
 /*
- * 가이드 16.5·16.4.2 의 예제 숫자를 계산 커널과 재료 색인으로 다시 계산해 맞춰 본다.
+ * 가이드 12장·15.3 의 예제 숫자를 계산 커널과 재료 색인으로 다시 계산해 맞춰 본다.
  * 재료 값이 고쳐져 후보 수가 달라지면 여기서 걸린다 — 본문 문장과 도표(dc-map)를 함께 고칠 것.
  */
 import { describe, it, expect } from 'vitest';
@@ -13,13 +13,13 @@ import { SPEC_MINIMUMS } from '@/lib/spec-minimums';
 
 const root = process.cwd();
 const chapter = (f: string) => fs.readFileSync(path.join(root, 'client/src/pages/guide/chapters', f), 'utf8');
-const decide = chapter('ch16-5-decide.tsx');
+const decide = chapter('ch12.tsx');
 type Row = { name: string; stable_id: string; category: string; process?: string; wk?: Partial<Record<MatchKey, number>> } & Partial<Record<MatchKey, number>>;
 const metals = (JSON.parse(fs.readFileSync(path.join(root, 'client/public/materials/index.json'), 'utf8')) as Row[]).filter((m) => m.category === 'Metal');
 const lpbf = metals.filter((m) => m.process === 'LPBF');
 const pass = (req: Requirements, weak = false) => matchCandidates(lpbf, req, (m, k) => (weak ? m.wk?.[k] : undefined) ?? m[k] ?? null).filter((r) => !r.failed && !r.unknown).map((r) => r.item.name);
 
-describe('16.5.1 6061-T6 예제', () => {
+describe('12.1 6061-T6 예제', () => {
   const now = metals.find((m) => m.name === 'AA 6061 — T6')!;
   const req: Requirements = { yield_strength: now.yield_strength, uts: now.uts, elongation: now.elongation };
   it('요구값과 후보 수가 본문과 같다', () => {
@@ -55,7 +55,7 @@ describe('16.5.1 6061-T6 예제', () => {
   });
 });
 
-describe('16.5.2 ~ 16.5.6 예제', () => {
+describe('12.2 ~ 12.6 예제', () => {
   it('결함과 피로', () => {
     const base = { HV: 320, R: -1, location: 'surface' as const };
     expect(murakami({ ...base, area: 89 }).amplitude).toBeCloseTo(298, 0);
@@ -88,10 +88,10 @@ describe('16.5.2 ~ 16.5.6 예제', () => {
     expect(convertElongation(20, 'ferritic', g('5D'), g('10D')).value).toBeCloseTo(15.2, 1);
     expect(Math.round(convertConductivity('IACS', 44).kElectron)).toBe(183);
   });
-  it('16.4.2 의 허용 하한', () => {
+  it('15.3 의 허용 하한', () => {
     const s = sampleStats([905, 921, 889, 930, 912]);
     expect([Math.round(s.lower90), Math.round(s.lower99)]).toEqual([858, 821]);
-    const measure = chapter('ch16-4-measure.tsx');
+    const measure = chapter('ch15.tsx');
     for (const [label, cov] of [['90 % 가 넘는', 0.9], ['99 % 가 넘는', 0.99]] as const) {
       const cells = [3, 5, 10, 30, 100].map((n) => `'${toleranceK(n, cov).toFixed(2)}'`).join(', ');
       expect(measure).toContain(`['${label} 하한의 k', ${cells}]`);

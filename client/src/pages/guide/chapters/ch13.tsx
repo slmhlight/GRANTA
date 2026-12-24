@@ -1,202 +1,427 @@
-/*
- * Guide ch13 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
+/* Guide ch13 — LPBF 공정 파라미터 개발. 도표: scripts/guide-figures/params.py 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
+import type { ReactNode } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, X } from 'lucide-react';
-import BM from '../../../../public/build-meta.json';
-import { F, Note, ExtLink, Chapter, H3 } from '../components';
+import { Note, H3, Step, F, ExtLink } from '../components';
+import { GuideFigure } from '../guide-figures';
+import { GlossaryFigure } from '../glossary-figures';
+
+const P = 'text-sm leading-relaxed';
+const UL = 'list-disc pl-5 space-y-1 text-sm leading-relaxed';
+const OL = 'list-decimal pl-5 space-y-1 text-sm leading-relaxed';
+const BODY = 'ml-10 mb-3 space-y-2';
+
+function table(heads: string[], rows: ReactNode[][], widths?: string[]) {
+  return (
+    <div className="overflow-x-auto mt-2">
+      <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+        <thead className="bg-muted/50 text-left">
+          <tr>{heads.map((h, i) => <th key={i} className={`p-2 font-semibold ${widths?.[i] ?? ''}`}>{h}</th>)}</tr>
+        </thead>
+        <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
+          {rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={`p-2 ${j === 0 ? 'font-medium' : ''}`}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function eq(...lines: string[]) {
+  return (
+    <div className="font-mono text-[13px] bg-muted/40 px-3 py-2 rounded my-2 overflow-x-auto space-y-0.5">
+      {lines.map((l, i) => <p key={i}>{l}</p>)}
+    </div>
+  );
+}
 
 export default function ch13Body() {
   return (<>
-          <ul className="list-disc pl-6 mt-1 space-y-1.5 leading-relaxed text-sm">
-            <li>값은 <b>대표값(typical) + min–max 범위</b>입니다. 같은 합금도 공정·열처리·빌드 방향에 따라 크게 달라집니다. 상세 패널의 <b>Process 탭</b>에서 condition 옆에 한 줄 효과 설명을 함께 표시합니다 (H900 = "최대 σy", HIP = "기공 제거·피로 ↑", T6 = "Al peak hardness" 등).</li>
-            <li><F>est.</F> 라벨은 confidence 가 <F>handbook</F>(표준 데이터시트), <F>class</F>(클래스 대표 추정), <F>derived</F>(다른 물성에서 유도) 인 경우. 설계 확정 전 출처를 직접 확인하세요. 출처 탭에 <b>"Fatigue fallback"</b> · <b>"KIC fallback"</b> 같은 라벨로 출처 종류를 명시했습니다.</li>
-            <li><b>AM(적층제조)은 이방성</b>이 있습니다(XY vs Z). 방향·후처리(HIP/열처리)에 따른 차이를 반드시 고려하세요. 자세한 내용은 <Link href="/guide/ch10" className="text-accent hover:underline">AM 특화 챕터</Link>.</li>
-            <li>최종 판단은 항상 <b>출처(데이터시트·규격)</b>로 검증하고, 안전계수·인증 요구를 적용하세요. 이 앱은 <b>후보를 좁히는 도구</b>이지 설계 승인 근거가 아닙니다.</li>
-          </ul>
+          <p className={P}>LPBF 장비에는 레이저 출력, 주사 속도, 층 두께처럼 사람이 입력하는 조건이 수십 가지 있다. 이 조건 전체에 분말, 보호 가스, 빌드 플레이트 온도 같은 장비·재료 조건까지 묶은 한 벌을 <b>파라미터 세트</b>라 부른다. <b>파라미터 개발</b>은 새 합금이나 새 장비에서 빈틈과 균열 없이 목표 밀도로 녹아붙는 조건을 찾아, 다시 같은 결과가 나오도록 문서로 고정하는 일이다.</p>
+          <p className={P}>이 장은 두 부류의 독자를 함께 생각해 쓴다. 재료를 처음 배우는 사람은 <b>13.2~13.5 의 원리</b>와 그림으로 "왜 그런지"를 먼저 잡으면 된다. 직접 개발하거나 공급사를 평가해야 하는 사람은 <b>13.6 의 12단계</b>를 순서대로 따라 하면 된다. 단계마다 할 일, 합격 기준, 흔한 실수를 적어 두었다. 분말·밀도·인장 시험을 어떻게 재는지는 Ch.15~17, 열처리(HIP 포함)는 Ch.14 에서 다루므로 여기서는 번호로 가리킨다.</p>
+          <Note tone="tip" title="이 장을 끝냈을 때 손에 있어야 하는 것">
+            <p>목표 밀도에 이르고 균열이 없는 시편이 빌드마다 반복해서 나오는 <b>고정된 파라미터 세트</b>. 그 세트에는 (1) 파라미터 파일과 소프트웨어 버전, (2) 사용한 분말 규격, (3) 공정창 지도(어느 범위까지 합격인지), (4) 위치·빌드·분말 lot 를 바꿔 본 반복성 자료, (5) 무엇이 바뀌면 다시 검증하는지 정한 변경 규칙이 함께 붙어 있어야 한다.</p>
+          </Note>
+          <p className={P}>범위: 레이저 분말 베드 용융(LPBF) 한 공정만 다룬다. 전자빔 용융(EBM), 직접 에너지 용착(DED), 바인더 젯팅 등 다른 AM 공정은 이 장의 범위 밖이다.</p>
 
-          {/* R64 — Confidence 4 라벨 풀이 표 */}
-          <H3>Confidence 라벨 — 4가지</H3>
-          <div className="overflow-x-auto mt-1">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[16%]">라벨</th><th className="p-2 font-semibold">의미</th><th className="p-2 font-semibold w-[35%]">설계 적합성</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-mono text-foreground/70">n=N (measured)</td><td className="p-2">실측(측정)으로 얻은 값. N 은 표본 수 — n=1 이면 사실상 단일 대표값이고, n 이 커야 평균 ± 범위로 읽을 수 있습니다.</td><td className="p-2 text-emerald-700">✓ 시제품·예비 설계의 출발점. <span className="text-foreground/70">단, "실측" 은 측정 방법일 뿐 — 시험 조건·추적성·통계 기준(A/B-basis)이 확인된 뒤에야 인증 설계 허용값이 됩니다. 이 앱의 값 하나로 인증을 대신할 수 없습니다.</span></td></tr>
-                <tr><td className="p-2 font-mono text-sky-600">handbook</td><td className="p-2">ASM Handbook · MMPDS · vendor datasheet 의 표준 typical 값.</td><td className="p-2 text-emerald-700">✓ 예비 설계·후보 좁히기에 적합</td></tr>
-                <tr><td className="p-2 font-mono text-amber-600">class</td><td className="p-2">같은 family/subcategory 의 평균값으로 추정 (family KIC fallback 등).</td><td className="p-2 text-amber-700">⚠ Ashby 차트·후보 선정 용. 설계값으로는 부적합 — 출처 확인 必</td></tr>
-                <tr><td className="p-2 font-mono text-rose-500">derived (≈k·σy / ≈k·UTS)</td><td className="p-2">다른 물성에서 유도. 피로강도는 계열 대표 비율 — 대부분 σ_f ≈ k·σy (Shigley, k = 0.30~0.52 계열별), σy 규칙이 없는 일부 강·Ni 계열은 σ_f ≈ 0.45(강)·0.40(Ni)·UTS. 배지에 쓰인 식(예 ≈0.38·σy)이 곧 그 값의 계산식입니다. 세라믹·복합재에는 이 유도를 적용하지 않습니다(피로 기구가 다름 — 값 없음으로 둠).</td><td className="p-2 text-rose-700">⚠ 정성적 비교만. 정량 설계는 측정값으로 대체 必</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* R64 — 데이터 출처 (Provenance) */}
-          <H3>데이터 출처 (Provenance)</H3>
-          <p className="text-sm leading-relaxed">이 앱의 {BM.byCategory.Metal.toLocaleString()} 금속 + {BM.byCategory.Polymer} 폴리머 + {BM.byCategory.Ceramic} 세라믹 + {BM.byCategory.Composite} 복합재 (총 {BM.totalAlloys.toLocaleString()}) 데이터는 다음 출처에서 수집·종합되었습니다.</p>
-          <div className="overflow-x-auto mt-2">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[28%]">출처</th><th className="p-2 font-semibold w-[20%]">유형</th><th className="p-2 font-semibold">담당 범위</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-medium">ASM Handbook Vol. 1·2·4</td><td className="p-2">학술 표준</td><td className="p-2">강·합금강·Tool Steel·SS·Ni·Co·Cu·Ti·Al·Mg 의 typical 물성 + 열처리</td></tr>
-                <tr><td className="p-2 font-medium">MMPDS-2018 (구 MIL-HDBK-5J)</td><td className="p-2">항공 표준</td><td className="p-2">aerospace alloy 의 design allowable (A/B basis) · 온도별 σy/UTS</td></tr>
-                <tr><td className="p-2 font-medium">Aluminum Association Handbook</td><td className="p-2">산업 표준</td><td className="p-2">AA designation 2xxx·5xxx·6xxx·7xxx 의 temper 별 mechanical / thermal</td></tr>
-                <tr><td className="p-2 font-medium">Special Metals (SMC-018·029·045·046·093)</td><td className="p-2">vendor</td><td className="p-2">Inconel 600·617·625·690·718·X-750·Incoloy 800H·Monel 400 등 datasheet</td></tr>
-                <tr><td className="p-2 font-medium">Haynes International (H-3000·3008·3068)</td><td className="p-2">vendor</td><td className="p-2">Haynes 230·X·282·25 (L605) 등 고온합금</td></tr>
-                <tr><td className="p-2 font-medium">Carpenter Technology Custom</td><td className="p-2">vendor</td><td className="p-2">17-4 PH·15-5 PH·Custom 465·A286·Maraging 등 PH 합금</td></tr>
-                <tr><td className="p-2 font-medium">EOS · Renishaw · SLM Solutions · GE Additive</td><td className="p-2">vendor (AM)</td><td className="p-2">LPBF·EBM 합금의 build orientation·후처리별 측정값</td></tr>
-                <tr><td className="p-2 font-medium">Shigley's Mechanical Engineering Design</td><td className="p-2">교과서</td><td className="p-2">Fatigue endurance limit σ_f ≈ k · σy 근사 (derived 출처; 일부 강·Ni 계열은 k·UTS — 배지의 식 참조)</td></tr>
-                <tr><td className="p-2 font-medium">ASME B&PV Section II·D · ASTM A335</td><td className="p-2">규격</td><td className="p-2">압력용기·발전소 강재 (Grade 91/P91) 의 elevated-temp design</td></tr>
-                <tr><td className="p-2 font-medium">ECCC datasheets</td><td className="p-2">creep DB</td><td className="p-2">P91·9Cr 합금 등의 10⁵ h creep rupture</td></tr>
-                <tr><td className="p-2 font-medium">LME spot prices (2026 Q1) + vendor 가격 책자</td><td className="p-2">시장 데이터</td><td className="p-2">원자재 단가 (price_per_kg). 분기별 갱신.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-[11px] text-muted-foreground mt-1">각 합금의 상세 패널 <b>Sources 탭</b>에 해당 alloy 가 어느 출처에서 왔는지, verified URL 이 등록되어 있으면 직접 방문 가능.</p>
-
-          {/* R64 — 단위 변환 표 */}
-          <H3>SI ↔ Imperial 빠른 변환</H3>
-          <p className="text-sm leading-relaxed">우측 상단 <b>SI / Imperial</b> 토글로 표시 단위가 즉시 전환됩니다. 다른 자료와 교차 검증 시 참고 (임의의 값은 <Link href="/tools?calc=unit" className="text-accent hover:underline">단위 환산</Link> 도구, 게이지 길이가 다른 연신율은 <Link href="/guide/ch16#16.5.6" className="text-accent hover:underline">Ch.16 의 16.5.6</Link>):</p>
-          <div className="overflow-x-auto mt-2">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">SI</th><th className="p-2 font-semibold">변환</th><th className="p-2 font-semibold">Imperial</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px] font-mono">
-                <tr><td className="p-2">1 MPa</td><td className="p-2 text-muted-foreground">×0.14504</td><td className="p-2">≈ 0.145 ksi</td></tr>
-                <tr><td className="p-2">1 GPa</td><td className="p-2 text-muted-foreground">×145.04</td><td className="p-2">≈ 145 ksi · 0.145 Msi</td></tr>
-                <tr><td className="p-2">σy 250 MPa</td><td className="p-2 text-muted-foreground">×0.145</td><td className="p-2">≈ 36.3 ksi</td></tr>
-                <tr><td className="p-2">E 200 GPa</td><td className="p-2 text-muted-foreground">×0.145</td><td className="p-2">≈ 29 Msi</td></tr>
-                <tr><td className="p-2">1 °C</td><td className="p-2 text-muted-foreground">×1.8 + 32</td><td className="p-2">°F</td></tr>
-                <tr><td className="p-2">600 °C</td><td className="p-2 text-muted-foreground">×1.8 + 32</td><td className="p-2">≈ 1112 °F</td></tr>
-                <tr><td className="p-2">1 g/cm³</td><td className="p-2 text-muted-foreground">×0.03613</td><td className="p-2">≈ 0.0361 lb/in³</td></tr>
-                <tr><td className="p-2">ρ 7.85 g/cm³ (강)</td><td className="p-2 text-muted-foreground">×0.0361</td><td className="p-2">≈ 0.283 lb/in³</td></tr>
-                <tr><td className="p-2">1 W/m·K</td><td className="p-2 text-muted-foreground">×0.578</td><td className="p-2">≈ 0.578 BTU/(h·ft·°F)</td></tr>
-                <tr><td className="p-2">1 J/kg·K</td><td className="p-2 text-muted-foreground">×0.000239</td><td className="p-2">≈ 0.239×10⁻³ BTU/(lb·°F)</td></tr>
-                <tr><td className="p-2">1 MPa·√m (KIC)</td><td className="p-2 text-muted-foreground">×0.91</td><td className="p-2">≈ 0.91 ksi·√in</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* R64 — FAQ */}
-          <H3>자주 묻는 질문 (FAQ)</H3>
-          <div className="space-y-3 mt-2">
-            {[
-              { q: '같은 합금이 여러 row 로 나오는 이유?', a: '열처리 condition (Annealed / Solution / Aged / Q+T / H900 등) 별로 별도 row 입니다. 같은 alloy 라도 condition 마다 σy 가 2배 이상 차이날 수 있어 분리해 표시합니다.' },
-              { q: 'class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?', a: '아니오. class 는 family 평균에서 유도한 추정값입니다. 후보 좁히기·Ashby 차트 용도로 쓰고, 정량 설계는 출처 데이터시트의 측정값을 직접 사용하세요.' },
-              { q: 'AM 합금 데이터는 어느 빌드 방향 기준?', a: '제조사 데이터시트 기준이며 XY(층 면 안에서 당김)와 Z(층을 가로질러 당김)가 섞여 있습니다. 어느 방향이 약한지는 합금과 열처리 상태마다 다르므로 일률적인 비율로 깎지 말고 같은 상태의 두 방향 값을 확인하세요. 자세한 내용은 Ch.10 의 10.1 과 Ch.16 의 16.4 참고.' },
-              { q: 'Fatigue strength 가 derived 인 합금은 신뢰할만한가?', a: '계열 대표 비율로 채워진 값입니다 — 배지에 식이 적혀 있습니다 (예 ≈0.38·σy = Shigley 근사, 계열별 k 0.30–0.52 / 일부 강·Ni 는 ≈0.45·UTS). 정성적 비교에는 OK 이나 실 설계는 S-N 곡선이나 endurance limit 측정값으로 대체하세요.' },
-              { q: 'Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?', a: '오버레이가 너무 많으면 시각 비교가 어렵습니다. 20개 이하로 좁히거나, 표·CSV 로 비교하세요.' },
-              { q: 'KIC 값이 없는 합금이 많은 이유?', a: `실측 데이터가 최초 39 alloys 뿐이었습니다. family fallback (ASM Vol. 1·2 + MMPDS) 과 이후 검증 보강으로 현재 금속 ${BM.kicCoverage.covered}/${BM.kicCoverage.total} (${BM.kicCoverage.pct}%) 커버. fallback 표시는 confidence "class".` },
-              { q: '단위·언어를 어디서 바꾸나요?', a: '우측 상단 헤더의 <b>한 / EN</b> 토글 (언어), <b>SI / Imperial</b> 토글 (단위). 즉시 전환되며 localStorage 에 저장.' },
-              { q: '필터를 적용했는데 결과가 0개 입니다.', a: '좌측 사이드바 상단의 <b>Reset</b> 또는 헤더의 <b>필터 초기화</b>. preset 으로 진입한 경우 banner 의 ↻ Reset 버튼.' },
-              { q: '결과를 다시 보고 싶을 때 (북마크)?', a: 'URL 이 자동으로 필터·preset·index 를 인코딩합니다. 브라우저 즐겨찾기에 추가하거나 link 공유하면 같은 상태로 재현됩니다.' },
-              { q: '내가 자주 쓰는 합금 set 을 저장?', a: '우측 상단 <b>Collections</b>. 이름을 부여하면 현재 선택 + 필터 snapshot 이 localStorage 에 저장됩니다. 6개 이상이면 검색·정렬 cycle 도 자동 노출.' },
-            ].map((f, i) => (
-              <details key={i} className="rounded border border-border bg-card p-2.5">
-                <summary className="cursor-pointer text-sm font-semibold text-foreground/85">{f.q}</summary>
-                <p className="text-[12.5px] text-foreground/80 mt-1 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-          <p className="text-[11px] text-muted-foreground mt-3">막힘이 있으면 우측 상단의 <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 버튼 (또는 <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 키) 으로 온보딩 투어 다시 보기.</p>
-
-          {/* R65 C — datasheet literacy. typical / minimum / A-basis / B-basis 의 의미. */}
-          <H3>Datasheet 읽기 — 같은 합금이 다르게 보이는 이유</H3>
-          <p className="text-sm leading-relaxed">같은 Ti-6Al-4V 라도 datasheet 마다 σy 가 800·830·850 MPa 로 다르게 표시되는 이유 — <b>어떤 통계 base 를 사용했나</b>가 핵심.</p>
-          <div className="overflow-x-auto mt-1">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[16%]">통계 base</th><th className="p-2 font-semibold w-[14%]">신뢰 수준</th><th className="p-2 font-semibold">의미·사용</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-mono text-foreground/70">typical</td><td className="p-2">통계 보장 없음</td><td className="p-2">데이터시트가 "대표값" 으로 제시한 수 — 보통 시험 평균이지만 중앙값·대표 lot 값일 수도 있고, 분포·표본 수가 딸려 오지 않습니다. 그래서 "몇 % 의 시편이 이 값 이상" 이라고 말할 수 없습니다 (평균 ≠ 중앙값인 비대칭 분포도 흔함). vendor 마케팅·교과서·이 앱 default.</td></tr>
-                <tr><td className="p-2 font-mono text-sky-600">minimum (spec min)</td><td className="p-2">규격 하한 (통계 아님)</td><td className="p-2">규격(ASTM/AMS 등)이 정한 <b>합격 하한</b> — 이 값 미만 lot 은 출하되지 않는다는 뜻이지, 모집단의 99% 가 이 값 이상이라는 통계가 아닙니다. 일반 양산의 설계 기준.</td></tr>
-                <tr><td className="p-2 font-mono text-amber-600">S-basis</td><td className="p-2">규격 하한 (MMPDS 표기)</td><td className="p-2">MMPDS 에서 "규격 최소값을 그대로 실은 값" 을 부르는 이름 — 통계 처리 없이 spec min 을 옮긴 것이라 <b>A-basis 와 다릅니다</b>. 통계 허용값이 없는 합금·형태에 쓰입니다.</td></tr>
-                <tr><td className="p-2 font-mono text-amber-600">A-basis</td><td className="p-2">99% / 95% 신뢰 (T99)</td><td className="p-2">MMPDS / MIL-HDBK-5 통계 절차: 모집단의 99% 가 이 값 이상임을 95% 신뢰로 보장하는 하한 (lower tolerance bound, 정해진 표본 수·lot 요건 충족 시 산출). <b>항공 단일 하중경로 부품의 design allowable</b>. typical 대비 대략 80–90%.</td></tr>
-                <tr><td className="p-2 font-mono text-amber-600">B-basis</td><td className="p-2">90% / 95% 신뢰 (T90)</td><td className="p-2">같은 통계 절차로 90% 가 이 값 이상 — 95% 신뢰. <b>항공 redundant(다중 하중경로) 부품</b>. typical 의 대략 85–95%.</td></tr>
-                <tr><td className="p-2 font-mono text-rose-500">lot certificate</td><td className="p-2">그 lot 의 실측</td><td className="p-2">납품 lot 의 mill/test certificate 값 — 통계가 아니라 그 lot 에 대한 계약상 보증. 가장 구체적이지만 다른 lot 으로 일반화할 수 없음.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <Note tone="tip" title="실무 의사결정">
-            <p><b>학생·시제품:</b> typical 사용 (이 앱 default).<br/>
-              <b>양산:</b> spec minimum 또는 vendor lot certificate 사용.<br/>
-              <b>항공·인증:</b> MMPDS A-basis 또는 B-basis (통계 허용값) 의무 — S-basis(규격 하한 전재)는 통계 허용값이 아니므로 구분해서 씁니다.<br/>
-              <b>중요</b>: 이 앱의 confidence 라벨 (measured / handbook / class / derived) 도 함께 확인. class·derived 라벨 = typical 도 아닌 추정값. measured 도 "표본 n 개의 측정" 이지 인증 허용값이 아닙니다.</p>
+          <H3>13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가</H3>
+          <p className={P}>파라미터 세트는 숫자 몇 개가 아니라 <b>장비 조건 전체</b>다. 장비사 데이터시트를 보면 이 점이 분명하다. EOS 의 AlSi10Mg 60 µm 공정 데이터시트는 "EOS M290 · 재료 세트 AlSi10Mg_060_CoreM291_100 · 소프트웨어 EOSPRINT 2.6 이상, EOSYSTEM 04.19 이상 · 리코터 블레이드 HSS(고속도강) · 빌드 플레이트 온도 100 °C · EOS Grid 노즐 · 불활성 가스 Argon · 분말 체(sieve) 90 µm · 층 두께 60 µm" 를 한 묶음으로 적고, 그 묶음에서 나온 값으로 "평균 결함 0.2 %, 밀도 2.66 g/cm³ 이상, 생산성 10.5 mm³/s, 최소 벽 두께 0.3 mm" 를 보증한다(EOS 데이터시트). 이 중 하나라도 달라지면 같은 숫자를 기대할 수 없다.</p>
+          <p className={P}>같은 장비·같은 합금이라도 세트가 다르면 결과가 달라진다. 같은 EOS M290 에서 AlSi10Mg 를 30 µm 세트(플레이트 35 °C)와 60 µm 세트(플레이트 100 °C)로 찍은 As-built 인장 값이 데이터시트에서 서로 다르다.</p>
+          {table(['세트', '인장강도 UTS', '항복강도 Rp0.2', '연신율 A', '출처'], [
+            ['30 µm · 플레이트 35 °C', '수평 461 MPa · 수직 466 MPa', '수평 270 · 수직 233 MPa', '수평 10.2 % · 수직 6.3 %', 'EOS AlSi10Mg 30 µm 공정 데이터시트(As manufactured, 2026-12 열람 판)'],
+            ['60 µm · 플레이트 100 °C', '수평·수직 모두 440 MPa', '수평 250 · 수직 240 MPa', '수평 7.5 % · 수직 4.5 %', 'EOS AlSi10Mg 60 µm 공정 데이터시트(As manufactured, 2026-12 열람 판)'],
+          ], ['w-[18%]', 'w-[22%]', 'w-[22%]', 'w-[16%]', ''])}
+          <p className="text-[11px] text-muted-foreground mt-1">인장강도는 440 과 460 MPa 대로 가깝지만 연신율은 두 세트 모두 방향 차이가 크고 세트 사이 차이도 크다(수직 4.5 와 6.3 %, 수평 7.5 와 10.2 %). 층 두께와 플레이트 온도가 함께 바뀌었으므로 어느 쪽이 얼마나 기여했는지는 이 표로는 나눌 수 없다 — 세트 전체가 하나의 조건이라는 뜻이다.</p>
+          <p className={P}>다른 장비의 최적값을 그대로 가져가도 맞지 않는다. LLNL 의 Kamath 등(2014)은 Concept Laser M2 에서 316L 파라미터를 찾으며, 앞선 연구의 최적값(105 W, 380 mm/s, 해치 125 µm)이 빔 지름 200 µm 급 장비에서 나온 것이라, 자기 장비의 빔(φ(99%) 81 µm)이 훨씬 작아 그 값을 그대로 쓸 수 없었다고 적었다. 그래서 단일 트랙·시뮬레이션·시험 시편으로 처음부터 범위를 좁혔다.</p>
+          <Note tone="info" title="'개발'과 '도입'의 차이">
+            <p><b>도입</b>은 장비사·분말사가 이미 검증한 세트를 받아 쓰는 것이다. 이때도 13.6 의 3·6·11·12 단계(장비 상태, 판정, 반복성, 고정)는 자기 장비에서 다시 해야 한다. <b>개발</b>은 신합금, 다른 공급처 분말, 다른 장비, 다른 층 두께처럼 검증된 세트가 없을 때 1~12 단계를 모두 밟는 것이다.</p>
           </Note>
 
-          <H3>참고문헌</H3>
-          <ul className="list-disc pl-6 mt-1 space-y-1 leading-relaxed text-sm">
-            <li>M. F. Ashby, <i>Materials Selection in Mechanical Design</i>, Butterworth-Heinemann — 재료 선택 방법·성능지수의 표준 교과서.</li>
-            <li>Ansys Granta EduPack, <i>Materials Selection</i> &amp; <i>Performance Indices</i> 교육 자료 — 성능지수 목록과 차트 활용.</li>
-            <li>일반 재료역학(응력 <F>σ=F/A</F>, 보 처짐, 안전계수) — 표준 기계공학 교과서 (Hibbeler·Beer 등).</li>
-            <li>MMPDS-2018 (구 MIL-HDBK-5J), Battelle Memorial Institute — A-basis / B-basis 통계 방법론의 표준.</li>
-            <li>ASM Handbook Vol. 19, <i>Fatigue and Fracture</i> — 피로·파괴 시험·해석 표준.</li>
-            <li>ISO 6892 / ASTM E8 — 인장 시험 표준 방법.</li>
-            <li>Shigley's <i>Mechanical Engineering Design</i>, 10th ed. McGraw-Hill — Basquin · Goodman · SF 등 표준.</li>
-            <li>Roark's <i>Formulas for Stress and Strain</i>, 9th ed. — 보·기둥·압력용기 등 표준 공식 모음.</li>
-            <li>R. C. Reed, <i>The Superalloys: Fundamentals and Applications</i> — Ni·Co superalloy 의 표준 reference.</li>
-            <li>I. Gibson, D. Rosen, B. Stucker, <i>Additive Manufacturing Technologies</i>, Springer — AM 공정 표준 교과서.</li>
+          <H3>13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드</H3>
+          <p className={P}>레이저를 돋보기로 햇빛을 모아 종이를 태우는 것에 견주어 보자. 초점이 작을수록 열이 한 점에 몰려 종이가 빨리 탄다. LPBF 의 레이저는 지름이 수십~수백 µm 인 점으로 분말층을 훑고, 닿은 자리의 금속은 순간적으로 녹아 <b>용융풀(melt pool)</b>이 된다. 레이저가 지나가면 풀은 아래 고체로 열을 빼앗기며 곧 굳는다. 풀의 크기는 폭 <F>W</F>, 깊이 <F>D</F>, 길이로 말하고, 풀이 아래 층까지 파고들어야 새 층이 이전 층과 붙는다.</p>
+          <p className={P}>실제 크기를 보자. Kamath 등은 316L 분말 위에 층 두께 30 µm 로 단일 트랙 14개를 그렸다(Concept Laser M2, 출력 0.15~0.4 kW, 속도 500~1800 mm/s). 트랙 폭은 79~123 µm, 기판 아래 깊이는 30~195 µm 로, 출력을 올리거나 속도를 낮출수록 넓고 깊어졌다. 300 W·800 mm/s 트랙은 폭 118 µm, 깊이 175 µm 로 층 두께의 약 6배까지 파고들었다.</p>
+          <p className={P}>녹은 금속에 에너지가 쌓이는 방식은 크게 둘이다.</p>
+          <ul className={UL}>
+            <li><b>전도 모드(conduction mode)</b> — 레이저 열이 표면에서 고체 안으로 <b>열전도로만</b> 퍼진다. 풀 단면은 넓고 얕은 반원에 가깝다(그림의 ①). 공정이 안정적이고 결과가 예측하기 쉽다.</li>
+            <li><b>키홀 모드(keyhole mode)</b> — 출력 밀도가 높고 속도가 느리면 금속 표면이 끓어 증기가 나오고, 증기가 밀어내는 힘(반동압력)이 용융 금속에 깊고 좁은 구멍을 판다. 구멍 안에서 빛이 여러 번 반사되어 흡수가 크게 늘고 풀이 더 깊어진다(그림의 ②). 구멍이 흔들리다 바닥이 닫히면 증기가 갇혀 둥근 기공이 남는다(King 등, 2014; Cunningham 등, 2019).</li>
           </ul>
+          <GuideFigure id="pd-pool-geometry" caption="그림 · 용융풀의 두 모드와 해치·층 겹침 판정(개략). ①② 전도 모드와 키홀 모드의 단면, ③④ 해치 간격이 알맞을 때와 넓을 때. 폭·깊이·층 두께를 W=1, D=0.8, t=0.5 로 정규화했다." />
+          <Note tone="why" title="키홀 모드는 곧 불량인가?">
+            <p>아니다. 키홀 모드로 넘어가는 것과 키홀 기공이 생기는 것은 다른 사건이다. LLNL 의 Forien 등(2020)은 316L 단일 트랙을 열화상·X선으로 조사해, 깊이 증가 기울기가 바뀌는 <b>전도→키홀 전이</b>가 기공이 늘기 시작하는 <b>불안정 시작</b>보다 낮은 에너지에서 일어남을 보였다. 그들은 LPBF 가공의 대부분이 키홀 전이를 지났지만 아직 불안정해지기 전 영역에서 이루어진다고 정리했다. 그래서 목표는 "키홀을 피한다"가 아니라 <b>불안정하기 전의 깊은 풀을 안정적으로 쓰는 것</b>이다. Kamath 등도 깊이가 층 두께의 2~3배가 되는 조건을 고밀도 후보로 삼았다.</p>
+          </Note>
+          <p className={P}><b>분말층 위에서 벌어지는 일</b>도 있다. 증기와 주변 가스의 흐름이 트랙 옆의 분말을 끌어당겨 치워 버리는 분말 소실(denudation) 영역이 생기고(Matthews 등, 2016), 풀에서 튄 금속 방울은 스패터(spatter)가 되어 다른 자리에 떨어진다(Khairallah 등, 2016 의 시뮬레이션). 이 방울이 다음 층에서 녹지 않고 남으면 결함이 된다. 챔버에는 Argon 이나 질소를 가스 흐름으로 흘려 스패터와 매연을 걷어 내므로, 부품이 가스 흐름의 상류에 놓였는지 하류에 놓였는지에 따라 결과가 달라질 수 있다. Anwar 와 Pham(2017)은 AlSi10Mg 에서 스캔 방향·부품 위치·가스 속도가 인장강도에 영향을 준다고 보고했다.</p>
 
-          {/* R66 B — 외부 학습 자료 종합 카드 */}
-          <H3>📚 외부 학습 자료 — 무료 / 인터랙티브</H3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-            <div className="rounded border border-border bg-card p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-accent mb-1.5">강의·교과서 (무료)</p>
-              <ul className="list-disc pl-5 space-y-1 text-[13px]">
-                <li><ExtLink href="https://ocw.mit.edu/search/?d=Materials%20Science%20and%20Engineering&s=department_course_numbers.sort_coursenum">MIT OCW 3.094</ExtLink> — 재료의 인간 경험·역사</li>
-                <li><ExtLink href="https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/">MIT OCW 3.11</ExtLink> — Mechanics of Materials</li>
-                <li><ExtLink href="https://ocw.mit.edu/search/?d=Mechanical%20Engineering&t=Solid%20Mechanics">MIT OCW 2.001</ExtLink> — Mechanics & Materials I</li>
-                <li><ExtLink href="https://www.doitpoms.ac.uk/">DoITPoMS (Cambridge)</ExtLink> — 재료과학 인터랙티브 학습</li>
-                <li><ExtLink href="https://nptel.ac.in/courses/112106227">NPTEL: Materials Selection</ExtLink> — India 무료 공학 강의</li>
-              </ul>
-            </div>
-            <div className="rounded border border-border bg-card p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-accent mb-1.5">데이터·계산 도구</p>
-              <ul className="list-disc pl-5 space-y-1 text-[13px]">
-                <li><ExtLink href="https://www.engineeringtoolbox.com/">Engineering Toolbox</ExtLink> — 빠른 공식·표·계산기</li>
-                <li><ExtLink href="https://en.wikipedia.org/wiki/Fatigue_(material)">Wikipedia: Fatigue (material)</ExtLink> — S-N curve · Goodman · Miner's rule 개요</li>
-                <li><ExtLink href="https://www.matweb.com/">MatWeb</ExtLink> — 재료 데이터시트 검색 (한계 free)</li>
-                <li><ExtLink href="https://materialsproject.org/">Materials Project</ExtLink> — 첫째원리 계산 결과 무료 DB (학술)</li>
-                <li><ExtLink href="https://www.nist.gov/srd">NIST SRD</ExtLink> — Standard Reference Data</li>
-                <li><ExtLink href="https://www.eccc-creep.com/">ECCC</ExtLink> — Creep rupture datasheet 무료</li>
-              </ul>
-            </div>
-            <div className="rounded border border-border bg-card p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-accent mb-1.5">규격·표준 (open access)</p>
-              <ul className="list-disc pl-5 space-y-1 text-[13px]">
-                <li><ExtLink href="https://www.astm.org/">ASTM International</ExtLink> — 시험 표준 (E8 · E23 · E466 · E399)</li>
-                <li><ExtLink href="https://www.iso.org/standards.html">ISO</ExtLink> — 6892 (인장) · 14801 (임플란트 피로)</li>
-                <li><ExtLink href="https://www.asme.org/codes-standards">ASME B&PV Code</ExtLink> — 압력용기·발전소</li>
-                <li><ExtLink href="https://www.aluminum.org/standards">Aluminum Association</ExtLink> — Al designation</li>
-                {/* AUD N06 (2026-09-22) — 예전 링크 iss.it 는 이탈리아 보건기관(Istituto Superiore di Sanità)이었다. 의도한 자료는
-                    철강협회(IISI, 2008년부터 worldsteel)와 ISO 철강 기술위원회 TC 17 — 기관명과 링크 대상을 일치시킨다. */}
-                <li><ExtLink href="https://worldsteel.org/">worldsteel (World Steel Association, 구 IISI)</ExtLink> — 철강 통계·규격 안내</li>
-                <li><ExtLink href="https://www.iso.org/committee/46232.html">ISO/TC 17 Steel</ExtLink> — ISO 철강 기술위원회 (ISO 6892 · 683 계열)</li>
-              </ul>
-            </div>
-            <div className="rounded border border-border bg-card p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-accent mb-1.5">Vendor datasheet</p>
-              <ul className="list-disc pl-5 space-y-1 text-[13px]">
-                <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals (Inconel/Incoloy)</ExtLink></li>
-                <li><ExtLink href="https://haynesintl.com/alloys/">Haynes International (Haynes/Hastelloy)</ExtLink></li>
-                <li><ExtLink href="https://www.carpentertechnology.com/">Carpenter Technology (PH/maraging)</ExtLink></li>
-                <li><ExtLink href="https://www.eos.info/metal-solutions/metal-materials">EOS (LPBF 분말 spec)</ExtLink></li>
-                <li><ExtLink href="https://www.renishaw.com/en/metal-3d-printing-materials--32084">Renishaw (AM 분말)</ExtLink></li>
-                <li><ExtLink href="https://www.alcoa.com/global/en/products/aerospace/aerospace-resources">Alcoa Aerospace (Al alloys)</ExtLink></li>
-              </ul>
-            </div>
+          <H3>13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나</H3>
+          <p className={P}>결함을 이름으로 외우기보다 "에너지가 부족한가, 과한가, 속도 불안정인가, 재료 문제인가"로 가르면 고칠 방향이 보인다. 아래 표는 조건표를 읽을 때 길잡이로 쓴다.</p>
+          {table(['결함', '단면에서 보이는 모습', '왜 생기나', '고치는 방향'], [
+            ['융합 불량(lack of fusion)', '모서리가 날카로운 불규칙 공극, 안에 녹지 않은 분말이 남기도 한다. 피로에 가장 해롭다.', '이웃 트랙이나 아래 층과 풀이 겹치지 못해 분말층 바닥까지 못 녹음 — 에너지 부족, 해치 간격 과다, 층 두께 과다, 분말이 고르게 안 펴짐. 판정식은 13.5.', '출력 ↑ · 속도 ↓ · 해치 간격 ↓ · 층 두께 ↓. 분말이 불균일하게 펴졌는지(리코터) 먼저 의심.'],
+            ['키홀 기공', '둥글고 풀 바닥에 모여 있다. 크기가 큰 편이다.', '과도한 입열로 증기 구멍이 불안정해져 닫히며 가스를 가둠. 트랙 끝과 방향 전환점처럼 레이저 속도가 바뀌는 자리에서 잘 생긴다(A. A. Martin 등, 2019).', '출력 ↓ 또는 속도 ↑. 방향 전환 구간의 속도·출력 램프를 점검.'],
+            ['볼링(balling)', '트랙이 끊겨 구슬이 줄지어 선 모양. 심하면 표면이 거칠어지고 기공이 생긴다(Wang 등, 2021).', '풀이 길고 가늘어지면 표면장력 때문에 둥글게 뭉침. 풀 길이 l 이 폭 w 의 약 π 배를 넘으면 불안정하다(Yadroitsev 등, 2010). Wang 등(2021)은 π·w/l 이 1 이하일 때 볼링으로 정리했다.', '속도 ↓. 출력만 올리면 오히려 풀이 길어질 수 있다.'],
+            ['가스 기공', '작고 매우 둥근 기공. 분말 입자 안의 기공이 그대로 남은 경우도 있다.', '분말 내부에 갇힌 가스, 알루미늄 합금의 수소 같은 녹아 있던 가스가 응고 때 방울로 남음.', '분말 건조·보관, 분말 lot 의 입자 내부 기공 확인(16.7). 파라미터만으로 고치기 어렵다.'],
+            ['스패터·산화물', '불규칙 공극 안의 산화막, 표면의 튄 자국, 시편 위쪽에 모인 개재물.', '산소가 높거나 가스 흐름이 약해 튄 방울과 산화물이 위층에 떨어짐. Read 등(2015)은 AlSi10Mg 의 불규칙 공극 안에서 산소가 높게 검출된 것을 산화막 때문으로 해석했다.', '챔버 O2 낮춤·센서 위치 확인, 필터·가스 유량 점검, 위치별 비교.'],
+            ['응고 균열', '결정립계를 따라 가는 직선 균열, 층을 가로지르는 주상정과 함께 보인다.', '응고 마지막에 남는 얇은 액막이 수축을 못 견딤. 응고 구간이 넓은 합금(고강도 알루미늄 등)에서 흔하다. Martin 등(2017)은 7075 분말에 핵생성 입자를 입혀 주상정을 등축정으로 바꾸어 균열을 없앴다.', '조성·분말 변성, 플레이트 예열, 스캔 전략. 에너지 조절 하나로는 안 되는 경우가 많다.'],
+            ['액화·strain-age 균열', '열영향을 받은 이전 층 입계의 균열(액화), 열처리 중 γ′ 석출 합금의 균열(strain-age cracking).', '재가열로 입계 저융점상이 녹거나(액화), 석출 수축과 잔류응력이 겹침(strain-age cracking). strain-age 균열은 열처리 단계에서 나타난다.', '스캔 전략과 DOE 의 응답에 균열 밀도를 포함(Carter 등의 방식). 열처리 쪽은 Ch.14.'],
+          ], ['w-[15%]', 'w-[22%]', 'w-[35%]', ''])}
+          <GlossaryFigure id="am-melt-pool" />
+          <p className={P}><b>잔류응력과 변형</b>은 결함이 아니라 공정의 성질이지만 파라미터 개발에서 같이 다뤄야 한다. 레이저가 지나간 자리는 순간 가열되어 팽창하려 하지만 주변의 차가운 고체가 이를 눌러 소성변형시키고, 식을 때 수축하면서 인장 잔류응력이 남는다. 젖은 종이 한쪽만 말리면 말린 쪽으로 휘는 것처럼, 층마다 이 일이 쌓이면 부품이 플레이트에서 들려 올라가거나 지지대를 끊으며 휜다. 휘어 오른 윗면이 리코터에 부딪히면 빌드가 중단된다. Mercelis 와 Kruth(2006)는 SLM 부품의 잔류응력이 매우 크고, 재료 물성·부품과 기판의 높이·스캔 전략·가열 조건이 주된 영향 인자라고 정리했다. 개발 단계의 대응은 스캔 전략(13.4), 플레이트 예열, 지지대 고정이고, 응력을 푸는 열처리(Stress relief)는 Ch.14 가 다룬다.</p>
+
+          <H3>13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나</H3>
+          <p className={P}>아래 표는 파라미터를 한 줄씩 정리한 것이다. "예시"의 숫자는 모두 인용한 논문·데이터시트의 값이며, 다른 장비에 그대로 쓸 값이 아니다.</p>
+          {table(['파라미터', '기호·단위', '물리적으로 하는 일', '예시(출처)'], [
+            ['레이저 출력', 'P [W]', '단위 시간에 넣는 열. 풀의 폭·깊이를 키우고, 과하면 키홀 쪽으로 간다.', 'Concept Laser M2 — 최대 400 W 기(Kamath 등: 150~400 W 탐색), 최대 200 W 기(Read 등: 100~200 W 탐색)'],
+            ['주사 속도', 'v [mm/s]', '레이저가 한 점에 머무는 시간은 1/v 에 비례. 빠르면 풀이 작고 길어져 끊기기 쉽다.', '316L, P = 400 W: v = 1900~2200 mm/s 에서 상대밀도 약 99.5 %(Kamath 등); AlSi10Mg: v = 700~2000 mm/s 탐색(Read 등)'],
+            ['해치 간격', 'h [µm 또는 mm]', '이웃 스캔선의 중심 간 거리. 풀 폭 W 보다 충분히 작아야 겹친다. 장비에 따라 트랙 폭이나 빔 지름에 대한 비율로 입력한다.', '316L: 해치 계수 0.62 × 빔 180 µm ≈ 112 µm(Yasa 학위논문 — Kamath 등이 인용); AlSi10Mg: a1 = 0.65 × 트랙 폭 150 µm ≈ 97.5 µm(Read 등)'],
+            ['층 두께', 't [µm]', '한 번에 녹일 분말층의 두께. 두꺼우면 빠르지만 풀이 더 깊이 파야 한다.', '30 µm(Kamath · Read); EOS AlSi10Mg 60 µm 세트는 생산성 10.5 mm³/s, 최소 벽 0.3 mm'],
+            ['빔 지름(스폿)', 'd [µm]', '에너지가 모이는 정도. 정의가 D4σ·1/e²·φ(99%) 등 여러 가지라 숫자 비교 때 정의를 확인한다. 장비 고유값이라 교정 대상이다.', 'M2: D4σ 54 µm(φ(99%) 81 µm 와 같은 빔); Aconity3D: 약 95 ± 5 µm(1/e², Forien 등)'],
+            ['스캔 전략', '스트라이프 · 아일랜드 · 층간 회전각', '풀이 지나가는 순서와 방향. 열이 한 곳·한 방향에 쌓이는 것을 흩는다. 잔류응력과 결정립 모양, 균열에 영향.', 'Concept Laser M2: 5 mm 아일랜드(Kamath), 층마다 아일랜드를 1 mm 이동(Read); 67° 층간 회전 사용례(316L, Materials 13, 1659). 아일랜드 크기 2~8 mm 는 AlSi10Mg 기공률에 큰 영향이 없었다(Read 등)'],
+            ['윤곽·스킨 세트', '별도 P·v·보정 거리', '부품 바깥 둘레(contour), 윗면 근처(upskin), 아랫면 근처(downskin)에 코어와 다른 조건을 준다. 표면 거칠기와 처짐을 조절.', '316L 윤곽: 200 W, 1600 mm/s, 빔 보정 55 µm(Kamath 등, 장비 기본값)'],
+            ['빌드 플레이트 예열', 'T [°C]', '플레이트와 주변이 따뜻할수록 방금 녹은 부분과 주변의 온도 차가 줄어 잔류응력이 줄어든다(Mercelis·Kruth: 가열 조건이 영향 인자). 조직에도 영향을 줄 수 있다.', 'AlSi10Mg: 30 µm 세트 35 °C, 60 µm 세트 100 °C(EOS 데이터시트)'],
+            ['보호 가스와 O2', '종류 · 유량 · [ppm]', '산화와 스패터를 막는다. 산소가 높으면 밀도·물성이 떨어진다.', '챔버 O2 1000 ppm 미만이 EOS 기본; AlSi10Mg 에서 1000 ppm 초과 시 밀도와 물성 저하(EOS·Linde 백서)'],
+            ['리코터', '블레이드 재질 · 속도 · 도포량', '층마다 분말을 고르게 편다. 불균일하면 풀과 무관하게 융합 불량이 생긴다.', 'EOS AlSi10Mg 세트: HSS 블레이드, 분말 체 90 µm. Read 등은 불규칙 공극의 일부를 분말 도포 불량으로 추정'],
+          ], ['w-[14%]', 'w-[14%]', 'w-[33%]', ''])}
+          <GuideFigure id="pd-scan-regions" caption="그림 · 스캔 전략과 영역별 조건 세트(개략). 스트라이프·층간 회전·아일랜드의 윗면, 윤곽·코어·upskin·downskin 이 나뉜 측면 단면." />
+          <Note tone="why" title="왜 영역마다 조건을 따로 두나">
+            <p><b>코어</b>(내부)는 주변이 모두 녹은 금속이거나 고체라 열이 잘 빠져 조건이 단순하고, 생산성이 중요하다. <b>윤곽</b>은 분말과 맞닿는 가장자리라 표면 품질이 결정된다. <b>upskin</b>(윗면 근처)은 위에 더 쌓일 층이 없어 마지막으로 녹는 면이고, <b>downskin</b>(아랫면 근처)은 아래가 분말뿐이라 풀이 분말 속으로 처지기 쉽다. 한 가지 조건으로 모두 처리하면 코어는 합격이어도 표면과 오버행에서 불량이 난다. 이 때문에 파라미터 세트는 "코어 하나"가 아니라 영역별 조건의 묶음이다.</p>
+          </Note>
+
+          <H3>13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계</H3>
+          <p className={P}><b>체적 에너지 밀도(VED)</b>는 분말 단위 부피에 넣는 에너지의 어림값이다. 용어 사전의 <Link href="/guide/term/energy-density" className="text-accent hover:underline">에너지 밀도</Link> 항목에 개념이 있고, 여기서는 계산과 한계를 다룬다.</p>
+          {eq('E = P / (v · h · t)    [J/mm³]', '빌드레이트  Ṽ = v · h · t    [mm³/s]    →  E = P / Ṽ')}
+          <p className={P}>기호: <F>P</F> 레이저 출력[W], <F>v</F> 주사 속도[mm/s], <F>h</F> 해치 간격[mm], <F>t</F> 층 두께[mm]. 단위가 W = J/s 이므로 (J/s)/(mm/s·mm·mm) = J/mm³ 로 맞는다. 빌드레이트는 레이저 1대가 1초에 굳히는 부피이고, 1 mm³/s = 3.6 cm³/h 이다.</p>
+          <div className="rounded-lg border border-border bg-card p-3 my-3">
+            <p className="text-sm font-semibold">계산 예 ① VED — AlSi10Mg, Read 등(2015)의 검증 빌드 시편 E</p>
+            {eq('E = 175 / (1025 × 0.0975 × 0.030) = 175 / 2.998 = 58.4 J/mm³')}
+            <p className={P}>P = 175 W, v = 1025 mm/s, h = 0.65 × 150 µm = 97.5 µm, t = 30 µm, 빌드레이트 Ṽ = 3.0 mm³/s. 측정 기공률은 0.29 % 였다. Read 등은 이 합금에서 기공이 가장 적은 에너지 밀도를 약 60 J/mm³ 로 정리했고, 위 값(58.4)이 그와 맞는다. 그렇다고 E 가 같은 다른 P·v 조합이 합격이라는 뜻은 아니다 — 13.6 의 5단계 표가 보여 준다.</p>
+          </div>
+          <p className={P}><b>VED 의 한계</b>는 세 가지다. 첫째, P 와 v 를 같은 비율로 올리면 E 는 같지만 풀 모양이 달라 결과가 다르다(Bertoli 등, 2017). 둘째, 빔 지름·흡수율·열전도·분말 입도가 식에 없다. 셋째, 적정 범위가 재료와 장비마다 다르다. 알루미늄·Al-Si 계는 60~75 J/mm³ 부근이 밀도 최대라는 보고(Olakanmi, Read 등이 인용)가 있고, Wang 등(2021)은 해석 모델로 융합 불량 한계를 인용한 문헌 실험 조건에서 Ti-6Al-4V 약 110 J/mm³, Inconel 718 약 160 J/mm³ 로 예측했다. 합금이 다르면 같은 E 가 전혀 다른 의미라는 뜻이다. 아래 표는 Read 등의 실험에서 같은 E 근처에도 결과가 흩어짐을 보여 준다(13.6 의 5단계 표).</p>
+          <GuideFigure id="pd-isolines" caption="그림 · P–v 평면의 같은 VED 선(실선)과 같은 정규화 엔탈피 선(점선). VED 는 직선, 엔탈피는 완만한 곡선이다. 316L 상수로 본문 식에 넣어 계산한 값이며 Forien 등의 표시값과는 척도가 다르다." />
+          <p className={P}><b>정규화 엔탈피(normalized enthalpy)</b>는 풀에 들어가는 에너지를 "금속을 녹는점까지 데우는 데 필요한 에너지"로 나눈 무차원 수다. Hann 등의 레이저 용접 모델을 LPBF 에 적용한 King 등(2014)의 식으로, 속도가 늘면 같은 에너지라도 풀이 덜 깊어지는 효과를 VED 보다 잘 담는다.</p>
+          {eq('ΔH / hs = A · P / ( hs · √( π · α · v · a³ ) )', 'hs = ρ · cp · Tm        α = k / (ρ · cp)')}
+          <p className={P}>기호와 단위: <F>A</F> 흡수율(무차원), <F>P</F> 출력[W], <F>ρ</F> 밀도[kg/m³], <F>cp</F> 비열[J/(kg·K)], <F>Tm</F> 녹는점[K], <F>k</F> 열전도도[W/(m·K)], <F>α</F> 열확산율[m²/s], <F>v</F> 속도[m/s], <F>a</F> 빔 반지름[m]. 분모의 √(α·v·a³) 은 m³/s, hs 는 J/m³ 이므로 hs·√(·) 는 J/s = W, 분자도 W 라서 무차원이다. 출력이 2배면 ΔH/hs 도 2배, 속도가 4배면 절반이 된다 — 같은 E 라도 P 와 v 를 같이 올릴 때 ΔH/hs 는 같지 않음을 앞 그림이 보여 준다.</p>
+          <div className="rounded-lg border border-border bg-card p-3 my-3">
+            <p className="text-sm font-semibold">계산 예 ② 정규화 엔탈피 — 316L 상수(Forien 등, 2020)</p>
+            {eq('hs = 7305 × 744.6 × 1673 = 9.1×10⁹ J/m³', 'α = 29.7 / (7305 × 744.6) = 5.46×10⁻⁶ m²/s', 'ΔH/hs = 0.34 × 375 / ( 9.1×10⁹ × 5.38×10⁻¹⁰ ) = 127.5 / 4.90 ≈ 26.0')}
+            <p className={P}>밀도 ρ = 7305 kg/m³, 비열 cp = 744.6 J/(kg·K), 녹는점 Tm = 1673 K, 열전도도 k = 29.7 W/(m·K), 흡수율 A = 0.34, 빔 반지름 a = 42.5 µm(1/e² 반지름)는 Forien 등이 이 식에 쓴 값이다. P = 375 W, v = 0.22 m/s 를 넣으면 분모의 √(π·α·v·a³) 는 5.38×10⁻¹⁰ m³/s, hs 를 곱하면 4.90 W 이고 ΔH/hs = 26.0 이다.</p>
+            <p className={P}>이 값은 Forien 등이 같은 조건에 표시한 값과 다르다. 그들이 220 mm/s 에서 보인 세 조건을 같은 식에 넣어 비교하면 아래와 같다.</p>
+            {table(['출력 (v = 220 mm/s)', 'Forien 등의 표시값', '위 식의 계산값', '계산값 ÷ 표시값'], [
+              ['P = 50 W', '1.7', '3.5', '2.0'],
+              ['P = 147.5 W', '4.9', '10.2', '2.1'],
+              ['P = 375 W', '12.4', '26.0', '2.1'],
+            ], ['w-[28%]', 'w-[24%]', 'w-[24%]', ''])}
+            <p className={P}>두 값은 모두 P 에 비례하지만 계산값이 표시값의 약 2.1배다. 그래서 위 식의 계산값을 Forien 의 문턱값(7.3, 11)과 곧바로 비교하면 안 된다. 같은 척도에서 읽으려면 표시값이 있는 조건을 기준점으로 삼는다. 예를 들어 같은 속도에서 P = 250 W 는 기준점(375 W, 표시값 12.4)의 250/375 배이므로 Forien 의 척도로 약 8.3 이다. 이는 전이(7.3)를 지났고 불안정 시작(약 11) 아래다. 속도가 다른 조건에서도 같은 비례가 성립하는지는 이 세 점만으로는 알 수 없다.</p>
+            <p className={P}>빔 반지름도 일치하지 않는다. a = 42.5 µm 는 Forien 등이 이 식에 쓴 1/e² 반지름이지만, 같은 논문이 스폿 지름을 약 95 ± 5 µm(1/e²)로 추정했으니 반지름은 47.5 µm 이다(13.4 표). ΔH/hs 는 a<sup>−3/2</sup> 에 비례하므로 47.5 µm 를 넣으면 계산값이 약 15 % 작아져 375 W·220 mm/s 에서 22.0 이 된다. 그래도 표시값 12.4 와는 맞지 않는다.</p>
+          </div>
+          <Note tone="warn" title="문턱값 숫자는 정의가 같은 것끼리만 비교한다">
+            <p>King 등(2014)은 316L 에서 실험 키홀 문턱을 ΔH/hs ≈ 30 ± 4 로, 이론 추정을 약 6 으로 보고했다(분석식으로는 ΔH/hs &gt; π·Tb/Tm). Forien 등(2020)은 자기 정의로 깊이 기울기가 바뀌는 전이를 7.3, 기공이 급증하는 불안정 시작을 약 11 로 찾았고, King 의 30 이 자기 정의로는 약 5.3 에 해당한다고 적었다. 흡수율·빔 반지름·상수 정의가 논문마다 다르고, 한 논문 안에서도 식과 표시값이 일치하지 않을 수 있다. 그래서 7.3·11·30 같은 숫자를 다른 장비나 합금에 가져다 쓰면 안 되고, 위 식의 계산값과 섞어 비교해서도 안 된다. 쓸 만한 용도는 두 가지다. ① 같은 식과 상수로 P·v 를 바꿀 때 풀의 에너지가 몇 배 달라지는지 어림하는 것, ② 자기 장비의 단일 트랙에서 같은 정의로 전이점을 직접 찾는 것(13.6 의 4단계).</p>
+          </Note>
+          <p className={P}><b>해치·층 겹침 판정식</b>(Tang, Pistorius, Beuth, 2017)은 단일 트랙 단면에서 읽은 풀의 폭·깊이로 융합 불량을 예측한다. 풀 단면을 반타원으로 보고, 이웃 풀 사이 골이 분말층 맨 아래보다 깊이 녹아 있어야 한다는 조건이다(그림 ③④).</p>
+          {eq('(h / W)² + (t / D)² ≤ 1      →      h ≤ W · √( 1 − (t / D)² )')}
+          <p className={P}>기호: <F>h</F> 해치 간격, <F>W</F> 풀 폭, <F>t</F> 층 두께, <F>D</F> 풀 깊이(분말층 윗면에서 풀 바닥까지). 모두 같은 길이 단위로 쓴다. 식이 1 을 넘으면 융합 불량이 생긴다고 예측한다(Wang 등, 2021 이 같은 식을 정리). 아래는 Kamath 등(2014)이 316L 에 층 두께 30 µm 로 잰 단일 트랙 값(표 3)에 적용한 예다. Kamath 등의 깊이는 기판 윗면 아래로 잰 값이라서, 식의 D 는 <b>측정 깊이 + t</b>(t = 30 µm)로 계산했다.</p>
+          {table(['트랙(출력·속도)', '폭 W', '측정 깊이', 'D = 측정 깊이 + t', 't/D', '해치 상한 h = W·√(1−(t/D)²)', '판정'], [
+            ['P = 300 W, v = 800 mm/s', '118 µm', '175 µm', '205 µm', '0.146', '116.7 µm', '해치 116 µm 이하(폭의 0.99배)'],
+            ['P = 150 W, v = 800 mm/s', '109 µm', '67 µm', '97 µm', '0.309', '103.7 µm', '해치 103 µm 이하(0.95배)'],
+            ['P = 300 W, v = 1500 mm/s', '83 µm', '94 µm', '124 µm', '0.242', '80.5 µm', '해치 80 µm 이하(0.97배)'],
+            ['P = 150 W, v = 1200 mm/s', '79 µm', '30 µm', '60 µm', '0.500', '68.4 µm', '해치 68 µm 이하(0.87배)'],
+          ], ['w-[19%]', 'w-[8%]', 'w-[9%]', 'w-[11%]', 'w-[8%]', 'w-[17%]', ''])}
+          <p className="text-[11px] text-muted-foreground mt-1">Tang 등의 D 는 덮개 높이를 포함한 풀 전체 깊이로 소개된다(2차 문헌의 요약). 여기서는 그 D 를 분말층 윗면에서 풀 바닥까지로 보고, 덮개 높이를 t 로 놓아 측정 깊이 + t 로 근사했다. 이 식은 융합 불량만 본다. 키홀·볼링·균열은 따로 판정해야 한다.</p>
+          <p className={P}>식의 쓰임은 분명하다. 해치 간격을 처음부터 DOE 에 맡기지 않고, 단일 트랙 폭·깊이로 <b>해치 간격의 상한</b>을 먼저 계산해 격자 범위를 좁힌다. 위 네 줄에서 상한은 풀 폭의 0.87~0.99배였다. 풀이 깊을수록 폭에 가깝고, 마지막 줄처럼 깊이가 얕은 조건일수록 폭보다 많이 줄어든다. 자기 장비의 값은 <Link href="/tools?calc=window" className="text-accent hover:underline">LPBF 공정 지표</Link> 도구에 넣어 에너지 밀도·겹침·해치 상한을 한 번에 본다.</p>
+
+          <H3>13.6 따라 하기 — 파라미터 개발 12단계</H3>
+          <p className={P}>아래 흐름도는 전체 길이를 보여 준다. 파랑 1~3 단계는 준비, 주황 4~10 단계는 조건을 찾고 다듬고 확인하는 구간, 초록 11~12 단계는 반복성 확인과 고정이다. <b>각 단계의 합격 기준은 결과를 보기 전에 숫자로 적어 둔다.</b> 결과를 본 뒤 기준을 옮기면 개발이 아니라 짜 맞추기가 된다.</p>
+          <GuideFigure id="pd-dev-flow" caption="그림 · LPBF 파라미터 개발 절차 12단계와 되돌림. 관문을 통과하지 못하면 점선 화살표를 따라 앞 단계로 돌아간다." />
+
+          <Step n={1} title="목표와 합격 기준을 문서로 정한다" result="합격 기준표가 숫자로 적혀 있고 승인받았다 (결과를 보기 전)" />
+          <div className={BODY}>
+            <p className={P}>부품이 어떻게 파손될지(정적 과부하인가, 피로인가, 누설인가)부터 정한다. 피로는 평균 밀도보다 가장 큰 결함 하나가 결정하기 때문에 기준에 "최대 결함 크기"가 들어간다.</p>
+            {table(['항목', '기준을 적는 법', '참고할 수 있는 실제 값'], [
+              ['밀도·기공', '평균 상대밀도(%)와 가장 큰 결함 크기(µm)를 따로. 측정법도 적는다(16.5).', 'Kamath 등: 상대밀도 99 % 초과를 목표; EOS AlSi10Mg 60 µm: 평균 결함 0.2 %, 밀도 2.66 g/cm³ 이상'],
+              ['균열', '"없음"의 판정 방법과 단면 수.', '합금이 균열 민감하면 균열 밀도를 DOE 응답으로 별도 측정(Carter 등)'],
+              ['표면·치수', '표면 거칠기 Ra, 최소 벽 두께, 오버행 한계.', 'EOS 60 µm 세트 최소 벽 0.3 mm; 각도별 Ra 는 용어 사전 표면 거칠기 항목'],
+              ['기계적 성질', '방향별 UTS·Rp0.2·A, 상태(As-built 인지 열처리 후인지).', '방향·상태별 데이터시트 값(예: EOS AlSi10Mg 30 µm 세트 As manufactured 의 UTS 수직 466·수평 461 MPa)'],
+              ['규격', '적용하는 분말·부품 규격.', 'ASTM F3184(316L), F3055(Inconel 718), F3001·F3302(Ti-6Al-4V), F3318(AlSi10Mg — EOS 가 적합성을 명시)'],
+            ], ['w-[16%]', 'w-[40%]', ''])}
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: "밀도 99.5 % 이상" 한 줄만 적는다. 같은 99.5 % 라도 작은 기공이 흩어진 것과 큰 융합 불량 하나가 있는 것은 피로에서 전혀 다르다.</p>
           </div>
 
-          <div className="mt-10 pt-4 border-t border-border">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline underline-offset-2">
-              <ArrowLeft className="w-4 h-4" /> 탐색기로 돌아가 바로 적용해 보기
-            </Link>
+          <Step n={2} title="분말을 입고 검사하고, 개발에 쓸 lot 를 정한다" result="개발 전 과정(DOE · 검증)을 끝낼 만큼의 같은 lot 를 확보하고 입고 검사 기록이 있다" />
+          <div className={BODY}>
+            <p className={P}>시험 방법(입도분포·화학성분·산소·유동성·겉보기 밀도·형상)은 16.7 이 다룬다. 이 단계에서는 <b>무엇을 확정해야 하는지</b>만 정한다.</p>
+            <ul className={UL}>
+              <li>제조사·lot 번호·입도 범위를 기록한다. 논문 사례의 입도는 AlSi10Mg 20~63 µm(평균 약 35 µm, Read), 316L 15~45 µm(Forien), D50 = 42 µm(Kamath 가 인용한 316L)로 장비·층 두께에 맞춰 달랐다.</li>
+              <li><b>한 lot 로 DOE 를 끝낸다.</b> Kamath 등은 두 가지 316L 분말로 같은 시편을 찍었는데, 낮은 출력(150·200 W)에서는 분말에 따라 밀도가 달랐고 출력이 오르면 차이가 줄었다. 분말이 중간에 바뀌면 조건 효과와 분말 효과가 섞인다.</li>
+              <li>분말 재사용 이력(몇 번 체질해 썼는지)을 기록한다. EOS·Linde 백서는 산소를 1000 ppm 아래로 유지하면 분말 노화가 줄어 재사용이 늘 수 있다고 적었다.</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 개발은 새 lot 로 하고 검증은 헌 분말로 한다. 또는 분말이 모자라 DOE 도중에 다른 lot 를 섞는다.</p>
           </div>
+
+          <Step n={3} title="장비 상태를 확인한다 (ISO/ASTM 52941)" result="출력·초점·스캐너·가스·리코터·O2 센서 점검 기록과 시험 빌드 결과가 기준 안에 있다" />
+          <div className={BODY}>
+            <p className={P}>ISO/ASTM 52941:2020(ASTM F3472-20)은 항공우주용 레이저 금속 분말 베드 장비의 <b>인수 시험</b>을 정하며, 장비의 인증과 재인증, 정비·수리 후 점검에도 쓴다. 파라미터는 장비가 설정한 대로 동작할 때만 의미가 있으므로, 개발 직전에 다음을 확인한다.</p>
+            <ul className={UL}>
+              <li><b>실제 출력</b> — 설정 출력이 아니라 파워미터로 잰 출력. 실제 출력이 설정과 다르면 같은 파라미터가 다른 에너지를 넣는다.</li>
+              <li><b>초점과 빔 지름</b> — Kamath 등은 초점 오프셋 0 mm 와 1 mm 에서 빔 크기를 재어 DOE 에서 변동 범위로 반영했다. 정의(D4σ, 1/e², 99 %)를 기록한다.</li>
+              <li><b>플레이트 수평과 첫 층 도포</b> — 층 두께가 면 전체에서 같은지.</li>
+              <li><b>리코터·분말 도포</b> — 블레이드 마모, 도포 후 표면의 줄무늬.</li>
+              <li><b>가스 흐름과 산소</b> — 챔버 산소 센서의 위치에 주의한다. EOS·Linde 백서에서 챔버 센서는 약 1000 ppm 으로 읽혔는데 분말 가까이에서 잰 값은 약 450 ppm 이었고, 반대로 100 ppm 으로 제어한 빌드에서는 챔버 센서가 제어값의 두 배 넘게 올랐다.</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 장비 점검 기록 없이 개발을 시작한다. 나중에 DOE 결과가 이상할 때 장비 탓인지 조건 탓인지 가를 수 없다.</p>
+          </div>
+
+          <Step n={4} title="단일 트랙으로 풀의 크기와 모드를 본다" result="속도·출력 조합마다 트랙이 연속인지, 폭 W 와 깊이 D, 단면 모양(전도/키홀)이 표로 있다" />
+          <div className={BODY}>
+            <p className={P}>정육면체를 찍기 전에 분말층 위에 <b>선 한 줄</b>씩만 그려 본다. 시편 부피가 작아 싸고 빠르며, 풀의 크기·끊김·키홀 여부가 단면에 그대로 보인다.</p>
+            <ul className={UL}>
+              <li><b>설계 예(Forien 등)</b> — 316L 분말 50 µm 층, 길이 5 mm 트랙, 출력 50~375 W 와 속도 100~400 mm/s 를 격자로 121 조합, 조합마다 5~6회 반복. 단면을 연마·에칭해 폭·깊이를 측정하고 엑스선으로 기공을 센다.</li>
+              <li><b>설계 예(Kamath 등)</b> — 40×40 mm 플레이트를 기울여 층 두께가 0 에서 200 µm 까지 변하게 하고 14개 조건의 트랙을 긋는다. 한 번의 빌드로 여러 층 두께에서 트랙이 이어지는지 본다. 층 두께 30 µm 위치를 잘라 단면을 측정했다.</li>
+              <li><b>무엇을 보나</b> — ① 위에서: 연속인가, 구슬로 끊겼는가(볼링). ② 단면: 폭·깊이·높이, 모양이 반원인가 V자 키홀인가. ③ 깊이가 층 두께의 몇 배인가.</li>
+              <li><b>무엇을 정하나</b> — 연속 트랙이 나오는 속도 상한과 키홀 불안정이 시작되는 하한을 잡아 DOE 격자 범위를 정한다. 같은 방식으로 풀 폭·깊이를 얻으면 13.5 의 판정식으로 해치 상한도 나온다(기판 아래 깊이로 잰 값에는 층 두께를 더해 D 로 쓴다).</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 단일 트랙의 최적이 곧 부품의 최적이라고 믿는다. 단일 트랙은 이웃 트랙과 이전 층의 영향이 없는 가장 단순한 경우다. 범위를 줄이는 용도로만 쓴다.</p>
+          </div>
+
+          <Step n={5} title="밀도 큐브 DOE 를 설계하고 찍는다" result="격자 + 중심 반복 시편이 무작위 위치에서 한 빌드로 나오고, 각 시편의 이력(조건·위치)이 기록된다" />
+          <div className={BODY}>
+            <p className={P}><b>DOE(실험계획)</b>는 적은 시편으로 조건의 효과를 분리해서 보려는 계획이다. 핵심은 네 가지다.</p>
+            <ul className={UL}>
+              <li><b>인자와 수준</b> — 1차는 P·v 두 인자를 5×5 정도 격자로 놓고 층 두께·해치·전략은 고정한다. 인자가 4개면 5수준 전체 조합은 625개라 불가능하므로, Read 등은 P·v·해치·아일랜드 크기를 각 5수준으로 하는 부분 요인 설계 27 런을 썼다. Kamath 등은 6개 출력 × 4개 속도 = 24개로 시작해 곡선의 빈 곳을 채우려 24개를 더 찍었다(총 48).</li>
+              <li><b>큐브 크기와 간격</b> — 논문 사례는 10 mm 급이다(Kamath: 10×10×7 mm, 간격 10 mm; Read: 10×10×10 mm). 단면을 자르고 연마할 수 있을 만큼 크면서 한 빌드에 여러 개 올릴 만큼 작다.</li>
+              <li><b>중심점 반복</b> — 가장 가운데 조건을 같은 빌드 안에서 여러 번 반복한다. Read 등의 27 런에서 중심점 3개(150 W, 1350 mm/s, a1 0.5)의 기공률은 9.9 %, 10.1 %, 5.5 % 로 같은 조건인데도 2배 가까이 갈렸다. 이 흩어짐이 "조건 차이로 읽으면 안 되는 크기"의 기준이 된다. 두 수준 설계에 중심점을 더하면 곡률 유무를 싸게 확인할 수 있다는 점은 NIST/SEMATECH 핸드북에도 있다.</li>
+              <li><b>무작위 배치</b> — 조건을 플레이트 위 위치에 무작위로 배정한다. 가스 하류나 가장자리가 유난히 좋거나 나쁘면 조건 효과로 오해하기 쉬운데, 무작위로 섞으면 위치 효과가 조건 사이에 고르게 퍼진다. 중심점 반복은 서로 먼 구석에 둔다.</li>
+            </ul>
+            <GuideFigure id="pd-doe-layout" caption="그림 · 밀도 큐브 DOE 의 플레이트 위 배치 예. 5×5 격자와 중심점 반복 3개가 무작위 위치에 놓이고, 가스 유입·배기와 리코터 방향을 함께 표시한다." />
+            <p className={P}>아래 표는 Read 등(2015)의 실제 DOE 에서 일부를 골라 VED 를 계산해 정렬한 것이다(Concept Laser M2, AlSi10Mg, 층 30 µm, 트랙 폭 150 µm, h = a1 × 150 µm, 10 mm 큐브, 단면 광학 현미경 영상분석). VED 는 이 장의 식으로 직접 계산했다.</p>
+            {table(['런', 'P (W)', 'v (mm/s)', 'a1', 'h (µm)', '아일랜드 (mm)', 'VED (J/mm³)', '기공률 (%)', '읽는 법'], [
+              ['15', '100', '1350', '0.50', '75', '5', '32.9', '20.5', '에너지 부족 — 융합 불량'],
+              ['22', '150', '2000', '0.50', '75', '5', '33.3', '18.0', '15 와 VED·해치·아일랜드가 같고 P·v 만 함께 올렸는데도 불량'],
+              ['10', '175', '1675', '0.65', '97.5', '6.5', '35.7', '5.5', 'VED 는 15·22 와 비슷하지만 P·v·해치·아일랜드가 모두 달라 한 인자의 효과로 읽을 수 없다'],
+              ['7 · 16 · 24', '150', '1350', '0.50', '75', '5', '49.4', '9.9 · 10.1 · 5.5', '중심점 반복 — 같은 조건의 흩어짐'],
+              ['9 · 26', '175', '1025', '0.65', '97.5', '6.5 · 3.5', '58.4', '1.7 · 0.8', '합격권. 아일랜드 크기만 다름'],
+              ['21', '200', '1350', '0.50', '75', '5', '65.8', '0.8', '합격권'],
+              ['19', '175', '1675', '0.35', '52.5', '6.5', '66.3', '6.4', 'VED 가 21 과 같은 66 인데 P·v·해치·아일랜드가 모두 달라 기공률은 8배'],
+              ['6', '150', '700', '0.50', '75', '5', '95.2', '10.4', 'VED 높아도 불량 — 과입열(느린 속도)'],
+              ['27', '175', '1025', '0.35', '52.5', '3.5', '108.4', '2.4', 'P·v·아일랜드가 26 과 같고 해치만 0.65 → 0.35 로 좁혔더니 기공률이 3배'],
+              ['12', '150', '1350', '0.20', '30', '5', '123.5', '10.5', '해치 30 µm — VED 만 높고 결과는 나쁨'],
+            ], ['w-[8%]', 'w-[6%]', 'w-[8%]', 'w-[5%]', 'w-[7%]', 'w-[8%]', 'w-[9%]', 'w-[11%]', ''])}
+            <p className="text-[11px] text-muted-foreground">기공률 – VED 곡선이 한쪽으로만 내려가지 않고 U 자 모양이다. 낮은 쪽은 융합 불량, 높은 쪽은 과입열이 원인이다. Read 등은 약 60 J/mm³ 를 넘으면 기공률이 흩어져 120 J/mm³ 까지 키홀 같은 다른 결함이 관찰된다고 적었다.</p>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: ① 조건 순서대로 플레이트에 배치해 위치와 조건이 얽힌다. ② 중심점을 한 개만 둔다. ③ 한 시편에서 단면 한 장만 보고 판정한다(Read 등은 시편당 25장의 영상을 평균했다).</p>
+          </div>
+
+          <Step n={6} title="밀도와 단면으로 판정한다" result="시편마다 평균 밀도, 최대 결함, 결함 종류가 표로 있고, 합격권과 불합격권이 갈려 있다" />
+          <div className={BODY}>
+            <p className={P}>밀도 측정법(아르키메데스, 영상분석, CT)과 결함 분류법은 16.5 가 정한다. 개발자가 알아야 할 판정의 요령만 적는다.</p>
+            <ul className={UL}>
+              <li><b>측정법을 하나로 정하고 끝까지 같은 것을 쓴다.</b> Kamath 등은 같은 시편을 아르키메데스법과 SEM 영상분석으로 재었는데, 8개 시편에서 아르키메데스 기공률이 0.35~0.8 %포인트 높게 나왔다. 기준값(Step 1)과 측정법이 짝이어야 한다.</li>
+              <li><b>평균과 함께 모양을 본다.</b> 날카로운 불규칙 공극이면 융합 불량(에너지↑ 또는 해치↓), 둥근 큰 기공이면 키홀(에너지↓), 아주 작고 둥근 기공이 분말 입자 크기와 비슷하면 분말 가스 기공을 의심한다.</li>
+              <li><b>다음 격자를 어디에 놓을지 결정한다.</b> 합격권이 격자 가장자리에 걸려 있으면 범위를 옮겨 한 번 더 찍는다. 합격권이 안쪽에 충분히 보이면 7단계로 간다.</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 위쪽 면에서만 단면을 본다. 융합 불량·키홀은 시편 높이에 따라 달라질 수 있으니 높이·방향이 다른 단면을 정한다.</p>
+          </div>
+
+          <Step n={7} title="공정창 지도를 그리고, 합격권의 한가운데를 고른다" result="합격 영역이 지도로 그려져 있고, 고른 점은 불합격 경계에서 충분히 멀다" />
+          <div className={BODY}>
+            <p className={P}>측정값을 P–v 평면에 놓고 합격 조건(Step 1)을 만족하는 영역을 칠한다. 이것이 <b>공정창(process window)</b> 지도다. Gordon 등(2020)은 EOS M290 의 Ti-6Al-4V 큐브로 결함 지도를 그려, 융합 불량은 낮은 출력·높은 속도 쪽에, 키홀 결함은 높은 출력·낮은 속도 쪽에 모임을 보였다. Kamath 등의 316L 에서도 낮은 출력은 합격 구간이 좁은 뾰족한 곡선(250 W 미만에서는 99 % 를 넘기지 못함)이고, 400 W 에서는 1900~2200 mm/s 에서 상대밀도가 약 99.5 % 로 평평하게 이어졌다. <b>평평한 구간의 가운데</b>를 고르면 출력이나 속도가 조금 어긋나도 결과가 변하지 않는다.</p>
+            <ul className={UL}>
+              <li>선택점의 여유 = 불합격 경계까지의 거리를 P 와 v 양쪽에서 잰다. 이 거리는 장비의 출력·속도 불확도(3단계 점검 결과)보다 충분히 커야 한다.</li>
+              <li>처음 목표가 "가장 빠른 조건"이면 생산성과 여유가 충돌한다. 개발 단계에서는 여유를 우선하고, 속도 올리기는 반복성(11단계)을 통과한 뒤에 따로 검증한다.</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 가장 밀도가 높게 나온 단 하나의 점을 고른다. 그 점이 뾰족한 봉우리 위에 있으면 다음 빌드에서 바로 무너진다.</p>
+          </div>
+
+          <Step n={8} title="해치·층 두께·윤곽·스킨 조건을 조정한다" result="영역별(코어·윤곽·upskin·downskin) 조건이 정해지고 각각 합격 기준을 만족한다" />
+          <div className={BODY}>
+            <ul className={UL}>
+              <li><b>해치 간격</b> — 선택한 P·v 의 단일 트랙 폭·깊이로 13.5 의 상한을 계산한 뒤, 그 안쪽에서 DOE 로 한 번 더 확인한다. Read 등의 ANOVA 에서는 속도와 해치 간격의 상호작용이 기공률에 크게 작용했다. a1 이 0.35 로 작으면 속도 효과가 거의 사라졌고 0.65 에서는 속도에 매우 민감해졌다. 해치가 좁으면 여유는 커지지만 빌드레이트가 같은 비율로 줄어든다(Ṽ = v·h·t).</li>
+              <li><b>층 두께</b> — 얇으면 해상도와 융합 여유가 좋고 느리다. EOS 의 AlSi10Mg 는 같은 M290 에서 30 µm 와 60 µm 세트를 따로 두고 60 µm 쪽의 생산성을 10.5 mm³/s 로 적는다. 층 두께를 바꾸면 13.6 의 4~7단계를 처음부터 다시 한다.</li>
+              <li><b>윤곽</b> — 코어와 다른 출력·속도, 그리고 윤곽선을 부품 경계에서 얼마나 안쪽으로 옮길지(빔 보정)를 정한다. Kamath 등의 기본값은 200 W, 1600 mm/s, 보정 55 µm 이다. Read 등은 아일랜드 채움이 끝난 뒤 둘레를 한 번 더 스캔해 표면을 정리했다.</li>
+              <li><b>upskin·downskin</b> — 윗면 근처 몇 층, 아랫면 근처 몇 층을 따로 정해 입열을 낮추거나 속도를 바꾼다. 몇 층으로 할지는 단면 시편으로 정한다(Step 9).</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 코어 조건을 바꾸고 윤곽·스킨은 예전 값 그대로 둔다. 영역 조건이 서로 영향을 주므로 코어를 바꾸면 윤곽 두께도 다시 본다.</p>
+          </div>
+
+          <Step n={9} title="오버행·지지대·다운스킨을 시험 형상으로 확인한다" result="경사각·수평 구멍·얇은 벽의 처짐과 거칠기가 기준 안에 있다" />
+          <div className={BODY}>
+            <p className={P}>정육면체는 오버행의 문제를 보여 주지 않는다. 경사각을 단계적으로 바꾼 시험 형상(예: 각도별 경사 면, 수평 구멍, 두께를 달리한 벽)을 하나 만들어 같은 빌드에서 확인한다.</p>
+            <GlossaryFigure id="am-overhang" />
+            <ul className={UL}>
+              <li><b>얼마나 누운 면까지 지지대 없이 되나</b> — Renishaw 의 금속 AM 설계 안내(2017)는 빌드 플레이트와 이루는 각이 45° 보다 작은 오버행에는 일반적으로 지지대가 필요하다고 적는다. 한계는 재료·장비·파라미터에 따라 다르므로 시험 형상으로 자기 세트의 한계를 확인한다(용어 사전 지지대 항).</li>
+              <li><b>거칠기</b> — downskin 은 가장 거칠다. 제조사 데이터시트에서 각도가 작을수록 downskin 거칠기가 빠르게 커진다(용어 사전 표면 거칠기 항).</li>
+              <li><b>지지대 설계</b> — 지지대는 오버행 받침, 열 배출, 휘어 오르는 부품을 플레이트에 붙잡는 일을 한다. Calignano(2014)는 AlSi10Mg 와 Ti-6Al-4V 의 지지대 설계를 Taguchi 법으로 최적화했다.</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 시험 형상 없이 실제 부품을 처음 빌드한다. 휘어 오른 부분이 리코터에 닿으면 빌드 전체가 중단된다.</p>
+          </div>
+
+          <Step n={10} title="기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)" result="목표 상태의 방향별 인장·경도·조직이 Step 1 기준을 만족한다" />
+          <div className={BODY}>
+            <p className={P}>밀도가 합격이어도 인장·피로가 기준에 못 미칠 수 있다(방향·잔류응력·조직). 시편 방향 표기와 시험 방법은 Ch.15·Ch.17, 열처리 경로는 Ch.14 가 정한다. 파라미터 개발의 관점에서 지킬 점은 다음과 같다.</p>
+            <ul className={UL}>
+              <li><b>같은 빌드의 시편으로</b> 시험한다. 인장은 수평·수직을 모두 만든다(Read 등: AlSi10Mg 는 방향 영향이 작고 수평이 약 10 % 높았다. 합금마다 다르다).</li>
+              <li><b>As-built 와 열처리 후를 둘 다</b> 본다. 파라미터가 좋아도 열처리가 균열을 만들 수 있다(strain-age 균열 등 — Ch.14).</li>
+              <li><b>조직</b> — 용융풀 경계, 결정립 방향, 석출·상. 같은 합금의 제조사 데이터시트와 같은 모양인지 본다.</li>
+              <li><b>데이터시트와 비교할 때</b> — 비교 대상의 세트·방향·상태가 같은지부터 확인한다. EOS 의 AlSi10Mg 30 µm 데이터시트는 As manufactured 와 열처리 후(EOS T6)를 나누고 수직·수평을 따로 적는다(As manufactured UTS 수직 466·수평 461 MPa, 연신율 6.3·10.2 %).</li>
+            </ul>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 열처리 후 값만으로 판정한다. As-built 에서 이미 결함이 있으면 열처리 후에도 남고, 표면으로 열린 결함은 HIP 으로 닫히지 않는다.</p>
+          </div>
+
+          <Step n={11} title="반복성을 확인한다 — 위치 · 빌드 · 분말" result="위치·빌드·분말 lot 를 바꿔도 평균과 흩어짐, 가장 나쁜 값이 합격 기준 안에 있다" />
+          <div className={BODY}>
+            <p className={P}>한 번 잘 나온 것은 아직 "고정"이 아니다. 세 축으로 흔들어 본다.</p>
+            <ul className={UL}>
+              <li><b>위치</b> — 플레이트의 중앙·구석·가스 상류/하류에 같은 시편을 둔다. Anwar 와 Pham(2017)은 부품 위치와 가스 속도가 AlSi10Mg 인장강도에 영향을 줌을 보였다. EOS·Linde 백서의 시험 배치도 밀도 큐브·인장 봉·분말 캡슐을 플레이트 전체에 퍼뜨려 두었다.</li>
+              <li><b>빌드와 시간</b> — 같은 세트로 여러 번 빌드한다. EOS·Linde 는 산소 7수준 × 3빌드 = 21빌드로 통계를 냈다. 장비 한 대의 성능은 관리도(control chart)로 시간에 따라 추적한다(NASA 슬라이드의 권고).</li>
+              <li><b>분말</b> — 재사용 횟수가 다른 분말, 다른 lot 로 중심점 시편과 기계 시험을 한다.</li>
+            </ul>
+            <p className={P}>판정은 "평균이 기준 이상"만으로 하지 않는다. NASA 의 공정관리 기준 분포(PCRD)는 증인 시편(witness coupon) 합격 기준을 <b>평균의 허용 범위, 흩어짐(표준편차)의 허용 범위, 가장 낮은 한 개 값의 하한</b> 세 가지로 두자고 제안한다(Glendening·Russell, 2021). 표본 수는 요구 신뢰 수준이 정한다 — 적용 규격(13.7)을 따른다.</p>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 한 번의 빌드에서 가장 좋았던 위치의 시편만 보고 판정한다.</p>
+          </div>
+
+          <Step n={12} title="파라미터 세트를 고정하고 변경 규칙을 정한다" result="버전 관리되는 세트 문서와, 무엇이 바뀌면 어디까지 다시 검증하는지 적은 변경 관리표가 있다" />
+          <div className={BODY}>
+            <p className={P}><b>고정할 것</b> — 파라미터 파일(버전·해시), 장비 모델·소프트웨어 버전, 분말 규격과 체 크기, 가스 종류·O2 한계, 플레이트 온도, 리코터 종류, 층 두께, 영역별 조건, 후처리 경로. EOS 데이터시트의 "System Setup" 칸이 이런 묶음이다.</p>
+            <p className={P}>NASA 의 방식에서는 이 묶음이 <b>QMP(Qualified Metallurgical Process, 인증된 금속학적 공정)</b>가 되어 분말 규격·용융 공정·열처리·이를 가능하게 하는 개념을 하나로 정의하고, 장비마다 따로 인증한다. 발표 자료는 "각 기계가 하나의 주조 공장(foundry)과 같다"고 표현한다. 장비 한 대마다 재료가 새로 만들어진다는 뜻이다.</p>
+            <p className={P}>변경 관리는 "무엇이 바뀌면 어디까지 다시 하나"를 미리 표로 정해 두는 일이다. 아래는 권장 예이며, 실제 요구 범위는 적용 규격과 부품 등급이 정한다.</p>
+            {table(['바뀐 것', '다시 할 일(권장 예)'], [
+              ['분말 lot 만 변경(규격 안)', '입고 검사(16.7) + 중심점 시편 + 증인 시편 시험'],
+              ['분말 공급처·제조법 변경', '2·4단계 확인 + 중심점 DOE + 기계 시험 + 반복성'],
+              ['레이저·광학 교체, 큰 정비', '52941 재시험 + 3단계 점검 + 증인 시편'],
+              ['소프트웨어·파라미터 파일 버전 변경', '같은 시험 형상 빌드로 이전 버전과 비교'],
+              ['가스 종류·필터·공급 변경', 'O2 기록 + 밀도 증인 시편'],
+              ['층 두께·영역 조건 변경', '4~11단계를 새 세트로 다시(개발로 취급)'],
+              ['다른 장비로 이전', '아래 설명'],
+            ], ['w-[34%]', ''])}
+            <p className={P}><b>장비를 옮길 때</b> — 같은 모델이라도 "같은 값을 입력하면 같은 결과"가 보장되지 않는다. 출력 교정, 빔 지름, 가스 흐름, 리코터가 장비마다 다르다. 그래서 (1) 52941 시험으로 새 장비를 확인하고, (2) 같은 시험 형상과 중심점 시편을 빌드해 이전 장비의 값과 비교하고, (3) 차이가 나면 4단계로 돌아간다. 모델이 다르면 처음부터 개발한다. Kamath 등이 다른 장비의 최적값을 쓰지 못한 경우가 그 예다. NASA 의 방식은 장비를 하나씩 등록(registration)하고 각각 인증한다.</p>
+            <p className="text-[12px] italic text-muted-foreground">흔한 실수: 개발 때 쓴 세트와 양산용 세트가 파일 이름만 같고 내용이 다르다. 파라미터 파일과 소프트웨어 버전을 문서에 못 박는다.</p>
+          </div>
+
+          <H3>13.7 규격과 공급사 문서 — 어디까지 요구되나</H3>
+          <p className={P}>파라미터를 고정하는 방법에 대한 공개 규격은 아래와 같다. 어느 것을 따를지는 부품의 위험 등급이 정한다.</p>
+          {table(['문서', '내용(공개 정보 기준)', '이 장과의 관계'], [
+            ['ISO/ASTM 52904:2024 (ASTM F3303-24 와 같은 문서)', '금속 분말 베드 용융 공정을 핵심 용도(부품 기능이 실패하면 즉각적 위협이 되는 경우)에 쓸 때의 공정 요건. 2019 판을 대체한 2024 판이고 레이저·전자빔 방식을 모두 적용 대상으로 한다.', '11·12단계(반복성, 고정과 변경 관리)의 근거로 읽는다.'],
+            ['ISO/ASTM 52941:2020 (ASTM F3472-20)', '항공우주용 레이저 금속 분말 베드 장비의 인수 시험, 재인증 시험.', '3단계(장비 상태), 장비 이전·정비 후 재검증.'],
+            ['SAE AMS7003', '항공우주 부품의 LPBF 공정 관리 규격. 부속서에 핵심 공정 변수(KPV), 교정·검증, 훈련, 디지털 파일 추적, 분말 취급 계획이 있다. 2018 초판, 2022-08-05 개정 A.', '고정할 것의 항목표와 파일 추적.'],
+            ['NASA MSFC-STD-3716 · MSFC-SPEC-3717 (2017)', 'MSFC 가 우주비행 부품의 L-PBF 에 쓰는 표준과 공정 통제·인증 명세. QMP 개념의 출발.', '12단계의 QMP·장비별 인증.'],
+            ['NASA-STD-6030 · NASA-STD-6033 (2021)', '후속 NASA 전사 표준. 6030 은 우주비행 시스템 AM 요구, 6033 은 장비·시설 통제와 교육. 6030 은 부품 등급(A·B·C)에 따라 요구를 달리한다.', '등급에 따라 11·12단계의 엄격함이 달라진다.'],
+            ['FAA AC 33.15-3', '항공기 엔진 부품·수리용 PBF 공정 지침. 분말 사양과 인수 시험 요구를 포함하고 AMS7003 을 참조.', '항공 엔진 부품일 때 공급사에 요구할 문서.'],
+          ], ['w-[22%]', 'w-[50%]', ''])}
+          <p className={P}>NASA 의 자료는 기반을 세우는 데 오래 걸림을 분명히 한다. 발표 자료는 장비 관리, 인력 교육, 공정·장비 인증, 재료 물성, 통계적 공정 관리로 이루어진 기반을 만드는 데 "수년이 걸릴 수 있다"고 말하고, 등급이 높은 부품(Class A·B)은 이미 있는 기반 위에서 시작해야 한다고 적는다.</p>
+
+          <H3>13.8 균열이 잘 나는 합금은 어떻게 하나</H3>
+          <p className={P}>고강도 알루미늄(7075 등)이나 γ′ 가 많은 니켈 초합금은 위의 12단계에서 6단계(판정)에서 막히는 일이 흔하다. 에너지를 올리거나 내려도 균열이 안 없어지기 때문이다. 선택지는 세 가지다.</p>
+          <ol className={OL}>
+            <li><b>용접성이 좋은 이웃 합금으로 후보를 바꾼다.</b> 용어 사전 용접성 항목처럼 LPBF 는 작은 용접의 연속이어서 용접이 어려운 합금은 LPBF 도 어렵다. 대체 판단에서 가장 싼 해법이다.</li>
+            <li><b>분말을 바꾼다.</b> Martin 등(2017)은 7075·6061 분말에 핵생성 입자를 입혀 응고 조직을 바꾸어 균열을 없앴다. 이 경우 분말 조성이 곧 파라미터 세트의 일부이므로 공급사 분말을 그대로 따라야 한다.</li>
+            <li><b>스캔 전략·예열을 DOE 에 넣는다.</b> Carter 등(2014)은 CM247LC 에서 아일랜드 스캔 전략이 결정립 구조와 균열에 영향을 줌을 보였다.</li>
+          </ol>
+
+          <H3>13.9 대체 판단에서 이것이 뜻하는 것</H3>
+          <p className={P}>이 장의 첫머리에서 말했듯 LPBF 재료의 물성은 "합금 이름"이 아니라 "합금 + 파라미터 세트 + 장비 + 분말 + 후처리"에 붙는다. 대체 후보를 비교할 때는 아래를 따져 본다.</p>
+          {table(['질문', '이유'], [
+            ['데이터시트의 값이 어느 세트에서 나왔나?', '같은 장비·합금이라도 30 µm 세트와 60 µm 세트의 As-built 인장이 다르다(13.1). 세트가 다르면 표는 비교 대상이 아니다.'],
+            ['공급사가 이 세트를 자기 장비로 검증했나, 장비사 세트를 그대로 썼나?', '장비사 세트를 그대로 썼다면 3·6·11·12단계만 자기 장비에서 확인하면 된다. 그렇지 않으면 1~12단계 전부다.'],
+            ['고정 문서와 변경 규칙이 있나?', '파라미터 파일·분말 규격·소프트웨어 버전이 못 박혀 있고, 무엇이 바뀌면 재검증하는지 적혀 있는가.'],
+            ['증인 시편과 반복성 자료를 보여 줄 수 있나?', '한 번의 좋은 빌드가 아니라 여러 빌드·위치·분말의 평균과 흩어짐.'],
+            ['균열·기공의 수용 기준은 우리 부품에 충분한가?', '피로가 중요한 부품이면 평균 밀도가 아니라 최대 결함 크기로 따져야 한다(Step 1).'],
+          ], ['w-[35%]', ''])}
+          <p className={P}><b>공급사 검증 세트 vs 자체 개발</b> — 일반적으로 이미 검증된 세트를 쓰는 편이 빠르고 위험이 낮다. 자체 개발을 해야 하는 경우는 신합금, 장비에 없는 층 두께, 공급사가 균열 문제를 못 푸는 합금, 인증 요구가 자사 증거를 요구하는 경우다.</p>
+          <p className={P}><b>시간과 비용을 키우는 요인</b>(정성적) — 합금이 새롭거나 균열에 민감할수록, 요구 인증 등급이 높을수록(Class A 급은 기반 구축에 수년), 장비 대수가 많을수록(장비마다 인증), 목표 상태가 열처리 후 피로까지 포함할수록, 분말 lot 변경 가능성이 클수록 늘어난다. 시편 수와 시험은 1~11단계 반복 횟수에 비례한다.</p>
+          <p className={P}>분말 사양은 <Link href="/guide/ch16#16.7" className="text-accent hover:underline">16.7</Link>, 시험 규격 일람은 <Link href="/guide/ch17#17.1" className="text-accent hover:underline">17.1</Link> 에 있다.</p>
+
+          <H3>13.10 점검표</H3>
+          <Note tone="tip" title="점검표 ① — 파라미터 개발 완료 게이트">
+            <ul className="list-disc pl-5 space-y-1">
+              <li>합격 기준이 결과를 보기 전에 숫자로 적혀 있다 (밀도·최대 결함·균열·거칠기·방향별 물성).</li>
+              <li>개발 전 과정에 쓴 분말 lot 가 하나이고 입고 검사 기록이 있다.</li>
+              <li>장비의 실제 출력·빔 지름·플레이트·리코터·O2 센서 위치 점검 기록이 있다.</li>
+              <li>단일 트랙으로 속도·출력 범위와 풀 폭·깊이를 얻었고, 해치 상한을 계산했다.</li>
+              <li>DOE 는 격자 + 중심점 반복 + 무작위 배치이고, 중심점 흩어짐 크기를 안다.</li>
+              <li>밀도 측정법이 하나로 고정되어 있고, 평균과 최대 결함이 함께 기록되어 있다.</li>
+              <li>공정창 지도가 있고 선택점은 불합격 경계에서 충분히 멀다.</li>
+              <li>영역별 조건(코어·윤곽·upskin·downskin)과 시험 형상 결과가 있다.</li>
+              <li>As-built 와 열처리 후의 방향별 기계 시험과 조직 관찰이 있다.</li>
+              <li>위치 · 빌드 · 분말을 바꾼 반복성 자료가 있고 평균 · 흩어짐 · 최저값 기준을 만족한다.</li>
+              <li>파라미터 파일·소프트웨어 버전·분말 규격이 한 문서에 묶여 있고, 변경 관리표가 있다.</li>
+            </ul>
+          </Note>
+          <Note tone="info" title="점검표 ② — 공급사·견적 단계에서 묻는 것">
+            <ul className="list-disc pl-5 space-y-1">
+              <li>세트의 장비 모델·소프트웨어 버전·층 두께·플레이트 온도·가스·분말 규격은?</li>
+              <li>데이터시트의 값은 어느 방향·어느 상태(As-built / 열처리 후)이고 몇 개의 시편에서 나왔나?</li>
+              <li>장비 인수 시험(52941 등)과 정비 후 재시험 주기는?</li>
+              <li>분말 lot 가 바뀔 때 무엇을 다시 확인하나? 분말 재사용 횟수 한도는?</li>
+              <li>증인 시편 합격 기준(평균·흩어짐·최저값)이 문서로 있나?</li>
+              <li>파라미터를 수정하면 어느 단계부터 재검증하나?</li>
+            </ul>
+          </Note>
+
+          <H3>13.11 흔한 실수 모음</H3>
+          <ol className={OL}>
+            <li><b>VED 하나로 조건을 비교한다</b> — 같은 E 라도 P·v·해치 조합이 다르면 결과가 다르다(그림, Read 표의 런 19 와 21).</li>
+            <li><b>논문의 문턱값을 그대로 가져다 쓴다</b> — 정규화 엔탈피 30·7.3·5.3 처럼 정의에 따라 숫자가 달라지고 장비마다도 다르다.</li>
+            <li><b>단일 트랙의 최적을 부품의 최적으로 본다.</b></li>
+            <li><b>중심점을 두지 않아 조건 효과와 우연을 구분하지 못한다.</b></li>
+            <li><b>조건 순서대로 배치해 위치 효과와 조건 효과가 섞인다.</b></li>
+            <li><b>밀도 한 장·한 방향 단면으로 판정한다.</b></li>
+            <li><b>가장 좋은 점을 고른다</b> — 봉우리 위에는 여유가 없다.</li>
+            <li><b>코어만 바꾸고 윤곽·스킨은 둔다.</b></li>
+            <li><b>시험 형상 없이 실제 부품을 처음 빌드한다.</b></li>
+            <li><b>As-built 만 보고 열처리 후를 보지 않는다(반대도 마찬가지).</b></li>
+            <li><b>한 번의 빌드로 "고정"을 선언한다.</b></li>
+            <li><b>장비·소프트웨어·분말이 바뀌었는데 재검증을 건너뛴다.</b></li>
+            <li><b>데이터시트 비교 때 세트·방향·상태를 확인하지 않는다.</b></li>
+          </ol>
+
+          <H3>13.12 참고 문헌과 출처</H3>
+          <p className="text-[12px] text-muted-foreground">본문 수치는 아래 문헌·문서에서 인용했다. 연도는 출판 연도이고, 링크는 공개 열람이 가능한 사본이나 DOI 이다.</p>
+          <ul className="list-disc pl-5 space-y-1 text-[12.5px] leading-relaxed">
+            <li>C. Kamath, B. El-dasher, G. F. Gallegos, W. E. King, A. Sisto, "Density of additively-manufactured, 316L SS parts using laser powder-bed fusion at powers up to 400 W", Int. J. Adv. Manuf. Technol. 74 (2014) 65–78 — <ExtLink href="https://www.osti.gov/servlets/purl/1116929">LLNL-TR-648000 (OSTI)</ExtLink> · <ExtLink href="https://link.springer.com/article/10.1007/s00170-014-5954-9">Springer</ExtLink></li>
+            <li>N. Read, W. Wang, K. Essa, M. M. Attallah, "Selective laser melting of AlSi10Mg alloy: Process optimisation and mechanical properties development", Mater. Des. 65 (2015) 417–424 — <ExtLink href="https://doi.org/10.1016/j.matdes.2014.09.044">DOI</ExtLink></li>
+            <li>J.-B. Forien, N. P. Calta, P. J. DePond, G. M. Guss, T. T. Roehling, M. J. Matthews, "Detecting keyhole pore defects and monitoring process signatures during laser powder bed fusion", Addit. Manuf. 35 (2020) 101336 — <ExtLink href="https://www.osti.gov/servlets/purl/1635089">OSTI 저자 사본</ExtLink></li>
+            <li>W. E. King et al., "Observation of keyhole-mode laser melting in laser powder-bed fusion additive manufacturing", J. Mater. Process. Technol. 214 (2014) 2915–2925 — <ExtLink href="https://www.semanticscholar.org/paper/Observation-of-keyhole-mode-laser-melting-in-laser-King-Barth/43393f61f58a2442154276fbf97c0cb5caf4ff6f">서지 정보</ExtLink></li>
+            <li>M. Tang, P. C. Pistorius, J. L. Beuth, "Prediction of lack-of-fusion porosity for powder bed fusion", Addit. Manuf. 14 (2017) 39–48 — <ExtLink href="https://doi.org/10.1016/j.addma.2016.12.001">DOI</ExtLink></li>
+            <li>W. Wang, J. Ning, S. Y. Liang, "Analytical prediction of balling, lack-of-fusion and keyholing thresholds in powder bed fusion", Appl. Sci. 11 (2021) 12053 — <ExtLink href="https://doi.org/10.3390/app112412053">DOI (공개)</ExtLink></li>
+            <li>I. Yadroitsev, A. Gusarov, I. Yadroitsava, I. Smurov, "Single track formation in selective laser melting of metal powders", J. Mater. Process. Technol. 210 (2010) 1624–1631 — <ExtLink href="https://www.researchgate.net/publication/223207223_Single_track_formation_in_selective_laser_melting_of_metal_powders">서지 정보</ExtLink></li>
+            <li>U. S. Bertoli et al., "On the limitations of volumetric energy density as a design parameter for selective laser melting", Mater. Des. 113 (2017) 331</li>
+            <li>R. Cunningham et al., "Keyhole threshold and morphology in laser melting revealed by ultrahigh-speed x-ray imaging", Science 363 (2019) 849–852 — <ExtLink href="https://doi.org/10.1126/science.aav4687">DOI</ExtLink></li>
+            <li>A. A. Martin et al., "Dynamics of pore formation during laser powder bed fusion additive manufacturing", Nat. Commun. 10 (2019) 1987 — <ExtLink href="https://doi.org/10.1038/s41467-019-10009-2">DOI (공개)</ExtLink></li>
+            <li>S. A. Khairallah et al., "Laser powder-bed fusion additive manufacturing: Physics of complex melt flow and formation mechanisms of pores, spatter, and denudation zones", Acta Mater. 108 (2016) 36–45 — <ExtLink href="https://doi.org/10.1016/j.actamat.2016.02.014">DOI</ExtLink></li>
+            <li>M. J. Matthews et al., "Denudation of metal powder layers in laser powder bed fusion processes", Acta Mater. 114 (2016) 33–42 — <ExtLink href="https://doi.org/10.1016/j.actamat.2016.05.017">DOI</ExtLink></li>
+            <li>J. H. Martin et al., "3D printing of high-strength aluminium alloys", Nature 549 (2017) 365–369 — <ExtLink href="https://doi.org/10.1038/nature23894">DOI</ExtLink></li>
+            <li>L. N. Carter, C. Martin, P. J. Withers, M. M. Attallah, "The influence of the laser scan strategy on grain structure and cracking behaviour in SLM powder-bed fabricated nickel superalloy", J. Alloys Compd. 615 (2014) 338–347 — <ExtLink href="https://doi.org/10.1016/j.jallcom.2014.06.172">DOI</ExtLink></li>
+            <li>P. Mercelis, J.-P. Kruth, "Residual stresses in selective laser sintering and selective laser melting", Rapid Prototyp. J. 12 (2006) 254–265 — <ExtLink href="https://doi.org/10.1108/13552540610707013">DOI</ExtLink></li>
+            <li>S. J. Gordon et al., "Defect structure process maps for laser powder bed fusion additive manufacturing", Addit. Manuf. 36 (2020) 101552 — <ExtLink href="https://doi.org/10.1016/j.addma.2020.101552">DOI</ExtLink></li>
+            <li>A. B. Anwar, Q.-C. Pham, "Selective laser melting of AlSi10Mg: Effects of scan direction, part placement and inert gas flow velocity on tensile strength", J. Mater. Process. Technol. 240 (2017) 388–396 — <ExtLink href="https://www.sciencedirect.com/science/article/abs/pii/S0924013616303648">ScienceDirect</ExtLink></li>
+            <li>F. Calignano, "Design optimization of supports for overhanging structures in aluminum and titanium alloys by selective laser melting", Mater. Des. 64 (2014) 203–213 — <ExtLink href="https://doi.org/10.1016/j.matdes.2014.07.043">DOI</ExtLink></li>
+            <li>스캔 회전 사용례: "Influence of Scanning Strategy Parameters on Residual Stress in the SLM Process According to the Bridge Curvature Method for AISI 316L", Materials 13 (2020) 1659 — <ExtLink href="https://doi.org/10.3390/ma13071659">DOI</ExtLink></li>
+            <li>Renishaw plc, "Design for metal AM — a beginner's guide", 2017 — <ExtLink href="https://www.renishaw.com/resourcecentre/download/feature-article-design-for-metal-am-a-beginners-guide--111752?userLanguage=en">Renishaw</ExtLink></li>
+            <li>EOS GmbH, Process Data Sheet "EOS Aluminium AlSi10Mg for EOS M290, 30 µm" — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um">EOS 자료실</ExtLink></li>
+            <li>EOS GmbH, Process Data Sheet "EOS Aluminium AlSi10Mg for EOS M290, 60 µm" — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-60um">EOS 자료실</ExtLink></li>
+            <li>M. Walter (EOS), D. Bauer (Linde), "The Influence of Process Gas on Additively Manufactured AlSi10Mg", 백서 — <ExtLink href="https://assets.linde.com/-/media/celum-connect/2023/10/13/17/46/eos_whitepaper_linde_en_web_172092.pdf">PDF</ExtLink></li>
+            <li>ISO/ASTM 52941:2020 (ASTM F3472-20) — <ExtLink href="https://www.astm.org/f3472-20.html">ASTM</ExtLink></li>
+            <li>ISO/ASTM 52904:2024 — <ExtLink href="https://www.dinmedia.de/en/standard/iso-astm-52904/382366027">DIN Media 서지</ExtLink> · <ExtLink href="https://webstore.ansi.org/standards/iso/ISOASTMFDIS529042024">ANSI 웹스토어</ExtLink></li>
+            <li>SAE AMS7003 Laser Powder Bed Fusion Process — <ExtLink href="https://saemobilus.sae.org/standards/ams7003-laser-powder-bed-fusion-process">SAE Mobilus</ExtLink></li>
+            <li>NASA MSFC-STD-3716 · MSFC-SPEC-3717 — <ExtLink href="https://www.nasa.gov/wp-content/uploads/2015/04/techbul-17-01-rev3.pdf">NASA 기술 회보 17-01</ExtLink> · <ExtLink href="https://ntrs.nasa.gov/api/citations/20190002140/downloads/20190002140.pdf">NTRS 20190002140 (QMP)</ExtLink></li>
+            <li>NASA-STD-6030 — <ExtLink href="https://standards.nasa.gov/standard/nasa/nasa-std-6030">NASA 표준 페이지</ExtLink> · NASA-STD-6033 — <ExtLink href="https://www.nasa.gov/centers-and-facilities/nesc/nasa-additive-manufacturing-standards-support-human-spaceflight">NESC 해설</ExtLink></li>
+            <li>A. Glendening, R. Russell, "NASA's Standards and Qualification for Additive Manufacturing", TRISMAC 2021 — <ExtLink href="https://ntrs.nasa.gov/api/citations/20210013995/downloads/NASA_Glendening_TRISMAC%202021_Final_4_30.pdf">NTRS 20210013995</ExtLink></li>
+            <li>FAA Advisory Circular 33.15-3 "Powder Bed Fusion AM Process for Aircraft Engine Parts and Repairs" — <ExtLink href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf">FAA</ExtLink></li>
+            <li>NIST/SEMATECH e-Handbook of Statistical Methods, §5 Process Improvement (실험계획) — <ExtLink href="https://www.itl.nist.gov/div898/handbook/pri/pri.htm">NIST</ExtLink></li>
+            <li>합금별 PBF 소재 규격: ASTM F3184(316L), F3055(Inconel 718), F3001·F3302(Ti-6Al-4V), F3318(AlSi10Mg)</li>
+          </ul>
   </>);
 }

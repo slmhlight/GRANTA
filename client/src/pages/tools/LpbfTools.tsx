@@ -1,5 +1,5 @@
 /*
- * LPBF 대체 판단 도구 — 후보 비교 · 공정 지표 · 빌드 시간 · 부품 비용. 수식은 lib/decision-calcs.ts, 원리는 가이드 16.2.5 · 16.5.
+ * LPBF 대체 판단 도구 — 후보 비교 · 공정 지표 · 빌드 시간 · 부품 비용. 수식은 lib/decision-calcs.ts, 원리는 가이드 12장 · 13.5.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
@@ -101,8 +101,8 @@ export function LpbfMatch() {
     <ToolCard
       title="LPBF 대체 후보 비교"
       intro={<>지금 쓰는 금속을 고르면 그 항복·인장·연신 값이 요구값으로 채워집니다. <b>도면이나 규격이 요구하는 최소값</b>으로 고친 뒤, 이 앱의 LPBF 재료를 합금과 열처리 상태별로 견줍니다. 빈칸은 비교하지 않습니다.</>}
-      note={<>통과했다는 것은 <b>시험해 볼 후보</b>라는 뜻입니다. 표면과 결함의 영향은 들어 있지 않고, 피로강도는 시험 조건이 재료마다 달라 참고용입니다. 이름을 눌러 상세에서 출처를 확인하세요(돌아와도 입력은 남습니다). 후보를 정했으면 <Link href="/guide/ch16#16.2.9" className="text-accent hover:underline">업체에 물을 것(16.2.9)</Link>으로 넘어가세요.</>}
-      guideLabel="Guide 16.5.1 요구값으로 후보 좁히기"
+      note={<>통과했다는 것은 <b>시험해 볼 후보</b>라는 뜻입니다. 표면과 결함의 영향은 들어 있지 않고, 피로강도는 시험 조건이 재료마다 달라 참고용입니다. 이름을 눌러 상세에서 출처를 확인하세요(돌아와도 입력은 남습니다). 후보를 정했으면 <Link href="/guide/ch13#13.9" className="text-accent hover:underline">업체에 물을 것(13.9)</Link>으로 넘어가세요.</>}
+      guideLabel="Guide 12.1 요구값으로 후보 좁히기"
     >
       {failed && (
         <div role="alert" className="rounded border border-rose-200 bg-rose-50 p-2 text-[12px] text-rose-800 mb-2">
@@ -219,7 +219,7 @@ export function LpbfMatch() {
             {flags.cau && <p><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</p>}
             {flags.lo && <p><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</p>}
             {flags.tcg && <p><b>*</b> 열처리 상태를 구분하지 않은 합금 대표값입니다. 알루미늄·구리에서는 As-built 가 이보다 낮은 것이 보통입니다.</p>}
-            {flags.tcd && <p><b>†</b> 전기전도도에서 환산한 값입니다(측정값 아님, 가이드 16.5.6).</p>}
+            {flags.tcd && <p><b>†</b> 전기전도도에서 환산한 값입니다(측정값 아님, 가이드 12.6).</p>}
             {flags.dir && <p><b>°</b> 방향별 값이 없어 대표값으로 비교했습니다.</p>}
           </div>
         </>
@@ -243,7 +243,7 @@ export function LpbfWindow() {
       title="LPBF 공정 지표 (에너지 밀도 · 겹침 · 빌드레이트)"
       intro={<>E = P/(v·h·t). 겹침은 (h/W)² + (t/D)² ≤ 1 (Tang 외 2017). W·D 는 자기 장비에서 <b>단일 트랙 단면</b>을 재서 넣습니다. 처음 값의 P·v·h·t 는 Read 외(2015)의 AlSi10Mg 시편이고 D 는 연습용입니다.</>}
       note={<>에너지 밀도가 같아도 결과는 다를 수 있습니다. 같은 장비·합금 안에서 조건을 견줄 때만 쓰세요. 겹침 식은 융합 불량만 보며 키홀·볼링·균열은 판정하지 않습니다. 깊이 D 는 <b>분말층 윗면</b>부터입니다. 논문이나 단면에서 기판 윗면 아래로 쟀다면 층 두께를 더해 넣으세요.</>}
-      guideLabel="Guide 16.2.5 에너지 지표와 겹침 판정식"
+      guideLabel="Guide 13.5 에너지 지표와 겹침 판정식"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
         <NumField id="lw-P" label="출력 P (W)" value={P} onChange={setP} issue={issueOf(issues, 'P')} />
@@ -293,7 +293,7 @@ export function BuildTime() {
       title="빌드 시간 어림"
       intro={<>녹이는 시간(부피 ÷ 빌드레이트)과 층마다 드는 시간(층 수 × 도포)을 더합니다. 파라미터 세트를 고르면 EOS 데이터시트의 층 두께와 빌드레이트가 들어갑니다. 도포 시간 10 s 는 가정입니다.</>}
       note={<>여러 레이저가 쉬지 않고 일한다고 본 <b>하한</b>입니다. 윤곽·스킨 스캔, 레이저 이동, 예열·냉각, 분말 회수와 열처리는 들어 있지 않습니다. 부피에는 지지대도 넣으세요.</>}
-      guideLabel="Guide 16.5.5 빌드 시간과 비용"
+      guideLabel="Guide 12.5 빌드 시간과 비용"
     >
       <div className="mb-2">
         <label htmlFor="bt-set" className={Lab}>파라미터 세트 (EOS 데이터시트)</label>
@@ -350,7 +350,7 @@ export function PartCost() {
       title="LPBF 부품 비용 어림"
       intro={<>한 판에 드는 분말·장비 시간·준비 비용을 부품 수로 나누고 부품마다 드는 후처리를 더합니다. 처음 값은 316L 100 cm³ 부품이고, <b>단가는 모두 연습용 가정</b>입니다. 업체 견적의 숫자로 바꿔 넣으세요.</>}
       note={<>LPBF 용 분말은 봉재보다 훨씬 비쌉니다. 10 kg 소량 공개 가격으로 316L 은 kg당 약 $35~68, Inconel 718 은 $83~100, Ti-6Al-4V 는 약 $127, AlSi10Mg 는 약 $38 입니다(2026-12, additiveplus.com · aometal.com). 재료 상세의 단가는 원소재(봉·판) 기준이라 여기에 그대로 넣으면 안 됩니다. 이윤·개발비·불량률은 들어 있지 않습니다.</>}
-      guideLabel="Guide 16.5.5 빌드 시간과 비용"
+      guideLabel="Guide 12.5 빌드 시간과 비용"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
         <NumField id="pc-vol" label="한 판의 녹일 부피 (cm³)" value={volume} onChange={setVolume} issue={issueOf(issues, 'volume')} />

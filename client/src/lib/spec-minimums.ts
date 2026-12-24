@@ -21,7 +21,7 @@ export const SPEC_MINIMUMS: Record<string, SpecMinimum[]> = Object.fromEntries(O
   'MET-0713': { ...S304L, spec: 'ASTM A240 (304)', yield_strength: 205, uts: 515 },
   'MET-0183': A6061, 'MET-0184': A6061,
   'MET-0826': { spec: 'ASTM A564 · AMS 5643 (H900)', form: '봉', yield_strength: 1170, uts: 1310, elongation: 10, src: 'Upmet 17-4 PH 데이터시트', url: PH174 },
-  'MET-0823': { spec: 'AMS 5643 (H1025)', form: '봉', yield_strength: 1000, uts: 1070, elongation: 12, src: 'Upmet 17-4 PH 데이터시트', url: PH174, note: 'LPBF 17-4PH 를 H1025 로 처리한 자료는 이 앱에 없습니다. H900 이 통과해도 그대로 바꾸지 마세요 — H1025 는 보통 강도를 조금 내주고 인성과 응력부식 저항을 얻으려고 고릅니다. 공급사에 H1025 처리 시편의 값을 요청하세요(가이드 16.3.5).' },
+  'MET-0823': { spec: 'AMS 5643 (H1025)', form: '봉', yield_strength: 1000, uts: 1070, elongation: 12, src: 'Upmet 17-4 PH 데이터시트', url: PH174, note: 'LPBF 17-4PH 를 H1025 로 처리한 자료는 이 앱에 없습니다. H900 이 통과해도 그대로 바꾸지 마세요 — H1025 는 보통 강도를 조금 내주고 인성과 응력부식 저항을 얻으려고 고릅니다. 공급사에 H1025 처리 시편의 값을 요청하세요(가이드 14.5).' },
   'MET-0928': [
     { spec: 'AMS 4928 (50.8 mm 이하)', form: '봉·단조, Annealing, 단면 2 in 이하', yield_strength: 862, uts: 931, elongation: 10, src: 'AMS 4928 치수별 표(Service Steel Aerospace)', url: 'https://www.ssa-corp.com/en/Ti-6Al-4V-Titanium-AMS-4928-UNSR56400.php' },
     { spec: 'AMS 4928 (50.8 mm 초과) · ASTM B348 Gr5', form: '봉·단조, Annealing, 단면 2 in 초과 6 in 이하', yield_strength: 828, uts: 895, elongation: 10, src: 'AMS 4928 치수별 표(Service Steel Aerospace)', url: 'https://www.ssa-corp.com/en/Ti-6Al-4V-Titanium-AMS-4928-UNSR56400.php' },

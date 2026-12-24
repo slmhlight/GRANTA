@@ -5,17 +5,11 @@
  */
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { Menu, X, BookMarked, Home as HomeIcon, Search, type LucideIcon } from 'lucide-react';
+import { Menu, X, Home as HomeIcon, Search } from 'lucide-react';
+import { PARTS, type TocItem } from './toc';
 import { searchGuide, searchTokens, type GuideIndexEntry } from './index-entries';
 import { GuideSearchHit } from './GuideSearchHit';
 import { scanSections, SectionLinks, type SectionItem } from './ChapterSubToc';
-
-export interface TocItem {
-  id: string;
-  n: number;
-  label: string;
-  icon: LucideIcon;
-}
 
 export function GuideSidebar({ toc, section, isRead, onSearchPick }: { toc: TocItem[]; section?: string; isRead: (id: string) => boolean; onSearchPick?: (e: GuideIndexEntry) => void }) {
   const [drawer, setDrawer] = useState(false);
@@ -61,37 +55,33 @@ export function GuideSidebar({ toc, section, isRead, onSearchPick }: { toc: TocI
       >
         <HomeIcon className="w-4 h-4 flex-shrink-0" /> 가이드 홈
       </Link>
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground/70 px-3 pt-2 pb-1 font-semibold">챕터</div>
-      <ol className="space-y-0.5">
-        {toc.map((t) => {
-          const active = section === t.id;
-          const read = isRead(t.id);
-          const Icon = t.icon;
-          return (
-            <li key={t.id}>
-              <Link
-                href={`/guide/${t.id}`}
-                onClick={onNavigate}
-                className={`flex items-start gap-2 px-3 py-1.5 rounded-md transition-colors ${active ? 'bg-accent/15 text-accent font-semibold' : 'text-foreground/75 hover:bg-muted/60'}`}
-              >
-                <span className={`text-[10px] w-5 flex-shrink-0 text-center rounded font-bold py-0.5 mt-0.5 ${read ? 'bg-emerald-100 text-emerald-700' : active ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>
-                  {read ? '✓' : t.n}
-                </span>
-                {Icon && <Icon className="w-3.5 h-3.5 flex-shrink-0 mt-1 opacity-70" />}
-                <span className="leading-snug text-[12.5px]">{t.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground/70 px-3 pt-3 pb-1 font-semibold">참고</div>
-      <Link
-        href="/guide/chGloss"
-        onClick={onNavigate}
-        className={`flex items-center gap-2 px-3 py-1.5 rounded-md transition-colors ${section === 'chGloss' ? 'bg-violet-100 text-violet-800 font-semibold' : 'text-violet-700/80 hover:bg-violet-50'}`}
-      >
-        <BookMarked className="w-4 h-4 flex-shrink-0" /> 기술용어 사전
-      </Link>
+      {PARTS.map((part, pi) => (
+        <section key={part}>
+          <h2 className="text-[10.5px] tracking-wide text-muted-foreground px-3 pt-2.5 pb-1 font-semibold">{pi + 1}부 · {part}</h2>
+          <ol className="space-y-0.5">
+            {toc.filter((t) => t.part === pi + 1).map((t) => {
+              const active = section === t.id;
+              const read = isRead(t.id);
+              const Icon = t.icon;
+              return (
+                <li key={t.id}>
+                  <Link
+                    href={`/guide/${t.id}`}
+                    onClick={onNavigate}
+                    className={`flex items-start gap-2 px-3 py-1.5 rounded-md transition-colors ${active ? 'bg-accent/15 text-accent font-semibold' : 'text-foreground/75 hover:bg-muted/60'}`}
+                  >
+                    <span className={`text-[10px] w-5 flex-shrink-0 text-center rounded font-bold py-0.5 mt-0.5 ${read ? 'bg-emerald-100 text-emerald-700' : active ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>
+                      {read ? '✓' : t.n}
+                    </span>
+                    <Icon className="w-3.5 h-3.5 flex-shrink-0 mt-1 opacity-70" />
+                    <span className="leading-snug text-[12.5px]">{t.label}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
     </nav>
   );
 

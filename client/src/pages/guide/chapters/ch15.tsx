@@ -1,138 +1,153 @@
-/*
- * Guide ch15 본문 — 재료 개발 계보. 다른 챕터와 같은 이유로 컴포넌트가 아니라 호출되는 순수 함수다
- * (훅 금지 · GlossaryText 자동링크 walker 가 완성된 트리를 걸어야 한다). 지도만 상태를 가진 컴포넌트.
- * 표·카드는 data/alloy-lineage.json(해석본)에서 그린다.
- */
+/* Guide ch15 — 측정의 기초. 도표: scripts/guide-figures/{measure,analysis}.py. 도표의 시험값은 계산 연습용 가상값이다. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { Link } from 'wouter';
-import { Note, H3 } from '../components';
-import { LineageMap } from '../LineageMap';
-import {
-  LINEAGE, ROUTE_LABEL, lineageLabel, lineageNode, lpbfGroup, membersByBase, explorerHref, familyHref, nodeHref, type LineageRoute,
-} from '@/lib/alloy-lineage';
-
-const exampleHref = (id: string) => {
-  const node = lineageNode(id);
-  if (node) return nodeHref(node);
-  const lp = lpbfGroup(id);
-  return lp ? `${familyHref(lp.family.id)}#lp-${lp.group.story}` : '/guide/ch15';
-};
-
-const ROUTE_NOTE: Record<LineageRoute, string> = {
-  direct: '기존 단조·주조 조성을 그대로 분말로 만들어 인쇄한다 — 비교 기준이 되는 기존 재료가 분명하다.',
-  cast: '주조용으로 다듬어진 조성이 레이저 용융에도 잘 맞아 그대로 넘어왔다.',
-  am: '기존 조성이 응고 균열 등으로 인쇄되지 않아, 프린팅을 전제로 새로 설계된 합금이다.',
-};
+import { F, Note, ExtLink, H3, Step } from '../components';
+import { GuideFigure } from '../guide-figures';
+import { P, tbl, h4, small, sec } from '../blocks';
 
 export default function ch15Body() {
-  const routes: LineageRoute[] = ['direct', 'cast', 'am'];
   return (<>
-          <H3>15.1 합금은 앞 합금의 한계에서 태어난다</H3>
-          <p className="text-sm leading-relaxed">기존 금속 부품을 LPBF 로 바꿀 때 첫 질문은 "이 재료의 어느 친척이 LPBF 로 만들어지는가" 다. 합금 대부분은 앞 합금이 부딪힌 한계 — 녹, 염화물 공식, 용접부 Sensitization, 고온 크리프 — 를 풀려고 태어났다. 그래서 기존 소재가 계보의 어디에 있는지 알면, 같은 문제를 이미 푼 형제·후손 가운데 LPBF 재료로 들어와 있는 것을 곧바로 찾을 수 있다.</p>
-          <p className="text-sm leading-relaxed">계보는 LPBF 에서 끝나지 않는다. 내진 H형강, 초초임계 발전 배관, Al-Li 날개 외피, 단결정 터빈 블레이드처럼 오늘도 단조·압연·주조로 만드는 현역 합금까지 이어 그렸다. 기존 부품의 재료가 그런 노드라면, 그 노드가 왜 나왔는지(풀려던 문제)를 읽고 같은 갈래에서 LPBF 재료가 있는 가장 가까운 노드와 요구 물성을 비교한다.</p>
-          <Note tone="tip" title="지도 읽는 법">
-            <p>상자는 합금(실선)이나 공정·사건(점선), 선은 "왜 갈라졌나", 상자 귀퉁이의 LPBF 표시는 같은 합금의 LPBF 재료가 DB 에 있다는 뜻이고, 맨 아래 띠의 칩은 LPBF 재료 묶음이다. 처음에는 핵심 갈래만 보이고 "전체"를 누르면 모든 노드가 펼쳐진다. 상자를 누르면 개발 사유, 스토리 본문 인용 근거, DB 의 같은 합금 재료(단조·주조·LPBF)가 열린다. 열 제목을 누르면 그 family 의 갈래별 계보 페이지로 간다.</p>
+          <p className={P}>파라미터를 잡고(Ch.13) 열처리 경로를 정했다면(Ch.14), 마지막 관문은 "이 부품이 데이터시트에 적힌 그 재료가 맞는가"를 숫자로 확인하는 일이다. 이 장은 어떤 시험을 하든 먼저 정해야 하는 것, 곧 무엇을 어떤 방법으로 재고, 왜 숫자가 흩어지며, 시편을 어떻게 몇 개 만들지를 다룬다. 시험 방법 하나하나는 {sec('16')}(재료 속을 들여다보는 분석)과 {sec('17')}(성능과 표면의 시험)에, 결과를 합격·불합격으로 바꾸는 일은 {sec('18')}에 있다.</p>
+          <p className={P}>재료를 처음 배우는 사람은 15.2~15.4 에서 용어와 원리를 잡으면 된다. 시험을 직접 계획하는 사람은 {sec('18.2')}의 시험 계획표와 점검표를 먼저 열어 두고, 모르는 항목이 나오면 해당 절로 돌아온다.</p>
+
+          <H3>15.1 무엇을 어떤 방법으로 재나</H3>
+          <p className={P}>장비가 아니라 질문에서 시작한다. 아래 표에서 질문을 찾고, 1순위 방법으로 재고, 결론이 돈이나 안전에 걸리면 둘째 방법으로 한 번 더 확인한다.</p>
+          {tbl(['알고 싶은 것', '1순위', '확인용', '놓치기 쉬운 점', '절'], [
+            ['성적서의 조성이 맞나', '스파크 OES · ICP-OES', '형광 X선, 다른 기관', '탄소·황·산소·질소·수소는 따로 잰다', sec('16.1')],
+            ['이 입자는 무엇인가', 'SEM-EDS', 'EPMA, TEM 회절', '입자가 작으면 둘레의 바탕 금속이 함께 찍힌다', sec('16.1')],
+            ['어떤 상이 얼마나 있나', 'XRD', 'EBSD, TEM', '몇 % 미만의 상과 나노 석출상은 안 보인다', sec('16.3')],
+            ['결정립이 얼마나 크고 길쭉한가', 'EBSD', '에칭 + 광학현미경', '쌓는 방향을 품은 면과 층 면을 둘 다 본다', sec('16.4')],
+            ['빈틈없이 치밀한가', '아르키메데스 + 단면', 'X선 CT', '기준 밀도에 따라 0.2 %p 가 움직인다', sec('16.5')],
+            ['안에 균열이나 결함이 있나', 'X선 CT', '초음파, 단면', '큰 니켈·구리 부품은 X선이 뚫지 못한다', sec('16.6')],
+            ['표면으로 열린 균열이 있나', '침투 검사(PT · FPI)', '와전류', '거친 As-built 면은 온통 빛나 판정이 안 된다', sec('16.6')],
+            ['분말이 바뀌었나', '산소·질소 분석, 입도', 'SEM, 유동도', '평균은 멀쩡하고 일부 입자만 나쁠 수 있다', sec('16.7')],
+            ['강한가, 잘 늘어나나', '인장 시험', '경도', '방향과 표면을 맞추지 않으면 비교가 안 된다', sec('17.2')],
+            ['반복 하중에 버티나', '피로 시험', '파면 SEM', '표면과 가장 큰 결함이 값을 정한다', sec('17.5')],
+            ['열·전기를 잘 통하나', '레이저 플래시, 와전류 전도도', '4단자 저항', '시편을 뽑은 방향이 곧 결과다', sec('17.7')],
+            ['잔류응력이 남았나', 'X선 회절 응력 측정', '구멍 뚫기, 컨투어 법', '표면 값으로 속을 말할 수 없다', sec('17.9')],
+            ['녹슬거나 새지 않나', '분극 시험, 내압 시험', '침지 시험', '연마한 시편의 값은 As-built 면을 대신하지 못한다', sec('17.10')],
+          ], ['w-[21%]', 'w-[20%]', 'w-[17%]', '', 'w-[7%]'])}
+          <GuideFigure id="an-scale" caption="그림 · 작은 것을 보는 방법은 좁은 곳만 본다. 막대의 왼쪽 끝은 그 방법이 구분하는 가장 작은 크기, 오른쪽 끝은 한 번에 보는 넓이다. 장비마다 몇 배씩 다르므로 자릿수만 읽는다." />
+          <p className={P}>한 방법으로 모든 크기를 볼 수는 없다. 그래서 넓게 보는 방법으로 이상한 곳을 찾고, 좁게 보는 방법으로 그 자리를 들여다보는 순서를 지킨다. 예를 들어 Inconel 718 이라면 CT 와 단면으로 기공을, SEM 으로 셀 구조와 Laves 상을, TEM 으로 γ″ 석출상을 본다. 좁은 방법의 사진 한 장은 어디서 찍었는지를 함께 적어야 부품에 대한 말이 된다.</p>
+          {h4('정성 · 반정량 · 정량')}
+          <p className={P}>같은 장비를 써도 답의 등급이 다르다. <b>정성</b>은 "있다, 무엇이다"까지, <b>반정량</b>은 순서와 대략의 크기까지, <b>정량</b>은 오차를 붙일 수 있는 숫자다. 정량이라고 말하려면 교정(기준 물질로 맞췄나), 불확도(얼마나 틀릴 수 있나), 대표성(몇 군데를 쟀나)이 모두 있어야 한다.</p>
+          {tbl(['알고 싶은 것', '정성', '반정량', '정량'], [
+            ['조성', 'EDS 피크로 원소 확인', '표준 시편 없는 EDS, 휴대형 형광 X선', '표준 물질로 교정한 OES · ICP · 연소법'],
+            ['상', 'XRD 피크 위치', '피크 높이 비교', '표준과 결정 방향을 확인한 리트벨트 해석'],
+            ['기공', '연마면 사진', '사진 한 장의 면적률', '여러 단면의 통계, voxel 과 문턱값을 밝힌 CT'],
+            ['결함 검사', '보인다 / 안 보인다', '대비 시편과 비교', '탐지 확률 곡선의 a90/95'],
+            ['파면', '딤플 · 벽개 · 줄무늬 구별', '균열이 시작된 자리와 크기', '줄무늬 간격으로 균열 속도 계산'],
+          ], ['w-[14%]', 'w-[24%]', 'w-[29%]', ''])}
+          <Note tone="info" title="여기서 다루지 않는 방법">
+            <p>원자 탐침(APT)은 원자 하나하나의 위치로 수 nm 군집과 입계 편석을 세고, 중성자 회절은 수 cm 두께 속의 잔류응력과 상을 잰다. 방사광 X선은 층 속 깊은 곳을 빠르게 찍고, 딥러닝 영상 분석은 결정립계나 기공을 자동으로 그린다. 모두 연구 기관의 장비나 별도의 검증이 있어야 쓰는 방법이라 이름만 적어 둔다.</p>
+          </Note>
+          <Note tone="warn" title="규격 번호를 읽는 법">
+            <p>Ch.15~18 의 규격은 시험 방법의 이름표다. 규격은 개정되거나 철회되므로 인용할 때는 최신 판과 상태를 확인한다. 예를 들어 좌표계·방향 표기를 정한 ISO/ASTM 52921 은 철회되어 ISO 17295:2023 으로 대체되었지만, ISO/ASTM 52909 는 아직 52921 의 표기 원칙을 인용한다. 그래서 두 가지를 함께 적는다.</p>
           </Note>
 
-          <H3>15.2 계보 지도 — {LINEAGE.families.length}개 family, 1868년부터 오늘까지</H3>
-          <LineageMap />
-
-          <H3>15.3 갈래를 만든 문제들</H3>
-          <p className="text-sm leading-relaxed">지도의 갈래마다 붙은 라벨을 문제별로 모으면, 합금 설계가 되풀이해 온 답이 보인다. 맨 아래 줄이 LPBF 가 새로 만든 문제다.</p>
-          <div className="overflow-x-auto my-3">
-            <table className="w-full text-[12.5px] border border-border rounded">
-              <thead>
-                <tr className="bg-muted/60">
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">문제</th>
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">해법</th>
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border">계보의 예</th>
-                </tr>
-              </thead>
-              <tbody>
-                {LINEAGE.problems.map((p, i) => (
-                  <tr key={p.problem} className={i % 2 ? 'bg-muted/20' : ''}>
-                    <td className="px-2 py-1.5 border-b border-border/50 font-semibold whitespace-nowrap align-top">{p.problem}</td>
-                    <td className="px-2 py-1.5 border-b border-border/50 align-top">{p.answer}</td>
-                    <td className="px-2 py-1.5 border-b border-border/50 align-top">
-                      <span className="flex flex-wrap gap-1">
-                        {p.examples.map((x) => (
-                          <Link key={x} href={exampleHref(x)} className="text-[11.5px] px-1.5 py-0.5 rounded border border-accent/30 bg-accent/5 text-accent hover:bg-accent/10">
-                            {lineageNode(x) ? `${lineageNode(x)!.year_label ?? lineageNode(x)!.year} ${lineageLabel(x)}` : `LPBF ${lineageLabel(x)}`}
-                          </Link>
-                        ))}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <H3>15.4 family 별 계보</H3>
-          <p className="text-sm leading-relaxed">family 페이지는 모두 같은 틀이다 — 갈래별로 나눈 지도, 해설(뿌리와 갈래 → 갈래를 만든 문제 → 오늘의 도착점 → 대체할 때 볼 것), 갈래별 합금 카드(개발 사유·근거·어디서 왔나·DB 재료 링크), 그리고 LPBF 재료 전부의 상태별 링크.</p>
-          <div className="grid sm:grid-cols-2 gap-2 my-3">
-            {LINEAGE.families.map((f) => {
-              const nMat = f.lpbf_groups.reduce((s, g) => s + g.members.length, 0);
-              const nodes = LINEAGE.nodes.filter((n) => n.family === f.id).sort((a, b) => a.year - b.year);
-              return (
-                <Link key={f.id} href={familyHref(f.id)} className="group rounded-lg border border-border bg-card p-3 hover:border-accent/60 hover:bg-accent/5 transition-colors">
-                  <p className="text-[14px] font-bold text-foreground group-hover:underline">{f.display}</p>
-                  <p className="text-[12px] text-foreground/75 mt-0.5">{f.hook}</p>
-                  <p className="text-[11px] text-muted-foreground mt-1.5 font-mono">
-                    {nodes[0]?.year_label ?? nodes[0]?.year}–{nodes[nodes.length - 1]?.year} · 계보 {nodes.length} · LPBF {nMat}
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-
-          <H3>15.5 LPBF 가 계보에 낸 세 갈래</H3>
-          <p className="text-sm leading-relaxed">LPBF 재료는 계보에 세 가지 방식으로 들어왔다. 어느 갈래인지에 따라 "기존 재료와 무엇을 비교할지" 가 달라진다. 반대로 구조강·내열강·Al-Li·단결정 주조처럼 LPBF 재료가 없는 갈래는 계보의 끝이 단조·주조에 머물러 있다 — 그런 부품은 같은 family 의 LPBF 재료 가운데 풀려던 문제가 같은 것을 고른다.</p>
-          <div className="space-y-3 my-3">
-            {routes.map((r) => (
-              <div key={r} className="rounded-lg border border-border p-3">
-                <p className="text-[13px] font-bold">{ROUTE_LABEL[r]}</p>
-                <p className="text-[12px] text-muted-foreground mb-2">{ROUTE_NOTE[r]}</p>
-                <span className="flex flex-wrap gap-1.5">
-                  {LINEAGE.families.flatMap((f) => f.lpbf_groups.filter((g) => g.route === r).map((g) => (
-                    <Link key={g.story} href={`${familyHref(f.id)}#lp-${g.story}`} className="text-[12px] px-2 py-1 rounded-full border border-accent/40 bg-accent/5 hover:bg-accent/10" title={f.display}>
-                      {g.label}
-                    </Link>
-                  )))}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <H3>15.6 계보로 대체 후보 찾기 — 예제 3개</H3>
-          <div className="space-y-3 my-3 text-sm leading-relaxed">
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">① 단조 AA 7075 브래킷</p>
-              <p>AA 7075 는 1943년 Alcoa 의 X-7075 로 이어진 알루미늄 최고 강도 계열이지만, LPBF 로 같은 조성을 찍으면 응고 균열이 생겨 그대로 쓰기 어렵다. 그래서 후보는 같은 문제를 Sc·Zr 결정핵 등으로 푼 AM 전용 합금(Scalmalloy·A205·Aheadd CP1·Al5x1)이다. 요구 강도가 AA 6061-T6 급이면 as-built 항복강도가 그 90% 급인 AlSi10Mg 도 후보에 든다.</p>
-              <Link href={familyHref('aluminum')} className="text-accent hover:underline text-[13px] inline-block py-1">알루미늄 계보 보기</Link>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">② 단조 Inconel 718 · Waspaloy 부품</p>
-              <p>Inconel 718 은 Waspaloy 의 용접 균열을 γ″ 석출로 넘은 합금이다. LPBF 718 은 STA 표준 cycle 후 σy 1180 MPa·UTS 1310 MPa 로 단조재급 강도를 회복할 수 있어 AM 분말의 첫 선택이 됐으므로, 단조 718 부품은 STA 상태의 LPBF 718 과 비교한다. Waspaloy 급 크리프 강도가 필요하면 Waspaloy 급 강도에 용접·성형성을 개선한 Haynes 282 가 같은 니켈 계보의 LPBF 재료로 들어와 있다.</p>
-              <Link href={familyHref('nickel')} className="text-accent hover:underline text-[13px] inline-block py-1">니켈 계보 보기</Link>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">③ CuCrZr 냉각·전극 부품</p>
-              <p>CuCr1Zr 는 순동의 무름·연화를 크롬 석출로 고친 계보이고, LPBF CuCr1Zr 가 직계 후보다. 같은 묶음의 CuCr2.4 는 열처리 온도로 갈린다 — 전도도가 우선이면 700°C 상태(약 93 %IACS), 강도가 우선이면 500°C 상태(항복 725 MPa)를 본다. 로켓 연소실처럼 고온 강도가 걸리면 GRCop-42 가 같은 구리 계보의 AM 용 후속이다.</p>
-              <Link href={familyHref('copper')} className="text-accent hover:underline text-[13px] inline-block py-1">구리 계보 보기</Link>
-            </div>
-          </div>
-
-          <H3>15.7 계보 지도 밖의 LPBF 재료</H3>
-          <p className="text-sm leading-relaxed">아래 LPBF 재료는 위 {LINEAGE.families.length}개 family 계보에 넣지 않았다. 기존 부품이 이 계열이면 탐색기에서 직접 비교한다.</p>
-          <ul className="list-disc pl-6 space-y-1 text-sm my-2">
-            {LINEAGE.others.map((o) => (
-              <li key={o.story}>
-                <b>{o.label}</b> <span className="text-muted-foreground">— {o.story_display}</span>{' '}
-                {membersByBase(o.members).map(({ base, items }) => (
-                  <Link key={base} href={explorerHref(items[0].id)} className="text-accent hover:underline mr-2">{base}</Link>
-                ))}
-              </li>
-            ))}
+          <H3>15.2 같은 합금인데 숫자가 달라지는 이유</H3>
+          <p className={P}>압연한 판재는 어디서 잘라도 성질이 비슷하다. LPBF 는 수십 µm 두께의 층을 한 층씩 녹여 쌓기 때문에 "어떻게 만들었는가"가 숫자에 그대로 남는다. 아래 여섯 가지를 모르고 비교하면, 같은 합금인데도 데이터시트와 맞지 않는다고 오해하게 된다.</p>
+          {tbl(['변수', '왜 숫자가 달라지나', '비교할 때 맞출 것'], [
+            ['① 방향 (이방성)', '용융풀이 굳으며 결정이 쌓는 방향(Z)으로 길쭉하게 자라고, 층 사이에는 덜 녹은 틈이 모이기 쉽다. 그래서 방향마다 값이 다르다. 다만 어느 방향이 약한지는 합금·결함 종류·열처리 상태에 따라 다르다. 층 사이 결함이 지배하면 층을 가로지르는 Z 방향이 낮지만, Ch.14 에 실린 제조사 As-built 값에서는 316L·CoCrMo·Inconel 718 모두 세로(Z) 연신이 가로(XY)보다 높다. 일반 경향은 11.2 참고.', '시편 축의 방향(XY·XZ·ZX·Z), 15.4 의 표기'],
+            ['② 표면', 'As-built 표면은 층 계단과 반쯤 녹아 붙은 분말 때문에 거칠고, 이 요철이 작은 홈(노치)처럼 작용해 연신과 특히 피로를 떨어뜨린다. 가공한 표면과 비교하면 안 된다.', '표면 상태(As-built·가공·연마·피닝 등)'],
+            ['③ 열처리 상태', 'As-built(급랭 조직·잔류응력), Stress relief, HIP, Solution treatment + Aging 에 따라 같은 합금의 강도·연신이 크게 바뀐다. 상태별 경로는 Ch.14 참고.', '데이터시트 행의 상태와 시편의 실제 열처리 이력'],
+            ['④ 위치', '플레이트 위 위치(가스 흐름 위·아래쪽, 레이저 입사각)와 빌드 높이(시작·중간·끝)에 따라 냉각과 오염이 달라진다.', '위치 좌표와 높이를 기록, 같은 빌드의 여러 위치'],
+            ['⑤ 시편 크기·부피', '시험 부피가 크면 가장 나쁜 결함을 포함할 확률이 높아 평균 강도·피로가 낮아진다(가장 약한 고리가 전체를 정한다). 얇은 벽은 냉각 속도도 달라 조직이 다르다. 작은 시편 값을 큰 부품에 그대로 옮기지 않는다.', '시편 치수, 시험 길이(gauge length), 부품 두께'],
+            ['⑥ 시험 조건', '게이지 길이 정의, 변형 속도, 온도, 응력비 같은 시험 조건이 다르면 연신·피로 값이 달라진다.', '같은 규격의 같은 판, 같은 조건'],
+          ], ['w-[17%]', 'w-[55%]', ''])}
+          <Note tone="why" title="왜 표면이 피로를 이렇게 좌우하나요?">
+            <p>피로 파괴는 반복 하중 때문에 가장 약한 곳에서 균열이 시작되어 자라는 현상이다. 균열은 응력이 한곳에 몰리는 홈에서 시작한다. LPBF 의 As-built 표면에는 수 µm~수십 µm 깊이의 요철이 수없이 있고, 표면 근처에는 작은 기공과 반쯤 붙은 분말도 있다. 그래서 같은 재료라도 표면을 가공해 이 층을 걷어내면 피로 한도가 크게 올라간다. Ti-6Al-4V 연구에서도 가공한 시편이 As-built 시편보다 피로 수명이 길었고(Edwards · Ramulu 2014), 쇼트 피닝·원심 연마로 표면을 다듬은 LPBF 시편이 가공 시편에 가까운 피로 강도를 보였다. 다만 거칠기 숫자 하나만으로는 피로 강도를 예측하기 부족했다(Kahlin 외 2020).</p>
+          </Note>
+          <H3>15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도</H3>
+          <p className={P}>시험값은 한 번 재면 끝나는 "정답"이 아니라, 흩어지는 숫자다. 같은 빌드에서 같은 방향으로 5개를 재도 5개가 모두 다르다. 이 흩어짐을 다루는 최소한의 용어를 먼저 정리한다.</p>
+          <ul className="list-disc pl-6 mt-1 space-y-1 text-sm leading-relaxed">
+            <li><b>시편</b>: 시험하려고 만든(또는 잘라낸) 작은 조각. 같은 조건으로 만든 시편 묶음이 하나의 "표본"이다.</li>
+            <li><b>평균 <F>x̄ = (x₁ + x₂ + … + xₙ) / n</F></b>: n 개 측정값의 산술평균. 흩어짐의 중심.</li>
+            <li><b>표준편차 <F>s = √[ Σ(xᵢ − x̄)² / (n − 1) ]</F></b>: 흩어짐의 크기(단위는 측정값과 같다). 분모가 n − 1 인 것은 평균을 이미 하나 계산에 썼기 때문이다(자유도).</li>
+            <li><b>표준오차 <F>SE = s / √n</F></b>: "평균"이 얼마나 흔들리는지. 시편을 늘리면 줄어든다.</li>
+            <li><b>95 % 신뢰구간 <F>x̄ ± t · s / √n</F></b>: 같은 방법으로 시편을 새로 뽑아 구간을 만드는 일을 되풀이하면 그 구간들의 95 % 가 "참 평균"을 포함한다는 뜻이다. 이미 계산한 한 구간 안에 참 평균이 있을 확률이 95 % 라는 말이 아니다(참 평균은 하나의 고정된 값이고, 흔들리는 것은 구간이다). t 는 시편 수로 정해지는 계수(Student t 분포표, <ExtLink href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm">NIST e-Handbook 1.3.6.7.2</ExtLink>). 자유도 n − 1 이 4 이면 2.776, 9 이면 2.262.</li>
           </ul>
+          <Note tone="warn" title="신뢰구간은 '개별 부품이 들어오는 범위'가 아니다">
+            <p>신뢰구간은 평균에 대한 말이다. 부품 하나하나가 이 범위에 든다는 뜻이 아니다. 개별 값의 하한을 보증하려면 평균에서 s 의 여러 배를 뺀 "허용 하한"(A-basis · B-basis)이 필요하고, 시편 수가 적을수록 그 배수가 커진다. 이 통계 기준의 의미와 읽는 법은 {sec('19.2')}에 있다.</p>
+          </Note>
+          <Step n={1} title="같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)" formula="905 · 921 · 889 · 930 · 912" result="평균 x̄ = 4557 / 5 = 911.4 MPa" />
+          <Step n={2} title="편차를 제곱해 더한다" formula="(−6.4)² + 9.6² + (−22.4)² + 18.6² + 0.6² = 981.2" result="s = √(981.2 / 4) = 15.7 MPa  (평균의 1.7 %)" note="편차가 가장 큰 889 가 제곱합의 절반을 차지한다 — 한 개의 이상값이 s 를 크게 바꾼다." />
+          <Step n={3} title="평균의 95 % 신뢰구간을 구한다" formula="SE = 15.7 / √5 = 7.00,  t(자유도 4) = 2.776 → 2.776 × 7.00 = 19.4" result="911.4 ± 19.4 → 892.0 ~ 930.8 MPa" note="시편이 n = 3 이면 폭이 ±2.48 s, 5 이면 ±1.24 s, 10 이면 ±0.72 s, 30 이면 ±0.37 s 로 줄어든다." />
+          <GuideFigure id="ms-stat" caption="그림 · 시편 수가 늘수록 평균이 좁혀지고 방향마다 따로 본다. (a) 평균의 95 % 신뢰구간 반폭(t/√n)이 시편 수 n 에 따라 줄어드는 모양. (b) 같은 빌드에서 XY 와 Z 방향 시편 5개씩의 가상 측정값과 평균의 신뢰구간, 요구 하한(가정)." />
+          <Step n={4} title="신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)" formula="n ≥ (t · s / E)²,  E = 10 MPa" result="n = 13  (t = 2.179 → (2.179 × 16 / 10)² = 12.2 → 13 개; n = 12 이면 반폭 10.2 MPa 로 모자란다)" note="s 는 예비 시험이나 이전 빌드의 값으로 가정한다. t 가 n 에 따라 변하므로 n 을 하나씩 올리며 확인한다." />
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">개별 부품의 하한 — 허용 하한 계수 k</h4>
+          <p className={P}>신뢰구간이 평균에 대한 말이라면, "부품의 90 % 가 이 값을 넘는다"는 말은 <b>허용 하한</b> <F>x̄ − k · s</F> 로 한다. k 는 시편 수와 몇 % 를 보증할지로 정해지며, 시편이 적으면 가파르게 커진다. 아래는 값이 정규분포를 따를 때 95 % 신뢰로 말하는 한쪽 하한의 k 다(<ExtLink href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc263.htm">NIST e-Handbook 7.2.6.3</ExtLink>).</p>
+          {tbl(['시편 수 n', '3', '5', '10', '30', '100'], [
+            ['90 % 가 넘는 하한의 k', '6.16', '3.41', '2.35', '1.78', '1.53'],
+            ['99 % 가 넘는 하한의 k', '10.55', '5.74', '3.98', '3.06', '2.68'],
+          ])}
+          <Step n={5} title="위 5개 값으로 개별 부품의 하한을 말해 본다" formula="911.4 − 3.41 × 15.7 = 858,   911.4 − 5.74 × 15.7 = 821" result="90 % 는 858 MPa, 99 % 는 821 MPa 를 넘는다고 95 % 신뢰로 말할 수 있다" note="평균의 하한 892 와 크게 다르다. 요구가 860 이면 평균은 합격이지만 개별 부품의 90 % 가 넘는다고는 아직 말할 수 없다." />
+          <p className={P}>90 %·99 % 하한은 B-basis·A-basis 와 확률의 뜻이 같다. 그러나 MMPDS 의 공식 허용값은 시편 수와 lot 수, 분포 검정을 따로 요구하므로 이 계산으로 대신하지 못한다. 자기 시편 값은 <Link href="/tools?calc=stats" className="text-accent hover:underline">시편 통계와 합격 판정</Link> 도구로 바로 계산할 수 있다.</p>
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">측정 불확도 — 시편 사이의 흩어짐과는 다른 것</h4>
+          <p className={P}>시편 5개의 값이 다른 것은 재료·빌드가 실제로 흩어진 탓도 있고, <b>측정 자체의 오차(불확도)</b> 탓도 있다. 불확도에는 힘 센서의 교정 오차, 시편 치수 측정 오차, 시편을 물린 정렬 오차, 변형률 측정 오차 같은 성분이 있고, 서로 독립이면 제곱해서 더한 뒤 제곱근을 취해 합친다(<ExtLink href="https://www.bipm.org/en/committees/jc/jcgm/publications">GUM 보고서 JCGM-100 (2008)</ExtLink>): <F>u = √(u₁² + u₂² + …)</F>.</p>
+          <Step n={1} title="둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)" formula="힘 상대불확도 0.50 %,  지름 d = 6.00 mm 를 ±0.01 mm 로 측정" result="A 는 d 의 제곱 → 면적 상대불확도 2 × 0.01 / 6.00 = 0.33 %" />
+          <Step n={2} title="합성" formula="u(σ)/σ = √(0.50² + 0.33²)" result="0.60 % — 시편 사이의 s(1.7 %)보다 작으므로, 흩어짐은 재료가 만든 것이라고 읽는다" note="반대로 불확도가 s 와 비슷하면 시편이 흩어진 것인지 측정이 흩어진 것인지 구분할 수 없다." />
+          {h4('사람과 장비가 만드는 흩어짐 — 게이지 R&R')}
+          <p className={P}>같은 시편을 여러 사람이 되풀이해 재면 값이 또 흩어진다. 한 사람이 반복할 때의 흩어짐을 반복성, 사람이나 장비가 바뀔 때의 흩어짐을 재현성이라 하고, 둘을 합친 표준편차가 전체 표준편차에서 차지하는 비율을 <b>%GRR</b> 이라 한다. 관측한 분산은 부품의 분산과 측정의 분산을 더한 값이므로, 측정이 거칠면 부품이 실제보다 더 들쭉날쭉해 보인다.</p>
+          {tbl(['%GRR', '10 %', '30 %', '50 %'], [
+            ['부품의 표준편차가 부풀려지는 정도', '0.5 %', '4.8 %', '15.5 %'],
+          ], ['w-[40%]'])}
+          {small(<>계산: 1 / √(1 − GRR²) − 1. 측정 시스템 분석의 절차는 <ExtLink href="https://store.astm.org/e2782-24.html">ASTM E2782</ExtLink>, 여러 시험실 비교의 반복성·재현성은 <ExtLink href="https://store.astm.org/e0691-23.html">ASTM E691</ExtLink>.</>)}
+          <p className={P}>인장이나 경도처럼 시편이 망가지는 시험은 같은 시편을 두 번 잴 수 없다. 이때는 한 덩어리에서 나란히 잘라 낸 균일한 시편들을 "같은 시편"으로 보고 나눠 준다. 거칠기와 기공률은 사람이 재는 자리를 고르는 데서 가장 크게 갈리므로, 위치를 도면에 못 박는 것만으로 재현성이 좋아진다.</p>
+
+          <H3>15.4 시편 — 좌표계, 방향 표기, 위치, 개수</H3>
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">좌표계와 방향 표기 (ISO 17295:2023 · ISO/ASTM 52909)</h4>
+          <p className={P}>데이터시트의 "XY"나 "Z"가 무슨 뜻인지 알려면 장비 좌표계부터 알아야 한다. ISO 17295:2023(철회된 ISO/ASTM 52921 을 대신한다)은 다음처럼 정한다. 사양서에도 ISO 17295 를 적는다. <b>Z 축</b>은 층에 수직이고, 첫 층에서 다음 층으로 가는 쪽이 +Z(위)다. <b>X 축</b>은 Z 에 수직이고 장비 앞면에 나란하며, 앞면에서 볼 때 왼쪽에서 오른쪽이 +X 다. <b>Y 축</b>은 오른손 법칙을 만족하도록 정해져 보통 앞에서 뒤쪽이 +Y 다. 부품이 놓인 방향을 나타내는 "직교 방향 표기"는 <b>가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에, 가장 짧은 변의 축을 마지막에</b> 쓴다. 대칭 때문에 하나로 정해지면 글자를 줄인다.</p>
+          <GuideFigure id="ms-orientation" caption="그림 · 시편 방향 표기는 가장 긴 변의 축부터 쓴다. 빌드 플레이트 위에 눕힌 XY, 모서리로 세운 XZ, 세운 ZX 납작한 시편과, 한 글자로 쓰는 Z 방향 둥근 막대." />
+          {tbl(['표기', '뜻', '인장 시편에서는'], [
+            ['XY', '가장 긴 변이 X, 둘째가 Y (두께가 Z) — 플레이트 위에 눕힘', '층 면 안에서 당긴다. 어느 쪽이 더 강하고 연신이 큰지는 합금·상태마다 다르다'],
+            ['XZ', '가장 긴 변이 X, 둘째가 Z — 모서리로 세워 놓음', '층 면 안에서 당기되 시편 두께는 Y 방향(가장 짧은 변)'],
+            ['ZX', '가장 긴 변이 Z, 둘째가 X — 세워 놓음', '층을 가로질러 당긴다. 층 사이 결함에 가장 민감한 방향이지만, 합금·상태에 따라 연신이 더 높게 나오는 경우도 있다'],
+            ['X · Y · Z (한 글자)', '둥근 막대처럼 축 둘레로 완전 대칭이라 축 방향만으로 정해짐', '"Z 방향 둥근 시편" = 세워서 만든 둥근 막대'],
+            ['B+45 from Z', '처음 방향(Z)에서 B 축 둘레로 +45° 기울임. 0 이 아닌 각도만 적는다', '기울여 만든 막대(서포트와 표면 영향 확인용)'],
+            ['균열 시험: ZX · XY 등', '첫 글자 = 균열면에 수직인 축, 둘째 글자 = 균열이 나아가는 방향 (ISO/ASTM 52909 표 2)', '파괴인성·균열 성장 시험의 방향. S·E·M·B 는 시작·끝·중간·양쪽을 뜻하고, ZX1/4 는 빌드 시작에서 1/4 높이'],
+          ], ['w-[18%]', 'w-[44%]', ''])}
+          <Note tone="warn" title="제조사 '수평 · 수직'을 그대로 믿지 말 것">
+            <p>데이터시트의 XY·Z, 또는 horizontal·vertical 이 위 표기와 같은 뜻인지 먼저 확인한다. 같은 "XY"가 눕힌 둥근 막대(X)를 말하는 경우도 있고 납작한 시편의 XY 를 말하는 경우도 있다. 또 장비 앞면 방향, 스캔 전략, 예열 온도, 스캔 속도, 스폿 크기 같은 조건이 달라도 성질이 달라지므로 ISO/ASTM 52909 는 시험 보고서에 스캔 전략과 공정 조건(ASTM F2971 방식)을 함께 적으라고 한다.</p>
+          </Note>
+          <p className={P}><b>위치</b>는 부품(또는 시편)을 감싸는 최소 직육면체의 중심 좌표(X, Y, Z)를 빌드 플레이트 중심 원점 기준으로 적는다. 시편을 부품에서 잘라냈다면 원래 빌드 안의 위치를 같은 표기로 남긴다(ISO/ASTM 52909). 비교 가능한 보고서의 최소 항목은 ASTM F2971(AM 시편 시험 데이터 보고 실무)이 재료·장비·공정 조건·후처리 이력과 함께 요구한다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">시편을 만드는 세 가지 방법</h4>
+          {tbl(['종류', '만드는 법', '장점', '주의'], [
+            ['(가) 빌드 그대로(As-built 표면)', '시편 모양 그대로 찍는다', '실제 부품의 표면 상태를 반영. 가공 비용이 없다', '표면 거칠기·치수 편차가 큰 값 흩어짐으로 나타남. 피로·연신은 가공 시편보다 낮음'],
+            ['(나) 오버사이즈로 찍어 가공', '규격 시편보다 굵게 찍고 표면을 깎아 규격 치수로 만든다', '표면 효과를 없애 "재료 자체"의 성질을 잰다. 데이터시트 비교에 가장 적합', '깎는 두께가 부족하면 표면 근처 기공·붙은 분말층이 남는다'],
+            ['(다) 부품에서 잘라낸 소형 시편', '실제 부품의 위치·방향별로 절단', '부품 자체의 국소 성질. ISO/ASTM 52909 가 권장하는 방식(표준 형상 시편보다 부품 직접 시험을 "강력히 권장")', '소형 시편 규격(E8 subsize 등)과 크기 효과를 확인'],
+          ], ['w-[20%]', 'w-[26%]', 'w-[25%]', ''])}
+          <p className={P}><b>가공 여유(machining allowance)</b>는 표면 거칠기 깊이, 붙은 분말층, 표면 바로 아래의 기공층을 모두 걷어내고도 남는 두께여야 한다. 몇 mm 로 해야 하는지는 합금·장비·파라미터마다 달라서 일률적인 값이 없다 — 재료 규격(ASTM F2924·F3001·F3184 등)이나 공급사 지침을 따르고, 처음에는 가공 전후 시편의 값을 비교해 여유가 충분한지 확인한다. 시편 형상은 시험 규격이 정한다. 인장은 ASTM E8/E8M 의 표준 둥근 시편(지름 12.5 mm, 게이지 길이 E8 은 4D = 50 mm, E8M 은 5D = 62.5 mm)이나 소형 둥근 시편(지름 6 mm, 게이지 길이 E8 은 24 mm, E8M 은 30 mm)을 쓴다. ISO 6892-1 은 비례 게이지 L₀ = 5.65√S₀(둥근 시편은 5d)이다. <b>게이지 길이 정의가 다르면 연신율을 비교할 수 없다.</b></p>
+
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">시편을 몇 개 만들고 어디에 놓나</h4>
+          <p className={P}>개수의 출발점은 15.3 의 식 <F>n ≥ (t · s / E)²</F> 이다. 원하는 신뢰구간 폭 E 와 예비 시험의 s 로 정한다. 인증 허용값(A-basis·B-basis)에는 MMPDS 절차가 정한 표본 수와 로트 수가 따로 있다. 단순 시제품 확인이라면 {sec('17.1')}이 권하는 인장 5개 이상, 경도 10회, 피로 10~20개를 최소선으로 삼는다. NASA-STD-6030 은 독립 빌드마다 부품 등급에 따라 witness 시편의 종류와 수량을 정하며(NASA-HDBK-5026 의 작성 사례에는 등급 A 부품의 표 5 요구로 인장 coupon 2개와 피로 witness 시험이 나온다), 이처럼 개수는 대개 규격·고객 요구가 먼저 정한다.</p>
+          <GuideFigure id="ms-plate-layout" caption="그림 · witness 시편은 같은 빌드의 여러 위치와 높이에 둔다. (a) 위에서 본 플레이트에서 부품 둘레의 witness 시편 묶음 W1~W6 과 밀도 큐브, (b) 옆에서 본 세로 봉의 시작·중간·끝 높이 구간." />
+          <ol className="list-decimal pl-6 mt-1 space-y-1 text-sm leading-relaxed">
+            <li><b>같은 빌드에 같이 찍는다.</b> 부품과 다른 빌드에서 찍은 시편은 그 빌드를 대표하지 못한다. 이렇게 부품과 함께 찍어 두는 시험 시편을 증인 시편(witness coupon)이라 한다.</li>
+            <li><b>위치를 흩는다.</b> 한 곳에 모아 찍으면 그 위치의 값만 얻는다. 플레이트의 모서리·중앙·가스 흐름의 위·아래쪽에 나눈다.</li>
+            <li><b>높이를 흩는다.</b> 세로 봉은 시작(S)·중간(M)·끝(E) 높이 구간마다 시편을 떼어 시험한다(ISO/ASTM 52909 의 약자).</li>
+            <li><b>같은 후처리를 같이 한다.</b> Stress relief·HIP·Aging 은 부품과 같은 노 배치에서 같은 시간에 한다. 따로 하면 상태가 달라 비교가 의미 없다.</li>
+            <li><b>번호와 좌표를 새기고 기록한다.</b> 시편 번호, 빌드 번호, 위치 좌표, 방향 표기, 분말 로트, 후처리 이력을 시험 전에 확정한다.</li>
+          </ol>
+          <p className={P}>시편을 어떻게 만들고 평가하라는 지침은 <ExtLink href="https://store.astm.org/standards/f3122">ASTM F3122</ExtLink>(금속 AM 재료의 기계적 성질 평가 가이드 — 시험 방법 자체가 아니라 기존 시험 규격과 AM 에 특히 영향을 주는 요인을 안내하는 가이드)에 있고, 방향·위치 표기와 보고 항목은 ISO/ASTM 52909:2024 가 정한다.</p>
+          {h4('작은 시편은 값이 다르게 나온다')}
+          <p className={P}>부품이 작거나 얇으면 규격보다 가는 시편을 쓰게 된다. LPBF Inconel 625 로 지름만 줄여 견준 시험에서, 지름 5 mm 표준 시편에 대한 소형 시편의 비율은 인장강도 0.91~0.97, 항복강도 0.85~0.93 이었다(<ExtLink href="https://doi.org/10.3390/ma16144930">Paraschiv 외 2023</ExtLink>). 가늘수록 단면에 드는 결정립과 용융풀 수가 줄고 결함 하나의 몫이 커진다. 치수 오차도 커져서, 지름 3 mm 를 0.01 mm 잘못 재면 응력이 0.67 % 틀린다. 그래서 소형 시편은 표준 시편의 값과 바로 견주지 말고, 같은 치수의 소형 시편끼리 비교한다.</p>
+
+          <H3>15.5 한 번의 빌드에서 시편 뽑기</H3>
+          <p className={P}>빌드 한 번은 비싸고 느리다. 같은 판 위에 여러 시편을 함께 찍고, <b>망가지지 않는 측정부터</b> 순서대로 해서 시편 하나로 여러 답을 얻는다. 순서를 어기면 되돌릴 수 없다. 예를 들어 큐브를 먼저 잘라 버리면 밀도를 다시 잴 수 없고, 에칭을 먼저 하면 기공 사진의 테두리가 넓어진다.</p>
+          <GuideFigure id="an-build-set" caption="그림 · 비파괴 측정을 먼저, 부수는 시험을 나중에 한다. 분말은 빌드 앞뒤로 떠 두고, 바닥판에 붙어 있을 때만 잴 수 있는 것(변형 전 치수, 표면, 잔류응력)을 가장 먼저 잰다." />
+          {tbl(['시편', '개수', '재는 순서', '답하는 질문'], [
+            ['브리지 (다리 모양)', '2', '한쪽 다리를 자르고 휜 정도 → X선 응력', '잔류응력이 줄었나'],
+            ['정육면체 10 × 10 × 10 mm', '3 (판의 다른 위치)', '아르키메데스 → 두 방향 단면의 기공 → 에칭 조직 → 경도 지도', '치밀한가, 조직이 고른가'],
+            ['인장 봉, 세로(Z)', '6', '가공 → 인장 → 파면 SEM', '층을 가로지르는 방향의 강도와 연신'],
+            ['인장 봉, 눕힘(XY)', '3', '가공 → 인장', '방향 차이가 얼마나 되나'],
+            ['지름 5 mm 핀', '1', 'X선 CT', '기공이 어디에 모이고 줄지어 있나'],
+            ['45° 위·아래 면과 수직 면이 있는 조각', '1', 'Sa · Sz → 단면', '면마다 얼마나 거친가'],
+            ['분말 100 g', '2 (빌드 전·후)', '산소·질소·수소, 입도', '분말이 바뀌었나'],
+            ['여분 정육면체', '2', '재지 않고 보관', '나중에 다시 확인할 재료'],
+          ], ['w-[24%]', 'w-[15%]', 'w-[36%]', ''])}
+          {small('개수는 조건 하나를 판정하는 출발점으로 제안한 것이고 규격이 정한 수가 아니다. 고객이나 규격이 정한 수가 있으면 그것을 따른다.')}
+          <p className={P}>인장 6개면 평균의 95 % 신뢰구간이 표준편차의 약 1.05배, 3개면 2.48배다. 그래서 가로 3개로는 "세로보다 10 MPa 높다" 같은 작은 차이를 말할 수 없고, 큰 차이가 있는지만 본다.</p>
+          <p className={P}>열처리 조건을 함께 고른다면 이 묶음을 조건 수만큼 찍되, 모든 묶음을 한 판에 섞어 놓는다. 조건마다 다른 판에 찍으면 열처리 차이와 빌드 차이를 나눌 수 없다.</p>
   </>);
 }

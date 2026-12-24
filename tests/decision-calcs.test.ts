@@ -16,13 +16,13 @@ const five: GaugeSpec = { gauge: '5D', L0: 0, S0: 0 };
 const fixed = (L0: number, S0: number): GaugeSpec => ({ gauge: 'fixed', L0, S0 });
 
 describe('LPBF 공정 지표', () => {
-  it('VED·빌드레이트 — 가이드 16.2.5 계산 예 ①(Read 등 2015 시편 E)', () => {
+  it('VED·빌드레이트 — 가이드 13.5 계산 예 ①(Read 등 2015 시편 E)', () => {
     const r = lpbfWindow({ P: 175, v: 1025, h: 97.5, t: 30, W: 150, D: 100 });
     expect(r.ved).toBeCloseTo(58.4, 1);
     expect(r.rate).toBeCloseTo(2.998, 3);
     expect(r.rateCm3h).toBeCloseTo(10.79, 2);
   });
-  it('해치 상한 — 16.2.5 표(Kamath 등 2014) 네 줄', () => {
+  it('해치 상한 — 13.5 표(Kamath 등 2014) 네 줄', () => {
     for (const [W, D, h] of [[118, 205, 116.7], [109, 97, 103.7], [83, 124, 80.5], [79, 60, 68.4]]) {
       expect(lpbfWindow({ P: 300, v: 800, h: 100, t: 30, W, D }).hMax).toBeCloseTo(h, 1);
     }
@@ -57,7 +57,7 @@ describe('시편 통계', () => {
       expect(toleranceK(n, 0.99), `n=${n} 99/95`).toBeCloseTo(k99, 2);
     }
   });
-  it('가이드 16.4.2 계산 예 — 평균 911.4, s 15.7, ±19.4', () => {
+  it('가이드 15.3 계산 예 — 평균 911.4, s 15.7, ±19.4', () => {
     const { values, bad } = parseSamples('905, 921 889\n930;912');
     expect(bad).toEqual([]);
     const s = sampleStats(values);
@@ -76,7 +76,7 @@ describe('시편 통계', () => {
 });
 
 describe('아르키메데스 밀도', () => {
-  it('가이드 16.4.4 계산 예 — 4.4205 g/cm³, 99.79 %', () => {
+  it('가이드 16.5 계산 예 — 4.4205 g/cm³, 99.79 %', () => {
     const r = archimedes({ air: 14.93, water: 11.56, T: 22, ref: 4.43 });
     expect(r.rho).toBeCloseTo(4.4205, 4);
     expect(r.relative).toBeCloseTo(99.79, 2);

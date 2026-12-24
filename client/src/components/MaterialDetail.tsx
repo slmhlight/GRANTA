@@ -340,7 +340,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 </span>
               ))}
               {/* R67 #11 — MMPDS A/B basis 안내 link → Guide datasheet section */}
-              <Link href="/guide/ch13" className="ml-auto text-accent hover:underline">{lang === 'en' ? 'What A/B basis means →' : 'A/B basis 의미 →'}</Link>
+              <Link href="/guide/ch19#19.2" className="ml-auto text-accent hover:underline">{lang === 'en' ? 'What A/B basis means →' : 'A/B basis 의미 →'}</Link>
             </div>
             {(() => {
               /* R112 — Category-aware property filter. polymer 만 Tg/HDT 표시, metal/ceramic/composite 에서는 hide. */
@@ -1171,7 +1171,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 {/* W4-5 — 공정을 알려주고 끝내지 않는다. AM 은 방향·후처리에 따라 물성이 갈리므로
                     "무엇을 조심해야 하는지" 로 가는 길을 붙인다. */}
                 {processes.length > 0 && (
-                  <Link href="/guide/ch10" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
+                  <Link href="/guide/ch11" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
                     공정 주의사항 →
                   </Link>
                 )}
@@ -1272,7 +1272,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <p className="text-[10px] text-muted-foreground mt-1">
                   {t('detail.regulated.note')}{' '}
                   {/* W4-5 — 규제 표시만으로는 무엇을 해야 하는지 알 수 없다. 인증·시험 챕터로 잇는다. */}
-                  <Link href="/guide/ch11" className="text-accent hover:underline whitespace-nowrap" title="인증·가공·시제품 시험 — 규제 대응과 인증 절차">인증·시험 가이드 →</Link>
+                  <Link href="/guide/ch18#18.6" className="text-accent hover:underline whitespace-nowrap" title="인증·가공·시제품 시험 — 규제 대응과 인증 절차">인증·시험 가이드 →</Link>
                 </p>
               </div>
             )}

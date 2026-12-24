@@ -88,8 +88,8 @@ describe('F1 — 챕터 본문은 지연 함수로 넘긴다', () => {
 });
 
 describe('읽음 표시 — 옛 장 주소로 저장된 값을 지금 주소로 옮긴다', () => {
+  const Probe = () => <p>{[...useReadChapters().read].sort().join(' ')}</p>;
   it('한 번만 옮기고 옛 값은 지운다', () => {
-    const Probe = () => <p>{[...useReadChapters().read].sort().join(' ')}</p>;
     localStorage.setItem('am_guide_read', JSON.stringify(['ch7', 'ch1', 'chGloss', 'ch13']));
     render(<Probe />);
     expect(screen.getByText('ch1 ch4 chGloss')).toBeTruthy();
@@ -99,6 +99,25 @@ describe('읽음 표시 — 옛 장 주소로 저장된 값을 지금 주소로 
     expect(screen.getByText('ch1 ch4 chGloss')).toBeTruthy();
     localStorage.clear();
   });
+  it('합쳐진 장은 옛 장을 모두 읽었을 때만, 쪼개진 장은 조각마다 읽음이 된다', () => {
+    localStorage.setItem('am_guide_read_v2', JSON.stringify(['ch6', 'ch7', 'ch16', 'ch11']));
+    render(<Probe />);
+    expect(screen.getByText('ch12 ch13 ch14')).toBeTruthy();
+    expect(localStorage.getItem('am_guide_read_v2')).toBeNull();
+    cleanup();
+    localStorage.clear();
+    localStorage.setItem('am_guide_read_v2', JSON.stringify(['ch6', 'ch7', 'ch8']));
+    render(<Probe />);
+    expect(screen.getByText('ch6')).toBeTruthy();
+    localStorage.clear();
+  });
+});
+
+it('SVG 안의 글자는 링크로 바꾸지 않고, 본문의 같은 용어에 링크를 건다', () => {
+  const { container } = at('/guide/ch9',
+    <Chapter n={9} id="ch9" title="도식" learn={LEARN}>{() => <><svg><text>오스테나이트</text></svg><p>오스테나이트 조직</p></>}</Chapter>);
+  expect(container.querySelector('svg text')?.innerHTML).toBe('오스테나이트');
+  expect([...container.querySelectorAll(TERM_LINK)].map((a) => a.textContent)).toContain('오스테나이트');
 });
 
 describe('F1 — 분리한 챕터 파일의 제약', () => {

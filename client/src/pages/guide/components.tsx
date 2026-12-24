@@ -108,8 +108,8 @@ export function Term({ word, children }: { word: string; children: React.ReactNo
 
 /* R227/E14/H4b — 가이드 본문 기술용어 자동링크(React 트리 재귀).
  * children 의 문자열 leaf 만 용어 링크로 치환. F(수식)·ExtLink·Term·H3·코드·헤딩·기존 링크는 스킵
- * (오탐/중첩 방지). 챕터당 첫 등장 1회(seen 공유). DOM 변형 아님 → React 재렌더 안전. */
-const GLOSSARY_SKIP_TAGS = new Set(['a', 'button', 'code', 'abbr', 'sup', 'kbd', 'pre', 'h1', 'h2', 'h3', 'h4', 'style', 'script']);
+ * (오탐/중첩 방지). SVG 글자는 HTML 링크를 넣으면 화면에서 사라지므로 스킵. 챕터당 첫 등장 1회(seen 공유). DOM 변형 아님 → React 재렌더 안전. */
+const GLOSSARY_SKIP_TAGS = new Set(['a', 'button', 'code', 'abbr', 'sup', 'kbd', 'pre', 'h1', 'h2', 'h3', 'h4', 'style', 'script', 'svg']);
 function glossarySkip(type: unknown): boolean {
   /* H6 W1-7/B-4 — wouter Link 는 함수형이라 문자열 태그 집합('a')에 안 걸린다.
    * 재귀가 Link children 까지 내려가면 <a> 안에 TermLink/<Link> 가 중첩(불법 HTML·수화 오류) →
@@ -167,25 +167,41 @@ export function GlossaryText({ children, excludeTermSlug }: { children: ReactNod
   return <>{processGlossary(children, ctx, 'g')}</>;
 }
 
-/** R187 — Chapter 진행률 indicator helpers (localStorage 'am_guide_read_v2' = chapter id Set). */
-const GUIDE_READ_KEY = 'am_guide_read_v2';
-/* 장 주소를 장 번호에 맞추기 전(2026-12-24)의 id 로 저장된 읽음 표시 — 같은 id 가 지금은 다른 장이라 한 번 옮긴다. */
+/** R187 — Chapter 진행률 indicator helpers (localStorage 'am_guide_read_v3' = chapter id Set). */
+const GUIDE_READ_KEY = 'am_guide_read_v3';
+/* 장 구성이 바뀌기 전에 저장된 읽음 표시 — 같은 id 가 지금은 다른 장이라 옛 키마다 한 번 옮긴다. */
 const GUIDE_READ_KEY_V1 = 'am_guide_read';
-const V1_CHAPTER: Record<string, string> = {
+const GUIDE_READ_KEY_V2 = 'am_guide_read_v2';
+const V1_TO_V2: Record<string, string> = {
   ch7: 'ch1', ch6: 'ch2', ch10: 'ch3', ch1: 'ch4', ch2: 'ch5', ch3: 'ch6', ch4: 'ch7', ch5: 'ch8', ch11: 'ch9',
   ch9: 'ch10', ch12: 'ch11', ch14: 'ch12', ch8: 'ch13', ch15: 'ch14', ch16: 'ch15', ch17: 'ch16', chGloss: 'chGloss',
 };
+/* 지금의 장 ← 그 내용이 들어 있던 옛 장들. 옛 장을 모두 읽었을 때만 읽음으로 옮긴다. 새로 쓴 장은 비워 둔다. */
+const V3_FROM_V2: Record<string, string[]> = {
+  ch1: ['ch4'], ch2: ['ch2'], ch3: ['ch3'], ch4: ['ch1'], ch5: ['ch5'], ch6: ['ch6', 'ch7', 'ch8'], ch8: ['ch9'], ch9: ['ch14'],
+  ch10: ['ch15'], ch11: ['ch10'], ch12: ['ch16'], ch13: ['ch16'], ch14: ['ch16'], ch19: ['ch13'], chGloss: ['chGloss'],
+};
+function migrateReadChapters() {
+  const ls = window.localStorage;
+  const ids = (key: string): string[] | null => {
+    const raw = ls.getItem(key);
+    if (!raw) return null;
+    const v: unknown = JSON.parse(raw);
+    return Array.isArray(v) ? v : [];
+  };
+  const v1 = ids(GUIDE_READ_KEY_V1);
+  const v2 = ids(GUIDE_READ_KEY_V2) ?? v1?.map((id) => V1_TO_V2[id]).filter(Boolean);
+  if (!v2) return;
+  if (!ls.getItem(GUIDE_READ_KEY)) {
+    ls.setItem(GUIDE_READ_KEY, JSON.stringify(Object.keys(V3_FROM_V2).filter((id) => V3_FROM_V2[id].every((o) => v2.includes(o)))));
+  }
+  ls.removeItem(GUIDE_READ_KEY_V1);
+  ls.removeItem(GUIDE_READ_KEY_V2);
+}
 function loadReadChapters(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   try {
-    const old = window.localStorage.getItem(GUIDE_READ_KEY_V1);
-    if (old) {
-      if (!window.localStorage.getItem(GUIDE_READ_KEY)) {
-        const ids: unknown = JSON.parse(old);
-        window.localStorage.setItem(GUIDE_READ_KEY, JSON.stringify((Array.isArray(ids) ? ids : []).map((id) => V1_CHAPTER[id]).filter(Boolean)));
-      }
-      window.localStorage.removeItem(GUIDE_READ_KEY_V1);
-    }
+    migrateReadChapters();
     const raw = window.localStorage.getItem(GUIDE_READ_KEY);
     if (!raw) return new Set();
     const arr = JSON.parse(raw);
@@ -229,8 +245,8 @@ export function useReadChapters(): { read: Set<string>; toggle: (id: string) => 
  *  R187 — 학습 진행률 tracking: 'Mark as read' 버튼 + ✓ badge. */
 /* children 이 **함수**로 올 수 있다 (F1).
    이 컴포넌트는 라우트가 다른 챕터면 아래에서 `return null` 하는데, JSX 로 받으면 본문 트리는
-   부모가 **이미 다 만들어서** 넘긴 뒤다 — /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고
-   14 개는 그대로 버려졌다. 함수로 받으면 early return 이후에만 호출하므로 그 낭비가 사라진다.
+   부모가 **이미 다 만들어서** 넘긴 뒤다 — /guide/ch4 한 페이지에 모든 챕터 본문이 전부 구성되고
+   나머지는 그대로 버려졌다. 함수로 받으면 early return 이후에만 호출하므로 그 낭비가 사라진다.
    **트리로 받아야 하는 이유도 같이 있다**: 아래 GlossaryText 가 완성된 element 트리를 걸어가며
    문자열 잎을 용어·합금 링크로 바꾼다. 그래서 본문은 컴포넌트(<Body/>)가 아니라 **호출하면
    트리를 돌려주는 순수 함수**여야 한다 — 컴포넌트로 감싸면 walker 가 children 을 못 봐서

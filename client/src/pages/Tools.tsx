@@ -413,7 +413,7 @@ function KtCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">설계 응력 = σ × K<sub>t</sub>. 피로 고려 시 K<sub>f</sub> = 1 + q·(K<sub>t</sub>−1) (q: 강 0.9·Al 0.6·취성 0).</p>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 노치·좌굴 →</Link>
+      <Link href="/guide/ch7#7.2" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 7.2 노치 →</Link>
     </div>
   );
 }
@@ -503,7 +503,7 @@ function BucklingCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">설계 안전계수 SF = P_cr / P_applied. 항공 SF ≥ 1.5, 일반 ≥ 2.</p>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 좌굴 이론 →</Link>
+      <Link href="/guide/ch6#6.4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.4 좌굴 이론 →</Link>
     </div>
   );
 }
@@ -537,7 +537,7 @@ function CTEMismatch() {
         </div>
       ) : <Issues issues={[{ field: 'E', msg: '모든 값을 입력하고 E 는 0 보다 커야 합니다.' }]} />}
       <p className="text-[11px] text-muted-foreground mt-2">참고: Al 23 · Steel 12 · Ti 9 · Invar 1.3 · CFRP ≈0 · 세라믹 5-8 (×10⁻⁶/K).</p>
-      <Link href="/guide/ch9" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.9 #9 CTE mismatch →</Link>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 #9 CTE mismatch →</Link>
     </div>
   );
 }
@@ -571,7 +571,7 @@ function HardnessConv() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">환산표는 근사입니다 (같은 표 안에서도 합금·가공 이력에 따라 오차). 인장강도 열은 E140 이 강에 한해 제시한 참고값 — 설계값은 datasheet 로.</p>
-      <Link href="/guide/ch4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.4 물성 사전 →</Link>
+      <Link href="/guide/ch1" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.1 물성 사전 →</Link>
     </div>
   );
 }
@@ -618,7 +618,7 @@ function PressureVessel() {
       {/* AUD F30 — 코드 계수와 이 계산기의 SF 를 섞어 쓰지 않도록 기준을 한 문장으로 못박는다. */}
       <p className="text-[11px] text-muted-foreground mt-2">SF 는 <b>σy 기준</b>으로 입력합니다 (탄성식 교육용). ASME B&amp;PV Sec. VIII Div.1 은 이런 SF 가 아니라 허용응력 S (≈ min(UTS/3.5, σy/1.5), 판본·재료표 기준)로 두께를 정하므로 UTS 기준 3.5 를 여기 σy 칸에 넣지 마세요. 부식 여유 (corrosion allowance) 1-3 mm 는 별도 가산.</p>
       <p className="text-[11px] text-amber-700 mt-1"><b>LPBF 부품:</b> 코드의 허용응력은 등록된 단조·판·주조 규격 재료에만 있습니다. LPBF 시편의 높은 항복강도(예: 316L 495 MPa)를 넣으면 코드보다 얇은 벽이 나옵니다. 316L 이면 배관 코드 ASME B31.3 이 쓰는 허용응력 약 115 MPa 로 먼저 계산하고(이 칸에는 σy 345 · SF 3 을 넣으면 같은 값), LPBF 재료를 인정받는 절차는 코드 담당과 정하세요.</p>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 압력용기 →</Link>
+      <Link href="/guide/ch6#6.6" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.6 압력용기 →</Link>
     </div>
   );
 }
@@ -685,7 +685,7 @@ function LMPCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-1">전형: P91 σ=100 MPa LMP ≈ 22.5. Inconel 718 σ=400 MPa LMP ≈ 24. ECCC datasheets 참고. 적용 범위: {LMP_T_RANGE[0]}–{LMP_T_RANGE[1]}°C(금속 크리프 영역), 같은 응력 수준의 마스터 곡선 안에서만 유효.</p>
-      <Link href="/guide/ch10" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.10 LMP →</Link>
+      <Link href="/guide/ch7#7.4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 7.4 LMP →</Link>
     </div>
   );
 }
@@ -744,7 +744,7 @@ function MohrCalc() {
         <div>면내 τ_max = R = <b>{tmax.toFixed(1)}</b> MPa · 절대 τ_max (σ₃=0 포함) = <b>{tauMaxAbs.toFixed(1)}</b> MPa</div>
         <div className="text-emerald-700 mt-1 pt-1 border-t border-border/30">von Mises σ_eq = √(σ₁² − σ₁σ₂ + σ₂²) ≈ <b>{Math.sqrt(s1*s1 - s1*s2 + s2*s2).toFixed(1)}</b> MPa · Tresca σ_eq = 2·절대 τ_max ≈ <b>{(2 * tauMaxAbs).toFixed(1)}</b> MPa</div>
       </div>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 Mohr·복합응력 →</Link>
+      <Link href="/guide/ch6#6.5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.5 Mohr·복합응력 →</Link>
     </div>
   );
 }
@@ -883,7 +883,7 @@ function SchaefflerCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-1">전형 조성의 이 모델 판정: {examples.map((e, i) => <span key={e.label}>{i > 0 && ' · '}{e.label} → <b>{e.r.phase}</b>{e.r.phase === 'A+F' && e.r.ferritePct != null ? ` ${e.r.ferritePct}%` : ''} ({e.r.crEq.toFixed(1)}/{e.r.niEq.toFixed(1)})</span>)}</p>
-      <Link href="/guide/ch11" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.11 가공성·용접성 →</Link>
+      <Link href="/guide/ch11#11.4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 11.4 가공성·용접성 →</Link>
     </div>
   );
 }
@@ -990,7 +990,7 @@ export default function Tools() {
           <p className="text-[13px] text-foreground/80 mt-1">기존 금속을 LPBF 로 바꿀 때 필요한 판단과 시험 해석, 기본 설계 계산, 데이터시트 숫자 환산을 모은 도구 {TOOLS.length}개입니다.</p>
           <p className="text-[11px] text-foreground/60 mt-2">
             입력값을 바꾸면 결과가 바로 바뀝니다. 결과 색: <span className="text-emerald-700">초록=충족</span> · <span className="text-amber-700">노랑=주의</span> · <span className="text-rose-700">빨강=미달·위험</span>.
-            LPBF 판단 순서는 <Link href="/guide/ch16#16.5" className="text-accent hover:underline">Guide Ch.16</Link> 의 16.5 에 예제와 함께 있습니다.
+            LPBF 판단 순서는 <Link href="/guide/ch12" className="text-accent hover:underline">Guide Ch.12</Link> 에 예제와 함께 있습니다.
           </p>
         </div>
 

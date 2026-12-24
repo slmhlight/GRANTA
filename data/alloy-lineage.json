@@ -6,7 +6,7 @@
    "display": "구조·합금강",
    "short": "구조·합금강",
    "hook": "탄소 눈금 하나로 고르던 강이 Hardenability·용접성·고온·충돌 문제를 만나 네 갈래로 퍼진 가계도.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "carbon",
@@ -61,7 +61,7 @@
    "display": "스테인리스강",
    "short": "스테인리스",
    "hook": "녹을 막은 크롬에서 시작해, 공식·용접·강도 문제를 하나씩 풀며 갈라진 가계도.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "aus",
@@ -152,7 +152,7 @@
    "display": "공구강·마레이징강",
    "short": "공구강·마레이징",
    "hook": "공랭으로 굳는 Mushet 강에서 출발한 공구강과, 탄소 없이 Aging 으로 굳는 마레이징강.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "tool",
@@ -204,7 +204,7 @@
    "display": "알루미늄 합금",
    "short": "알루미늄",
    "hook": "시효경화의 발견에서 7xxx 초고강도까지 — LPBF 에서는 주조 조성과 AM 전용 조성이 주인공이 된 가계도.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "aero",
@@ -264,7 +264,7 @@
    "display": "티타늄 합금",
    "short": "티타늄",
    "hook": "Kroll 공정이 금속 티타늄의 문을 열고, Ti-6Al-4V 가 70년째 기준으로 남은 가계도.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "cp",
@@ -320,7 +320,7 @@
    "display": "니켈 합금·초합금",
    "short": "니켈 초합금",
    "hook": "제트엔진의 열이 만든 가계도 — γ′ 에서 γ″, 고용강화, 단결정, 그리고 LPBF 연료 노즐.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "corr",
@@ -401,7 +401,7 @@
    "display": "구리 합금",
    "short": "구리",
    "hook": "전도도와 강도 사이의 줄다리기 — 순동에서 석출경화 CuCrZr, 그리고 로켓 연소실의 GRCop.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "pure",
@@ -467,7 +467,7 @@
    "display": "코발트 합금",
    "short": "코발트",
    "hook": "녹슬지도 무뎌지지도 않는 합금 Stellite 에서 몸속 관절의 CoCrMo 까지.",
-   "basics": "ch14",
+   "basics": "ch9",
    "branches": [
     {
      "id": "wear",

@@ -1,5 +1,5 @@
 /*
- * LPBF 대체 판단·시험 해석·환산 도구의 순수 수식 커널 (화면은 pages/tools/*.tsx, 설명은 가이드 16.5).
+ * LPBF 대체 판단·시험 해석·환산 도구의 순수 수식 커널 (화면은 pages/tools/*.tsx, 설명은 가이드 12장).
  * 규칙은 engineering-calcs.ts 와 같다 — 입력 검증은 validate*(), 모델 밖 입력은 숫자로 돌려주지 않는다.
  * 출처: Tang·Pistorius·Beuth 2017(겹침) · Murakami √area · NIST e-Handbook 7.2.6.3(허용한계) · ISO 2566-1/-2:2021 · ASTM B311-22 표 2.
  */
@@ -152,7 +152,7 @@ export function sampleVerdict(s: ReturnType<typeof sampleStats>, required: numbe
 }
 
 /* ── 아르키메데스 밀도 ── */
-/** 공기를 뺀 물의 밀도[g/cm³] — ASTM B311-22 표 2 (가이드 16.4.4 와 같은 값). 사이는 선형 보간. */
+/** 공기를 뺀 물의 밀도[g/cm³] — ASTM B311-22 표 2 (가이드 16.5 와 같은 값). 사이는 선형 보간. */
 export const WATER_DENSITY: ReadonlyArray<readonly [number, number]> = [
   [15, 0.9991], [18, 0.9986], [20, 0.9982], [22, 0.9978], [24, 0.9973], [25, 0.9970], [28, 0.9962],
 ];

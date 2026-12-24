@@ -4761,7 +4761,7 @@ const SPEC_PATTERNS = [
   { rx: /\bAPI\s?(\d{1,2}[A-Z]{1,3})\b/gi, org: 'API' },
   { rx: /\bNACE\s?(MR\s?\d{4})\b/gi, org: 'NACE' },
 ];
-/* LPBF(PBF) 완성품 규격 — 가이드 10.4·16.2.7 과 같은 번호. */
+/* LPBF(PBF) 완성품 규격 — 가이드 16.7·13.7 과 같은 번호. */
 const AM_SPECS = [[/316L/, 'ASTM F3184'], [/Inconel 718/, 'ASTM F3055'], [/Inconel 625/, 'ASTM F3056'], [/Ti-?6Al-?4V(?!.*(ELI|Gr(ade )?23))/, 'ASTM F2924'], [/Ti-?6Al-?4V.*(ELI|Gr(ade )?23)/, 'ASTM F3001'], [/AlSi10Mg/, 'ASTM F3318'], [/CoCrMo/, 'ASTM F3213']];
 let withSpec = 0, totalSpecs = 0;
 for (const m of all) {

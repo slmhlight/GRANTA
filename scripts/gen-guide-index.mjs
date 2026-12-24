@@ -87,7 +87,7 @@ export function deriveTermChapters(terms) {
     const hits = [];
     for (const b of bodies) {
       const res = forms.map((f) => String(f).trim()).filter((s2) => s2.length >= 2).map((s2) => {
-        const re = /^[A-Za-z]/.test(s2) ? new RegExp('\b' + esc(s2) + '\b', 'i') : new RegExp(esc(s2));
+        const re = /^[A-Za-z]/.test(s2) ? new RegExp('\\b' + esc(s2) + '\\b', 'i') : new RegExp(esc(s2));
         return re;
       });
       const at = res.map((re) => b.body.search(re)).filter((i) => i >= 0);

@@ -64,12 +64,12 @@ export function Issues({ issues }: { issues: ValidationIssue[] }) {
 }
 export const issueOf = (issues: ValidationIssue[], field: string) => issues.find((i) => i.field === field);
 
-/** 링크 글자에 적힌 절 번호('Guide 16.5.1 …')를 앵커로 — 장이 길어 맨 위로 보내면 절을 다시 찾아야 한다. */
-const sectionHash = (label: string) => { const m = label.match(/\d+\.\d+(?:\.\d+)?/); return m ? `#${m[0]}` : ''; };
+/** 링크 글자의 번호로 주소를 만든다 — 'Guide 12.5 …' 는 12장의 12.5 절, 'Guide Ch.19 …' 는 19장. */
+const guideHref = (label: string) => { const m = label.match(/(\d+)(\.\d+)?/); return m ? `/guide/ch${m[1]}${m[2] ? `#${m[0]}` : ''}` : '/guide'; };
 
 /** 카드 틀 — 제목·한 줄 설명·본문·주의·가이드 링크. */
-export function ToolCard({ title, intro, note, guide = '/guide/ch16', guideLabel, children }: {
-  title: string; intro: ReactNode; note: ReactNode; guide?: string; guideLabel: string; children: ReactNode;
+export function ToolCard({ title, intro, note, guideLabel, children }: {
+  title: string; intro: ReactNode; note: ReactNode; guideLabel: string; children: ReactNode;
 }) {
   return (
     <div className={W}>
@@ -77,7 +77,7 @@ export function ToolCard({ title, intro, note, guide = '/guide/ch16', guideLabel
       <p className="text-[11px] text-muted-foreground mb-3 leading-relaxed">{intro}</p>
       {children}
       <p className="text-[11px] text-muted-foreground mt-2 leading-relaxed">{note}</p>
-      <Link href={guide + sectionHash(guideLabel)} className="text-[11px] text-accent hover:underline inline-flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> {guideLabel} →</Link>
+      <Link href={guideHref(guideLabel)} className="text-[11px] text-accent hover:underline inline-flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> {guideLabel} →</Link>
     </div>
   );
 }

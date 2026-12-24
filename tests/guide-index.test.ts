@@ -116,7 +116,7 @@ describe('H8 확장 — 본문 요소 파생 · 점수 검색', () => {
   it('노트·사례·단계·FAQ 가 파생돼 있고(kind), 종류마다 1건 이상', () => {
     const kinds = new Set(HEADING_ENTRIES.map((e) => e.kind).filter(Boolean));
     expect([...kinds].sort()).toEqual(['faq', 'note', 'scenario', 'step']);
-    /* 사례 16(Ch.1 실전 사례) — Scenario title 은 examples JSX 뒤에 오므로 창이 좁으면 0 이 된다(회귀) */
+    /* 사례 16(Ch.4 실전 사례) — Scenario title 은 examples JSX 뒤에 오므로 창이 좁으면 0 이 된다(회귀) */
     expect(HEADING_ENTRIES.filter((e) => e.kind === 'scenario').length).toBeGreaterThanOrEqual(10);
     expect(HEADING_ENTRIES.filter((e) => e.kind === 'faq').length).toBeGreaterThanOrEqual(8);
   });

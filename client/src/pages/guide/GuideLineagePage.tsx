@@ -1,7 +1,7 @@
 /*
  * family 계보 페이지 — /guide/lineage/:family
  * 그 family 만 그린 지도 + 세대 표(연도·합금·갈라진 이유·근거) + 해설 + LPBF 재료 전부의 상태별 탐색기 링크.
- * 가이드 사이드바(Ch.16 활성)를 재사용해 챕터 네비를 유지한다.
+ * 가이드 사이드바(Ch.10 활성)를 재사용해 챕터 네비를 유지한다.
  */
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'wouter';
@@ -98,17 +98,17 @@ export default function GuideLineagePage() {
         <Link href="/guide" className="flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white whitespace-nowrap">
           <GraduationCap className="w-4 h-4 text-accent" /> 재료 선택 가이드
         </Link>
-        <Link href="/guide/ch15" className="ml-auto flex items-center gap-1 text-[12px] text-sidebar-foreground/80 hover:text-white whitespace-nowrap">
+        <Link href="/guide/ch10" className="ml-auto flex items-center gap-1 text-[12px] text-sidebar-foreground/80 hover:text-white whitespace-nowrap">
           <GitBranch className="w-3.5 h-3.5" /> 재료 개발 계보
         </Link>
       </header>
       <KoreanContentNotice what="alloy lineage page" />
 
       <div className="flex">
-        <GuideSidebar toc={TOC} section="ch15" isRead={isRead} />
+        <GuideSidebar toc={TOC} section="ch10" isRead={isRead} />
         <div className="mx-auto max-w-3xl px-5 py-10 flex-1 min-w-0">
           <div className="flex items-center gap-1 text-[11px] text-muted-foreground mb-4">
-            <Link href="/guide/ch15" className="hover:text-accent">재료 개발 계보</Link>
+            <Link href="/guide/ch10" className="hover:text-accent">재료 개발 계보</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-foreground/70">{family ? family.display : familyId}</span>
           </div>
@@ -116,7 +116,7 @@ export default function GuideLineagePage() {
           {!family ? (
             <div className="rounded-lg border border-border bg-muted/30 p-6 text-center">
               <p className="text-sm text-muted-foreground">“{familyId}” 계보를 찾을 수 없습니다.</p>
-              <Link href="/guide/ch15" className="inline-block mt-3 text-sm text-accent hover:underline">← 재료 개발 계보로</Link>
+              <Link href="/guide/ch10" className="inline-block mt-3 text-sm text-accent hover:underline">← 재료 개발 계보로</Link>
             </div>
           ) : (
             <article>
@@ -185,7 +185,7 @@ export default function GuideLineagePage() {
               </div>
 
               <div className="mt-8 pt-3 border-t border-border flex flex-wrap gap-3 text-[12.5px]">
-                <Link href="/guide/ch15" className="text-accent hover:underline">← 전체 계보 지도</Link>
+                <Link href="/guide/ch10" className="text-accent hover:underline">← 전체 계보 지도</Link>
                 <Link href={`/guide/${family.basics}`} className="text-accent hover:underline">재료 family 기본론 (명명법·열처리·강화 기구)</Link>
               </div>
             </article>

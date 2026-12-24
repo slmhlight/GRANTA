@@ -134,7 +134,7 @@ describe('AUD-T F02/F30 — 가이드 서술이 도구의 식과 같다', () => 
     expect(bad).toEqual([]);
   });
   it("압력용기 사례가 'SF ≥ 3 typical ASME' 처럼 특정 코드의 보편 계수인 양 σy 와 묶지 않는다", () => {
-    const ch1 = fs.readFileSync(path.join(guideDir, 'chapters', 'ch1.tsx'), 'utf8');
-    expect(/SF\s*≥\s*3\s*typical\s*ASME/i.test(ch1)).toBe(false);
+    const cases = fs.readFileSync(path.join(guideDir, 'chapters', 'ch4.tsx'), 'utf8');
+    expect(/SF\s*≥\s*3\s*typical\s*ASME/i.test(cases)).toBe(false);
   });
 });

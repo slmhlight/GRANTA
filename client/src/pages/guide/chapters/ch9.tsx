@@ -1,43 +1,122 @@
-/*
- * Guide ch9 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
+/* Guide ch9 — 재료 family 기본론. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
+import { Link } from 'wouter';
+import { F, Note, ExtLink, H3 } from '../components';
 
+/** 절 끝의 계보 페이지 링크. 계보 데이터(수백 KB)를 이 챕터 청크에 싣지 않으려고 경로·이름만 쓴다 — 실재는 alloy-lineage 테스트가 확인. */
+function lineageLinks(fams: Record<string, string>) {
+  return (
+    <p className="text-[12.5px] text-muted-foreground mt-1.5 pl-6" data-lineage-links="">
+      개발 계보:{' '}
+      {Object.entries(fams).map(([id, label], i) => (
+        <span key={id}>{i > 0 && ' · '}<Link href={`/guide/lineage/${id}`} className="text-accent hover:underline">{label}</Link></span>
+      ))}
+      {' '}— 각 합금이 어떤 문제를 풀려고 나왔는지
+    </p>
+  );
+}
 
 export default function ch9Body() {
   return (<>
-          <p className="leading-relaxed">교과서가 잘 가르치지 않는 실패 패턴들. 모두 실제 산업에서 보고된 사례 기반입니다.</p>
-          <div className="space-y-3 mt-3">
-            {[
-              { n: 1, tag: '강도 vs 인성', t: 'σy 만 보고 인성 무시', d: 'tool steel (D2 · M2 · H13) 의 σy 는 1500 MPa+ 지만 KIC 가 15–25 MPa√m 로 매우 낮음. 결함·노치 있으면 변형 없이 파단. 정적 응력만 보고 선택 → 진동·낙하·열충격에서 깨짐.', fix: '취성 재료는 KIC + 사용 환경의 미세 균열 가능성 검토. Ti / Inconel 대체 검토.' },
-              { n: 2, tag: 'AM 이방성', t: 'AM Ti6Al4V 의 Z 방향 피로 무시', d: '층 사이에 융합 불량이 남으면 Z 방향으로 당길 때 결함의 그림자가 가장 커져 피로가 크게 떨어진다. 회전축·날개를 Z 방향으로 세워 빌드한 시제품이 시험에서 일찍 깨진다.', fix: '응력이 한 방향이면 그 방향을 XY 평면에 배치. HIP 처리로 기공·이방성 동시 감소. AM 챕터 참고.' },
-              { n: 3, tag: '표면 거칠기', t: '표면 처리 무시 → 피로 50% ↓', d: 'AM as-built 표면 Ra ~25 μm 또는 절삭 직후 Ra ~3 μm 도 피로 강도 감소. 노치 효과 (Kf ≈ 1.5~3) 로 σf 가 1/2 까지.', fix: '회전·반복 하중 부품은 polishing (Ra ≤ 0.8 μm) 또는 shot peening (잔류 압축응력 부여) 필수.' },
-              { n: 4, tag: '갈바닉 부식', t: 'Al + Steel 직접 접촉', d: 'Al 과 Steel 의 갈바닉 전위차로 Al 쪽 급속 부식. 해양·습한 환경에서 6 개월 내 파공 사례.', fix: '같은 family 통일 또는 절연 와셔 (PTFE · 나일론) 삽입. 캐소드 보호 (희생 양극).' },
-              { n: 5, tag: '노치 효과', t: 'Sharp corner / 구멍 모서리 stress concentration 무시', d: 'σ_max = Kt · σ_nom (Kt 보통 2~4). SF 가 sufficient 라도 노치 부근만 응력 집중 → 균열 시작.', fix: '구멍·모서리에 fillet radius 적용 (r ≥ 1/4 board thickness). FEA 로 stress concentration 확인.' },
-              { n: 6, tag: '용접성', t: 'AM AlSi10Mg 부품 용접', d: 'AlSi10Mg 는 SiAl 공정 사출 미세조직 — 용접 시 균열 (porosity, crack). Vendor datasheet 의 용접성 정보 누락.', fix: '용접 필요 시 wrought AA 6061 또는 AA 5052 로 대체. AM 부품은 mechanical fastening (bolt) 또는 friction stir welding 검토.' },
-              { n: 7, tag: 'H 취화', t: '고강도 강 (AISI 4340 · maraging) + 수소 환경', d: 'σy > 1000 MPa 고강도 강은 H₂ 가스 / 산세 / 도금 (Cd · Zn) 에서 수소 흡수 → 지연 파괴. 우주·압력용기 인명 사고 보고.', fix: 'σy ≤ 900 MPa 강 또는 AISI 316L / Inconel 625. 도금 후 baking (200 °C / 24 h) 으로 수소 제거.' },
-              { n: 8, tag: '저온 취성', t: '탄소강을 LNG (-162 °C) 환경에 사용', d: 'BCC 결정 (탄소강 · AISI 4140) 은 DBTT (Ductile-Brittle Transition Temperature) 이하에서 갑자기 취성화. -50 °C 이하에서 충격 인성 1/10 까지.', fix: 'FCC 결정 (AISI 316L · AISI 304L · 9% Ni 강 · Al · Cu) 사용. Charpy V-notch 시험으로 사용 온도 -10 °C 이하에서도 27 J 이상 확인.' },
-              { n: 9, tag: '열팽창 mismatch', t: '이종 재료 조합 정밀 부품에서 CTE 무시', d: 'Al (CTE 23) + Steel (12) 가 같은 부품에 있으면 100 °C 온도 변화에서 mismatch 0.1% — 정밀 광학·전자에서 치명적.', fix: 'Invar (CTE 1.3) · Kovar (5.5) · CFRP (≈0) 같은 저 CTE 재료. 또는 Si 같은 substrate 와 매칭.' },
-              { n: 10, tag: '데이터 confidence 무시', t: 'class · derived 라벨을 측정값처럼 설계에 사용', d: 'KIC 가 class 라벨 = family 평균 추정. 동일 alloy 의 다른 heat 에서 ±30% 변동. fatigue derived 도 동일.', fix: '인증·시제품 단계에서 측정값 또는 vendor datasheet 측정 항목 확보. detail 의 confidence 라벨 항상 확인. Ch.13 datasheet 섹션 참고.' },
-            ].map((m) => (
-              <div key={m.n} className="rounded border border-rose-200 bg-rose-50/50 p-3">
-                <div className="flex items-baseline gap-2 mb-1">
-                  <span className="text-[11px] font-bold text-rose-700">#{m.n}</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-200 text-rose-800 font-mono">{m.tag}</span>
-                  <span className="text-sm font-semibold text-foreground">{m.t}</span>
-                </div>
-                <p className="text-[12.5px] text-foreground/85 leading-relaxed"><b className="text-rose-700">상황:</b> {m.d}</p>
-                <p className="text-[12.5px] text-foreground/85 leading-relaxed mt-1"><b className="text-emerald-700">처방:</b> {m.fix}</p>
-              </div>
-            ))}
-          </div>
+          <Note tone="tip" title="이 챕터의 출처">
+            <p>이 장은 <b>1차 자료</b>를 요약했다: ASM Metals Handbook Desk Edition 2nd (1998) · MMPDS-08 (April 2013) · 풍산 Copper Alloy Products 2025 · 현대제철 종합 카탈로그 2025 · POSCO product handbook. 합금이 어떤 문제를 풀려고 나왔는지는 <Link href="/guide/ch10" className="text-accent hover:underline">Ch.10</Link>에 있다.</p>
+          </Note>
+
+          {/* 14.1 — Steel + Stainless */}
+          <H3>9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>AISI/SAE 4-digit 명명법</b> — 첫 2자리 = 합금 계열 (10xx=carbon, 41xx=Cr-Mo, 43xx=Ni-Cr-Mo, 86xx=Ni-Cr-Mo), 뒤 2자리 = 탄소량 × 100 (예: AISI 1045 = 0.45%C, AISI 4140 = Cr-Mo + 0.40%C).</li>
+            <li><b>4단계 열처리</b> = Annealing (전체 풀림) → Normalizing (공냉 결정립 균질) → Quenching (급랭 Martensite) → Tempering (변태 응력 완화). <F>TTT/CCT/Jominy</F> 곡선으로 경화능 (hardenability) 예측.</li>
+            <li><b>Stainless 5 family</b>: ① Austenitic (AISI 304/316, FCC, 비자성, 인성 ↑) ② Ferritic (AISI 430, BCC, Mg/Cr 자성, 비싼 Ni 회피) ③ Martensitic (AISI 410/420, Q+T, 칼날) ④ Duplex (2205, α+γ 혼합, 강도+부식) ⑤ PH (17-4PH H900, 석출 경화).</li>
+            <li><b>부식 메커니즘</b> 5: passivation (Cr₂O₃ 막) · pitting (Cl⁻ 침공) · sensitization (450-850°C, Cr 결정립계 carbide) · SCC (응력+환경) · galvanic (이종금속).</li>
+            <li><b>경도 변환</b>: 스케일 사이에 단순 비례식은 없다(비선형). 강(비오스테나이트)은 <b>ASTM E140-12b Table 1</b> 보간으로 — HV 300 ≈ HRC 29.8 · HV 400 ≈ HRC 40.8 · HV 500 ≈ HRC 49.1 · HV 600 ≈ HRC 55.3 · HV 700 ≈ HRC 60.1, HB 200 ≈ HV 200 (HB 는 표의 3000 kgf 기준, 상한 ~650 HB). 표 밖(HRC 20 미만·HV 940 초과)은 환산하지 않는다. 같은 표를 쓰는 <Link href="/tools?calc=hardness" className="text-accent hover:underline">Tools 경도 환산기</Link>로 확인.</li>
+            <li><b>한국·일본·EU 매핑</b>: SUS304 (JIS) = STS304 (KS) = AISI 304 = EN 1.4301. SCM440 (JIS/KS) = AISI 4140.</li>
+            <li className="text-muted-foreground">출처: ASM Desk Edition Section "Carbon and Alloy Steels" + "Stainless Steels" + ASTM E140 + KS D 3705/3753.</li>
+          </ul>
+          {lineageLinks({ steel: '구조·합금강', stainless: '스테인리스강', 'tool-maraging': '공구강·마레이징강' })}
+
+          {/* 14.2 — Aluminum */}
+          <H3>9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>Wrought 4-digit designation</b>: 1xxx (≥99.0% Al) · 2xxx (Al-Cu, AA 2024 항공 · Al-Cu-Li 계 2090/2195 우주) · 3xxx (Al-Mn, AA 3003 캔) · 4xxx (Al-Si, 용접 wire) · 5xxx (Al-Mg, AA 5083 해양) · 6xxx (Al-Mg-Si, AA 6061 범용·압출) · 7xxx (Al-Zn-Mg, AA 7075 항공) · 8xxx (그 밖의 원소, Li 가 주 합금원소인 8090 등).</li>
+            <li><b>Temper code</b>: F (제조 그대로) · O (annealed) · H (cold-worked, H12 = 1/4 hard) · T (heat-treated, T6 = solution + artificial aging peak, T7 = overaged for SCC) · W (solution unstable).</li>
+            <li><b>Aging 석출상</b>: 2xxx → θ' (Al₂Cu); 6xxx → β' (Mg₂Si); 7xxx → η' (MgZn₂); Al-Li 계(2090 · 2195 · 8090) → T1 (Al₂CuLi) + δ' (Al₃Li).</li>
+            <li><b>SCC 회피</b>: 7xxx → T7 (overaged); 2xxx → Alclad (pure Al 표면 layer); 5xxx → ≤200°C (β phase 회피).</li>
+            <li><b>Cl⁻ 환경 추천</b>: AA 5083/5086 (해양 hull) · AA 5052 (자동차 외부) · AA 6063 (건축 외장). 회피: AA 2024 (T3 시 SCC 위험), AA 7075 (T6).</li>
+            <li className="text-muted-foreground">출처: ASM Desk Edition Section "Aluminum and Aluminum Alloys" + MMPDS-08 Chapter 3 intro + Aluminum Association datasheets.</li>
+          </ul>
+          {lineageLinks({ aluminum: '알루미늄 합금' })}
+
+          {/* 14.3 — Titanium */}
+          <H3>9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>β-transus</b> = α(HCP) → β(BCC) 변태 온도. Ti-6Al-4V β-transus ≈ 995°C. 이 위 = β anneal, 아래 = α+β mill anneal.</li>
+            <li><b>5 family</b>: ① α (CP-Ti Grades 1-4, 무열처리 가능) ② near-α (Ti-6242, 고온 ≤500°C) ③ α+β (Ti-6Al-4V 표준, ≤315°C) ④ near-β (Ti-10-2-3) ⑤ β (Ti-15-3, 냉간 성형 가능).</li>
+            <li><b>열처리 modes</b>: MA (Mill Annealed, default) · BA (β-Annealed, 우수한 인성) · STA (Solution + Aged, 최대 강도, β-transus 아래에서 solution) · Duplex annealed (모두 안정성).</li>
+            <li><b>한계</b>: 산화 (≥600°C 빠른 산화, 600°C 초과 시 Al/Sn 보호 코팅) · 갈링 (Ti vs Ti 또는 Ti vs 스테인리스 — DLC 또는 nitride 코팅).</li>
+            <li><b>표준</b>: CP Grades 1-12 (ASTM B265 sheet) · ASTM F-series 의료 (F67 CP, F136 Ti-6Al-4V ELI) · AMS 항공.</li>
+            <li className="text-muted-foreground">출처: ASM Desk Edition "Titanium and Titanium Alloys" (Boyer 1998) + ASTM F67/F136 + AMS 4928/4965.</li>
+          </ul>
+          {lineageLinks({ titanium: '티타늄 합금' })}
+
+          {/* 14.4 — Ni superalloy */}
+          <H3>9.4 Nickel superalloy (γ + γ' + γ") — ASM Vol.6 (Matt Donachie)</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>3 결정구조</b>: γ (FCC matrix, disordered Ni-Cr) · γ' (Ni₃(Al,Ti) L1₂, ordered, 강화 핵심) · γ" (Ni₃Nb DO₂₂ tetragonal, Inconel 718 특화).</li>
+            <li><b>강화 메커니즘</b> = APB energy (γ' 통과 dislocation cost) + coherency strain (격자 mismatch). γ' 부피분율 50-65% 가 peak strength (e.g. CMSX-4).</li>
+            <li><b>TCP phase 회피</b>: σ · μ · Laves phase (Ni-Nb-Ti) — 장시간 사용 시 carbide → TCP. 화학 조성 균형 (Md 또는 PHACOMP 계산).</li>
+            <li><b>Family</b>: ① Solution-strengthened (Hastelloy X, 625) ② γ' wrought (Waspaloy, U720) ③ γ' cast CC/DS/SX (René N5, CMSX-4) ④ γ" (718, 706) ⑤ ODS (MA754, Y₂O₃ 분산).</li>
+            <li><b>표면 강화</b>: aluminide (Al diffusion, 1100°C) + MCrAlY (Co-Cr-Al-Y bond coat) + TBC (YSZ top coat, 1500°C 보호).</li>
+            <li><b>AM 표준 powder</b>: Inconel 718 (LPBF 가장 흔함), 625 (절삭), Hastelloy X (LPBF + HIP). EOS · Renishaw · SLM Solutions 표준.</li>
+            <li className="text-muted-foreground">출처: ASM Desk Edition "Superalloys" (Donachie 1998) + Special Metals tech bulletins + Renishaw/EOS AM datasheets.</li>
+          </ul>
+          {lineageLinks({ nickel: '니켈 합금·초합금', cobalt: '코발트 합금' })}
+
+          {/* 14.5 — Copper */}
+          <H3>9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>UNS C-series</b>: C1xxxx (high-Cu OFC/DLP/DHP) · C2xxxx (brass Cu-Zn) · C3xxxx (leaded brass) · C5xxxx (phosphor bronze Cu-Sn) · C6xxxx (Al/Si/Mn bronze) · C7xxxx (nickel silver Cu-Ni-Zn) · C9xxxx (cast).</li>
+            <li><b>Temper code</b>: O (annealed soft) · 1/4H · 1/2H · 3/4H · H (full hard) · EH (extra hard) · Spring temper. Cold rolling 이 주된 강화 메커니즘.</li>
+            <li><b>부식 환경</b>: 우수 → atmosphere (Cu, brass), 담수 (90/10 brass), 해수 (Al-bronze C6300, Cu-Ni 70/30 C71500). 회피 → ammonia (Cu, brass SCC), H₂S (Cu sulfide), 강산.</li>
+            <li><b>피로 ≈ σ_UTS/3</b> rule (annealed) ~ σ_UTS/2 (cold-worked H).</li>
+            <li><b>8 fabrication property rating</b>: cold formability · hot formability · forgeability · machinability · soldering · brazing · oxyacetylene · GMAW (vendor catalog 표).</li>
+            <li><b>한국·일본·미국·EN 매핑</b>: C10200 = OFC = JIS C1020 = KS C1020 = Cu-OFE. C26800 = JIS C2680 = KS C2680 = CuZn35.</li>
+            <li className="text-muted-foreground">출처: 풍산 카탈로그 2025 + ASM Vol.2 "Copper Alloys" + KS D 5101/5102/5506.</li>
+          </ul>
+          {lineageLinks({ copper: '구리 합금' })}
+
+          {/* 14.6 — Korean KS grades */}
+          <H3>9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)</H3>
+          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
+            <li><b>SS/SM (일반·용접 구조)</b>: KS D 3503 SS (구 SS400 → 신 SS275) · KS D 3515 SM490A/B/C (Charpy 27J @ 없음/0°C/-20°C). 한국 다리·선박·LPG 탱크 표준. EN S275JR/S355J0/J2 등가.</li>
+            <li><b>SHN (내진 H형강)</b> KS D 3866: SHN275 / 355 / 420 / 460 — <F>항복비 (YR=YS/UTS) ≤ 85%</F> 강제 → 항복 후 가공경화 여유, 내진 ductility 핵심. 한국 고층·내진 건축.</li>
+            <li><b>SD (철근)</b> KS D 3504: SD400/500/600/700 (기본), SD-W (weldable, CE ≤ 0.50%), SD-S (내진용, 인장강도/항복강도 ≥ 1.25). ASTM A615 G60/G75 / A706 등가.</li>
+            <li><b>SAPH (자동차 hot rolled)</b> JIS G 3113: 차체 frame · chassis. SAPH440 = 현대·기아 OEM 표준.</li>
+            <li><b>SPFH/SPFC (자동차 고장력)</b>: SPFH590 (hot rolled) / SPFC780 (cold rolled). DP980 · TRIP780 · TWIP1180 — AHSS 영역. 한국 차체 무게 감량 + 충돌 안전.</li>
+            <li><b>SGCC/SGC (도금)</b> KS D 3506: Z140-Z275 (140-275 g/m² 양면 합). 건축 외장 · 가전 · 자동차 underbody. EN DX51D+Z / HX300LAD+Z 등가.</li>
+            <li><b>STK/STKM (강관)</b>: KS D 3566 (일반구조 STK490) · KS D 3517 (기계구조 STKM13B, cold drawn). EN 10210 / SAE 1018-1022 등가.</li>
+            <li><b>SPA-H (내후성)</b> KS D 3542: ASTM A242 / Cor-Ten A 등가. Cu+Cr+Ni → 대기 부식 4-8× ↓. 인천대교 · 세종 다리.</li>
+            <li><b>POSCO 특수강</b>: PosMAC (Zn-Mg-Al, ZM coated steel) · TWIP1180 / DP980 (AHSS) · 9% Ni (LNG -162°C, ASTM A553 Type I) · CGO 0.27 (Goss texture electrical steel).</li>
+            <li className="text-muted-foreground">출처: Hyundai Steel Product Guide 2025 (PART 1+2) + POSCO product handbook + KS D 3503/3504/3506/3515/3517/3542/3566/3866 + JIS G 3106/3113/3134.</li>
+          </ul>
+
+          {/* 14.7 — MMPDS statistical basis */}
+          <H3>9.7 Pure metals physical table — ASM Desk Edition Appendix</H3>
+          <p className="text-sm leading-relaxed mt-1">합금 베이스 metal 의 melting/boiling/density/E/crystal 표 — 주요 원소 (Al, Be, Co, Cr, Cu, Fe, Mg, Mn, Mo, Nb, Ni, Pb, Si, Sn, Ta, Ti, U, V, W, Zn, Zr) + 귀금속 (Au, Ag, Pt, Pd) + 희토류. <F>Allotropic transformation</F> 정리: Fe (α→γ 912°C, γ→δ 1394°C) · Ti (α→β 882°C) · Mn (4 형태) · Sn (gray→white 13.2°C).</p>
+          <p className="text-sm text-muted-foreground mt-1">출처: ASM Desk Edition Appendix "Property Data for Elements" + NIST WebElements.</p>
+
+          {/* 14.9 — MMPDS-08 steel allowables */}
+          <Note tone="info" title="더 자세히 — 외부 학습 자료">
+            <ul className="list-disc pl-5 space-y-1 text-[13px]">
+              <li><ExtLink href="https://www.asminternational.org/digital-library">ASM Digital Library</ExtLink> — Vol.1 (Properties and Selection: Irons, Steels) · Vol.2 (Nonferrous) · Vol.4 (Heat Treating) · Vol.6 (Welding) (subscription)</li>
+              <li><ExtLink href="https://www.matweb.com/">MatWeb</ExtLink> — UNS/KS/JIS/EN spec 검색 (한정 무료)</li>
+              <li><ExtLink href="https://www.doitpoms.ac.uk/">DoITPoMS (Cambridge)</ExtLink> — phase diagram · 결정학 · 강화 메커니즘 무료 강좌</li>
+              <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals Technical Bulletins</ExtLink> — Inconel 시리즈 1차 datasheet (PDF)</li>
+              <li><ExtLink href="https://www.aluminum.org/standards">The Aluminum Association</ExtLink> — Wrought + Cast designation 공식 등록</li>
+              <li><ExtLink href="https://www.poongsan.co.kr/">Poongsan Corporation</ExtLink> — UNS C-series + KS D 5101/5102/5506 strip grade</li>
+              <li><ExtLink href="https://www.hyundai-steel.com/">Hyundai Steel Corporation</ExtLink> — KS D 3503/3504/3506/3515/3866 카탈로그</li>
+              <li><ExtLink href="https://www.posco.com/">POSCO</ExtLink> — PosMAC · GIGA STEEL · 9% Ni · CGO electrical steel</li>
+              <li><ExtLink href="https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/AR0357.xhtml">FAA AR-03/57 (MMPDS Statistical Methodology)</ExtLink> — A-Basis · B-Basis 공식 derivation</li>
+            </ul>
+          </Note>
   </>);
 }

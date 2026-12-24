@@ -1,16 +1,4 @@
-/*
- * Guide ch2 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
-import { X } from 'lucide-react';
+/* Guide ch2. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { F, Note, ExtLink, H3 } from '../components';
 import { SvgAshbyChart, SvgFCOF } from '../svgs';
 
@@ -32,10 +20,16 @@ export default function ch2Body() {
 
           <H3>성능지수(material index) — 왜 거듭제곱이 분수가 될까?</H3>
           <Note tone="why" title="유도 (경량 인장 부재)">
-            <p>강도 제약: <F>F/A ≤ σy</F> → 필요 단면 <F>A ≥ F/σy</F>.</p>
-            <p>질량: <F>m = A · L · ρ = F · L · (ρ/σy)</F>.</p>
+            <p>네 요소부터 적습니다. 기능 = 당기는 힘 F 를 받는 길이 L 의 봉, 제약 = 항복하지 않을 것, 목적 = 가장 가볍게, 자유변수 = 단면적 A.</p>
+            <p className="mt-1">강도 제약: <F>F/A ≤ σy</F> → 필요 단면 <F>A ≥ F/σy</F>.</p>
+            <p>질량: <F>m = A · L · ρ ≥ F · L · (ρ/σy)</F>.</p>
             <p><F>F, L</F> 은 고정 → 질량 최소화는 <F>ρ/σy</F> 최소화 = <F>σy/ρ</F> <b>최대화</b>. ⇒ 성능지수 <F>M = σy/ρ</F>.</p>
-            <p className="mt-2">기능이 “굽힘 보/패널”이면 두께·폭이 자유변수로 들어가고 단면 2차모멘트(<F>I ∝ h³</F>)를 통해 식이 정리되면서 <b>거듭제곱이 분수</b>가 됩니다. 그래서 보는 <F>E^½/ρ</F>, 패널은 <F>E^⅓/ρ</F>.</p>
+          </Note>
+          <Note tone="why" title="유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳">
+            <p>기능 = 길이 L 의 보, 제약 = 정해진 강성 S 를 낼 것, 목적 = 가장 가볍게, 자유변수 = 정사각 단면의 한 변 b.</p>
+            <p className="mt-1">강성: <F>S = C · E · I / L³</F>, 정사각 단면은 <F>I = b⁴/12</F> → 필요한 단면적 <F>b² = √(12 · S · L³ / (C · E))</F>.</p>
+            <p>질량: <F>m = b² · L · ρ ∝ ρ / √E</F> → <F>E^½/ρ</F> 를 <b>최대화</b>. 단면적이 E 의 제곱근으로 줄기 때문에 지수가 ½ 이 됩니다. 폭이 정해진 패널은 두께만 바꿀 수 있고 <F>I ∝ h³</F> 이라 <F>E^⅓/ρ</F> 이 됩니다.</p>
+            <p className="mt-1">뜻은 분명합니다. 휘는 부품일수록 E 보다 <b>가벼움</b>의 몫이 커져, 같은 비강성(E/ρ)인 알루미늄이 강보다 유리해집니다.</p>
           </Note>
 
           <div className="overflow-x-auto mt-3">
@@ -161,18 +155,12 @@ export default function ch2Body() {
           </div>
 
           {/* R66 B — Ashby 깊은 학습 + 외부 링크 */}
-          <H3>Ashby 방법 깊은 학습</H3>
-          <Note tone="why" title="성능지수 M 의 일반 유도 (인장 부재 예)">
-            <p className="leading-relaxed">기능 = 인장 (단면적 A·길이 L), 제약 = 강도 σy, 목적 = 무게 최소화, 자유변수 = A.</p>
-            <p className="mt-1 font-mono text-[12px]">m = ρ·A·L 이고, F ≤ σy·A 이므로 A ≥ F/σy. 대입하면 m ≥ F·L·(ρ/σy) = (F·L) · (1/M) — <b>M = σy/ρ</b> 최대화.</p>
-            <p className="mt-2 leading-relaxed">기능이 보·패널이면 단면 2차모멘트 <F>I ∝ b·h³</F> 의 자유변수가 더 많아 거듭제곱이 분수 (E^½/ρ · E^⅓/ρ) 가 됩니다.</p>
-          </Note>
+          <H3>더 배울 곳</H3>
           <Note tone="info" title="📚 더 학습 — 외부 자료">
             <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Material selection</ExtLink> — Ashby methodology 개요</li>
+              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Material selection</ExtLink> — Ashby 방법 개요와 차트의 구조</li>
               <li><ExtLink href="https://www.doitpoms.ac.uk/tlplib/index.php">DoITPoMS (Cambridge): Materials selection</ExtLink> — interactive Ashby 차트 학습</li>
               <li><ExtLink href="https://ocw.mit.edu/search/?d=Materials%20Science%20and%20Engineering&s=department_course_numbers.sort_coursenum">MIT OCW 3.094 Materials in Human Experience</ExtLink> — 재료의 사회·역사·기술 통합 강의</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Ashby chart</ExtLink> — chart 구조와 envelope 이론</li>
               <li>M. F. Ashby, <i>Materials Selection in Mechanical Design</i> (4th/5th ed.) — 표준 교과서. <ExtLink href="https://www.elsevier.com/books/materials-selection-in-mechanical-design/ashby/978-0-08-100599-6">Elsevier 페이지</ExtLink></li>
             </ul>
           </Note>

@@ -1,5 +1,5 @@
 /*
- * 시험·결함 판정 도구 — 시편 통계 · 아르키메데스 · √area 피로 · 평균응력 · 임계 균열. 수식은 lib/decision-calcs.ts, 원리는 가이드 16.4 · 16.5.
+ * 시험·결함 판정 도구 — 시편 통계 · 아르키메데스 · √area 피로 · 평균응력 · 임계 균열. 수식은 lib/decision-calcs.ts, 원리는 가이드 12장 · 15~18장.
  */
 import { useState } from 'react';
 import {
@@ -29,9 +29,9 @@ export function SampleStats() {
   return (
     <ToolCard
       title="시편 통계와 합격 판정"
-      intro={<>같은 방향·같은 상태의 시편 값을 넣으면 평균의 신뢰구간과 <b>개별값의 허용 하한</b>(평균 − k·s)을 함께 보여 줍니다. 처음 값은 가이드 16.4.2 의 연습 자료입니다.</>}
+      intro={<>같은 방향·같은 상태의 시편 값을 넣으면 평균의 신뢰구간과 <b>개별값의 허용 하한</b>(평균 − k·s)을 함께 보여 줍니다. 처음 값은 가이드 15.3 의 연습 자료입니다.</>}
       note={<>정규분포이고 같은 모집단에서 뽑았다고 가정합니다. 90 %·99 % 하한은 B-basis·A-basis 와 같은 확률 정의지만, <b>공식 허용값이 아닙니다</b> — MMPDS 는 시편 수·lot 수·분포 검정을 따로 요구합니다. XY 와 Z 를 섞어 넣지 마세요.</>}
-      guideLabel="Guide 16.4.2 기초 통계"
+      guideLabel="Guide 15.3 기초 통계"
     >
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_140px] gap-2 mb-3">
         <div>
@@ -65,9 +65,9 @@ export function Archimedes() {
   return (
     <ToolCard
       title="아르키메데스 밀도 → 상대밀도"
-      intro={<>D = A·ρw/(A − F). 물의 밀도는 ASTM B311 표에서 온도로 읽습니다. 처음 값은 가이드 16.4.4 의 Ti-6Al-4V 연습 자료입니다.</>}
+      intro={<>D = A·ρw/(A − F). 물의 밀도는 ASTM B311 표에서 온도로 읽습니다. 처음 값은 가이드 16.5 의 Ti-6Al-4V 연습 자료입니다.</>}
       note={<>같은 실험실에서 되풀이해도 0.025 g/cm³ 까지는 다르게 나올 수 있습니다(B311). 그보다 작은 차이로 “더 치밀하다”고 말할 수 없습니다. 기공의 크기와 위치는 단면이나 CT 로 봐야 합니다.</>}
-      guideLabel="Guide 16.4.4 밀도와 기공"
+      guideLabel="Guide 16.5 밀도와 기공"
     >
       <div className="grid grid-cols-2 gap-2 mb-3">
         <NumField id="ar-a" label="공기 중 질량 A (g)" step="0.001" value={air} onChange={setAir} issue={issueOf(issues, 'air')} />
@@ -105,7 +105,7 @@ export function DefectFatigue() {
       title="결함 크기 → 피로한도 (Murakami √area)"
       intro={<>결함을 하중 방향에서 본 그림자 넓이의 제곱근 √area 와 경도로 피로한도를 어림합니다. 지름 d 인 둥근 기공은 √area ≈ 0.89·d 입니다. 단면이나 CT 에서 찾은 <b>가장 큰</b> 결함을 넣으세요.</>}
       note={<>강의 시험에서 나온 경험식이며 √area 1000 µm 이하에서 씁니다. LPBF Ti-6Al-4V 에서는 10⁷ 회까지는 맞았지만 10⁸ 회에서는 위험 쪽(실제보다 높게)이었다는 보고가 있습니다(Metals 2021, 11, 964). 잔류응력은 들어 있지 않으며 시험을 대신하지 않습니다. <b>R 보정이 Goodman 과 다릅니다</b> — 아래 평균응력 도구로 옮긴 값과 섞지 말고 어느 쪽을 썼는지 보고서에 적으세요.</>}
-      guideLabel="Guide 16.5.2 결함이 피로를 얼마나 깎나"
+      guideLabel="Guide 12.2 결함이 피로를 얼마나 깎나"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
         <NumField id="mk-hv" label="경도 (HV)" value={HV} onChange={setHV} issue={issueOf(issues, 'HV')} />
@@ -146,8 +146,8 @@ export function MeanStress() {
     <ToolCard
       title="평균응력 보정 (Goodman · Soderberg · Gerber)"
       intro={<>R = σmin/σmax 이 다른 피로 자료를 견주거나 안전율을 봅니다. 데이터시트의 R = 0.1 값을 완전반복(R = −1) 진폭으로 옮길 때도 씁니다. σf 는 <b>R = −1 의 응력진폭</b>입니다.</>}
-      note={<>하중 전체가 같은 비율로 커진다고 본 안전율입니다. 압축 평균응력은 이득으로 세지 않습니다. LPBF 부품은 표면 상태와 결함이 σf 를 바꾸므로 같은 표면·같은 방향의 값을 넣으세요. Murakami 식의 R 보정과는 결과가 다릅니다(가이드 16.5.4 의 비교). 색은 1.5 와 1 을 경계로 나눈 표시이며 규격 기준이 아닙니다.</>}
-      guide="/guide/ch5" guideLabel="Guide 5.6 반복하중 · 16.5.4"
+      note={<>하중 전체가 같은 비율로 커진다고 본 안전율입니다. 압축 평균응력은 이득으로 세지 않습니다. LPBF 부품은 표면 상태와 결함이 σf 를 바꾸므로 같은 표면·같은 방향의 값을 넣으세요. Murakami 식의 R 보정과는 결과가 다릅니다(가이드 12.4 의 비교). 색은 1.5 와 1 을 경계로 나눈 표시이며 규격 기준이 아닙니다.</>}
+      guideLabel="Guide 12.4 평균응력 · 7.1 반복하중"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
         <NumField id="ms-max" label="최대응력 σmax (MPa)" value={smax} onChange={setSmax} issue={issueOf(issues, 'smax')} />
@@ -184,7 +184,7 @@ export function CriticalCrack() {
       title="임계 균열 크기와 CT 로 보이는 크기"
       intro={<>K = Y·σ·√(πa) 가 KIC 에 이르는 균열 크기를 구하고, CT 로 찾을 수 있는 최소 결함(부위 폭의 1/2000 voxel × 3)과 견줍니다.</>}
       note={<>한 번의 하중으로 갑자기 깨지는 크기입니다. 반복 하중에서는 훨씬 작은 결함도 자라므로 √area 도구를 함께 보세요. 판이 평면변형 두께보다 얇으면 실제 인성은 KIC 보다 높게 나옵니다.</>}
-      guideLabel="Guide 16.5.3 이 결함은 위험한가"
+      guideLabel="Guide 12.3 이 결함은 위험한가"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
         <NumField id="cc-k" label="파괴인성 KIC (MPa√m)" value={KIC} onChange={setKIC} issue={issueOf(issues, 'KIC')} />

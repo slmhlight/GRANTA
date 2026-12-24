@@ -5,261 +5,6 @@ import type { GuideIndexEntry } from './index-entries';
 
 export const HEADING_ENTRIES: GuideIndexEntry[] = [
   {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)",
-    "kind": "scenario",
-    "keywords": [
-      "경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)",
-      "경량",
-      "고강성",
-      "구조",
-      "브래킷",
-      "드론",
-      "항공",
-      "LPBF",
-      "출력",
-      "lpbf"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "고온 부품 (배기 매니폴드 · 터빈 디스크)",
-    "kind": "scenario",
-    "keywords": [
-      "고온 부품 (배기 매니폴드 · 터빈 디스크)",
-      "고온",
-      "부품",
-      "배기",
-      "매니폴드",
-      "터빈",
-      "디스크"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 고온 부품 (배기 매니폴드 · 터빈 디스크)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "회전·진동 부품 (샤프트 · 임펠러)",
-    "kind": "scenario",
-    "keywords": [
-      "회전·진동 부품 (샤프트 · 임펠러)",
-      "회전",
-      "진동",
-      "부품",
-      "샤프트",
-      "임펠러"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 회전·진동 부품 (샤프트 · 임펠러)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "정밀 계측·광학 마운트 (치수 안정성)",
-    "kind": "scenario",
-    "keywords": [
-      "정밀 계측·광학 마운트 (치수 안정성)",
-      "정밀",
-      "계측",
-      "광학",
-      "마운트",
-      "치수",
-      "안정성"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 정밀 계측·광학 마운트 (치수 안정성)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "해양·화학 환경 부품",
-    "kind": "scenario",
-    "keywords": [
-      "해양·화학 환경 부품",
-      "해양",
-      "화학",
-      "환경",
-      "부품"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 해양·화학 환경 부품"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "저원가 대량 생산 부품",
-    "kind": "scenario",
-    "keywords": [
-      "저원가 대량 생산 부품",
-      "저원가",
-      "대량",
-      "생산",
-      "부품"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 저원가 대량 생산 부품"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "스프링 · 스냅핏 · 탄성 힌지",
-    "kind": "scenario",
-    "keywords": [
-      "스프링 · 스냅핏 · 탄성 힌지",
-      "스프링",
-      "스냅핏",
-      "탄성",
-      "힌지"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 스프링 · 스냅핏 · 탄성 힌지"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "방열 부품 (히트싱크 · 콜드플레이트)",
-    "kind": "scenario",
-    "keywords": [
-      "방열 부품 (히트싱크 · 콜드플레이트)",
-      "방열",
-      "부품",
-      "히트싱크",
-      "콜드플레이트"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 방열 부품 (히트싱크 · 콜드플레이트)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "내마모 부품 (드릴·라이너·절삭공구)",
-    "kind": "scenario",
-    "keywords": [
-      "내마모 부품 (드릴·라이너·절삭공구)",
-      "내마모",
-      "부품",
-      "드릴",
-      "라이너",
-      "절삭공구"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 내마모 부품 (드릴·라이너·절삭공구)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "의료 임플란트 (척추 cage · 인공관절)",
-    "kind": "scenario",
-    "keywords": [
-      "의료 임플란트 (척추 cage · 인공관절)",
-      "의료",
-      "임플란트",
-      "척추",
-      "cage",
-      "인공관절"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 의료 임플란트 (척추 cage · 인공관절)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "극저온 부품 (LNG 탱크 · 우주 추진제)",
-    "kind": "scenario",
-    "keywords": [
-      "극저온 부품 (LNG 탱크 · 우주 추진제)",
-      "극저온",
-      "부품",
-      "LNG",
-      "탱크",
-      "우주",
-      "추진제",
-      "lng"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 극저온 부품 (LNG 탱크 · 우주 추진제)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "전기 전도체 (버스바 · 접점)",
-    "kind": "scenario",
-    "keywords": [
-      "전기 전도체 (버스바 · 접점)",
-      "전기",
-      "전도체",
-      "버스바",
-      "접점"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 전기 전도체 (버스바 · 접점)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "압력 용기 (수소 탱크 · 보일러)",
-    "kind": "scenario",
-    "keywords": [
-      "압력 용기 (수소 탱크 · 보일러)",
-      "압력",
-      "용기",
-      "수소",
-      "탱크",
-      "보일러"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 압력 용기 (수소 탱크 · 보일러)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "기어 (변속기 · 감속기)",
-    "kind": "scenario",
-    "keywords": [
-      "기어 (변속기 · 감속기)",
-      "기어",
-      "변속기",
-      "감속기"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 기어 (변속기 · 감속기)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "체결구 (볼트 · 스터드)",
-    "kind": "scenario",
-    "keywords": [
-      "체결구 (볼트 · 스터드)",
-      "체결구",
-      "볼트",
-      "스터드"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 체결구 (볼트 · 스터드)"
-  },
-  {
-    "ch": "ch1",
-    "chapterN": 1,
-    "chapterLabel": "실전 사례 16선",
-    "section": "다이·금형 (사출 · 단조 · 다이캐스팅)",
-    "kind": "scenario",
-    "keywords": [
-      "다이·금형 (사출 · 단조 · 다이캐스팅)",
-      "다이",
-      "금형",
-      "사출",
-      "단조",
-      "다이캐스팅"
-    ],
-    "snippet": "Ch.1 실전 사례 16선 › 사례: 다이·금형 (사출 · 단조 · 다이캐스팅)"
-  },
-  {
     "ch": "ch2",
     "chapterN": 2,
     "chapterLabel": "Ashby 재료 선택법",
@@ -289,6 +34,23 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "부재"
     ],
     "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 (경량 인장 부재)"
+  },
+  {
+    "ch": "ch2",
+    "chapterN": 2,
+    "chapterLabel": "Ashby 재료 선택법",
+    "section": "유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳",
+    "kind": "note",
+    "keywords": [
+      "유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳",
+      "유도",
+      "가볍고",
+      "휘는",
+      "분수",
+      "거듭제곱이",
+      "나오는"
+    ],
+    "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳"
   },
   {
     "ch": "ch2",
@@ -397,32 +159,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch2",
     "chapterN": 2,
     "chapterLabel": "Ashby 재료 선택법",
-    "section": "Ashby 방법 깊은 학습",
+    "section": "더 배울 곳",
     "keywords": [
-      "Ashby 방법 깊은 학습",
-      "Ashby",
-      "방법",
-      "깊은",
-      "학습",
-      "ashby"
+      "더 배울 곳",
+      "배울"
     ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Ashby 방법 깊은 학습"
-  },
-  {
-    "ch": "ch2",
-    "chapterN": 2,
-    "chapterLabel": "Ashby 재료 선택법",
-    "section": "성능지수 M 의 일반 유도 (인장 부재 예)",
-    "kind": "note",
-    "keywords": [
-      "성능지수 M 의 일반 유도 (인장 부재 예)",
-      "성능지수",
-      "일반",
-      "유도",
-      "인장",
-      "부재"
-    ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Ashby 방법 깊은 학습 › 노트: 성능지수 M 의 일반 유도 (인장 부재 예)"
+    "snippet": "Ch.2 Ashby 재료 선택법 › 더 배울 곳"
   },
   {
     "ch": "ch2",
@@ -437,12 +179,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "외부",
       "자료"
     ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Ashby 방법 깊은 학습 › 노트: 📚 더 학습 — 외부 자료"
+    "snippet": "Ch.2 Ashby 재료 선택법 › 더 배울 곳 › 노트: 📚 더 학습 — 외부 자료"
   },
   {
     "ch": "ch3",
     "chapterN": 3,
-    "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+    "chapterLabel": "용도와 환경으로 후보 family 찾기",
     "section": "3.1 도메인 → Family 빠른 매핑",
     "keywords": [
       "도메인 → Family 빠른 매핑",
@@ -452,12 +194,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "매핑",
       "family"
     ],
-    "snippet": "Ch.3 합금 family 빠른 매핑 + 환경 조건별 선택 › 3.1 도메인 → Family 빠른 매핑"
+    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.1 도메인 → Family 빠른 매핑"
   },
   {
     "ch": "ch3",
     "chapterN": 3,
-    "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+    "chapterLabel": "용도와 환경으로 후보 family 찾기",
     "section": "3.2 환경 조건별 적합·회피 합금",
     "keywords": [
       "환경 조건별 적합·회피 합금",
@@ -467,12 +209,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "회피",
       "합금"
     ],
-    "snippet": "Ch.3 합금 family 빠른 매핑 + 환경 조건별 선택 › 3.2 환경 조건별 적합·회피 합금"
+    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.2 환경 조건별 적합·회피 합금"
   },
   {
     "ch": "ch3",
     "chapterN": 3,
-    "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+    "chapterLabel": "용도와 환경으로 후보 family 찾기",
     "section": "환경 조건이 복잡하면",
     "kind": "note",
     "keywords": [
@@ -481,25 +223,313 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "조건이",
       "복잡하면"
     ],
-    "snippet": "Ch.3 합금 family 빠른 매핑 + 환경 조건별 선택 › 3.2 환경 조건별 적합·회피 합금 › 노트: 환경 조건이 복잡하면"
+    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.2 환경 조건별 적합·회피 합금 › 노트: 환경 조건이 복잡하면"
   },
   {
     "ch": "ch4",
     "chapterN": 4,
-    "chapterLabel": "물성 사전",
-    "section": "열처리 · 후처리 글로서리",
+    "chapterLabel": "실전 사례",
+    "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기",
     "keywords": [
-      "열처리 · 후처리 글로서리",
-      "열처리",
-      "후처리",
-      "글로서리"
+      "실전 사례 16선 — 앱에서 바로 따라 하기",
+      "실전",
+      "사례",
+      "16선",
+      "앱에서",
+      "바로",
+      "따라",
+      "하기"
     ],
-    "snippet": "Ch.4 물성 사전 › 열처리 · 후처리 글로서리"
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)",
+    "kind": "scenario",
+    "keywords": [
+      "경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)",
+      "경량",
+      "고강성",
+      "구조",
+      "브래킷",
+      "드론",
+      "항공",
+      "LPBF",
+      "출력",
+      "lpbf"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 경량 고강성 구조 브래킷 (드론·항공, LPBF 출력)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "고온 부품 (배기 매니폴드 · 터빈 디스크)",
+    "kind": "scenario",
+    "keywords": [
+      "고온 부품 (배기 매니폴드 · 터빈 디스크)",
+      "고온",
+      "부품",
+      "배기",
+      "매니폴드",
+      "터빈",
+      "디스크"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 고온 부품 (배기 매니폴드 · 터빈 디스크)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "회전·진동 부품 (샤프트 · 임펠러)",
+    "kind": "scenario",
+    "keywords": [
+      "회전·진동 부품 (샤프트 · 임펠러)",
+      "회전",
+      "진동",
+      "부품",
+      "샤프트",
+      "임펠러"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 회전·진동 부품 (샤프트 · 임펠러)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "정밀 계측·광학 마운트 (치수 안정성)",
+    "kind": "scenario",
+    "keywords": [
+      "정밀 계측·광학 마운트 (치수 안정성)",
+      "정밀",
+      "계측",
+      "광학",
+      "마운트",
+      "치수",
+      "안정성"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 정밀 계측·광학 마운트 (치수 안정성)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "해양·화학 환경 부품",
+    "kind": "scenario",
+    "keywords": [
+      "해양·화학 환경 부품",
+      "해양",
+      "화학",
+      "환경",
+      "부품"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 해양·화학 환경 부품"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "저원가 대량 생산 부품",
+    "kind": "scenario",
+    "keywords": [
+      "저원가 대량 생산 부품",
+      "저원가",
+      "대량",
+      "생산",
+      "부품"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 저원가 대량 생산 부품"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "스프링 · 스냅핏 · 탄성 힌지",
+    "kind": "scenario",
+    "keywords": [
+      "스프링 · 스냅핏 · 탄성 힌지",
+      "스프링",
+      "스냅핏",
+      "탄성",
+      "힌지"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 스프링 · 스냅핏 · 탄성 힌지"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "방열 부품 (히트싱크 · 콜드플레이트)",
+    "kind": "scenario",
+    "keywords": [
+      "방열 부품 (히트싱크 · 콜드플레이트)",
+      "방열",
+      "부품",
+      "히트싱크",
+      "콜드플레이트"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 방열 부품 (히트싱크 · 콜드플레이트)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "내마모 부품 (드릴·라이너·절삭공구)",
+    "kind": "scenario",
+    "keywords": [
+      "내마모 부품 (드릴·라이너·절삭공구)",
+      "내마모",
+      "부품",
+      "드릴",
+      "라이너",
+      "절삭공구"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 내마모 부품 (드릴·라이너·절삭공구)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "의료 임플란트 (척추 cage · 인공관절)",
+    "kind": "scenario",
+    "keywords": [
+      "의료 임플란트 (척추 cage · 인공관절)",
+      "의료",
+      "임플란트",
+      "척추",
+      "cage",
+      "인공관절"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 의료 임플란트 (척추 cage · 인공관절)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "극저온 부품 (LNG 탱크 · 우주 추진제)",
+    "kind": "scenario",
+    "keywords": [
+      "극저온 부품 (LNG 탱크 · 우주 추진제)",
+      "극저온",
+      "부품",
+      "LNG",
+      "탱크",
+      "우주",
+      "추진제",
+      "lng"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 극저온 부품 (LNG 탱크 · 우주 추진제)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "전기 전도체 (버스바 · 접점)",
+    "kind": "scenario",
+    "keywords": [
+      "전기 전도체 (버스바 · 접점)",
+      "전기",
+      "전도체",
+      "버스바",
+      "접점"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 전기 전도체 (버스바 · 접점)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "압력 용기 (수소 탱크 · 보일러)",
+    "kind": "scenario",
+    "keywords": [
+      "압력 용기 (수소 탱크 · 보일러)",
+      "압력",
+      "용기",
+      "수소",
+      "탱크",
+      "보일러"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 압력 용기 (수소 탱크 · 보일러)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "기어 (변속기 · 감속기)",
+    "kind": "scenario",
+    "keywords": [
+      "기어 (변속기 · 감속기)",
+      "기어",
+      "변속기",
+      "감속기"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 기어 (변속기 · 감속기)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "체결구 (볼트 · 스터드)",
+    "kind": "scenario",
+    "keywords": [
+      "체결구 (볼트 · 스터드)",
+      "체결구",
+      "볼트",
+      "스터드"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 체결구 (볼트 · 스터드)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "다이·금형 (사출 · 단조 · 다이캐스팅)",
+    "kind": "scenario",
+    "keywords": [
+      "다이·금형 (사출 · 단조 · 다이캐스팅)",
+      "다이",
+      "금형",
+      "사출",
+      "단조",
+      "다이캐스팅"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.1 실전 사례 16선 — 앱에서 바로 따라 하기 › 사례: 다이·금형 (사출 · 단조 · 다이캐스팅)"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나",
+    "keywords": [
+      "산업 사례 7선 — 실제로 무엇을 왜 골랐나",
+      "산업",
+      "사례",
+      "7선",
+      "실제로",
+      "무엇을",
+      "골랐나"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
+  },
+  {
+    "ch": "ch4",
+    "chapterN": 4,
+    "chapterLabel": "실전 사례",
+    "section": "사례에서 남길 것",
+    "kind": "note",
+    "keywords": [
+      "사례에서 남길 것",
+      "사례에서",
+      "남길"
+    ],
+    "snippet": "Ch.4 실전 사례 › 4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나 › 노트: 사례에서 남길 것"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "작용 응력 계산",
     "kind": "step",
     "keywords": [
@@ -508,12 +538,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "응력",
       "계산"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 작용 응력 계산"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 작용 응력 계산"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "안전계수 적용 → 필요 σy",
     "kind": "step",
     "keywords": [
@@ -523,12 +553,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "필요",
       "σy"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 안전계수 적용 → 필요 σy"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 안전계수 적용 → 필요 σy"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "앱에서 후보 좁히기",
     "kind": "step",
     "keywords": [
@@ -537,12 +567,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "후보",
       "좁히기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 앱에서 후보 좁히기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 앱에서 후보 좁히기"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "처짐 식 뒤집기",
     "kind": "step",
     "keywords": [
@@ -550,24 +580,24 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "처짐",
       "뒤집기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 처짐 식 뒤집기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 처짐 식 뒤집기"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "값 대입",
     "kind": "step",
     "keywords": [
       "값 대입",
       "대입"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 값 대입"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 값 대입"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "앱에서 후보 좁히기",
     "kind": "step",
     "keywords": [
@@ -576,13 +606,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "후보",
       "좁히기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 단계: 앱에서 후보 좁히기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 앱에서 후보 좁히기"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "5.5 안전계수 (SF) 사전 — \"얼마로 잡아야 하나\"",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.4 안전계수 (SF) 사전 — \"얼마로 잡아야 하나\"",
     "keywords": [
       "안전계수 (SF) 사전 — \"얼마로 잡아야 하나\"",
       "안전계수",
@@ -593,13 +623,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "하나",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.5 안전계수 (SF) 사전 — \"얼마로 잡아야 하나\""
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4 안전계수 (SF) 사전 — \"얼마로 잡아야 하나\""
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "5.5.1 산업·용도별 일반 SF",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.4.1 산업·용도별 일반 SF",
     "keywords": [
       "산업·용도별 일반 SF",
       "산업",
@@ -608,13 +638,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "SF",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.5.1 산업·용도별 일반 SF"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.1 산업·용도별 일반 SF"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "5.5.2 조건·하중 종류별 SF 가산 (multiplicative)",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)",
     "keywords": [
       "조건·하중 종류별 SF 가산 (multiplicative)",
       "조건",
@@ -625,12 +655,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "multiplicative",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.5.2 조건·하중 종류별 SF 가산 (multiplicative)"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "실무 SF 계산 — 예제",
     "kind": "note",
     "keywords": [
@@ -641,12 +671,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "예제",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.5.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: 실무 SF 계산 — 예제"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: 실무 SF 계산 — 예제"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "SF 가 너무 높으면",
     "kind": "note",
     "keywords": [
@@ -656,83 +686,39 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "높으면",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.5.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: SF 가 너무 높으면"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: SF 가 너무 높으면"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "5.6 반복하중 — Basquin 식 + Goodman diagram",
-    "keywords": [
-      "반복하중 — Basquin 식 + Goodman diagram",
-      "반복하중",
-      "Basquin",
-      "Goodman",
-      "diagram",
-      "basquin",
-      "goodman"
-    ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.6 반복하중 — Basquin 식 + Goodman diagram"
-  },
-  {
-    "ch": "ch5",
-    "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "Basquin 식 (High-Cycle Fatigue)",
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "📚 더 학습 — 응력·안전계수",
     "kind": "note",
     "keywords": [
-      "Basquin 식 (High-Cycle Fatigue)",
-      "Basquin",
-      "High",
-      "Cycle",
-      "Fatigue",
-      "basquin",
-      "high",
-      "cycle",
-      "fatigue"
-    ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.6 반복하중 — Basquin 식 + Goodman diagram › 노트: Basquin 식 (High-Cycle Fatigue)"
-  },
-  {
-    "ch": "ch5",
-    "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "Goodman / Soderberg / Gerber — 평균응력 보정",
-    "kind": "note",
-    "keywords": [
-      "Goodman / Soderberg / Gerber — 평균응력 보정",
-      "Goodman",
-      "Soderberg",
-      "Gerber",
-      "평균응력",
-      "보정",
-      "goodman",
-      "soderberg",
-      "gerber"
-    ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.6 반복하중 — Basquin 식 + Goodman diagram › 노트: Goodman / Soderberg / Gerber — 평균응력 보정"
-  },
-  {
-    "ch": "ch5",
-    "chapterN": 5,
-    "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-    "section": "📚 더 학습 — 응력·피로·SF",
-    "kind": "note",
-    "keywords": [
-      "📚 더 학습 — 응력·피로·SF",
+      "📚 더 학습 — 응력·안전계수",
       "📚",
       "학습",
       "응력",
-      "피로",
-      "SF",
-      "sf"
+      "안전계수"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 + 안전계수 사전 › 5.6 반복하중 — Basquin 식 + Goodman diagram › 노트: 📚 더 학습 — 응력·피로·SF"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: 📚 더 학습 — 응력·안전계수"
   },
   {
     "ch": "ch6",
     "chapterN": 6,
-    "chapterLabel": "단면 모양 도감",
+    "chapterLabel": "모양과 하중",
+    "section": "6.1 단면의 성질 — A · I · Z · J",
+    "keywords": [
+      "단면의 성질 — A · I · Z · J",
+      "단면의",
+      "성질"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.1 단면의 성질 — A · I · Z · J"
+  },
+  {
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "왜 I빔·박스·관이 효율적인가?",
     "kind": "note",
     "keywords": [
@@ -743,12 +729,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "효율적인가?",
       "i빔"
     ],
-    "snippet": "Ch.6 단면 모양 도감 › 노트: 왜 I빔·박스·관이 효율적인가?"
+    "snippet": "Ch.6 모양과 하중 › 6.1 단면의 성질 — A · I · Z · J › 노트: 왜 I빔·박스·관이 효율적인가?"
   },
   {
     "ch": "ch6",
     "chapterN": 6,
-    "chapterLabel": "단면 모양 도감",
+    "chapterLabel": "모양과 하중",
     "section": "2차 모멘트 I 의 적분 정의",
     "kind": "note",
     "keywords": [
@@ -757,42 +743,40 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "적분",
       "정의"
     ],
-    "snippet": "Ch.6 단면 모양 도감 › 노트: 2차 모멘트 I 의 적분 정의"
+    "snippet": "Ch.6 모양과 하중 › 6.1 단면의 성질 — A · I · Z · J › 노트: 2차 모멘트 I 의 적분 정의"
   },
   {
     "ch": "ch6",
     "chapterN": 6,
-    "chapterLabel": "단면 모양 도감",
-    "section": "📚 더 학습 — 단면·굽힘",
-    "kind": "note",
+    "chapterLabel": "모양과 하중",
+    "section": "6.2 보 — 하중·지지조건별 처짐과 모멘트",
     "keywords": [
-      "📚 더 학습 — 단면·굽힘",
-      "📚",
-      "학습",
-      "단면",
-      "굽힘"
+      "보 — 하중·지지조건별 처짐과 모멘트",
+      "하중",
+      "지지조건별",
+      "처짐과",
+      "모멘트"
     ],
-    "snippet": "Ch.6 단면 모양 도감 › 노트: 📚 더 학습 — 단면·굽힘"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
-    "section": "단면의 I 계산 (Ch.6)",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "단면의 I 계산 (6.1)",
     "kind": "step",
     "keywords": [
-      "단면의 I 계산 (Ch.6)",
+      "단면의 I 계산 (6.1)",
       "단면의",
       "계산",
-      "Ch.6",
-      "ch.6"
+      "6.1"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 단면의 I 계산 (Ch.6)"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 단면의 I 계산 (6.1)"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "필요 E·I 계산",
     "kind": "step",
     "keywords": [
@@ -800,24 +784,24 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "필요",
       "계산"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 필요 E·I 계산"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 필요 E·I 계산"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "필요 E",
     "kind": "step",
     "keywords": [
       "필요 E",
       "필요"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 필요 E"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 필요 E"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "단면 키워서 재시도",
     "kind": "step",
     "keywords": [
@@ -826,12 +810,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "키워서",
       "재시도"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 단면 키워서 재시도"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 단면 키워서 재시도"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "강도 점검 (σ_b = M/Z)",
     "kind": "step",
     "keywords": [
@@ -840,12 +824,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "점검",
       "σ_b"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 강도 점검 (σ_b = M/Z)"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 강도 점검 (σ_b = M/Z)"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "앱에서 후보 보기",
     "kind": "step",
     "keywords": [
@@ -854,12 +838,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "후보",
       "보기"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 단계: 앱에서 후보 보기"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 앱에서 후보 보기"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "Euler-Bernoulli 보 방정식",
     "kind": "note",
     "keywords": [
@@ -870,39 +854,25 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "euler",
       "bernoulli"
     ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 노트: Euler-Bernoulli 보 방정식"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 노트: Euler-Bernoulli 보 방정식"
   },
   {
-    "ch": "ch7",
-    "chapterN": 7,
-    "chapterLabel": "보 하중·지지조건 도감",
-    "section": "📚 더 학습 — 보·처짐",
-    "kind": "note",
-    "keywords": [
-      "📚 더 학습 — 보·처짐",
-      "📚",
-      "학습",
-      "처짐"
-    ],
-    "snippet": "Ch.7 보 하중·지지조건 도감 › 노트: 📚 더 학습 — 보·처짐"
-  },
-  {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
-    "section": "8.1 비틀림 (원형축)",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "6.3 비틀림 (원형축)",
     "keywords": [
       "비틀림 (원형축)",
       "비틀림",
       "원형축"
     ],
-    "snippet": "Ch.8 응용 › 8.1 비틀림 (원형축)"
+    "snippet": "Ch.6 모양과 하중 › 6.3 비틀림 (원형축)"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
-    "section": "8.2 좌굴 (Euler 식) — 가는 기둥의 함정",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "6.4 좌굴 (Euler 식) — 가는 기둥의 함정",
     "keywords": [
       "좌굴 (Euler 식) — 가는 기둥의 함정",
       "좌굴",
@@ -912,13 +882,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "함정",
       "euler"
     ],
-    "snippet": "Ch.8 응용 › 8.2 좌굴 (Euler 식) — 가는 기둥의 함정"
+    "snippet": "Ch.6 모양과 하중 › 6.4 좌굴 (Euler 식) — 가는 기둥의 함정"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
-    "section": "8.3 복합 응력 (von Mises)",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "6.5 복합 응력 (von Mises)",
     "keywords": [
       "복합 응력 (von Mises)",
       "복합",
@@ -927,25 +897,25 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "Mises",
       "mises"
     ],
-    "snippet": "Ch.8 응용 › 8.3 복합 응력 (von Mises)"
+    "snippet": "Ch.6 모양과 하중 › 6.5 복합 응력 (von Mises)"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
-    "section": "8.4 얇은 압력 용기",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "6.6 얇은 압력 용기",
     "keywords": [
       "얇은 압력 용기",
       "얇은",
       "압력",
       "용기"
     ],
-    "snippet": "Ch.8 응용 › 8.4 얇은 압력 용기"
+    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "Euler 좌굴 vs Johnson 공식 — 짧은 기둥",
     "kind": "note",
     "keywords": [
@@ -960,12 +930,98 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "euler",
       "johnson"
     ],
-    "snippet": "Ch.8 응용 › 8.4 얇은 압력 용기 › 노트: Euler 좌굴 vs Johnson 공식 — 짧은 기둥"
+    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기 › 노트: Euler 좌굴 vs Johnson 공식 — 짧은 기둥"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "📚 더 학습 — 단면·보·비틀림·좌굴·압력",
+    "kind": "note",
+    "keywords": [
+      "📚 더 학습 — 단면·보·비틀림·좌굴·압력",
+      "📚",
+      "학습",
+      "단면",
+      "비틀림",
+      "좌굴",
+      "압력"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기 › 노트: 📚 더 학습 — 단면·보·비틀림·좌굴·압력"
+  },
+  {
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "7.1 반복하중 — Basquin 식 + Goodman diagram",
+    "keywords": [
+      "반복하중 — Basquin 식 + Goodman diagram",
+      "반복하중",
+      "Basquin",
+      "Goodman",
+      "diagram",
+      "basquin",
+      "goodman"
+    ],
+    "snippet": "Ch.7 오래 버티기 › 7.1 반복하중 — Basquin 식 + Goodman diagram"
+  },
+  {
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "Basquin 식 (High-Cycle Fatigue)",
+    "kind": "note",
+    "keywords": [
+      "Basquin 식 (High-Cycle Fatigue)",
+      "Basquin",
+      "High",
+      "Cycle",
+      "Fatigue",
+      "basquin",
+      "high",
+      "cycle",
+      "fatigue"
+    ],
+    "snippet": "Ch.7 오래 버티기 › 7.1 반복하중 — Basquin 식 + Goodman diagram › 노트: Basquin 식 (High-Cycle Fatigue)"
+  },
+  {
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "Goodman / Soderberg / Gerber — 평균응력 보정",
+    "kind": "note",
+    "keywords": [
+      "Goodman / Soderberg / Gerber — 평균응력 보정",
+      "Goodman",
+      "Soderberg",
+      "Gerber",
+      "평균응력",
+      "보정",
+      "goodman",
+      "soderberg",
+      "gerber"
+    ],
+    "snippet": "Ch.7 오래 버티기 › 7.1 반복하중 — Basquin 식 + Goodman diagram › 노트: Goodman / Soderberg / Gerber — 평균응력 보정"
+  },
+  {
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "7.2 노치와 표면 — 응력이 몰리는 자리",
+    "keywords": [
+      "노치와 표면 — 응력이 몰리는 자리",
+      "노치와",
+      "표면",
+      "응력이",
+      "몰리는",
+      "자리"
+    ],
+    "snippet": "Ch.7 오래 버티기 › 7.2 노치와 표면 — 응력이 몰리는 자리"
+  },
+  {
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
     "section": "Stress concentration factor Kt — 노치·구멍",
     "kind": "note",
     "keywords": [
@@ -979,101 +1035,69 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "stress",
       "kt"
     ],
-    "snippet": "Ch.8 응용 › 8.4 얇은 압력 용기 › 노트: Stress concentration factor Kt — 노치·구멍"
+    "snippet": "Ch.7 오래 버티기 › 7.2 노치와 표면 — 응력이 몰리는 자리 › 노트: Stress concentration factor Kt — 노치·구멍"
   },
   {
-    "ch": "ch8",
-    "chapterN": 8,
-    "chapterLabel": "응용",
-    "section": "📚 더 학습 — 비틀림·좌굴·파괴·압력",
-    "kind": "note",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가",
     "keywords": [
-      "📚 더 학습 — 비틀림·좌굴·파괴·압력",
-      "📚",
-      "학습",
-      "비틀림",
-      "좌굴",
-      "파괴",
-      "압력"
+      "균열이 있는 부품 — 얼마나 커지면 위험한가",
+      "균열이",
+      "있는",
+      "부품",
+      "얼마나",
+      "커지면",
+      "위험한가"
     ],
-    "snippet": "Ch.8 응용 › 8.4 얇은 압력 용기 › 노트: 📚 더 학습 — 비틀림·좌굴·파괴·압력"
+    "snippet": "Ch.7 오래 버티기 › 7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "10.1 빌드 방향 이방성 (XY vs Z)",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "가장자리 균열이 얼마나 커지면 부러지나 (Ti-6Al-4V 가정값)",
+    "kind": "step",
     "keywords": [
-      "빌드 방향 이방성 (XY vs Z)",
-      "빌드",
-      "방향",
-      "이방성",
-      "XY",
-      "vs",
-      "xy"
+      "가장자리 균열이 얼마나 커지면 부러지나 (Ti-6Al-4V 가정값)",
+      "가장자리",
+      "균열이",
+      "얼마나",
+      "커지면",
+      "부러지나",
+      "Ti",
+      "6Al",
+      "4V",
+      "가정값",
+      "ti"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.1 빌드 방향 이방성 (XY vs Z)"
+    "snippet": "Ch.7 오래 버티기 › 7.3 균열이 있는 부품 — 얼마나 커지면 위험한가 › 단계: 가장자리 균열이 얼마나 커지면 부러지나 (Ti-6Al-4V 가정값)"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "10.2 후처리 표준 워크플로우",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "1 mm 균열이 임계 크기까지 자라는 데 몇 번 걸리나 (C, m 은 연습용 가정)",
+    "kind": "step",
     "keywords": [
-      "후처리 표준 워크플로우",
-      "후처리",
-      "표준",
-      "워크플로우"
+      "mm 균열이 임계 크기까지 자라는 데 몇 번 걸리나 (C, m 은 연습용 가정)",
+      "mm",
+      "균열이",
+      "임계",
+      "크기까지",
+      "자라는",
+      "걸리나",
+      "연습용",
+      "가정"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.2 후처리 표준 워크플로우"
+    "snippet": "Ch.7 오래 버티기 › 7.3 균열이 있는 부품 — 얼마나 커지면 위험한가 › 단계: 1 mm 균열이 임계 크기까지 자라는 데 몇 번 걸리나 (C, m 은 연습용 가정)"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "10.3 AM 공정별 비교",
-    "keywords": [
-      "AM 공정별 비교",
-      "AM",
-      "공정별",
-      "비교",
-      "am"
-    ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.3 AM 공정별 비교"
-  },
-  {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "10.4 분말 spec · 추적성",
-    "keywords": [
-      "분말 spec · 추적성",
-      "분말",
-      "spec",
-      "추적성"
-    ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.4 분말 spec · 추적성"
-  },
-  {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "AM 데이터 한계",
-    "kind": "note",
-    "keywords": [
-      "AM 데이터 한계",
-      "AM",
-      "데이터",
-      "한계",
-      "am"
-    ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.4 분말 spec · 추적성 › 노트: AM 데이터 한계"
-  },
-  {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "10.5 고온 부품 수명 예측 — Larson-Miller parameter",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter",
     "keywords": [
       "고온 부품 수명 예측 — Larson-Miller parameter",
       "고온",
@@ -1086,12 +1110,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "larson",
       "miller"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.5 고온 부품 수명 예측 — Larson-Miller parameter"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
     "section": "Larson-Miller parameter (LMP) — creep rupture 예측",
     "kind": "note",
     "keywords": [
@@ -1107,12 +1131,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "miller",
       "lmp"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.5 고온 부품 수명 예측 — Larson-Miller parameter › 노트: Larson-Miller parameter (LMP) — creep rupture 예측"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: Larson-Miller parameter (LMP) — creep rupture 예측"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
     "section": "Arrhenius equation — 산화·확산 속도",
     "kind": "note",
     "keywords": [
@@ -1124,390 +1148,28 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "속도",
       "arrhenius"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.5 고온 부품 수명 예측 — Larson-Miller parameter › 노트: Arrhenius equation — 산화·확산 속도"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: Arrhenius equation — 산화·확산 속도"
   },
   {
-    "ch": "ch10",
-    "chapterN": 10,
-    "chapterLabel": "AM (적층제조) 특화 주의사항",
-    "section": "📚 더 학습 — AM·고온·creep",
+    "ch": "ch7",
+    "chapterN": 7,
+    "chapterLabel": "오래 버티기",
+    "section": "📚 더 학습 — 피로·파괴·고온",
     "kind": "note",
     "keywords": [
-      "📚 더 학습 — AM·고온·creep",
+      "📚 더 학습 — 피로·파괴·고온",
       "📚",
       "학습",
-      "AM",
-      "고온",
-      "creep",
-      "am"
+      "피로",
+      "파괴",
+      "고온"
     ],
-    "snippet": "Ch.10 AM (적층제조) 특화 주의사항 › 10.5 고온 부품 수명 예측 — Larson-Miller parameter › 노트: 📚 더 학습 — AM·고온·creep"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: 📚 더 학습 — 피로·파괴·고온"
   },
   {
-    "ch": "ch11",
-    "chapterN": 11,
-    "chapterLabel": "인증·가공·시제품 시험",
-    "section": "11.1 산업·인증 매핑 (Compliance)",
-    "keywords": [
-      "산업·인증 매핑 (Compliance)",
-      "산업",
-      "인증",
-      "매핑",
-      "Compliance",
-      "compliance"
-    ],
-    "snippet": "Ch.11 인증·가공·시제품 시험 › 11.1 산업·인증 매핑 (Compliance)"
-  },
-  {
-    "ch": "ch11",
-    "chapterN": 11,
-    "chapterLabel": "인증·가공·시제품 시험",
-    "section": "11.2 가공·제조 가능성 (Manufacturability)",
-    "keywords": [
-      "가공·제조 가능성 (Manufacturability)",
-      "가공",
-      "제조",
-      "가능성",
-      "Manufacturability",
-      "manufacturability"
-    ],
-    "snippet": "Ch.11 인증·가공·시제품 시험 › 11.2 가공·제조 가능성 (Manufacturability)"
-  },
-  {
-    "ch": "ch11",
-    "chapterN": 11,
-    "chapterLabel": "인증·가공·시제품 시험",
-    "section": "11.3 시제품 시험 → 결과 해석",
-    "keywords": [
-      "시제품 시험 → 결과 해석",
-      "시제품",
-      "시험",
-      "결과",
-      "해석"
-    ],
-    "snippet": "Ch.11 인증·가공·시제품 시험 › 11.3 시제품 시험 → 결과 해석"
-  },
-  {
-    "ch": "ch11",
-    "chapterN": 11,
-    "chapterLabel": "인증·가공·시제품 시험",
-    "section": "결과가 데이터시트와 다르면",
-    "kind": "note",
-    "keywords": [
-      "결과가 데이터시트와 다르면",
-      "결과가",
-      "데이터시트와",
-      "다르면"
-    ],
-    "snippet": "Ch.11 인증·가공·시제품 시험 › 11.3 시제품 시험 → 결과 해석 › 노트: 결과가 데이터시트와 다르면"
-  },
-  {
-    "ch": "ch12",
-    "chapterN": 12,
-    "chapterLabel": "산업 case study 5선",
-    "section": "사례 학습의 정리",
-    "kind": "note",
-    "keywords": [
-      "사례 학습의 정리",
-      "사례",
-      "학습의",
-      "정리"
-    ],
-    "snippet": "Ch.12 산업 case study 5선 › 노트: 사례 학습의 정리"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "Confidence 라벨 — 4가지",
-    "keywords": [
-      "Confidence 라벨 — 4가지",
-      "Confidence",
-      "라벨",
-      "4가지",
-      "confidence"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › Confidence 라벨 — 4가지"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "데이터 출처 (Provenance)",
-    "keywords": [
-      "데이터 출처 (Provenance)",
-      "데이터",
-      "출처",
-      "Provenance",
-      "provenance"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 데이터 출처 (Provenance)"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "SI ↔ Imperial 빠른 변환",
-    "keywords": [
-      "SI ↔ Imperial 빠른 변환",
-      "SI",
-      "Imperial",
-      "빠른",
-      "변환",
-      "si",
-      "imperial"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › SI ↔ Imperial 빠른 변환"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "자주 묻는 질문 (FAQ)",
-    "keywords": [
-      "자주 묻는 질문 (FAQ)",
-      "자주",
-      "묻는",
-      "질문",
-      "FAQ",
-      "faq"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ)"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "같은 합금이 여러 row 로 나오는 이유?",
-    "kind": "faq",
-    "keywords": [
-      "같은 합금이 여러 row 로 나오는 이유?",
-      "같은",
-      "합금이",
-      "여러",
-      "row",
-      "나오는",
-      "이유?"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: 같은 합금이 여러 row 로 나오는 이유?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
-    "kind": "faq",
-    "keywords": [
-      "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
-      "class",
-      "라벨이",
-      "붙은",
-      "값을",
-      "설계에",
-      "그대로",
-      "있나요?"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "AM 합금 데이터는 어느 빌드 방향 기준?",
-    "kind": "faq",
-    "keywords": [
-      "AM 합금 데이터는 어느 빌드 방향 기준?",
-      "AM",
-      "합금",
-      "데이터는",
-      "어느",
-      "빌드",
-      "방향",
-      "기준?",
-      "am"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: AM 합금 데이터는 어느 빌드 방향 기준?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
-    "kind": "faq",
-    "keywords": [
-      "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
-      "Fatigue",
-      "strength",
-      "derived",
-      "합금은",
-      "신뢰할만한가?",
-      "fatigue"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: Fatigue strength 가 derived 인 합금은 신뢰할만한가?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
-    "kind": "faq",
-    "keywords": [
-      "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
-      "Compare",
-      "패널에서",
-      "Radar",
-      "차트는",
-      "21개",
-      "이상일",
-      "비활성?",
-      "compare",
-      "radar"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "KIC 값이 없는 합금이 많은 이유?",
-    "kind": "faq",
-    "keywords": [
-      "KIC 값이 없는 합금이 많은 이유?",
-      "KIC",
-      "값이",
-      "없는",
-      "합금이",
-      "많은",
-      "이유?",
-      "kic"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: KIC 값이 없는 합금이 많은 이유?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "단위·언어를 어디서 바꾸나요?",
-    "kind": "faq",
-    "keywords": [
-      "단위·언어를 어디서 바꾸나요?",
-      "단위",
-      "언어를",
-      "어디서",
-      "바꾸나요?"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: 단위·언어를 어디서 바꾸나요?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "필터를 적용했는데 결과가 0개 입니다.",
-    "kind": "faq",
-    "keywords": [
-      "필터를 적용했는데 결과가 0개 입니다.",
-      "필터를",
-      "적용했는데",
-      "결과가",
-      "0개",
-      "입니다."
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: 필터를 적용했는데 결과가 0개 입니다."
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "결과를 다시 보고 싶을 때 (북마크)?",
-    "kind": "faq",
-    "keywords": [
-      "결과를 다시 보고 싶을 때 (북마크)?",
-      "결과를",
-      "다시",
-      "보고",
-      "싶을",
-      "북마크"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: 결과를 다시 보고 싶을 때 (북마크)?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "내가 자주 쓰는 합금 set 을 저장?",
-    "kind": "faq",
-    "keywords": [
-      "내가 자주 쓰는 합금 set 을 저장?",
-      "내가",
-      "자주",
-      "쓰는",
-      "합금",
-      "set",
-      "저장?"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 자주 묻는 질문 (FAQ) › FAQ: 내가 자주 쓰는 합금 set 을 저장?"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "Datasheet 읽기 — 같은 합금이 다르게 보이는 이유",
-    "keywords": [
-      "Datasheet 읽기 — 같은 합금이 다르게 보이는 이유",
-      "Datasheet",
-      "읽기",
-      "같은",
-      "합금이",
-      "다르게",
-      "보이는",
-      "이유",
-      "datasheet"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › Datasheet 읽기 — 같은 합금이 다르게 보이는 이유"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "실무 의사결정",
-    "kind": "note",
-    "keywords": [
-      "실무 의사결정",
-      "실무",
-      "의사결정"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › Datasheet 읽기 — 같은 합금이 다르게 보이는 이유 › 노트: 실무 의사결정"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "참고문헌",
-    "keywords": [
-      "참고문헌"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 참고문헌"
-  },
-  {
-    "ch": "ch13",
-    "chapterN": 13,
-    "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-    "section": "📚 외부 학습 자료 — 무료 / 인터랙티브",
-    "keywords": [
-      "📚 외부 학습 자료 — 무료 / 인터랙티브",
-      "📚",
-      "외부",
-      "학습",
-      "자료",
-      "무료",
-      "인터랙티브"
-    ],
-    "snippet": "Ch.13 데이터 해석·datasheet 읽기·출처·단위·FAQ › 📚 외부 학습 자료 — 무료 / 인터랙티브"
-  },
-  {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
     "section": "이 챕터의 출처",
     "kind": "note",
     "keywords": [
@@ -1515,13 +1177,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "챕터의",
       "출처"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 노트: 이 챕터의 출처"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 노트: 이 챕터의 출처"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2",
     "keywords": [
       "Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2",
       "Steel",
@@ -1536,13 +1198,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "asm",
       "vol.1"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3",
     "keywords": [
       "Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3",
       "Aluminum",
@@ -1560,13 +1222,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "mmpds",
       "ch.3"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)",
     "keywords": [
       "Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)",
       "Titanium",
@@ -1584,13 +1246,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "r.",
       "boyer"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)",
     "keywords": [
       "Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)",
       "Nickel",
@@ -1605,13 +1267,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "matt",
       "donachie"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2",
     "keywords": [
       "Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2",
       "Copper",
@@ -1628,13 +1290,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "asm",
       "vol.2"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)",
     "keywords": [
       "한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)",
       "한국",
@@ -1650,31 +1312,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "steel",
       "posco"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.7 MMPDS 통계적 기준 (A-Basis / B-Basis / S-Basis / Typical)",
-    "keywords": [
-      "MMPDS 통계적 기준 (A-Basis / B-Basis / S-Basis / Typical)",
-      "MMPDS",
-      "통계적",
-      "기준",
-      "Basis",
-      "Typical",
-      "mmpds",
-      "basis",
-      "typical"
-    ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.7 MMPDS 통계적 기준 (A-Basis / B-Basis / S-Basis / Typical)"
-  },
-  {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.8 Pure metals physical table — ASM Desk Edition Appendix",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+    "section": "9.7 Pure metals physical table — ASM Desk Edition Appendix",
     "keywords": [
       "Pure metals physical table — ASM Desk Edition Appendix",
       "Pure",
@@ -1691,36 +1335,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "edition",
       "appendix"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.8 Pure metals physical table — ASM Desk Edition Appendix"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.7 Pure metals physical table — ASM Desk Edition Appendix"
   },
   {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-    "section": "14.9 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)",
-    "keywords": [
-      "MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)",
-      "MMPDS",
-      "08",
-      "Steel",
-      "allowables",
-      "AISI",
-      "4130",
-      "4340",
-      "8740",
-      "300M",
-      "D6AC",
-      "mmpds",
-      "steel",
-      "aisi",
-      "d6ac"
-    ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.9 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)"
-  },
-  {
-    "ch": "ch14",
-    "chapterN": 14,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
     "section": "더 자세히 — 외부 학습 자료",
     "kind": "note",
     "keywords": [
@@ -1730,13 +1350,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "학습",
       "자료"
     ],
-    "snippet": "Ch.14 재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades) › 14.9 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC) › 노트: 더 자세히 — 외부 학습 자료"
+    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.7 Pure metals physical table — ASM Desk Edition Appendix › 노트: 더 자세히 — 외부 학습 자료"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.1 합금은 앞 합금의 한계에서 태어난다",
+    "section": "10.1 합금은 앞 합금의 한계에서 태어난다",
     "keywords": [
       "합금은 앞 합금의 한계에서 태어난다",
       "합금은",
@@ -1744,11 +1364,11 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "한계에서",
       "태어난다"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.1 합금은 앞 합금의 한계에서 태어난다"
+    "snippet": "Ch.10 재료 개발 계보 › 10.1 합금은 앞 합금의 한계에서 태어난다"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
     "section": "지도 읽는 법",
     "kind": "note",
@@ -1757,38 +1377,38 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "지도",
       "읽는"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.1 합금은 앞 합금의 한계에서 태어난다 › 노트: 지도 읽는 법"
+    "snippet": "Ch.10 재료 개발 계보 › 10.1 합금은 앞 합금의 한계에서 태어난다 › 노트: 지도 읽는 법"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.3 갈래를 만든 문제들",
+    "section": "10.3 갈래를 만든 문제들",
     "keywords": [
       "갈래를 만든 문제들",
       "갈래를",
       "만든",
       "문제들"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.3 갈래를 만든 문제들"
+    "snippet": "Ch.10 재료 개발 계보 › 10.3 갈래를 만든 문제들"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.4 family 별 계보",
+    "section": "10.4 family 별 계보",
     "keywords": [
       "family 별 계보",
       "family",
       "계보"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.4 family 별 계보"
+    "snippet": "Ch.10 재료 개발 계보 › 10.4 family 별 계보"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.5 LPBF 가 계보에 낸 세 갈래",
+    "section": "10.5 LPBF 가 계보에 낸 세 갈래",
     "keywords": [
       "LPBF 가 계보에 낸 세 갈래",
       "LPBF",
@@ -1796,13 +1416,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "갈래",
       "lpbf"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.5 LPBF 가 계보에 낸 세 갈래"
+    "snippet": "Ch.10 재료 개발 계보 › 10.5 LPBF 가 계보에 낸 세 갈래"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.6 계보로 대체 후보 찾기 — 예제 3개",
+    "section": "10.6 계보로 대체 후보 찾기 — 예제 3개",
     "keywords": [
       "계보로 대체 후보 찾기 — 예제 3개",
       "계보로",
@@ -1812,13 +1432,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "예제",
       "3개"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.6 계보로 대체 후보 찾기 — 예제 3개"
+    "snippet": "Ch.10 재료 개발 계보 › 10.6 계보로 대체 후보 찾기 — 예제 3개"
   },
   {
-    "ch": "ch15",
-    "chapterN": 15,
+    "ch": "ch10",
+    "chapterN": 10,
     "chapterLabel": "재료 개발 계보",
-    "section": "15.7 계보 지도 밖의 LPBF 재료",
+    "section": "10.7 계보 지도 밖의 LPBF 재료",
     "keywords": [
       "계보 지도 밖의 LPBF 재료",
       "계보",
@@ -1828,13 +1448,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "재료",
       "lpbf"
     ],
-    "snippet": "Ch.15 재료 개발 계보 › 15.7 계보 지도 밖의 LPBF 재료"
+    "snippet": "Ch.10 재료 개발 계보 › 10.7 계보 지도 밖의 LPBF 재료"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.1 기존 부품을 LPBF 로 옮기는 세 관문",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "11.1 기존 부품을 LPBF 로 옮기는 세 관문",
     "keywords": [
       "기존 부품을 LPBF 로 옮기는 세 관문",
       "기존",
@@ -1844,12 +1464,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "관문",
       "lpbf"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.1 기존 부품을 LPBF 로 옮기는 세 관문"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.1 기존 부품을 LPBF 로 옮기는 세 관문"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
     "section": "파라미터 개발 — 분말을 빈틈없이, 균열 없이 녹이는 조건 찾기",
     "kind": "step",
     "keywords": [
@@ -1864,12 +1484,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "조건",
       "찾기"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 파라미터 개발 — 분말을 빈틈없이, 균열 없이 녹이는 조건 찾기"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 파라미터 개발 — 분말을 빈틈없이, 균열 없이 녹이는 조건 찾기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
     "section": "열처리 — As-built 조직을 쓰임새에 맞는 조직으로 바꾸기",
     "kind": "step",
     "keywords": [
@@ -1884,12 +1504,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "바꾸기",
       "as"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 열처리 — As-built 조직을 쓰임새에 맞는 조직으로 바꾸기"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 열처리 — As-built 조직을 쓰임새에 맞는 조직으로 바꾸기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
     "section": "측정과 검증 — 정해진 방향·위치·상태의 시편으로 재고 판정하기",
     "kind": "step",
     "keywords": [
@@ -1904,1912 +1524,112 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "재고",
       "판정하기"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 측정과 검증 — 정해진 방향·위치·상태의 시편으로 재고 판정하기"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.1 기존 부품을 LPBF 로 옮기는 세 관문 › 단계: 측정과 검증 — 정해진 방향·위치·상태의 시편으로 재고 판정하기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "이 장의 범위",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "다루는 범위",
     "kind": "note",
     "keywords": [
-      "이 장의 범위",
-      "장의",
+      "다루는 범위",
+      "다루는",
       "범위"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.1 기존 부품을 LPBF 로 옮기는 세 관문 › 노트: 이 장의 범위"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.1 기존 부품을 LPBF 로 옮기는 세 관문 › 노트: 다루는 범위"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2 LPBF 공정 파라미터 개발 — 고정된 파라미터 세트 만들기",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "11.2 빌드 방향 이방성 (XY vs Z)",
     "keywords": [
-      "LPBF 공정 파라미터 개발 — 고정된 파라미터 세트 만들기",
-      "LPBF",
-      "공정",
-      "파라미터",
-      "개발",
-      "고정된",
-      "세트",
-      "만들기",
-      "lpbf"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2 LPBF 공정 파라미터 개발 — 고정된 파라미터 세트 만들기"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "이 절을 끝냈을 때 손에 있어야 하는 것",
-    "kind": "note",
-    "keywords": [
-      "이 절을 끝냈을 때 손에 있어야 하는 것",
-      "절을",
-      "끝냈을",
-      "손에",
-      "있어야",
-      "하는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2 LPBF 공정 파라미터 개발 — 고정된 파라미터 세트 만들기 › 노트: 이 절을 끝냈을 때 손에 있어야 하는 것"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가",
-    "keywords": [
-      "파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가",
-      "파라미터",
-      "세트란",
-      "무엇이고",
-      "합금",
-      "장비마다",
-      "새로",
-      "찾는가"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "'개발'과 '도입'의 차이",
-    "kind": "note",
-    "keywords": [
-      "'개발'과 '도입'의 차이",
-      "개발",
-      "도입",
-      "차이"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가 › 노트: '개발'과 '도입'의 차이"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드",
-    "keywords": [
-      "원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드",
-      "원리",
-      "레이저가",
-      "분말을",
-      "녹이는",
-      "과정과",
-      "가지",
-      "용융",
-      "모드"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "키홀 모드는 곧 불량인가?",
-    "kind": "note",
-    "keywords": [
-      "키홀 모드는 곧 불량인가?",
-      "키홀",
-      "모드는",
-      "불량인가?"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드 › 노트: 키홀 모드는 곧 불량인가?"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나",
-    "keywords": [
-      "원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나",
-      "원리",
-      "결함은",
-      "가족이고",
-      "어느",
-      "쪽으로",
-      "고치나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나",
-    "keywords": [
-      "파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나",
-      "파라미터",
-      "사전",
-      "무엇을",
-      "돌리면",
-      "무슨",
-      "일이",
-      "벌어지나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "왜 영역마다 조건을 따로 두나",
-    "kind": "note",
-    "keywords": [
-      "왜 영역마다 조건을 따로 두나",
-      "영역마다",
-      "조건을",
-      "따로",
-      "두나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나 › 노트: 왜 영역마다 조건을 따로 두나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계",
-    "keywords": [
-      "에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계",
-      "에너지",
-      "지표",
-      "VED",
-      "정규화",
-      "엔탈피",
-      "겹침",
-      "판정식과",
-      "한계",
-      "ved"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "문턱값 숫자는 정의가 같은 것끼리만 비교한다",
-    "kind": "note",
-    "keywords": [
-      "문턱값 숫자는 정의가 같은 것끼리만 비교한다",
-      "문턱값",
-      "숫자는",
-      "정의가",
-      "같은",
-      "것끼리만",
-      "비교한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계 › 노트: 문턱값 숫자는 정의가 같은 것끼리만 비교한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.6 따라 하기 — 파라미터 개발 12단계",
-    "keywords": [
-      "따라 하기 — 파라미터 개발 12단계",
-      "따라",
-      "하기",
-      "파라미터",
-      "개발",
-      "12단계"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "목표와 합격 기준을 문서로 정한다",
-    "kind": "step",
-    "keywords": [
-      "목표와 합격 기준을 문서로 정한다",
-      "목표와",
-      "합격",
-      "기준을",
-      "문서로",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 목표와 합격 기준을 문서로 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "분말을 입고 검사하고, 개발에 쓸 lot 를 정한다",
-    "kind": "step",
-    "keywords": [
-      "분말을 입고 검사하고, 개발에 쓸 lot 를 정한다",
-      "분말을",
-      "입고",
-      "검사하고",
-      "개발에",
-      "lot",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 분말을 입고 검사하고, 개발에 쓸 lot 를 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "장비 상태를 확인한다 (ISO/ASTM 52941)",
-    "kind": "step",
-    "keywords": [
-      "장비 상태를 확인한다 (ISO/ASTM 52941)",
-      "장비",
-      "상태를",
-      "확인한다",
-      "ISO",
-      "ASTM",
-      "52941",
-      "iso",
-      "astm"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 장비 상태를 확인한다 (ISO/ASTM 52941)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "단일 트랙으로 풀의 크기와 모드를 본다",
-    "kind": "step",
-    "keywords": [
-      "단일 트랙으로 풀의 크기와 모드를 본다",
-      "단일",
-      "트랙으로",
-      "풀의",
-      "크기와",
-      "모드를",
-      "본다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 단일 트랙으로 풀의 크기와 모드를 본다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "밀도 큐브 DOE 를 설계하고 찍는다",
-    "kind": "step",
-    "keywords": [
-      "밀도 큐브 DOE 를 설계하고 찍는다",
-      "밀도",
-      "큐브",
-      "DOE",
-      "설계하고",
-      "찍는다",
-      "doe"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 밀도 큐브 DOE 를 설계하고 찍는다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "밀도와 단면으로 판정한다",
-    "kind": "step",
-    "keywords": [
-      "밀도와 단면으로 판정한다",
-      "밀도와",
-      "단면으로",
-      "판정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 밀도와 단면으로 판정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "공정창 지도를 그리고, 합격권의 한가운데를 고른다",
-    "kind": "step",
-    "keywords": [
-      "공정창 지도를 그리고, 합격권의 한가운데를 고른다",
-      "공정창",
-      "지도를",
-      "그리고",
-      "합격권의",
-      "한가운데를",
-      "고른다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 공정창 지도를 그리고, 합격권의 한가운데를 고른다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "해치·층 두께·윤곽·스킨 조건을 조정한다",
-    "kind": "step",
-    "keywords": [
-      "해치·층 두께·윤곽·스킨 조건을 조정한다",
-      "해치",
-      "두께",
-      "윤곽",
-      "스킨",
-      "조건을",
-      "조정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 해치·층 두께·윤곽·스킨 조건을 조정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "오버행·지지대·다운스킨을 시험 형상으로 확인한다",
-    "kind": "step",
-    "keywords": [
-      "오버행·지지대·다운스킨을 시험 형상으로 확인한다",
-      "오버행",
-      "지지대",
-      "다운스킨을",
-      "시험",
-      "형상으로",
-      "확인한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 오버행·지지대·다운스킨을 시험 형상으로 확인한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)",
-    "kind": "step",
-    "keywords": [
-      "기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)",
-      "기계",
-      "시험과",
-      "조직으로",
-      "최종",
-      "확인한다",
-      "As",
-      "built",
-      "열처리",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "반복성을 확인한다 — 위치 · 빌드 · 분말",
-    "kind": "step",
-    "keywords": [
-      "반복성을 확인한다 — 위치 · 빌드 · 분말",
-      "반복성을",
-      "확인한다",
-      "위치",
+      "빌드 방향 이방성 (XY vs Z)",
       "빌드",
-      "분말"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 반복성을 확인한다 — 위치 · 빌드 · 분말"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "파라미터 세트를 고정하고 변경 규칙을 정한다",
-    "kind": "step",
-    "keywords": [
-      "파라미터 세트를 고정하고 변경 규칙을 정한다",
-      "파라미터",
-      "세트를",
-      "고정하고",
-      "변경",
-      "규칙을",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.6 따라 하기 — 파라미터 개발 12단계 › 단계: 파라미터 세트를 고정하고 변경 규칙을 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.7 규격과 공급사 문서 — 어디까지 요구되나",
-    "keywords": [
-      "규격과 공급사 문서 — 어디까지 요구되나",
-      "규격과",
-      "공급사",
-      "문서",
-      "어디까지",
-      "요구되나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.7 규격과 공급사 문서 — 어디까지 요구되나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.8 균열이 잘 나는 합금은 어떻게 하나",
-    "keywords": [
-      "균열이 잘 나는 합금은 어떻게 하나",
-      "균열이",
-      "나는",
-      "합금은",
-      "어떻게",
-      "하나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.8 균열이 잘 나는 합금은 어떻게 하나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.9 대체 판단에서 이것이 뜻하는 것",
-    "keywords": [
-      "대체 판단에서 이것이 뜻하는 것",
-      "대체",
-      "판단에서",
-      "이것이",
-      "뜻하는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.9 대체 판단에서 이것이 뜻하는 것"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.10 점검표",
-    "keywords": [
-      "점검표"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.10 점검표"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "점검표 ① — 파라미터 개발 완료 게이트",
-    "kind": "note",
-    "keywords": [
-      "점검표 ① — 파라미터 개발 완료 게이트",
-      "점검표",
-      "파라미터",
-      "개발",
-      "완료",
-      "게이트"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.10 점검표 › 노트: 점검표 ① — 파라미터 개발 완료 게이트"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "점검표 ② — 공급사·견적 단계에서 묻는 것",
-    "kind": "note",
-    "keywords": [
-      "점검표 ② — 공급사·견적 단계에서 묻는 것",
-      "점검표",
-      "공급사",
-      "견적",
-      "단계에서",
-      "묻는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.10 점검표 › 노트: 점검표 ② — 공급사·견적 단계에서 묻는 것"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.11 흔한 실수 모음",
-    "keywords": [
-      "흔한 실수 모음",
-      "흔한",
-      "실수",
-      "모음"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.11 흔한 실수 모음"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.2.12 참고 문헌과 출처",
-    "keywords": [
-      "참고 문헌과 출처",
-      "참고",
-      "문헌과",
-      "출처"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.2.12 참고 문헌과 출처"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3 LPBF 부품 열처리",
-    "keywords": [
-      "LPBF 부품 열처리",
-      "LPBF",
-      "부품",
-      "열처리",
-      "lpbf"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3 LPBF 부품 열처리"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "읽는 순서",
-    "kind": "note",
-    "keywords": [
-      "읽는 순서",
-      "읽는",
-      "순서"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3 LPBF 부품 열처리 › 노트: 읽는 순서"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가",
-    "keywords": [
-      "왜 As-built 금속은 가공재·주조재와 다른가",
-      "As",
-      "built",
-      "금속은",
-      "가공재",
-      "주조재와",
-      "다른가",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "용어 풀이 — 이 절에서 쓰는 말 12개",
-    "kind": "note",
-    "keywords": [
-      "용어 풀이 — 이 절에서 쓰는 말 12개",
-      "용어",
-      "풀이",
-      "절에서",
-      "쓰는",
-      "12개"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.1 왜 As-built 금속은 가공재·주조재와 다른가 › 노트: 용어 풀이 — 이 절에서 쓰는 말 12개"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "잔류응력은 분리하는 순간 방출된다",
-    "kind": "note",
-    "keywords": [
-      "잔류응력은 분리하는 순간 방출된다",
-      "잔류응력은",
-      "분리하는",
-      "순간",
-      "방출된다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.1 왜 As-built 금속은 가공재·주조재와 다른가 › 노트: 잔류응력은 분리하는 순간 방출된다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.2 열처리의 종류와 시간·온도 읽는 법",
-    "keywords": [
-      "열처리의 종류와 시간·온도 읽는 법",
-      "열처리의",
-      "종류와",
-      "시간",
-      "온도",
-      "읽는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.2 열처리의 종류와 시간·온도 읽는 법"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "열처리를 하면 약해지는 합금이 있다고요?",
-    "kind": "note",
-    "keywords": [
-      "열처리를 하면 약해지는 합금이 있다고요?",
-      "열처리를",
-      "하면",
-      "약해지는",
-      "합금이",
-      "있다고요?"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.2 열처리의 종류와 시간·온도 읽는 법 › 노트: 열처리를 하면 약해지는 합금이 있다고요?"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.3 순서와 결정 흐름 — 무엇을 어떤 순서로 하나",
-    "keywords": [
-      "순서와 결정 흐름 — 무엇을 어떤 순서로 하나",
-      "순서와",
-      "결정",
-      "흐름",
-      "무엇을",
-      "어떤",
-      "순서로",
-      "하나"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.3 순서와 결정 흐름 — 무엇을 어떤 순서로 하나"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리",
-    "keywords": [
-      "합금별 경로 ① 알루미늄 · 티타늄 · 구리",
-      "합금별",
-      "경로",
-      "알루미늄",
-      "티타늄",
-      "구리"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "티타늄은 노 분위기가 곧 품질이다",
-    "kind": "note",
-    "keywords": [
-      "티타늄은 노 분위기가 곧 품질이다",
-      "티타늄은",
-      "분위기가",
-      "품질이다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리 › 노트: 티타늄은 노 분위기가 곧 품질이다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.5 합금별 경로 ② 강",
-    "keywords": [
-      "합금별 경로 ② 강",
-      "합금별",
-      "경로"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.5 합금별 경로 ② 강"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.6 합금별 경로 ③ 니켈 · 코발트 합금",
-    "keywords": [
-      "합금별 경로 ③ 니켈 · 코발트 합금",
-      "합금별",
-      "경로",
-      "니켈",
-      "코발트",
-      "합금"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.6 합금별 경로 ③ 니켈 · 코발트 합금"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예",
-    "keywords": [
-      "기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예",
-      "기존",
-      "사양을",
-      "LPBF",
-      "사양으로",
-      "옮기는",
-      "다섯",
-      "가지",
-      "lpbf"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기존 사양이 요구하는 숫자를 적는다",
-    "kind": "step",
-    "keywords": [
-      "기존 사양이 요구하는 숫자를 적는다",
-      "기존",
-      "사양이",
-      "요구하는",
-      "숫자를",
-      "적는다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양이 요구하는 숫자를 적는다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "As-built 값과 비교한다",
-    "kind": "step",
-    "keywords": [
-      "As-built 값과 비교한다",
-      "As",
-      "built",
-      "값과",
-      "비교한다",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 값과 비교한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "요구에 맞춰 상태를 고른다",
-    "kind": "step",
-    "keywords": [
-      "요구에 맞춰 상태를 고른다",
-      "요구에",
-      "맞춰",
-      "상태를",
-      "고른다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 요구에 맞춰 상태를 고른다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "재래 T6 을 그대로 옮기지 않는다",
-    "kind": "step",
-    "keywords": [
-      "재래 T6 을 그대로 옮기지 않는다",
-      "재래",
-      "T6",
-      "그대로",
-      "옮기지",
-      "않는다",
-      "t6"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 T6 을 그대로 옮기지 않는다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "사양서 문장",
-    "kind": "step",
-    "keywords": [
-      "사양서 문장",
-      "사양서",
-      "문장"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기존 사양의 숫자",
-    "kind": "step",
-    "keywords": [
-      "기존 사양의 숫자",
-      "기존",
-      "사양의",
-      "숫자"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "As-built 는 쓸 수 없다",
-    "kind": "step",
-    "keywords": [
-      "As-built 는 쓸 수 없다",
-      "As",
-      "built",
-      "없다",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 는 쓸 수 없다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "경로: Condition A → Aging",
-    "kind": "step",
-    "keywords": [
-      "경로: Condition A → Aging",
-      "경로:",
-      "Condition",
-      "Aging",
-      "condition",
-      "aging"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로: Condition A → Aging"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "재래 사이클과 다른 점",
-    "kind": "step",
-    "keywords": [
-      "재래 사이클과 다른 점",
-      "재래",
-      "사이클과",
-      "다른"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 사이클과 다른 점"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "사양서 문장",
-    "kind": "step",
-    "keywords": [
-      "사양서 문장",
-      "사양서",
-      "문장"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기존 사양의 숫자",
-    "kind": "step",
-    "keywords": [
-      "기존 사양의 숫자",
-      "기존",
-      "사양의",
-      "숫자"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "As-built 와 비교",
-    "kind": "step",
-    "keywords": [
-      "As-built 와 비교",
-      "As",
-      "built",
-      "비교",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 와 비교"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "경로",
-    "kind": "step",
-    "keywords": [
-      "경로"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "여유를 본다",
-    "kind": "step",
-    "keywords": [
-      "여유를 본다",
-      "여유를",
-      "본다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 여유를 본다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "사양서 문장",
-    "kind": "step",
-    "keywords": [
-      "사양서 문장",
-      "사양서",
-      "문장"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기존 사양의 숫자",
-    "kind": "step",
-    "keywords": [
-      "기존 사양의 숫자",
-      "기존",
-      "사양의",
-      "숫자"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "As-built 는 연신이 모자란다",
-    "kind": "step",
-    "keywords": [
-      "As-built 는 연신이 모자란다",
-      "As",
-      "built",
-      "연신이",
-      "모자란다",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 는 연신이 모자란다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "경로",
-    "kind": "step",
-    "keywords": [
-      "경로"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "재래 사이클과 다른 점",
-    "kind": "step",
-    "keywords": [
-      "재래 사이클과 다른 점",
-      "재래",
-      "사이클과",
-      "다른"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 사이클과 다른 점"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "사양서 문장",
-    "kind": "step",
-    "keywords": [
-      "사양서 문장",
-      "사양서",
-      "문장"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기존 사양의 숫자",
-    "kind": "step",
-    "keywords": [
-      "기존 사양의 숫자",
-      "기존",
-      "사양의",
-      "숫자"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "As-built 가 이미 넘는다",
-    "kind": "step",
-    "keywords": [
-      "As-built 가 이미 넘는다",
-      "As",
-      "built",
-      "이미",
-      "넘는다",
-      "as"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 가 이미 넘는다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "그래도 열처리를 요구하는 경우",
-    "kind": "step",
-    "keywords": [
-      "그래도 열처리를 요구하는 경우",
-      "그래도",
-      "열처리를",
-      "요구하는",
-      "경우"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 그래도 열처리를 요구하는 경우"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "주의",
-    "kind": "step",
-    "keywords": [
-      "주의"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 주의"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "사양서 문장",
-    "kind": "step",
-    "keywords": [
-      "사양서 문장",
-      "사양서",
-      "문장"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.8 HIP 자세히",
-    "keywords": [
-      "HIP 자세히",
-      "HIP",
-      "자세히",
-      "hip"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.8 HIP 자세히"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "HIP 은 ‘마지막 안전망’이 아니다",
-    "kind": "note",
-    "keywords": [
-      "HIP 은 ‘마지막 안전망’이 아니다",
-      "HIP",
-      "‘마지막",
-      "안전망’이",
-      "아니다",
-      "hip"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.8 HIP 자세히 › 노트: HIP 은 ‘마지막 안전망’이 아니다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.9 따라 하기 ① 열처리 사양서 쓰기",
-    "keywords": [
-      "따라 하기 ① 열처리 사양서 쓰기",
-      "따라",
-      "하기",
-      "열처리",
-      "사양서",
-      "쓰기"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "대상과 상태를 특정한다",
-    "kind": "step",
-    "keywords": [
-      "대상과 상태를 특정한다",
-      "대상과",
-      "상태를",
-      "특정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 대상과 상태를 특정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "순서를 정한다",
-    "kind": "step",
-    "keywords": [
-      "순서를 정한다",
-      "순서를",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 순서를 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "노 종류와 분위기를 정한다",
-    "kind": "step",
-    "keywords": [
-      "노 종류와 분위기를 정한다",
-      "종류와",
-      "분위기를",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 노 종류와 분위기를 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "온도·시간을 ‘부품 온도’ 기준으로 쓴다",
-    "kind": "step",
-    "keywords": [
-      "온도·시간을 ‘부품 온도’ 기준으로 쓴다",
-      "온도",
-      "시간을",
-      "‘부품",
-      "온도’",
-      "기준으로",
-      "쓴다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 온도·시간을 ‘부품 온도’ 기준으로 쓴다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "승온·냉각 방법을 쓴다",
-    "kind": "step",
-    "keywords": [
-      "승온·냉각 방법을 쓴다",
-      "승온",
-      "냉각",
-      "방법을",
-      "쓴다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 승온·냉각 방법을 쓴다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "고정과 지지",
-    "kind": "step",
-    "keywords": [
-      "고정과 지지",
-      "고정과",
-      "지지"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 고정과 지지"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "증인 시편을 정한다",
-    "kind": "step",
-    "keywords": [
-      "증인 시편을 정한다",
-      "증인",
-      "시편을",
-      "정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 증인 시편을 정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기록과 노 자격을 요구한다",
-    "kind": "step",
-    "keywords": [
-      "기록과 노 자격을 요구한다",
-      "기록과",
-      "자격을",
-      "요구한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 기록과 노 자격을 요구한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.10 따라 하기 ② 결과 확인",
-    "keywords": [
-      "따라 하기 ② 결과 확인",
-      "따라",
-      "하기",
-      "결과",
-      "확인"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.10 따라 하기 ② 결과 확인"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.11 점검표와 흔한 실수",
-    "keywords": [
-      "점검표와 흔한 실수",
-      "점검표와",
-      "흔한",
-      "실수"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.11 점검표와 흔한 실수"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.3.12 규격과 출처",
-    "keywords": [
-      "규격과 출처",
-      "규격과",
-      "출처"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.12 규격과 출처"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "ASTM F3301 의 상태",
-    "kind": "note",
-    "keywords": [
-      "ASTM F3301 의 상태",
-      "ASTM",
-      "F3301",
-      "상태",
-      "astm",
-      "f3301"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.12 규격과 출처 › 노트: ASTM F3301 의 상태"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "이 절의 값을 쓰는 법",
-    "kind": "note",
-    "keywords": [
-      "이 절의 값을 쓰는 법",
-      "절의",
-      "값을",
-      "쓰는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.3.12 규격과 출처 › 노트: 이 절의 값을 쓰는 법"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4 측정과 검증",
-    "keywords": [
-      "측정과 검증",
-      "측정과",
-      "검증"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4 측정과 검증"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "규격 번호를 읽는 법",
-    "kind": "note",
-    "keywords": [
-      "규격 번호를 읽는 법",
-      "규격",
-      "번호를",
-      "읽는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4 측정과 검증 › 노트: 규격 번호를 읽는 법"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.1 같은 합금인데 숫자가 달라지는 이유",
-    "keywords": [
-      "같은 합금인데 숫자가 달라지는 이유",
-      "같은",
-      "합금인데",
-      "숫자가",
-      "달라지는",
-      "이유"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.1 같은 합금인데 숫자가 달라지는 이유"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "왜 표면이 피로를 이렇게 좌우하나요?",
-    "kind": "note",
-    "keywords": [
-      "왜 표면이 피로를 이렇게 좌우하나요?",
-      "표면이",
-      "피로를",
-      "이렇게",
-      "좌우하나요?"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.1 같은 합금인데 숫자가 달라지는 이유 › 노트: 왜 표면이 피로를 이렇게 좌우하나요?"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도",
-    "keywords": [
-      "기초 통계 — 평균, 산포, 시편 수, 측정 불확도",
-      "기초",
-      "통계",
-      "평균",
-      "산포",
-      "시편",
-      "측정",
-      "불확도"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "신뢰구간은 '개별 부품이 들어오는 범위'가 아니다",
-    "kind": "note",
-    "keywords": [
-      "신뢰구간은 '개별 부품이 들어오는 범위'가 아니다",
-      "신뢰구간은",
-      "개별",
-      "부품이",
-      "들어오는",
-      "범위",
-      "아니다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 노트: 신뢰구간은 '개별 부품이 들어오는 범위'가 아니다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)",
-    "kind": "step",
-    "keywords": [
-      "같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)",
-      "같은",
-      "빌드에서",
       "방향",
-      "항복강도를",
-      "5개",
-      "측정했다",
-      "가상",
-      "측정값",
-      "MPa",
-      "mpa"
+      "이방성",
+      "XY",
+      "vs",
+      "xy"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.2 빌드 방향 이방성 (XY vs Z)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "편차를 제곱해 더한다",
-    "kind": "step",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "11.3 후처리 표준 워크플로우",
     "keywords": [
-      "편차를 제곱해 더한다",
-      "편차를",
-      "제곱해",
-      "더한다"
+      "후처리 표준 워크플로우",
+      "후처리",
+      "표준",
+      "워크플로우"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 편차를 제곱해 더한다"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.3 후처리 표준 워크플로우"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "평균의 95 % 신뢰구간을 구한다",
-    "kind": "step",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "11.4 가공·제조 가능성 (Manufacturability)",
     "keywords": [
-      "평균의 95 % 신뢰구간을 구한다",
-      "평균의",
-      "95",
-      "신뢰구간을",
-      "구한다"
+      "가공·제조 가능성 (Manufacturability)",
+      "가공",
+      "제조",
+      "가능성",
+      "Manufacturability",
+      "manufacturability"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 평균의 95 % 신뢰구간을 구한다"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.4 가공·제조 가능성 (Manufacturability)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)",
-    "kind": "step",
-    "keywords": [
-      "신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)",
-      "신뢰구간",
-      "반폭을",
-      "±10",
-      "MPa",
-      "줄이려면",
-      "시편이",
-      "필요한가?",
-      "16",
-      "가정",
-      "mpa"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "위 5개 값으로 개별 부품의 하한을 말해 본다",
-    "kind": "step",
-    "keywords": [
-      "위 5개 값으로 개별 부품의 하한을 말해 본다",
-      "5개",
-      "값으로",
-      "개별",
-      "부품의",
-      "하한을",
-      "말해",
-      "본다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 위 5개 값으로 개별 부품의 하한을 말해 본다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)",
-    "kind": "step",
-    "keywords": [
-      "둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)",
-      "둥근",
-      "시편의",
-      "응력",
-      "d²",
-      "불확도",
-      "값은",
-      "가정"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "합성",
-    "kind": "step",
-    "keywords": [
-      "합성"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.2 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 합성"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.3 시편 — 좌표계, 방향 표기, 위치, 개수",
-    "keywords": [
-      "시편 — 좌표계, 방향 표기, 위치, 개수",
-      "시편",
-      "좌표계",
-      "방향",
-      "표기",
-      "위치",
-      "개수"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.3 시편 — 좌표계, 방향 표기, 위치, 개수"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "제조사 '수평 · 수직'을 그대로 믿지 말 것",
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "AM 데이터 한계",
     "kind": "note",
     "keywords": [
-      "제조사 '수평 · 수직'을 그대로 믿지 말 것",
-      "제조사",
-      "수평",
-      "수직",
-      "그대로",
-      "믿지"
+      "AM 데이터 한계",
+      "AM",
+      "데이터",
+      "한계",
+      "am"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.3 시편 — 좌표계, 방향 표기, 위치, 개수 › 노트: 제조사 '수평 · 수직'을 그대로 믿지 말 것"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.4 가공·제조 가능성 (Manufacturability) › 노트: AM 데이터 한계"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.4 밀도와 기공 — 재는 법과 읽는 법",
-    "keywords": [
-      "밀도와 기공 — 재는 법과 읽는 법",
-      "밀도와",
-      "기공",
-      "재는",
-      "법과",
-      "읽는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)",
-    "kind": "step",
-    "keywords": [
-      "Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)",
-      "Ti",
-      "6Al",
-      "4V",
-      "시편",
-      "15",
-      "측정한다",
-      "가상",
-      "측정값",
-      "ti"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 단계: Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "밀도",
-    "kind": "step",
-    "keywords": [
-      "밀도"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 단계: 밀도"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도",
-    "kind": "step",
-    "keywords": [
-      "기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도",
-      "기준",
-      "밀도",
-      "4.43",
-      "cm³",
-      "앱의",
-      "Ti",
-      "6Al",
-      "4V",
-      "항목",
-      "handbook",
-      "상대밀도",
-      "ti"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 단계: 기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "오차를 추정한다",
-    "kind": "step",
-    "keywords": [
-      "오차를 추정한다",
-      "오차를",
-      "추정한다"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 단계: 오차를 추정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "아르키메데스 결과를 읽을 때 조심할 점",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "이 장의 계산이 하는 일과 못 하는 일",
     "kind": "note",
     "keywords": [
-      "아르키메데스 결과를 읽을 때 조심할 점",
-      "아르키메데스",
-      "결과를",
-      "읽을",
-      "조심할"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 노트: 아르키메데스 결과를 읽을 때 조심할 점"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "'상대밀도 99.x %'를 읽는 법",
-    "kind": "note",
-    "keywords": [
-      "'상대밀도 99.x %'를 읽는 법",
-      "상대밀도",
-      "99.x",
-      "읽는"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.4 밀도와 기공 — 재는 법과 읽는 법 › 노트: '상대밀도 99.x %'를 읽는 법"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.5 기계 시험 — LPBF 에서 달라지는 점",
-    "keywords": [
-      "기계 시험 — LPBF 에서 달라지는 점",
-      "기계",
-      "시험",
-      "LPBF",
-      "에서",
-      "달라지는",
-      "lpbf"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.5 기계 시험 — LPBF 에서 달라지는 점"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "앱 데이터와 비교할 때 시험별 우선순위",
-    "kind": "note",
-    "keywords": [
-      "앱 데이터와 비교할 때 시험별 우선순위",
-      "데이터와",
-      "비교할",
-      "시험별",
-      "우선순위"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.5 기계 시험 — LPBF 에서 달라지는 점 › 노트: 앱 데이터와 비교할 때 시험별 우선순위"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.6 분말 시험 — 로트 확인과 재사용 관리",
-    "keywords": [
-      "분말 시험 — 로트 확인과 재사용 관리",
-      "분말",
-      "시험",
-      "로트",
-      "확인과",
-      "재사용",
-      "관리"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.6 분말 시험 — 로트 확인과 재사용 관리"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "F3049 와 재료 규격은 다르다",
-    "kind": "note",
-    "keywords": [
-      "F3049 와 재료 규격은 다르다",
-      "F3049",
-      "재료",
-      "규격은",
-      "다르다",
-      "f3049"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.6 분말 시험 — 로트 확인과 재사용 관리 › 노트: F3049 와 재료 규격은 다르다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설",
-    "keywords": [
-      "부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설",
-      "부품",
-      "자체",
-      "시험",
-      "조성",
-      "조직",
-      "표면",
-      "잔류응력",
-      "치수",
-      "부식",
-      "누설"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기",
-    "keywords": [
-      "결과 판정 — 데이터시트와 비교하고 계속 감시하기",
-      "결과",
-      "판정",
-      "데이터시트와",
-      "비교하고",
-      "계속",
-      "감시하기"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
-    "kind": "step",
-    "keywords": [
-      "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
-      "방향",
-      "5개",
-      "결과",
-      "911.4",
-      "19.4",
-      "MPa",
-      "최솟값",
-      "889",
-      "요구",
-      "항복강도",
-      "800",
-      "가정",
-      "대해",
-      "판정한다",
-      "mpa"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)",
-    "kind": "step",
-    "keywords": [
-      "같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)",
-      "같은",
-      "비교를",
-      "연신율로도",
-      "한다",
-      "요구",
-      "10",
-      "가정",
-      "값은",
-      "가상"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "10 개 빌드의 Z 방향 항복강도 평균 (가상, MPa)",
-    "kind": "step",
-    "keywords": [
-      "개 빌드의 Z 방향 항복강도 평균 (가상, MPa)",
-      "빌드의",
-      "방향",
-      "항복강도",
-      "평균",
-      "가상",
-      "MPa",
-      "mpa"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 10 개 빌드의 Z 방향 항복강도 평균 (가상, MPa)"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "관리 한계",
-    "kind": "step",
-    "keywords": [
-      "관리 한계",
-      "관리",
-      "한계"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 관리 한계"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.9 따라 하기 — 시험 계획표, 점검표, 흔한 실수",
-    "keywords": [
-      "따라 하기 — 시험 계획표, 점검표, 흔한 실수",
-      "따라",
-      "하기",
-      "시험",
-      "계획표",
-      "점검표",
-      "흔한",
-      "실수"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.9 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.4.10 출처",
-    "keywords": [
-      "출처"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.4.10 출처"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5 판단과 환산 — 숫자로 고르고, 숫자를 맞춰 비교하기",
-    "keywords": [
-      "판단과 환산 — 숫자로 고르고, 숫자를 맞춰 비교하기",
-      "판단과",
-      "환산",
-      "숫자로",
-      "고르고",
-      "숫자를",
-      "맞춰",
-      "비교하기"
-    ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5 판단과 환산 — 숫자로 고르고, 숫자를 맞춰 비교하기"
-  },
-  {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "이 절의 계산이 하는 일과 못 하는 일",
-    "kind": "note",
-    "keywords": [
-      "이 절의 계산이 하는 일과 못 하는 일",
-      "절의",
+      "이 장의 계산이 하는 일과 못 하는 일",
+      "장의",
       "계산이",
       "하는",
       "일과"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5 판단과 환산 — 숫자로 고르고, 숫자를 맞춰 비교하기 › 노트: 이 절의 계산이 하는 일과 못 하는 일"
+    "snippet": "Ch.12 대체 판단과 환산 › 노트: 이 장의 계산이 하는 일과 못 하는 일"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.1 요구값으로 후보 좁히기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.1 요구값으로 후보 좁히기",
     "keywords": [
       "요구값으로 후보 좁히기",
       "요구값으로",
       "후보",
       "좁히기"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "강도와 연신만으로 거른다",
     "kind": "step",
     "keywords": [
@@ -3818,12 +1638,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "연신만으로",
       "거른다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 단계: 강도와 연신만으로 거른다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 단계: 강도와 연신만으로 거른다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "무게 요구를 더한다",
     "kind": "step",
     "keywords": [
@@ -3832,12 +1652,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "요구를",
       "더한다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 단계: 무게 요구를 더한다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 단계: 무게 요구를 더한다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "열을 빼는 부품이라면 열전도도를 더한다",
     "kind": "step",
     "keywords": [
@@ -3848,12 +1668,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "열전도도를",
       "더한다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 단계: 열을 빼는 부품이라면 열전도도를 더한다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 단계: 열을 빼는 부품이라면 열전도도를 더한다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "대표값 대신 규격 최소값으로 다시 본다",
     "kind": "step",
     "keywords": [
@@ -3865,12 +1685,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "다시",
       "본다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 단계: 대표값 대신 규격 최소값으로 다시 본다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 단계: 대표값 대신 규격 최소값으로 다시 본다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "약한 방향으로 다시 본다",
     "kind": "step",
     "keywords": [
@@ -3880,12 +1700,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "다시",
       "본다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 단계: 약한 방향으로 다시 본다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 단계: 약한 방향으로 다시 본다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "피로강도 칸은 거르는 데 쓰지 않는다",
     "kind": "note",
     "keywords": [
@@ -3896,13 +1716,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "쓰지",
       "않는다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.1 요구값으로 후보 좁히기 › 노트: 피로강도 칸은 거르는 데 쓰지 않는다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.1 요구값으로 후보 좁히기 › 노트: 피로강도 칸은 거르는 데 쓰지 않는다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.2 결함이 피로를 얼마나 깎나",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.2 결함이 피로를 얼마나 깎나",
     "keywords": [
       "결함이 피로를 얼마나 깎나",
       "결함이",
@@ -3910,12 +1730,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "얼마나",
       "깎나"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.2 결함이 피로를 얼마나 깎나"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.2 결함이 피로를 얼마나 깎나"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "Ti-6Al-4V 수준(HV 320)의 가공면에 지름 100 µm 기공이 닿았다",
     "kind": "step",
     "keywords": [
@@ -3935,12 +1755,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "ti",
       "hv"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.2 결함이 피로를 얼마나 깎나 › 단계: Ti-6Al-4V 수준(HV 320)의 가공면에 지름 100 µm 기공이 닿았다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.2 결함이 피로를 얼마나 깎나 › 단계: Ti-6Al-4V 수준(HV 320)의 가공면에 지름 100 µm 기공이 닿았다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "거꾸로 — 응력진폭 300 MPa 를 견디려면 결함이 얼마나 작아야 하나",
     "kind": "step",
     "keywords": [
@@ -3956,12 +1776,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "하나",
       "mpa"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.2 결함이 피로를 얼마나 깎나 › 단계: 거꾸로 — 응력진폭 300 MPa 를 견디려면 결함이 얼마나 작아야 하나"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.2 결함이 피로를 얼마나 깎나 › 단계: 거꾸로 — 응력진폭 300 MPa 를 견디려면 결함이 얼마나 작아야 하나"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "이 식을 믿을 수 있는 범위",
     "kind": "note",
     "keywords": [
@@ -3971,24 +1791,24 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "있는",
       "범위"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.2 결함이 피로를 얼마나 깎나 › 노트: 이 식을 믿을 수 있는 범위"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.2 결함이 피로를 얼마나 깎나 › 노트: 이 식을 믿을 수 있는 범위"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.3 이 결함은 위험한가",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.3 이 결함은 위험한가",
     "keywords": [
       "이 결함은 위험한가",
       "결함은",
       "위험한가"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.3 이 결함은 위험한가"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)",
     "kind": "step",
     "keywords": [
@@ -4004,12 +1824,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "kic",
       "mpa"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.3 이 결함은 위험한가 › 단계: KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)",
     "kind": "step",
     "keywords": [
@@ -4027,12 +1847,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "mpa",
       "hv"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.3 이 결함은 위험한가 › 단계: 같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: 같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "CT 로 거를 수 있나",
     "kind": "step",
     "keywords": [
@@ -4042,13 +1862,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "있나",
       "ct"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.3 이 결함은 위험한가 › 단계: CT 로 거를 수 있나"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: CT 로 거를 수 있나"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.4 응력비가 다른 피로 값 맞추기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.4 응력비가 다른 피로 값 맞추기",
     "keywords": [
       "응력비가 다른 피로 값 맞추기",
       "응력비가",
@@ -4056,12 +1876,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "피로",
       "맞추기"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.4 응력비가 다른 피로 값 맞추기"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.4 응력비가 다른 피로 값 맞추기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "LPBF 자료: R = 0.1, 최대응력 600 MPa, 인장강도 1050 MPa (가정)",
     "kind": "step",
     "keywords": [
@@ -4078,12 +1898,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "lpbf",
       "mpa"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.4 응력비가 다른 피로 값 맞추기 › 단계: LPBF 자료: R = 0.1, 최대응력 600 MPa, 인장강도 1050 MPa (가정)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.4 응력비가 다른 피로 값 맞추기 › 단계: LPBF 자료: R = 0.1, 최대응력 600 MPa, 인장강도 1050 MPa (가정)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "R = −1 로 옮긴다",
     "kind": "step",
     "keywords": [
@@ -4091,12 +1911,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "−1",
       "옮긴다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.4 응력비가 다른 피로 값 맞추기 › 단계: R = −1 로 옮긴다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.4 응력비가 다른 피로 값 맞추기 › 단계: R = −1 로 옮긴다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "Murakami 의 R 보정과 섞지 않는다",
     "kind": "note",
     "keywords": [
@@ -4107,13 +1927,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "않는다",
       "murakami"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.4 응력비가 다른 피로 값 맞추기 › 노트: Murakami 의 R 보정과 섞지 않는다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.4 응력비가 다른 피로 값 맞추기 › 노트: Murakami 의 R 보정과 섞지 않는다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.5 빌드 시간과 비용 어림",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.5 빌드 시간과 비용 어림",
     "keywords": [
       "빌드 시간과 비용 어림",
       "빌드",
@@ -4121,12 +1941,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "비용",
       "어림"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "IN718 부품 100 cm³, 높이 60 mm, 층 40 µm",
     "kind": "step",
     "keywords": [
@@ -4142,12 +1962,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "µm",
       "in718"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림 › 단계: IN718 부품 100 cm³, 높이 60 mm, 층 40 µm"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: IN718 부품 100 cm³, 높이 60 mm, 층 40 µm"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "같은 부품을 세워 높이가 300 mm 가 되면",
     "kind": "step",
     "keywords": [
@@ -4160,12 +1980,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "mm",
       "되면"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림 › 단계: 같은 부품을 세워 높이가 300 mm 가 되면"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: 같은 부품을 세워 높이가 300 mm 가 되면"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "한 판에 4개를 눕혀 놓으면",
     "kind": "step",
     "keywords": [
@@ -4175,12 +1995,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "눕혀",
       "놓으면"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림 › 단계: 한 판에 4개를 눕혀 놓으면"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: 한 판에 4개를 눕혀 놓으면"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "이 시간은 하한이다",
     "kind": "note",
     "keywords": [
@@ -4188,12 +2008,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "시간은",
       "하한이다"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림 › 노트: 이 시간은 하한이다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 노트: 이 시간은 하한이다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)",
     "kind": "step",
     "keywords": [
@@ -4208,25 +2028,25 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "연습용",
       "가정"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.5 빌드 시간과 비용 어림 › 단계: 316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: 316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.6 데이터시트 숫자 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.6 데이터시트 숫자 옮기기",
     "keywords": [
       "데이터시트 숫자 옮기기",
       "데이터시트",
       "숫자",
       "옮기기"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.6 데이터시트 숫자 옮기기"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.6 데이터시트 숫자 옮기기"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "저합금강: ASTM E8 둥근 시편(4D)에서 20 % 로 적혔다. ISO 의 A5 로는?",
     "kind": "step",
     "keywords": [
@@ -4248,12 +2068,12 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "iso",
       "a5"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.6 데이터시트 숫자 옮기기 › 단계: 저합금강: ASTM E8 둥근 시편(4D)에서 20 % 로 적혔다. ISO 의 A5 로는?"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.6 데이터시트 숫자 옮기기 › 단계: 저합금강: ASTM E8 둥근 시편(4D)에서 20 % 로 적혔다. ISO 의 A5 로는?"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
     "section": "EOS AlSi10Mg T6: 44 %IACS 로 적혀 있다",
     "kind": "step",
     "keywords": [
@@ -4269,29 +2089,2513 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "alsi10mg",
       "t6:"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.6 데이터시트 숫자 옮기기 › 단계: EOS AlSi10Mg T6: 44 %IACS 로 적혀 있다"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.6 데이터시트 숫자 옮기기 › 단계: EOS AlSi10Mg T6: 44 %IACS 로 적혀 있다"
   },
   {
-    "ch": "ch16",
-    "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.7 질문에서 도구로",
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.7 질문에서 도구로",
     "keywords": [
       "질문에서 도구로",
       "질문에서",
       "도구로"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.7 질문에서 도구로"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.7 질문에서 도구로"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.8 출처",
+    "keywords": [
+      "출처"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 출처"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "이 장을 끝냈을 때 손에 있어야 하는 것",
+    "kind": "note",
+    "keywords": [
+      "이 장을 끝냈을 때 손에 있어야 하는 것",
+      "장을",
+      "끝냈을",
+      "손에",
+      "있어야",
+      "하는"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 노트: 이 장을 끝냈을 때 손에 있어야 하는 것"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가",
+    "keywords": [
+      "파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가",
+      "파라미터",
+      "세트란",
+      "무엇이고",
+      "합금",
+      "장비마다",
+      "새로",
+      "찾는가"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "'개발'과 '도입'의 차이",
+    "kind": "note",
+    "keywords": [
+      "'개발'과 '도입'의 차이",
+      "개발",
+      "도입",
+      "차이"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가 › 노트: '개발'과 '도입'의 차이"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드",
+    "keywords": [
+      "원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드",
+      "원리",
+      "레이저가",
+      "분말을",
+      "녹이는",
+      "과정과",
+      "가지",
+      "용융",
+      "모드"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "키홀 모드는 곧 불량인가?",
+    "kind": "note",
+    "keywords": [
+      "키홀 모드는 곧 불량인가?",
+      "키홀",
+      "모드는",
+      "불량인가?"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드 › 노트: 키홀 모드는 곧 불량인가?"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나",
+    "keywords": [
+      "원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나",
+      "원리",
+      "결함은",
+      "가족이고",
+      "어느",
+      "쪽으로",
+      "고치나"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나",
+    "keywords": [
+      "파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나",
+      "파라미터",
+      "사전",
+      "무엇을",
+      "돌리면",
+      "무슨",
+      "일이",
+      "벌어지나"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "왜 영역마다 조건을 따로 두나",
+    "kind": "note",
+    "keywords": [
+      "왜 영역마다 조건을 따로 두나",
+      "영역마다",
+      "조건을",
+      "따로",
+      "두나"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나 › 노트: 왜 영역마다 조건을 따로 두나"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계",
+    "keywords": [
+      "에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계",
+      "에너지",
+      "지표",
+      "VED",
+      "정규화",
+      "엔탈피",
+      "겹침",
+      "판정식과",
+      "한계",
+      "ved"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "문턱값 숫자는 정의가 같은 것끼리만 비교한다",
+    "kind": "note",
+    "keywords": [
+      "문턱값 숫자는 정의가 같은 것끼리만 비교한다",
+      "문턱값",
+      "숫자는",
+      "정의가",
+      "같은",
+      "것끼리만",
+      "비교한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계 › 노트: 문턱값 숫자는 정의가 같은 것끼리만 비교한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.6 따라 하기 — 파라미터 개발 12단계",
+    "keywords": [
+      "따라 하기 — 파라미터 개발 12단계",
+      "따라",
+      "하기",
+      "파라미터",
+      "개발",
+      "12단계"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "목표와 합격 기준을 문서로 정한다",
+    "kind": "step",
+    "keywords": [
+      "목표와 합격 기준을 문서로 정한다",
+      "목표와",
+      "합격",
+      "기준을",
+      "문서로",
+      "정한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 목표와 합격 기준을 문서로 정한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "분말을 입고 검사하고, 개발에 쓸 lot 를 정한다",
+    "kind": "step",
+    "keywords": [
+      "분말을 입고 검사하고, 개발에 쓸 lot 를 정한다",
+      "분말을",
+      "입고",
+      "검사하고",
+      "개발에",
+      "lot",
+      "정한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 분말을 입고 검사하고, 개발에 쓸 lot 를 정한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "장비 상태를 확인한다 (ISO/ASTM 52941)",
+    "kind": "step",
+    "keywords": [
+      "장비 상태를 확인한다 (ISO/ASTM 52941)",
+      "장비",
+      "상태를",
+      "확인한다",
+      "ISO",
+      "ASTM",
+      "52941",
+      "iso",
+      "astm"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 장비 상태를 확인한다 (ISO/ASTM 52941)"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "단일 트랙으로 풀의 크기와 모드를 본다",
+    "kind": "step",
+    "keywords": [
+      "단일 트랙으로 풀의 크기와 모드를 본다",
+      "단일",
+      "트랙으로",
+      "풀의",
+      "크기와",
+      "모드를",
+      "본다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 단일 트랙으로 풀의 크기와 모드를 본다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "밀도 큐브 DOE 를 설계하고 찍는다",
+    "kind": "step",
+    "keywords": [
+      "밀도 큐브 DOE 를 설계하고 찍는다",
+      "밀도",
+      "큐브",
+      "DOE",
+      "설계하고",
+      "찍는다",
+      "doe"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 밀도 큐브 DOE 를 설계하고 찍는다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "밀도와 단면으로 판정한다",
+    "kind": "step",
+    "keywords": [
+      "밀도와 단면으로 판정한다",
+      "밀도와",
+      "단면으로",
+      "판정한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 밀도와 단면으로 판정한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "공정창 지도를 그리고, 합격권의 한가운데를 고른다",
+    "kind": "step",
+    "keywords": [
+      "공정창 지도를 그리고, 합격권의 한가운데를 고른다",
+      "공정창",
+      "지도를",
+      "그리고",
+      "합격권의",
+      "한가운데를",
+      "고른다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 공정창 지도를 그리고, 합격권의 한가운데를 고른다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "해치·층 두께·윤곽·스킨 조건을 조정한다",
+    "kind": "step",
+    "keywords": [
+      "해치·층 두께·윤곽·스킨 조건을 조정한다",
+      "해치",
+      "두께",
+      "윤곽",
+      "스킨",
+      "조건을",
+      "조정한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 해치·층 두께·윤곽·스킨 조건을 조정한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "오버행·지지대·다운스킨을 시험 형상으로 확인한다",
+    "kind": "step",
+    "keywords": [
+      "오버행·지지대·다운스킨을 시험 형상으로 확인한다",
+      "오버행",
+      "지지대",
+      "다운스킨을",
+      "시험",
+      "형상으로",
+      "확인한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 오버행·지지대·다운스킨을 시험 형상으로 확인한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)",
+    "kind": "step",
+    "keywords": [
+      "기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)",
+      "기계",
+      "시험과",
+      "조직으로",
+      "최종",
+      "확인한다",
+      "As",
+      "built",
+      "열처리",
+      "as"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 기계 시험과 조직으로 최종 확인한다 (As-built · 열처리 후)"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "반복성을 확인한다 — 위치 · 빌드 · 분말",
+    "kind": "step",
+    "keywords": [
+      "반복성을 확인한다 — 위치 · 빌드 · 분말",
+      "반복성을",
+      "확인한다",
+      "위치",
+      "빌드",
+      "분말"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 반복성을 확인한다 — 위치 · 빌드 · 분말"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "파라미터 세트를 고정하고 변경 규칙을 정한다",
+    "kind": "step",
+    "keywords": [
+      "파라미터 세트를 고정하고 변경 규칙을 정한다",
+      "파라미터",
+      "세트를",
+      "고정하고",
+      "변경",
+      "규칙을",
+      "정한다"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.6 따라 하기 — 파라미터 개발 12단계 › 단계: 파라미터 세트를 고정하고 변경 규칙을 정한다"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.7 규격과 공급사 문서 — 어디까지 요구되나",
+    "keywords": [
+      "규격과 공급사 문서 — 어디까지 요구되나",
+      "규격과",
+      "공급사",
+      "문서",
+      "어디까지",
+      "요구되나"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.7 규격과 공급사 문서 — 어디까지 요구되나"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.8 균열이 잘 나는 합금은 어떻게 하나",
+    "keywords": [
+      "균열이 잘 나는 합금은 어떻게 하나",
+      "균열이",
+      "나는",
+      "합금은",
+      "어떻게",
+      "하나"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.8 균열이 잘 나는 합금은 어떻게 하나"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.9 대체 판단에서 이것이 뜻하는 것",
+    "keywords": [
+      "대체 판단에서 이것이 뜻하는 것",
+      "대체",
+      "판단에서",
+      "이것이",
+      "뜻하는"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.9 대체 판단에서 이것이 뜻하는 것"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.10 점검표",
+    "keywords": [
+      "점검표"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.10 점검표"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "점검표 ① — 파라미터 개발 완료 게이트",
+    "kind": "note",
+    "keywords": [
+      "점검표 ① — 파라미터 개발 완료 게이트",
+      "점검표",
+      "파라미터",
+      "개발",
+      "완료",
+      "게이트"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.10 점검표 › 노트: 점검표 ① — 파라미터 개발 완료 게이트"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "점검표 ② — 공급사·견적 단계에서 묻는 것",
+    "kind": "note",
+    "keywords": [
+      "점검표 ② — 공급사·견적 단계에서 묻는 것",
+      "점검표",
+      "공급사",
+      "견적",
+      "단계에서",
+      "묻는"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.10 점검표 › 노트: 점검표 ② — 공급사·견적 단계에서 묻는 것"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.11 흔한 실수 모음",
+    "keywords": [
+      "흔한 실수 모음",
+      "흔한",
+      "실수",
+      "모음"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.11 흔한 실수 모음"
+  },
+  {
+    "ch": "ch13",
+    "chapterN": 13,
+    "chapterLabel": "LPBF 공정 파라미터 개발",
+    "section": "13.12 참고 문헌과 출처",
+    "keywords": [
+      "참고 문헌과 출처",
+      "참고",
+      "문헌과",
+      "출처"
+    ],
+    "snippet": "Ch.13 LPBF 공정 파라미터 개발 › 13.12 참고 문헌과 출처"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "읽는 순서",
+    "kind": "note",
+    "keywords": [
+      "읽는 순서",
+      "읽는",
+      "순서"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 노트: 읽는 순서"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가",
+    "keywords": [
+      "왜 As-built 금속은 가공재·주조재와 다른가",
+      "As",
+      "built",
+      "금속은",
+      "가공재",
+      "주조재와",
+      "다른가",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "용어 풀이 — 이 장에서 쓰는 말 12개",
+    "kind": "note",
+    "keywords": [
+      "용어 풀이 — 이 장에서 쓰는 말 12개",
+      "용어",
+      "풀이",
+      "장에서",
+      "쓰는",
+      "12개"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.1 왜 As-built 금속은 가공재·주조재와 다른가 › 노트: 용어 풀이 — 이 장에서 쓰는 말 12개"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "잔류응력은 분리하는 순간 방출된다",
+    "kind": "note",
+    "keywords": [
+      "잔류응력은 분리하는 순간 방출된다",
+      "잔류응력은",
+      "분리하는",
+      "순간",
+      "방출된다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.1 왜 As-built 금속은 가공재·주조재와 다른가 › 노트: 잔류응력은 분리하는 순간 방출된다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.2 열처리의 종류와 시간·온도 읽는 법",
+    "keywords": [
+      "열처리의 종류와 시간·온도 읽는 법",
+      "열처리의",
+      "종류와",
+      "시간",
+      "온도",
+      "읽는"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.2 열처리의 종류와 시간·온도 읽는 법"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "열처리를 하면 약해지는 합금이 있다고요?",
+    "kind": "note",
+    "keywords": [
+      "열처리를 하면 약해지는 합금이 있다고요?",
+      "열처리를",
+      "하면",
+      "약해지는",
+      "합금이",
+      "있다고요?"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.2 열처리의 종류와 시간·온도 읽는 법 › 노트: 열처리를 하면 약해지는 합금이 있다고요?"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.3 순서와 결정 흐름 — 무엇을 어떤 순서로 하나",
+    "keywords": [
+      "순서와 결정 흐름 — 무엇을 어떤 순서로 하나",
+      "순서와",
+      "결정",
+      "흐름",
+      "무엇을",
+      "어떤",
+      "순서로",
+      "하나"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.3 순서와 결정 흐름 — 무엇을 어떤 순서로 하나"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리",
+    "keywords": [
+      "합금별 경로 ① 알루미늄 · 티타늄 · 구리",
+      "합금별",
+      "경로",
+      "알루미늄",
+      "티타늄",
+      "구리"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "티타늄은 노 분위기가 곧 품질이다",
+    "kind": "note",
+    "keywords": [
+      "티타늄은 노 분위기가 곧 품질이다",
+      "티타늄은",
+      "분위기가",
+      "품질이다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리 › 노트: 티타늄은 노 분위기가 곧 품질이다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.5 합금별 경로 ② 강",
+    "keywords": [
+      "합금별 경로 ② 강",
+      "합금별",
+      "경로"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.5 합금별 경로 ② 강"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금",
+    "keywords": [
+      "합금별 경로 ③ 니켈 · 코발트 합금",
+      "합금별",
+      "경로",
+      "니켈",
+      "코발트",
+      "합금"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.6 합금별 경로 ③ 니켈 · 코발트 합금"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예",
+    "keywords": [
+      "기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예",
+      "기존",
+      "사양을",
+      "LPBF",
+      "사양으로",
+      "옮기는",
+      "다섯",
+      "가지",
+      "lpbf"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기존 사양이 요구하는 숫자를 적는다",
+    "kind": "step",
+    "keywords": [
+      "기존 사양이 요구하는 숫자를 적는다",
+      "기존",
+      "사양이",
+      "요구하는",
+      "숫자를",
+      "적는다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양이 요구하는 숫자를 적는다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "As-built 값과 비교한다",
+    "kind": "step",
+    "keywords": [
+      "As-built 값과 비교한다",
+      "As",
+      "built",
+      "값과",
+      "비교한다",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 값과 비교한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "요구에 맞춰 상태를 고른다",
+    "kind": "step",
+    "keywords": [
+      "요구에 맞춰 상태를 고른다",
+      "요구에",
+      "맞춰",
+      "상태를",
+      "고른다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 요구에 맞춰 상태를 고른다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "재래 T6 을 그대로 옮기지 않는다",
+    "kind": "step",
+    "keywords": [
+      "재래 T6 을 그대로 옮기지 않는다",
+      "재래",
+      "T6",
+      "그대로",
+      "옮기지",
+      "않는다",
+      "t6"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 T6 을 그대로 옮기지 않는다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "사양서 문장",
+    "kind": "step",
+    "keywords": [
+      "사양서 문장",
+      "사양서",
+      "문장"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기존 사양의 숫자",
+    "kind": "step",
+    "keywords": [
+      "기존 사양의 숫자",
+      "기존",
+      "사양의",
+      "숫자"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "As-built 는 쓸 수 없다",
+    "kind": "step",
+    "keywords": [
+      "As-built 는 쓸 수 없다",
+      "As",
+      "built",
+      "없다",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 는 쓸 수 없다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "경로: Condition A → Aging",
+    "kind": "step",
+    "keywords": [
+      "경로: Condition A → Aging",
+      "경로:",
+      "Condition",
+      "Aging",
+      "condition",
+      "aging"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로: Condition A → Aging"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "재래 사이클과 다른 점",
+    "kind": "step",
+    "keywords": [
+      "재래 사이클과 다른 점",
+      "재래",
+      "사이클과",
+      "다른"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 사이클과 다른 점"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "사양서 문장",
+    "kind": "step",
+    "keywords": [
+      "사양서 문장",
+      "사양서",
+      "문장"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기존 사양의 숫자",
+    "kind": "step",
+    "keywords": [
+      "기존 사양의 숫자",
+      "기존",
+      "사양의",
+      "숫자"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "As-built 와 비교",
+    "kind": "step",
+    "keywords": [
+      "As-built 와 비교",
+      "As",
+      "built",
+      "비교",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 와 비교"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "경로",
+    "kind": "step",
+    "keywords": [
+      "경로"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "여유를 본다",
+    "kind": "step",
+    "keywords": [
+      "여유를 본다",
+      "여유를",
+      "본다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 여유를 본다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "사양서 문장",
+    "kind": "step",
+    "keywords": [
+      "사양서 문장",
+      "사양서",
+      "문장"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기존 사양의 숫자",
+    "kind": "step",
+    "keywords": [
+      "기존 사양의 숫자",
+      "기존",
+      "사양의",
+      "숫자"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "As-built 는 연신이 모자란다",
+    "kind": "step",
+    "keywords": [
+      "As-built 는 연신이 모자란다",
+      "As",
+      "built",
+      "연신이",
+      "모자란다",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 는 연신이 모자란다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "경로",
+    "kind": "step",
+    "keywords": [
+      "경로"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "재래 사이클과 다른 점",
+    "kind": "step",
+    "keywords": [
+      "재래 사이클과 다른 점",
+      "재래",
+      "사이클과",
+      "다른"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 재래 사이클과 다른 점"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "사양서 문장",
+    "kind": "step",
+    "keywords": [
+      "사양서 문장",
+      "사양서",
+      "문장"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기존 사양의 숫자",
+    "kind": "step",
+    "keywords": [
+      "기존 사양의 숫자",
+      "기존",
+      "사양의",
+      "숫자"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 기존 사양의 숫자"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "As-built 가 이미 넘는다",
+    "kind": "step",
+    "keywords": [
+      "As-built 가 이미 넘는다",
+      "As",
+      "built",
+      "이미",
+      "넘는다",
+      "as"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 가 이미 넘는다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "그래도 열처리를 요구하는 경우",
+    "kind": "step",
+    "keywords": [
+      "그래도 열처리를 요구하는 경우",
+      "그래도",
+      "열처리를",
+      "요구하는",
+      "경우"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 그래도 열처리를 요구하는 경우"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "주의",
+    "kind": "step",
+    "keywords": [
+      "주의"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 주의"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "사양서 문장",
+    "kind": "step",
+    "keywords": [
+      "사양서 문장",
+      "사양서",
+      "문장"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 사양서 문장"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.8 HIP 자세히",
+    "keywords": [
+      "HIP 자세히",
+      "HIP",
+      "자세히",
+      "hip"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.8 HIP 자세히"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "HIP 은 ‘마지막 안전망’이 아니다",
+    "kind": "note",
+    "keywords": [
+      "HIP 은 ‘마지막 안전망’이 아니다",
+      "HIP",
+      "‘마지막",
+      "안전망’이",
+      "아니다",
+      "hip"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.8 HIP 자세히 › 노트: HIP 은 ‘마지막 안전망’이 아니다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.9 따라 하기 ① 열처리 사양서 쓰기",
+    "keywords": [
+      "따라 하기 ① 열처리 사양서 쓰기",
+      "따라",
+      "하기",
+      "열처리",
+      "사양서",
+      "쓰기"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "대상과 상태를 특정한다",
+    "kind": "step",
+    "keywords": [
+      "대상과 상태를 특정한다",
+      "대상과",
+      "상태를",
+      "특정한다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 대상과 상태를 특정한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "순서를 정한다",
+    "kind": "step",
+    "keywords": [
+      "순서를 정한다",
+      "순서를",
+      "정한다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 순서를 정한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "노 종류와 분위기를 정한다",
+    "kind": "step",
+    "keywords": [
+      "노 종류와 분위기를 정한다",
+      "종류와",
+      "분위기를",
+      "정한다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 노 종류와 분위기를 정한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "온도·시간을 ‘부품 온도’ 기준으로 쓴다",
+    "kind": "step",
+    "keywords": [
+      "온도·시간을 ‘부품 온도’ 기준으로 쓴다",
+      "온도",
+      "시간을",
+      "‘부품",
+      "온도’",
+      "기준으로",
+      "쓴다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 온도·시간을 ‘부품 온도’ 기준으로 쓴다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "승온·냉각 방법을 쓴다",
+    "kind": "step",
+    "keywords": [
+      "승온·냉각 방법을 쓴다",
+      "승온",
+      "냉각",
+      "방법을",
+      "쓴다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 승온·냉각 방법을 쓴다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "고정과 지지",
+    "kind": "step",
+    "keywords": [
+      "고정과 지지",
+      "고정과",
+      "지지"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 고정과 지지"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "증인 시편을 정한다",
+    "kind": "step",
+    "keywords": [
+      "증인 시편을 정한다",
+      "증인",
+      "시편을",
+      "정한다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 증인 시편을 정한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "기록과 노 자격을 요구한다",
+    "kind": "step",
+    "keywords": [
+      "기록과 노 자격을 요구한다",
+      "기록과",
+      "자격을",
+      "요구한다"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.9 따라 하기 ① 열처리 사양서 쓰기 › 단계: 기록과 노 자격을 요구한다"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.10 따라 하기 ② 결과 확인",
+    "keywords": [
+      "따라 하기 ② 결과 확인",
+      "따라",
+      "하기",
+      "결과",
+      "확인"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.10 따라 하기 ② 결과 확인"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.11 점검표와 흔한 실수",
+    "keywords": [
+      "점검표와 흔한 실수",
+      "점검표와",
+      "흔한",
+      "실수"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.11 점검표와 흔한 실수"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "14.12 규격과 출처",
+    "keywords": [
+      "규격과 출처",
+      "규격과",
+      "출처"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.12 규격과 출처"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "ASTM F3301 의 상태",
+    "kind": "note",
+    "keywords": [
+      "ASTM F3301 의 상태",
+      "ASTM",
+      "F3301",
+      "상태",
+      "astm",
+      "f3301"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.12 규격과 출처 › 노트: ASTM F3301 의 상태"
+  },
+  {
+    "ch": "ch14",
+    "chapterN": 14,
+    "chapterLabel": "LPBF 부품 열처리",
+    "section": "이 장의 값을 쓰는 법",
+    "kind": "note",
+    "keywords": [
+      "이 장의 값을 쓰는 법",
+      "장의",
+      "값을",
+      "쓰는"
+    ],
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.12 규격과 출처 › 노트: 이 장의 값을 쓰는 법"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "15.1 무엇을 어떤 방법으로 재나",
+    "keywords": [
+      "무엇을 어떤 방법으로 재나",
+      "무엇을",
+      "어떤",
+      "방법으로",
+      "재나"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.1 무엇을 어떤 방법으로 재나"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "여기서 다루지 않는 방법",
+    "kind": "note",
+    "keywords": [
+      "여기서 다루지 않는 방법",
+      "여기서",
+      "다루지",
+      "않는",
+      "방법"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.1 무엇을 어떤 방법으로 재나 › 노트: 여기서 다루지 않는 방법"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "규격 번호를 읽는 법",
+    "kind": "note",
+    "keywords": [
+      "규격 번호를 읽는 법",
+      "규격",
+      "번호를",
+      "읽는"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.1 무엇을 어떤 방법으로 재나 › 노트: 규격 번호를 읽는 법"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "15.2 같은 합금인데 숫자가 달라지는 이유",
+    "keywords": [
+      "같은 합금인데 숫자가 달라지는 이유",
+      "같은",
+      "합금인데",
+      "숫자가",
+      "달라지는",
+      "이유"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.2 같은 합금인데 숫자가 달라지는 이유"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "왜 표면이 피로를 이렇게 좌우하나요?",
+    "kind": "note",
+    "keywords": [
+      "왜 표면이 피로를 이렇게 좌우하나요?",
+      "표면이",
+      "피로를",
+      "이렇게",
+      "좌우하나요?"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.2 같은 합금인데 숫자가 달라지는 이유 › 노트: 왜 표면이 피로를 이렇게 좌우하나요?"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도",
+    "keywords": [
+      "기초 통계 — 평균, 산포, 시편 수, 측정 불확도",
+      "기초",
+      "통계",
+      "평균",
+      "산포",
+      "시편",
+      "측정",
+      "불확도"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "신뢰구간은 '개별 부품이 들어오는 범위'가 아니다",
+    "kind": "note",
+    "keywords": [
+      "신뢰구간은 '개별 부품이 들어오는 범위'가 아니다",
+      "신뢰구간은",
+      "개별",
+      "부품이",
+      "들어오는",
+      "범위",
+      "아니다"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 노트: 신뢰구간은 '개별 부품이 들어오는 범위'가 아니다"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)",
+    "kind": "step",
+    "keywords": [
+      "같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)",
+      "같은",
+      "빌드에서",
+      "방향",
+      "항복강도를",
+      "5개",
+      "측정했다",
+      "가상",
+      "측정값",
+      "MPa",
+      "mpa"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "편차를 제곱해 더한다",
+    "kind": "step",
+    "keywords": [
+      "편차를 제곱해 더한다",
+      "편차를",
+      "제곱해",
+      "더한다"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 편차를 제곱해 더한다"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "평균의 95 % 신뢰구간을 구한다",
+    "kind": "step",
+    "keywords": [
+      "평균의 95 % 신뢰구간을 구한다",
+      "평균의",
+      "95",
+      "신뢰구간을",
+      "구한다"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 평균의 95 % 신뢰구간을 구한다"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)",
+    "kind": "step",
+    "keywords": [
+      "신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)",
+      "신뢰구간",
+      "반폭을",
+      "±10",
+      "MPa",
+      "줄이려면",
+      "시편이",
+      "필요한가?",
+      "16",
+      "가정",
+      "mpa"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "위 5개 값으로 개별 부품의 하한을 말해 본다",
+    "kind": "step",
+    "keywords": [
+      "위 5개 값으로 개별 부품의 하한을 말해 본다",
+      "5개",
+      "값으로",
+      "개별",
+      "부품의",
+      "하한을",
+      "말해",
+      "본다"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 위 5개 값으로 개별 부품의 하한을 말해 본다"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)",
+    "kind": "step",
+    "keywords": [
+      "둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)",
+      "둥근",
+      "시편의",
+      "응력",
+      "d²",
+      "불확도",
+      "값은",
+      "가정"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "합성",
+    "kind": "step",
+    "keywords": [
+      "합성"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 합성"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수",
+    "keywords": [
+      "시편 — 좌표계, 방향 표기, 위치, 개수",
+      "시편",
+      "좌표계",
+      "방향",
+      "표기",
+      "위치",
+      "개수"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "제조사 '수평 · 수직'을 그대로 믿지 말 것",
+    "kind": "note",
+    "keywords": [
+      "제조사 '수평 · 수직'을 그대로 믿지 말 것",
+      "제조사",
+      "수평",
+      "수직",
+      "그대로",
+      "믿지"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.4 시편 — 좌표계, 방향 표기, 위치, 개수 › 노트: 제조사 '수평 · 수직'을 그대로 믿지 말 것"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
+    "section": "15.5 한 번의 빌드에서 시편 뽑기",
+    "keywords": [
+      "한 번의 빌드에서 시편 뽑기",
+      "번의",
+      "빌드에서",
+      "시편",
+      "뽑기"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.5 한 번의 빌드에서 시편 뽑기"
   },
   {
     "ch": "ch16",
     "chapterN": 16,
-    "chapterLabel": "LPBF 로 옮기기",
-    "section": "16.5.8 출처",
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.1 조성 — 무엇으로 되어 있나",
+    "keywords": [
+      "조성 — 무엇으로 되어 있나",
+      "조성",
+      "무엇으로",
+      "되어",
+      "있나"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.1 조성 — 무엇으로 되어 있나"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "조성에서 자주 틀리는 것",
+    "kind": "note",
+    "keywords": [
+      "조성에서 자주 틀리는 것",
+      "조성에서",
+      "자주",
+      "틀리는"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.1 조성 — 무엇으로 되어 있나 › 노트: 조성에서 자주 틀리는 것"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에",
+    "keywords": [
+      "시편 준비와 에칭 — 조직을 보기 전에",
+      "시편",
+      "준비와",
+      "에칭",
+      "조직을",
+      "보기",
+      "전에"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.2 시편 준비와 에칭 — 조직을 보기 전에"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "불산과 피크르산",
+    "kind": "note",
+    "keywords": [
+      "불산과 피크르산",
+      "불산과",
+      "피크르산"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.2 시편 준비와 에칭 — 조직을 보기 전에 › 노트: 불산과 피크르산"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.3 상과 결정 — XRD · EBSD · TEM",
+    "keywords": [
+      "상과 결정 — XRD · EBSD · TEM",
+      "상과",
+      "결정",
+      "XRD",
+      "EBSD",
+      "TEM",
+      "xrd",
+      "ebsd",
+      "tem"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.3 상과 결정 — XRD · EBSD · TEM"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "계산한 온도는 실측으로 확인한다",
+    "kind": "note",
+    "keywords": [
+      "계산한 온도는 실측으로 확인한다",
+      "계산한",
+      "온도는",
+      "실측으로",
+      "확인한다"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.3 상과 결정 — XRD · EBSD · TEM › 노트: 계산한 온도는 실측으로 확인한다"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.4 조직을 숫자로 — 결정립도와 상 분율",
+    "keywords": [
+      "조직을 숫자로 — 결정립도와 상 분율",
+      "조직을",
+      "숫자로",
+      "결정립도와",
+      "분율"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.4 조직을 숫자로 — 결정립도와 상 분율"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.5 밀도와 기공 — 재는 법과 읽는 법",
+    "keywords": [
+      "밀도와 기공 — 재는 법과 읽는 법",
+      "밀도와",
+      "기공",
+      "재는",
+      "법과",
+      "읽는"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)",
+    "kind": "step",
+    "keywords": [
+      "Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)",
+      "Ti",
+      "6Al",
+      "4V",
+      "시편",
+      "15",
+      "측정한다",
+      "가상",
+      "측정값",
+      "ti"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 단계: Ti-6Al-4V 시편(약 15 g)을 측정한다 (가상 측정값)"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "밀도",
+    "kind": "step",
+    "keywords": [
+      "밀도"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 단계: 밀도"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도",
+    "kind": "step",
+    "keywords": [
+      "기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도",
+      "기준",
+      "밀도",
+      "4.43",
+      "cm³",
+      "앱의",
+      "Ti",
+      "6Al",
+      "4V",
+      "항목",
+      "handbook",
+      "상대밀도",
+      "ti"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 단계: 기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "오차를 추정한다",
+    "kind": "step",
+    "keywords": [
+      "오차를 추정한다",
+      "오차를",
+      "추정한다"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 단계: 오차를 추정한다"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "아르키메데스 결과를 읽을 때 조심할 점",
+    "kind": "note",
+    "keywords": [
+      "아르키메데스 결과를 읽을 때 조심할 점",
+      "아르키메데스",
+      "결과를",
+      "읽을",
+      "조심할"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 노트: 아르키메데스 결과를 읽을 때 조심할 점"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "아르키메데스와 CT 가 서로 다르게 말할 때",
+    "kind": "note",
+    "keywords": [
+      "아르키메데스와 CT 가 서로 다르게 말할 때",
+      "아르키메데스와",
+      "CT",
+      "서로",
+      "다르게",
+      "말할",
+      "ct"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 노트: 아르키메데스와 CT 가 서로 다르게 말할 때"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "'상대밀도 99.x %'를 읽는 법",
+    "kind": "note",
+    "keywords": [
+      "'상대밀도 99.x %'를 읽는 법",
+      "상대밀도",
+      "99.x",
+      "읽는"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.5 밀도와 기공 — 재는 법과 읽는 법 › 노트: '상대밀도 99.x %'를 읽는 법"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.6 비파괴 검사 — 부수지 않고 결함 찾기",
+    "keywords": [
+      "비파괴 검사 — 부수지 않고 결함 찾기",
+      "비파괴",
+      "검사",
+      "부수지",
+      "않고",
+      "결함",
+      "찾기"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.6 비파괴 검사 — 부수지 않고 결함 찾기"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "16.7 분말 시험 — 로트 확인과 재사용 관리",
+    "keywords": [
+      "분말 시험 — 로트 확인과 재사용 관리",
+      "분말",
+      "시험",
+      "로트",
+      "확인과",
+      "재사용",
+      "관리"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.7 분말 시험 — 로트 확인과 재사용 관리"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "F3049 와 재료 규격은 다르다",
+    "kind": "note",
+    "keywords": [
+      "F3049 와 재료 규격은 다르다",
+      "F3049",
+      "재료",
+      "규격은",
+      "다르다",
+      "f3049"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.7 분말 시험 — 로트 확인과 재사용 관리 › 노트: F3049 와 재료 규격은 다르다"
+  },
+  {
+    "ch": "ch16",
+    "chapterN": 16,
+    "chapterLabel": "재료 속 들여다보기",
+    "section": "분말 성적서에서 확인할 것",
+    "kind": "note",
+    "keywords": [
+      "분말 성적서에서 확인할 것",
+      "분말",
+      "성적서에서",
+      "확인할"
+    ],
+    "snippet": "Ch.16 재료 속 들여다보기 › 16.7 분말 시험 — 로트 확인과 재사용 관리 › 노트: 분말 성적서에서 확인할 것"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건",
+    "keywords": [
+      "시험 일람 — 규격, 개수, 맞출 조건",
+      "시험",
+      "일람",
+      "규격",
+      "개수",
+      "맞출",
+      "조건"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.1 시험 일람 — 규격, 개수, 맞출 조건"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "예산이 적을 때의 순서",
+    "kind": "note",
+    "keywords": [
+      "예산이 적을 때의 순서",
+      "예산이",
+      "적을",
+      "때의",
+      "순서"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.1 시험 일람 — 규격, 개수, 맞출 조건 › 노트: 예산이 적을 때의 순서"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.2 인장 시험",
+    "keywords": [
+      "인장 시험",
+      "인장",
+      "시험"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.2 인장 시험"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "해석(FEM)에 넣을 때는 진응력으로 바꾼다",
+    "kind": "note",
+    "keywords": [
+      "해석(FEM)에 넣을 때는 진응력으로 바꾼다",
+      "해석",
+      "FEM",
+      "넣을",
+      "때는",
+      "진응력으로",
+      "바꾼다",
+      "fem"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.2 인장 시험 › 노트: 해석(FEM)에 넣을 때는 진응력으로 바꾼다"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.3 경도",
+    "keywords": [
+      "경도"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.3 경도"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.4 충격 · 파괴인성 · 균열 성장",
+    "keywords": [
+      "충격 · 파괴인성 · 균열 성장",
+      "충격",
+      "파괴인성",
+      "균열",
+      "성장"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.4 충격 · 파괴인성 · 균열 성장"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.5 피로 시험",
+    "keywords": [
+      "피로 시험",
+      "피로",
+      "시험"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.5 피로 시험"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.6 고온 · 크리프 · 마모",
+    "keywords": [
+      "고온 · 크리프 · 마모",
+      "고온",
+      "크리프",
+      "마모"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.6 고온 · 크리프 · 마모"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.7 열전도와 전기전도",
+    "keywords": [
+      "열전도와 전기전도",
+      "열전도와",
+      "전기전도"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.7 열전도와 전기전도"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.8 표면 거칠기와 치수",
+    "keywords": [
+      "표면 거칠기와 치수",
+      "표면",
+      "거칠기와",
+      "치수"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.8 표면 거칠기와 치수"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.9 잔류응력",
+    "keywords": [
+      "잔류응력"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.9 잔류응력"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "잔류응력은 숫자 하나만으로는 정보가 아니다",
+    "kind": "note",
+    "keywords": [
+      "잔류응력은 숫자 하나만으로는 정보가 아니다",
+      "잔류응력은",
+      "숫자",
+      "하나만으로는",
+      "정보가",
+      "아니다"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.9 잔류응력 › 노트: 잔류응력은 숫자 하나만으로는 정보가 아니다"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "17.10 부식 · 수소 · 누설",
+    "keywords": [
+      "부식 · 수소 · 누설",
+      "부식",
+      "수소",
+      "누설"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.10 부식 · 수소 · 누설"
+  },
+  {
+    "ch": "ch17",
+    "chapterN": 17,
+    "chapterLabel": "성능과 표면 시험",
+    "section": "'내식성이 좋아졌다'는 지표 이름과 함께 쓴다",
+    "kind": "note",
+    "keywords": [
+      "'내식성이 좋아졌다'는 지표 이름과 함께 쓴다",
+      "내식성이",
+      "좋아졌다",
+      "지표",
+      "이름과",
+      "함께",
+      "쓴다"
+    ],
+    "snippet": "Ch.17 성능과 표면 시험 › 17.10 부식 · 수소 · 누설 › 노트: '내식성이 좋아졌다'는 지표 이름과 함께 쓴다"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기",
+    "keywords": [
+      "결과 판정 — 데이터시트와 비교하고 계속 감시하기",
+      "결과",
+      "판정",
+      "데이터시트와",
+      "비교하고",
+      "계속",
+      "감시하기"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
+    "kind": "step",
+    "keywords": [
+      "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
+      "방향",
+      "5개",
+      "결과",
+      "911.4",
+      "19.4",
+      "MPa",
+      "최솟값",
+      "889",
+      "요구",
+      "항복강도",
+      "800",
+      "가정",
+      "대해",
+      "판정한다",
+      "mpa"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)",
+    "kind": "step",
+    "keywords": [
+      "같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)",
+      "같은",
+      "비교를",
+      "연신율로도",
+      "한다",
+      "요구",
+      "10",
+      "가정",
+      "값은",
+      "가상"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "10 개 빌드의 Z 방향 항복강도 평균 (가상, MPa)",
+    "kind": "step",
+    "keywords": [
+      "개 빌드의 Z 방향 항복강도 평균 (가상, MPa)",
+      "빌드의",
+      "방향",
+      "항복강도",
+      "평균",
+      "가상",
+      "MPa",
+      "mpa"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 10 개 빌드의 Z 방향 항복강도 평균 (가상, MPa)"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "관리 한계",
+    "kind": "step",
+    "keywords": [
+      "관리 한계",
+      "관리",
+      "한계"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 관리 한계"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수",
+    "keywords": [
+      "따라 하기 — 시험 계획표, 점검표, 흔한 실수",
+      "따라",
+      "하기",
+      "시험",
+      "계획표",
+      "점검표",
+      "흔한",
+      "실수"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.3 합금별 측정 묶음",
+    "keywords": [
+      "합금별 측정 묶음",
+      "합금별",
+      "측정",
+      "묶음"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.3 합금별 측정 묶음"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.6 산업·인증 매핑",
+    "keywords": [
+      "산업·인증 매핑",
+      "산업",
+      "인증",
+      "매핑"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.6 산업·인증 매핑"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.7 출처",
     "keywords": [
       "출처"
     ],
-    "snippet": "Ch.16 LPBF 로 옮기기 › 16.5.8 출처"
+    "snippet": "Ch.18 판정과 보고 › 18.7 출처"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.4 파면 읽기와 파손 분석",
+    "keywords": [
+      "파면 읽기와 파손 분석",
+      "파면",
+      "읽기와",
+      "파손",
+      "분석"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.4 파면 읽기와 파손 분석"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
+    "section": "18.5 보고서에 꼭 적을 것과 흔한 오해",
+    "keywords": [
+      "보고서에 꼭 적을 것과 흔한 오해",
+      "보고서에",
+      "적을",
+      "것과",
+      "흔한",
+      "오해"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.5 보고서에 꼭 적을 것과 흔한 오해"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.1 Confidence 라벨 — 4가지",
+    "keywords": [
+      "Confidence 라벨 — 4가지",
+      "Confidence",
+      "라벨",
+      "4가지",
+      "confidence"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.1 Confidence 라벨 — 4가지"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유",
+    "keywords": [
+      "Datasheet 읽기 — 같은 합금이 다르게 보이는 이유",
+      "Datasheet",
+      "읽기",
+      "같은",
+      "합금이",
+      "다르게",
+      "보이는",
+      "이유",
+      "datasheet"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "실무 의사결정",
+    "kind": "note",
+    "keywords": [
+      "실무 의사결정",
+      "실무",
+      "의사결정"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유 › 노트: 실무 의사결정"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.3 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)",
+    "keywords": [
+      "MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)",
+      "MMPDS",
+      "08",
+      "Steel",
+      "allowables",
+      "AISI",
+      "4130",
+      "4340",
+      "8740",
+      "300M",
+      "D6AC",
+      "mmpds",
+      "steel",
+      "aisi",
+      "d6ac"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.3 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.4 데이터 출처 (Provenance)",
+    "keywords": [
+      "데이터 출처 (Provenance)",
+      "데이터",
+      "출처",
+      "Provenance",
+      "provenance"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.4 데이터 출처 (Provenance)"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.5 자주 묻는 질문 (FAQ)",
+    "keywords": [
+      "자주 묻는 질문 (FAQ)",
+      "자주",
+      "묻는",
+      "질문",
+      "FAQ",
+      "faq"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ)"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "같은 합금이 여러 row 로 나오는 이유?",
+    "kind": "faq",
+    "keywords": [
+      "같은 합금이 여러 row 로 나오는 이유?",
+      "같은",
+      "합금이",
+      "여러",
+      "row",
+      "나오는",
+      "이유?"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 같은 합금이 여러 row 로 나오는 이유?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
+    "kind": "faq",
+    "keywords": [
+      "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
+      "class",
+      "라벨이",
+      "붙은",
+      "값을",
+      "설계에",
+      "그대로",
+      "있나요?"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "AM 합금 데이터는 어느 빌드 방향 기준?",
+    "kind": "faq",
+    "keywords": [
+      "AM 합금 데이터는 어느 빌드 방향 기준?",
+      "AM",
+      "합금",
+      "데이터는",
+      "어느",
+      "빌드",
+      "방향",
+      "기준?",
+      "am"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: AM 합금 데이터는 어느 빌드 방향 기준?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
+    "kind": "faq",
+    "keywords": [
+      "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
+      "Fatigue",
+      "strength",
+      "derived",
+      "합금은",
+      "신뢰할만한가?",
+      "fatigue"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: Fatigue strength 가 derived 인 합금은 신뢰할만한가?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
+    "kind": "faq",
+    "keywords": [
+      "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
+      "Compare",
+      "패널에서",
+      "Radar",
+      "차트는",
+      "21개",
+      "이상일",
+      "비활성?",
+      "compare",
+      "radar"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "KIC 값이 없는 합금이 많은 이유?",
+    "kind": "faq",
+    "keywords": [
+      "KIC 값이 없는 합금이 많은 이유?",
+      "KIC",
+      "값이",
+      "없는",
+      "합금이",
+      "많은",
+      "이유?",
+      "kic"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: KIC 값이 없는 합금이 많은 이유?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "단위·언어를 어디서 바꾸나요?",
+    "kind": "faq",
+    "keywords": [
+      "단위·언어를 어디서 바꾸나요?",
+      "단위",
+      "언어를",
+      "어디서",
+      "바꾸나요?"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 단위·언어를 어디서 바꾸나요?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "필터를 적용했는데 결과가 0개 입니다.",
+    "kind": "faq",
+    "keywords": [
+      "필터를 적용했는데 결과가 0개 입니다.",
+      "필터를",
+      "적용했는데",
+      "결과가",
+      "0개",
+      "입니다."
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 필터를 적용했는데 결과가 0개 입니다."
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "결과를 다시 보고 싶을 때 (북마크)?",
+    "kind": "faq",
+    "keywords": [
+      "결과를 다시 보고 싶을 때 (북마크)?",
+      "결과를",
+      "다시",
+      "보고",
+      "싶을",
+      "북마크"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 결과를 다시 보고 싶을 때 (북마크)?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "내가 자주 쓰는 합금 set 을 저장?",
+    "kind": "faq",
+    "keywords": [
+      "내가 자주 쓰는 합금 set 을 저장?",
+      "내가",
+      "자주",
+      "쓰는",
+      "합금",
+      "set",
+      "저장?"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 내가 자주 쓰는 합금 set 을 저장?"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.6 참고문헌",
+    "keywords": [
+      "참고문헌"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.6 참고문헌"
+  },
+  {
+    "ch": "ch19",
+    "chapterN": 19,
+    "chapterLabel": "데이터시트와 앱 데이터 읽기",
+    "section": "19.7 📚 외부 학습 자료 — 무료 / 인터랙티브",
+    "keywords": [
+      "📚 외부 학습 자료 — 무료 / 인터랙티브",
+      "📚",
+      "외부",
+      "학습",
+      "자료",
+      "무료",
+      "인터랙티브"
+    ],
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.7 📚 외부 학습 자료 — 무료 / 인터랙티브"
   }
 ];
 
@@ -4300,1133 +4604,2131 @@ export interface TermChapterRef { ch: string; chapterN: number; chapterLabel: st
 export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   "martensite": [
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
     }
   ],
   "austenite": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.1 조성 — 무엇으로 되어 있나"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "ferrite": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "retained-austenite": [
     {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.3 상과 결정 — XRD · EBSD · TEM"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "carbide": [
     {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.5 합금별 경로 ② 강"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.5 합금별 경로 ② 강"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
     }
   ],
   "intermetallic": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "precipitation-hardening": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "solid-solution-strengthening": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.6 합금별 경로 ③ 니켈 · 코발트 합금"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금"
     }
   ],
   "work-hardening": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
     }
   ],
   "dispersion-strengthening": [
     {
-      "ch": "ch12",
-      "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
-    }
-  ],
-  "quenching": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    }
-  ],
-  "tempering": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    }
-  ],
-  "annealing": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금"
+    }
+  ],
+  "quenching": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "tempering": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "annealing": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
+    }
+  ],
+  "normalizing": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    }
+  ],
+  "solution-treatment": [
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "aging": [
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.2 후처리 표준 워크플로우"
-    },
-    {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
-    }
-  ],
-  "carburizing": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    }
-  ],
-  "nitriding": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
-    }
-  ],
-  "recrystallization": [
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
-    }
-  ],
-  "hip": [
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.8 HIP 자세히"
-    }
-  ],
-  "toughness": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
+      "chapterLabel": "실전 사례",
+      "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "흔한 설계 실수 10선"
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    }
+  ],
+  "carburizing": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    }
+  ],
+  "nitriding": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "recrystallization": [
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.2 열처리의 종류와 시간·온도 읽는 법"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.3 상과 결정 — XRD · EBSD · TEM"
+    }
+  ],
+  "stress-relief": [
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    }
+  ],
+  "hip": [
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.8 HIP 자세히"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
+    }
+  ],
+  "toughness": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.3 이 결함은 위험한가"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "ductility": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.2 인장 시험"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
     }
   ],
   "brittleness": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.2 환경 조건별 적합·회피 합금"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
     },
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.4 분말 spec · 추적성"
-    },
-    {
-      "ch": "ch11",
-      "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
-    },
-    {
-      "ch": "ch12",
-      "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.7 분말 시험 — 로트 확인과 재사용 관리"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "fatigue": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기"
     },
     {
       "ch": "ch8",
       "chapterN": 8,
-      "chapterLabel": "응용",
-      "section": "8.4 얇은 압력 용기"
+      "chapterLabel": "흔한 설계 실수 10선"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항"
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
+      "chapterLabel": "LPBF 로 옮기는 순서"
     },
     {
       "ch": "ch12",
       "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
     },
     {
       "ch": "ch13",
       "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ"
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.2 결함이 피로를 얼마나 깎나"
-    }
-  ],
-  "creep": [
-    {
-      "ch": "ch12",
-      "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch15",
       "chapterN": 15,
-      "chapterLabel": "재료 개발 계보",
-      "section": "15.1 합금은 앞 합금의 한계에서 태어난다"
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.2 열처리의 종류와 시간·온도 읽는 법"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.4 조직을 숫자로 — 결정립도와 상 분율"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.5 피로 시험"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
+    }
+  ],
+  "creep": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.6 고온 · 크리프 · 마모"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "fracture-toughness": [
     {
-      "ch": "ch11",
-      "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.3 이 결함은 위험한가"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.7 출처"
     }
   ],
   "fatigue-limit": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.1 같은 합금인데 숫자가 달라지는 이유"
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
+    }
+  ],
+  "dbtt": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
     }
   ],
   "hardness": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch11",
-      "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
-    },
-    {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
-    }
-  ],
-  "yield-strength": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
-    },
-    {
-      "ch": "ch15",
-      "chapterN": 15,
-      "chapterLabel": "재료 개발 계보",
-      "section": "15.6 계보로 대체 후보 찾기 — 예제 3개"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
-    }
-  ],
-  "tensile-strength": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
-    }
-  ],
-  "elastic-modulus": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.1 빌드 방향 이방성 (XY vs Z)"
-    }
-  ],
-  "corrosion-resistance": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
-    }
-  ],
-  "galvanic": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch3",
-      "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
-      "section": "3.2 환경 조건별 적합·회피 합금"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "흔한 설계 실수 10선"
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.1 요구값으로 후보 좁히기"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.4 조직을 숫자로 — 결정립도와 상 분율"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.3 경도"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    }
+  ],
+  "yield-strength": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    }
+  ],
+  "tensile-strength": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    }
+  ],
+  "elastic-modulus": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.2 인장 시험"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.5 보고서에 꼭 적을 것과 흔한 오해"
+    }
+  ],
+  "corrosion-resistance": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.5 보고서에 꼭 적을 것과 흔한 오해"
+    }
+  ],
+  "galvanic": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    }
+  ],
+  "crevice": [
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
     }
   ],
   "scc": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.5 합금별 경로 ② 강"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
     }
   ],
   "intergranular": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설"
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    }
+  ],
+  "sensitization": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
+    }
+  ],
+  "passivation": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
     }
   ],
   "hydrogen-embrittlement": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    }
+  ],
+  "pren": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     }
   ],
   "cold-work": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
     }
   ],
   "rolling": [
     {
       "ch": "ch10",
       "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항"
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch15",
       "chapterN": 15,
-      "chapterLabel": "재료 개발 계보",
-      "section": "15.1 합금은 앞 합금의 한계에서 태어난다"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
     }
   ],
   "forging": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch10",
       "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항"
+      "chapterLabel": "재료 개발 계보"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.2 가공·제조 가능성 (Manufacturability)"
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
     },
     {
-      "ch": "ch15",
-      "chapterN": 15,
-      "chapterLabel": "재료 개발 계보"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
     }
   ],
   "casting": [
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    },
-    {
-      "ch": "ch11",
-      "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.2 가공·제조 가능성 (Manufacturability)"
-    },
-    {
-      "ch": "ch15",
-      "chapterN": 15,
-      "chapterLabel": "재료 개발 계보"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
-    }
-  ],
-  "sintering": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "실전 사례",
+      "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
     },
     {
       "ch": "ch10",
       "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.3 AM 공정별 비교"
+      "chapterLabel": "재료 개발 계보"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.4 밀도와 기공 — 재는 법과 읽는 법"
-    }
-  ],
-  "extrusion": [
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서"
+    },
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "sintering": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.12 참고 문헌과 출처"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
+    }
+  ],
+  "extrusion": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
     }
   ],
   "anisotropy": [
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.1 빌드 방향 이방성 (XY vs Z)"
-    },
-    {
-      "ch": "ch13",
-      "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.1 기존 부품을 LPBF 로 옮기는 세 관문"
-    }
-  ],
-  "residual-stress": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설"
-    }
-  ],
-  "porosity": [
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
-    },
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.1 빌드 방향 이방성 (XY vs Z)"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
+    }
+  ],
+  "residual-stress": [
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
     },
     {
       "ch": "ch13",
       "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ"
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.9 잔류응력"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    }
+  ],
+  "porosity": [
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.4 밀도와 기공 — 재는 법과 읽는 법"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
     }
   ],
   "phase-transformation": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "solid-solution": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "elongation": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
     },
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.1 빌드 방향 이방성 (XY vs Z)"
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
     },
     {
       "ch": "ch13",
       "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-      "section": "SI ↔ Imperial 빠른 변환"
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.6 비파괴 검사 — 부수지 않고 결함 찾기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "tool-steel": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.1 도메인 → Family 빠른 매핑"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "maraging-steel": [
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.1 도메인 → Family 빠른 매핑"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.1 조성 — 무엇으로 되어 있나"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "tensile-stress": [
     {
       "ch": "ch6",
       "chapterN": 6,
-      "chapterLabel": "단면 모양 도감"
+      "chapterLabel": "모양과 하중",
+      "section": "6.1 단면의 성질 — A · I · Z · J"
     }
   ],
   "stress-concentration": [
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.2 노치와 표면 — 응력이 몰리는 자리"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.3 이 결함은 위험한가"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.3 이 결함은 위험한가"
     }
   ],
   "stainless-steel": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
     }
   ],
   "duplex-stainless-steel": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.2 열처리의 종류와 시간·온도 읽는 법"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
     }
   ],
   "nickel-superalloy": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.1 도메인 → Family 빠른 매핑"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
     },
     {
       "ch": "ch10",
       "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.3 AM 공정별 비교"
-    },
-    {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.8 균열이 잘 나는 합금은 어떻게 하나"
-    }
-  ],
-  "high-speed-steel": [
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
-    }
-  ],
-  "precipitation": [
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.2 열처리의 종류와 시간·온도 읽는 법"
-    }
-  ],
-  "carbon-steel": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch3",
-      "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
-      "section": "3.2 환경 조건별 적합·회피 합금"
-    },
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "흔한 설계 실수 10선"
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.2 가공·제조 가능성 (Manufacturability)"
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
     },
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
-    }
-  ],
-  "alloy-steel": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.5 빌드 시간과 비용 어림"
     },
     {
       "ch": "ch13",
       "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-      "section": "데이터 출처 (Provenance)"
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.5 합금별 경로 ② 강"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.6 고온 · 크리프 · 마모"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
+    }
+  ],
+  "high-speed-steel": [
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    }
+  ],
+  "precipitation": [
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    }
+  ],
+  "carbon-steel": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.1 조성 — 무엇으로 되어 있나"
+    }
+  ],
+  "alloy-steel": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.1 조성 — 무엇으로 되어 있나"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "aluminum-alloy": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
+      "ch": "ch1",
+      "chapterN": 1,
       "chapterLabel": "물성 사전"
     },
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
     }
   ],
   "copper-alloy": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.6 데이터시트 숫자 옮기기"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
     }
   ],
   "titanium-alloy": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.6 데이터시트 숫자 옮기기"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
     }
   ],
   "cobalt-alloy": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.6 합금별 경로 ③ 니켈 · 코발트 합금"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.1 조성 — 무엇으로 되어 있나"
     }
   ],
   "magnesium-alloy": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     }
   ],
   "galling": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+    }
+  ],
+  "coherency": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
     }
   ],
   "cemented-carbide": [
     {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.4 밀도와 기공 — 재는 법과 읽는 법"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
     }
   ],
   "graphite": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
-    },
-    {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.1 도메인 → Family 빠른 매핑"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     }
   ],
   "hot-cracking": [
     {
-      "ch": "ch15",
-      "chapterN": 15,
+      "ch": "ch10",
+      "chapterN": 10,
       "chapterLabel": "재료 개발 계보"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
     }
   ],
   "phase-diagram": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.10 출처"
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.7 출처"
     }
   ],
   "hardenability": [
     {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
     }
   ],
   "polyamide": [
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
     }
   ],
@@ -5434,52 +6736,121 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택",
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.2 환경 조건별 적합·회피 합금"
+    }
+  ],
+  "ahss": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
     }
   ],
   "electrical-conductivity": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch15",
-      "chapterN": 15,
+      "ch": "ch10",
+      "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
-      "section": "15.6 계보로 대체 후보 찾기 — 예제 3개"
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.7 열전도와 전기전도"
     }
   ],
   "impact-strength": [
     {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    }
+  ],
+  "wrought": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.3 경도"
     }
   ],
   "glass-transition": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
+      "ch": "ch1",
+      "chapterN": 1,
       "chapterLabel": "물성 사전"
     }
   ],
   "hdt": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
+      "ch": "ch1",
+      "chapterN": 1,
       "chapterLabel": "물성 사전"
     }
   ],
@@ -5487,34 +6858,42 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
     },
     {
       "ch": "ch12",
       "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.7 열전도와 전기전도"
     }
   ],
   "crystallinity": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
+      "ch": "ch1",
+      "chapterN": 1,
       "chapterLabel": "물성 사전"
     }
   ],
@@ -5522,57 +6901,119 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+    },
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.9 따라 하기 ① 열처리 사양서 쓰기"
-    }
-  ],
-  "dendrite": [
-    {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
-    }
-  ],
-  "crystal-structure": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)",
-      "section": "14.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금"
+    }
+  ],
+  "dendrite": [
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    }
+  ],
+  "dislocation": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    }
+  ],
+  "crystal-structure": [
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "true-stress-strain": [
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.2 인장 시험"
     }
   ],
   "low-cycle-fatigue": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.5 피로 시험"
+    }
+  ],
+  "carbon-equivalent": [
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
     }
   ],
   "material-index": [
@@ -5583,322 +7024,756 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "성능지수(material index) — 왜 거듭제곱이 분수가 될까?"
     },
     {
-      "ch": "ch13",
-      "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-      "section": "참고문헌"
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.6 참고문헌"
     }
   ],
   "solidification-g-r": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.8 균열이 잘 나는 합금은 어떻게 하나"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.8 균열이 잘 나는 합금은 어떻게 하나"
     }
   ],
   "energy-density": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
-    }
-  ],
-  "lpbf": [
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.5 빌드 시간과 비용 어림"
+    },
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.1 빌드 방향 이방성 (XY vs Z)"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.7 분말 시험 — 로트 확인과 재사용 관리"
+    }
+  ],
+  "lpbf": [
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.2 노치와 표면 — 응력이 몰리는 자리"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.5 LPBF 가 계보에 낸 세 갈래"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.1 기존 부품을 LPBF 로 옮기는 세 관문"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "as-built-microstructure": [
     {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.1 기존 부품을 LPBF 로 옮기는 세 관문"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "surface-roughness": [
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-      "section": "5.5.2 조건·하중 종류별 SF 가산 (multiplicative)"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
     },
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항"
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.8 표면 거칠기와 치수"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "support-structure": [
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.2 후처리 표준 워크플로우"
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.5 빌드 시간과 비용 어림"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.8 표면 거칠기와 치수"
     }
   ],
   "metal-powder": [
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.4 분말 spec · 추적성"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.7 분말 시험 — 로트 확인과 재사용 관리"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
     }
   ],
   "gamma-prime": [
     {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "물성 사전",
-      "section": "열처리 · 후처리 글로서리"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     },
     {
       "ch": "ch15",
       "chapterN": 15,
-      "chapterLabel": "재료 개발 계보",
-      "section": "15.6 계보로 대체 후보 찾기 — 예제 3개"
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
     },
     {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.3 상과 결정 — XRD · EBSD · TEM"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "directional-solidification": [
     {
-      "ch": "ch15",
-      "chapterN": 15,
+      "ch": "ch10",
+      "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
-      "section": "15.1 합금은 앞 합금의 한계에서 태어난다"
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    }
+  ],
+  "weathering-steel": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
     }
   ],
   "heat-resistant-steel": [
     {
-      "ch": "ch15",
-      "chapterN": 15,
+      "ch": "ch10",
+      "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
-      "section": "15.1 합금은 앞 합금의 한계에서 태어난다"
+      "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
     }
   ],
   "high-temperature-oxidation": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+    }
+  ],
+  "remelting": [
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.12 규격과 출처"
     }
   ],
   "biocompatibility": [
     {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     }
   ],
   "weldability": [
     {
-      "ch": "ch9",
-      "chapterN": 9,
+      "ch": "ch8",
+      "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.8 균열이 잘 나는 합금은 어떻게 하나"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.8 균열이 잘 나는 합금은 어떻게 하나"
     }
   ],
   "wear": [
     {
       "ch": "ch1",
       "chapterN": 1,
-      "chapterLabel": "실전 사례 16선"
+      "chapterLabel": "물성 사전"
     },
     {
       "ch": "ch3",
       "chapterN": 3,
-      "chapterLabel": "합금 family 빠른 매핑 + 환경 조건별 선택"
+      "chapterLabel": "용도와 환경으로 후보 family 찾기"
     },
     {
       "ch": "ch4",
       "chapterN": 4,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "AM (적층제조) 특화 주의사항",
-      "section": "10.2 후처리 표준 워크플로우"
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch11",
       "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.2 가공·제조 가능성 (Manufacturability)"
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
     },
     {
-      "ch": "ch12",
-      "chapterN": 12,
-      "chapterLabel": "산업 case study 5선"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.6 고온 · 크리프 · 마모"
     }
   ],
   "relative-density": [
     {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.4 파라미터 사전 — 무엇을 돌리면 무슨 일이 벌어지나"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.5 밀도와 기공 — 재는 법과 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.2 따라 하기 — 시험 계획표, 점검표, 흔한 실수"
     }
   ],
   "build-orientation": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험"
     }
   ],
   "x-ray-ct": [
     {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.1 무엇을 어떤 방법으로 재나"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.4 밀도와 기공 — 재는 법과 읽는 법"
+      "chapterLabel": "재료 속 들여다보기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.8 표면 거칠기와 치수"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.7 출처"
     }
   ],
   "melt-pool": [
     {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.7 질문에서 도구로"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
       "ch": "ch16",
       "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "scan-strategy": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.2 원리 ① — 레이저가 분말을 녹이는 과정과 두 가지 용융 모드"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
     }
   ],
   "diffusion": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.3.1 왜 As-built 금속은 가공재·주조재와 다른가"
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
     }
   ],
   "witness-coupon": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.1 요구값으로 후보 좁히기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
     }
   ],
   "process-qualification": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.7 규격과 공급사 문서 — 어디까지 요구되나"
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "tolerance-bound": [
     {
-      "ch": "ch11",
-      "chapterN": 11,
-      "chapterLabel": "인증·가공·시제품 시험",
-      "section": "11.3 시제품 시험 → 결과 해석"
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
+      "section": "9.7 Pure metals physical table — ASM Desk Edition Appendix"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.2.6 따라 하기 — 파라미터 개발 12단계"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.8 출처"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.12 규격과 출처"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
     }
   ],
   "stress-ratio": [
     {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기 + 안전계수 사전",
-      "section": "5.6 반복하중 — Basquin 식 + Goodman diagram"
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.4 응력비가 다른 피로 값 맞추기"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.4 응력비가 다른 피로 값 맞추기"
+    },
+    {
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "gauge-length": [
     {
-      "ch": "ch13",
-      "chapterN": 13,
-      "chapterLabel": "데이터 해석·datasheet 읽기·출처·단위·FAQ",
-      "section": "SI ↔ Imperial 빠른 변환"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산"
     },
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.4.1 같은 합금인데 숫자가 달라지는 이유"
+      "ch": "ch15",
+      "chapterN": 15,
+      "chapterLabel": "측정의 기초",
+      "section": "15.2 같은 합금인데 숫자가 달라지는 이유"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "sqrt-area": [
     {
-      "ch": "ch16",
-      "chapterN": 16,
-      "chapterLabel": "LPBF 로 옮기기",
-      "section": "16.5.2 결함이 피로를 얼마나 깎나"
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.2 결함이 피로를 얼마나 깎나"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.5 피로 시험"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.5 보고서에 꼭 적을 것과 흔한 오해"
     }
   ]
 };

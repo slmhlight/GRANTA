@@ -3,7 +3,7 @@
  * 확대 폭은 원본 픽셀 폭(최대 ZOOM_MAX) — 가장 좁은 도표(약 900px)도 본문 폭(약 700px)보다 커지고,
  * 넓은 도표는 대화상자 폭에 맞춰 원본의 절반 이상으로 보인다. 화면보다 넓으면 가로 스크롤한다.
  */
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { ZoomIn } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
@@ -14,7 +14,7 @@ export function captionHead(caption: string): string {
   return (m ? m[1] : s).trim();
 }
 
-export function ZoomFigure({ src, alt, caption, zoomId }: { src: string; alt: string; caption?: string; zoomId: string }): ReactElement {
+export function ZoomFigure({ src, alt, caption, credit, zoomId }: { src: string; alt: string; caption?: string; credit?: ReactNode; zoomId: string }): ReactElement {
   const capId = caption ? `figcap-${zoomId}` : undefined;
   return (
     <figure className="my-4 rounded-lg border border-border bg-card/60 p-3">
@@ -31,6 +31,7 @@ export function ZoomFigure({ src, alt, caption, zoomId }: { src: string; alt: st
         <FigureZoom src={src} title={alt} caption={caption} />
       </Dialog>
       {caption && <figcaption id={capId} className="text-[11px] text-muted-foreground mt-1.5 leading-snug">{caption}</figcaption>}
+      {credit && <p className="text-[11px] text-muted-foreground mt-1 leading-snug">{credit}</p>}
     </figure>
   );
 }

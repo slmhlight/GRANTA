@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ch.16 16.5 판단과 환산 도표. 출력: client/src/assets/guide/dc-*.png
+Ch.12 판단과 환산 도표. 출력: client/src/assets/guide/dc-*.png
   dc-map           항복강도-연신율 지도: 기존 소재와 LPBF 상태 (client/public/materials/index.json)
   dc-murakami      결함 √area 와 피로한도 (Murakami 식)
   dc-crack         임계 균열·피로에 해로운 결함·CT 한계의 크기 비교

@@ -1,20 +1,12 @@
-/*
- * Guide ch6 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
-import { F, Note, ExtLink, Term, Chapter, ShapeCard } from '../components';
+/* Guide ch6 — 단면 · 보 · 비틀림 · 좌굴 · 복합 응력 · 압력 용기. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
+import { F, Note, Term, ShapeCard, H3 } from '../components';
 import { SvgRect, SvgSquare, SvgCircle, SvgBox, SvgTube, SvgIBeam, SvgBendingStress } from '../svgs';
+import beamsBody from './ch6-2-beams';
+import combinedBody from './ch6-3-combined';
 
 export default function ch6Body() {
   return (<>
+          <H3>6.1 단면의 성질 — A · I · Z · J</H3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <Term word="A">단면적 — 인장응력 <F>σ = F/A</F></Term>
             <Term word="I">단면 2차모멘트 — 굽힘 변형·응력의 단면 인자, 중립축 기준</Term>
@@ -109,7 +101,7 @@ export default function ch6Body() {
           </div>
 
           <Note tone="tip">
-            <b>설계 흐름.</b> ① 부품의 '<b>주된 하중</b>'(인장? 굽힘? 비틀림?)을 정한다 → ② 그에 맞는 <b>단면 모양</b>을 고른다 → ③ Chapter 7의 처짐 식으로 필요 E·I 산출 → ④ 단면이 정해지면 <F>I</F> 가 나오므로 <b>필요 E</b> 가 결정 → ⑤ 강도는 <F>σ_b = M / Z ≤ σy / SF</F> 로 점검.
+            <b>설계 흐름.</b> ① 부품의 '<b>주된 하중</b>'(인장? 굽힘? 비틀림?)을 정한다 → ② 그에 맞는 <b>단면 모양</b>을 고른다 → ③ 6.2의 처짐 식으로 필요 E·I 산출 → ④ 단면이 정해지면 <F>I</F> 가 나오므로 <b>필요 E</b> 가 결정 → ⑤ 강도는 <F>σ_b = M / Z ≤ σy / SF</F> 로 점검.
           </Note>
 
           {/* R66 B — 단면 모멘트 I 의 유도 + 외부 링크 */}
@@ -118,14 +110,8 @@ export default function ch6Body() {
             <p className="mt-1 text-[12px] leading-relaxed">중립축 (보통 도심) 에서 y 만큼 떨어진 미소 면적 dA 의 거리 제곱 곱셈 합. 거리 제곱 → <b>축에서 멀수록 휘는 데 저항 ↑</b>. 그래서 I-beam · 박스가 무게 대비 가장 효율적.</p>
             <p className="mt-1 text-[12px]">사각형 (b×h): I = b·h³/12 · 원: I = π·d⁴/64 · 박스 (B×H 외, b×h 내): I = (B·H³ − b·h³)/12.</p>
           </Note>
-          <Note tone="info" title="📚 더 학습 — 단면·굽힘">
-            <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Second_moment_of_area">Wikipedia: Second moment of area</ExtLink> — 모든 표준 단면의 I 공식</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Section_modulus">Wikipedia: Section modulus</ExtLink> — Z = I/c</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Bending">Wikipedia: Bending</ExtLink> — Euler-Bernoulli beam theory</li>
-              <li><ExtLink href="https://www.engineeringtoolbox.com/area-moment-inertia-d_1328.html">Engineering Toolbox: Area Moment of Inertia</ExtLink></li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Fatigue_(material)">Wikipedia: Fatigue (material)</ExtLink> — S-N curve · Goodman diagram · Miner's rule overview</li>
-            </ul>
-          </Note>
+
+          {beamsBody()}
+          {combinedBody()}
   </>);
 }

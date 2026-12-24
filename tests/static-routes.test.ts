@@ -18,7 +18,7 @@ describe('정적 라우트 (F28)', () => {
     for (const r of staticInApp) expect(routes.some((x) => x.route === r), `App.tsx 라우트 /${r} 가 정적 생성 목록에 없다`).toBe(true);
     expect(app).toContain('/guide/:section');
     expect(app).toContain('/guide/term/:slug');
-    expect(routes.filter((r) => /^guide\/ch/.test(r.route)).length).toBeGreaterThanOrEqual(14);   // toc.ts 챕터
+    expect(routes.filter((r) => /^guide\/ch/.test(r.route)).length).toBe(20);   // toc.ts 19장 + 용어 사전
     expect(routes.filter((r) => /^guide\/term\//.test(r.route)).length).toBeGreaterThanOrEqual(100);   // glossary.json 용어
   });
   it('용어 라우트는 glossary.json 의 모든 슬러그와 1:1', () => {
@@ -67,7 +67,7 @@ describe('정적 라우트 — 템플릿 토큰·sitemap·홈 canonical (N07 / R
       expect(r.desc, r.route).not.toMatch(/\$\{/);
     }
     const gloss = routes.find((r) => r.route === 'guide/chGloss')!;
-    expect(gloss.title).toContain(`글로서리 ${n}종`);
+    expect(gloss.title).toContain(`(${n}종)`);
   });
   it('sitemap.xml — 홈 + 모든 라우트를 canonical(슬래시) 형태로', () => {
     process.env.VITE_BASE = '/GRANTA/';

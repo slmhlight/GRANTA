@@ -1,5 +1,5 @@
 /*
- * 환산 도구 — 단위 · 연신율 게이지 길이 · 전기/열전도도. 수식은 lib/decision-calcs.ts, 원리는 가이드 16.5.6.
+ * 환산 도구 — 단위 · 연신율 게이지 길이 · 전기/열전도도. 수식은 lib/decision-calcs.ts, 원리는 가이드 12.6.
  */
 import { useState } from 'react';
 import {
@@ -22,7 +22,7 @@ export function UnitConvert() {
       title="재료 데이터 단위 환산"
       intro={<>미국 규격·데이터시트의 ksi, °F, ft·lbf 를 한 번에 옮깁니다. 넣은 값이 같은 종류의 모든 단위로 나옵니다.</>}
       note={<>온도 <b>차이</b>는 이 환산을 쓰지 마세요 — 25 °F 차이는 13.9 °C 차이입니다(5/9 만 곱함). 규격 최소값을 옮길 때는 반올림으로 요구값이 낮아지지 않게 하세요.</>}
-      guide="/guide/ch13" guideLabel="Guide Ch.13 데이터 해석 · 단위"
+      guideLabel="Guide Ch.19 데이터 해석 · 단위"
     >
       <div className="grid grid-cols-3 gap-2 mb-3">
         <Select id="uc-q" label="종류" value={qid} options={UNIT_QUANTITIES.map((q) => [q.id, q.label] as const)}
@@ -70,7 +70,7 @@ export function ElongationConvert() {
       title="연신율 게이지 길이 환산 (ISO 2566)"
       intro={<>같은 재료라도 짧은 게이지로 재면 연신율이 크게 나옵니다. ISO 2566 의 식 A₂ = A₁·(r₁/r₂)ⁿ 으로 옮깁니다. r = L₀/√S₀, n 은 탄소·저합금강 0.4, 오스테나이트강 0.127 입니다.</>}
       note={<><b>쓸 수 있는 강이 정해져 있습니다.</b> 탄소·저합금강은 열간압연·Normalizing·Annealing 상태의 300–700 MPa, 오스테나이트강은 Solution treatment 상태의 450–750 MPa 입니다. Quenching + Tempering 강, 냉간압연강, 알루미늄·티타늄·니켈 합금에는 쓰지 마세요. LPBF 재료도 이 범위에서 확인된 것이 아니므로 어림으로만 보고, 합격 판정은 같은 게이지의 시험으로 하세요.</>}
-      guideLabel="Guide 16.5.6 데이터시트 숫자 옮기기"
+      guideLabel="Guide 12.6 데이터시트 숫자 옮기기"
     >
       <div className="grid grid-cols-2 gap-2 mb-2">
         <NumField id="el-a" label="측정한 연신율 (%)" value={A} onChange={setA} issue={issueOf(issues, 'A')} />
@@ -96,7 +96,7 @@ export function ConductivityConvert() {
       title="전기전도도 환산과 열전도도 어림"
       intro={<>%IACS, MS/m, µΩ·cm 를 서로 옮기고, 전자가 나르는 열전도도 k = L·σ·T (L = 2.44×10⁻⁸ W·Ω/K², 20 °C)를 함께 보여 줍니다. 처음 값은 EOS AlSi10Mg T6 의 44 %IACS 입니다.</>}
       note={<><b>알루미늄·구리 합금에만 어림으로 쓰세요.</b> 스테인리스·티타늄·니켈·코발트 합금은 격자가 나르는 열이 커서 실제 열전도도가 대체로 이 값의 1.6~2.1배입니다. 전기전도도는 와전류로 몇 초면 재므로 열처리 확인에 특히 쓸모 있습니다.</>}
-      guideLabel="Guide 16.5.6 데이터시트 숫자 옮기기"
+      guideLabel="Guide 12.6 데이터시트 숫자 옮기기"
     >
       <div className="grid grid-cols-2 gap-2 mb-3">
         <NumField id="cd-v" label="값 (20 °C)" step="any" value={value} onChange={setValue} issue={issueOf(issues, 'value')} />

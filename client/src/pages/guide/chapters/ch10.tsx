@@ -1,168 +1,132 @@
-/*
- * Guide ch10 본문 — Guide.tsx 에서 분리 (F1).
- *
- * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
- *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
- *     그 챕터가 실제로 렌더될 때만 호출된다.
- *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
- *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
- *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
- * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
- */
+/* Guide ch10 — 재료 개발 계보. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { Link } from 'wouter';
-import { Note, ExtLink, H3 } from '../components';
-import { SvgAMAnisotropy, SvgHIPEffect } from '../svgs';
+import { Note, H3 } from '../components';
+import { LineageMap } from '../LineageMap';
+import { LINEAGE, ROUTE_LABEL, lineageLabel, lineageNode, lpbfGroup, membersByBase, explorerHref, familyHref, nodeHref, type LineageRoute } from '@/lib/alloy-lineage';
+
+const exampleHref = (id: string) => {
+  const node = lineageNode(id);
+  if (node) return nodeHref(node);
+  const lp = lpbfGroup(id);
+  return lp ? `${familyHref(lp.family.id)}#lp-${lp.group.story}` : '/guide/ch10';
+};
+
+const ROUTE_NOTE: Record<LineageRoute, string> = {
+  direct: '기존 단조·주조 조성을 그대로 분말로 만들어 인쇄한다 — 비교 기준이 되는 기존 재료가 분명하다.',
+  cast: '주조용으로 다듬어진 조성이 레이저 용융에도 잘 맞아 그대로 넘어왔다.',
+  am: '기존 조성이 응고 균열 등으로 인쇄되지 않아, 프린팅을 전제로 새로 설계된 합금이다.',
+};
 
 export default function ch10Body() {
+  const routes: LineageRoute[] = ['direct', 'cast', 'am'];
   return (<>
-          <p className="leading-relaxed">전통 단조·압연재는 microstructure 가 균질하고 데이터 신뢰도가 높지만, AM 합금은 <b>빌드 방향·분말·후처리</b> 3 변수로 인해 같은 alloy 라도 결과가 크게 다릅니다. 이 챕터는 AM 합금을 선택·검증할 때 반드시 체크할 사항을 정리합니다.</p>
-
-          <H3>10.1 빌드 방향 이방성 (XY vs Z)</H3>
-          <p className="text-sm leading-relaxed">LPBF·EBM 부품은 적층 방향 (보통 Z, "build direction") 과 적층면 (XY) 사이에 미세조직 차이가 큽니다. 일반적으로:</p>
-          {/* R68 — AM 빌드 방향 이방성 도식 */}
-          <div className="rounded-lg border border-border bg-card p-3 my-3">
-            <svg viewBox="0 0 480 220" className="w-full h-auto">
-              {/* Build plate */}
-              <rect x="20" y="170" width="200" height="10" fill="oklch(0.6 0.04 250)" />
-              <text className="svg-text-bg-sm" x="120" y="200" textAnchor="middle" fontSize="10" fill="oklch(0.4 0.04 250)">빌드 플레이트</text>
-              {/* Layers stacked */}
-              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                <rect key={i} x="80" y={150 - i * 16} width="80" height="14" fill={i % 2 === 0 ? 'oklch(0.85 0.05 90)' : 'oklch(0.82 0.05 90)'} stroke="oklch(0.5 0.05 90)" strokeWidth="0.5" />
-              ))}
-              {/* Z arrow */}
-              <line x1="170" y1="155" x2="170" y2="25" stroke="oklch(0.55 0.18 30)" strokeWidth="2" markerEnd="url(#amArrZ)" />
-              <text className="svg-text-bg-sm" x="178" y="100" fontSize="11" fill="oklch(0.4 0.18 30)" fontWeight="bold">Z (빌드 방향)</text>
-              <text className="svg-text-bg-sm" x="178" y="115" fontSize="9" fill="oklch(0.4 0.18 30)" fontStyle="italic">하중 ⟂ 층 경계 · 차이는 합금별</text>
-              {/* XY arrow */}
-              <line x1="60" y1="80" x2="80" y2="80" stroke="oklch(0.55 0.12 220)" strokeWidth="2" markerEnd="url(#amArrXY)" />
-              <text className="svg-text-bg-sm" x="30" y="78" fontSize="11" fill="oklch(0.4 0.12 220)" fontWeight="bold">XY</text>
-              <text className="svg-text-bg-sm" x="20" y="92" fontSize="9" fill="oklch(0.4 0.12 220)">(적층면, 우수)</text>
-              {/* Microstructure: column grains right side */}
-              <g stroke="oklch(0.3 0.04 250)" strokeWidth="0.7" fill="none">
-                <rect x="280" y="40" width="160" height="140" fill="oklch(0.95 0.005 250)" stroke="oklch(0.5 0.04 250)" />
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <line key={i} x1={290 + i * 30} y1="45" x2={290 + i * 30} y2="175" />
-                ))}
-                {/* Horizontal layer interfaces */}
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <line key={i} x1="285" y1={60 + i * 25} x2="435" y2={60 + i * 25} strokeDasharray="2 2" opacity="0.5" />
-                ))}
-              </g>
-              <text className="svg-text-bg-sm" x="360" y="32" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">미세조직 (단면)</text>
-              <text className="svg-text-bg-sm" x="360" y="200" textAnchor="middle" fontSize="9" fill="oklch(0.5 0.04 250)">column grain ⇂ + 층 경계 ━</text>
-              <defs>
-                <marker id="amArrZ" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="oklch(0.55 0.18 30)" /></marker>
-                <marker id="amArrXY" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="oklch(0.55 0.12 220)" /></marker>
-              </defs>
-              <text className="svg-text-bg-sm" x="240" y="15" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">AM 빌드 방향 이방성</text>
-            </svg>
-          </div>
-          <ul className="list-disc pl-6 mt-1 text-sm leading-relaxed">
-            <li><b>강도 (σy·UTS)</b>: 방향 차이의 크기와 부호가 합금·열처리 상태에 따라 다르다. 하나의 비율로 일반화하지 않는다.</li>
-            <li><b>연신율 El.</b>: 층 경계의 융합 불량이 하중과 수직이면 세로(Z) 시편이 먼저 끊어진다. 반대로 316L · CoCrMo · Inconel 718 의 As-built 데이터시트는 세로 시편의 연신이 가로보다 높다(<Link href="/guide/ch16#16.3" className="text-accent hover:underline">16.3</Link>의 합금별 값). 어느 방향이 약한지는 합금별 데이터로 확인한다.</li>
-            <li><b>피로 강도 σf</b>: 표면 거칠기와 층 경계 결함에 민감하다. 같은 결함이라도 하중과 수직일 때 더 불리하다. 가공·HIP 후에는 방향 차이가 줄어든다.</li>
-            <li><b>탄성계수 E</b>: 거의 등방 (1~3% 차이)</li>
-          </ul>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[280px]"><SvgAMAnisotropy /></div>
-          <Note tone="tip">
-            <b>실무 팁.</b> 응력이 한 방향이면 XY 평면을 그 방향으로 배치하도록 빌드 방향 설계. 회전 부품·복잡 형상은 <b>HIP 처리로 이방성·기공 동시 감소</b>가 표준.
+          <H3>10.1 합금은 앞 합금의 한계에서 태어난다</H3>
+          <p className="text-sm leading-relaxed">기존 금속 부품을 LPBF 로 바꿀 때 첫 질문은 "이 재료의 어느 친척이 LPBF 로 만들어지는가" 다. 합금 대부분은 앞 합금이 부딪힌 한계 — 녹, 염화물 공식, 용접부 Sensitization, 고온 크리프 — 를 풀려고 태어났다. 그래서 기존 소재가 계보의 어디에 있는지 알면, 같은 문제를 이미 푼 형제·후손 가운데 LPBF 재료로 들어와 있는 것을 곧바로 찾을 수 있다.</p>
+          <p className="text-sm leading-relaxed">계보는 LPBF 에서 끝나지 않는다. 내진 H형강, 초초임계 발전 배관, Al-Li 날개 외피, 단결정 터빈 블레이드처럼 오늘도 단조·압연·주조로 만드는 현역 합금까지 이어 그렸다. 기존 부품의 재료가 그런 노드라면, 그 노드가 왜 나왔는지(풀려던 문제)를 읽고 같은 갈래에서 LPBF 재료가 있는 가장 가까운 노드와 요구 물성을 비교한다.</p>
+          <Note tone="tip" title="지도 읽는 법">
+            <p>상자는 합금(실선)이나 공정·사건(점선), 선은 "왜 갈라졌나", 상자 귀퉁이의 LPBF 표시는 같은 합금의 LPBF 재료가 DB 에 있다는 뜻이고, 맨 아래 띠의 칩은 LPBF 재료 묶음이다. 처음에는 핵심 갈래만 보이고 "전체"를 누르면 모든 노드가 펼쳐진다. 상자를 누르면 개발 사유, 스토리 본문 인용 근거, DB 의 같은 합금 재료(단조·주조·LPBF)가 열린다. 열 제목을 누르면 그 family 의 갈래별 계보 페이지로 간다.</p>
           </Note>
 
-          <H3>10.2 후처리 표준 워크플로우</H3>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[260px]"><SvgHIPEffect /></div>
-          {/* R68 — 후처리 7단계 flow 도식 */}
-          <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto">
-            <svg viewBox="0 0 980 180" className="min-w-[900px] h-auto">
-              {[
-                { label: 'AM 빌드', sub: 'as-built', color: 'oklch(0.88 0.06 90)' },
-                { label: '응력 완화', sub: 'Stress relief', color: 'oklch(0.88 0.08 30)' },
-                { label: '분리·서포트 제거', sub: 'wire cut', color: 'oklch(0.88 0.05 250)' },
-                { label: 'HIP', sub: '기공 제거', color: 'oklch(0.88 0.10 220)' },
-                { label: '시효·SA', sub: 'Solution+Aging', color: 'oklch(0.88 0.08 110)' },
-                { label: '기계가공', sub: 'finishing', color: 'oklch(0.88 0.05 250)' },
-                { label: 'CT·NDT', sub: '검사', color: 'oklch(0.88 0.14 145)' },
-              ].map((s, i) => (
-                <g key={i}>
-                  <rect x={10 + i * 138} y="48" width="124" height="84" rx="8" fill={s.color} stroke="oklch(0.35 0.06 250)" strokeWidth="1.5" />
-                  <text x={72 + i * 138} y="76" textAnchor="middle" fontSize="14" fontWeight="800" fill="oklch(0.20 0.04 250)">{i + 1}. {s.label}</text>
-                  <text x={72 + i * 138} y="95" textAnchor="middle" fontSize="11" fontWeight="600" fill="oklch(0.30 0.04 250)">{s.sub}</text>
-                  <text x={72 + i * 138} y="118" textAnchor="middle" fontSize="10" fill="oklch(0.40 0.04 250)" fontStyle="italic" fontFamily="monospace">
-                    {['as-built', '합금별 온도', '와이어컷', '합금별 · ≥100 MPa', 'alloy 별', 'Ra 0.5-3μm', 'porosity 0.5%'][i]}
-                  </text>
-                  {i < 6 && <line x1={134 + i * 138} y1="88" x2={148 + i * 138} y2="88" stroke="oklch(0.55 0.14 220)" strokeWidth="2.5" markerEnd="url(#wfArr)" />}
-                </g>
-              ))}
-              <defs><marker id="wfArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="oklch(0.55 0.14 220)" /></marker></defs>
-              <text x="490" y="26" textAnchor="middle" fontSize="15" fill="oklch(0.20 0.04 250)" fontWeight="800">AM 부품 후처리 워크플로우 (7단계)</text>
-              <text x="490" y="158" textAnchor="middle" fontSize="12" fill="oklch(0.40 0.04 250)" fontStyle="italic">vendor·alloy·용도에 따라 일부 단계 생략 가능 — 항공·의료는 모든 단계 표준</text>
-            </svg>
-          </div>
-          <div className="overflow-x-auto mt-2">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">단계</th><th className="p-2 font-semibold">처리</th><th className="p-2 font-semibold">목적</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2">①</td><td className="p-2 font-medium">Stress relief (온도는 합금별 — 예: AlSi10Mg 270–300 °C, Ti-6Al-4V 480–650 °C)</td><td className="p-2">빌드 잔류응력 완화. 대부분 빌드플레이트 분리 전에 한다. 제조사가 생략을 허용하는 합금만 예외.</td></tr>
-                <tr><td className="p-2">②</td><td className="p-2 font-medium">서포트 제거 · 빌드플레이트 와이어컷</td><td className="p-2">기계적 분리. 표면 거칠기 ~30 µm Ra 잔류.</td></tr>
-                <tr><td className="p-2">③</td><td className="p-2 font-medium">HIP (Hot Isostatic Press, ≥100 MPa · 온도는 합금별 — 예: AlSi10Mg 510–520 °C, Ti-6Al-4V 약 920 °C, Inconel 718 1120–1185 °C)</td><td className="p-2">내부의 닫힌 기공을 압착 → 피로 ↑ · 연신 ↑ · 강도는 대개 약간 ↓. 표면과 이어진 기공은 닫지 못한다. 항공·의료 표준.</td></tr>
-                <tr><td className="p-2">④</td><td className="p-2 font-medium">Solution + Aging (alloy-specific)</td><td className="p-2">Ti-6Al-4V STA · Inconel 718 STA·DSA · 17-4 PH H900/H1025 · AlSi10Mg T6</td></tr>
-                <tr><td className="p-2">⑤</td><td className="p-2 font-medium">기계가공 · 연마 (Ra 0.5–3 µm)</td><td className="p-2">치수 정밀 · 피로 강도 ↑ (표면 노치 효과 ↓)</td></tr>
-                <tr><td className="p-2">⑥</td><td className="p-2 font-medium">표면 처리 (PVD·CVD·micro arc oxidation·anodize)</td><td className="p-2">내마모·내식·외관. 의료·항공 표준.</td></tr>
-                <tr><td className="p-2">⑦</td><td className="p-2 font-medium">검사 (CT 스캔 · 침투탐상 PT · 형광탐상 FPI)</td><td className="p-2">내부 기공·균열 · 표면 결함. 항공·우주 표준.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm leading-relaxed mt-2">온도·시간은 합금과 규격마다 다르다. 합금별 경로와 근거는 <Link href="/guide/ch16#16.3" className="text-accent hover:underline">16.3 LPBF 부품 열처리</Link>에 있다.</p>
+          <H3>10.2 계보 지도 — {LINEAGE.families.length}개 family, 1868년부터 오늘까지</H3>
+          <LineageMap />
 
-          <H3>10.3 AM 공정별 비교</H3>
-          <div className="overflow-x-auto mt-2">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">공정</th><th className="p-2 font-semibold">에너지 / 빌드 방식</th><th className="p-2 font-semibold">표준 합금</th><th className="p-2 font-semibold">강점</th><th className="p-2 font-semibold">한계</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12px]">
-                <tr><td className="p-2 font-medium">LPBF (SLM, DMLS)</td><td className="p-2">고출력 레이저 · 분말 베드</td><td className="p-2">Ti-6Al-4V · Inconel 718/625 · AlSi10Mg · AISI 316L · 17-4 PH · CoCrMo</td><td className="p-2">정밀도 ±50 µm · 미세조직 미세 · 내부 채널 가능</td><td className="p-2">잔류응력 高 · Z 이방성 · 표면 거칠기 高 · 분말 회수 까다로움</td></tr>
-                <tr><td className="p-2 font-medium">EBM (Electron Beam Melting)</td><td className="p-2">전자빔 · 진공 분말 베드</td><td className="p-2">Ti-6Al-4V · CoCr · 일부 Ni 초합금</td><td className="p-2">잔류응력 低 (700 °C 고온 빌드) · 내부 응력 없음</td><td className="p-2">정밀도 ±200 µm · 진공 환경 必 · 분말 입도 大 (45–100 µm)</td></tr>
-                <tr><td className="p-2 font-medium">DED (LMD · DMD)</td><td className="p-2">레이저·분말 노즐 동시 · 자유 빌드</td><td className="p-2">대부분 금속</td><td className="p-2">대형 부품 · 다재료 · 수리·복원 가능</td><td className="p-2">정밀도 ±500 µm · 후가공 필수 · 표면 매우 거침</td></tr>
-                <tr><td className="p-2 font-medium">Binder Jetting</td><td className="p-2">바인더 분사 + 후소결</td><td className="p-2">AISI 316L · AISI 304L · Bronze · Inconel 625</td><td className="p-2">생산성 高 · 잔류응력 0 · 형상 자유도 高</td><td className="p-2">소결 수축 ~3% · 밀도 95–98% (HIP 필수) · 합금 제한적</td></tr>
+          <H3>10.3 갈래를 만든 문제들</H3>
+          <p className="text-sm leading-relaxed">지도의 갈래마다 붙은 라벨을 문제별로 모으면, 합금 설계가 되풀이해 온 답이 보인다. 맨 아래 줄이 LPBF 가 새로 만든 문제다.</p>
+          <div className="overflow-x-auto my-3">
+            <table className="w-full text-[12.5px] border border-border rounded">
+              <thead>
+                <tr className="bg-muted/60">
+                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">문제</th>
+                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">해법</th>
+                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border">계보의 예</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LINEAGE.problems.map((p, i) => (
+                  <tr key={p.problem} className={i % 2 ? 'bg-muted/20' : ''}>
+                    <td className="px-2 py-1.5 border-b border-border/50 font-semibold whitespace-nowrap align-top">{p.problem}</td>
+                    <td className="px-2 py-1.5 border-b border-border/50 align-top">{p.answer}</td>
+                    <td className="px-2 py-1.5 border-b border-border/50 align-top">
+                      <span className="flex flex-wrap gap-1">
+                        {p.examples.map((x) => (
+                          <Link key={x} href={exampleHref(x)} className="text-[11.5px] px-1.5 py-0.5 rounded border border-accent/30 bg-accent/5 text-accent hover:bg-accent/10">
+                            {lineageNode(x) ? `${lineageNode(x)!.year_label ?? lineageNode(x)!.year} ${lineageLabel(x)}` : `LPBF ${lineageLabel(x)}`}
+                          </Link>
+                        ))}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
 
-          <H3>10.4 분말 spec · 추적성</H3>
-          <ul className="list-disc pl-6 mt-1 text-sm leading-relaxed">
-            <li><b>입도 (PSD)</b>: LPBF 15–45 µm · EBM 45–100 µm · Binder Jet 5–25 µm. 입도 변동 → 적층 밀도·표면 거칠기 차이.</li>
-            <li><b>산소 함량 (O)</b>: Ti 합금 &lt;0.13 wt% (Grade 23 ELI), Inconel 718 &lt;0.005 wt%. 산소 ↑ → 취성 ↑.</li>
-            <li><b>유동성·구형도</b>: 분말 재사용 시 위성 입자·oxidation 증가 → 빌드 결함 ↑. <b>vendor lot · re-use cycle 추적</b> 필수.</li>
-            <li><b>표준</b>: 분말 특성 평가는 ASTM F3049 (가이드). PBF 부품 규격은 F2924 (Ti-6Al-4V) · F3001 (Ti-6Al-4V ELI) · F3055 (Inconel 718) · F3056 (Inconel 625) · F3184 (316L) · F3213 (Co-28Cr-6Mo) — 데이터시트와 함께 lot certificate 확보. 측정 방법은 Ch.16 16.4 참고.</li>
+          <H3>10.4 family 별 계보</H3>
+          <p className="text-sm leading-relaxed">family 페이지는 모두 같은 틀이다 — 갈래별로 나눈 지도, 해설(뿌리와 갈래 → 갈래를 만든 문제 → 오늘의 도착점 → 대체할 때 볼 것), 갈래별 합금 카드(개발 사유·근거·어디서 왔나·DB 재료 링크), 그리고 LPBF 재료 전부의 상태별 링크.</p>
+          <div className="grid sm:grid-cols-2 gap-2 my-3">
+            {LINEAGE.families.map((f) => {
+              const nMat = f.lpbf_groups.reduce((s, g) => s + g.members.length, 0);
+              const nodes = LINEAGE.nodes.filter((n) => n.family === f.id).sort((a, b) => a.year - b.year);
+              return (
+                <Link key={f.id} href={familyHref(f.id)} className="group rounded-lg border border-border bg-card p-3 hover:border-accent/60 hover:bg-accent/5 transition-colors">
+                  <p className="text-[14px] font-bold text-foreground group-hover:underline">{f.display}</p>
+                  <p className="text-[12px] text-foreground/75 mt-0.5">{f.hook}</p>
+                  <p className="text-[11px] text-muted-foreground mt-1.5 font-mono">
+                    {nodes[0]?.year_label ?? nodes[0]?.year}–{nodes[nodes.length - 1]?.year} · 계보 {nodes.length} · LPBF {nMat}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+
+          <H3>10.5 LPBF 가 계보에 낸 세 갈래</H3>
+          <p className="text-sm leading-relaxed">LPBF 재료는 계보에 세 가지 방식으로 들어왔다. 어느 갈래인지에 따라 "기존 재료와 무엇을 비교할지" 가 달라진다. 반대로 구조강·내열강·Al-Li·단결정 주조처럼 LPBF 재료가 없는 갈래는 계보의 끝이 단조·주조에 머물러 있다 — 그런 부품은 같은 family 의 LPBF 재료 가운데 풀려던 문제가 같은 것을 고른다.</p>
+          <div className="space-y-3 my-3">
+            {routes.map((r) => (
+              <div key={r} className="rounded-lg border border-border p-3">
+                <p className="text-[13px] font-bold">{ROUTE_LABEL[r]}</p>
+                <p className="text-[12px] text-muted-foreground mb-2">{ROUTE_NOTE[r]}</p>
+                <span className="flex flex-wrap gap-1.5">
+                  {LINEAGE.families.flatMap((f) => f.lpbf_groups.filter((g) => g.route === r).map((g) => (
+                    <Link key={g.story} href={`${familyHref(f.id)}#lp-${g.story}`} className="text-[12px] px-2 py-1 rounded-full border border-accent/40 bg-accent/5 hover:bg-accent/10" title={f.display}>
+                      {g.label}
+                    </Link>
+                  )))}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <H3>10.6 계보로 대체 후보 찾기 — 예제 3개</H3>
+          <div className="space-y-3 my-3 text-sm leading-relaxed">
+            <div className="rounded-lg border border-border p-3">
+              <p className="font-bold">① 단조 AA 7075 브래킷</p>
+              <p>AA 7075 는 1943년 Alcoa 의 X-7075 로 이어진 알루미늄 최고 강도 계열이지만, LPBF 로 같은 조성을 찍으면 응고 균열이 생겨 그대로 쓰기 어렵다. 그래서 후보는 같은 문제를 Sc·Zr 결정핵 등으로 푼 AM 전용 합금(Scalmalloy·A205·Aheadd CP1·Al5x1)이다. 요구 강도가 AA 6061-T6 급이면 as-built 항복강도가 그 90% 급인 AlSi10Mg 도 후보에 든다.</p>
+              <Link href={familyHref('aluminum')} className="text-accent hover:underline text-[13px] inline-block py-1">알루미늄 계보 보기</Link>
+            </div>
+            <div className="rounded-lg border border-border p-3">
+              <p className="font-bold">② 단조 Inconel 718 · Waspaloy 부품</p>
+              <p>Inconel 718 은 Waspaloy 의 용접 균열을 γ″ 석출로 넘은 합금이다. LPBF 718 은 STA 표준 cycle 후 σy 1180 MPa·UTS 1310 MPa 로 단조재급 강도를 회복할 수 있어 AM 분말의 첫 선택이 됐으므로, 단조 718 부품은 STA 상태의 LPBF 718 과 비교한다. Waspaloy 급 크리프 강도가 필요하면 Waspaloy 급 강도에 용접·성형성을 개선한 Haynes 282 가 같은 니켈 계보의 LPBF 재료로 들어와 있다.</p>
+              <Link href={familyHref('nickel')} className="text-accent hover:underline text-[13px] inline-block py-1">니켈 계보 보기</Link>
+            </div>
+            <div className="rounded-lg border border-border p-3">
+              <p className="font-bold">③ CuCrZr 냉각·전극 부품</p>
+              <p>CuCr1Zr 는 순동의 무름·연화를 크롬 석출로 고친 계보이고, LPBF CuCr1Zr 가 직계 후보다. 같은 묶음의 CuCr2.4 는 열처리 온도로 갈린다 — 전도도가 우선이면 700°C 상태(약 93 %IACS), 강도가 우선이면 500°C 상태(항복 725 MPa)를 본다. 로켓 연소실처럼 고온 강도가 걸리면 GRCop-42 가 같은 구리 계보의 AM 용 후속이다.</p>
+              <Link href={familyHref('copper')} className="text-accent hover:underline text-[13px] inline-block py-1">구리 계보 보기</Link>
+            </div>
+          </div>
+
+          <H3>10.7 계보 지도 밖의 LPBF 재료</H3>
+          <p className="text-sm leading-relaxed">아래 LPBF 재료는 위 {LINEAGE.families.length}개 family 계보에 넣지 않았다. 기존 부품이 이 계열이면 탐색기에서 직접 비교한다.</p>
+          <ul className="list-disc pl-6 space-y-1 text-sm my-2">
+            {LINEAGE.others.map((o) => (
+              <li key={o.story}>
+                <b>{o.label}</b> <span className="text-muted-foreground">— {o.story_display}</span>{' '}
+                {membersByBase(o.members).map(({ base, items }) => (
+                  <Link key={base} href={explorerHref(items[0].id)} className="text-accent hover:underline mr-2">{base}</Link>
+                ))}
+              </li>
+            ))}
           </ul>
-
-          <Note tone="warn" title="AM 데이터 한계">
-            <p>이 앱의 AM 합금 데이터는 vendor datasheet (EOS · Renishaw · Sandvik · SLM Solutions · GE Additive 등) 기반이며, <b>특정 build orientation · 후처리 condition</b> 의 측정값입니다. 다른 vendor·다른 machine 으로 같은 합금을 빌드하면 결과가 ±20% 변동 가능합니다.</p>
-            <p className="mt-2"><b>실무</b>: 항공·의료·압력용기 등 인증 부품은 자체 시편으로 σy·UTS·El·피로·CT scan 검증 후 사용. 이 앱은 후보 좁히기 도구입니다.</p>
-          </Note>
-
-          {/* R66 B — Larson-Miller (creep) + Arrhenius (oxidation) + 외부 링크 */}
-          <H3>10.5 고온 부품 수명 예측 — Larson-Miller parameter</H3>
-          <Note tone="why" title="Larson-Miller parameter (LMP) — creep rupture 예측">
-            <p className="leading-relaxed">고온 부품 (Inconel 718 750°C, P91 600°C 보일러) 의 수명은 응력·온도·시간 3 변수. Larson-Miller 가 이를 하나의 parameter 로 통합.</p>
-            <p className="mt-1 font-mono text-[13px]">LMP = T · (C + log₁₀(t_r))</p>
-            <p className="mt-1 text-[12px]">T = 절대온도 (K) · t_r = rupture 시간 (h) · C = 상수 (강 보통 20, Ni 합금 25). 같은 응력의 LMP 가 일정 = master curve. 새 조건 (T', t') 에서 σ 예측 가능.</p>
-            <p className="mt-2 text-[12px] text-muted-foreground">예: P91 의 σ=100 MPa creep rupture 데이터 from ECCC datasheet — LMP ≈ 22,500 (with C=20). 600°C(873K) → t_r = 10^(22500/873 − 20) ≈ 6×10⁵ h. 650°C(923K) → 10^(22500/923 − 20) ≈ 2.4×10⁴ h. 50°C 증가 = 약 20~25배 단축 (지수적 — 일정 배수 아님).</p>
-          </Note>
-          <Note tone="why" title="Arrhenius equation — 산화·확산 속도">
-            <p className="font-mono text-[13px]">k(T) = A · exp(−Q/RT)</p>
-            <p className="mt-1 text-[12px]">활성화 에너지 Q (oxidation, diffusion, creep). 온도 ↑ → exponential 가속. 100°C 증가 = 보통 2–10 배 속도.</p>
-          </Note>
-          <Note tone="info" title="📚 더 학습 — AM·고온·creep">
-            <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/3D_printing">Wikipedia: 3D printing</ExtLink> — AM 공정 광범위</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Larson%E2%80%93Miller_relation">Wikipedia: Larson-Miller relation</ExtLink></li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Creep_(deformation)">Wikipedia: Creep (deformation)</ExtLink></li>
-              <li><ExtLink href="https://www.eccc-creep.com/">ECCC (European Creep Collaborative Committee)</ExtLink> — creep datasheet 무료 다운로드</li>
-              {/* AUD-3 F11 (2026-09-22) — American Elements 의 3d-printing-materials 페이지는 삭제됐다(반복 404). 분말 spec 은 AM 장비사 자료로. */}
-              <li><ExtLink href="https://www.eos.info/metal-solutions/metal-materials">EOS: Metal Materials (분말 spec·MDS)</ExtLink> · <ExtLink href="https://nikon-slm-solutions.com/materials/">Nikon SLM Solutions: Materials</ExtLink> — 입도·조성·빌드 파라미터</li>
-              <li><ExtLink href="https://www.astm.org/COMMITTEE/F42.htm">ASTM F42 Additive Manufacturing Technologies</ExtLink> — AM 표준 위원회</li>
-              <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals Tech Bulletins</ExtLink> — Inconel · Incoloy datasheet</li>
-            </ul>
-          </Note>
   </>);
 }

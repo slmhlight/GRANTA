@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ch.16.3 LPBF 부품 열처리 도표 — client/src/assets/guide/ht-*.png
+Ch.14 LPBF 부품 열처리 도표 — client/src/assets/guide/ht-*.png
 수치 출처: ASTM F3318-18(SR1·T6·HIP+T6 조건), ASTM F2924(HIP ≈920 °C·100 MPa·2 h), ASTM F3055(SR 1065 °C·1.5 h, HIP 1120–1185 °C·≥100 MPa),
 EOS 재료 데이터시트(AlSi10Mg · Ti64 · 316L · 17-4PH · MS1 · IN718 · IN625 · CoCr MP1), AMS 5643(17-4PH H900/H1025),
 ht-guidance.json(Ti64 범위). 조직 도식은 개략이다(축척·실제 조직 아님).
@@ -311,7 +311,7 @@ def fig_sequence():
     ax.plot([2.28, 2.28, 9.45, 9.45], [4.25, 4.45, 4.45, 4.25], color=C_OK, lw=1.6)
     ax.text(5.85, 4.55, "증인 시편(witness coupon)이 부품과 같은 노·같은 배치로 열처리를 함께 받는다", ha="center", fontsize=8.8, color=C_OK, fontweight="bold")
     # 검증
-    box(ax, 6.9, 0.2, 5.0, 0.8, "⑥ 검증 — 경도 · 조직 · 인장(시험법은 16.4) · 치수 · 노 기록(AMS 2750)", "#f5f0fa", fs=8.4)
+    box(ax, 6.9, 0.2, 5.0, 0.8, "⑥ 검증 — 경도 · 조직 · 인장(시험법은 17장) · 치수 · 노 기록(AMS 2750)", "#f5f0fa", fs=8.4)
     arrow(ax, 11.4, 1.5, 11.4, 1.02, color=C_MUTE)
     ax.text(0.15, 1.0, "순서를 바꾸면 안 되는 이유", fontsize=9, color=C_AX, fontweight="bold")
     ax.text(0.15, 0.78, "· ① 이 ② 보다 먼저 — 잔류응력은 분리 순간 방출된다", fontsize=8, color=C_AX)
@@ -380,7 +380,7 @@ def fig_flow():
     box(ax, 3.1, 2.75, 1.3, 1.2, "Quenching +\nTempering\n(H13 등\n마르텐사이트\n강)", A, fs=7.0)
     ax.text(2.3, 2.55, "아니오 → 합금 계열에 따라 택일 (강도↓ 연성·등방성↑)", ha="center", fontsize=7.4, color=C_AX)
 
-    box(ax, 0.2, 0.3, 11.7, 0.8, "마지막은 모두 검증 — 경도 · 조직 · 인장(시험법은 16.4) · 치수 · 노 기록, 증인 시편 동행", "#f5f0fa", fs=8.4)
+    box(ax, 0.2, 0.3, 11.7, 0.8, "마지막은 모두 검증 — 경도 · 조직 · 인장(시험법은 17장) · 치수 · 노 기록, 증인 시편 동행", "#f5f0fa", fs=8.4)
     fig.suptitle("이 부품에는 어떤 열처리가 필요한가 — 결정 흐름 (대략적 안내이며 합금별 표가 우선)", fontsize=11, color=C_AX, y=0.985)
     save(fig, "ht-flow")
 
