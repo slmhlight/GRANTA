@@ -543,7 +543,7 @@
   "MET-0017": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "aged",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -554,7 +554,7 @@
   "MET-0018": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "aged",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -565,7 +565,7 @@
   "MET-0019": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "aged",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -837,7 +837,7 @@
   "MET-0056": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "soft",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -848,7 +848,7 @@
   "MET-0057": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -859,7 +859,7 @@
   "MET-0058": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "htg": "h20-uhs-secondary",
    "wg": "w03-aisi",
@@ -4491,7 +4491,7 @@
   "MET-0462": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "ht": "ASTM A553 9% Ni cryogenic steel",
    "wg": "w82-cryo9ni",
@@ -4502,7 +4502,7 @@
   "MET-0463": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "ht": "ASTM A553 9% Ni cryogenic steel",
    "wg": "w82-cryo9ni",
@@ -4513,7 +4513,7 @@
   "MET-0464": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "ht": "ASTM A553 9% Ni cryogenic steel",
    "wg": "w82-cryo9ni",
@@ -4524,7 +4524,7 @@
   "MET-0465": {
    "colorf": "Steel",
    "mach": "nicrmo",
-   "weld": "ce",
+   "weld": "none",
    "htc": "qt",
    "ht": "ASTM A553 9% Ni cryogenic steel",
    "wg": "w82-cryo9ni",
@@ -8427,7 +8427,7 @@
   "MET-0952": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htc": "aged",
    "ht": "Maraging 300 / VascoMax C-300 (18Ni-9Co-5Mo)",
    "htg": "h06-maraging",
@@ -8439,7 +8439,7 @@
   "MET-0953": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htc": "as-built",
    "ht": "Maraging 300 / VascoMax C-300 (18Ni-9Co-5Mo)",
    "htg": "h06-maraging",
@@ -8451,7 +8451,7 @@
   "MET-0954": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "ht": "Maraging 300 / VascoMax C-300 (18Ni-9Co-5Mo)",
    "htg": "h06-maraging",
    "wg": "w68-maraging",
@@ -8462,7 +8462,7 @@
   "MET-0955": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htc": "soft",
    "ht": "Maraging 300 / VascoMax C-300 (18Ni-9Co-5Mo)",
    "htg": "h06-maraging",
@@ -9288,7 +9288,7 @@
   },
   "MET-1032": {
    "colorf": "Steel",
-   "weld": "ce",
+   "weld": "none",
    "htc": "aged",
    "htg": "h20-uhs-secondary",
    "insight": "carbon-alloy-steel",
@@ -9833,7 +9833,7 @@
   "MET-1087": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htc": "as-built",
    "htg": "h06-maraging",
    "insight": "tool-steel",
@@ -9843,7 +9843,7 @@
   "MET-1088": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htg": "h06-maraging",
    "insight": "tool-steel",
    "cg": "maraging",
@@ -9852,7 +9852,7 @@
   "MET-1089": {
    "colorf": "Steel",
    "mach": "maraging",
-   "weld": "ce",
+   "weld": "none",
    "htc": "soft",
    "htg": "h06-maraging",
    "insight": "tool-steel",

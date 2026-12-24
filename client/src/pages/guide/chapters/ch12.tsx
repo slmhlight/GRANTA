@@ -115,7 +115,7 @@ export default function ch12Body() {
           </Note>
           <p className={P}><b>시간에서 비용으로.</b> 부품 하나의 비용은 네 덩어리다.</p>
           {eq('부품당 비용 = ( 분말 kg × 분말 단가 + 시간 × 장비 시간 단가 + 판마다 드는 비용 ) / 한 판의 부품 수 + 부품마다 드는 비용')}
-          <Step n={4} title="316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)" formula="분말 0.88 kg × 7만 원 + 10.8 h × 10만 원/h + 판 30만 원 + 후처리 20만 원" result="약 164만 원. 장비 시간이 66 %, 분말은 4 % 다" note="분말 값을 깎는 것보다 시간을 줄이는 편이 듣는다. 한 판에 여러 개를 채우면 판 비용과 도포 시간이 나뉜다." />
+          <Step n={4} title="같은 IN718 부품 하나, 10.8 h (단가는 모두 연습용 가정)" formula="분말 0.90 kg × 13만 원 + 10.8 h × 10만 원/h + 판 30만 원 + 후처리 20만 원" result="약 170만 원. 장비 시간이 64 %, 분말은 7 % 다" note="분말 값을 깎는 것보다 시간을 줄이는 편이 듣는다. 한 판에 여러 개를 채우면 판 비용과 도포 시간이 나뉜다." />
           <p className={P}>재료 상세의 단가는 봉·판 시세라 분말 값으로 쓰면 안 된다. 316L 봉은 kg 당 몇 달러지만 LPBF 분말은 10 kg 소량으로 $35~68 이다(2026-12 공개 가격). 견적을 받을 때는 총액만 묻지 말고 이 네 덩어리로 나눠 달라고 한다. 계산: {tool('/tools?calc=partcost', 'LPBF 부품 비용 어림')}</p>
           <p className={P}>계산: {tool('/tools?calc=buildtime', '빌드 시간 어림')} · 빌드레이트와 에너지 밀도는 {tool('/tools?calc=window', 'LPBF 공정 지표')}</p>
 
@@ -183,11 +183,63 @@ export default function ch12Body() {
             ['두 데이터시트의 숫자가 다르다', <>{tool('/tools?calc=unit', '단위')} · {tool('/tools?calc=elongation', '연신율')} · {tool('/tools?calc=conductivity', '전도도')} · {tool('/tools?calc=hardness', '경도')}</>, '식마다 쓸 수 있는 재료를 지킨다'],
           ], ['w-[36%]', 'w-[32%]', ''])}
 
-          <H3>12.8 출처</H3>
+          <H3>12.8 처음부터 끝까지 — 실제 질문 여섯 개</H3>
+          <p className={P}>앞 절의 방법을 이어 붙이면 판단이 어떻게 흘러가는지 보여 주는 예다. 부품과 요구값은 꾸민 것이고, 재료 값은 이 앱과 규격에서, 계산은 도구에서 가져왔다. 여섯 개 모두 답이 '이 재료를 쓴다' 한마디로 끝나지 않는다. <b>무엇을 더 확인해야 하는지</b>까지가 결론이다.</p>
+          {tbl(['예', '질문', '갈림길'], [
+            ['A', '17-4PH H1025 축을 LPBF 로', '숫자는 넘는데 열처리 상태가 다르다'],
+            ['B', '7075-T6 브래킷을 LPBF 로', '규격 최소값 하나가 모자란다'],
+            ['C', '금형 인서트에 냉각 유로를 넣기', '너무 단단해도 탈락이다'],
+            ['D', '전류가 흐르는 구리 부품', '전도도와 강도를 함께 가질 수 없다'],
+            ['E', 'CT 에서 기공이 보였다', '보인 결함과 안 보이는 결함을 따로 판정한다'],
+            ['F', '1개, 4개, 20개일 때 비용', '수량에 따라 답이 뒤집힌다'],
+          ], ['w-[8%]', 'w-[42%]', ''])}
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 A. 17-4PH H1025 축을 LPBF 로 바꿀 수 있나</h4>
+          <Step n={1} title="요구값을 규격 최소값으로 적는다" formula="AMS 5643 H1025: 항복 1000 · 인장 1070 MPa · 연신 12 %" result="도면의 경도 35 HRC 는 약 345 HV 다" />
+          <Step n={2} title="LPBF 17-4PH 와 견준다" result="H900 상태는 항복 1285 · 인장 1425 MPa · 연신 13 % 로 셋 다 넘는다. H1025 로 처리한 LPBF 자료는 이 앱에 없다" />
+          <Step n={3} title="왜 H1025 였는지 되묻는다" result="H1025 는 강도를 내주고 인성과 응력부식 저항을 얻는 상태다. 강도가 넘는다고 H900 으로 바꾸면 그 까닭을 잃는다" note="도구의 '통과'는 적어 넣은 요구만 본다. 인성을 적지 않으면 인성은 보지 않는다." />
+          <p className={P}><b>결론</b>: LPBF 17-4PH 를 Condition A 뒤 552 °C·4 h 로 처리하고(<Link href="/guide/ch14#14.5" className="text-accent hover:underline">14.5</Link>), 같은 배치의 증인 시편으로 인장·충격을 확인하는 조건으로 진행한다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 B. 7075-T6 브래킷의 후보는 무엇인가</h4>
+          <Step n={1} title="같은 이름부터 찾지 않는다" result="7075 를 그대로 찍으면 굳으면서 갈라진다. AM 용으로 설계한 알루미늄에서 찾는다" />
+          <Step n={2} title="규격 최소값과 밀도로 거른다" formula="ASTM B211 7075-T6: 항복 455 · 인장 531 MPa · 연신 7 %,  밀도 ≤ 3.0" result="모두 넘는 LPBF 상태는 없다. 가장 가까운 것은 Aging 한 Scalmalloy 로 항복 490 · 연신 13.1 % 는 넘고 인장 520 MPa 가 2 % 모자란다" />
+          <Step n={3} title="인장강도가 정말 필요한 요구인지 본다" result="브래킷이 항복이나 처짐으로 정해졌다면 520 은 문제가 아니다. 응력부식을 걱정해 T73 으로 바꾸려던 부품이라면 견줄 값은 항복 430 · 인장 505 · 연신 13 % 이고, Scalmalloy 가 셋 다 넘는다" />
+          <p className={P}><b>결론</b>: 인장 531 MPa 의 근거를 설계자에게 묻고, 항복 기준이면 Scalmalloy(325 °C·4 h Aging)로 진행한다. 진동을 받는 자리면 12.2 와 12.3 으로 피로를 따로 본다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 C. H13 금형 인서트에 굽은 냉각 유로를 넣고 싶다</h4>
+          <Step n={1} title="경도를 범위로 적는다" formula="44 ~ 48 HRC → 434 ~ 484 HV" result="금형은 무르면 닳고 단단하면 갈라진다. 위쪽 한계도 요구값이다" />
+          <Step n={2} title="같은 합금의 LPBF 상태를 본다" result="LPBF H13 은 As-built 와 열처리 상태 모두 555~566 HV 로 위쪽 한계를 넘는다. 아래쪽만 넣으면 모두 통과로 보인다" />
+          <Step n={3} title="경도를 낮출 길을 찾는다" result="재래 H13 은 605 °C Tempering 에서 44 HRC(434 HV)가 된다. LPBF 도 Tempering 을 580~650 °C 로 올려 맞추고 시편으로 확인한다" note="마레이징강 M300 은 찍기 쉽지만 열전도도가 20 W/m·K 로 H13(28.6)보다 낮고 쓸 수 있는 온도도 480 °C 로 낮다. 냉각이 목적이고 뜨거운 금속이 닿는 자리라면 H13 이 유리하다." />
+          <p className={P}><b>결론</b>: LPBF H13 에 높은 Tempering 을 주는 쪽으로 간다. H13 은 찍는 동안 갈라지기 쉬우므로 예열 조건과 균열 검사 결과를 업체에 먼저 묻는다. 유로 안쪽은 다듬기 어려우니 단면 시편으로 거칠기와 균열을 본다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 D. 80 %IACS 가 필요한 구리 부품</h4>
+          <Step n={1} title="전도도를 열전도도로 옮긴다" formula="k ≈ 2.44×10⁻⁸ × 0.80 × 58.0×10⁶ × 293" result="약 332 W/m·K. 구리 합금은 이 어림이 잘 맞는다(12.6)" />
+          <Step n={2} title="LPBF CuCrZr 의 상태를 견준다" result="As-built 는 95 W/m·K 로 탈락한다. 475~500 °C Aging 은 항복 510 MPa 로 강하지만 315 W/m·K 라 모자라고, 전도도를 앞세운 열처리는 352 W/m·K 에 항복 205 MPa 다" />
+          <Step n={3} title="열처리 온도를 고른다" result="EOS 의 직접 Aging 은 550 °C·3 h 에서 88 %IACS·항복 230~255 MPa, 490 °C·1 h 에서 76 %IACS·항복 495~510 MPa 다. 80 %IACS 를 지키려면 550 °C 쪽이다" note="같은 550 °C·3 h 라도 장비가 다르면 항복이 210 MPa 인 자료도 있다. 요구가 220 MPa 라면 장비까지 정해야 한다." />
+          <p className={P}><b>결론</b>: 항복 200 MPa 안팎이면 CuCrZr 을 550 °C·3 h 로 직접 Aging 한다. 항복 400 MPa 도 필요하면 한 상태로는 안 되므로 단면을 키우거나 요구를 나눈다. 납품 검사는 와전류 전도도와 경도를 짝으로 잰다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 E. 표면 바로 아래에 지름 120 µm 기공이 보였다</h4>
+          <Step n={1} title="결함을 √area 로 바꾼다" formula="0.89 × 120 = 107 µm.  Ti-6Al-4V, 340 HV, R = 0.1, 필요한 응력진폭 280 MPa" result="견디는 진폭은 242 MPa 로 280 에 못 미친다" />
+          <Step n={2} title="얼마나 작아야 하나" formula="√area = [ 1.41 × 460 × 0.45^0.26 / 280 ]⁶" result="44 µm (둥근 기공으로 지름 약 50 µm)" />
+          <Step n={3} title="다른 부품은 CT 로 거를 수 있나" formula="voxel 25 µm × 3" result="75 µm 부터 믿을 수 있다. 44~75 µm 의 결함은 있어도 모른다" />
+          <p className={P}><b>결론</b>: 이 부품은 그 자리의 실제 응력진폭이 242 MPa 이하임을 해석으로 보이지 못하면 불합격이다. 나머지 부품도 '기공이 안 보였다'만으로 합격시키지 않는다. 중요한 부위만 더 작은 voxel 로 다시 찍거나, HIP 과 표면 가공을 더하거나, 단면을 키워 응력을 낮춘다.</p>
+
+          <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 F. 절삭 120만 원짜리 티타늄 부품, 몇 개부터 LPBF 가 싼가</h4>
+          <p className={P}>Ti-6Al-4V 100 cm³, 눕힌 높이 60 mm, 층 30 µm, 5 mm³/s, 도포 10 s. 분말 18만 원/kg, 장비 10만 원/h, 판 30만 원, 부품마다 후처리 20만 원으로 가정했다.</p>
+          {tbl(['한 판의 수', '녹일 부피', '빌드 시간', '부품 하나', '절삭과 견주면'], [
+            ['1개', '100 cm³', '11.1 h', '약 170만 원', '41 % 비싸다'],
+            ['4개', '400 cm³', '27.8 h', '약 106만 원', '12 % 싸다'],
+            ['20개', '2000 cm³', '116.7 h', '약 89만 원', '26 % 싸다'],
+          ], ['w-[16%]', 'w-[18%]', 'w-[18%]', 'w-[22%]', ''])}
+          <p className={P}><b>결론</b>: 서너 개부터 뒤집힌다. 다만 4개일 때의 차이는 14만 원뿐이라 HIP 이나 가공이 하나만 늘어도 사라진다. 20개가 판에 다 들어가는지, 116시간 동안 장비를 비울 수 있는지도 함께 본다. 그 시간 안에 한 번 실패하면 스무 개를 모두 잃는다.</p>
+          <p className={P}>측정 쪽의 예는 따로 있다. 시편 6개로 합격을 말하는 법은 <Link href="/guide/ch18#18.1" className="text-accent hover:underline">18.1</Link>, 분말 성적서를 읽는 법은 <Link href="/guide/ch16#16.7" className="text-accent hover:underline">16.7</Link>, 부러진 부품의 원인을 가르는 법은 <Link href="/guide/ch18#18.4" className="text-accent hover:underline">18.4</Link>, 열처리 사양을 옮기는 법은 <Link href="/guide/ch14#14.7" className="text-accent hover:underline">14.7</Link>에 있다.</p>
+
+          <H3>12.9 출처</H3>
           <ul className={UL}>
             <li>결함과 피로: Y. Murakami, <i>Metal Fatigue: Effects of Small Defects and Nonmetallic Inclusions</i> · 식과 범위 정리 <ExtLink href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8383831/">PMC8383831</ExtLink> · LPBF Ti-6Al-4V 적용 <ExtLink href="https://www.mdpi.com/2075-4701/11/6/964">Metals 2021, 11, 964</ExtLink></li>
             <li>CT 한계: A. du Plessis 외, <ExtLink href="https://dx.doi.org/10.1089/3dp.2018.0060">3D Printing and Additive Manufacturing 5(3), 2018</ExtLink></li>
             <li>평균응력: <i>Shigley's Mechanical Engineering Design</i> · 파괴인성 시험 조건 ASTM E399</li>
+            <li>12.8 의 규격 값: AMS 5643 · ASTM B211 최소값은 도구의 '규격 최소값' 출처와 같다. CuCrZr 의 직접 Aging 은 EOS CopperAlloy CuCrZr 데이터시트(M 400, 80 µm)</li>
             <li>빌드레이트: EOS 재료별 공정 데이터시트 — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/all-processes-and-materials?id=eos-stainlesssteel-17-4ph">17-4PH</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-316l-4404-eos-m-290-40um">316L</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um">AlSi10Mg</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-eos-m-290-60um">Ti64</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/all-processes-and-materials?id=eos-maragingsteel-ms1">MS1</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um">CuCrZr</ExtLink></li>
             <li>연신율: <ExtLink href="https://cdn.standards.iteh.ai/samples/81245/4918d8cc73464179a768743877577d45/ISO-2566-1-2021.pdf">ISO 2566-1:2021</ExtLink> · <ExtLink href="https://cdn.standards.iteh.ai/samples/81246/3c29a9f334c04f4a9daa557a2b374fc6/ISO-2566-2-2021.pdf">ISO 2566-2:2021</ExtLink> (공개된 앞부분에서 확인)</li>
             <li>허용 하한 계수: <ExtLink href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc263.htm">NIST e-Handbook 7.2.6.3</ExtLink></li>

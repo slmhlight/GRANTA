@@ -220,7 +220,7 @@ export default function ch14Body() {
           <H3>14.5 합금별 경로 ② 강</H3>
           {alloyCard({
             name: '316L (Annealed 가공재 대체)',
-            asBuilt: <>EOS M 290·20 µm: 항복 470(세로)–530(가로) MPa, 인장 540–640 MPa, 연신 54–40 %, 결함률 0.018 %. 서브미크론 셀이 강도원(Wang 외 2018).</>,
+            asBuilt: <>EOS M 290·20 µm(2026-12 열람 판): 항복 480(세로)–540(가로) MPa, 인장 560–645 MPa, 연신 49–38 %. 이전 판은 항복 470–530 MPa·연신 54–40 % 였다. 서브미크론 셀이 강도원(Wang 외 2018).</>,
             route: <>
               <b>그대로 사용</b>(AMS 2759 열처리는 EOS 가 “선택”으로 둔다)이 흔하다.<br />
               <b>Stress relief</b>(EOS 데이터시트가 쓰는 명칭): 900 °C·≥2 h·수냉(열처리 후 치수 변화 +0.02 %). 셀 구조를 남기려면 650 °C·2 h 이내를 쓰지만 잔류응력은 일부만 풀린다(연구 보고 약 35–65 %). EOS 의 900 °C 는 아래 셀 소실·σ상 구간에 걸치므로 ‘응력만 푸는’ 처리로 단정하지 말고 시편으로 확인한다.<br />
@@ -260,7 +260,7 @@ export default function ch14Body() {
           {alloyCard({
             name: 'H13 · 420 · 마르텐사이트계 공구강과 저합금강 (42CrMo4 등)',
             asBuilt: <>마르텐사이트 + 잔류 오스테나이트(H13 보고 약 27 %) + 큰 잔류응력. <b>균열 위험이 가장 높은 조합</b>이다(열처리 주의사항).</>,
-            route: <>빌드 직후·플레이트 분리 전 Stress relief(지체하면 그 사이에 갈라진다) → 필요하면 HIP → 목표 경도의 Quenching + Tempering. H13 연구에서 550 °C·4 h Tempering 은 잔류 오스테나이트를 2 % 미만으로 낮추고 약 665 HV1.0 을 냈다. 첫 Tempering 에서 불안정한 새 마르텐사이트가 생기므로 이중 Tempering 을 쓰는 연구가 있다.</>,
+            route: <>빌드 직후·플레이트 분리 전 Stress relief(지체하면 그 사이에 갈라진다) → 필요하면 HIP → 목표 경도의 Quenching + Tempering. H13 연구에서 550 °C·4 h Tempering 은 잔류 오스테나이트를 2 % 미만으로 낮추고 약 665 HV1.0 을 냈다. 첫 Tempering 에서 불안정한 새 마르텐사이트가 생기므로 이중 Tempering 을 쓰는 연구가 있다. 이 앱에 실린 LPBF H13 의 열처리 상태는 560 HV 안팎(약 53 HRC)이다. 금형 도면이 흔히 요구하는 44–48 HRC 로 맞추려면 Tempering 온도를 580–650 °C 쪽으로 올리고, 그 온도로 처리한 시편의 경도와 충격을 확인한다.</>,
             vs: <>As-built 조직이 급랭 마르텐사이트라 재래 Annealed 재와 절삭·열처리 거동이 다르다. 재래 규격의 Quenching·Tempering 눈금은 그대로 쓸 수 있다고 열처리 주의사항이 적지만, Austenitizing 온도에서의 변형과 균열은 시편으로 확인한다.</>,
             std: <>ASTM F3301-18a · 열처리 주의사항 · <i>Mater. Today Commun.</i> 2022(S2352492822011746) · <i>Mater. Sci. Eng. A</i>(S0921509323012273).</>,
             keys: ['am-mart-steel', 'am-steel-qt', 'am-duplex'],
@@ -332,7 +332,7 @@ export default function ch14Body() {
           <p className="text-sm font-semibold mt-6">예 3. Inconel 718 (AMS 5662/5663) → LPBF 718</p>
           <Step n={1} title="기존 사양의 숫자" result="AMS 5662 최소(EOS 데이터시트의 표): 항복 1034·인장 1276 MPa·연신 12 %. 사양에는 Solution treatment 와 2단 Aging(718 °C·8 h → 621 °C 합계 18 h)이 들어 있다." />
           <Step n={2} title="As-built 와 비교" result="As-built 항복 650–800·인장 970–1090 MPa 로 최소 미달이고, Laves 와 편석이 남아 있어 Aging 만으로는 안 된다(열처리 주의사항)." />
-          <Step n={3} title="경로" result="① 플레이트 위 SR(1065 ±15 °C·약 1.5 h, F3055) → ② 분리 → ③ 피로 부품은 HIP(1120–1185 °C·≥100 MPa·약 4 h, F3055) → ④ Solution treatment(954 °C·25 mm 당 1 h 이상, 목적에 따라 954–1065 °C) → ⑤ 2단 Aging." note="HIP 이 이미 Solution treatment 온도를 넘으므로 HIP 후 냉각 속도가 느리면 석출이 일어날 수 있다 — 다음 Solution treatment 와 겹치는 부분은 노 업체와 정한다." />
+          <Step n={3} title="경로" result="① 플레이트 위 SR(1065 ±15 °C·약 1.5 h, F3055) → ② 분리 → ③ 피로 부품은 HIP(1120–1185 °C·≥100 MPa·약 4 h, F3055) → ④ Solution treatment(954 °C·25 mm 당 1 h 이상, 목적에 따라 954–1065 °C) → ⑤ 2단 Aging." note="HIP 이 이미 Solution treatment 온도를 넘으므로 HIP 후 냉각 속도가 느리면 석출이 일어날 수 있다 — 다음 Solution treatment 와 겹치는 부분은 노 업체와 정한다. 650 °C 부근의 크리프가 수명을 정하는 부품이면 954 °C 보다 높은 Solution treatment 나 HIP 뒤 직접 Aging 을 함께 시험한다(17.6 의 비교)." />
           <Step n={4} title="여유를 본다" result="EOS 열처리 후 값은 가로 방향 연신 12 % 로 AMS 5662 최소 12 % 와 같다. 수직 방향은 17 %. 연신이 설계 한계라면 방향을 지정하거나(15.4) HIP·균질화로 Laves 를 줄이고, 가로 방향 시편을 합격 판정에 포함한다." />
           <Step n={5} title="사양서 문장" result="“Inconel 718 LPBF, ASTM F3055. SR 1065 ±15 °C·1.5 h(플레이트 위) → 분리 → [HIP 1120–1185 °C·≥100 MPa·4 h] → Solution treatment 954 °C·1 h/25 mm → 718 °C·8 h → 노냉 → 621 °C 합계 18 h → 공랭. AMS 2774 준용, 진공 또는 Ar, AMS 2750 노.”" />
 
@@ -345,7 +345,7 @@ export default function ch14Body() {
 
           <p className="text-sm font-semibold mt-6">예 5. 316L Annealed 판재 → LPBF 316L</p>
           <Step n={1} title="기존 사양의 숫자" result="ASTM A240 316L Annealed: 항복 ≥170·인장 ≥485 MPa·연신 ≥40 %." />
-          <Step n={2} title="As-built 가 이미 넘는다" result="EOS As-built 항복 470–530·인장 540–640 MPa·연신 40–54 % 로 최소를 모두 넘는다. 요구가 최소 강도·연신이면 열처리는 필요 없다." />
+          <Step n={2} title="As-built 가 강도는 넘지만 가로 연신이 아슬하다" result="EOS As-built 는 항복 480–540·인장 560–645 MPa 로 최소를 크게 넘는다. 연신은 세로 49 %, 가로 38 % 라서 가로가 40 % 에 조금 못 미친다. 요구가 최소 강도뿐이면 열처리는 필요 없고, 연신 40 % 를 모든 방향에서 요구하면 3 의 ② 로 간다." />
           <Step n={3} title="그래도 열처리를 요구하는 경우" result="① 치수 안정·절삭 중 변형 → Stress relief(EOS 의 명칭: 900 °C·≥2 h·수냉; 셀 구조를 남기려면 650 °C·2 h 이내이며 응력은 일부만 풀린다). ② 내식·이방성 제거가 필요 → Solution treatment 1150 °C·≥1.5 h·수냉(강도는 가공재 쪽으로 내려간다). ③ 압력 경계·기밀 → HIP(1120–1163 °C·&gt;100 MPa·4 h)." note="셀 구조가 강도원이므로 열처리 뒤 항복은 내려간다. 도면에 ‘Annealed 316L 과 같은 물성’이 필요한지, ‘최소 항복 이상’이면 되는지를 구분한다." />
           <Step n={4} title="주의" result="σ상·탄화물 석출은 600–900 °C 의 유지 시간과 그 구간을 지나는 냉각 속도에 달려 있다(Barode 외 2025). EOS 의 Stress relief(900 °C·≥2 h·수냉)는 수냉으로 구간을 빨리 벗어나는 조건이지만 ‘≥2 h’ 에 상한이 없으므로, 사양서에 유지 시간의 상한과 냉각 방법을 쓰고 부식 시험을 한다." />
           <Step n={5} title="사양서 문장" result="“316L LPBF, ASTM F3184. As-built 사용 — 열처리 없음. 단 분리 전 Stress relief 가 필요하면 EOS 조건 900 °C·≥2 h·수냉으로 하되 유지 시간의 상한은 협력사와 합의해 쓴다. 인장은 15.4 의 방향 규정에 따른다.”" />

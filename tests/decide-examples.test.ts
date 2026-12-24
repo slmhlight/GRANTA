@@ -77,9 +77,9 @@ describe('12.2 ~ 12.6 예제', () => {
     expect([Math.round(back), Math.round(good)]).toEqual([305, 364]);
   });
   it('부품 비용', () => {
-    const c = partCost({ volume: 100, density: 7.99, powder: 70000, loss: 10, hours: 10.8, machine: 100000, fixed: 300000, parts: 1, post: 200000 });
-    expect(Math.round(c.total / 1e4)).toBe(164);
-    expect([Math.round(c.items.machine / c.total * 100), Math.round(c.items.powder / c.total * 100)]).toEqual([66, 4]);
+    const c = partCost({ volume: 100, density: 8.19, powder: 130000, loss: 10, hours: 10.8, machine: 100000, fixed: 300000, parts: 1, post: 200000 });
+    expect(Math.round(c.total / 1e4)).toBe(170);
+    expect([Math.round(c.items.machine / c.total * 100), Math.round(c.items.powder / c.total * 100)]).toEqual([64, 7]);
   });
   it('연신율과 전도도', () => {
     const g = (gauge: '4D' | '5D' | '10D') => ({ gauge, L0: 0, S0: 0 });
@@ -96,6 +96,56 @@ describe('12.2 ~ 12.6 예제', () => {
       const cells = [3, 5, 10, 30, 100].map((n) => `'${toleranceK(n, cov).toFixed(2)}'`).join(', ');
       expect(measure).toContain(`['${label} 하한의 k', ${cells}]`);
     }
+  });
+});
+
+describe('12.8 · 18.1 의 이어진 예제', () => {
+  const by = (name: string) => lpbf.find((m) => m.name === name)!;
+  it('A — 17-4PH H900 은 H1025 최소값을 넘고, LPBF H1025 자료는 없다', () => {
+    const h1025 = Object.values(SPEC_MINIMUMS).flat().find((s) => s.spec.includes('H1025'))!;
+    expect([h1025.yield_strength, h1025.uts, h1025.elongation]).toEqual([1000, 1070, 12]);
+    const h900 = by('Stainless Steel 17-4PH — H900');
+    expect([h900.yield_strength, h900.uts, h900.elongation]).toEqual([1285, 1425, 13]);
+    expect(lpbf.some((m) => m.name.includes('17-4PH') && m.name.includes('H1025'))).toBe(false);
+  });
+  it('B — 7075-T6 최소값을 다 넘는 가벼운 LPBF 상태는 없고, T73 대표값은 Scalmalloy 가 넘는다', () => {
+    const a7075 = Object.values(SPEC_MINIMUMS).flat().find((s) => s.spec.includes('7075-T6'))!;
+    expect(pass({ yield_strength: a7075.yield_strength, uts: a7075.uts, elongation: a7075.elongation, density: 3 })).toEqual([]);
+    const sc = by('Scalmalloy — Aged (325°C/4h)');
+    expect([sc.yield_strength, sc.uts, sc.elongation]).toEqual([490, 520, 13.1]);
+    const t73 = metals.find((m) => m.name === 'AA 7075 — T73')!;
+    expect([t73.yield_strength, t73.uts, t73.elongation]).toEqual([430, 505, 13]);
+    expect(pass({ yield_strength: 430, uts: 505, elongation: 13, density: 3 })).toContain(sc.name);
+  });
+  it('C — LPBF H13 은 48 HRC 위에 있다', () => {
+    const hv = lpbf.filter((m) => m.name.startsWith('H13') && m.hardness != null).map((m) => m.hardness!);
+    expect([Math.min(...hv), Math.max(...hv)]).toEqual([555, 566]);
+    expect(pass({ hardness: 434, hardness_max: 484 }).some((n) => n.startsWith('H13'))).toBe(false);
+  });
+  it('D — 80 %IACS 와 CuCrZr 상태', () => {
+    expect(Math.round(convertConductivity('IACS', 80).kElectron)).toBe(332);
+    const v = (n: string) => { const m = by(n); return [m.yield_strength, m.thermal_conductivity]; };
+    expect(v('CuCr1Zr — Aged 475–500°C')).toEqual([510, 315]);
+    expect(v('CuCr1Zr — Heat-Treated')).toEqual([205, 352]);
+  });
+  it('E — 표면 아래 기공', () => {
+    const base = { HV: 340, R: 0.1, location: 'subsurface' as const };
+    expect(Math.round(murakami({ ...base, area: 0.89 * 120 }).amplitude)).toBe(242);
+    expect(Math.round(murakamiAllowableArea(280, base))).toBe(44);
+  });
+  it('F — 수량별 비용', () => {
+    const cost = (n: number) => {
+      const volume = 100 * n;
+      const hours = Number(buildTime({ volume, height: 60, t: 30, rate: 5, recoat: 10, lasers: 1 }).totalH.toFixed(1));
+      return [hours, Math.round(partCost({ volume, density: 4.43, powder: 180000, loss: 10, hours, machine: 100000, fixed: 300000, parts: n, post: 200000 }).total / 1e4)];
+    };
+    expect([1, 4, 20].map(cost)).toEqual([[11.1, 170], [27.8, 106], [116.7, 89]]);
+  });
+  it('18.1 — 시편 여섯 개', () => {
+    const s = sampleStats([471, 468, 480, 455, 476, 462]);
+    expect([s.mean, s.lower90].map((x) => x.toFixed(1))).toEqual(['468.7', '441.1']);
+    const enough = [...Array(30).keys()].map((i) => i + 3).find((n) => s.mean - toleranceK(n, 0.9) * s.sd > 450);
+    expect(enough).toBe(16);
   });
 });
 

@@ -107,6 +107,7 @@ export function ConductivityConvert() {
         <div className={Out}>
           <div><b>{show(r.iacs)}</b> %IACS = <b>{show(r.msm)}</b> MS/m = <b>{show(r.uohmcm)}</b> µΩ·cm</div>
           <div>전자가 나르는 열전도도 ≈ <b>{r.kElectron.toFixed(0)}</b> W/m·K</div>
+          <div className="text-[11.5px] text-amber-700">측정값이 아닙니다. 알루미늄은 보통 이보다 5~15 % 낮습니다(EOS AlSi10Mg T6 는 44 %IACS 에 155–165 W/m·K). 열전도도 요구의 합격은 시험 값으로 정하세요.</div>
         </div>
       )}
     </ToolCard>

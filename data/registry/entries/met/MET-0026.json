@@ -255,7 +255,7 @@
     ]
   ],
   "machinability": "Good",
-  "weldability": "Good",
+  "weldability": "Fair",
   "corrosion_resistance": "Poor",
   "industry_note": "UNS G41400 / DIN 1.7225 (42CrMo4) / JIS SCM440 / KS SCM440 — Cr-Mo low-alloy steel (C 0.38-0.43, Cr 0.8-1.1, Mo 0.15-0.25). Crank shafts, gears, axles, ASTM A193 B7 bolts. AM LPBF 의 표준 high-strength steel. MMPDS-08 Table 2.3.1.0(c1)~(c3) 의 design allowables (HT-125 / HT-150) — FAA 항공 허용치 S-Basis. 단, MMPDS 표준은 'user heat-treated parts' 라 실제 lot tensile test 로 minimum substantiation 필수.",
   "meta": {

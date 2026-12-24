@@ -106,7 +106,7 @@ export default function ch10Body() {
             </div>
             <div className="rounded-lg border border-border p-3">
               <p className="font-bold">② 단조 Inconel 718 · Waspaloy 부품</p>
-              <p>Inconel 718 은 Waspaloy 의 용접 균열을 γ″ 석출로 넘은 합금이다. LPBF 718 은 STA 표준 cycle 후 σy 1180 MPa·UTS 1310 MPa 로 단조재급 강도를 회복할 수 있어 AM 분말의 첫 선택이 됐으므로, 단조 718 부품은 STA 상태의 LPBF 718 과 비교한다. Waspaloy 급 크리프 강도가 필요하면 Waspaloy 급 강도에 용접·성형성을 개선한 Haynes 282 가 같은 니켈 계보의 LPBF 재료로 들어와 있다.</p>
+              <p>Inconel 718 은 Waspaloy 의 용접 균열을 γ″ 석출로 넘은 합금이다. 이 앱에 실린 LPBF 718 은 Solution treatment 와 2단 Aging 을 마친 상태에서 항복 1050~1330 MPa·인장 1290~1480 MPa 로 AMS 5662 최소(1034·1276 MPa)를 넘으므로, 단조 718 부품은 이 상태의 LPBF 718 과 비교한다. Waspaloy 자리에는 크리프 강도를 유지하면서 용접·성형성을 개선한 Haynes 282 가 LPBF 재료로 들어와 있다. 다만 상온 항복은 열처리한 LPBF 282 가 711 MPa 로 단조 Waspaloy(795 MPa)보다 낮으니, 상온 강도로 정해진 부품이면 단면을 다시 계산한다.</p>
               <Link href={familyHref('nickel')} className="text-accent hover:underline text-[13px] inline-block py-1">니켈 계보 보기</Link>
             </div>
             <div className="rounded-lg border border-border p-3">

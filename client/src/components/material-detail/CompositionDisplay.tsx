@@ -33,6 +33,7 @@ export function CompositionDisplay({ material }: { material: Material }) {
 
   /* AUD F08 (2026-09-22) — 혼합물(복합재)의 구성비는 부피 기준(vol%)인 경우가 많다. 빌드가 라벨의 'vol%' 표기로
      meta.composition_basis 를 스탬프하고, 여기서는 그 기준을 제목에 그대로 쓴다 (원소 화학조성 wt% 와 구분). */
+  const text = Object.fromEntries(pairs);
   const basis = material.meta?.composition_basis ?? 'wt%';
   const title = basis === 'vol%' ? 'Constituents (vol%)' : basis === 'at%' ? 'Chemical Composition (at%)' : 'Chemical Composition (wt%)';
   return (
@@ -49,7 +50,7 @@ export function CompositionDisplay({ material }: { material: Material }) {
                   <span className="font-semibold text-foreground">{d.element}</span>
                   {d.isBalance && <span className="text-[9px] text-muted-foreground italic">bal</span>}
                 </span>
-                <span className="font-mono text-muted-foreground">{d.value.toFixed(d.value < 1 ? 2 : 1)}%</span>
+                <span className="font-mono text-muted-foreground">{d.isBalance ? '≈ ' : /[≤<]/.test(text[d.element] ?? '') ? '≤ ' : ''}{Number(d.value.toFixed(d.value < 0.1 ? 3 : d.value < 1 ? 2 : 1))}%</span>
               </div>
             ))}
           </div>

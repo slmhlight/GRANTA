@@ -20,38 +20,62 @@ const finite = (v: number) => Number.isFinite(v);
 /* 선택지는 **런타임 배열이 SSOT** 고 타입은 거기서 파생한다 — UI 의 <option> 목록을 이
    배열로 렌더하면 선택지와 상태 타입이 어긋날 수 없다(어긋나면 예전처럼 `as any` 로만
    넘어간다). 새 항목을 추가하면 라벨 Record 와 아래 계산식이 함께 걸린다. */
-export const KT_SHAPES = ['hole', 'fillet', 'sharpCorner', 'shoulderCut'] as const;
+export const KT_SHAPES = ['hole', 'fillet', 'sharpCorner'] as const;
 export type KtShape = typeof KT_SHAPES[number];
+export const KT_LOADS = ['tension', 'bending', 'torsion'] as const;
+export type KtLoad = typeof KT_LOADS[number];
+/** 계단축 필렛의 Peterson 맞춤식 계수 — C = a + b·√(t/r) + c·(t/r), t = (D − d)/2. 단이 깊은 쪽(t/r ≥ 2)은 계수가 따로 있고 비틀림은 한 벌이다. */
+const SHOULDER_C: Record<KtLoad, { lo: number; hi: number; from: number; C: ReadonlyArray<readonly [number, number, number]> }[]> = {
+  tension: [
+    { from: 0.1, lo: 0, hi: 2, C: [[0.926, 1.157, -0.099], [0.012, -3.036, 0.961], [-0.302, 3.977, -1.744], [0.365, -2.098, 0.878]] },
+    { from: 0.1, lo: 2, hi: 20, C: [[1.200, 0.860, -0.022], [-1.805, -0.346, -0.038], [2.198, -0.486, 0.165], [-0.593, -0.028, -0.106]] },
+  ],
+  bending: [
+    { from: 0.1, lo: 0, hi: 2, C: [[0.947, 1.206, -0.131], [0.022, -3.405, 0.915], [0.869, 1.777, -0.555], [-0.810, 0.422, -0.260]] },
+    { from: 0.1, lo: 2, hi: 20, C: [[1.232, 0.832, -0.008], [-3.813, 0.968, -0.260], [7.423, -4.868, 0.869], [-3.839, 3.070, -0.600]] },
+  ],
+  torsion: [
+    { from: 0.25, lo: 0, hi: 4, C: [[0.905, 0.783, -0.075], [-0.437, -1.969, 0.553], [1.557, 1.073, -0.578], [-1.061, 0.171, 0.086]] },
+  ],
+};
+export interface KtInput { d: number; w: number; r: number; D: number; load: KtLoad }
 /**
  * Kt. sharpCorner 는 `Infinity` 를 돌려준다 — 이론상 r=0 은 응력 특이점이라 유한 Kt 가 없다
  * (이전의 상수 5.5 는 근거 없는 수치였다, 감사 F15). UI 는 이를 "∞ · 유한 반경 필요" 로 표시한다.
+ * fillet 의 공칭응력은 가는 쪽 지름 d 로 구한 값이다.
  */
-export function ktFactor(shape: KtShape, { d = 10, w = 40, r = 2 }: { d?: number; w?: number; r?: number }): number {
+export function ktFactor(shape: KtShape, { d = 10, w = 40, r = 2, D = 15, load = 'tension' }: Partial<KtInput>): number {
   if (shape === 'hole') {
     const ratio = Math.min(0.95, d / w);
     return 2 + Math.pow(1 - ratio, 3);
   }
   if (shape === 'fillet') {
-    const rd = r / d;
-    return Math.max(1.05, Math.min(4.5, 1 + 0.65 * Math.pow(rd, -0.4)));
+    const t = (D - d) / 2, h = t / r, x = 2 * t / D;
+    const band = SHOULDER_C[load].find((b) => h <= b.hi)!;
+    return band.C.reduce((sum, [a, b, c], i) => sum + (a + b * Math.sqrt(h) + c * h) * x ** i, 0);
   }
   if (shape === 'sharpCorner') return Number.POSITIVE_INFINITY;
-  if (shape === 'shoulderCut') return 1.8 + 0.3 * Math.max(0, 1 - r / d);
   /* KtShape 에 항목을 추가하고 식을 안 쓰면 여기서 컴파일이 깨진다 — 예전에는 마지막 식이
      조용히 모든 미처리 형상의 답이 됐다. */
   const _exhaustive: never = shape;
   return _exhaustive;
 }
-/** Kt 입력 검증 — 구멍은 0<d<w(판보다 큰 구멍 금지, 감사 F13), 필릿·숄더는 r>0·d>0. */
-export function validateKt(shape: KtShape, { d, w, r }: { d: number; w: number; r: number }): ValidationIssue[] {
+/** Kt 입력 검증 — 구멍은 0<d<w(판보다 큰 구멍 금지, 감사 F13), 필릿은 0<d<D·r>0 이고 단 높이/반경이 맞춤식의 범위 안. */
+export function validateKt(shape: KtShape, { d, w, r, D, load }: KtInput): ValidationIssue[] {
   const out: ValidationIssue[] = [];
   if (shape === 'hole') {
     if (!finite(d) || d <= 0) out.push({ field: 'd', msg: '구멍 지름 d 는 0 보다 커야 합니다.' });
     if (!finite(w) || w <= 0) out.push({ field: 'w', msg: '판 폭 w 는 0 보다 커야 합니다.' });
     if (finite(d) && finite(w) && d > 0 && w > 0 && d >= w) out.push({ field: 'd', msg: '구멍이 판보다 크거나 같습니다 (d < w 여야 함).' });
-  } else if (shape === 'fillet' || shape === 'shoulderCut') {
-    if (!finite(d) || d <= 0) out.push({ field: 'd', msg: '기준 치수 d 는 0 보다 커야 합니다.' });
+  } else if (shape === 'fillet') {
+    if (!finite(d) || d <= 0) out.push({ field: 'd', msg: '가는 쪽 지름 d 는 0 보다 커야 합니다.' });
+    if (!finite(D) || D <= 0) out.push({ field: 'D', msg: '굵은 쪽 지름 D 는 0 보다 커야 합니다.' });
     if (!finite(r) || r <= 0) out.push({ field: 'r', msg: '필릿 반경 r 은 0 보다 커야 합니다 (r=0 은 특이점).' });
+    if (!out.length && D <= d) out.push({ field: 'D', msg: '굵은 쪽 지름 D 가 가는 쪽 d 보다 커야 합니다.' });
+    if (!out.length) {
+      const h = (D - d) / 2 / r, bands = SHOULDER_C[load], hi = bands[bands.length - 1].hi, lo = bands[0].from;
+      if (h < lo || h > hi) out.push({ field: 'r', msg: `단 높이 ÷ 반경 = ${h.toFixed(2)} — 이 식은 ${lo}~${hi} 에서만 맞습니다. ${h > hi ? '반경이 너무 작습니다.' : '단이 너무 낮아 응력집중이 거의 없습니다.'}` });
+    }
   }
   return out;
 }
@@ -98,6 +122,14 @@ export function validateBuckling({ L, d, E, sy, K }: { L: number; d: number; E: 
 /* ── #6 CTE mismatch 열응력: σ ≈ ΔCTE·ΔT·E ── */
 export function thermalMismatchStress(cteA: number, cteB: number, dT: number, E: number): number {
   return (cteA - cteB) * dT * 1e-6 * E * 1000; // MPa (E in GPa)
+}
+
+/** 나란히 묶인 두 부재가 자유롭게 늘지 못할 때 — 늘어남이 같고 힘이 같다는 조건에서 각 부재의 응력(크기). areaRatio = A 단면적 / B 단면적. */
+export function mismatchPair({ cteA, cteB, dT, EA, EB, areaRatio, L }: { cteA: number; cteB: number; dT: number; EA: number; EB: number; areaRatio: number; L: number }) {
+  const strain = Math.abs((cteA - cteB) * dT) * 1e-6;
+  const a = EA * 1000, b = EB * 1000;
+  const sA = strain / (1 / a + areaRatio / b);
+  return { strain, gapUm: strain * L * 1000, maxA: Math.abs(thermalMismatchStress(cteA, cteB, dT, EA)), maxB: Math.abs(thermalMismatchStress(cteA, cteB, dT, EB)), sA, sB: sA * areaRatio };
 }
 
 /* ── #7 경도 변환 HV↔HRC↔HRB↔HB + UTS (ASTM E140-12b Table 1·2, 비오스테나이트 강) ── */

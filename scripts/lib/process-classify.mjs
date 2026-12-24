@@ -129,11 +129,14 @@ export function classifyMachinability(category, name, subcategory) {
   return null;   // Ceramic/Composite — 절삭 아닌 별도 공정 (R125)
 }
 
-export function classifyWeldModel(category, subcategory) {
+/** 탄소당량(CE·CET·Pcm)은 C-Mn·저합금강 식이다 — Ni 7 % 이상(마레이징·9% Ni·AerMet)에 쓰면 탄소가 거의 없는 강도 '위험'으로 나온다. */
+export function classifyWeldModel(category, subcategory, composition) {
   if (category !== 'Metal') return null;
   const sub = subcategory || '';
   if (WELD_SCHAEFFLER_RE.test(sub)) return 'schaeffler';
   if (WELD_NONE_RE.test(sub)) return 'none';
+  const ni = Array.isArray(composition) ? composition.find(([el]) => el === 'Ni')?.[1] : composition?.Ni;
+  if (Math.max(0, ...(String(ni ?? '').match(/[\d.]+/g) ?? []).map(Number)) >= 7) return 'none';
   return 'ce';
 }
 

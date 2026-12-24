@@ -12,6 +12,7 @@
 import { GLOSSARY } from '@/lib/glossary';
 import { HEADING_ENTRIES } from './index-derived';
 import { TOC } from './toc';
+import { LINEAGE, nodeHref } from '@/lib/alloy-lineage';
 
 /** 용어 사전의 장 번호 — 목차가 SSOT(장이 늘면 번호가 밀린다). */
 const GLOSS_N = TOC.find((t) => t.id === 'chGloss')!.n;
@@ -23,6 +24,7 @@ export interface GuideIndexEntry {
   section?: string; // optional sub-section
   keywords: string[]; // search keywords (한국어 + 영어 + 약어)
   snippet: string;  // 결과 dropdown 에 보여줄 한 줄 요약
+  href?: string;    // 있으면 이 주소로 이동 (계보 노드)
   termSlug?: string; // 있으면 글로서리 용어 — /guide/term/:slug 로 이동 (앵커 스크롤 대신)
   /** H8 확장 — 본문 구조 요소에서 파생된 엔트리의 종류(노트·사례·단계·FAQ). 없으면 헤딩/수동/용어. */
   kind?: 'note' | 'scenario' | 'step' | 'faq';
@@ -88,6 +90,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
   // Ch.12 — 대체 판단과 환산
   { ch: 'ch12', chapterN: 12, chapterLabel: '대체 판단과 환산', keywords: ['대체', 'substitution', '후보', '환산', 'Murakami', '빌드 시간', '비용', '게이지 길이', '전도도'], snippet: '요구값으로 후보 좁히기 · 결함과 피로 · 빌드 시간 · 숫자 환산' },
   { ch: 'ch12', chapterN: 12, chapterLabel: '대체 판단과 환산', section: '12.6 단위 변환', keywords: ['SI', 'imperial', 'MPa', 'ksi', 'GPa', 'Msi', 'Celsius', 'Fahrenheit', 'lb/in3', 'BTU'], snippet: 'MPa↔ksi · GPa↔Msi · °C↔°F · g/cm³↔lb/in³ · KIC' },
+  { ch: 'ch12', chapterN: 12, chapterLabel: '대체 판단과 환산', section: '12.8 처음부터 끝까지 — 실제 질문 여섯 개', keywords: ['예제', '사례', 'example', '17-4PH', 'H1025', '7075', 'Scalmalloy', 'H13', '금형', '냉각 유로', 'CuCrZr', '전도도', 'CT', '기공', '비용', '수량'], snippet: '축·브래킷·금형 인서트·구리 부품·CT 기공·수량별 비용을 요구값에서 결론까지' },
 
   // Ch.13 — 공정 파라미터 개발
   { ch: 'ch13', chapterN: 13, chapterLabel: '공정 파라미터 개발', keywords: ['파라미터', 'parameter', '출력', '속도', '해치', '층 두께', 'VED', '키홀', 'keyhole', 'lack of fusion', 'DOE', '공정 창'], snippet: '결함이 생기는 원리와 공정 창을 찾는 12단계' },
@@ -102,6 +105,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
   // Ch.16 — 조성 · 조직 · 기공 · 분말 분석
   { ch: 'ch16', chapterN: 16, chapterLabel: '조성 · 조직 · 기공 · 분말 분석', keywords: ['조성', 'OES', 'ICP', 'EDS', 'EPMA', 'XPS', 'XRD', 'EBSD', 'TEM', 'DSC', '에칭', 'etching', '결정립도', 'grain size', '기공률', '아르키메데스', 'CT', '분말'], snippet: '조성·상·결정립·기공·분말을 재는 방법과 각 방법이 못 보는 것' },
   { ch: 'ch16', chapterN: 16, chapterLabel: '조성 · 조직 · 기공 · 분말 분석', section: '16.6 비파괴 검사', keywords: ['NDT', 'NDE', '비파괴', '초음파', 'ultrasonic', '와전류', 'eddy current', '침투', 'penetrant', 'FPI', '자분', 'magnetic particle', 'POD', 'a90/95'], snippet: 'CT·초음파·와전류·침투·자분의 자리와 탐지 확률' },
+  { ch: 'ch16', chapterN: 16, chapterLabel: '조성 · 조직 · 기공 · 분말 분석', section: '16.7 분말 시험 — 로트 확인과 재사용 관리', keywords: ['분말', 'powder', '성적서', 'certificate', 'lot', '로트', '입도', 'PSD', 'D10', 'D50', 'D90', '유동도', 'Hall', 'Carney', '겉보기 밀도', '탭 밀도', 'Hausner', '산소', 'oxygen', 'ELI', 'Grade 23', '재사용', 'B213', 'B212', 'B215', 'B822', 'E1409', 'E1447', 'F3049', 'ISO 52907'], snippet: '분말 성적서를 규격과 대조하고 재사용 분말을 관리하는 법' },
 
   // Ch.17 — 기계 · 표면 · 응력 · 부식 시험
   { ch: 'ch17', chapterN: 17, chapterLabel: '기계 · 표면 · 응력 · 부식 시험', keywords: ['인장', 'tensile', '경도', 'hardness', '충격', 'Charpy', '피로', 'fatigue', '크리프', 'creep', '거칠기', 'Ra', 'Sa', '컷오프', 'cutoff', '잔류응력', 'residual stress', '부식', 'corrosion', '분극', '레이저 플래시'], snippet: '기계·열·표면·잔류응력·부식 시험의 조건과 함정' },
@@ -109,7 +113,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
 
   // Ch.18 — 판정 · 파손 분석 · 인증
   { ch: 'ch18', chapterN: 18, chapterLabel: '판정 · 파손 분석 · 인증', keywords: ['인증', 'certification', 'AS9100', 'NADCAP', 'ISO 13485', 'FDA', 'ASME', 'NACE', 'MMPDS', 'EUROCODE', 'FAR'], snippet: '데이터시트와 비교하는 6가지 질문 + 시험 계획표 + 파손 분석 + 산업별 인증' },
-  { ch: 'ch18', chapterN: 18, chapterLabel: '판정 · 파손 분석 · 인증', section: '18.4 파면 읽기와 파손 분석', keywords: ['파면', 'fractography', '딤플', 'dimple', '벽개', 'cleavage', '줄무늬', 'striation', '파손 분석', 'failure analysis'], snippet: '파면 무늬의 뜻과 부러진 부품을 다루는 순서' },
+  { ch: 'ch18', chapterN: 18, chapterLabel: '판정 · 파손 분석 · 인증', section: '18.4 파면 읽기와 파손 분석', keywords: ['파면', 'fractography', '딤플', 'dimple', '벽개', 'cleavage', '줄무늬', 'striation', '파손 분석', 'failure analysis', '부식피로', '부식 피로', 'corrosion fatigue', '응력부식', 'SCC', '해수'], snippet: '파면 무늬의 뜻, 피로·응력부식·부식피로 가르기, 부러진 부품을 다루는 순서' },
 
   // Ch.19 — 데이터시트 읽기 · 출처 · FAQ
   { ch: 'ch19', chapterN: 19, chapterLabel: '데이터시트 읽기 · 출처 · FAQ', keywords: ['datasheet', 'typical', 'minimum', 'A-basis', 'B-basis', 'MMPDS', '신뢰도', 'confidence', 'measured', 'handbook', 'class', 'derived'], snippet: 'typical / min / A-basis / B-basis 의 의미 + 4 confidence 라벨' },
@@ -133,6 +137,17 @@ export const GLOSSARY_ENTRIES: GuideIndexEntry[] = Object.entries(GLOSSARY.terms
   termSlug: slug,
   keywords: [t.display, ...(t.surface_forms || [])],
   snippet: t.short,
+}));
+
+/** 계보 노드 — 합금 이름으로 찾으면 그 합금의 계보 카드로 간다. */
+export const LINEAGE_ENTRIES: GuideIndexEntry[] = LINEAGE.nodes.map((n) => ({
+  ch: 'ch10',
+  chapterN: 10,
+  chapterLabel: '재료 개발 계보',
+  section: n.name,
+  href: nodeHref(n),
+  keywords: [n.name, n.sub],
+  snippet: n.why,
 }));
 
 /** H8 확장 — 검색어 토큰(공백 분리, 소문자). 2자 미만 토큰은 버린다. */
@@ -171,7 +186,7 @@ export function searchGuide(q: string, limit = 12): GuideIndexEntry[] {
   /* H6 W3-5 — 같은 챕터의 같은 섹션이 수동에도 있으면 수동을 남기고 파생은 뺀다(중복 표시 방지). */
   const manualKey = new Set(GUIDE_INDEX.map((e) => `${e.ch}|${e.section || ''}`));
   const derived = HEADING_ENTRIES.filter((e) => !manualKey.has(`${e.ch}|${e.section || ''}`));
-  const ordered = [...GUIDE_INDEX, ...derived.filter((e) => !e.kind), ...derived.filter((e) => !!e.kind), ...GLOSSARY_ENTRIES];
+  const ordered = [...GUIDE_INDEX, ...derived.filter((e) => !e.kind), ...derived.filter((e) => !!e.kind), ...GLOSSARY_ENTRIES, ...LINEAGE_ENTRIES];
   const scored = ordered.map((e, i) => ({ e, i, s: scoreEntry(e, tokens) })).filter((x) => x.s > 0);
   scored.sort((a, b) => (b.s - a.s) || (a.i - b.i));
   return scored.slice(0, limit).map((x) => x.e);

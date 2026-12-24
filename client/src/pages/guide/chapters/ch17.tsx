@@ -81,7 +81,7 @@ export default function ch17Body() {
 
           <H3>17.6 고온 · 크리프 · 마모</H3>
           <p className={P}><b>크리프</b>는 항복보다 낮은 힘이라도 고온에서 오래 받으면 천천히 늘어나는 현상이다. 시험은 온도와 하중을 고정하고 늘어나는 속도와 끊어지는 시간을 잰다(<ExtLink href="https://store.astm.org/e0139-24.html">ASTM E139</ExtLink>). 상온 인장이 같아도 크리프는 크게 갈린다. LPBF 의 잔 결정립은 상온 강도에는 유리하지만 고온 크리프에는 불리하기 때문이다.</p>
-          <p className={P}>LPBF Inconel 718 을 650 °C 에서 견준 연구에서는 HIP 뒤 곧바로 Aging 한 조건의 파단 시간이 약 800시간으로 가장 길었다(<ExtLink href="https://doi.org/10.3390/ma11060996">Kuo 외 2018</ExtLink>). 단조재용 열처리를 그대로 옮기는 것이 답이 아닐 수 있다는 뜻이다. 짧은 시험으로 긴 수명을 어림하는 식은 {sec('7.4')}에 있다. 시험 시간보다 훨씬 먼 수명으로 늘려 잡으면 그사이 석출상이 변해 틀릴 수 있다.</p>
+          <p className={P}>LPBF Inconel 718 을 650 °C, 550 MPa 로 당긴 연구가 그 예다(<ExtLink href="https://doi.org/10.3390/ma11060996">Kuo 외 2018</ExtLink>). 끊어지기까지 걸린 시간은 As-built 가 270시간, 단조재처럼 980 °C 에서 Solution treatment 하고 Aging 한 것이 134시간, Solution treatment 를 1065 °C 로 올린 것이 426시간, HIP 뒤 곧바로 Aging 한 것이 677시간이었다. 상온 강도를 올리는 단조재용 열처리가 크리프 수명은 절반으로 줄인 셈이다. 짧은 시험으로 긴 수명을 어림하는 식은 {sec('7.4')}에 있다. 시험 시간보다 훨씬 먼 수명으로 늘려 잡으면 그사이 석출상이 변해 틀릴 수 있다.</p>
           <p className={P}><b>마모</b>는 핀이나 볼을 원판에 눌러 돌리는 시험(<ExtLink href="https://store.astm.org/g0099-23.html">ASTM G99</ExtLink>)이 대표적이다. 닳은 부피를 하중과 거리로 나눈 비마모율(mm³/(N·m))을 쓴다. 마찰계수가 낮다고 덜 닳는 것은 아니다. 하중, 속도, 상대 재료, 습도가 다른 두 시험은 비교하지 않는다.</p>
 
           {physBody()}

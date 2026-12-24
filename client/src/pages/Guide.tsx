@@ -7,7 +7,7 @@
  * 방법을 보여주기 위한 예시이며 특정 재료의 측정값이 아님.
  */
 import { Link, useParams, useLocation } from 'wouter';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, GraduationCap, ListChecks, Sigma, BookOpen, Compass, Rocket, ChevronDown, Search, X } from 'lucide-react';
 import { searchGuide, searchTokens, type GuideIndexEntry } from './guide/index-entries';
 import { GuideSearchHit, KIND_BADGE } from './guide/GuideSearchHit';
@@ -102,6 +102,17 @@ export default function Guide() {
     window.addEventListener('pushState', top);
     return () => window.removeEventListener('pushState', top);
   }, []);
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || el?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   /* 랜딩의 기존 #chX 앵커(학습경로·CTA·흐름도 SVG 포함)를 위임 처리 → /guide/chX SPA 이동.
      앵커 개별 수정 없이 한 곳에서 라우팅(멀티페이지에서 챕터는 별도 페이지이므로). */
   const onLandingAnchorClick = (e: React.MouseEvent) => {
@@ -128,6 +139,7 @@ export default function Guide() {
     setSearchQ(''); setSearchOpen(false); setSearchSel(0);
     // W6+ — 글로서리 용어는 전용 term 페이지로 SPA 이동.
     if (e.termSlug) { navigate(`/guide/term/${e.termSlug}`); return; }
+    if (e.href) { navigate(e.href); return; }
     // H6 A-1 — 멀티페이지 라우팅에서 챕터는 별도 페이지: hash+getElementById 는 랜딩/타 챕터에
     // 대상 요소가 없어 무동작이었음 → 경로 네비게이션으로 교체.
     navigate(`/guide/${e.ch}${e.section ? `#${encodeURIComponent(e.section)}` : ''}`);
@@ -153,6 +165,7 @@ export default function Guide() {
         <div className="ml-auto relative flex-1 max-w-[280px] sm:max-w-[360px] min-w-0">
           <Search className="w-3.5 h-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-sidebar-foreground/40 pointer-events-none" />
           <input
+            ref={searchRef}
             type="text"
             value={searchQ}
             onChange={(e) => { setSearchQ(e.target.value); setSearchOpen(true); setSearchSel(0); }}
@@ -235,7 +248,7 @@ export default function Guide() {
           </div>
           {/* 시작 팁 — 단축키·검색 패턴·언어/단위. 한 줄로 자연스럽게. */}
           <p className="text-[11px] text-muted-foreground mt-3 leading-relaxed">
-            <b className="text-foreground/80">단축키</b>: <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">/</kbd> 검색 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 온보딩 다시 보기 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">c</kbd> 비교 열기(탐색기) ·
+            <b className="text-foreground/80">단축키</b>: <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">/</kbd> 검색 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 온보딩 다시 보기(탐색기) · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">c</kbd> 비교 열기(탐색기) ·
             <span className="ml-1"><b className="text-foreground/80">검색</b>은 약어·구분자 무시(<span className="font-mono">ti6al4v</span>·<span className="font-mono">316l</span>·<span className="font-mono">ss316</span>).</span>
             <span className="ml-1">우측 상단에서 <b>한/EN</b>·<b>SI/Imperial</b> 전환.</span>
           </p>
@@ -297,7 +310,7 @@ export default function Guide() {
             </div>
           </div>
           <p className="text-[11px] text-muted-foreground mt-3 italic">
-            💡 chapter 별 학습 목표 + 진행률은 본문 상단에 표시. 단축키 <kbd className="px-1 py-0.5 rounded bg-background border border-border font-mono text-[9px]">/</kbd> 으로 chapter 내부 검색 가능.
+            💡 chapter 별 학습 목표 + 진행률은 본문 상단에 표시. 단축키 <kbd className="px-1 py-0.5 rounded bg-background border border-border font-mono text-[9px]">/</kbd> 를 누르면 가이드 검색으로 갑니다.
           </p>
         </div>
 
@@ -616,6 +629,7 @@ export default function Guide() {
           learn={[
             '요구값으로 대체 후보를 좁히고, 대표값과 규격 최소값을 구분하는 법',
             '남은 결함과 응력비가 피로에 주는 영향, 빌드 시간과 비용 어림',
+            '축 · 브래킷 · 금형 · 구리 부품 · CT 기공 · 수량별 비용, 여섯 질문을 처음부터 끝까지 푼 예',
             '게이지 길이·전도도·경도 눈금·단위가 다른 숫자를 나란히 놓는 법',
           ]}
         >

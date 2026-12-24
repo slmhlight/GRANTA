@@ -6,14 +6,14 @@
 
 import { useState, useMemo, useRef } from 'react';
 import { useT, useLang } from '@/lib/i18n';
-import { X, SlidersHorizontal, ArrowUp, ArrowDown, Download, FileImage, Hexagon, Table as TableIcon, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, SlidersHorizontal, ArrowUp, ArrowDown, Download, FileImage, Hexagon, Table as TableIcon, ChevronDown, ChevronUp, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuCheckboxItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import { propValue, propBound, propRange } from '@/lib/materials';
 import type { Material, PropertyRange } from '@/lib/materials';
 import { ALL_NUMERIC_PROPERTIES } from '@/lib/materials';
 import { familyColor, propColor, CONFIDENCE, CONFIDENCE_ORDER, type ConfidenceLevel } from '@/lib/material-colors';
-import { formatPrice } from '@/lib/unit-convert';
+import { formatPrice, type UnitSystem } from '@/lib/unit-convert';
 import { useUnitSystem, displayNumber, displayUnit } from '@/lib/unit-context';   // AUD F01
 import { machiningCostBand, htCostBand, computeCEIIW, computeCET, computePcm } from '@/lib/welding-machinability';
 import { resolveMachinability, resolvePolymerMachinability } from '@/lib/process-guidance';
@@ -25,6 +25,8 @@ const PALETTE = ['#0066CC', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2
 
 interface ComparePanelProps {
   materials: Material[];
+  /** 범위·출처까지 받았는가 — 받는 중에는 빈칸 섞인 CSV 를 내보내지 않는다. */
+  detailsReady?: boolean;
   onRemove: (id: string) => void;
   onClose: () => void;
   onClear?: () => void; // 전체 비우기
@@ -48,7 +50,34 @@ const typOf = propValue;
 
 type Sort = { key: string; dir: 'asc' | 'desc' } | null;
 
-export function ComparePanel({ materials, onRemove, onClose, onClear, onSelect }: ComparePanelProps) {
+/** 비교표 CSV — 값 열에는 숫자만 둔다(범위를 같은 칸에 적으면 표 계산에서 글자로 읽힌다). 범위·표본 수·근거는 옆 열로. */
+export function compareCsv(materials: Material[], props: { key: string | number | symbol; label: string; unit?: string }[], sys: UnitSystem, lang: 'ko' | 'en'): string {
+  const ko = lang === 'ko';
+  const num = (k: string, v: number | null | undefined) => {
+    const d = displayNumber(k, v, sys);
+    return d == null ? '' : String(Number(d.toPrecision(5)));
+  };
+  const head = ['ID', 'Material', 'Family', 'Process', ...props.flatMap((p) => {
+    const n = `${p.label} (${displayUnit(p.key as string, p.unit || '', sys)})`;
+    return [n, `${p.label} min`, `${p.label} max`, `${p.label} n`, `${p.label} ${ko ? '근거' : 'basis'}`];
+  }), ko ? '출처' : 'Sources', ko ? '참고' : 'Note'];
+  const priced = props.some((p) => /price|cost/.test(String(p.key)));
+  const rows = materials.map((m) => [
+    m.id, m.name, m.subcategory || '', m.process || '',
+    ...props.flatMap((p) => {
+      const k = p.key as string;
+      const r = propRange(m, k);
+      const c = r?.confidence ? CONFIDENCE[r.confidence] : null;
+      const v = num(k, propValue(m, k));
+      return v === '' ? ['', '', '', '', ''] : [v, num(k, propBound(m, k, 'min')), num(k, propBound(m, k, 'max')), r?.n ? String(r.n) : '', c ? (ko ? c.label : c.labelEn) : ''];
+    }),
+    (m.sources ?? []).map((x) => (x.url ? `${x.label} ${x.url}` : x.label)).join(' | '),
+    priced && m.process === 'LPBF' ? (ko ? '단가는 원소재 시세나 추정이라 LPBF 부품 비용이 아님' : 'Price is a raw-stock or estimated figure, not an LPBF part cost') : '',
+  ]);
+  return [head, ...rows].map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\r\n');
+}
+
+export function ComparePanel({ materials, detailsReady = true, onRemove, onClose, onClear, onSelect }: ComparePanelProps) {
   const t = useT();
   const { lang } = useLang();
   const sysUnits = useUnitSystem();
@@ -153,25 +182,9 @@ export function ComparePanel({ materials, onRemove, onClose, onClear, onSelect }
   const SortIcon = ({ k }: { k: string }) =>
     sort?.key === k ? (sort.dir === 'desc' ? <ArrowDown className="w-3 h-3 inline ml-0.5" /> : <ArrowUp className="w-3 h-3 inline ml-0.5" />) : null;
 
-  // R50d — CSV export. material × selected columns 표 + UTF-8 BOM (Excel KO 호환).
   const exportCSV = () => {
     if (sortedMaterials.length === 0) return;
-    // AUD F01 — CSV 도 화면과 같은 단위계로 내보내고 헤더에 단위를 적는다 (SI 가 아니면 사용자가 이미 고른 단위).
-    const headers = ['Material', 'Family', 'Process', ...selected.map((p) => `${p.label} (${dispU(p.key as string, p.unit)})`)];
-    const rows = sortedMaterials.map((m) => {
-      const row: (string | number)[] = [m.name, m.subcategory || '', m.process || ''];
-      for (const p of selected) {
-        const k = p.key as string;
-        const v = dispN(k, typOf(m, k));
-        const lo = dispN(k, propBound(m, k, 'min')), hi = dispN(k, propBound(m, k, 'max'));
-        if (v == null) row.push('');
-        else if (lo != null && hi != null && hi > lo) row.push(`${fmt(v)} [${fmt(lo)}-${fmt(hi)}]`);
-        else row.push(fmt(v));
-      }
-      return row;
-    });
-    const csv = [headers, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + compareCsv(sortedMaterials, selected, sysUnits, lang)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -180,8 +193,18 @@ export function ComparePanel({ materials, onRemove, onClose, onClear, onSelect }
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  /* R118 — PNG export 모바일 fix. 좁은 viewport 에서 캡쳐 잘림 + html2canvas 호환 문제.
-     해결: windowWidth 강제 (1280) + 캡쳐 대상 원본 width 임시 변경 + 실패 시 사용자 피드백. */
+  const [linkCopied, setLinkCopied] = useState(false);
+  const copyLink = async () => {
+    const url = `${window.location.origin}${import.meta.env.BASE_URL || '/'}?cmp=${materials.map((m) => encodeURIComponent(m.id)).join('.')}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2500);
+    } catch {
+      window.prompt(lang === 'en' ? 'Copy this link' : '이 링크를 복사하세요', url);
+    }
+  };
+
   const exportPNG = async () => {
     const el = tableRef.current;
     if (!el) {
@@ -189,53 +212,25 @@ export function ComparePanel({ materials, onRemove, onClose, onClear, onSelect }
       return;
     }
     setExporting(true);
-    let origWidth = '';
-    let origMinWidth = '';
-    let restored = false;
-    /* R122 — Radar legend 잘림 fix. legend 의 max-h-32 + overflow-y-auto 가 캡쳐 시 일부만 보임.
-       export 전 임시로 max-height + overflow 해제. 캡쳐 후 원복. */
-    const legendElements = el.querySelectorAll<HTMLElement>('.max-h-32');
-    const legendOrig: Array<{ el: HTMLElement; mh: string; ov: string }> = [];
-    legendElements.forEach((leg) => {
-      legendOrig.push({ el: leg, mh: leg.style.maxHeight, ov: leg.style.overflow });
-      leg.style.maxHeight = 'none';
-      leg.style.overflow = 'visible';
-    });
-    const restoreLegend = () => {
-      legendOrig.forEach(({ el: leg, mh, ov }) => { leg.style.maxHeight = mh; leg.style.overflow = ov; });
-    };
-    const restoreWidth = () => {
-      if (restored) return;
-      el.style.width = origWidth;
-      el.style.minWidth = origMinWidth;
-      restoreLegend();
-      restored = true;
-    };
     try {
-      // R121 — html2canvas-pro 사용 (oklch / lab / lch / color-mix 지원). 기존 html2canvas v1 은 modern CSS 미지원.
+      // html2canvas v1 은 oklch·color-mix 를 못 읽는다.
       const { default: html2canvas } = await import('html2canvas-pro');
       const isMobile = window.matchMedia('(max-width: 767px)').matches;
-      // 모바일: 임시로 width 1024 강제 (캡쳐 후 원복)
-      origWidth = el.style.width;
-      origMinWidth = el.style.minWidth;
-      if (isMobile) {
-        el.style.width = '1024px';
-        el.style.minWidth = '1024px';
-      }
-      // scrollHeight 사용하여 overflow 영역 모두 포함
       const canvas = await html2canvas(el, {
         scale: isMobile ? 1.5 : 2,
         backgroundColor: '#ffffff',
         logging: false,
-        windowWidth: isMobile ? 1280 : undefined,
-        scrollX: 0,
-        scrollY: 0,
-        width: el.scrollWidth,
-        height: el.scrollHeight,
         useCORS: true,
+        ...(isMobile ? { windowWidth: 1280 } : {}),
+        /* 스크롤 상자를 그대로 찍으면 화면 밖의 열과 행이 잘린다 — 복제본에서만 펼친다. */
+        onclone: (_doc: Document, node: HTMLElement) => {
+          Object.assign(node.style, { overflow: 'visible', flex: 'none', height: 'auto', maxHeight: 'none', maxWidth: 'none' });
+          if (viewMode === 'table') node.style.width = 'max-content';
+          else if (isMobile) node.style.width = '1024px';
+          node.querySelectorAll<HTMLElement>('.sticky').forEach((x) => { x.style.position = 'static'; });
+          node.querySelectorAll<HTMLElement>('.max-h-32').forEach((x) => { x.style.maxHeight = 'none'; x.style.overflow = 'visible'; });
+        },
       });
-      // 원복
-      restoreWidth();
       canvas.toBlob((blob) => {
         if (!blob) {
           alert('PNG 생성 실패. 브라우저 호환 문제일 수 있습니다.');
@@ -252,7 +247,6 @@ export function ComparePanel({ materials, onRemove, onClose, onClear, onSelect }
       console.error('PNG export failed:', err);
       alert(`PNG 생성 실패: ${err instanceof Error ? err.message : (lang === 'en' ? 'Unknown error' : '알 수 없는 오류')}`);
     } finally {
-      restoreWidth();
       setExporting(false);
     }
   };
@@ -422,7 +416,10 @@ ${panel.outerHTML}
           {/* R50d/R120 — CSV / PNG / PDF export 버튼. 좁은 폭에서 icon-only. */}
           {materials.length > 0 && (
             <>
-              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportCSV} title="CSV 로 내보내기">
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={copyLink} title={lang === 'en' ? 'Copy a link that opens this comparison' : '이 비교를 그대로 여는 링크 복사'} aria-label={lang === 'en' ? 'Copy comparison link' : '비교 링크 복사'}>
+                <Link2 className="w-3 h-3" /> <span className="hidden md:inline">{linkCopied ? (lang === 'en' ? 'Copied' : '복사됨') : (lang === 'en' ? 'Link' : '링크')}</span>
+              </Button>
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportCSV} disabled={!detailsReady} title={detailsReady ? 'CSV 로 내보내기' : '범위와 출처를 받는 중입니다'}>
                 <Download className="w-3 h-3" /> <span className="hidden md:inline">CSV</span>
               </Button>
               <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportPNG} disabled={exporting} title="PNG 이미지로 내보내기">

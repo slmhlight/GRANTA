@@ -11,9 +11,10 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { HelpCircle, X, Filter as FilterIcon } from 'lucide-react';
-import { parseQuery, describeConstraint, QUERY_HELP_EXAMPLES, QUERY_HELP_PROPS, QUERY_HELP_NATURAL_EXAMPLES, type ParsedQuery } from '@/lib/query-dsl';
+import { parseQuery, describeConstraint, isNumericConstraint, QUERY_HELP_EXAMPLES, QUERY_HELP_PROPS, QUERY_HELP_NATURAL_EXAMPLES, type ParsedQuery } from '@/lib/query-dsl';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useT } from '@/lib/i18n';
+import { useUnitSystem } from '@/lib/unit-context';
 /* R167 Phase B — Autocomplete dropdown. */
 import { QueryAutocomplete } from '@/components/QueryAutocomplete';
 import type { PropertyStats } from '@/lib/query-autocomplete';
@@ -32,6 +33,7 @@ export function QueryBar({ value, onChange, matchedCount, totalCount }: QueryBar
   const [draft, setDraft] = useState(value);
   const inputRef = useRef<HTMLInputElement>(null);
   const t = useT();
+  const imperial = useUnitSystem() === 'imperial';
   /* R167 Phase B — Korean IME composition 상태 (compositionstart/end 동안 dropdown 비활성). */
   const [isComposing, setIsComposing] = useState(false);
   /* R167 Phase B — input blur 시 dropdown 강제 닫기. */
@@ -218,6 +220,9 @@ export function QueryBar({ value, onChange, matchedCount, totalCount }: QueryBar
               </span>
             );
           })}
+          {imperial && parsed.constraints.some(isNumericConstraint) && (
+            <span role="note" className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px]">{t('query.siOnly')}</span>
+          )}
           {matchedCount != null && totalCount != null && (
             <span className="ml-auto text-[10px] text-muted-foreground self-center whitespace-nowrap">
               {matchedCount.toLocaleString()} / {totalCount.toLocaleString()} {t('query.matched')}

@@ -861,7 +861,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
                 </div>
                 <div className="max-h-60 overflow-auto py-1">
                   {selectedIds.map((id) => { const m = materials.find((x) => x.id === id); return m ? (
-                    <div key={id} className="px-3 py-1 truncate hover:bg-muted/50" title={m.name}>{m.name}</div>
+                    <button key={id} type="button" onClick={() => onMaterialClick?.(m)} className="block w-full text-left px-3 py-1 truncate hover:bg-muted/50 hover:text-accent" title={m.name}>{m.name}</button>
                   ) : null; })}
                 </div>
               </PopoverContent>

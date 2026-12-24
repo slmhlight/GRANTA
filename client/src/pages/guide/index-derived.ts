@@ -2014,21 +2014,22 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch12",
     "chapterN": 12,
     "chapterLabel": "대체 판단과 환산",
-    "section": "316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)",
+    "section": "같은 IN718 부품 하나, 10.8 h (단가는 모두 연습용 가정)",
     "kind": "step",
     "keywords": [
-      "L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)",
-      "100",
-      "cm³",
+      "같은 IN718 부품 하나, 10.8 h (단가는 모두 연습용 가정)",
+      "같은",
+      "IN718",
       "부품",
       "하나",
       "10.8",
       "단가는",
       "모두",
       "연습용",
-      "가정"
+      "가정",
+      "in718"
     ],
-    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: 316L 100 cm³ 부품 하나, 10.8 h (단가는 모두 연습용 가정)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.5 빌드 시간과 비용 어림 › 단계: 같은 IN718 부품 하나, 10.8 h (단가는 모두 연습용 가정)"
   },
   {
     "ch": "ch12",
@@ -2107,11 +2108,254 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch12",
     "chapterN": 12,
     "chapterLabel": "대체 판단과 환산",
-    "section": "12.8 출처",
+    "section": "12.8 처음부터 끝까지 — 실제 질문 여섯 개",
+    "keywords": [
+      "처음부터 끝까지 — 실제 질문 여섯 개",
+      "처음부터",
+      "끝까지",
+      "실제",
+      "질문",
+      "여섯"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "요구값을 규격 최소값으로 적는다",
+    "kind": "step",
+    "keywords": [
+      "요구값을 규격 최소값으로 적는다",
+      "요구값을",
+      "규격",
+      "최소값으로",
+      "적는다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 요구값을 규격 최소값으로 적는다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "LPBF 17-4PH 와 견준다",
+    "kind": "step",
+    "keywords": [
+      "LPBF 17-4PH 와 견준다",
+      "LPBF",
+      "17",
+      "4PH",
+      "견준다",
+      "lpbf"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: LPBF 17-4PH 와 견준다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "왜 H1025 였는지 되묻는다",
+    "kind": "step",
+    "keywords": [
+      "왜 H1025 였는지 되묻는다",
+      "H1025",
+      "였는지",
+      "되묻는다",
+      "h1025"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 왜 H1025 였는지 되묻는다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "같은 이름부터 찾지 않는다",
+    "kind": "step",
+    "keywords": [
+      "같은 이름부터 찾지 않는다",
+      "같은",
+      "이름부터",
+      "찾지",
+      "않는다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 같은 이름부터 찾지 않는다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "규격 최소값과 밀도로 거른다",
+    "kind": "step",
+    "keywords": [
+      "규격 최소값과 밀도로 거른다",
+      "규격",
+      "최소값과",
+      "밀도로",
+      "거른다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 규격 최소값과 밀도로 거른다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "인장강도가 정말 필요한 요구인지 본다",
+    "kind": "step",
+    "keywords": [
+      "인장강도가 정말 필요한 요구인지 본다",
+      "인장강도가",
+      "정말",
+      "필요한",
+      "요구인지",
+      "본다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 인장강도가 정말 필요한 요구인지 본다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "경도를 범위로 적는다",
+    "kind": "step",
+    "keywords": [
+      "경도를 범위로 적는다",
+      "경도를",
+      "범위로",
+      "적는다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 경도를 범위로 적는다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "같은 합금의 LPBF 상태를 본다",
+    "kind": "step",
+    "keywords": [
+      "같은 합금의 LPBF 상태를 본다",
+      "같은",
+      "합금의",
+      "LPBF",
+      "상태를",
+      "본다",
+      "lpbf"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 같은 합금의 LPBF 상태를 본다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "경도를 낮출 길을 찾는다",
+    "kind": "step",
+    "keywords": [
+      "경도를 낮출 길을 찾는다",
+      "경도를",
+      "낮출",
+      "길을",
+      "찾는다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 경도를 낮출 길을 찾는다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "전도도를 열전도도로 옮긴다",
+    "kind": "step",
+    "keywords": [
+      "전도도를 열전도도로 옮긴다",
+      "전도도를",
+      "열전도도로",
+      "옮긴다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 전도도를 열전도도로 옮긴다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "LPBF CuCrZr 의 상태를 견준다",
+    "kind": "step",
+    "keywords": [
+      "LPBF CuCrZr 의 상태를 견준다",
+      "LPBF",
+      "CuCrZr",
+      "상태를",
+      "견준다",
+      "lpbf",
+      "cucrzr"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: LPBF CuCrZr 의 상태를 견준다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "열처리 온도를 고른다",
+    "kind": "step",
+    "keywords": [
+      "열처리 온도를 고른다",
+      "열처리",
+      "온도를",
+      "고른다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 열처리 온도를 고른다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "결함을 √area 로 바꾼다",
+    "kind": "step",
+    "keywords": [
+      "결함을 √area 로 바꾼다",
+      "결함을",
+      "√area",
+      "바꾼다"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 결함을 √area 로 바꾼다"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "얼마나 작아야 하나",
+    "kind": "step",
+    "keywords": [
+      "얼마나 작아야 하나",
+      "얼마나",
+      "작아야",
+      "하나"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 얼마나 작아야 하나"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "다른 부품은 CT 로 거를 수 있나",
+    "kind": "step",
+    "keywords": [
+      "다른 부품은 CT 로 거를 수 있나",
+      "다른",
+      "부품은",
+      "CT",
+      "거를",
+      "있나",
+      "ct"
+    ],
+    "snippet": "Ch.12 대체 판단과 환산 › 12.8 처음부터 끝까지 — 실제 질문 여섯 개 › 단계: 다른 부품은 CT 로 거를 수 있나"
+  },
+  {
+    "ch": "ch12",
+    "chapterN": 12,
+    "chapterLabel": "대체 판단과 환산",
+    "section": "12.9 출처",
     "keywords": [
       "출처"
     ],
-    "snippet": "Ch.12 대체 판단과 환산 › 12.8 출처"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.9 출처"
   },
   {
     "ch": "ch13",
@@ -3091,17 +3335,20 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch14",
     "chapterN": 14,
     "chapterLabel": "LPBF 부품 열처리",
-    "section": "As-built 가 이미 넘는다",
+    "section": "As-built 가 강도는 넘지만 가로 연신이 아슬하다",
     "kind": "step",
     "keywords": [
-      "As-built 가 이미 넘는다",
+      "As-built 가 강도는 넘지만 가로 연신이 아슬하다",
       "As",
       "built",
-      "이미",
-      "넘는다",
+      "강도는",
+      "넘지만",
+      "가로",
+      "연신이",
+      "아슬하다",
       "as"
     ],
-    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 가 이미 넘는다"
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: As-built 가 강도는 넘지만 가로 연신이 아슬하다"
   },
   {
     "ch": "ch14",
@@ -4191,6 +4438,29 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch18",
     "chapterN": 18,
     "chapterLabel": "판정과 보고",
+    "section": "세 기준이 갈리는 경우 — 316L 시편 6개, 요구 항복 ≥ 450 MPa (가상 값)",
+    "kind": "step",
+    "keywords": [
+      "세 기준이 갈리는 경우 — 316L 시편 6개, 요구 항복 ≥ 450 MPa (가상 값)",
+      "기준이",
+      "갈리는",
+      "경우",
+      "316L",
+      "시편",
+      "6개",
+      "요구",
+      "항복",
+      "450",
+      "MPa",
+      "가상",
+      "mpa"
+    ],
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 세 기준이 갈리는 경우 — 316L 시편 6개, 요구 항복 ≥ 450 MPa (가상 값)"
+  },
+  {
+    "ch": "ch18",
+    "chapterN": 18,
+    "chapterLabel": "판정과 보고",
     "section": "10 개 빌드의 Z 방향 항복강도 평균 (가상, MPa)",
     "kind": "step",
     "keywords": [
@@ -4848,6 +5118,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "solution-treatment": [
     {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -4869,7 +5145,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
-      "section": "17.10 부식 · 수소 · 누설"
+      "section": "17.6 고온 · 크리프 · 마모"
     },
     {
       "ch": "ch18",
@@ -4889,6 +5165,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch9",
       "chapterN": 9,
       "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
     },
     {
       "ch": "ch11",
@@ -5720,12 +6002,32 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "17.10 부식 · 수소 · 누설"
     }
   ],
+  "corrosion-fatigue": [
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
+    }
+  ],
   "scc": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
     {
       "ch": "ch9",
       "chapterN": 9,
       "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
       "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.8 처음부터 끝까지 — 실제 질문 여섯 개"
     },
     {
       "ch": "ch14",
@@ -5738,6 +6040,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
       "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
     }
   ],
   "intergranular": [
@@ -6057,8 +6365,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch12",
       "chapterN": 12,
-      "chapterLabel": "대체 판단과 환산",
-      "section": "12.2 결함이 피로를 얼마나 깎나"
+      "chapterLabel": "대체 판단과 환산"
     },
     {
       "ch": "ch13",
@@ -6249,6 +6556,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 9,
       "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
       "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    },
+    {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.8 처음부터 끝까지 — 실제 질문 여섯 개"
     },
     {
       "ch": "ch14",
@@ -6566,6 +6879,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
+    },
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.2 보 — 하중·지지조건별 처짐과 모멘트"
     },
     {
       "ch": "ch9",
@@ -7504,6 +7823,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "x-ray-ct": [
     {
+      "ch": "ch12",
+      "chapterN": 12,
+      "chapterLabel": "대체 판단과 환산",
+      "section": "12.8 처음부터 끝까지 — 실제 질문 여섯 개"
+    },
+    {
       "ch": "ch15",
       "chapterN": 15,
       "chapterLabel": "측정의 기초",
@@ -7662,7 +7987,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
-      "section": "12.8 출처"
+      "section": "12.9 출처"
     },
     {
       "ch": "ch13",
@@ -7681,6 +8006,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 15,
       "chapterLabel": "측정의 기초",
       "section": "15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.7 분말 시험 — 로트 확인과 재사용 관리"
     },
     {
       "ch": "ch17",

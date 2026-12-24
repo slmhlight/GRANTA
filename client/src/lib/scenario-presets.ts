@@ -69,6 +69,8 @@ export type ScenarioResult = {
   filters: Partial<FilterState>;
   summary: { label: string; value: string }[];
   fieldErrors?: Record<string, string>;
+  /** 산출 결과를 읽을 때의 주의 한 문단. */
+  note?: string;
 };
 
 export type ScenarioConfigurator = {
@@ -340,6 +342,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
             { label: '필요 σy (SF 포함)', value: `≥ ${round0(needSy)} MPa` },
             ...(procs.length > 0 ? [{ label: '공정 제약', value: procs.join(' / ') }] : []),
           ],
+          note: `${needE_GPa > 210 ? '필요 E 가 강(약 210 GPa)보다 큽니다. 재료로 풀 문제가 아니라 단면이 작다는 뜻이니, 하중 방향의 높이 h 를 키우거나 하중을 강축으로 받게 돌리세요. ' : ''}필요 E 는 지금 단면을 그대로 둔다는 조건의 값입니다. 알루미늄처럼 E 가 낮은 재료는 이 필터에서 빠지지만, h 를 조금 키우면(강성은 h³ 에 비례) 강보다 가볍게 같은 처짐을 맞출 수 있습니다. 단면을 바꿀 수 있는 부품이면 치수를 바꿔 다시 계산해 보세요.`,
         };
       },
     },

@@ -231,6 +231,7 @@ export const TRANSLATIONS: Record<string, Record<Lang, string>> = {
   'home.cardsHint.action': { ko: 'Cards 로 전환', en: 'Switch to Cards' },
   'query.help.tokens': { ko: '지원 token', en: 'Supported tokens' },
   'query.help.rangeNote': { ko: '※ 범위 property 의 경우 > 는 max 비교, < 는 min 비교 (가장 너그러운 매칭). = 는 typical ±10%, ~ 는 ±20%.', en: 'Note: for range properties, > compares max, < compares min (most permissive). = matches typical ±10%, ~ ±20%.' },
+  'query.siOnly': { ko: '이 칸의 숫자는 화면 단위와 상관없이 SI(MPa · GPa · g/cm³ · °C)로 읽습니다', en: 'Numbers typed here are always read as SI (MPa · GPa · g/cm³ · °C), whatever units are displayed' },
   'query.matched': { ko: '일치', en: 'match' },
 
   'spec.label': { ko: '표준 spec', en: 'Standards' },

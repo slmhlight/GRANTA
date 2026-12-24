@@ -348,7 +348,7 @@ export const FAMILIES: AlloyHtFamily[] = [
         code: 'As-built',
         title: 'As-built (LPBF / DMLS) — α-Al + eutectic Si network',
         process: 'No post-heat. Microstructure: fine α-Al cell (~0.5 μm) surrounded by eutectic Si network.\n' +
-                 '결정질화 (solidification rate ~10⁶ K/s) 로 normal cast 보다 σy 50% ↑.',
+                 '냉각이 매우 빨라(~10⁶ K/s) 조직이 고와서 일반 주물보다 항복이 약 1.5배 높다.',
         resulting: 'AlSi10Mg LPBF as-built: σy 250-280 MPa · UTS 430-460 MPa · El 6-10% · 잔류응력 200 MPa+',
         useCase: '경량 brackets, heat exchangers, fluidic manifolds. 잔류응력 우려 시 stress-relief 권장.',
         caveat: '잔류응력 200 MPa 이상 — 박판 / overhang 부품 cracking 위험. Stress-relief 또는 T5 권장.',
@@ -356,10 +356,10 @@ export const FAMILIES: AlloyHtFamily[] = [
       },
       'stress-relieved': {
         code: 'Stress-relieved',
-        title: 'Stress-relieved 300°C / 2 h — 잔류응력 해소 + 강도 유지',
-        process: 'Furnace 300°C / 2 h / FC (slow furnace cooling).\nMg 석출은 partially preserved → as-built 대비 강도 손실 작음.',
-        resulting: 'σy 200-230 MPa · UTS 380-420 MPa · El 8-12% · 잔류응력 < 50 MPa',
-        useCase: '정밀 machining 부품 — distortion 회피. As-built 대비 σy 15% ↓ but ductility ↑.',
+        title: 'Stress-relieved — 잔류응력을 풀고 연성을 얻는 대신 강도를 내준다',
+        process: 'EOS 270 °C / 90 분 · ASTM F3318 285 ± 14 °C / 120 분 · 공랭.\nSi 네트워크가 끊어져 항복이 As-built 보다 20–40 % 내려가고 연신은 늘어난다.',
+        resulting: 'AlSi10Mg LPBF: σy 155-200 MPa · UTS 280-310 MPa · El 9-17% (제조사 자료, 온도와 층 두께에 따라 다름)',
+        useCase: '플레이트에서 떼기 전 변형 방지, 절삭 부품. 항복 200 MPa 이상이 필요하면 직접 Aging 이나 T6 을 견준다.',
         source: 'EOS AlSi10Mg datasheet / Renishaw AM process guide',
       },
       't6': {
@@ -367,35 +367,35 @@ export const FAMILIES: AlloyHtFamily[] = [
         title: 'T6 — solution + WQ + artificial aged (peak strength)',
         process: 'Solution 525-535°C / 1-6 h / WQ → Aged 160-170°C / 6-10 h / AC.\n' +
                  'Mg₂Si precipitate peak — 강도 ↑↑.\n' +
-                 '단, LPBF 부품은 solution 시 eutectic Si network 분해 → ductility 변동.',
-        resulting: 'AlSi10Mg T6 (LPBF): σy 230-290 MPa · UTS 330-380 MPa · El 3-6%\n' +
+                 '단, LPBF 부품은 Solution treatment 에서 Si 네트워크가 둥근 입자로 바뀌어 강도가 내려가고 연신과 열전도도가 오른다.',
+        resulting: 'AlSi10Mg T6 (LPBF): σy 210-260 MPa · UTS 300-320 MPa · El 5-11% (EOS, 층이 두꺼울수록 낮음)\n' +
                    'Cast A357 T6: σy 250-280 MPa · UTS 310-340 MPa · El 5-7%',
-        useCase: 'Critical 부품 — strength 우선, ductility 약간 손실 허용.',
-        caveat: 'LPBF AlSi10Mg 는 T6 후 ductility 가 as-built 보다 낮을 수 있음 (Si 분해 + 입계 변화).\n' +
-                 '고연성 필요 시 stress-relieved 또는 modified-T6 (lower solution temp) 권장.',
+        useCase: '열전도도와 연신이 함께 필요한 부품. 인장강도가 우선이면 As-built 나 직접 Aging 이 더 높다.',
+        caveat: '530 °C 부근에서 수소 기공이 자라 결함률이 늘 수 있다(EOS 0.04 % → 0.1–0.2 %).\n' +
+                 '수랭 때 얇은 부위가 뒤틀린다. 층이 두꺼운 세트에서는 연신이 5–8 % 로 떨어진다.',
         source: 'EOS AlSi10Mg / Renishaw / AMS 4289 (A357)',
       },
-      'aged': { // alias for T6
+      'aged': {
         code: 'Aged',
-        title: 'Aged (T6 equivalent) — peak strength',
-        process: 'Solution + WQ + artificial aging — see T6 above.',
-        resulting: '~T6: σy 230-290 MPa · UTS 330-380 MPa',
-        useCase: 'AlSi cast/AM heat-treatable 표준.',
-        source: 'EOS / AMS 4289',
+        title: 'Direct aged — Solution treatment 없이 바로 Aging (T5 방식)',
+        process: '빌드 뒤 160–190 °C / 6–7 h / 공랭. Si 네트워크가 남아 As-built 의 강도를 지키면서 Mg 석출로 항복이 오른다.',
+        resulting: 'AlSi10Mg (LPBF): σy 240-270 MPa · UTS 365-425 MPa · El 3-10%',
+        useCase: '강도가 우선이고 수랭 변형을 피해야 하는 부품. 연신과 잔류응력 해소는 T6 이나 Stress relief 보다 적다.',
+        source: 'Nikon SLM AlSi10Mg MDS 2026-01 / 3D Systems LaserForm AlSi10Mg',
       },
       'heat-treated': { // alias for T6
         code: 'Heat-Treated',
-        title: 'Heat-Treated (T6) — peak strength',
-        process: 'Solution + WQ + artificial aging — see T6.',
-        resulting: '~T6 results.',
-        useCase: 'AlSi cast/AM peak strength condition.',
+        title: 'Heat-Treated (T6) — Solution treatment + 수랭 + Aging',
+        process: 'EOS: 530 °C / 30 분 / 수랭 + 165 °C / 6 h / 공랭.',
+        resulting: 'AlSi10Mg T6 (LPBF): σy 210-260 MPa · UTS 300-320 MPa · El 5-11% (EOS, 층이 두꺼울수록 낮음)',
+        useCase: '열전도도와 연신이 함께 필요한 부품. 인장강도가 우선이면 As-built 나 직접 Aging 이 더 높다.',
         source: 'EOS AlSi10Mg / AMS 4289',
       },
       'annealed': {
         code: 'Annealed',
         title: 'Annealed (Full-Anneal) — 최대 연성',
         process: 'Furnace 350-400°C / 2-4 h / FC. Si network coarsening + Mg₂Si dissolution.',
-        resulting: 'AlSi10Mg annealed: σy 80-110 MPa · UTS 150-200 MPa · El 15-20%',
+        resulting: '완전 Annealing 한 주물 수준: σy 80-110 MPa · UTS 150-200 MPa · El 15-20%. LPBF 제조사가 Annealed 라 적은 값은 이보다 높다(온도가 낮은 처리로 보인다).',
         useCase: '심한 forming 필요 시. Cold work 후 재 anneal cycle 도 가능.',
         source: 'AA Annealing standards',
       },

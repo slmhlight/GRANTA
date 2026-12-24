@@ -1127,6 +1127,29 @@
     "corrosion-resistance"
    ]
   },
+  "corrosion-fatigue": {
+   "display": "부식피로 (Corrosion Fatigue)",
+   "category": "corrosion",
+   "surface_forms": [
+    "부식피로",
+    "부식 피로",
+    "corrosion fatigue"
+   ],
+   "autolink": [
+    "부식피로",
+    "부식 피로",
+    "corrosion fatigue"
+   ],
+   "short": "부식 환경에서 하중이 되풀이될 때, 공기 중보다 훨씬 이르게 균열이 생기고 자라는 파괴. 바닷물에서는 강에도 피로한도가 없다.",
+   "sources": [
+    "ASM Handbook Vol.13 Corrosion"
+   ],
+   "related": [
+    "scc",
+    "fatigue",
+    "pitting"
+   ]
+  },
   "scc": {
    "display": "응력부식균열 (Stress Corrosion Cracking, SCC)",
    "category": "corrosion",

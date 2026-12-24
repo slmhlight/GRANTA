@@ -121,6 +121,7 @@ export function DefectFatigue() {
           <div>결함이 없을 때의 상한 (≈1.6·HV) {r.ideal.toFixed(0)} MPa 의 {(r.amplitude / r.ideal * 100).toFixed(0)} %</div>
           {r.capped && <div className="text-muted-foreground">결함이 작아 식이 상한을 넘었습니다 — 상한 값으로 표시했습니다.</div>}
           <div className={`pt-1 border-t border-border/40 ${r.amplitude >= target ? 'text-emerald-700' : 'text-rose-700'}`}>
+            {target < r.ideal && <>입력한 √area {area} µm 는 {r.amplitude >= target ? '허용 크기 안입니다.' : <b>허용 크기를 넘습니다.</b>} </>}
             {target >= r.ideal
               ? <>응력진폭 {target} MPa 는 결함이 없어도 이 경도로는 견디기 어렵습니다.</>
               : <>응력진폭 {target} MPa 를 견디려면 √area ≤ <b>{allow > 1000 ? '1000 µm 이상도 가능 (식의 범위 밖)' : `${allow.toFixed(0)} µm`}</b></>}
@@ -190,16 +191,17 @@ export function CriticalCrack() {
         <NumField id="cc-k" label="파괴인성 KIC (MPa√m)" value={KIC} onChange={setKIC} issue={issueOf(issues, 'KIC')} />
         <NumField id="cc-s" label="작용 응력 σ (MPa)" value={sigma} onChange={setSigma} issue={issueOf(issues, 'sigma')} />
         <NumField id="cc-sy" label="항복강도 σy (MPa)" value={sy} onChange={setSy} issue={issueOf(issues, 'sy')} />
-        <Select id="cc-shape" label="균열 모양" value={shape} onChange={setShape} options={[['surface', '반원 표면균열 (깊이 a)'], ['internal', '원판형 내부균열 (지름 2a)'], ['edge', '긴 모서리 균열 (깊이 a)'], ['through', '관통균열 (길이 2a)']]} />
-        <NumField id="cc-w" label="CT 부위의 가장 넓은 폭 (mm)" value={width} onChange={setWidth} issue={issueOf(issues, 'width')} />
+        <Select id="cc-shape" label="균열 모양" value={shape} onChange={setShape} options={[['surface', '반원 표면 (깊이 a)'], ['internal', '원판 내부 (지름 2a)'], ['edge', '긴 모서리 (깊이 a)'], ['through', '관통 (길이 2a)']]} />
+        <NumField id="cc-w" label="CT 부위의 폭 (mm, voxel = 폭/2000)" value={width} onChange={setWidth} issue={issueOf(issues, 'width')} />
       </div>
       <Issues issues={issues} />
       {r && (
         <div className={Out}>
           <div>임계 크기 {shape === 'surface' || shape === 'edge' ? '(깊이 a)' : '(전체 2a)'} ≈ <b className="text-base">{len(r.full)}</b></div>
           <div>CT 로 믿고 잡히는 최소 크기 ≈ <b>{len(r.ctPore)}</b> {r.ctPore < r.full
-            ? <span className="text-emerald-700">— 임계 크기의 1/{(r.full / r.ctPore).toFixed(0)} 이라 미리 찾을 수 있습니다.</span>
+            ? <span>— 한 번에 깨지는 크기의 1/{(r.full / r.ctPore).toFixed(0)} 입니다.</span>
             : <span className="text-rose-700">— 임계 크기보다 커서 CT 로 거를 수 없습니다. 부위를 나눠 찍으세요.</span>}</div>
+          {r.ctPore < r.full && <div className="text-amber-700">반복 하중을 받는 부품은 이 크기로 판정하지 마세요. √area 도구의 허용 크기가 CT 로 잡히는 {len(r.ctPore)} 보다 작으면, CT 에 안 보여도 안전하다고 할 수 없습니다.</div>}
           <div className="text-muted-foreground">평면변형에 필요한 두께 ≥ {len(r.planeStrainB)}</div>
           {r.yieldRatio > 0.8 && <div className="text-amber-700">응력이 항복강도의 80 % 를 넘어 균열 끝의 소성역이 큽니다 — 실제 임계 크기는 이보다 작을 수 있습니다.</div>}
         </div>

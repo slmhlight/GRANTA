@@ -256,7 +256,7 @@
     ]
   ],
   "machinability": "Good",
-  "weldability": "Excellent",
+  "weldability": "Good",
   "corrosion_resistance": "Poor",
   "industry_note": "UNS G41300 / DIN 1.7218 / 25CrMo4 / JIS SCM430 / KS SCM430 / EN16 — Cr-Mo low-alloy steel (C 0.28-0.33, Cr 0.8-1.1, Mo 0.15-0.25). Aircraft tubing (welded tube frame), airframe weldment, motorcycle frame, pressure vessel. 아주 좋은 weldability — GTAW/SMAW (preheat 100°C, PWHT 500°C).",
   "meta": {

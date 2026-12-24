@@ -66,7 +66,7 @@ export default function Home() {
   usePageMeta(null, '적층제조·구조재료 데이터베이스 — 1,000+ 재료 레코드의 범위 물성·인용 데이터시트, Ashby 차트, 비교, 설계 사례.');   // AUD R13
   /* R154 — useMaterialPool: index.json (slim) 즉시 + 4 카테고리 백그라운드 prefetch.
      첫 페인트 8.15 MB → 670 KB (12배 감소). */
-  const { materials, loading, error, ensureCategory, ensureAll, allLoaded, failedCategories } = useMaterialPool();
+  const { materials, loading, error, ensureCategory, ensureAll, allLoaded, loadedCategories, failedCategories } = useMaterialPool();
   /** wouter's search string — re-firing the scenario-apply effect when ScenarioSheet navigates
    *  to /?p=... while Home is already mounted (the empty-dep effect missed in-route URL changes). */
   const search = useSearch();
@@ -367,6 +367,8 @@ export default function Home() {
       // 별도 'URL 정리' 버튼 (배너 닫기 시점) 으로 처리.
     }
     // R227/E14 — 상세 복원: ?d= 가 있으면 materials 로드 후 open (아래 effect).
+    const cmp = (params.get('cmp') || '').split('.').filter(Boolean).slice(0, MAX_COMPARE);
+    if (cmp.length) { setCompareList(cmp); setShowCompare(true); }
     const dId = params.get('d');
     if (dId) pendingDetailIdRef.current = dId;
     // R227/E14 — 상세 활성 탭 복원(?dt=). 뒤로가기로 돌아왔을 때 원래 탭(예: 공정) 유지.
@@ -641,6 +643,13 @@ export default function Home() {
   }, [compareList, showCompare]);
 
   const compareMaterials = materials.filter(m => compareList.includes(m.id));
+  /* 범위·출처는 카테고리 파일에만 있다 — 비교를 열면 담긴 재료의 것을 받는다. */
+  const compareCats = Array.from(new Set(compareMaterials.map((m) => m.category))).sort().join('|');
+  const compareReady = compareCats.split('|').every((c) => !c || loadedCategories.has(c) || failedCategories.includes(c));
+  useEffect(() => {
+    if (!showCompare || !compareCats) return;
+    compareCats.split('|').forEach((c) => { ensureCategory(c).catch(() => { /* 색인 값으로 계속 보여 준다 */ }); });
+  }, [showCompare, compareCats, ensureCategory]);
   const restrictSet = restrictIds ? new Set(restrictIds) : null;
   const viewFiltered = restrictSet ? filtered.filter(m => restrictSet.has(m.id)) : filtered;
 
@@ -1077,6 +1086,7 @@ export default function Home() {
             />
             <ComparePanel
               materials={compareMaterials}
+              detailsReady={compareReady}
               onRemove={id => {
                 setCompareList(prev => prev.filter(i => i !== id));
                 if (compareList.length <= 1) setShowCompare(false);

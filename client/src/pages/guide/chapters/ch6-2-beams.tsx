@@ -60,12 +60,12 @@ export default function beamsBody() {
             <p className="text-sm mb-3 text-foreground/85">
               길이 <F>L = 200 mm</F> 외팔보, 끝 하중 <F>F = 500 N</F>, 처짐 한계 <F>δ ≤ 1 mm</F>. 단면은 <b>관</b>(외경 20·내경 16 mm)으로 시작합니다.
             </p>
-            <Step n={1} title="단면의 I 계산 (6.1)" formula={<>I = π(20⁴ − 16⁴) / 64</>} result={<>≈ <b>4,633 mm⁴</b></>} />
+            <Step n={1} title="단면의 I 계산 (6.1)" formula={<>I = π(20⁴ − 16⁴) / 64</>} result={<>≈ <b>4,637 mm⁴</b></>} />
             <Step n={2} title="필요 E·I 계산" formula={<>E·I = F·L³ / (3·δ) = 500 × 200³ / (3 × 1)</>} result={<>= <b>1.333 × 10⁹ N·mm²</b></>} />
-            <Step n={3} title="필요 E" formula={<>E = 1.333×10⁹ / 4633</>} result={<>≈ <b>288 GPa</b> — 일반 금속(E ≤ 210)으론 안 됨!</>} />
-            <Step n={4} title="단면 키워서 재시도" formula={<>외경 24·내경 20 → I ≈ 8,454 mm⁴</>} result={<>필요 E ≈ <b>158 GPa</b> — 강·티타늄·구리합금 후보</>} note="형상으로 푸는 게 첫 번째 선택" />
-            <Step n={5} title="강도 점검 (σ_b = M/Z)" formula={<>M_max = F·L = 10⁵ N·mm, Z ≈ 704 mm³</>} result={<>σ_b ≈ 142 MPa · SF=2 → 필요 σy ≥ <b>284 MPa</b></>} />
-            <Step n={6} title="앱에서 후보 보기" result={<><b>Modulus ≥ 158</b>, <b>Yield ≥ 284</b> 두 필터로 산점도 + Compare.</>} />
+            <Step n={3} title="필요 E" formula={<>E = 1.333×10⁹ / 4637</>} result={<>≈ <b>288 GPa</b> — 일반 금속(E ≤ 210)으론 안 됨!</>} />
+            <Step n={4} title="단면 키워서 재시도" formula={<>외경 24·내경 20 → I ≈ 8,432 mm⁴</>} result={<>필요 E ≈ <b>158 GPa</b> — 강과 니켈 합금이 후보다</>} note="E 가 114 쯤인 티타늄이나 130 쯤인 구리 합금을 쓰려면 단면을 더 키운다. 형상으로 푸는 것이 첫 번째 선택이다." />
+            <Step n={5} title="강도 점검 (σ_b = M/Z)" formula={<>M_max = F·L = 10⁵ N·mm, Z ≈ 703 mm³</>} result={<>σ_b ≈ 142 MPa · SF=2 → 필요 σy ≥ <b>285 MPa</b></>} />
+            <Step n={6} title="앱에서 후보 보기" result={<><b>Modulus ≥ 158</b>, <b>Yield ≥ 285</b> 두 필터로 산점도 + Compare.</>} />
           </div>
 
           {/* R66 B — Euler-Bernoulli 유도 + 외부 링크 */}

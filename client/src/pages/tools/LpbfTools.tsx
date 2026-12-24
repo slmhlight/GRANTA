@@ -7,7 +7,7 @@ import type { Material } from '@/lib/materials';
 import { comparableOnHV, propValue } from '@/lib/materials';
 import { hardnessConvert, validateHardness } from '@/lib/engineering-calcs';
 import {
-  MATCH_PROPS, METAL_BASES, matchCandidates, metalBase, lpbfWindow, validateLpbfWindow, buildTime, buildTimeWarnings, validateBuildTime,
+  MATCH_PROPS, METAL_BASES, matchCandidates, metalBase, requiredRange, sameAlloy, lpbfEnergy, lpbfWindow, validateLpbfWindow, buildTime, buildTimeWarnings, validateBuildTime,
   partCost, suggestNames, validatePartCost, validateRequirements, type MatchKey, type MetalBase, type Requirements,
 } from '@/lib/decision-calcs';
 import { SPEC_MINIMUMS } from '@/lib/spec-minimums';
@@ -65,7 +65,8 @@ export function LpbfMatch() {
   const pool = useMemo(() => (base === 'all' ? lpbf : lpbf.filter((m) => metalBase(m.subcategory) === base)), [lpbf, base]);
   const issues = validateRequirements(req);
   const rows = useMemo(() => matchCandidates(pool, req, (m, k) => (weak ? m.wk?.[k] ?? readProp(m, k) : readProp(m, k))), [pool, req, weak]);
-  const active = MATCH_PROPS.filter((p) => Number.isFinite(req[p.key]));
+  const active = MATCH_PROPS.flatMap((p) => { const range = requiredRange(p, req); return range ? [{ ...p, ...range }] : []; });
+  const family = useMemo(() => (picked ? lpbf.filter((m) => sameAlloy(m, picked)) : []), [picked, lpbf]);
   const passed = rows.filter((r) => r.failed === 0 && r.unknown === 0).length;
   const shown = rows.slice(0, limit);
 
@@ -90,13 +91,17 @@ export function LpbfMatch() {
     const m = incumbents.find((x) => x.name === name);
     patch(m ? { query: name, req: typicalOf(m), base: 'all', source: 'typical' } : { query: name });
   };
-  const setOne = (k: MatchKey, raw: string) => {
+  const setOne = (k: MatchKey | 'hardness_max', raw: string) => {
     const next = { ...req };
     if (raw === '') delete next[k]; else next[k] = Number(raw);
     patch({ req: next, source: 'manual' });
   };
+  const setHrc = (k: 'hardness' | 'hardness_max', raw: string) => {
+    const v = Number(raw), hv = raw !== '' && !validateHardness('HRC', v).length ? hardnessConvert('HRC', v).HV : null;
+    if (hv != null) patch({ req: { ...req, [k]: Math.round(hv) }, source: 'manual' });
+  };
   const below = (m: IndexRow, k: MatchKey) => m.lo?.[k] != null && (m.lo[k] as number) < (req[k] as number);
-  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false };
+  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false };
   return (
     <ToolCard
       title="LPBF 대체 후보 비교"
@@ -143,10 +148,13 @@ export function LpbfMatch() {
           {kNow != null && kNow >= 100 && req.thermal_conductivity == null && <p>열이나 전기를 나르는 부품이면 열전도도 요구({kNow} W/m·K)도 넣으세요. 넣지 않으면 열을 잘 못 나르는 강·티타늄도 통과합니다.</p>}
           {source === 'spec' && spec && <p>{spec.form} 기준. 출처: <a href={spec.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{spec.src}</a>. {specs.length > 1 && '치수에 따라 최소값이 다르니 부품이 아니라 원소재의 단면으로 고르세요. '}규격 원문이 아니므로 발주 전에 도면이 인용한 개정판으로 확인하세요.</p>}
           {source === 'spec' && spec?.note && <p className="text-amber-700">{spec.note}</p>}
+          <p data-testid="mt-family">{family.length
+            ? <><b>같은 합금의 LPBF 자료 {family.length}개</b> — {family.map((m, i) => <span key={m.id}>{i > 0 && ' · '}<Link href={`/?d=${m.id}`} className="text-accent hover:underline">{m.name.split(' — ')[1] ?? m.name}</Link></span>)}. 열처리가 다르면 다른 재료로 보세요. 지금 부품과 같은 열처리가 이 가운데 없으면 앱의 숫자로는 정할 수 없고, 그 열처리를 한 LPBF 시편의 값을 업체에 요청해야 합니다.</>
+            : <><b>이 합금의 LPBF 자료는 이 앱에 없습니다.</b> 아래 후보는 모두 다른 합금입니다.</>}</p>
         </div>
       )}
       <fieldset className="mb-2">
-        <legend className={Lab}>요구값 (밀도만 상한, 나머지는 하한)</legend>
+        <legend className={Lab}>요구값 (밀도는 상한, 경도는 하한과 상한, 나머지는 하한)</legend>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {MATCH_PROPS.map((p) => {
             const bad = issueOf(issues, p.key);
@@ -157,16 +165,20 @@ export function LpbfMatch() {
               </div>
             );
           })}
+          <div>
+            <label htmlFor="mt-hardness_max" className="text-[10.5px] text-muted-foreground block mb-0.5">경도 상한 ≤ (HV)</label>
+            <input id="mt-hardness_max" type="number" min="0" step="any" aria-invalid={issueOf(issues, 'hardness_max') ? true : undefined} className={In + ' w-full' + (issueOf(issues, 'hardness_max') ? ' border-rose-400' : '')} value={req.hardness_max ?? ''} onChange={(e) => setOne('hardness_max', e.target.value)} />
+          </div>
         </div>
       </fieldset>
       <div className="text-[11px] text-muted-foreground mb-2 space-y-1">
         <p className="flex flex-wrap items-center gap-1">
-          <label htmlFor="mt-hrc">경도를 HRC 로 알고 있으면</label>
-          <input id="mt-hrc" type="number" min="20" max="68" step="any" className={In + ' w-20'} onChange={(e) => {
-            const v = Number(e.target.value), hv = e.target.value !== '' && !validateHardness('HRC', v).length ? hardnessConvert('HRC', v).HV : null;
-            if (hv != null) patch({ req: { ...req, hardness: Math.round(hv) }, source: 'manual' });
-          }} />
-          <span>→ 경도 칸에 HV 로 들어갑니다(강 전용, ASTM E140).</span>
+          <span>경도를 HRC 로 알고 있으면</span>
+          <label htmlFor="mt-hrc">하한</label>
+          <input id="mt-hrc" type="number" min="20" max="68" step="any" className={In + ' w-16'} onChange={(e) => setHrc('hardness', e.target.value)} />
+          <label htmlFor="mt-hrc-max">상한</label>
+          <input id="mt-hrc-max" type="number" min="20" max="68" step="any" className={In + ' w-16'} onChange={(e) => setHrc('hardness_max', e.target.value)} />
+          <span>→ 위 칸에 HV 로 들어갑니다(강 전용, ASTM E140). ‘36 이하’처럼 상한만 있는 요구는 상한 칸에만 넣으세요.</span>
         </p>
         {req.max_service_temp != null && <p>최고 사용온도는 자료마다 뜻이 다릅니다. 산화를 견디는 한계인 재료도 있고 강도를 지키는 한계인 재료도 있습니다. 통과한 후보는 상세의 온도별 강도와 크리프를 꼭 보세요.</p>}
       </div>
@@ -183,7 +195,7 @@ export function LpbfMatch() {
           <div className="overflow-x-auto scroll-hint-self">
             <table className="w-full text-[11.5px] border border-border">
               <thead className="bg-muted/50 text-left">
-                <tr><th className="p-1.5 font-semibold sticky left-0 bg-muted max-w-[150px] sm:max-w-none sm:min-w-[180px]">LPBF 재료 — 상태</th>{active.map((p) => <th key={p.key} className="p-1.5 font-semibold text-right whitespace-nowrap">{p.label}<span className="block font-normal text-muted-foreground">{p.dir === 'min' ? '≥' : '≤'} {req[p.key]} {p.unit}</span></th>)}</tr>
+                <tr><th className="p-1.5 font-semibold sticky left-0 bg-muted max-w-[150px] sm:max-w-none sm:min-w-[180px]">LPBF 재료 — 상태</th>{active.map((p) => <th key={p.key} className="p-1.5 font-semibold text-right whitespace-nowrap">{p.label}<span className="block font-normal text-muted-foreground">{p.min != null && p.max != null ? `${p.min}~${p.max}` : p.min != null ? `≥ ${p.min}` : `≤ ${p.max}`} {p.unit}</span></th>)}</tr>
               </thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border">
                 {shown.map((r) => {
@@ -193,6 +205,7 @@ export function LpbfMatch() {
                     <td className="p-1.5 sticky left-0 bg-card max-w-[150px] sm:max-w-none"><Link href={`/?d=${r.item.id}`} className="text-accent hover:underline">{r.item.name}</Link>{r.item.cau && <span className="text-amber-700" title="상세의 사용 한계·주의를 먼저 읽으세요"> ⚠</span>}</td>
                     {active.map((p) => {
                       const cell = r.cells[p.key];
+                      if (p.key === 'hardness' && cell?.value == null) flags.hv = true;
                       const cls = cell?.pass == null ? 'text-muted-foreground' : cell.pass ? 'text-emerald-700' : 'text-rose-700 font-semibold';
                       const lo = cell?.pass === true && below(r.item, p.key);
                       const generic = p.key === 'thermal_conductivity' && cell?.value != null && r.item.tcg;
@@ -216,6 +229,7 @@ export function LpbfMatch() {
           {rows.length > limit && <button type="button" className="mt-1 text-[11px] text-accent hover:underline" onClick={() => setLimit((n) => n + 24)}>{rows.length - limit}개 더 보기</button>}
           <div className="text-[10.5px] text-muted-foreground mt-1 space-y-0.5">
             <p>순서: 넘는다고 확인되지 않은 칸(미달 + 값 없음)이 적은 것 → 모자란 비율이 작은 것. 좋은 순위가 아닙니다.</p>
+            {flags.hv && <p><b>경도 ‘값 없음’</b>: 자료에 경도가 없는 재료입니다. 강이면 상세의 인장강도를 경도 변환 도구에 견줘 어림하고, 성적서로 확인하세요.</p>}
             {flags.cau && <p><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</p>}
             {flags.lo && <p><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</p>}
             {flags.tcg && <p><b>*</b> 열처리 상태를 구분하지 않은 합금 대표값입니다. 알루미늄·구리에서는 As-built 가 이보다 낮은 것이 보통입니다.</p>}
@@ -233,16 +247,19 @@ export function LpbfWindow() {
   const [v, setV] = useState(1025);
   const [h, setH] = useState(97.5);
   const [t, setT] = useState(30);
-  const [width, setWidth] = useState(150);
-  const [D, setD] = useState(100);
+  const [width, setWidth] = useState(Number.NaN) /* 예시 값을 넣어 두면 재지도 않은 용융풀로 '붙는다'가 나온다 */;
+  const [D, setD] = useState(Number.NaN);
   const inp = { P, v, h, t, W: width, D };
-  const issues = validateLpbfWindow(inp);
-  const r = issues.length ? null : lpbfWindow(inp);
+  const measured = Number.isFinite(width) || Number.isFinite(D);
+  const issues = validateLpbfWindow(inp).filter((i) => measured || (i.field !== 'W' && i.field !== 'D'));
+  const e = issues.some((i) => i.field !== 'W' && i.field !== 'D') ? null : lpbfEnergy(inp);
+  const r = issues.length || !measured ? null : lpbfWindow(inp);
+  const example = () => { setP(150); setV(800); setH(100); setT(30); setWidth(109); setD(97); };
   return (
     <ToolCard
       title="LPBF 공정 지표 (에너지 밀도 · 겹침 · 빌드레이트)"
-      intro={<>E = P/(v·h·t). 겹침은 (h/W)² + (t/D)² ≤ 1 (Tang 외 2017). W·D 는 자기 장비에서 <b>단일 트랙 단면</b>을 재서 넣습니다. 처음 값의 P·v·h·t 는 Read 외(2015)의 AlSi10Mg 시편이고 D 는 연습용입니다.</>}
-      note={<>에너지 밀도가 같아도 결과는 다를 수 있습니다. 같은 장비·합금 안에서 조건을 견줄 때만 쓰세요. 겹침 식은 융합 불량만 보며 키홀·볼링·균열은 판정하지 않습니다. 깊이 D 는 <b>분말층 윗면</b>부터입니다. 논문이나 단면에서 기판 윗면 아래로 쟀다면 층 두께를 더해 넣으세요.</>}
+      intro={<>E = P/(v·h·t). 겹침은 (h/W)² + (t/D)² ≤ 1 (Tang 외 2017). W·D 는 자기 장비에서 <b>단일 트랙 단면</b>을 재서 넣습니다. 비워 두면 에너지 밀도와 빌드레이트만 계산합니다. 처음 값은 Read 외(2015)의 AlSi10Mg 시편입니다.</>}
+      note={<>에너지 밀도가 같아도 결과는 다를 수 있습니다. 같은 장비·합금 안에서 조건을 견줄 때만 쓰세요. 합금마다 얼마가 보통인지는 가이드 13.5 에 논문 값으로 적었습니다. 겹침 식은 융합 불량만 보며 키홀·볼링·균열은 판정하지 않습니다. 깊이 D 는 <b>분말층 윗면</b>부터입니다. 논문이나 단면에서 기판 윗면 아래로 쟀다면 층 두께를 더해 넣으세요.</>}
       guideLabel="Guide 13.5 에너지 지표와 겹침 판정식"
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
@@ -253,11 +270,17 @@ export function LpbfWindow() {
         <NumField id="lw-W" label="용융풀 폭 W (µm)" value={width} onChange={setWidth} issue={issueOf(issues, 'W')} />
         <NumField id="lw-D" label="깊이 D (µm, 층 윗면부터)" value={D} onChange={setD} issue={issueOf(issues, 'D')} />
       </div>
+      <button type="button" className="mb-2 px-2 py-1 rounded border border-border text-[11px] hover:border-accent" onClick={example}>실측 예 넣기 — 316L 단일 트랙 (Kamath 외 2014, 150 W · 800 mm/s)</button>
+      {e && (
+        <div className={Out + ' mb-1'}>
+          <div>에너지 밀도 E = <b>{e.ved.toFixed(1)}</b> J/mm³</div>
+          <div>빌드레이트 = <b>{e.rate.toFixed(2)}</b> mm³/s = {e.rateCm3h.toFixed(1)} cm³/h (레이저 1대)</div>
+          {!measured && <div className="text-muted-foreground">겹침과 해치 상한은 용융풀 폭 W 와 깊이 D 를 재서 넣어야 나옵니다.</div>}
+        </div>
+      )}
       <Issues issues={issues} />
       {r && (
         <div className={Out}>
-          <div>에너지 밀도 E = <b>{r.ved.toFixed(1)}</b> J/mm³</div>
-          <div>빌드레이트 = <b>{r.rate.toFixed(2)}</b> mm³/s = {r.rateCm3h.toFixed(1)} cm³/h (레이저 1대)</div>
           <div>겹침 값 = <b className={r.fused ? 'text-emerald-700' : 'text-rose-700'}>{r.overlap.toFixed(2)}</b> — {r.fused ? '1 이하라 이웃 트랙·아래 층과 붙는다고 예측' : '1 을 넘어 융합 불량을 예측'}</div>
           <div>{r.hMax == null ? '용융풀이 층 두께만큼도 깊지 않아 해치를 좁혀도 아래 층과 붙지 않습니다.' : <>이 용융풀의 해치 상한 ≈ <b>{r.hMax.toFixed(0)}</b> µm</>}</div>
         </div>
@@ -272,27 +295,31 @@ const RATE_SETS: ReadonlyArray<readonly [string, number, number]> = [
   ['1.2709 (MS1) · 40 µm (M 290)', 40, 4.2], ['Inconel 718 · 40 µm (M 290)', 40, 4.2], ['Ti-6Al-4V · 30 µm (M 290)', 30, 5], ['Ti-6Al-4V · 60 µm (M 290)', 60, 9], ['CuCrZr · 80 µm (M 400)', 80, 10.9],
 ];
 /* 바로 아래 비용 카드가 '가져오기'로 읽는 마지막 결과. */
-let lastBuild: { volume: number; hours: number } | null = null;
+let lastBuild: { volume: number; hours: number; parts: number } | null = null;
 
 export function BuildTime() {
-  const [volume, setVolume] = useState(100);
+  const [one, setOne] = useState(100);
+  const [parts, setParts] = useState(1);
+  const volume = one * parts;
   const [height, setHeight] = useState(60);
   const [t, setT] = useState(40);
   const [rate, setRate] = useState(4.2);
   const [recoat, setRecoat] = useState(10);
   const [lasers, setLasers] = useState(1);
   const inp = { volume, height, t, rate, recoat, lasers };
-  const issues = validateBuildTime(inp);
+  const issues = validateBuildTime(inp).filter((i) => i.field !== 'volume');
+  if (!Number.isFinite(one) || one <= 0) issues.push({ field: 'volume', msg: '부품 하나의 부피는 0 보다 커야 합니다.' });
+  if (!Number.isInteger(parts) || parts < 1) issues.push({ field: 'parts', msg: '한 판의 부품 수는 1 이상의 정수여야 합니다.' });
   const r = issues.length ? null : buildTime(inp);
   const share = r ? r.recoatH / r.totalH * 100 : 0;
   const hours = r?.totalH;
-  useEffect(() => { lastBuild = hours == null ? null : { volume, hours: Number(hours.toFixed(1)) }; }, [volume, hours]);
+  useEffect(() => { lastBuild = hours == null ? null : { volume, hours: Number(hours.toFixed(1)), parts }; }, [volume, hours, parts]);
   const set = RATE_SETS.find(([, tt, rr]) => tt === t && rr === rate)?.[0] ?? '';
   return (
     <ToolCard
       title="빌드 시간 어림"
       intro={<>녹이는 시간(부피 ÷ 빌드레이트)과 층마다 드는 시간(층 수 × 도포)을 더합니다. 파라미터 세트를 고르면 EOS 데이터시트의 층 두께와 빌드레이트가 들어갑니다. 도포 시간 10 s 는 가정입니다.</>}
-      note={<>여러 레이저가 쉬지 않고 일한다고 본 <b>하한</b>입니다. 윤곽·스킨 스캔, 레이저 이동, 예열·냉각, 분말 회수와 열처리는 들어 있지 않습니다. 부피에는 지지대도 넣으세요.</>}
+      note={<>여러 레이저가 쉬지 않고 일한다고 본 <b>하한</b>입니다. 윤곽·스킨 스캔, 레이저 이동, 예열·냉각, 분말 회수와 열처리는 들어 있지 않습니다. 부피에는 지지대도 넣으세요. 부품 수만큼 판에 들어가는지는 따로 보세요 — M 290 의 빌드 공간은 250 × 250 × 325 mm 입니다.</>}
       guideLabel="Guide 12.5 빌드 시간과 비용"
     >
       <div className="mb-2">
@@ -303,7 +330,8 @@ export function BuildTime() {
         </select>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
-        <NumField id="bt-vol" label="녹일 부피 (cm³, 지지대 포함)" value={volume} onChange={setVolume} issue={issueOf(issues, 'volume')} />
+        <NumField id="bt-vol" label="부품 하나의 부피 (cm³, 지지대 포함)" value={one} onChange={setOne} issue={issueOf(issues, 'volume')} />
+        <NumField id="bt-parts" label="한 판의 부품 수" value={parts} onChange={setParts} issue={issueOf(issues, 'parts')} />
         <NumField id="bt-h" label="빌드 높이 (mm)" value={height} onChange={setHeight} issue={issueOf(issues, 'height')} />
         <NumField id="bt-t" label="층 두께 (µm)" value={t} onChange={setT} issue={issueOf(issues, 't')} />
         <NumField id="bt-rate" label="빌드레이트 (mm³/s·레이저)" value={rate} step="0.1" onChange={setRate} issue={issueOf(issues, 'rate')} />
@@ -314,6 +342,7 @@ export function BuildTime() {
       {r && (
         <div className={Out}>
           <div>합계 ≈ <b className="text-base">{r.totalH.toFixed(1)} h</b> (층 {r.layers.toLocaleString()}개)</div>
+          {parts > 1 && <div>한 판에 녹일 부피 {volume.toLocaleString()} cm³ · 부품 하나당 {(r.totalH / parts).toFixed(1)} h</div>}
           <div>녹이기 {r.meltH.toFixed(1)} h + 도포 {r.recoatH.toFixed(1)} h</div>
           <div className="flex h-2.5 rounded overflow-hidden border border-border" role="img" aria-label={`도포가 전체의 ${share.toFixed(0)} %`}>
             <span className="bg-orange-500" style={{ width: `${100 - share}%` }} /><span className="bg-sky-500" style={{ width: `${share}%` }} />
@@ -330,10 +359,13 @@ const won = (v: number) => `${Math.round(v).toLocaleString('ko-KR')}원`;
 const COST_LABEL = { machine: '장비 시간', powder: '분말', fixed: '판 준비·분리', post: '후처리·검사' } as const;
 const COST_COLOR = { machine: 'bg-orange-500', powder: 'bg-sky-500', fixed: 'bg-violet-500', post: 'bg-emerald-500' } as const;
 
+/** 밀도 g/cm³ 와 분말 단가(원/kg). 단가는 아래 주의에 적은 공개 달러 가격을 1달러 1,400원으로 셈한 연습 값. */
+const COST_ALLOYS: ReadonlyArray<readonly [string, number, number]> = [['Inconel 718', 8.19, 130000], ['316L', 7.99, 70000], ['Ti-6Al-4V', 4.43, 180000], ['AlSi10Mg', 2.67, 53000]];
+
 export function PartCost() {
   const [volume, setVolume] = useState(100);
-  const [density, setDensity] = useState(7.99);
-  const [powder, setPowder] = useState(70000);
+  const [density, setDensity] = useState(8.19);
+  const [powder, setPowder] = useState(130000);
   const [loss, setLoss] = useState(10);
   const [hours, setHours] = useState(10.8);
   const [machine, setMachine] = useState(100000);
@@ -348,12 +380,16 @@ export function PartCost() {
   return (
     <ToolCard
       title="LPBF 부품 비용 어림"
-      intro={<>한 판에 드는 분말·장비 시간·준비 비용을 부품 수로 나누고 부품마다 드는 후처리를 더합니다. 처음 값은 316L 100 cm³ 부품이고, <b>단가는 모두 연습용 가정</b>입니다. 업체 견적의 숫자로 바꿔 넣으세요.</>}
-      note={<>LPBF 용 분말은 봉재보다 훨씬 비쌉니다. 10 kg 소량 공개 가격으로 316L 은 kg당 약 $35~68, Inconel 718 은 $83~100, Ti-6Al-4V 는 약 $127, AlSi10Mg 는 약 $38 입니다(2026-12, additiveplus.com · aometal.com). 재료 상세의 단가는 원소재(봉·판) 기준이라 여기에 그대로 넣으면 안 됩니다. 이윤·개발비·불량률은 들어 있지 않습니다.</>}
+      intro={<>한 판에 드는 분말·장비 시간·준비 비용을 부품 수로 나누고 부품마다 드는 후처리를 더합니다. 처음 값은 위 도구와 같은 Inconel 718 100 cm³ 부품이고, <b>단가는 모두 연습용 가정</b>입니다. 업체 견적의 숫자로 바꿔 넣으세요.</>}
+      note={<>LPBF 용 분말은 봉재보다 훨씬 비쌉니다. 10 kg 소량 공개 가격으로 316L 은 kg당 약 $35~68, Inconel 718 은 $83~100, Ti-6Al-4V 는 약 $127, AlSi10Mg 는 약 $38 입니다(2026-12, additiveplus.com · aometal.com). 합금 버튼은 이 가격을 1달러 1,400원으로 셈해 넣습니다. 재료 상세의 단가는 원소재(봉·판) 기준이라 여기에 그대로 넣으면 안 됩니다. 이윤·개발비·불량률은 들어 있지 않습니다.</>}
       guideLabel="Guide 12.5 빌드 시간과 비용"
     >
+      <div className="flex flex-wrap items-center gap-1 mb-2 text-[11px]" role="group" aria-label="합금의 밀도와 분말 단가 넣기">
+        <span>밀도·분말 단가 넣기:</span>
+        {COST_ALLOYS.map(([n, rho, won]) => <Chip key={n} on={density === rho && powder === won} onClick={() => { setDensity(rho); setPowder(won); }}>{n}</Chip>)}
+      </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
-        <NumField id="pc-vol" label="한 판의 녹일 부피 (cm³)" value={volume} onChange={setVolume} issue={issueOf(issues, 'volume')} />
+        <NumField id="pc-vol" label="한 판의 녹일 부피 (cm³, 모든 부품 합)" value={volume} onChange={setVolume} issue={issueOf(issues, 'volume')} />
         <NumField id="pc-rho" label="밀도 (g/cm³)" value={density} step="0.01" onChange={setDensity} issue={issueOf(issues, 'density')} />
         <NumField id="pc-h" label="빌드 시간 (h)" value={hours} step="0.1" onChange={setHours} issue={issueOf(issues, 'hours')} />
         <NumField id="pc-powder" label="분말 단가 (원/kg)" value={powder} step="1000" onChange={setPowder} issue={issueOf(issues, 'powder')} />
@@ -364,11 +400,11 @@ export function PartCost() {
         <NumField id="pc-post" label="부품마다 드는 비용 (원)" value={post} step="1000" onChange={setPost} issue={issueOf(issues, 'post')} />
       </div>
       <p className="text-[10.5px] text-muted-foreground -mt-1 mb-2">판마다: 준비·예열, 분말 회수, Stress relief, 판에서 분리. 부품마다: 지지대 제거, 열처리·HIP, 절삭, 검사.</p>
-      <button type="button" className="mb-2 px-2 py-1 rounded border border-border text-[11px] hover:border-accent" onClick={() => { if (lastBuild) { setVolume(lastBuild.volume); setHours(lastBuild.hours); } }}>위 ‘빌드 시간 어림’의 부피와 시간 가져오기</button>
+      <button type="button" className="mb-2 px-2 py-1 rounded border border-border text-[11px] hover:border-accent" onClick={() => { if (lastBuild) { setVolume(lastBuild.volume); setHours(lastBuild.hours); setParts(lastBuild.parts); } }}>위 ‘빌드 시간 어림’의 부피·시간·부품 수 가져오기</button>
       <Issues issues={issues} />
       {r && (
         <div className={Out}>
-          <div>부품 하나 ≈ <b className="text-base">{won(r.total)}</b> (분말 {r.mass.toFixed(2)} kg/판)</div>
+          <div>부품 하나 ≈ <b className="text-base">{won(r.total)}</b> (분말 {r.mass.toFixed(2)} kg/판{parts > 1 && `, 부품 하나의 부피 ${(volume / parts).toFixed(1)} cm³ 로 계산`})</div>
           <div className="flex h-2.5 rounded overflow-hidden border border-border" role="img" aria-label={keys.map((k) => `${COST_LABEL[k]} ${(r.items[k] / r.total * 100).toFixed(0)} %`).join(', ')}>
             {keys.map((k) => <span key={k} className={COST_COLOR[k]} style={{ width: `${r.items[k] / r.total * 100}%` }} />)}
           </div>

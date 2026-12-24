@@ -487,13 +487,13 @@ def fig_scc_venn():
     # σ 인장 화살표(박스 위 전용 줄)
     ax2.annotate("", xy=(0.1, 0.79), xytext=(0.24, 0.79), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.6))
     ax2.annotate("", xy=(0.9, 0.79), xytext=(0.76, 0.79), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.6))
-    ax2.text(0.5, 0.775, "σ (인장)", fontsize=8.5, color=C_A, ha="center", va="center")
+    ax2.text(0.62, 0.79, "σ (인장)", fontsize=8.5, color=C_A, ha="center", va="center")
     # pit 라벨(최상단 전용 줄 — 짧은 수직 화살표)
     ax2.annotate("표면 pit 에서 시작", xy=(0.46, 0.73), xytext=(0.35, 0.92), fontsize=7.8, color=C_M,
                  arrowprops=dict(arrowstyle="->", color=C_M, lw=0.8))
     # 가지치기 라벨(우하 여백에서 가지 끝 지시)
-    ax2.annotate("입계를 따라 가지치기(branching) — SCC 파면의 지문", xy=(0.71, 0.375), xytext=(0.97, 0.12),
-                 fontsize=7.6, color=C_M, ha="right", arrowprops=dict(arrowstyle="->", color=C_M, lw=0.8))
+    ax2.annotate("결정립을 가로지르며 가지치기 — 염화물 SCC 의 특징", xy=(0.71, 0.375), xytext=(0.93, 0.07),
+                 fontsize=7.4, color=C_M, ha="right", bbox=dict(facecolor="white", edgecolor="none", pad=1.5), arrowprops=dict(arrowstyle="->", color=C_M, lw=0.8))
     ax2.text(0.5, -0.075, "하중은 항복 아래·부식은 눈에 안 띄게 — 예고 없이 취성 파단", ha="center",
              fontsize=7.8, color=C_MUTE, transform=ax2.transAxes)
     ax2.set_xlim(0, 1); ax2.set_ylim(-0.02, 1.0); ax2.set_aspect("equal"); ax2.axis("off")

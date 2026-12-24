@@ -142,7 +142,7 @@ function AxisLabel({ axis, hasAxes, isWeakOrientation }: { axis?: 'strong' | 'we
   if (isWeakOrientation) {
     return <text x="106" y="20" fontSize="9" className="fill-emerald-600 font-bold" fontFamily="monospace">{text}</text>;
   }
-  return <text x="160" y="58" fontSize="9" className="fill-emerald-600 font-bold" fontFamily="monospace">{text}</text>;
+  return <text x="4" y="12" fontSize="9" className="fill-emerald-600 font-bold" fontFamily="monospace">{text}</text>;
 }
 
 /** 단면 SVG 큰 미리보기 — 현재 선택한 단면·치수·하중 방향을 시각화.
@@ -163,21 +163,21 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
   switch (id) {
     case 'rect': {
       const b = dims.b ?? 20, h = dims.h ?? 10;
-      const scale = 130 / Math.max(b, h);
+      const scale = Math.min(110 / b, 76 / h);
       const W = b * scale, H = h * scale;
       const x0 = 100 - W / 2, y0 = 60 - H / 2;
       const isWeak = hasAxes && axis === 'weak';
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 0 230 140" className="w-full h-full">
           <rect x={x0} y={y0} width={W} height={H} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           {/* 중립축: 강축이면 수평, 약축이면 수직 (하중에 직각). */}
           {isWeak
             ? <line x1="100" y1="14" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
-          <text x={isWeak ? 104 : 14} y={isWeak ? 18 : 64} fontSize="9" className={txt}>중립축</text>
+          <text x={isWeak ? 104 : 4} y={isWeak ? 118 : 56} fontSize="9" className={txt}>중립축</text>
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, y0 + H + 14, `b = ${b} mm`)}
-          {label(x0 + W + 6, y0 + H / 2 + 3, `h = ${h} mm`)}
+          {label(x0 + W + (isWeak ? 34 : 6), y0 + H / 2 + (isWeak ? 16 : 3), `h = ${h} mm`, 'start')}
           <LoadArrow axis={hasAxes ? axis : undefined} cx={100} cy={60} h={isWeak ? W : H} />
         </svg>
       );
@@ -502,6 +502,7 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
             ) : (
               <p className="text-sm text-muted-foreground italic">{t('scenario.fillValues')}</p>
             )}
+            {result?.note && <p className="mt-2 text-[11.5px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1.5" data-testid="scenario-note">{result.note}</p>}
             {/* Sprint 3 B10 — Apply 전 어떤 필터가 활성화되는지 미리보기. */}
             {result?.filters && Object.keys(result.filters).length > 0 && (
               <div className="mt-3 pt-2 border-t border-border/40">
@@ -549,7 +550,7 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
 
         <SheetFooter className="border-t border-border/60 mt-0 flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-4">
           {/* R63 B — 기본값 그대로 적용 가능 안내. 비전공자가 모든 필드 채워야 한다 오해 방지. */}
-          <p className="text-[11px] text-muted-foreground flex items-center gap-1 sm:max-w-[55%]">
+          <p className="text-[11px] text-muted-foreground sm:max-w-[55%]">
             💡 입력 값을 비워두면 default 가 사용됩니다. <b className="text-foreground/70">기본값 그대로 적용</b> 만 해도 추천 필터·차트가 셋업됩니다.
           </p>
           <div className="flex items-center gap-2">

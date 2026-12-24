@@ -78,7 +78,7 @@ for (const cc of fs.readdirSync(REG)) {
     if (colorf && colorf !== 'Other') a.colorf = colorf;
     const mach = classifyMachinability(rec.category, rec.name, rec.subcategory);
     if (mach) a.mach = mach;
-    const weld = classifyWeldModel(rec.category, rec.subcategory);
+    const weld = classifyWeldModel(rec.category, rec.subcategory, rec.composition);
     if (weld) a.weld = weld;
     const htc = classifyHtClass(rec.heat_treatment);
     if (htc) a.htc = htc;

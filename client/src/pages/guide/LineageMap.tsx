@@ -5,7 +5,7 @@
  * 노드·칩을 고르면 이어진 갈래만 진하게 하고, 아래 패널에 개발 사유·근거 인용·DB 재료 링크를 연다.
  * 개요(family 8열)는 viewBox 960, family 페이지(갈래 열)는 720 — 넓은 화면에서는 본문 폭 밖으로 넓히고, 좁은 화면은 가로 스크롤.
  */
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'wouter';
 import {
   LINEAGE, ROUTE_LABEL, computeLayout, familyColumns, branchColumns, lineageFocus, lineageLabel, lineageNode, lpbfGroup,
@@ -36,8 +36,16 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
   const [, navigate] = useLocation();
   const focus = selected ? lineageFocus(selected) : null;
   const edges = layout.edges;
-  const pick = (id: string) => setSelected((cur) => (cur === id ? null : id));
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [picked, setPicked] = useState(false);
+  const pick = (id: string) => { setPicked(selected !== id); setSelected(selected === id ? null : id); };
+  /* 지도가 화면보다 길어 아래 패널이 열려도 보이지 않는다 — 직접 고른 때만 패널이 보일 만큼 내린다. */
+  useEffect(() => {
+    if (!picked || !selected) return;
+    panelRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [picked, selected]);
   const onKey = (id: string) => (ev: KeyboardEvent) => {
+    if (ev.key === 'Escape') { setSelected(null); return; }
     if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(id); }
   };
 
@@ -230,7 +238,7 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
           <li className="inline-flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dotted" style={{ borderColor: 'oklch(0.55 0.03 250)' }} />숨긴 노드를 거쳐 이어짐</li>
         )}
       </ul>
-      <LineagePanel selected={selected} />
+      <div ref={panelRef} className="scroll-mt-16 scroll-mb-4"><LineagePanel selected={selected} /></div>
     </div>
   );
 }

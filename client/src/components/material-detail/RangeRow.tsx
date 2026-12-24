@@ -12,8 +12,8 @@ import { CONFIDENCE, type ConfidenceLevel } from '@/lib/material-colors';
 import { Link } from 'wouter';
 import { glossarySlugFor } from '@/lib/property-glossary';
 
-/** 숫자 포맷 helper — 10 미만은 소수 2자리, 10 이상은 1자리, integer 그대로. */
-export const fmt = (v: number | null | undefined) => (v == null ? '—' : Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 2 : 1));
+/** 숫자 포맷 helper — 0.1 미만은 소수 3자리, 10 미만은 2자리, 10 이상은 1자리, integer 그대로. */
+export const fmt = (v: number | null | undefined) => (v == null ? '—' : Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 0.1 ? 3 : Math.abs(v) < 10 ? 2 : 1));
 
 /* R204 #3 — Cost factor / Difficulty factor 의 directness 라벨 helper.
  *   사용자 권장: 1.0 = 보통, 작을수록 쉬움/저렴, 클수록 어려움/비쌈.

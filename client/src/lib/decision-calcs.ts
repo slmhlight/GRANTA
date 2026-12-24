@@ -16,12 +16,16 @@ const positive = (inp: Record<string, number>, labels: Record<string, string>): 
 
 /* ── LPBF 공정 지표 ── */
 export interface LpbfWindowInput { P: number; v: number; h: number; t: number; W: number; D: number }
+/** 용융풀을 재기 전에도 구할 수 있는 지표. */
+export function lpbfEnergy({ P, v, h, t }: Omit<LpbfWindowInput, 'W' | 'D'>) {
+  const rate = v * (h / 1000) * (t / 1000);                 // mm³/s
+  return { ved: P / rate, rate, rateCm3h: rate * 3.6 };
+}
 /** P[W] v[mm/s] h·t·W·D[µm]. D 는 분말층 윗면에서 용융풀 바닥까지의 깊이. */
 export function lpbfWindow({ P, v, h, t, W, D }: LpbfWindowInput) {
-  const rate = v * (h / 1000) * (t / 1000);                 // mm³/s
   const overlap = (h / W) ** 2 + (t / D) ** 2;
   const hMax = t < D ? W * Math.sqrt(1 - (t / D) ** 2) : null;   // µm. t ≥ D 면 어떤 해치로도 못 붙는다
-  return { ved: P / rate, rate, rateCm3h: rate * 3.6, overlap, hMax, fused: overlap <= 1 };
+  return { ...lpbfEnergy({ P, v, h, t }), overlap, hMax, fused: overlap <= 1 };
 }
 export const validateLpbfWindow = (i: LpbfWindowInput) => positive({ ...i }, {
   P: '출력 P', v: '속도 v', h: '해치 간격 h', t: '층 두께 t', W: '용융풀 폭 W', D: '용융풀 깊이 D',
@@ -336,7 +340,8 @@ export const MATCH_PROPS = [
   { key: 'density', label: '밀도', unit: 'g/cm³', dir: 'max' },
 ] as const;
 export type MatchKey = typeof MATCH_PROPS[number]['key'];
-export type Requirements = Partial<Record<MatchKey, number>>;
+/** 경도만 위아래를 함께 건다 — 축·볼트·금형은 '28~32 HRC' 처럼 너무 단단해도 불합격이다. */
+export type Requirements = Partial<Record<MatchKey | 'hardness_max', number>>;
 /** 있을 수 없는 요구값과 단위 실수를 막는다. 상한은 금속의 실제 값보다 넉넉히 크다. */
 const REQ_MAX: Record<MatchKey, number> = { yield_strength: 4000, uts: 4500, elongation: 100, hardness: 1200, fatigue_strength: 2500, thermal_conductivity: 450, max_service_temp: 2500, density: 25 };
 export function validateRequirements(req: Requirements): ValidationIssue[] {
@@ -347,6 +352,12 @@ export function validateRequirements(req: Requirements): ValidationIssue[] {
     if (!Number.isFinite(v) || v <= 0) out.push({ field: p.key, msg: `${topic(p.label)} 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.` });
     else if (v > REQ_MAX[p.key]) out.push({ field: p.key, msg: `${p.label} ${v} ${p.unit} — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
   }
+  const cap = req.hardness_max;
+  if (cap != null) {
+    if (!Number.isFinite(cap) || cap <= 0) out.push({ field: 'hardness_max', msg: '경도 상한 값은 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.' });
+    else if (cap > REQ_MAX.hardness) out.push({ field: 'hardness_max', msg: `경도 상한 ${cap} HV — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
+    else if (req.hardness != null && cap < req.hardness) out.push({ field: 'hardness_max', msg: '경도 상한이 하한보다 낮습니다.' });
+  }
   if (!out.length && req.yield_strength != null && req.uts != null && req.uts < req.yield_strength) out.push({ field: 'uts', msg: '인장강도가 항복강도보다 작습니다. 두 칸이 바뀌지 않았는지 보세요.' });
   return out;
 }
@@ -356,6 +367,20 @@ export function suggestNames(names: string[], query: string, limit = 5): string[
   const q = squash(query);
   return q.length < 3 ? [] : names.filter((n) => squash(n).includes(q)).sort((a, b) => a.length - b.length).slice(0, limit);
 }
+type AlloyIds = { uns?: string[] | null; aliases?: string[] | null };
+/** 규격 번호나 다른 이름이 하나라도 같으면 같은 합금이다. 상태(열처리)는 보지 않는다. */
+export function sameAlloy(a: AlloyIds, b: AlloyIds): boolean {
+  const ids = (m: AlloyIds) => [...(m.uns ?? []), ...(m.aliases ?? [])].map(squash).filter((s) => s.length >= 5);
+  const other = new Set(ids(b));
+  return ids(a).some((id) => other.has(id));
+}
+/** 한 물성의 허용 구간. 요구가 없으면 null. */
+export function requiredRange(p: typeof MATCH_PROPS[number], req: Requirements): { min?: number; max?: number } | null {
+  const of = (k: MatchKey | 'hardness_max') => (Number.isFinite(req[k]) ? req[k] : undefined);
+  const min = p.dir === 'min' ? of(p.key) : undefined;
+  const max = p.dir === 'max' ? of(p.key) : p.key === 'hardness' ? of('hardness_max') : undefined;
+  return min == null && max == null ? null : { min, max };
+}
 export interface MatchCell { value: number | null; pass: boolean | null }
 export interface MatchRow<T> { item: T; cells: Partial<Record<MatchKey, MatchCell>>; failed: number; unknown: number; worst: number }
 /**
@@ -363,16 +388,16 @@ export interface MatchRow<T> { item: T; cells: Partial<Record<MatchKey, MatchCel
  * 값 없음을 통과처럼 앞세우면 밀도를 모르는 구리 합금이 경량 후보의 맨 위에 온다 — 같은 수면 조금 모자란 쪽이 먼저다.
  */
 export function matchCandidates<T>(items: T[], req: Requirements, read: (item: T, key: MatchKey) => number | null): MatchRow<T>[] {
-  const active = MATCH_PROPS.filter((p) => Number.isFinite(req[p.key]));
+  const active = MATCH_PROPS.flatMap((p) => { const range = requiredRange(p, req); return range ? [{ key: p.key, ...range }] : []; });
   return items.map((item) => {
     const cells: MatchRow<T>['cells'] = {};
     let failed = 0, unknown = 0, worst = 0;
-    for (const p of active) {
-      const need = req[p.key] as number, value = read(item, p.key);
-      if (value == null) { unknown++; cells[p.key] = { value, pass: null }; continue; }
-      const pass = p.dir === 'min' ? value >= need : value <= need;
-      if (!pass) { failed++; worst = Math.max(worst, Math.abs(value - need) / need); }
-      cells[p.key] = { value, pass };
+    for (const { key, min, max } of active) {
+      const value = read(item, key);
+      if (value == null) { unknown++; cells[key] = { value, pass: null }; continue; }
+      const low = min != null && value < min, high = max != null && value > max;
+      if (low || high) { failed++; const edge = (low ? min : max) as number; worst = Math.max(worst, Math.abs(value - edge) / edge); }
+      cells[key] = { value, pass: !low && !high };
     }
     return { item, cells, failed, unknown, worst };
   }).sort((a, b) => (a.failed + a.unknown) - (b.failed + b.unknown) || a.unknown - b.unknown || a.worst - b.worst);

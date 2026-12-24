@@ -1,4 +1,5 @@
 /* Guide ch18 — 판정과 보고(18.1~18.3, 18.6, 18.7). 18.4·18.5 는 ch18-4-fracture.tsx. 도표의 시험값은 계산 연습용 가상값이다. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
+import { Link } from 'wouter';
 import { F, ExtLink, H3, Step } from '../components';
 import { GuideFigure } from '../guide-figures';
 import { P, tbl, sec } from '../blocks';
@@ -21,8 +22,10 @@ export default function ch18Body() {
           <p className={P}>여섯 가지가 다 같아도 공급사와 장비가 다르면 5~20 % 의 차이는 흔하다. 시편이 3개뿐이면 평균의 95 % 신뢰구간이 ±2.48 s 로 넓어 그런 차이를 가려낼 수 없다({sec('15.3')}).</p>
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">앱의 데이터시트 값 읽기</h4>
           <p className={P}>앱의 각 행은 합금 + 열처리 상태별이고, 값은 대표값(typical)과 min~max 범위, 표본 수 n, confidence 라벨(measured · handbook · class · derived)로 적혀 있다({sec('19.1')}). 예를 들어 "Ti-6Al-4V ELI Grade 23 (AM) — Annealed" 항목의 항복강도는 범위 775~1050 MPa, 대표값 990 MPa, n = 57 (measured)이다. 이 범위의 폭 275 MPa 는 장비·분말·방향·공급사가 섞인 결과의 흩어짐이므로, <b>측정값이 이 범위 안에 있다는 것만으로 "합격"이 아니고, 범위 밖이라는 것만으로 "불합격"도 아니다.</b> 판정은 (1) 같은 조건으로 좁힌 비교, (2) 설계가 요구하는 값에 대한 시험, 두 단계로 나눈다.</p>
-          <Step n={1} title="Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다" formula="평균 신뢰구간 하한 892.0 ≥ 800,  개별 최솟값 889 ≥ 800" result="요구를 평균·개별 모두 만족 → 이 빌드·방향·상태에서는 통과 (여유 89 MPa, 11 %)" note="규격이 '개별 시편 하한'을 요구하는지 '평균 하한'을 요구하는지 확인한다. 설계 허용값(A·B-basis)은 이 5개로 정할 수 없다." />
+          <Step n={1} title="Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다" formula="잰 시편의 최솟값 889 ≥ 800,  평균 신뢰구간 하한 892.0 ≥ 800,  부품 90 % 의 하한 858 ≥ 800" result="세 기준을 모두 넘는다 → 이 빌드·방향·상태에서는 통과 (최솟값 여유 89 MPa, 11 %)" note="세 숫자는 묻는 것이 다르다. 최솟값은 이번에 잰 다섯 개의 이야기이고, 평균의 신뢰구간은 평균이 어디쯤인지, 부품 90 % 의 하한(평균 − k·s, 15.3)은 앞으로 만들 부품이 얼마나 낮을 수 있는지를 말한다. 규격이 어느 것을 요구하는지 먼저 확인한다. 설계 허용값(A·B-basis)은 이 5개로 정할 수 없다." />
           <Step n={2} title="같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)" formula="Z 방향 연신 8.5 · 9.0 · 11.2 · 10.4 · 9.3 % → 평균 9.7 %" result="평균은 요구에 못 미치고 5개 중 3개가 미달 → 불합격. 강도는 되는데 연신만 낮다 → 열처리 상태·산소·표면 결함을 의심 (아래 표)" />
+          <Step n={3} title="세 기준이 갈리는 경우 — 316L 시편 6개, 요구 항복 ≥ 450 MPa (가상 값)" formula="471 · 468 · 480 · 455 · 476 · 462 → 평균 468.7, s 9.2.  최솟값 455,  평균의 신뢰구간 459.1 ~ 478.3,  부품 90 % 의 하한 468.7 − 3.01 × 9.2 = 441.1" result="시편은 모두 합격이고 평균도 요구를 넘는다. 그러나 '부품의 90 % 가 450 을 넘는다'고는 말할 수 없다" note="보고서에는 이렇게 쓴다: '시편 6개가 모두 450 MPa 를 넘었고 평균은 468.7 MPa(95 % 신뢰구간 459.1~478.3)다. 다만 개별 부품의 하한(90 %, 95 % 신뢰)은 441 MPa 로 추정되어, 개별 보증이 필요하면 시편을 늘려 다시 판정한다.' 흩어짐이 그대로라면 시편이 16개쯤 되어야 하한이 450 을 넘는다." />
+          <p className={P}>같은 계산은 <Link href="/tools?calc=stats" className="text-accent hover:underline">시편 통계와 합격 판정</Link> 도구가 한다.</p>
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">결과가 다를 때 — 증상별 원인 좁히기</h4>
           {tbl(['증상', '의심할 원인', '확인할 측정'], [
             ['강도·연신 모두 낮고 밀도도 낮다', '기공·덜 녹은 부위(파라미터 문제)', '단면 · CT, Ch.13 파라미터 재검토'],
@@ -42,7 +45,7 @@ export default function ch18Body() {
           <p className={P}>예: 단조 Ti-6Al-4V(Annealed) 브래킷을 LPBF Ti-6Al-4V ELI 로 바꾼다. 열처리 경로(예: HIP + Annealing)는 Ch.14 에서 정했다고 하자. 아래 계획표의 "시편 수"는 17.1 의 최소선(인장 5개 이상·경도 10회·피로 10~20개)이나 15.3 의 식으로 정한 출발점이며, 고객·규격이 요구하면 그 값이 우선한다.</p>
           {tbl(['항목', '규격', '시편 수', '방향 · 위치', '상태', '판정 근거'], [
             ['분말 로트: 조성·O·N·H', 'E1409 · E1447 + 성적서', '로트당 시료 3개 이상(가정) 혹은 규격', '채취 위치 기록(B215)', '입고 상태', 'ISO/ASTM 52907, 재료 규격(F2924·F3001), 공급사 성적서'],
-            ['분말: PSD · 유동도 · 겉보기 밀도', 'B822 · B213(B964) · B212', '로트당 반복 3회 이상(가정)', '대표 시료', '입고 / 재사용 후', '공급사 규격, Ch.13 의 합격선'],
+            ['분말: PSD · 유동도 · 겉보기 밀도', 'B822 · B213(B964) · B212', '로트당 반복 3회 이상(가정)', '대표 시료', '입고 / 재사용 후', '구매 규격, 파라미터를 검증한 lot 의 기록 (16.7)'],
             ['밀도 큐브', 'B311 (필요시 B962)', '빌드마다 2개 이상', '플레이트 앞쪽·뒤쪽 (그림 위치)', 'As-built', 'Ch.13 에서 정한 상대밀도 하한'],
             ['CT 또는 단면 기공', 'E1441 · E1570 · E3', '빌드 1개 이상 + 중요 부품', '시험 부위, 세 평면', '열처리 후', '결함 크기 기준 (구조 해석이 정함)'],
             ['인장 (Annealed 비교)', 'E8/E8M · ISO 6892-1', '방향별 5개 이상', 'XY 와 Z, S·M·E 높이 · 위치 흩어서', '부품과 같은 열처리', '고객 요구 + 데이터시트 같은 조건 행'],
@@ -105,7 +108,7 @@ export default function ch18Body() {
                 <tr><td className="p-2 font-medium">원자력 1st loop</td><td className="p-2">ASME Sec.III · ASME NQA-1</td><td className="p-2">SA-508 Cl.3 · Inconel 600/690 · Zircaloy-4 · AISI 316L</td></tr>
                 <tr><td className="p-2 font-medium">건축 구조강</td><td className="p-2">AISC · EUROCODE 3 · KBC 2022</td><td className="p-2">A36 · A572 Gr50 · A992 · A500 Gr B</td></tr>
                 <tr><td className="p-2 font-medium">자동차 (EU)</td><td className="p-2">RoHS · REACH · ELV</td><td className="p-2">대부분 합금 — Pb·Cd·Cr⁶⁺ 제한. 일반 stainless · Al · 강 OK.</td></tr>
-                <tr><td className="p-2 font-medium">식품·음료</td><td className="p-2">FDA 21 CFR 177 · NSF/ANSI 51</td><td className="p-2">AISI 316L · AISI 304L · 2205 · Hastelloy C-22 (acid)</td></tr>
+                <tr><td className="p-2 font-medium">식품·음료</td><td className="p-2">FDA 21 CFR 177 · NSF/ANSI 51</td><td className="p-2">AISI 316L · AISI 304L · 2205 · Hastelloy C-22 (acid). 제품이 닿는 면은 Ra 0.8 µm 이하를 함께 요구한다 (17.8)</td></tr>
                 <tr><td className="p-2 font-medium">군용</td><td className="p-2">MIL-DTL · MIL-STD</td><td className="p-2">MIL-DTL-46100 (고경도 장갑 강판, 옛 이름 MIL-A-46100) · MIL-DTL-46027 (용접형 Al 장갑판 5083 · 5456 · 5059) · MIL-T-9046 (Ti)</td></tr>
               </tbody>
             </table>

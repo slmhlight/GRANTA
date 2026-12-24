@@ -300,8 +300,8 @@ export const COST_PROPERTIES: PropertyMeta[] = [
   { key: 'ht_cost_factor', label: 'HT factor', unit: '×', description: 'F4: 열처리·후공정 비용 가중치 (1.0 = 없음) — 자세한 의미는 아래 "제조성" 카드 참조', group: 'cost' },
   { key: 'total_cost_estimate', label: 'Total cost est. (material + machining)', unit: 'USD/kg', description: '추정 모델: delivered price × (1 + machining index). 가공비를 "소재비 × 상대 가공비 지수(탄소강 1.0)" 로 가정한 상대 지표 — 실제 가공비는 형상·수량·공정에 따라 다르다. 항상 delivered price 이상.', group: 'cost' },
   /* R111 — Min wall / Surface Ra 는 process-aware (Wrought 에서는 의미 없음). build-materials 에서 Cast/AM/Injection 만 채움. */
-  { key: 'min_wall_thickness', label: 'Min wall', unit: 'mm', description: 'R15: 최소 벽 두께 — Cast/AM/Injection 프로세스 한정 (Wrought 는 가공 결과에 의존하므로 N/A)', group: 'cost' },
-  { key: 'surface_finish_typical', label: 'Surface Ra', unit: 'μm', description: 'R15: 제조 그대로의 표면 거칠기 — Cast/AM/Injection 한정 (Wrought 는 가공 후 결과로 결정, N/A)', group: 'cost' },
+  { key: 'min_wall_thickness', label: 'Min wall', unit: 'mm', description: '공정마다 하나로 잡은 최소 벽 두께의 어림값 — 이 재료를 잰 값이 아니다. 파라미터 세트의 데이터시트로 확인한다', group: 'cost' },
+  { key: 'surface_finish_typical', label: 'Surface Ra', unit: 'μm', description: '공정마다 하나로 잡은 제조 그대로의 거칠기 어림값 — 이 재료를 잰 값이 아니다. 면의 방향과 파라미터에 따라 몇 배씩 달라진다', group: 'cost' },
   { key: 'popularity', label: 'Popularity', unit: '0–5', description: 'Industry usage heuristic — higher = more commonly used standard alloy', group: 'qualitative' },
 ];
 

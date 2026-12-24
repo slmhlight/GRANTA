@@ -432,10 +432,10 @@ const QUAL_MAP = {
   'a36':   { corrosion: 'Poor', machinability: 'Excellent', weldability: 'Excellent' },  // ASTM A36 structural
   '52100': { corrosion: 'Poor', machinability: 'Fair', weldability: 'Poor' },            // Bearing — Q+T HRC 60+
   /* Alloy steels (Cr-Mo, Ni-Cr-Mo) */
-  '4140':  { corrosion: 'Poor', machinability: 'Good', weldability: 'Good' },            // Q+T 표준
-  '42crmo4': { corrosion: 'Poor', machinability: 'Good', weldability: 'Good' },          // EN 4140 동등
+  '4140':  { corrosion: 'Poor', machinability: 'Good', weldability: 'Fair' },            // 예열·저수소 용접봉·후열이 있어야 용접된다
+  '42crmo4': { corrosion: 'Poor', machinability: 'Good', weldability: 'Fair' },          // EN 4140 동등
   '4340':  { corrosion: 'Poor', machinability: 'Fair', weldability: 'Fair' },            // High-strength, preheat
-  '4130':  { corrosion: 'Poor', machinability: 'Good', weldability: 'Excellent' },       // Aerospace chromoly
+  '4130':  { corrosion: 'Poor', machinability: 'Good', weldability: 'Good' },       // Aerospace chromoly
   '8620':  { corrosion: 'Poor', machinability: 'Good', weldability: 'Good' },            // Case-hardening
   '8740':  { corrosion: 'Poor', machinability: 'Fair', weldability: 'Fair' },
   '300m':  { corrosion: 'Poor', machinability: 'Fair', weldability: 'Poor' },            // UHS landing gear

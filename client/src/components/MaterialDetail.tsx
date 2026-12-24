@@ -24,6 +24,7 @@ import { SourcesList } from '@/components/material-detail/SourcesList';
 import { RangeRow, fmt } from '@/components/material-detail/RangeRow';
 import { CompositionDisplay } from '@/components/material-detail/CompositionDisplay';
 import { Field } from '@/components/material-detail/Field';
+import { LpbfHeatTreatment } from '@/components/material-detail/LpbfHeatTreatment';
 /* R160 — Spec badge popover. */
 import { SpecBadgeList } from '@/components/material-detail/SpecBadgeList';
 /* R161 — Similar / alternative materials card → Composition tab. */
@@ -397,6 +398,9 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <p className="rounded border border-amber-400/40 bg-amber-50/60 p-2 text-[11px] leading-relaxed" data-testid="lpbf-caution"><b className="text-amber-700">⚠ 사용 한계 · 주의:</b> {meta.limitations}</p>
                   )}
                   {renderSection(<FlaskConical className="w-3 h-3" />, t('detail.section.mechanical'), mechProps)}
+                  {meta.directions && (
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="direction-pointer">강도와 연신은 <b>가로(XY)와 세로(Z)를 섞은</b> 값입니다. 시편 값과 견줄 때는 {t('detail.process')} 탭의 ‘방향별 값’에서 같은 방향을 보세요{meta.directions.xy?.ys != null && meta.directions.z?.ys != null && <> (항복: XY {Math.round(meta.directions.xy.ys)} · Z {Math.round(meta.directions.z.ys)} MPa)</>}.</p>
+                  )}
                   {material.category === 'Metal' && propValue(material, 'fatigue_strength') != null && (
                     <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="fatigue-note">{!['measured', 'handbook'].includes(propRange(material, 'fatigue_strength')?.confidence ?? 'measured') && <b className="text-amber-800">{t('detail.fatigueDerived')} </b>}{material.process === 'LPBF' && /^realprops:/.test(propRange(material, 'fatigue_strength')?.provenance ?? '') && propRange(material, 'fatigue_strength')?.confidence === 'handbook' && <b className="text-amber-800">{t('detail.fatigueWrought')} </b>}{t('detail.fatigueNote')}</p>
                   )}
@@ -483,6 +487,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   <CreepRuptureChart points={material.creep_rupture} height={200} />
                 </SuspenseRD>
                 <p className="text-[10px] text-muted-foreground mt-1">{t(/Nickel|Cobalt/.test(material.subcategory) && material.process !== 'LPBF' ? 'detail.creep.source' : 'detail.creep.sourceGeneric')}</p>
+                {material.process === 'LPBF' && <p className="text-[11px] text-amber-800 mt-1" data-testid="creep-lpbf"><b>LPBF 에 그대로 쓰지 마세요.</b> 같은 온도와 응력에서도 LPBF 재료는 열처리에 따라 훨씬 일찍 파단할 수 있습니다. <Link href="/guide/ch17#17.6" className="text-accent hover:underline">17.6 고온 시험의 Inconel 718 예 →</Link></p>}
               </div>
             )}
             <div>
@@ -670,6 +675,8 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                             <span className="text-[10px] font-normal opacity-70">{family.familyName}</span>
                           </summary>
                           <div className="space-y-2 text-[12px] mt-2 pt-2 border-t border-sky-300/40">
+                            {isLpbf && <LpbfHeatTreatment material={material} />}
+                            {isLpbf && <p className="text-[10.5px] text-foreground/70 pt-1.5 border-t border-sky-300/40">아래는 같은 이름의 열처리를 설명하는 <b>합금 계열의 일반 자료</b>입니다. 단조·주조재의 조건과 숫자가 섞여 있으니 이 재료의 값으로 쓰지 마세요.</p>}
                             <div className="font-semibold text-sky-900">{description.title}</div>
                             <div>
                               <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">공정 / Process</div>
@@ -814,10 +821,11 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                             </p>
                           </div>
                         )}
+                        {ce_iiw && <p className="text-[10.5px] leading-relaxed text-foreground/70 pt-1">탄소당량은 조성으로만 셈한 균열 위험입니다. 조성이 상한(≤)으로 적힌 강은 그 상한으로 계산해 실제보다 높게 나옵니다. 성적서의 분석값으로 다시 셈하세요.</p>}
                         <div className="mt-2 pt-2 border-t-2 border-current/30">
                           <p className="text-[11px] font-semibold leading-relaxed mb-1">권고 절차:</p>
                           <RecText className="text-[11px] leading-relaxed">
-                            {weldWorst === 'high' && '⚠ 균열 위험 高. Pre-heat 200°C+ · low-H 용접봉 · interpass temp 통제 · PWHT 필수.'}
+                            {weldWorst === 'high' && '⚠ 균열 위험이 높습니다. Pre-heat 200°C+ · low-H 용접봉 · interpass temp 통제 · PWHT 필수.'}
                             {weldWorst === 'med' && '주의 필요. Pre-heat 100-200°C · 두꺼운 plate 에서 low-H 권장.'}
                             {weldWorst === 'low' && '✓ 일반 절차 가능. 표준 용접봉 + 일반 procedure.'}
                           </RecText>
@@ -1143,7 +1151,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               return (
                 <Field label="Condition / heat treatment">
                   <span>{material.heat_treatment}</span>
-                  {alloyHt ? (
+                  {alloyHt && material.process !== 'LPBF' ? (
                     <span
                       className="ml-1.5 text-[10px] text-sky-700 italic"
                       title={`${alloyHt.description.title}\n공정: ${alloyHt.description.process}\n결과: ${alloyHt.description.resulting}\n적용: ${alloyHt.description.useCase}${alloyHt.description.caveat ? `\n⚠ ${alloyHt.description.caveat}` : ''}\n출처: ${alloyHt.description.source}`}
@@ -1159,7 +1167,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <div className="space-y-0.5 text-[11px]">
                   {material.corrosion_resistance != null && material.corrosion_resistance !== '' && <div>Corrosion: <span className="font-medium text-foreground">{String(material.corrosion_resistance)}</span></div>}
                   {material.machinability && !resolveMachinability(material) && <div>Machinability: <span className="font-medium text-foreground">{material.machinability}</span></div>}
-                  {material.weldability && <div>Weldability: <span className="font-medium text-foreground">{material.weldability}</span></div>}
+                  {material.weldability && material.profiles?.weld !== 'ce' && <div>Weldability: <span className="font-medium text-foreground">{material.weldability}</span></div>}
                 </div>
               </Field>
             )}
@@ -1174,6 +1182,9 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   <Link href="/guide/ch11" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
                     공정 주의사항 →
                   </Link>
+                )}
+                {material.process === 'LPBF' && (
+                  <Link href="/guide/ch14" className="text-[10px] text-accent hover:underline whitespace-nowrap">합금별 열처리 →</Link>
                 )}
               </div>
             </Field>

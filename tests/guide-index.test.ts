@@ -125,6 +125,11 @@ describe('H8 확장 — 본문 요소 파생 · 점수 검색', () => {
     expect(searchGuide('SF 가 너무 높으면').some((r) => r.kind === 'note')).toBe(true);
     expect(searchGuide('브래킷').some((r) => r.kind === 'scenario')).toBe(true);
   });
+  it('본문 표에만 있던 시험 규격과 합금 이름으로도 찾는다', () => {
+    for (const q of ['유동도', 'Hall', 'B213', 'E1409', 'Hausner', 'ELI 산소']) expect(searchGuide(q).some((r) => r.section?.startsWith('16.7')), q).toBe(true);
+    for (const q of ['7075', 'AA 7075', 'Haynes 282', 'T73', 'Waspaloy']) expect(searchGuide(q).some((r) => r.href?.startsWith('/guide/lineage/')), q).toBe(true);
+    expect(searchGuide('부식피로').map((r) => r.termSlug ?? r.section)).toEqual(expect.arrayContaining(['corrosion-fatigue', '18.4 파면 읽기와 파손 분석']));
+  });
   it('다중 토큰은 AND — 두 단어가 모두 있는 엔트리만, 제목 일치가 위로', async () => {
     const { scoreEntry, searchTokens } = await import('../client/src/pages/guide/index-entries');
     const hits = searchGuide('AM 후처리');

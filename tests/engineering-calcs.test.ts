@@ -3,13 +3,14 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  ktFactor, validateKt, galvanicDeltaV, galvanicBand, galvanicAnode, buckling, validateBuckling, thermalMismatchStress,
+  ktFactor, validateKt, mismatchPair, galvanicDeltaV, galvanicBand, galvanicAnode, buckling, validateBuckling, thermalMismatchStress,
   hardnessConvert, validateHardness, pressureVesselThickness, validateVessel, larsonMiller, larsonMillerInverseTime, validateLMP, lmpResult,
   mohrCircle, schaefflerEq, schaefflerRegion, validateSchaeffler, SCHAEFFLER_EXAMPLES, SCHAEFFLER_LINES,
 } from '@/lib/engineering-calcs';
 import { steelHardness } from '@/lib/hardness-convert';
 
 describe('ktFactor (Kt)', () => {
+  const kt0 = { d: 10, w: 40, r: 2, D: 15, load: 'bending' as const };
   it('무한판 중앙 구멍(d≪w) → 3.0', () => {
     expect(ktFactor('hole', { d: 0.01, w: 1000 })).toBeCloseTo(3, 2);
   });
@@ -18,14 +19,17 @@ describe('ktFactor (Kt)', () => {
   });
   it('sharpCorner 는 특이점 → Infinity (유한 상수 금지, AUD F15), fillet 은 [1.05,4.5] clamp', () => {
     expect(ktFactor('sharpCorner', {})).toBe(Number.POSITIVE_INFINITY);
-    expect(ktFactor('fillet', { d: 10, r: 1e6 })).toBe(1.05); // r 큼 → 하한
+    // D/d = 1.5, r/d = 0.1 — Peterson 도표에서 읽은 값 (굽힘 1.74 · 인장 1.86 · 비틀림 1.41)
+    for (const [load, kt] of [['bending', 1.74], ['tension', 1.86], ['torsion', 1.41]] as const) expect(ktFactor('fillet', { D: 15, d: 10, r: 1, load })).toBeCloseTo(kt, 2);
+    // t/r = 2 의 두 계수 묶음이 이어진다
+    for (const load of ['bending', 'tension'] as const) expect(Math.abs(ktFactor('fillet', { D: 14, d: 10, r: 1, load }) - ktFactor('fillet', { D: 14, d: 10, r: 0.9999, load }))).toBeLessThan(0.05);
   });
   it('validateKt — 판보다 큰 구멍(d≥w)·0·음수·r=0 을 거부한다 (AUD F13)', () => {
-    expect(validateKt('hole', { d: 10, w: 1, r: 2 }).map((i) => i.field)).toContain('d');
-    expect(validateKt('hole', { d: 0, w: 40, r: 2 }).length).toBeGreaterThan(0);
-    expect(validateKt('fillet', { d: 10, w: 40, r: 0 }).map((i) => i.field)).toEqual(['r']);
-    expect(validateKt('hole', { d: 10, w: 40, r: 2 })).toEqual([]);
-    expect(validateKt('sharpCorner', { d: 0, w: 0, r: 0 })).toEqual([]);   // 입력 없음 — 특이점 안내만
+    expect(validateKt('hole', { ...kt0, w: 1 }).map((i) => i.field)).toContain('d');
+    expect(validateKt('hole', { ...kt0, d: 0 }).length).toBeGreaterThan(0);
+    expect(validateKt('fillet', { ...kt0, r: 0 }).map((i) => i.field)).toEqual(['r']);
+    expect(validateKt('hole', kt0)).toEqual([]);
+    expect(validateKt('sharpCorner', { ...kt0, d: 0, w: 0, r: 0 })).toEqual([]);   // 입력 없음 — 특이점 안내만
   });
 });
 
@@ -229,5 +233,16 @@ describe('입력 검증 — buckling', () => {
   it('validateBuckling 이 0/음수 치수를 거부한다', () => {
     expect(validateBuckling({ L: 0, d: 20, E: 200, sy: 250, K: 1 }).map((i) => i.field)).toEqual(['L']);
     expect(validateBuckling({ L: 500, d: 20, E: 200, sy: 250, K: 1 })).toEqual([]);
+  });
+});
+
+describe('mismatchPair (이종 재료 열응력)', () => {
+  it('묶인 두 재료의 응력은 힘이 같고 상한보다 작다', () => {
+    const m = mismatchPair({ cteA: 23.6, cteB: 12, dT: 70, EA: 69, EB: 200, areaRatio: 1, L: 100 });
+    expect([m.maxA, m.maxB, m.sA, m.sB].map(Math.round)).toEqual([56, 162, 42, 42]);
+    expect(Math.round(m.gapUm)).toBe(81);
+    const wide = mismatchPair({ cteA: 23.6, cteB: 12, dT: 70, EA: 69, EB: 200, areaRatio: 4, L: 100 });
+    expect(wide.sB / wide.sA).toBeCloseTo(4, 6);
+    expect(wide.sB).toBeLessThan(wide.maxB);
   });
 });

@@ -9,23 +9,23 @@ import { ArrowLeft, Calculator, Zap, BookOpen, GraduationCap } from 'lucide-reac
 // R210 B7 — 계산기 수식은 lib/engineering-calcs.ts 순수 함수에서 (테스트 가능). UI 는 그대로.
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 import {
-  ktFactor, galvanicDeltaV, galvanicBand, galvanicAnode, buckling, thermalMismatchStress,
+  ktFactor, galvanicDeltaV, galvanicBand, galvanicAnode, buckling, mismatchPair,
   hardnessConvert, pressureVesselThickness,
   mohrCircle, schaefflerEq, schaefflerRegion,
   validateKt, validateBuckling, validateHardness, validateVessel, validateLMP, validateSchaeffler, lmpResult, LMP_T_RANGE,
   KT_SHAPES, HARDNESS_SCALES, HARDNESS_INPUT_RANGE, VESSEL_SHAPES, SCHAEFFLER_LINES, SCHAEFFLER_EXAMPLES,
-  type KtShape, type HardnessScale, type VesselShape,
+  type KtLoad, type KtShape, type HardnessScale, type VesselShape,
 } from '@/lib/engineering-calcs';
 import { compareCount, compareHref, explorerHref, openCompareOnReturn } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
-import { In, Issues, Lab, NumField, W, issueOf, onPick } from './tools/shared';
+import { In, Issues, Lab, NumField, Select, W, issueOf, onPick } from './tools/shared';
 import { BuildTime, LpbfMatch, LpbfWindow, PartCost } from './tools/LpbfTools';
 import { Archimedes, CriticalCrack, DefectFatigue, MeanStress, SampleStats } from './tools/TestTools';
 import { ConductivityConvert, ElongationConvert, UnitConvert } from './tools/ConvertTools';
 
 /* Record<유니온, string> 이라 선택지가 늘면 라벨을 빠뜨릴 수 없다. */
 const KT_SHAPE_LABEL: Record<KtShape, string> = {
-  hole: '중앙 구멍 (판)', fillet: '필렛 라운드 (계단축)', sharpCorner: 'Sharp corner (위험)', shoulderCut: 'Shoulder cut',
+  hole: '중앙 구멍 (판)', fillet: '필렛 라운드 (계단축)', sharpCorner: 'Sharp corner (위험)',
 };
 const HARDNESS_LABEL: Record<HardnessScale, string> = { HV: 'Vickers HV', HRC: 'Rockwell HRC', HRB: 'Rockwell HRB', HB: 'Brinell HB (3000 kgf)' };
 const VESSEL_LABEL: Record<VesselShape, string> = { cyl: '원통 (후프 응력)', sph: '구형' };
@@ -81,16 +81,6 @@ function KtIllust({ shape }: { shape: string }) {
           <circle cx="100" cy="55" r="3" fill="oklch(0.5 0.3 30)" />
           <text x="115" y="22" fontSize="9" fill="oklch(0.4 0.3 30)" fontWeight="bold">∞ Kt</text>
           <text x="100" y="9" textAnchor="middle" fontSize="8" fill="oklch(0.45 0.3 30)" fontWeight="bold">⚠ 위험</text>
-        </g>
-      )}
-      {shape === 'shoulderCut' && (
-        <g>
-          <rect x="20" y="25" width="80" height="30" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          <rect x="100" y="15" width="80" height="50" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          {/* hotspot at shoulder */}
-          <circle cx="100" cy="25" r="2.5" fill="oklch(0.5 0.25 30)" />
-          <circle cx="100" cy="55" r="2.5" fill="oklch(0.5 0.25 30)" />
-          <text x="105" y="22" fontSize="9" fill="oklch(0.35 0.25 30)" fontWeight="bold">σ_max</text>
         </g>
       )}
       {/* Stress flow lines (visibility ↑) */}
@@ -224,9 +214,9 @@ function CTEIllust() {
       {/* T1: equal length */}
       <text x="55" y="9" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.04 250)" fontWeight="bold">T₁ (initial)</text>
       <rect x="20" y="14" width="78" height="11" fill="oklch(0.7 0.15 30)" stroke="oklch(0.35 0.15 30)" strokeWidth="1.2" />
-      <text x="59" y="22" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">A (α 高)</text>
+      <text x="59" y="22" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">A (α 큼)</text>
       <rect x="20" y="28" width="78" height="11" fill="oklch(0.7 0.15 220)" stroke="oklch(0.35 0.15 220)" strokeWidth="1.2" />
-      <text x="59" y="36" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">B (α 低)</text>
+      <text x="59" y="36" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">B (α 작음)</text>
       <line x1="20" y1="43" x2="98" y2="43" stroke="oklch(0.45 0.04 250)" strokeWidth="0.6" strokeDasharray="2 2" />
       <text x="59" y="52" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.04 250)" fontStyle="italic">L₀</text>
       {/* Arrow → T2 */}
@@ -369,9 +359,11 @@ function KtCalc() {
   const [d, setD] = useState(10);
   const [w, setW] = useState(40);
   const [r, setR] = useState(2);
+  const [D, setBig] = useState(15);
+  const [load, setLoad] = useState<KtLoad>('bending');
   // 근사식 (Pilkey - Peterson's Stress Concentration Factors) — lib/engineering-calcs.
-  const issues = validateKt(shape, { d, w, r });
-  const kt = issues.length ? Number.NaN : ktFactor(shape, { d, w, r });
+  const issues = validateKt(shape, { d, w, r, D, load });
+  const kt = issues.length ? Number.NaN : ktFactor(shape, { d, w, r, D, load });
   const singular = shape === 'sharpCorner';
   const band = singular || kt >= 3.5 ? 'danger' : kt < 2 ? 'safe' : 'caution';
   const color = band === 'safe' ? 'text-emerald-700' : band === 'caution' ? 'text-amber-700' : 'text-rose-700';
@@ -394,8 +386,10 @@ function KtCalc() {
           </>
         ) : !singular && (
           <>
-            <NumField id="kt-d2" label="특성 치수 d (mm)" value={d} onChange={setD} issue={issueOf(issues, 'd')} />
-            <NumField id="kt-r" label="라디우스 r (mm)" value={r} onChange={setR} step="0.1" issue={issueOf(issues, 'r')} />
+            <Select id="kt-load" label="하중" value={load} onChange={setLoad} options={[['bending', '굽힘'], ['tension', '인장'], ['torsion', '비틀림']]} />
+            <NumField id="kt-D" label="굵은 쪽 지름 D (mm)" value={D} onChange={setBig} issue={issueOf(issues, 'D')} />
+            <NumField id="kt-d2" label="가는 쪽 지름 d (mm)" value={d} onChange={setD} issue={issueOf(issues, 'd')} />
+            <NumField id="kt-r" label="필렛 반경 r (mm)" value={r} onChange={setR} step="0.1" issue={issueOf(issues, 'r')} />
           </>
         )}
       </div>
@@ -408,7 +402,7 @@ function KtCalc() {
               <p className="text-[11px] font-sans mt-1 leading-snug">r = 0 인 완전한 날카로운 모서리는 탄성해가 <b>특이점</b>이라 유한한 K<sub>t</sub> 가 없습니다 (어떤 상수도 근거가 없음). 실제 설계에는 반드시 유한 반경을 주고 "필렛 라운드" 로 계산하세요 — r 이 작을수록 K<sub>t</sub> 가 급증합니다.</p>
             </>
           ) : (
-            <>K<sub>t</sub> ≈ <b className="text-base">{kt.toFixed(2)}</b></>
+            <>K<sub>t</sub> ≈ <b className="text-base">{kt.toFixed(2)}</b>{shape === 'fillet' && <p className="text-[11px] font-sans mt-1 text-muted-foreground">가는 쪽 d 로 구한 공칭응력에 곱합니다. Peterson 도표의 맞춤식입니다.</p>}</>
           )}
         </div>
       )}
@@ -513,31 +507,36 @@ function CTEMismatch() {
   const [cteA, setCteA] = useState(23); // Al
   const [cteB, setCteB] = useState(12); // Steel
   const [dT, setDT] = useState(100);
-  const [E, setE] = useState(200); // GPa, 작은 쪽
-  // 열응력 σ ≈ ΔCTE·ΔT·E — lib/engineering-calcs.
-  const ok = [cteA, cteB, dT, E].every(Number.isFinite) && E > 0;
-  const sigma = ok ? thermalMismatchStress(cteA, cteB, dT, E) : Number.NaN;
-  const band = Math.abs(sigma) < 50 ? 'safe' : Math.abs(sigma) < 200 ? 'caution' : 'danger';
-  const color = band === 'safe' ? 'text-emerald-700' : band === 'caution' ? 'text-amber-700' : 'text-rose-700';
+  const [EA, setEA] = useState(69);
+  const [EB, setEB] = useState(200);
+  const [areaRatio, setAreaRatio] = useState(1);
+  const [L, setL] = useState(100);
+  const ok = [cteA, cteB, dT].every(Number.isFinite) && [EA, EB, areaRatio, L].every((v) => Number.isFinite(v) && v > 0);
+  const m = ok ? mismatchPair({ cteA, cteB, dT, EA, EB, areaRatio, L }) : null;
+  const side = cteA === cteB ? null : (cteA > cteB) === (dT > 0) ? '재료 A 는 눌리고 재료 B 는 당겨집니다.' : '재료 A 는 당겨지고 재료 B 는 눌립니다.';
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> CTE mismatch 열응력</p>
-      <p className="text-[11px] text-muted-foreground mb-3">두 재료의 열팽창 차이로 발생하는 응력. σ ≈ ΔCTE × ΔT × E.</p>
+      <p className="text-[11px] text-muted-foreground mb-3">함께 묶인 두 재료의 열팽창 차이가 만드는 응력. 두 재료가 나란히 붙어 같은 길이만큼 늘어난다고 봅니다. 늘지 못한 변형 = ΔCTE × ΔT.</p>
       <CTEIllust />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
         <NumField id="cte-a" label="재료 A CTE (×10⁻⁶/K)" value={cteA} onChange={setCteA} />
-        <NumField id="cte-b" label="재료 B CTE" value={cteB} onChange={setCteB} />
+        <NumField id="cte-b" label="재료 B CTE (×10⁻⁶/K)" value={cteB} onChange={setCteB} />
+        <NumField id="cte-EA" label="재료 A 의 E (GPa)" value={EA} onChange={setEA} />
+        <NumField id="cte-EB" label="재료 B 의 E (GPa)" value={EB} onChange={setEB} />
         <NumField id="cte-dt" label="온도 변화 ΔT (°C)" value={dT} onChange={setDT} />
-        <NumField id="cte-E" label="구속 재료 E (GPa)" value={E} onChange={setE} />
+        <NumField id="cte-area" label="단면적 비 A ÷ B" value={areaRatio} step="any" onChange={setAreaRatio} />
+        <NumField id="cte-L" label="묶인 길이 L (mm)" value={L} onChange={setL} />
       </div>
-      {ok ? (
-        <div className={`rounded bg-muted/30 p-2 text-sm font-mono ${color}`}>
-          <div>ΔCTE × ΔT = {((cteA - cteB) * dT * 1e-6 * 100).toFixed(3)} %</div>
-          <div className="text-base">σ_th ≈ <b>{sigma.toFixed(0)} MPa</b></div>
+      {m ? (
+        <div className="rounded bg-muted/30 p-2 text-[13px] space-y-0.5" data-testid="cte-result">
+          <div>ΔCTE × ΔT = <b>{(m.strain * 100).toFixed(3)} %</b> · 풀어 두면 {L} mm 에서 {m.gapUm.toFixed(0)} µm 어긋납니다.</div>
+          <div>묶어 두면 재료 A <b className="text-base">{m.sA.toFixed(0)} MPa</b> · 재료 B <b className="text-base">{m.sB.toFixed(0)} MPa</b></div>
+          <div className="text-[11.5px] text-muted-foreground">상한(상대가 꿈쩍하지 않을 때): A {m.maxA.toFixed(0)} · B {m.maxB.toFixed(0)} MPa. {side}</div>
         </div>
-      ) : <Issues issues={[{ field: 'E', msg: '모든 값을 입력하고 E 는 0 보다 커야 합니다.' }]} />}
-      <p className="text-[11px] text-muted-foreground mt-2">참고: Al 23 · Steel 12 · Ti 9 · Invar 1.3 · CFRP ≈0 · 세라믹 5-8 (×10⁻⁶/K).</p>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 #9 CTE mismatch →</Link>
+      ) : <Issues issues={[{ field: 'E', msg: '모든 값을 넣어야 하고 E · 단면적 비 · 길이는 0 보다 커야 합니다.' }]} />}
+      <p className="text-[11px] text-muted-foreground mt-2">각 응력을 그 재료의 항복강도와 견주세요. 응력을 줄이려면 <b>짝이 되는 재료와 CTE 가 가까운 재료</b>를 고릅니다. 강과 묶이면 Invar 도 알루미늄만큼 어긋납니다. 참고: Al 23 · Steel 12 · Ti 9 · Invar 1.2~1.6 · CFRP ≈0 · 세라믹 5-8 (×10⁻⁶/K).</p>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 흔한 실수 (9번 열팽창 mismatch) →</Link>
     </div>
   );
 }
@@ -616,7 +615,7 @@ function PressureVessel() {
         </div>
       )}
       {/* AUD F30 — 코드 계수와 이 계산기의 SF 를 섞어 쓰지 않도록 기준을 한 문장으로 못박는다. */}
-      <p className="text-[11px] text-muted-foreground mt-2">SF 는 <b>σy 기준</b>으로 입력합니다 (탄성식 교육용). ASME B&amp;PV Sec. VIII Div.1 은 이런 SF 가 아니라 허용응력 S (≈ min(UTS/3.5, σy/1.5), 판본·재료표 기준)로 두께를 정하므로 UTS 기준 3.5 를 여기 σy 칸에 넣지 마세요. 부식 여유 (corrosion allowance) 1-3 mm 는 별도 가산.</p>
+      <p className="text-[11px] text-muted-foreground mt-2">SF 는 <b>σy 기준</b>으로 입력합니다 (탄성식 교육용). ASME B&amp;PV Sec. VIII Div.1 은 이런 SF 가 아니라 허용응력 S (≈ min(UTS/3.5, σy/1.5), 판본·재료표 기준)로 두께를 정하므로 UTS 기준 3.5 를 여기 σy 칸에 넣지 마세요. 부식 여유 (corrosion allowance) 1-3 mm 는 별도 가산. 계산한 두께가 0.4 mm 안팎보다 얇으면 강도가 아니라 <b>찍을 수 있는 최소 벽</b>(EOS 316L 0.3~0.4 mm)과 누설이 두께를 정합니다.</p>
       <p className="text-[11px] text-amber-700 mt-1"><b>LPBF 부품:</b> 코드의 허용응력은 등록된 단조·판·주조 규격 재료에만 있습니다. LPBF 시편의 높은 항복강도(예: 316L 495 MPa)를 넣으면 코드보다 얇은 벽이 나옵니다. 316L 이면 배관 코드 ASME B31.3 이 쓰는 허용응력 약 115 MPa 로 먼저 계산하고(이 칸에는 σy 345 · SF 3 을 넣으면 같은 값), LPBF 재료를 인정받는 절차는 코드 담당과 정하세요.</p>
       <Link href="/guide/ch6#6.6" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.6 압력용기 →</Link>
     </div>
@@ -635,7 +634,7 @@ function LMPCalc() {
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Larson-Miller parameter (creep 수명)</p>
-      <p className="text-[11px] text-muted-foreground mb-3">LMP = T·(C+log₁₀ t)/1000 — 같은 응력의 다른 (T,t) 예측. C ≈ 20 (강) · 25 (Ni-base).</p>
+      <p className="text-[11px] text-muted-foreground mb-3">LMP = T·(C+log₁₀ t)/1000 — 같은 응력의 다른 (T,t) 예측. C 는 보통 20 을 쓰고 자료에 따라 20~30 입니다. <b>LMP 값을 빌려 올 때는 그 값을 만든 C 를 함께 넣어야 합니다</b> — C 가 다르면 숫자끼리 견줄 수 없습니다.</p>
       {/* R141a — Master curve + 다중 (T,t) data point + (T1,t1) → (T2,t2) 화살표 */}
       <svg viewBox="0 0 280 80" className="w-full h-[68px] mb-2">
         {/* axes */}
@@ -660,8 +659,8 @@ function LMPCalc() {
         <text x="170" y="72" textAnchor="middle" fontSize="8" fill="oklch(0.35 0.18 140)" fontWeight="bold">(T₂,t₂) — 같은 σ</text>
         {/* labels */}
         <text x="22" y="14" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">log σ</text>
-        <text x="22" y="22" fontSize="7" fill="oklch(0.5 0.04 250)">高</text>
-        <text x="22" y="60" fontSize="7" fill="oklch(0.5 0.04 250)">低</text>
+        <text x="22" y="22" fontSize="7" fill="oklch(0.5 0.04 250)">높음</text>
+        <text x="22" y="60" fontSize="7" fill="oklch(0.5 0.04 250)">낮음</text>
         <text x="270" y="76" textAnchor="end" fontSize="9" fill="oklch(0.3 0.04 250)" fontWeight="bold">LMP = T(C+log t)/1000 →</text>
         <text x="150" y="22" fontSize="9" fill="oklch(0.35 0.15 220)" fontStyle="italic">master curve (σ_rupture)</text>
       </svg>
@@ -684,7 +683,7 @@ function LMPCalc() {
           결과가 계산 범위를 벗어났습니다(수명이 무한대·0 으로 발산). 입력 온도·시간·상수를 확인하세요.
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground mt-1">전형: P91 σ=100 MPa LMP ≈ 22.5. Inconel 718 σ=400 MPa LMP ≈ 24. ECCC datasheets 참고. 적용 범위: {LMP_T_RANGE[0]}–{LMP_T_RANGE[1]}°C(금속 크리프 영역), 같은 응력 수준의 마스터 곡선 안에서만 유효.</p>
+      <p className="text-[11px] text-muted-foreground mt-1">C = 20 일 때 P91 은 100 MPa 에서 LMP ≈ 22.5(ECCC), 이 앱의 단조 Inconel 718 대표 곡선은 480 MPa 에서 LMP ≈ 22.4(700 °C · 1000 h) 입니다. 적용 범위: {LMP_T_RANGE[0]}–{LMP_T_RANGE[1]}°C(금속 크리프 영역), 같은 응력 수준의 마스터 곡선 안에서만 유효.</p>
       <Link href="/guide/ch7#7.4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 7.4 LMP →</Link>
     </div>
   );
