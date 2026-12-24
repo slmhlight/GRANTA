@@ -7,6 +7,10 @@ import { Link, useParams } from 'wouter';
 import { ExternalLink, Play, Settings, ChevronDown, ChevronRight } from 'lucide-react';
 import type { ScenarioKey } from '@/lib/scenario-presets';
 import { linkifyTerms } from '@/lib/glossary-link';
+import { StandardText } from '@/lib/ref-link';
+import { splitGuideText } from '@/lib/standard-link';
+import { glossarySlugFor } from '@/lib/property-glossary';
+import { MEASUREMENT_SECTION, PROPERTY_MEASUREMENT } from '@/lib/property-measurement';
 import { linkify, type AutolinkMap } from '@/lib/wiki-link';
 import { TermLink } from '@/components/TermLink';
 
@@ -117,9 +121,9 @@ function glossarySkip(type: unknown): boolean {
   if (type === F || type === ExtLink || type === Term || type === H3 || type === Link) return true;
   return typeof type === 'string' && GLOSSARY_SKIP_TAGS.has(type);
 }
-interface GlossaryCtx { termSeen: Set<string>; matSeen: Set<string>; matMap: AutolinkMap | null; byKey: WikiByKey | null }
+interface GlossaryCtx { termSeen: Set<string>; matSeen: Set<string>; stdSeen: Set<string>; matMap: AutolinkMap | null; byKey: WikiByKey | null }
 
-/** 문자열 leaf → 재료 링크(violet, /?d=repId) + 기술용어 링크(teal, popover) 합성.
+/** 문자열 leaf → 재료 링크(violet, /?d=repId) + 규격·장·절 링크 + 기술용어 링크(teal, popover) 합성.
  *  H6 W16 — byKey 전달로 authored [[key|label]] 도 해석 (byKey 없이도 linkify 가 라벨 평문 강등). */
 function renderGlossaryString(str: string, ctx: GlossaryCtx, keyPrefix: string): ReactNode {
   const matNodes = ctx.matMap || ctx.byKey ? linkify(str, ctx.matMap, ctx.byKey, null, ctx.matSeen) : [{ t: 'text' as const, s: str }];
@@ -135,13 +139,22 @@ function renderGlossaryString(str: string, ctx: GlossaryCtx, keyPrefix: string):
         >{mn.s}</Link>,
       );
     } else {
-      linkifyTerms(mn.s, ctx.termSeen).forEach((p, pi) =>
-        out.push(
-          p.t === 'term'
-            ? <TermLink key={`${keyPrefix}-m${mi}t${pi}`} slug={p.slug} short={p.short}>{p.s}</TermLink>
-            : <Fragment key={`${keyPrefix}-m${mi}t${pi}`}>{p.s}</Fragment>,
-        ),
-      );
+      splitGuideText(mn.s, ctx.stdSeen).forEach((g, gi) => {
+        const key = `${keyPrefix}-m${mi}g${gi}`;
+        if (g.kind === 'standard') {
+          out.push(<a key={key} href={g.href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-2">{g.s}</a>);
+        } else if (g.kind === 'guide') {
+          out.push(<Link key={key} href={g.href} className="text-accent hover:underline">{g.s}</Link>);
+        } else {
+          linkifyTerms(g.s, ctx.termSeen).forEach((p, pi) =>
+            out.push(
+              p.t === 'term'
+                ? <TermLink key={`${key}t${pi}`} slug={p.slug} short={p.short}>{p.s}</TermLink>
+                : <Fragment key={`${key}t${pi}`}>{p.s}</Fragment>,
+            ),
+          );
+        }
+      });
     }
   });
   return out.length === 1 ? out[0] : <>{out}</>;
@@ -163,7 +176,7 @@ function processGlossary(node: ReactNode, ctx: GlossaryCtx, keyPrefix: string): 
 export function GlossaryText({ children, excludeTermSlug }: { children: ReactNode; excludeTermSlug?: string }) {
   const matMap = useContext(GuideMaterialMapContext);
   const byKey = useContext(GuideWikiByKeyContext);   // H6 W16 — authored [[key|label]]
-  const ctx: GlossaryCtx = { termSeen: new Set(excludeTermSlug ? [excludeTermSlug] : []), matSeen: new Set(), matMap, byKey };
+  const ctx: GlossaryCtx = { termSeen: new Set(excludeTermSlug ? [excludeTermSlug] : []), matSeen: new Set(), stdSeen: new Set(), matMap, byKey };
   return <>{processGlossary(children, ctx, 'g')}</>;
 }
 
@@ -345,7 +358,7 @@ export function Chapter({ n, id, title, learn, prereq, children }: { n: number; 
               </ul>
             </div>
             {prereq && (
-              <p className="mt-2 text-[12px] text-muted-foreground italic">선수 지식: {prereq}</p>
+              <p className="mt-2 text-[12px] text-muted-foreground italic">선수 지식: <GlossaryText>{prereq}</GlossaryText></p>
             )}
           </>
         )}
@@ -360,8 +373,10 @@ export function H3({ children }: { children: React.ReactNode }) {
   return <h3 className="text-lg font-bold text-foreground mt-8 mb-2 flex items-center gap-2">{children}</h3>;
 }
 
-/** 물성 카드 (Chapter 4 물성 사전) — 작은 아이콘 슬롯 포함 */
-export function PropCard({ name, unit, icon, intuition, useFor, range }: { name: string; unit: string; icon?: React.ReactNode; intuition: string; useFor: string; range: string }) {
+/** 물성 카드 (물성 사전) — 작은 아이콘 슬롯 포함. propKey 는 측정 규격과 용어 문서를 찾는 열쇠다. */
+export function PropCard({ propKey, name, unit, icon, intuition, useFor, range }: { propKey: string; name: string; unit: string; icon?: React.ReactNode; intuition: string; useFor: string; range: string }) {
+  const measure = PROPERTY_MEASUREMENT[propKey];
+  const term = glossarySlugFor(propKey);
   return (
     <div className="rounded-lg border border-border bg-card p-4 hover:border-accent/40 transition-colors">
       <div className="flex items-start justify-between gap-2 border-b border-border/60 pb-2 mb-2">
@@ -374,6 +389,16 @@ export function PropCard({ name, unit, icon, intuition, useFor, range }: { name:
       <p className="text-[13px] leading-relaxed text-foreground/90"><b className="text-accent">물리적 의미:</b> <GlossaryText>{intuition}</GlossaryText></p>
       <p className="text-[12px] mt-2 leading-relaxed text-muted-foreground"><b className="text-foreground/80">관련 설계 요구:</b> <GlossaryText>{useFor}</GlossaryText></p>
       <p className="text-[11px] mt-2 text-muted-foreground font-mono"><b className="not-italic text-foreground/70">일반 범위:</b> {range}</p>
+      {measure && (
+        <div className="text-[12px] mt-2 pt-2 border-t border-border/60 leading-relaxed text-muted-foreground" data-measure={propKey}>
+          <p><b className="text-foreground/80">측정:</b> {measure.std ? <StandardText text={measure.std} /> : '정해진 시험 규격 없음'}</p>
+          <p className="mt-0.5"><b className="text-foreground/80">숫자를 바꾸는 것:</b> {measure.vary}</p>
+          <p className="mt-1 flex flex-wrap gap-x-2">
+            {term && <Link href={`/guide/term/${term}`} className="text-accent hover:underline">조건별 차이 자세히</Link>}
+            {measure.sections.map((no) => <Link key={no} href={`/guide/ch${no.split('.')[0]}#${no}`} className="text-accent hover:underline">{no} {MEASUREMENT_SECTION[no]}</Link>)}
+          </p>
+        </div>
+      )}
     </div>
   );
 }

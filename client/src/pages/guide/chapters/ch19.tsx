@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import BM from '../../../../public/build-meta.json';
 import { F, Note, ExtLink, H3 } from '../components';
 import { GuideFigure } from '../guide-figures';
+import { tool } from '../blocks';
 
 export default function ch19Body() {
   return (<>
@@ -30,7 +31,7 @@ export default function ch19Body() {
 
           {/* R65 C — datasheet literacy. typical / minimum / A-basis / B-basis 의 의미. */}
           <H3>19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유</H3>
-          <p className="text-sm leading-relaxed">같은 Ti-6Al-4V 라도 datasheet 마다 σy 가 800·830·850 MPa 로 다르게 표시되는 이유 — <b>어떤 통계 base 를 사용했나</b>가 핵심.</p>
+          <p className="text-sm leading-relaxed">같은 Ti-6Al-4V 라도 datasheet 마다 σy 가 800·830·850 MPa 로 다르게 표시되는 이유 — <b>어떤 통계 base 를 사용했나</b>가 핵심. ksi·°F 로 적힌 자료는 {tool('unit', '재료 데이터 단위')} 도구로 먼저 SI 로 옮긴다.</p>
           <div className="overflow-x-auto mt-1">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
               <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[16%]">통계 base</th><th className="p-2 font-semibold w-[14%]">신뢰 수준</th><th className="p-2 font-semibold">의미·사용</th></tr></thead>
@@ -87,7 +88,7 @@ export default function ch19Body() {
             {[
               { q: '같은 합금이 여러 row 로 나오는 이유?', a: '열처리 condition (Annealed / Solution / Aged / Q+T / H900 등) 별로 별도 row 입니다. 같은 alloy 라도 condition 마다 σy 가 2배 이상 차이날 수 있어 분리해 표시합니다.' },
               { q: 'class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?', a: '아니오. class 는 family 평균에서 유도한 추정값입니다. 후보 좁히기·Ashby 차트 용도로 쓰고, 정량 설계는 출처 데이터시트의 측정값을 직접 사용하세요.' },
-              { q: 'AM 합금 데이터는 어느 빌드 방향 기준?', a: '제조사 데이터시트 기준이며 XY(층 면 안에서 당김)와 Z(층을 가로질러 당김)가 섞여 있습니다. 어느 방향이 약한지는 합금과 열처리 상태마다 다르므로 일률적인 비율로 깎지 말고 같은 상태의 두 방향 값을 확인하세요. 자세한 내용은 11.2 와 15.4 참고.' },
+              { q: 'AM 합금 데이터는 어느 빌드 방향 기준?', a: '제조사 데이터시트 기준이며 XY(층 면 안에서 당김)와 Z(층을 가로질러 당김)가 섞여 있습니다. 어느 방향이 약한지는 합금과 열처리 상태마다 다르므로 일률적인 비율로 깎지 말고 같은 상태의 두 방향 값을 확인하세요. 자세한 내용은 11.2절과 15.4절 참고.' },
               { q: 'Fatigue strength 가 derived 인 합금은 신뢰할만한가?', a: '계열 대표 비율로 채워진 값입니다 — 배지에 식이 적혀 있습니다 (예 ≈0.38·σy = Shigley 근사, 계열별 k 0.30–0.52 / 일부 강·Ni 는 ≈0.45·UTS). 정성적 비교에는 OK 이나 실 설계는 S-N 곡선이나 endurance limit 측정값으로 대체하세요.' },
               { q: 'Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?', a: '오버레이가 너무 많으면 시각 비교가 어렵습니다. 20개 이하로 좁히거나, 표·CSV 로 비교하세요.' },
               { q: 'KIC 값이 없는 합금이 많은 이유?', a: `실측 데이터가 최초 39 alloys 뿐이었습니다. family fallback (ASM Vol. 1·2 + MMPDS) 과 이후 검증 보강으로 현재 금속 ${BM.kicCoverage.covered}/${BM.kicCoverage.total} (${BM.kicCoverage.pct}%) 커버. fallback 표시는 confidence "class".` },

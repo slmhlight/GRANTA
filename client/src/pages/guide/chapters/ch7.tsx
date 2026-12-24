@@ -1,7 +1,7 @@
 /* Guide ch7 — 피로 · 노치 · 균열 · 고온 수명. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { Link } from 'wouter';
 import { F, Note, ExtLink, H3, Step } from '../components';
-import { P, sec } from '../blocks';
+import { P, sec, tool } from '../blocks';
 import { GuideFigure } from '../guide-figures';
 
 export default function ch7Body() {
@@ -108,7 +108,7 @@ export default function ch7Body() {
 
           <H3>7.4 고온 부품 수명 예측 — Larson-Miller parameter</H3>
           <Note tone="why" title="Larson-Miller parameter (LMP) — creep rupture 예측">
-            <p className="leading-relaxed">고온 부품 (Inconel 718 650 °C 디스크, P91 600 °C 보일러) 의 수명은 응력·온도·시간 3 변수. Larson-Miller 가 이를 하나의 parameter 로 통합.</p>
+            <p className="leading-relaxed">고온 부품 (Inconel 718 650 °C 디스크, P91 600 °C 보일러) 의 수명은 응력·온도·시간 3 변수. Larson-Miller 가 이를 하나의 parameter 로 통합. 한 온도의 파단 시간을 다른 온도로 옮기는 계산은 {tool('lmp', 'Larson-Miller')} 도구가 한다.</p>
             <p className="mt-1 font-mono text-[13px]">LMP = T · (C + log₁₀(t_r))</p>
             <p className="mt-1 text-[12px]">T = 절대온도 (K) · t_r = rupture 시간 (h) · C = 상수. 20 을 흔히 쓰지만 자료마다 맞춘 값이 다르므로, LMP 를 빌려 온 자료의 C 를 함께 가져온다. 같은 응력의 LMP 가 일정 = master curve. 새 조건 (T', t') 에서 σ 예측 가능.</p>
             <p className="mt-2 text-[12px] text-muted-foreground">예: P91 의 σ=100 MPa creep rupture 데이터 from ECCC datasheet — LMP ≈ 22,500 (with C=20). 600°C(873K) → t_r = 10^(22500/873 − 20) ≈ 6×10⁵ h. 650°C(923K) → 10^(22500/923 − 20) ≈ 2.4×10⁴ h. 50°C 증가 = 약 20~25배 단축 (지수적 — 일정 배수 아님).</p>

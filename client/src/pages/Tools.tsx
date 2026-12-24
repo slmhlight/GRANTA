@@ -429,7 +429,7 @@ function CTEMismatch() {
         </div>
       ) : <Issues issues={[{ field: 'E', msg: '모든 값을 넣어야 하고 E · 단면적 비 · 길이는 0 보다 커야 합니다.' }]} />}
       <p className="text-[11px] text-muted-foreground mt-2">각 응력을 그 재료의 항복강도와 견주세요. 응력을 줄이려면 <b>짝이 되는 재료와 CTE 가 가까운 재료</b>를 고릅니다. 강과 묶이면 Invar 도 알루미늄만큼 어긋납니다. 참고: Al 23 · Steel 12 · Ti 9 · Invar 1.2~1.6 · CFRP ≈0 · 세라믹 5-8 (×10⁻⁶/K).</p>
-      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 흔한 실수 (9번 열팽창 mismatch) →</Link>
+      <Link href="/guide/ch17#17.7" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 17.7 열팽창의 온도 구간 →</Link>
     </div>
   );
 }
@@ -463,7 +463,7 @@ function HardnessConv() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">환산표는 근사입니다 (같은 표 안에서도 합금·가공 이력에 따라 오차). 인장강도 열은 E140 이 강에 한해 제시한 참고값 — 설계값은 datasheet 로.</p>
-      <Link href="/guide/ch1" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.1 물성 사전 →</Link>
+      <Link href="/guide/ch17#17.3" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 17.3 경도 →</Link>
     </div>
   );
 }

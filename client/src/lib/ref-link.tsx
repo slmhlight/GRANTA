@@ -8,6 +8,7 @@
  * 그래서 이 모듈은 큰 기능이 아니라 **렌더러의 정직성**이다: ref 에 URL 이 들어오면
  * 클릭 가능해야 하고, 없으면 아무것도 바꾸지 않는다. 앞으로 URL 을 단 ref 가 추가돼도 그냥 동작한다.
  */
+import { splitStandards } from './standard-link';
 
 /** ref 한 줄을 텍스트/링크 조각으로 자른다. 링크가 없으면 조각 하나(text)만 돌려준다. */
 export type RefSegment = { kind: 'text'; s: string } | { kind: 'link'; s: string; href: string };
@@ -38,9 +39,21 @@ export function splitRefLinks(text: string | null | undefined): RefSegment[] {
   return out.length ? out : [{ kind: 'text', s: src }];
 }
 
-/** ref 한 줄 렌더 — URL/DOI 만 앵커로, 나머지는 그대로. */
+/** 규격 번호를 공식 페이지로 잇는다. */
+export function StandardText({ text }: { text: string }) {
+  return (
+    <>
+      {splitStandards(text).map((p, i) => (p.kind === 'standard'
+        ? <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{p.s}</a>
+        : <span key={i}>{p.s}</span>))}
+    </>
+  );
+}
+
+/** ref 한 줄 렌더 — URL/DOI 를 앵커로. 주소가 없는 줄은 규격 번호를 공식 페이지로 잇는다. */
 export function RefText({ text }: { text: string }) {
   const segs = splitRefLinks(text);
+  if (!segs.some((seg) => seg.kind === 'link')) return <StandardText text={text} />;
   return (
     <>
       {segs.map((seg, i) =>

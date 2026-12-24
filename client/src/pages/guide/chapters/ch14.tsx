@@ -48,9 +48,9 @@ const TABLE = 'w-full text-sm border border-border rounded-lg overflow-hidden';
 
 export default function ch14Body() {
   return (<>
-          <p className="text-sm leading-relaxed">11.1 에서 약속한 대로, 이 장은 기존 가공재·주조재 부품의 요구 물성을 만족하는 <b>LPBF 전용 열처리 경로</b>를 만드는 방법을 다룬다. 앞부분(14.1–14.3)은 왜 As-built 금속에 열처리가 필요한지를 원리부터 설명하고, 가운데(14.4–14.8)는 합금별 경로·기존 사양을 옮기는 예·HIP 를, 뒷부분(14.9–14.12)은 열처리 사양서를 쓰고 결과를 확인하는 절차·점검표·출처를 다룬다. 분말을 녹이는 조건은 Ch.13, 시편 방향·밀도·인장 같은 시험법은 Ch.15~17 에 있다.</p>
+          <p className="text-sm leading-relaxed">11.1절에서 약속한 대로, 이 장은 기존 가공재·주조재 부품의 요구 물성을 만족하는 <b>LPBF 전용 열처리 경로</b>를 만드는 방법을 다룬다. 앞부분(14.1–14.3절)은 왜 As-built 금속에 열처리가 필요한지를 원리부터 설명하고, 가운데(14.4–14.8절)는 합금별 경로·기존 사양을 옮기는 예·HIP 를, 뒷부분(14.9–14.12절)은 열처리 사양서를 쓰고 결과를 확인하는 절차·점검표·출처를 다룬다. 분말을 녹이는 조건은 Ch.13, 시편 방향·밀도·인장 같은 시험법은 Ch.15~17 에 있다.</p>
           <Note tone="tip" title="읽는 순서">
-            <p>재료를 처음 배우는 사람은 14.1–14.3 의 그림과 용어 풀이를 먼저 읽고, 14.7 의 예를 따라가 보면 흐름이 잡힌다. 실제로 사양서를 써야 하는 사람은 14.4–14.6 의 합금 표에서 출발 값을 잡고, 14.7 에서 자기 부품과 가장 가까운 예를 고른 뒤, 14.9 의 항목을 하나씩 채우고 14.11 의 점검표로 마무리하면 된다.</p>
+            <p>재료를 처음 배우는 사람은 14.1–14.3절의 그림과 용어 풀이를 먼저 읽고, 14.7절의 예를 따라가 보면 흐름이 잡힌다. 실제로 사양서를 써야 하는 사람은 14.4–14.6절의 합금 표에서 출발 값을 잡고, 14.7절에서 자기 부품과 가장 가까운 예를 고른 뒤, 14.9절의 항목을 하나씩 채우고 14.11절의 점검표로 마무리하면 된다.</p>
           </Note>
 
           <H3>14.1 왜 As-built 금속은 가공재·주조재와 다른가</H3>
@@ -59,7 +59,7 @@ export default function ch14Body() {
             <li><b>매우 고운 셀·수지상 조직.</b> 응고하는 고체가 가는 기둥 모양으로 자라며 서브미크론–1 µm 안팎의 방(셀)을 만든다. 방 안은 결함이 적지만 방 벽에는 합금원소가 몰려 있고 전위가 빽빽하다. 이 벽이 전위의 이동을 막아 같은 합금의 Annealed 가공재보다 항복강도를 높이는 경우가 많다(316L: Wang 외, 2018, <i>Nature Materials</i>; 용어는 <b>As-built 조직</b> 항목).</li>
             <li><b>미세 편석.</b> 응고할 때 용질 원자는 고체보다 액체에 더 잘 녹아 응고 앞쪽 액체로 밀려난다. 그 결과 셀 벽·수지상 사이가 용질로 진해진다. 느리게 식는 주조에서는 원자 확산으로 어느 정도 고르게 퍼지지만, LPBF 에서는 그럴 시간이 없어 Inconel 718 의 Nb 가 모인 Laves 상(Nb·Mo 가 많은 취성 금속간화합물), AlSi10Mg 의 Si 그물 같은 모습으로 남는다.</li>
             <li><b>과포화와 비평형상.</b> 평형 상태라면 따로 석출했거나 다른 상으로 갈라졌을 원소가 너무 빨리 식어 기지에 억지로 녹아 있거나(과포화), 평형에 없는 상이 생긴다. Ti-6Al-4V 는 평형의 α+β 대신 침상의 α′ 마르텐사이트가, 17-4PH 는 분말·분위기에 따라 마르텐사이트·잔류 오스테나이트·δ 페라이트의 혼합이 된다.</li>
-            <li><b>큰 잔류응력과 이방성.</b> 새로 녹아 굳는 층은 식으며 수축하는데 아래의 이미 굳은 층이 이를 붙잡아 층마다 인장 잔류응력이 쌓인다. 또 결정이 빌드 방향으로 길게 자라 주상정 조직·집합조직이 생기고 층 경계가 약한 면이 되어, 빌드 방향과 가로 방향의 강도·연신이 다르다(시편 방향은 15.4). <b>방향 차이의 부호는 합금마다 다르다</b> — EOS 값으로 316L(항복 세로 470 &lt; 가로 530 MPa, 연신 54 &gt; 40 %)·Inconel 718(650 &lt; 800 MPa, 32 &gt; 25 %)·CoCr MP1(820 &lt; 1060 MPa, 23 &gt; 13 %)은 As-built 에서 세로가 항복은 낮고 연신은 높지만, AlSi10Mg 는 세로가 항복(230 &lt; 270 MPa)과 연신(6.3 &lt; 10.2 %) 모두 낮다. 어느 방향이 한계인지는 합금·열처리 상태별로 확인한다.</li>
+            <li><b>큰 잔류응력과 이방성.</b> 새로 녹아 굳는 층은 식으며 수축하는데 아래의 이미 굳은 층이 이를 붙잡아 층마다 인장 잔류응력이 쌓인다. 또 결정이 빌드 방향으로 길게 자라 주상정 조직·집합조직이 생기고 층 경계가 약한 면이 되어, 빌드 방향과 가로 방향의 강도·연신이 다르다(시편 방향은 15.4절). <b>방향 차이의 부호는 합금마다 다르다</b> — EOS 값으로 316L(항복 세로 470 &lt; 가로 530 MPa, 연신 54 &gt; 40 %)·Inconel 718(650 &lt; 800 MPa, 32 &gt; 25 %)·CoCr MP1(820 &lt; 1060 MPa, 23 &gt; 13 %)은 As-built 에서 세로가 항복은 낮고 연신은 높지만, AlSi10Mg 는 세로가 항복(230 &lt; 270 MPa)과 연신(6.3 &lt; 10.2 %) 모두 낮다. 어느 방향이 한계인지는 합금·열처리 상태별로 확인한다.</li>
           </ol>
           <GuideFigure id="ht-microstructure" caption="그림 · As-built 조직과 열처리 후 조직의 개략. 실제 조직 사진이 아니라 구조만 그린 도식이다 — 위 칸이 As-built, 아래 칸이 열처리 후다." />
 
@@ -121,7 +121,7 @@ export default function ch14Body() {
           </div>
           <p className="text-sm leading-relaxed mt-3">아래 그림은 대표 합금의 열처리 경로를 같은 방식으로 그린 것이다. 각 사이클은 상온에서 시작해 상온으로 끝나며, 가열·냉각 구간의 길이는 개략이다. 값은 제조사 데이터시트·규격과 재료 상세의 열처리 주의사항에서 가져왔고 합금마다 장비·분말이 바뀌면 다시 확인해야 한다.</p>
           <GuideFigure id="ht-routes" caption="그림 · 대표 합금 여섯 가지의 LPBF 열처리 경로. 온도·시간은 제조사 데이터시트·규격과 열처리 주의사항의 값이다 — AlSi10Mg·316L·17-4PH·마레이징은 EOS, Ti-6Al-4V 의 Stress relief·Annealing 범위는 열처리 주의사항, 718 의 SR·HIP 는 ASTM F3055 다." />
-          <p className="text-sm leading-relaxed">경로 그림에서 읽을 것은 세 가지다. ① <b>유지 시간은 부품이 온도에 도달한 뒤부터 센다</b> — EOS 는 온도를 “부품에서 측정”하도록 정하고 718 은 두께 25 mm 당 1 시간을 둔다. ② <b>냉각 방법이 처리의 일부</b>다 — 316L 의 수냉, 17-4PH 의 공랭, 마레이징의 32 °C 아래까지 공랭, Ti 의 진공 냉각 또는 Ar 급랭은 각각 이유가 있다. ③ <b>한 사이클이 끝나면 상온까지 내려온다</b> — 718 의 SR → HIP → Solution treatment → Aging 은 네 번의 별개 노 사이클이다(HIP 장비에서 Solution treatment 까지 한 사이클로 묶는 방법은 14.8).</p>
+          <p className="text-sm leading-relaxed">경로 그림에서 읽을 것은 세 가지다. ① <b>유지 시간은 부품이 온도에 도달한 뒤부터 센다</b> — EOS 는 온도를 “부품에서 측정”하도록 정하고 718 은 두께 25 mm 당 1 시간을 둔다. ② <b>냉각 방법이 처리의 일부</b>다 — 316L 의 수냉, 17-4PH 의 공랭, 마레이징의 32 °C 아래까지 공랭, Ti 의 진공 냉각 또는 Ar 급랭은 각각 이유가 있다. ③ <b>한 사이클이 끝나면 상온까지 내려온다</b> — 718 의 SR → HIP → Solution treatment → Aging 은 네 번의 별개 노 사이클이다(HIP 장비에서 Solution treatment 까지 한 사이클로 묶는 방법은 14.8절).</p>
 
           <GuideFigure id="ht-tradeoff" caption="그림 · 열처리가 항복강도를 올리는 합금과 내리는 합금. 가로 방향 제조사 시험값이며 316L 은 열처리 후 값이 없어 빠졌다." />
           <Note tone="why" title="열처리를 하면 약해지는 합금이 있다고요?">
@@ -168,7 +168,7 @@ export default function ch14Body() {
           <GuideFigure id="ht-sequence" caption="그림 · LPBF 부품의 열처리·후처리 순서. 증인 시편은 SR 부터 최종 열처리까지 부품과 함께 간다." />
           <p className="text-sm leading-relaxed">순서를 정하는 규칙은 네 가지다. 첫째, <b>Stress relief 는 플레이트 분리보다 먼저</b>다(위 경고). 둘째, <b>HIP 은 강도를 만드는 Aging 보다 먼저</b>다. HIP 의 고온이 조직을 바꾸므로 그 뒤에 목표 조직을 만들어야 한다 — 718 은 HIP 후 Solution treatment·Aging, Ti-6Al-4V 는 HIP 이 곧 Annealing 을 겸한다. 셋째, <b>정삭 가공은 경화 후냐 전이냐를 합금별로 고른다</b>. 마레이징·17-4PH 는 연한 상태에서 가공하고 Aging 으로 경화하면 변형이 작다는 장점이 있지만(EOS 17-4PH 열처리 수축 약 0.2 %, MS1 +0.1 %), 치수 공차가 빡빡하면 열처리 변형을 먼저 보고 가공 여유를 남긴다. 넷째, <b>HIP 후 표면 연결 기공과 α-case 같은 표면 문제는 가공으로 제거</b>한다.</p>
           <GuideFigure id="ht-flow" caption="그림 · 이 부품에는 어떤 열처리가 필요한가 — 결정 흐름도. 합금별 표가 이 흐름보다 우선한다." />
-          <p className="text-sm leading-relaxed">흐름도는 다섯 질문으로 요약된다. Q1 분리 전에 Stress relief 가 필요한가(대부분의 합금은 ‘예’이고 제조사가 생략을 허용한 경우만 ‘아니오’), Q2 피로·기밀이 중요한가 → HIP, Q3 석출경화형인가, Q4 As-built 강도가 이미 충분한가(충분하면 Stress relief 만 하거나 As-built 그대로, 아니면 합금 계열에 따라 Annealing·Solution treatment(Ti·316L·CoCr) 또는 Quenching + Tempering(H13 등 마르텐사이트 강)), Q5 As-built 가 이미 과포화인가(→ Solution treatment 없이 직접 Aging). 답이 애매한 합금은 아래 합금별 표(14.4–14.6)의 제조사 값을 우선한다.</p>
+          <p className="text-sm leading-relaxed">흐름도는 다섯 질문으로 요약된다. Q1 분리 전에 Stress relief 가 필요한가(대부분의 합금은 ‘예’이고 제조사가 생략을 허용한 경우만 ‘아니오’), Q2 피로·기밀이 중요한가 → HIP, Q3 석출경화형인가, Q4 As-built 강도가 이미 충분한가(충분하면 Stress relief 만 하거나 As-built 그대로, 아니면 합금 계열에 따라 Annealing·Solution treatment(Ti·316L·CoCr) 또는 Quenching + Tempering(H13 등 마르텐사이트 강)), Q5 As-built 가 이미 과포화인가(→ Solution treatment 없이 직접 Aging). 답이 애매한 합금은 아래 합금별 표(14.4–14.6절)의 제조사 값을 우선한다.</p>
           <H3>14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리</H3>
           <p className="text-sm leading-relaxed">아래 카드마다 “As-built → 권장 경로 → 가공·주조재와의 차이 → 규격·출처” 순으로 적었다. 카드 아래 접이식 상자는 재료 상세 화면의 ‘열처리 주의사항’에 표시되는 LPBF 후처리 안내 원문이다. 이 장에서 ‘열처리 주의사항’이라고 쓰면 그 안내를 가리킨다. 카드의 수치는 이 원문과 같은 범위 안에서 제조사 데이터시트·규격의 값을 덧붙인 것이다.</p>
           {alloyCard({
@@ -313,31 +313,31 @@ export default function ch14Body() {
           <p className="text-sm leading-relaxed mt-2">위에 없는 합금(내화금속·Invar·ODS 합금·Monel K-500)은 목적이 다르다 — 내화금속은 재결정 온도 아래의 Stress relief 와 HIP, Invar 는 CTE 를 맞추는 Annealing 과 저온 안정화, ODS 는 분산이 공정 파라미터의 산물이라 후처리로 회복할 수 없다. 열처리 주의사항 원문은 아래 접이식 상자에서 볼 수 있다.</p>
           {htDetails(['am-refractory', 'am-invar', 'am-ods'], '재료 상세의 열처리 주의사항 전문 보기 (내화금속 · Invar · ODS)')}
           <H3>14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예</H3>
-          <p className="text-sm leading-relaxed">다섯 예 모두 같은 틀로 읽는다. ① 기존 사양이 요구하는 숫자를 적고, ② As-built LPBF 값과 비교해 열처리가 필요한지 보고, ③ 경로를 고르고, ④ 재래 사이클을 그대로 옮기면 안 되는 지점을 찾고, ⑤ 도면·구매 사양에 들어갈 문장을 쓴다. 값은 14.4–14.6 의 출처 값이며, 부품의 장비·분말 lot 이 바뀌면 Ch.15~17 의 방법으로 다시 측정해야 한다.</p>
+          <p className="text-sm leading-relaxed">다섯 예 모두 같은 틀로 읽는다. ① 기존 사양이 요구하는 숫자를 적고, ② As-built LPBF 값과 비교해 열처리가 필요한지 보고, ③ 경로를 고르고, ④ 재래 사이클을 그대로 옮기면 안 되는 지점을 찾고, ⑤ 도면·구매 사양에 들어갈 문장을 쓴다. 값은 14.4–14.6절의 출처 값이며, 부품의 장비·분말 lot 이 바뀌면 Ch.15~17 의 방법으로 다시 측정해야 한다.</p>
 
           <p className="text-sm font-semibold mt-5">예 1. A356-T6 주물 → LPBF AlSi10Mg</p>
           <Step n={1} title="기존 사양이 요구하는 숫자를 적는다" result="도면이 인용한 주조 규격(예: 356.0-T6 영구주형 주물의 AMS 4284)의 별도 주조 시험편 최소 인장·항복·연신을 규격 원문에서 옮겨 적는다. 도면에 열전도·기밀·내압 요구가 있으면 함께 적는다." note="규격 값은 개정판마다 다를 수 있으므로 도면이 인용한 개정판의 원문 값을 쓴다." />
           <Step n={2} title="As-built 값과 비교한다" result="EOS M 290·30 µm As-built(2022-01 판)는 세로 항복 230·인장 460 MPa·연신 6.3 %, 가로 항복 270·인장 450 MPa·연신 10.2 % 이다. 이 값을 1 의 최소와 나란히 놓고 판정한다. 열전도는 100–110 W/m·K, 전기전도 25 %IACS 로 T6 상태(155–165 W/m·K·44 %IACS)에 비해 열전도는 약 60–70 %, 전기전도는 약 57 % 수준이다." note="열전도·전도도 요구가 있으면 As-built 는 탈락 — 열처리가 필수가 된다." />
           <Step n={3} title="요구에 맞춰 상태를 고른다" result="강도·치수 안정만 필요 → As-built 또는 Stress relief(분리 전 270 °C·90 분, EOS). 연신·열전도·이방성 감소 필요 → T6. 피로·기밀(주조에서는 결함 때문에 못 쓰던 영역) → HIP + T6." note="Stress relief 만 하면 Si 그물이 끊겨 강도가 20–40 % 내려간다는 열처리 주의사항과 EOS 값(인장 460 → 310 MPa)이 일치한다." />
           <Step n={4} title="재래 T6 을 그대로 옮기지 않는다" result="‘A356-T6 처럼’ 이라고만 쓰면 LPBF 조직에 맞지 않는 사이클이 적힌다. EOS 의 AM 최적화 T6 은 530 °C·30 분 + 165 °C·6 h 로 재래 T6 보다 40 % 짧고, ASTM F3318 요약의 T6 은 530 ±6 °C·≥360 분 + 160 ±6 °C·≥360 분이다 — 같은 ‘T6’ 라도 Solution treatment 시간이 30 분 대 ≥360 분으로 다르다. 어느 쪽인지 사양서에 적고 증인 시편으로 확인한다. 어느 경로든 열처리 후 결함률이 0.04 → 0.1–0.2 % 로 늘 수 있고(EOS), 얇은 부품은 수냉에서 변형되므로 수냉 지연 30 초 이내와 고정구를 검토한다(F3318 요약은 글리콜 냉각도 허용)." />
-          <Step n={5} title="사양서 문장" result="“AlSi10Mg LPBF(EOS M 290·30 µm 기준). 플레이트 분리 전 Stress relief 270 °C·90 분 → 분리 → T6: Solution treatment 530 °C·30 분·수냉(지연 30 초 이내) + Aging 165 °C·6 h·공랭(EOS T6). 증인 시편 동행, 인장·열전도 확인(17.2·17.7).”" note="이 문장은 EOS 데이터시트 경로를 그대로 쓴 것이다. ASTM F3318 조건명(SR1·T6)으로 쓰려면 규격 원문의 값을 확인한다." />
+          <Step n={5} title="사양서 문장" result="“AlSi10Mg LPBF(EOS M 290·30 µm 기준). 플레이트 분리 전 Stress relief 270 °C·90 분 → 분리 → T6: Solution treatment 530 °C·30 분·수냉(지연 30 초 이내) + Aging 165 °C·6 h·공랭(EOS T6). 증인 시편 동행, 인장·열전도 확인(17.2·17.7절).”" note="이 문장은 EOS 데이터시트 경로를 그대로 쓴 것이다. ASTM F3318 조건명(SR1·T6)으로 쓰려면 규격 원문의 값을 확인한다." />
 
           <p className="text-sm font-semibold mt-6">예 2. 17-4PH H900/H1025 봉재 → LPBF 17-4PH</p>
           <Step n={1} title="기존 사양의 숫자" result="H900(AMS 5643·ASTM A564): 인장 ≥1310·항복 ≥1170 MPa·연신 ≥10 %·≥40 HRC(EOS 표). H1025: 인장 ≥155 ksi(≈1070 MPa)·항복 ≥145 ksi(≈1000 MPa)·연신 ≥12 %(AMS 5643 봉재 최소, Upmet 17-4 PH 데이터시트)." />
           <Step n={2} title="As-built 는 쓸 수 없다" result="As-built 는 인장 886–924·항복 861 MPa·23.9 HRC 로 H900 최소에 한참 못 미친다. As-built 에 곧바로 Aging 만 하는 방식은 잔류 오스테나이트가 많은 분말에서 경화하지 않는다는 보고가 있다(Sirris)." />
           <Step n={3} title="경로: Condition A → Aging" result="1040 ±15 °C·30 분·공냉(32 °C 아래) → H900(480 °C·1 h, 진공) 또는 H1025(552 °C·4 h). EOS 는 460 °C·1 h 가 DMLS 재료에 더 적합하다고 쓰고 H900 최소를 3σ 이상 넘긴다고 보고한다. Condition A 의 1040 °C 가 Stress relief 를 겸하는지, 플레이트 분리 전에 할지는 규격이 정하지 않으므로 변형 시편으로 확인한다." note="CR-PH(PH 13-8 Mo 형)는 850 °C·0.5 h Solution treatment + 530 °C·3 h Aging(열처리 주의사항의 CR-PH 항목, Colibrium CR-PH 데이터시트 인용)으로 눈금이 완전히 다르다 — 이름이 비슷해도 사이클을 바꿔 쓰지 않는다." />
           <Step n={4} title="재래 사이클과 다른 점" result="봉재는 Condition A 로 시작하는 것이 이미 규격이지만 LPBF 는 분말 질소·분위기에 따라 As-built 상이 다르다. 그래서 같은 사이클이라도 경도·잔류 오스테나이트 분율을 로트마다 확인한다. 가공은 Condition A 이전 연한 상태에서 하고 Aging 에서 치수 변화(EOS: 열처리 수축 약 0.2 %)를 반영한다." />
-          <Step n={5} title="사양서 문장" result="“17-4PH LPBF, ASTM A564 H900 준용. Condition A(1040 ±15 °C·30 분·공냉 32 °C 이하) → 480 °C·1 h·공냉, 진공 노. 경도 ≥40 HRC, 인장·항복·연신은 A564 H900 이상, 증인 시편 인장 3개 이상.”" note="‘3개 이상’ 같은 시편 수는 15.4 에서 정하는 값에 맞춰 바꾼다." />
+          <Step n={5} title="사양서 문장" result="“17-4PH LPBF, ASTM A564 H900 준용. Condition A(1040 ±15 °C·30 분·공냉 32 °C 이하) → 480 °C·1 h·공냉, 진공 노. 경도 ≥40 HRC, 인장·항복·연신은 A564 H900 이상, 증인 시편 인장 3개 이상.”" note="‘3개 이상’ 같은 시편 수는 15.4절에서 정하는 값에 맞춰 바꾼다." />
 
           <p className="text-sm font-semibold mt-6">예 3. Inconel 718 (AMS 5662/5663) → LPBF 718</p>
           <Step n={1} title="기존 사양의 숫자" result="AMS 5662 최소(EOS 데이터시트의 표): 항복 1034·인장 1276 MPa·연신 12 %. 사양에는 Solution treatment 와 2단 Aging(718 °C·8 h → 621 °C 합계 18 h)이 들어 있다." />
           <Step n={2} title="As-built 와 비교" result="As-built 항복 650–800·인장 970–1090 MPa 로 최소 미달이고, Laves 와 편석이 남아 있어 Aging 만으로는 안 된다(열처리 주의사항)." />
-          <Step n={3} title="경로" result="① 플레이트 위 SR(1065 ±15 °C·약 1.5 h, F3055) → ② 분리 → ③ 피로 부품은 HIP(1120–1185 °C·≥100 MPa·약 4 h, F3055) → ④ Solution treatment(954 °C·25 mm 당 1 h 이상, 목적에 따라 954–1065 °C) → ⑤ 2단 Aging." note="HIP 이 이미 Solution treatment 온도를 넘으므로 HIP 후 냉각 속도가 느리면 석출이 일어날 수 있다 — 다음 Solution treatment 와 겹치는 부분은 노 업체와 정한다. 650 °C 부근의 크리프가 수명을 정하는 부품이면 954 °C 보다 높은 Solution treatment 나 HIP 뒤 직접 Aging 을 함께 시험한다(17.6 의 비교)." />
-          <Step n={4} title="여유를 본다" result="EOS 열처리 후 값은 가로 방향 연신 12 % 로 AMS 5662 최소 12 % 와 같다. 수직 방향은 17 %. 연신이 설계 한계라면 방향을 지정하거나(15.4) HIP·균질화로 Laves 를 줄이고, 가로 방향 시편을 합격 판정에 포함한다." />
+          <Step n={3} title="경로" result="① 플레이트 위 SR(1065 ±15 °C·약 1.5 h, F3055) → ② 분리 → ③ 피로 부품은 HIP(1120–1185 °C·≥100 MPa·약 4 h, F3055) → ④ Solution treatment(954 °C·25 mm 당 1 h 이상, 목적에 따라 954–1065 °C) → ⑤ 2단 Aging." note="HIP 이 이미 Solution treatment 온도를 넘으므로 HIP 후 냉각 속도가 느리면 석출이 일어날 수 있다 — 다음 Solution treatment 와 겹치는 부분은 노 업체와 정한다. 650 °C 부근의 크리프가 수명을 정하는 부품이면 954 °C 보다 높은 Solution treatment 나 HIP 뒤 직접 Aging 을 함께 시험한다(17.6절의 비교)." />
+          <Step n={4} title="여유를 본다" result="EOS 열처리 후 값은 가로 방향 연신 12 % 로 AMS 5662 최소 12 % 와 같다. 수직 방향은 17 %. 연신이 설계 한계라면 방향을 지정하거나(15.4절) HIP·균질화로 Laves 를 줄이고, 가로 방향 시편을 합격 판정에 포함한다." />
           <Step n={5} title="사양서 문장" result="“Inconel 718 LPBF, ASTM F3055. SR 1065 ±15 °C·1.5 h(플레이트 위) → 분리 → [HIP 1120–1185 °C·≥100 MPa·4 h] → Solution treatment 954 °C·1 h/25 mm → 718 °C·8 h → 노냉 → 621 °C 합계 18 h → 공랭. AMS 2774 준용, 진공 또는 Ar, AMS 2750 노.”" />
 
           <p className="text-sm font-semibold mt-6">예 4. Ti-6Al-4V Mill-annealed 봉재 → LPBF Ti-6Al-4V (F2924 · F3001)</p>
-          <Step n={1} title="기존 사양의 숫자" result="Mill-annealed 봉재(AMS 4928): 단면 50.8 mm 이하 인장 ≥931·항복 ≥862 MPa, 초과 인장 ≥895·항복 ≥828 MPa, 연신 ≥10 %. 원소재가 어느 구간이었는지 먼저 확인한다. LPBF 쪽 합격 기준은 등급에 따라 다르다. Grade 5 는 F2924 의 항복 ≥825·인장 ≥895 MPa·연신 ≥10 %(열처리한 상태), ELI(Grade 23)는 F3001 의 항복 ≥795·인장 ≥860 MPa·연신 ≥10 % 다." note="F2924 값은 규격을 인용한 논문에서 확인했다(14.12 출처). 계약에는 규격 원문의 값을 쓴다." />
+          <Step n={1} title="기존 사양의 숫자" result="Mill-annealed 봉재(AMS 4928): 단면 50.8 mm 이하 인장 ≥931·항복 ≥862 MPa, 초과 인장 ≥895·항복 ≥828 MPa, 연신 ≥10 %. 원소재가 어느 구간이었는지 먼저 확인한다. LPBF 쪽 합격 기준은 등급에 따라 다르다. Grade 5 는 F2924 의 항복 ≥825·인장 ≥895 MPa·연신 ≥10 %(열처리한 상태), ELI(Grade 23)는 F3001 의 항복 ≥795·인장 ≥860 MPa·연신 ≥10 % 다." note="F2924 값은 규격을 인용한 논문에서 확인했다(14.12절 출처). 계약에는 규격 원문의 값을 쓴다." />
           <Step n={2} title="As-built 는 연신이 모자란다" result="α′ 마르텐사이트라 As-built 연신이 약 7.4 %(Vrancken 외 2012)로 10 % 에 못 미친다. 열처리 없이는 사양을 못 맞춘다." />
           <Step n={3} title="경로" result="분리 전 Stress relief(480–650 °C) → 분리 → Annealing 700–800 °C·1–2 h(열처리 주의사항; EOS 데이터시트의 ‘heat treatment’ 는 800 °C·2 h·진공). 피로·기밀 부품은 HIP 920 °C(925 ±30 °C)·≥100 MPa·2 h 로 대체(HIP 이 Annealing 을 겸한다). 표면은 가공으로 α-case 와 표면 연결 기공을 제거한다." note="β 변태점(약 995 °C)을 넘기면 결정립이 굵어지므로 HIP 온도를 올려 속도를 보충하려 하지 않는다. 연구에서 F2924 권장 온도보다 높게 HIP 하면 피로 성능이 내려갔다(Moran 외 2022)." />
           <Step n={4} title="재래 사이클과 다른 점" result="가공재는 이미 α+β 이므로 Annealing 은 Stress relief·연성 조정 수준이지만 LPBF 는 α′ 의 분해가 목적이다. 또 가공재 규격의 표면 상태(황삭)가 아니라 LPBF 의 거친 표면이 피로를 지배한다." />
@@ -348,7 +348,7 @@ export default function ch14Body() {
           <Step n={2} title="As-built 가 강도는 넘지만 가로 연신이 아슬하다" result="EOS As-built 는 항복 480–540·인장 560–645 MPa 로 최소를 크게 넘는다. 연신은 세로 49 %, 가로 38 % 라서 가로가 40 % 에 조금 못 미친다. 요구가 최소 강도뿐이면 열처리는 필요 없고, 연신 40 % 를 모든 방향에서 요구하면 3 의 ② 로 간다." />
           <Step n={3} title="그래도 열처리를 요구하는 경우" result="① 치수 안정·절삭 중 변형 → Stress relief(EOS 의 명칭: 900 °C·≥2 h·수냉; 셀 구조를 남기려면 650 °C·2 h 이내이며 응력은 일부만 풀린다). ② 내식·이방성 제거가 필요 → Solution treatment 1150 °C·≥1.5 h·수냉(강도는 가공재 쪽으로 내려간다). ③ 압력 경계·기밀 → HIP(1120–1163 °C·&gt;100 MPa·4 h)." note="셀 구조가 강도원이므로 열처리 뒤 항복은 내려간다. 도면에 ‘Annealed 316L 과 같은 물성’이 필요한지, ‘최소 항복 이상’이면 되는지를 구분한다." />
           <Step n={4} title="주의" result="σ상·탄화물 석출은 600–900 °C 의 유지 시간과 그 구간을 지나는 냉각 속도에 달려 있다(Barode 외 2025). EOS 의 Stress relief(900 °C·≥2 h·수냉)는 수냉으로 구간을 빨리 벗어나는 조건이지만 ‘≥2 h’ 에 상한이 없으므로, 사양서에 유지 시간의 상한과 냉각 방법을 쓰고 부식 시험을 한다." />
-          <Step n={5} title="사양서 문장" result="“316L LPBF, ASTM F3184. As-built 사용 — 열처리 없음. 단 분리 전 Stress relief 가 필요하면 EOS 조건 900 °C·≥2 h·수냉으로 하되 유지 시간의 상한은 협력사와 합의해 쓴다. 인장은 15.4 의 방향 규정에 따른다.”" />
+          <Step n={5} title="사양서 문장" result="“316L LPBF, ASTM F3184. As-built 사용 — 열처리 없음. 단 분리 전 Stress relief 가 필요하면 EOS 조건 900 °C·≥2 h·수냉으로 하되 유지 시간의 상한은 협력사와 합의해 쓴다. 인장은 15.4절의 방향 규정에 따른다.”" />
 
           <H3>14.8 HIP 자세히</H3>
           <p className="text-sm leading-relaxed"><b>원리.</b> HIP(열간정수압성형)은 부품을 아르곤이 채워진 압력 용기에 넣고 고온·고압(보통 100 MPa 이상)을 동시에 건다. 압력은 모든 방향에서 같아서 부품 모양은 거의 유지되고, 고온에서 금속이 약해져 내부의 닫힌 빈 곳을 소성변형·크리프·확산 접합으로 메운다(Atkinson·Davies, 2000, <i>Metall. Mater. Trans. A</i> 31). 내부 기공은 부피가 줄어드는 것이므로 부품이 기공률만큼 치수가 조금 줄 수 있다.</p>
@@ -371,19 +371,19 @@ export default function ch14Body() {
           <ul className="list-disc pl-5 space-y-1 text-sm leading-relaxed">
             <li><b>닫는 것</b>: 부품 속에 갇힌 둥근 가스 기공, 닫힌 미세균열(Hastelloy X), 산화막이 없는 융합불량. Ti-6Al-4V 를 HIP 하며 실시간으로 본 실험에서 기공 부피는 시작 후 첫 10 분 안에 크게 줄었다(Sci. Rep. 2023).</li>
             <li><b>못 닫는 것 ① 표면에 이어진 기공·균열</b>: 고압 가스가 틈 안으로 들어가 양쪽 압력이 같아지므로 눌러 닫을 힘이 없다. 표면을 깎아내거나 피막을 씌워야 한다. HIP 후에도 거친 As-built 표면이 피로를 지배한다 — Ti-6Al-4V 리뷰(PMC13765405)는 Masuo 외(2018)의 회전굽힘 피로 시험(R = −1, 약 10⁷ 회)에서 <b>HIP 로 늘어난 피로강도</b>가 거친 As-built 표면을 남긴 시편은 약 40–65 MPa, 표면을 연마한 시편은 약 240 MPa 였다고 전한다. 두 값은 모두 HIP 로 늘어난 폭(증가분)이지 피로강도 자체가 아니며, 원 연구는 LPBF 외 공정 시편도 포함하므로 정량값보다 ‘표면이 거칠면 HIP 이득이 줄어든다’ 는 경향으로 읽는다.</li>
-            <li><b>못 닫는 것 ② 산화막이 낀 융합불량</b>: 빈 곳이 눌려 붙더라도 면 사이의 산화막(예: 알루미늄의 Al₂O₃)이 확산 접합을 막아 약한 결합으로 남을 수 있다(Atkinson·Davies). 이런 결함은 닫힌 것처럼 보이는 채로 남을 수 있어 HIP 후에도 NDT 와 피로 시험(16.6·17.5)으로 확인한다.</li>
+            <li><b>못 닫는 것 ② 산화막이 낀 융합불량</b>: 빈 곳이 눌려 붙더라도 면 사이의 산화막(예: 알루미늄의 Al₂O₃)이 확산 접합을 막아 약한 결합으로 남을 수 있다(Atkinson·Davies). 이런 결함은 닫힌 것처럼 보이는 채로 남을 수 있어 HIP 후에도 NDT 와 피로 시험(16.6·17.5절)으로 확인한다.</li>
             <li><b>못 닫는 것 ③ 아르곤이 갇힌 기공</b>: LPBF 는 Ar 분위기라 기공 속에 불용성 Ar 이 있다. 기공은 내부 압력이 평형에 이르는 크기까지만 줄고, 이후 고온으로 재가열하면 다시 커질 수 있다(Moran 외 2022; <i>J. Mater. Process. Technol.</i> 2025 S0924013625001293). HIP 뒤 재가열 온도·시간을 제한한다.</li>
           </ul>
-          <p className="text-sm leading-relaxed mt-3"><b>피로에 대한 효과.</b> 효과는 HIP 전 상태에 달려 있다. Moran 외는 같은 F2924 HIP 를 거친 세 가지 As-built 품질의 Ti-6Al-4V 가 피로 수명이 크게 달랐고 HIP 온도를 권장 온도 위로 올리면 피로가 내려갔다고 보고했다. 결론은 <b>HIP 은 결함을 줄이는 수단이지 피로 성능을 보증하는 수단이 아니다</b>. 피로 임계 부품은 HIP 에 표면 가공과 NDT(16.6)를 더한다. 한편 EOS 는 피로 강도가 높은 Ti64 Grade 23 공정(10⁷ 회 589 MPa)을 HIP 없이 쓰도록 개발했다고 밝힌다 — 파라미터 개발(Ch.13)이 HIP 필요를 줄일 수 있다.</p>
+          <p className="text-sm leading-relaxed mt-3"><b>피로에 대한 효과.</b> 효과는 HIP 전 상태에 달려 있다. Moran 외는 같은 F2924 HIP 를 거친 세 가지 As-built 품질의 Ti-6Al-4V 가 피로 수명이 크게 달랐고 HIP 온도를 권장 온도 위로 올리면 피로가 내려갔다고 보고했다. 결론은 <b>HIP 은 결함을 줄이는 수단이지 피로 성능을 보증하는 수단이 아니다</b>. 피로 임계 부품은 HIP 에 표면 가공과 NDT(16.6절)를 더한다. 한편 EOS 는 피로 강도가 높은 Ti64 Grade 23 공정(10⁷ 회 589 MPa)을 HIP 없이 쓰도록 개발했다고 밝힌다 — 파라미터 개발(Ch.13)이 HIP 필요를 줄일 수 있다.</p>
           <p className="text-sm leading-relaxed"><b>HIP 과 열처리를 묶는 법.</b> HIP 이 끝나면 노를 서서히 식히므로 석출·탄화물이 생기기 쉽다(Hastelloy X 의 서냉 탄화물). 최근 HIP 장비는 고압 가스 급냉(Uniform Rapid Cooling·Quench)으로 HIP 과 Solution treatment 를 한 사이클에 묶는 기능을 제공한다(Quintus 자료). 이렇게 묶어도 합금별로 목표 조직이 나오는지는 장비 업체와 시험편으로 확인한다.</p>
           <p className="text-sm leading-relaxed"><b>비용·납기를 정하는 것.</b> (1) 사이클 시간 — 승온·유지·냉각을 합친 시간이며 급냉 기능이 있는 장비는 짧다. (2) 용기 크기와 적재율 — 한 사이클에 부품을 많이 넣을수록 개당 비용이 내려가고 소량은 비싸다. (3) 협력사의 AMS 2750 인증 노·Nadcap 자격 여부. (4) HIP 뒤에 Solution treatment·Aging 을 별도 노에서 하느냐. (5) HIP 뒤 가공·NDT. 견적은 실제 협력사에서 받는다.</p>
           <Note tone="warn" title="HIP 은 ‘마지막 안전망’이 아니다">
-            <p>LPBF 는 공정 조건이 맞지 않으면 HIP 으로도 안 닫히는 결함(표면 연결·산화막·Ar 갇힘)을 만든다. HIP 을 전제로 파라미터를 느슨하게 정하지 말고, HIP 전 밀도와 결함 분포를 먼저 확인한다(Ch.13·16.5).</p>
+            <p>LPBF 는 공정 조건이 맞지 않으면 HIP 으로도 안 닫히는 결함(표면 연결·산화막·Ar 갇힘)을 만든다. HIP 을 전제로 파라미터를 느슨하게 정하지 말고, HIP 전 밀도와 결함 분포를 먼저 확인한다(Ch.13·16.5절).</p>
           </Note>
           <H3>14.9 따라 하기 ① 열처리 사양서 쓰기</H3>
           <p className="text-sm leading-relaxed">사양서는 협력사 노 기사가 읽고 그대로 실행할 수 있어야 한다. 아래 여덟 항목을 순서대로 채운다.</p>
           <Step n={1} title="대상과 상태를 특정한다" result="부품 번호·리비전, 소재(규격: F3184·F3055 등), 빌드 번호, 분말 lot, 최종 목표 상태(예: ‘H900’, ‘Condition T6’, ‘HIP 후 Solution treatment·Aging’)." note="‘열처리 상태’를 규격 조건명으로 쓰면 온도·시간을 도면에 다 옮기지 않아도 된다." />
-          <Step n={2} title="순서를 정한다" result="SR(플레이트 위) → 분리 → HIP → Solution treatment/Annealing → Aging/Tempering → 정삭. 14.3 의 규칙에 따르고, 합금별 예외(마레이징은 Aging 후 치수 변화 +0.1 %)를 적는다." />
+          <Step n={2} title="순서를 정한다" result="SR(플레이트 위) → 분리 → HIP → Solution treatment/Annealing → Aging/Tempering → 정삭. 14.3절의 규칙에 따르고, 합금별 예외(마레이징은 Aging 후 치수 변화 +0.1 %)를 적는다." />
           <Step n={3} title="노 종류와 분위기를 정한다" result="Ti 계: 진공(EOS Ti64: 1.3×10⁻³–1.3×10⁻⁵ mbar) 또는 고순도 Ar. 316L: 진공 또는 Ar 이 무난하다 — AMS 2759/4(2014 판 기준)는 공기도 허용하지만, 가공하지 않을 표면은 732 °C 위에서 표면의 탄소·질소 흡수를 막는 분위기를 요구한다. As-built 표면을 그대로 쓸 부품이면 공기 노를 피한다. PH 강·마레이징: 진공 또는 불활성 가스(EOS 17-4PH·MS1). Cu: 진공·환원·Ar. 내화금속: 고진공·불활성. Al: 공기 노를 쓰는 예가 있다(Nikon SLM Scalmalloy MDS: 공기 중 325 °C) — 이때는 노 안 온도 균일성이 관건이다." note="같은 17-4PH 라도 EOS 는 진공 H900(480 °C)과 Ar·대기 노(460 °C)에서 Aging 온도를 다르게 적는다 — 노 종류가 바뀌면 값도 바꾼다." />
           <Step n={4} title="온도·시간을 ‘부품 온도’ 기준으로 쓴다" result="공차를 함께 쓴다(예: EOS Ti64 800 °C ±10 °C·120 ±30 분, MS1 490 ±10 °C·6 h, F3318 SR1 285 ±14 °C·120 ±15 분). 유지 시간은 부품(증인 시편)에 붙인 열전대가 설정 온도에 닿은 뒤부터 센다. 두께가 큰 부품은 EOS 718 의 ‘두께 25 mm 당 1 시간’처럼 두께에 비례하는 규칙을 둔다." />
           <Step n={5} title="승온·냉각 방법을 쓴다" result="승온: EOS CoCr MP1·Scalmalloy 는 10 °C/min. 냉각은 합금의 일부다 — 수냉(316L SR, CoCr, AlSi10Mg T6), 32 °C 아래까지 공랭(17-4PH, MS1: 5–60 °C/min), 진공 냉각 또는 Ar 급랭(Ti), 100 °C 아래까지 서냉(CuCrZr). 급랭이 필요한 합금(듀플렉스·Hastelloy X)에서 냉각이 늦으면 σ상·탄화물이 생긴다(열처리 주의사항·Marchese 외). 수냉에서 급랭 지연은 EOS AlSi10Mg 가 30 초 이내로 제한한다." />
@@ -400,9 +400,9 @@ export default function ch14Body() {
 6. Aging     : 718 °C · 8 h → 노냉 → 621 °C (합계 18 h) → 공랭
 7. 온도 허용 : 설정 온도 ±(협력사 노 등급 · AMS 2750), 부품·증인 시편 열전대 기준
 8. 증인 시편 : 같은 빌드·같은 방향·같은 두께, 같은 배치 최악 위치에 배치
-9. 판정      : 경도 · 현미경 조직 · 인장(17.2) — 합격 기준은 AMS 5662 이상(항복 1034·인장 1276 MPa·연신 12 %)
+9. 판정      : 경도 · 현미경 조직 · 인장(17.2절) — 합격 기준은 AMS 5662 이상(항복 1034·인장 1276 MPa·연신 12 %)
 10. 기록     : 시간–온도 차트 · 노 번호 · SAT/TUS 일자 · 로트 추적`}</pre>
-            <p className="text-[11px] text-muted-foreground mt-1">값은 14.6 의 출처에서 가져온 예시이며, 실제 장비·분말·부품 두께로 검증한 뒤 확정한다.</p>
+            <p className="text-[11px] text-muted-foreground mt-1">값은 14.6절의 출처에서 가져온 예시이며, 실제 장비·분말·부품 두께로 검증한 뒤 확정한다.</p>
           </div>
 
           <H3>14.10 따라 하기 ② 결과 확인</H3>
@@ -413,8 +413,8 @@ export default function ch14Body() {
               <tbody className={TBODY}>
                 <tr><td className="p-2 font-medium">경도</td><td className="p-2">HRC(ASTM E18)·HV(E384), 단면 여러 곳</td><td className="p-2">열처리가 제대로 됐는지 가장 빠르게 보는 지표: 17-4PH H900 ≥40 HRC(EOS 42.1), 718 47 HRC, MS1 54 HRC, CuCrZr 120–190 HV10, CoCr MP1 34 HRC. 낮으면 온도 미달·Overaging·시간 부족, 높으면 Aging 전 상태.</td></tr>
                 <tr><td className="p-2 font-medium">현미경 조직</td><td className="p-2">단면 연마·에칭(ASTM E3·E407)</td><td className="p-2">Ti: α′ 침상이 없어졌는가, 718: Laves·δ 가 남지 않았는가, 17-4PH: 잔류 오스테나이트·δ 페라이트, 316L: 셀이 사라졌는가, Ti: α-case 깊이(단면 미소경도 변화).</td></tr>
-                <tr><td className="p-2 font-medium">기계 시험</td><td className="p-2">인장(17.2)</td><td className="p-2">가로·세로 모두 규격 최소 이상인지, 방향 차가 허용 범위인지. 예: 718 열처리 후에는 가로 연신 12 % 가 AMS 5662 최소와 같아 한계 방향이다(AlSi10Mg As-built 는 반대로 세로가 낮다).</td></tr>
-                <tr><td className="p-2 font-medium">밀도·기공</td><td className="p-2">아르키메데스·CT(16.5)</td><td className="p-2">HIP 전후 비교. AlSi10Mg 는 열처리 후 결함률이 늘 수 있다(0.04 → 0.1–0.2 %).</td></tr>
+                <tr><td className="p-2 font-medium">기계 시험</td><td className="p-2">인장(17.2절)</td><td className="p-2">가로·세로 모두 규격 최소 이상인지, 방향 차가 허용 범위인지. 예: 718 열처리 후에는 가로 연신 12 % 가 AMS 5662 최소와 같아 한계 방향이다(AlSi10Mg As-built 는 반대로 세로가 낮다).</td></tr>
+                <tr><td className="p-2 font-medium">밀도·기공</td><td className="p-2">아르키메데스·CT(16.5절)</td><td className="p-2">HIP 전후 비교. AlSi10Mg 는 열처리 후 결함률이 늘 수 있다(0.04 → 0.1–0.2 %).</td></tr>
                 <tr><td className="p-2 font-medium">치수·휨</td><td className="p-2">CMM 열처리 전·후</td><td className="p-2">EOS 열처리 후 치수 변화: 316L +0.02 %, MS1 +0.1 %, 17-4PH 수축 약 0.2 %. 정삭 여유와 비교.</td></tr>
                 <tr><td className="p-2 font-medium">전도도</td><td className="p-2">와전류 %IACS(ASTM E1004)</td><td className="p-2">Al·Cu 의 열처리 효과를 빠르게 확인: AlSi10Mg 25 → 44 %IACS, CuCrZr 76–88 %IACS(EOS).</td></tr>
                 <tr><td className="p-2 font-medium">오염</td><td className="p-2">O·N·H 분석(ASTM E1409·E1447)</td><td className="p-2">Ti 계 열처리 뒤 산소·수소가 규격 한도 안인가. 어긋나면 노 분위기·진공도·냉각을 점검하고 표면을 가공한다.</td></tr>
@@ -444,7 +444,7 @@ export default function ch14Body() {
           <p className="text-sm font-semibold mt-3">확인 단계</p>
           <ul className="space-y-1 text-sm leading-relaxed list-none pl-0">
             <li>☐ 경도·조직·치수를 확인했고 증인 시편이 합격이다.</li>
-            <li>☐ 인장은 15.4 의 방향·시편 수·통계를 따랐다.</li>
+            <li>☐ 인장은 15.4절의 방향·시편 수·통계를 따랐다.</li>
             <li>☐ Ti 계는 산소·수소와 α-case 를 확인했다. HIP 부품은 표면 가공 후 NDT 를 했다.</li>
             <li>☐ 열처리 기록(차트·노 번호·SAT/TUS)을 부품 이력에 붙였다.</li>
           </ul>

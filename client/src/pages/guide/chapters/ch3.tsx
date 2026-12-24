@@ -2,6 +2,7 @@
 import { X } from 'lucide-react';
 import { Note, H3 } from '../components';
 import { GuideFigure } from '../guide-figures';
+import { tool } from '../blocks';
 
 export default function ch3Body() {
   return (<>
@@ -42,7 +43,7 @@ export default function ch3Body() {
                 <tr><td className="p-2 font-medium">방사선 (원자력·우주)</td><td className="p-2">중성자·γ·X-ray</td><td className="p-2">SS AISI 304L · Inconel 718 · Zircaloy-4 · MA956</td><td className="p-2 text-rose-700">Al · 구리 (swelling) · 폴리머</td></tr>
                 <tr><td className="p-2 font-medium">마모 / 부식 복합</td><td className="p-2">슬러리·미세입자</td><td className="p-2">Stellite · WC-Co · CoCrMo · Hardfaced steel · 알루미나 코팅</td><td className="p-2 text-rose-700">연강 · Al 일반 · 폴리머</td></tr>
                 <tr><td className="p-2 font-medium">수소 환경</td><td className="p-2">고압 H₂ · 700 bar</td><td className="p-2">AISI 316L · AISI 304L · Inconel 625 · AISI 4130 (라이너) · CFRP wrap</td><td className="p-2 text-rose-700">고강도 강 (AISI 4340 · maraging) · Ni-base 일부 (H-취화)</td></tr>
-                <tr><td className="p-2 font-medium">갈바닉 부식</td><td className="p-2">이종 금속 접촉</td><td className="p-2">같은 family 통일 · 절연 와셔 · 캐소드 가드</td><td className="p-2 text-rose-700">Al + steel 직접 접촉 · Cu + Zn 결합</td></tr>
+                <tr><td className="p-2 font-medium">갈바닉 부식</td><td className="p-2">이종 금속 접촉</td><td className="p-2">같은 family 통일 · 절연 와셔 · 캐소드 가드 ({tool('galvanic', '두 금속 넣어 보기')})</td><td className="p-2 text-rose-700">Al + steel 직접 접촉 · Cu + Zn 결합</td></tr>
                 <tr><td className="p-2 font-medium">미생물 부식 (MIC)</td><td className="p-2">정체 수·황화수소</td><td className="p-2">Cu · 6Mo SS (254 SMO) · Ti</td><td className="p-2 text-rose-700">탄소강 · AISI 304 · Al</td></tr>
               </tbody>
             </table>

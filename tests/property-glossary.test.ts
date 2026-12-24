@@ -34,7 +34,7 @@ describe('W4-5 — 물성↔용어 매핑', () => {
   it('대응 용어가 없는 물성은 링크하지 않는다', () => {
     /* 억지로 근처 용어에 거는 것보다 링크 없는 편이 낫다 (퍼지 매칭이 thermal_conductivity 를
        thermal-expansion 에 걸었던 것이 이 규칙의 이유다). */
-    for (const k of ['density', 'melting_point', 'specific_heat', 'poisson_ratio', 'max_service_temp'])
+    for (const k of ['price_per_kg', 'total_cost_estimate', 'popularity'])
       expect(glossarySlugFor(k), `${k} 에 링크가 생겼다 — 대응 용어를 신설했다면 매핑에 명시할 것`).toBeNull();
     expect(glossarySlugFor(undefined)).toBeNull();
     expect(glossarySlugFor('없는키')).toBeNull();

@@ -1,11 +1,11 @@
 /* Guide 17.7~17.10 — 열·전기, 표면·치수, 잔류응력, 부식. 도표: scripts/guide-figures/analysis.py, 사진(ph-*)은 공개 논문·Wikimedia Commons. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { F, Note, ExtLink, H3 } from '../components';
 import { GuideFigure } from '../guide-figures';
-import { P, UL, tbl, h4, sec } from '../blocks';
+import { P, UL, tbl, h4, sec, tool } from '../blocks';
 
 export default function physBody() {
   return (<>
-          <H3>17.7 열전도와 전기전도</H3>
+          <H3>17.7 열전도 · 전기전도 · 열팽창</H3>
           <p className={P}>방열판이나 전극처럼 열과 전기를 나르는 부품은 강도보다 이 값이 먼저다. LPBF 에서는 밀도, 고용된 원소, 쌓은 방향이 값을 크게 바꾼다.</p>
           {tbl(['방법', '어떻게', '주의', '규격'], [
             ['레이저 플래시', '원판 앞면에 짧은 빛을 쏘고 뒷면이 데워지는 시간으로 열확산율 α 를 구한다. 열전도도 k = α · 비열 · 밀도', '두께 방향의 값만 나온다. 두께 오차가 두 배로 들어간다. 구리는 너무 빨리 식어 3 mm 쯤으로 두껍게 만든다. 이론 밀도가 아니라 실제 밀도를 넣는다', 'ASTM E1461 (비열은 E1269)'],
@@ -13,7 +13,17 @@ export default function physBody() {
             ['와전류 전도도', '코일을 대기만 하면 된다', '자석에 붙지 않는 재료만. 얇거나 거친 면은 틀린다', 'ASTM E1004'],
           ], ['w-[14%]', 'w-[33%]', '', 'w-[17%]'])}
           <p className={P}><b>방향이 곧 결과다.</b> LPBF AlSi10Mg 의 한 조건에서 열이 층을 따라 흐르면 156.5, 쌓은 방향으로 흐르면 174.9 W/(m·K) 로 12 % 가 달랐다(<ExtLink href="https://doi.org/10.3390/ma14092410">Kim 2021</ExtLink>). 방열판에는 열이 실제로 흐르는 방향의 값을 써야 하므로, 데이터시트의 k 를 보면 방향부터 묻는다.</p>
-          <p className={P}><b>전도도는 싼 열처리 검사이기도 하다.</b> CuCrZr 은 Cr·Zr 이 녹아 있는 As-built 상태에서 전도도가 낮고, Aging 으로 석출되면 오른다. 전도도와 경도가 함께 올랐으면 석출이 진행된 것이고, 전도도는 오르는데 경도가 떨어졌으면 지나친 것이다. 구리와 알루미늄은 전기전도도에서 열전도도를 어림할 수 있지만 Ti·Ni·스테인리스는 크게 틀린다({sec('12.6')}).</p>
+          <p className={P}><b>전도도는 싼 열처리 검사이기도 하다.</b> CuCrZr 은 Cr·Zr 이 녹아 있는 As-built 상태에서 전도도가 낮고, Aging 으로 석출되면 오른다. 전도도와 경도가 함께 올랐으면 석출이 진행된 것이고, 전도도는 오르는데 경도가 떨어졌으면 지나친 것이다. 구리와 알루미늄은 전기전도도에서 열전도도를 어림할 수 있지만 Ti·Ni·스테인리스는 크게 틀린다({sec('12.6')}). 단위 환산과 어림은 {tool('conductivity', '전기·열전도도')} 도구가 한다.</p>
+
+          {h4('열팽창 — 온도 구간이 값의 일부다')}
+          <p className={P}>시편을 데우며 늘어난 길이를 밀대로 전해 재는 팽창계(<ExtLink href="https://store.astm.org/e0228-11r16.html">ASTM E228</ExtLink>)나, 작은 시편을 쓰는 열기계분석(TMA, <ExtLink href="https://store.astm.org/e0831-14.html">ASTM E831</ExtLink>)으로 잰다. E831 은 5 × 10⁻⁶/K 이상인 재료에 알맞으므로 인바처럼 거의 늘지 않는 재료는 E228 로 잰다.</p>
+          <GuideFigure id="ex-cte" caption="그림 · 열팽창계수는 어느 온도까지 평균했느냐에 따라 다른 숫자가 된다. (a) 상온에서 가로축 온도까지의 평균값. 인바는 자성이 사라지는 280 °C 부근부터 크게 오른다. (b) 100 mm 인바 막대가 20 °C 에서 400 °C 로 데워질 때 늘어나는 길이를 두 값으로 계산했다. 자료: Re-Steel(인바), Special Metals(718)." />
+          <p className={P}>데이터시트의 숫자는 대개 <b>상온부터 어느 온도까지의 평균</b>이다. 인바는 20~100 °C 평균이 1.5 × 10⁻⁶/K 지만 20~400 °C 평균은 8.4 다(<ExtLink href="https://re-steel.com/wp-content/uploads/2019/11/ReSteel_DataSheet_Invar36_2019.pdf">Re-Steel</ExtLink>). 100 mm 막대를 400 °C 까지 데울 때 앞의 값으로 계산하면 57 µm, 실제 구간의 값으로는 319 µm 로 다섯 배 넘게 다르다. 718 처럼 완만한 합금도 93 °C 까지의 13.2 가 649 °C 까지는 15.1 로 오른다(<ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf">Special Metals</ExtLink>). 두 재료의 열팽창 차이로 열응력을 구할 때는 <b>같은 구간의 평균끼리</b> 뺀다. 강은 데우는 동안 상이 바뀌어 길이가 줄었다 늘므로, 변태 온도를 걸치는 평균은 쓰지 않는다. 계산: {tool('cte', '열팽창 불일치')}</p>
+
+          {h4('비열 — 온도를 함께 적는다')}
+          <p className={P}>작은 시편과 사파이어 표준을 같은 속도로 데우며 들어가는 열을 견준다(DSC, ASTM E1269). 레이저 플래시의 k 는 비열을 곱해 얻으므로 비열이 5 % 틀리면 k 도 5 % 틀린다. 값은 온도에 따라 크게 오른다. 철은 25 °C 에서 449, 527 °C 에서 678 J/(kg·K) 이다(<ExtLink href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7439896&amp;Units=SI&amp;Mask=2&amp;Type=JANAFS&amp;Table=on">NIST</ExtLink>). 고온의 k 를 구하면서 상온 비열을 넣는 것이 흔한 실수다.</p>
+          {h4('녹는 온도 — 고상선과 액상선')}
+          <p className={P}>시편을 일정한 속도로 데우며 열이 드나드는 신호를 읽는다(DTA · DSC, ASTM E794). 합금은 한 점이 아니라 구간에서 녹으므로 어느 끝을 읽었는지 적는다. 718 은 1260 °C 에서 녹기 시작해 1336 °C 에서 다 녹는다. 가열이 빠르면 신호가 높은 쪽으로 밀리고, 냉각에서는 과냉 때문에 낮게 나오므로 두 방향을 함께 재고 속도를 적는다(<ExtLink href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-15.pdf">NIST SP 960-15</ExtLink>). 열처리와 HIP 온도의 상한은 액상선이 아니라 고상선이다.</p>
 
           <H3>17.8 표면 거칠기와 치수</H3>
           <p className={P}><b>Ra</b>(산술평균 거칠기)는 단면 곡선이 평균선에서 벗어난 높이 |z| 의 평균 <F>Ra = (1/L) ∫|z(x)| dx</F> 이다(한 줄을 훑는 프로파일 측정). <b>Sa</b>는 같은 개념을 면적으로 확장한 <F>Sa = (1/A) ∬|z(x, y)| dx dy</F> 이다(ISO 25178-2 의 3차원 면 측정, 광학식). Ra 와 Sa 는 같은 숫자가 아니므로 섞어 비교하지 않는다. 프로파일 규격 ISO 4287 은 철회되고 ISO 21920-2:2021 로 대체되었으며, Ra·Rq 같은 "전체 길이" 변수는 평가 길이 전체에서 한 번에 계산하고 샘플링 길이는 "section length"로 불린다. 측정 방향(층을 가로지르는지 따라가는지)과 컷오프, 어떤 면인지를 보고서에 적는다.</p>

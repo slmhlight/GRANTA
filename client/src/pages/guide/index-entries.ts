@@ -108,7 +108,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
   { ch: 'ch16', chapterN: 16, chapterLabel: '조성 · 조직 · 기공 · 분말 분석', section: '16.7 분말 시험 — 로트 확인과 재사용 관리', keywords: ['분말', 'powder', '성적서', 'certificate', 'lot', '로트', '입도', 'PSD', 'D10', 'D50', 'D90', '유동도', 'Hall', 'Carney', '겉보기 밀도', '탭 밀도', 'Hausner', '산소', 'oxygen', 'ELI', 'Grade 23', '재사용', 'B213', 'B212', 'B215', 'B822', 'E1409', 'E1447', 'F3049', 'ISO 52907'], snippet: '분말 성적서를 규격과 대조하고 재사용 분말을 관리하는 법' },
 
   // Ch.17 — 기계 · 표면 · 응력 · 부식 시험
-  { ch: 'ch17', chapterN: 17, chapterLabel: '기계 · 표면 · 응력 · 부식 시험', keywords: ['인장', 'tensile', '경도', 'hardness', '충격', 'Charpy', '피로', 'fatigue', '크리프', 'creep', '거칠기', 'Ra', 'Sa', '컷오프', 'cutoff', '잔류응력', 'residual stress', '부식', 'corrosion', '분극', '레이저 플래시'], snippet: '기계·열·표면·잔류응력·부식 시험의 조건과 함정' },
+  { ch: 'ch17', chapterN: 17, chapterLabel: '기계 · 표면 · 응력 · 부식 시험', keywords: ['인장', 'tensile', '경도', 'hardness', '충격', 'Charpy', '피로', 'fatigue', '크리프', 'creep', '거칠기', 'Ra', 'Sa', '컷오프', 'cutoff', '잔류응력', 'residual stress', '부식', 'corrosion', '분극', '레이저 플래시', '열팽창', 'CTE', 'E228', '변형률 속도', 'strain rate', 'KV2', 'KV8'], snippet: '기계·열·표면·잔류응력·부식 시험의 조건과 함정' },
   { ch: 'ch17', chapterN: 17, chapterLabel: '기계 · 표면 · 응력 · 부식 시험', section: '17.1 시험 일람', keywords: ['ASTM E8', 'tensile', 'Charpy', 'E23', 'hardness', 'fatigue', 'E466', 'KIC', 'E399', 'CT scan', 'NDT', 'FPI'], snippet: '인장 E8 · Charpy E23 · 피로 E466 · KIC E399 · 균열 성장 E647 · 크리프 E139' },
 
   // Ch.18 — 판정 · 파손 분석 · 인증

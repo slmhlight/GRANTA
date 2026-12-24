@@ -4052,7 +4052,102 @@ def fig_wear_modes():
     save(fig, "wear-modes")
 
 
+def fig_density():
+    rows = [("마그네슘 AZ31", 1.78, 45), ("알루미늄 6061", 2.70, 69), ("Ti-6Al-4V", 4.43, 114), ("강", 7.85, 205), ("구리", 8.94, 117)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)
+    y = np.arange(len(rows))[::-1]
+    for ax, v, col, fmt, lab in ((a, [r[1] for r in rows], C_MUTE, "%.2f", "밀도 ρ (g/cm³)"), (b, [r[2] / r[1] for r in rows], C_A, "%.0f", "비강성 E/ρ (GPa ÷ g/cm³)")):
+        ax.barh(y, v, 0.55, color=col)
+        for yy, x in zip(y, v):
+            ax.text(x + max(v) * 0.02, yy, fmt % x, va="center", fontsize=11, fontweight="bold", color=C_AX)
+        ax.set_xlim(0, max(v) * 1.18); ax.set_xlabel(lab, fontsize=11); ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=11)
+        ax.spines[["top", "right"]].set_visible(False); ax.grid(alpha=0.25, axis="x"); ax.set_axisbelow(True)
+    a.set_title("밀도는 네 배 넘게 다르지만", fontsize=12, color=C_AX); b.set_title("당기는 막대의 비강성은 거의 같다", fontsize=12, color=C_AX)
+    fig.tight_layout(w_pad=2)
+    save(fig, "density-specific-stiffness")
+
+
+def fig_specific_heat():
+    # NIST Chemistry WebBook(Chase 1998), 고체 철의 몰열용량 J/mol·K 를 55.845 g/mol 로 나눔
+    d = np.array([(298, 25.09), (400, 27.40), (500, 29.68), (600, 32.06), (700, 34.60), (800, 37.85), (900, 43.00), (1000, 54.35), (1042, 83.68), (1100, 46.40)])
+    t, cp = d[:, 0] - 273.15, d[:, 1] / 55.845 * 1000
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw=dict(width_ratios=[1.5, 1]))
+    a.plot(t, cp, "o-", color=C_M, lw=2.2, ms=6, mec="white")
+    for i, dx, dy in ((0, 4, 14), (5, -6, 14)):
+        a.annotate("%.0f" % cp[i], (t[i], cp[i]), textcoords="offset points", xytext=(dx, dy), ha="center", fontsize=11, fontweight="bold", color=C_M)
+    a.text(735, 1510, "자성을 잃는 769 °C", ha="right", va="center", fontsize=10.5, color=C_AX)
+    a.set_ylim(300, 1650); a.set_xlim(-10, 900); a.set_xlabel("온도 (°C)", fontsize=11); a.set_ylabel("비열 (J/kg·K)", fontsize=11); a.grid(alpha=0.25)
+    a.set_title("철의 비열", fontsize=12, color=C_AX)
+    v = [cp[0] * (t[7] - t[0]) / 1000, 24.00 / 55.845 * 1000]
+    b.bar([0, 1], v, 0.5, color=[C_MUTE, C_M])
+    for i, x in enumerate(v):
+        b.text(i, x + 8, "%.0f kJ" % x, ha="center", fontsize=12, fontweight="bold", color=C_AX)
+    b.set_xticks([0, 1]); b.set_xticklabels(["상온 비열로\n계산", "실제로\n드는 열"], fontsize=11); b.set_xlim(-0.6, 1.6); b.set_ylim(0, 500); b.set_ylabel("열 (kJ)", fontsize=11)
+    b.set_title("1 kg 을 25 → 727 °C 로", fontsize=12, color=C_AX); b.grid(alpha=0.25, axis="y"); b.set_axisbelow(True)
+    fig.tight_layout(w_pad=2)
+    save(fig, "specific-heat-iron")
+
+
+def fig_melting_range():
+    rows = [("Inconel 625", 1290, 1350), ("Inconel 718", 1260, 1336), ("알루미늄 6061", 582, 652), ("알루미늄 7075", 477, 635)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.8, 3.8), gridspec_kw=dict(width_ratios=[1.35, 1]))
+    for y, (n, lo, hi) in zip(range(len(rows))[::-1], rows):
+        a.barh(y, hi - lo, left=lo, height=0.42, color=C_G if lo > 1000 else C_A)
+        right = lo < 1000
+        a.text(hi + 20 if right else lo - 20, y, "%d~%d °C (폭 %d)" % (lo, hi, hi - lo), va="center", ha="left" if right else "right", fontsize=10.5, color=C_AX)
+    a.set_yticks(range(len(rows))[::-1]); a.set_yticklabels([r[0] for r in rows], fontsize=11); a.set_xlim(400, 1420); a.set_ylim(-0.6, 3.6)
+    a.set_xlabel("온도 (°C)", fontsize=11); a.grid(alpha=0.25, axis="x"); a.set_axisbelow(True); a.set_title("고상선에서 액상선까지", fontsize=12, color=C_AX)
+    x = np.linspace(0, 10, 300)
+    b.plot(x, np.clip((x - 5) / 3, 0, 1) ** 1.6 * 100, color=C_A, lw=2.4); b.plot(x, np.clip((x - 2.2) / 5.8, 0, 1) ** 3 * 100, color=C_M, lw=2.4, ls="--")
+    b.annotate("편석이 남으면\n여기서 먼저 녹는다", (2.7, 1.5), xytext=(0.5, 44), ha="left", fontsize=10.5, color=C_M, arrowprops=dict(arrowstyle="->", color=C_M))
+    b.text(8.25, 60, "균질한\n합금", fontsize=10.5, color=C_A)
+    b.set_xticks([5, 8]); b.set_xticklabels(["고상선", "액상선"], fontsize=11); b.set_xlim(0, 10.4); b.set_ylim(-3, 112); b.set_ylabel("녹은 비율 (%)", fontsize=11); b.set_xlabel("온도 →", fontsize=11)
+    b.grid(alpha=0.25); b.set_title("녹기 시작하는 자리(개략)", fontsize=12, color=C_AX)
+    fig.tight_layout(w_pad=2)
+    save(fig, "melting-range")
+
+
+def fig_poisson():
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.8), gridspec_kw=dict(width_ratios=[1, 1.25]))
+    a.add_patch(Rectangle((2, 1.5), 6, 3, fc="none", ec=C_MUTE, lw=1.6, ls="--")); a.add_patch(Rectangle((1.1, 1.85), 7.8, 2.3, fc=C_A, ec=C_A, alpha=0.35, lw=1.6))
+    for x0, x1 in ((1.0, 0.1), (9.0, 9.9)):
+        a.annotate("", (x1, 3), xytext=(x0, 3), arrowprops=dict(arrowstyle="-|>", color=C_M, lw=2.4))
+    a.text(5, 3, "길이는 늘어나고\n폭은 그보다 조금 줄어든다", ha="center", va="center", fontsize=11, color=C_AX)
+    a.text(5, 4.85, "점선: 당기기 전", ha="center", fontsize=10.5, color=C_MUTE); a.text(5, 0.75, "ν = 폭의 변형률 ÷ 길이의 변형률", ha="center", fontsize=11.5, color=C_AX, fontweight="bold")
+    a.set_xlim(0, 10); a.set_ylim(0.2, 5.6); a.axis("off"); a.set_title("당기면 옆이 줄어든다", fontsize=12, color=C_AX)
+    # Special Metals 718 표 3·4 (°F)
+    d = np.array([(70, .294), (200, .288), (400, .280), (600, .272), (800, .271), (1000, .271), (1200, .283), (1400, .306), (1600, .331), (1800, .341), (2000, .402)])
+    t = (d[:, 0] - 32) / 1.8
+    b.plot(t, d[:, 1], "o-", color=C_G, lw=2.2, ms=6, mec="white")
+    for i, dy in ((0, 10), (5, -18), (9, -18)):
+        b.annotate("%.3f" % d[i, 1], (t[i], d[i, 1]), textcoords="offset points", xytext=(6 if i == 9 else 0, dy), ha="center", fontsize=11, fontweight="bold", color=C_G)
+    b.set_ylim(0.24, 0.42); b.set_xlim(-40, 1150); b.set_xlabel("온도 (°C)", fontsize=11); b.set_ylabel("푸아송비 ν", fontsize=11); b.grid(alpha=0.25); b.set_title("Inconel 718 의 푸아송비", fontsize=12, color=C_AX)
+    fig.tight_layout(w_pad=2)
+    save(fig, "poisson-ratio")
+
+
+def fig_max_service():
+    rows = [("Inconel 718", "산화를 견디는 한계", 980, C_MUTE), ("", "하중을 받을 때", 650, C_M), ("304", "산화 · 계속 쓸 때", 925, C_MUTE), ("", "산화 · 식혔다 데울 때", 870, C_G), ("듀플렉스강", "취화 · 유럽 압력용기 규격", 250, C_M)]
+    ys = [5.0, 4.2, 2.9, 2.1, 0.8]
+    fig, ax = plt.subplots(figsize=(8.8, 3.9))
+    for y, (n, why, v, c) in zip(ys, rows):
+        ax.barh(y, v, 0.6, color=c); ax.text(v + 12, y, "%d °C" % v, va="center", fontsize=11.5, fontweight="bold", color=C_AX)
+        if v > 500:
+            ax.text(14, y, why, va="center", fontsize=10.5, color="white", fontweight="bold")
+        else:
+            ax.text(v + 125, y, why, va="center", fontsize=10.5, color=C_AX)
+    ax.set_yticks([4.6, 2.5, 0.8]); ax.set_yticklabels(["Inconel 718", "304 스테인리스", "듀플렉스강"], fontsize=11.5); ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 1120); ax.set_ylim(0.2, 5.6); ax.set_xlabel("온도 (°C)", fontsize=11); ax.spines[["top", "right"]].set_visible(False); ax.grid(alpha=0.25, axis="x"); ax.set_axisbelow(True)
+    fig.tight_layout()
+    save(fig, "max-service-limits")
+
+
 if __name__ == "__main__":
+    fig_density()
+    fig_specific_heat()
+    fig_melting_range()
+    fig_poisson()
+    fig_max_service()
     fig_modulus_temperature()
     fig_conductivity_strength()
     fig_martensite_lattice()

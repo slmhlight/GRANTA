@@ -22,6 +22,7 @@ import { resolveCorrosionPlan, VERDICT_LABEL, RISK_LABEL, prenBand } from '@/lib
 /* R157b — MaterialDetail 의 sub-components 분리. */
 import { SourcesList } from '@/components/material-detail/SourcesList';
 import { RangeRow, fmt } from '@/components/material-detail/RangeRow';
+import { MeasurementNotes } from '@/components/material-detail/MeasurementNotes';
 import { CompositionDisplay } from '@/components/material-detail/CompositionDisplay';
 import { Field } from '@/components/material-detail/Field';
 import { LpbfHeatTreatment } from '@/components/material-detail/LpbfHeatTreatment';
@@ -376,6 +377,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                         <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} />
                       ))}
                     </div>
+                    <MeasurementNotes props={present} />
                     {empty.length > 0 && (
                       <details className="mt-1 group">
                         <summary className="text-[10px] text-muted-foreground/60 cursor-pointer hover:text-muted-foreground list-none flex items-center gap-1 select-none">
@@ -474,6 +476,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     </p>
                   ) : null;
                 })()}
+                <p className="text-[10.5px] mt-1"><Link href="/guide/ch7#7.4" className="text-accent hover:underline whitespace-nowrap">{lang === 'en' ? 'From temperature to service life →' : '온도에서 수명 어림하기 →'}</Link></p>
               </div>
             )}
             {/* R20: Creep rupture (log–log, one line per temperature) */}
@@ -486,7 +489,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <SuspenseRD fallback={<div className="h-[200px]" />}>
                   <CreepRuptureChart points={material.creep_rupture} height={200} />
                 </SuspenseRD>
-                <p className="text-[10px] text-muted-foreground mt-1">{t(/Nickel|Cobalt/.test(material.subcategory) && material.process !== 'LPBF' ? 'detail.creep.source' : 'detail.creep.sourceGeneric')}</p>
+                <p className="text-[10px] text-muted-foreground mt-1">{t(/Nickel|Cobalt/.test(material.subcategory) && material.process !== 'LPBF' ? 'detail.creep.source' : 'detail.creep.sourceGeneric')} <Link href="/tools?calc=lmp" className="text-accent hover:underline whitespace-nowrap">{lang === 'en' ? 'Larson-Miller calculator →' : 'Larson-Miller 로 옮기기 →'}</Link></p>
                 {material.process === 'LPBF' && <p className="text-[11px] text-amber-800 mt-1" data-testid="creep-lpbf"><b>LPBF 에 그대로 쓰지 마세요.</b> 같은 온도와 응력에서도 LPBF 재료는 열처리에 따라 훨씬 일찍 파단할 수 있습니다. <Link href="/guide/ch17#17.6" className="text-accent hover:underline">17.6 고온 시험의 Inconel 718 예 →</Link></p>}
               </div>
             )}
@@ -1165,7 +1168,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
             {(material.corrosion_resistance || material.machinability || material.weldability) && (
               <Field label="Fabrication & durability">
                 <div className="space-y-0.5 text-[11px]">
-                  {material.corrosion_resistance != null && material.corrosion_resistance !== '' && <div>Corrosion: <span className="font-medium text-foreground">{String(material.corrosion_resistance)}</span></div>}
+                  {material.corrosion_resistance != null && material.corrosion_resistance !== '' && <div>Corrosion: <span className="font-medium text-foreground">{String(material.corrosion_resistance)}</span> <Link href="/guide/ch3#3.2" className="text-accent hover:underline whitespace-nowrap">{lang === 'en' ? 'By environment →' : '환경별 적합 합금 →'}</Link></div>}
                   {material.machinability && !resolveMachinability(material) && <div>Machinability: <span className="font-medium text-foreground">{material.machinability}</span></div>}
                   {material.weldability && material.profiles?.weld !== 'ce' && <div>Weldability: <span className="font-medium text-foreground">{material.weldability}</span></div>}
                 </div>

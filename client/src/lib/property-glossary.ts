@@ -11,8 +11,8 @@
  * 그래서 손으로 확인한 쌍만 여기 적고, 게이트가 슬러그 실재를 검사한다.
  *
  * ## 없으면 링크하지 않는다
- * density·melting_point·specific_heat·poisson_ratio·max_service_temp·가격은 대응 용어가
- * 아직 없다. 억지로 근처 용어에 걸지 않고 **링크 없이 둔다** — 잘못된 설명으로 보내는 것보다 낫다.
+ * 가격과 원가 계수는 대응 용어가 없다. 억지로 근처 용어에 걸지 않고 **링크 없이 둔다** —
+ * 잘못된 설명으로 보내는 것보다 낫다.
  */
 
 /** 물성 키 → 글로서리 슬러그. 손으로 확인한 쌍만. */
@@ -30,6 +30,11 @@ export const PROPERTY_TERM: Readonly<Record<string, string>> = {
   electrical_conductivity: 'electrical-conductivity',
   glass_transition_temp: 'glass-transition',
   hdt_182: 'hdt',
+  density: 'density',
+  specific_heat: 'specific-heat',
+  melting_point: 'melting-range',
+  poisson_ratio: 'poissons-ratio',
+  max_service_temp: 'max-service-temperature',
   /* corrosion_resistance 는 넣지 않는다 — 정성 등급 필드라 RangeRow(수치 물성 행)를 타지 않는다.
      게이트(ALL_NUMERIC_PROPERTIES 대조)가 이 실수를 잡아 줬다. 부식 용어 연결이 필요하면
      그 값을 렌더하는 자리에서 따로 걸어야 한다. */

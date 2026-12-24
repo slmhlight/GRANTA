@@ -3,8 +3,8 @@
  * 짧은 정의 + 분류 + 관련 용어(용어 페이지 상호링크) + 출처. (심화 A4 콘텐츠는 추후 — 사용자 결정.)
  * 가이드 사이드바 재사용으로 챕터 네비 일관 유지.
  */
-import { useMemo } from 'react';
-import { RefText } from '@/lib/ref-link';
+import { Fragment, useMemo, type ReactNode } from 'react';
+import { RefText, StandardText } from '@/lib/ref-link';
 import { TERM_CHAPTERS } from './index-derived';
 import { Link, useParams } from 'wouter';
 import { ArrowLeft, GraduationCap, BookMarked, ChevronRight, Calculator } from 'lucide-react';
@@ -18,6 +18,13 @@ import { buildAutolinkMap } from '@/lib/wiki-link';
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 import { explorerHref } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
+import { MEASUREMENT_SECTION, measurementOfTerm } from '@/lib/property-measurement';
+import { sec as sectionLink } from './blocks';
+
+/** 용어 문서의 **강조** 표기를 굵은 글씨로. */
+function bold(text: string): ReactNode {
+  return text.split('**').map((s, i) => (i % 2 ? <b key={i}>{s}</b> : <Fragment key={i}>{s}</Fragment>));
+}
 
 export default function GuideTermPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -26,6 +33,7 @@ export default function GuideTermPage() {
   const catLabel = term ? GLOSSARY.categories[term.category] : '';
   usePageMeta(term ? `${term.display} · 기술용어` : '기술용어', term ? String(term.short || '').slice(0, 160) : null);   // AUD R13
   const article = slug ? glossaryArticle(slug) : undefined;
+  const measure = measurementOfTerm(slug);
   // 본문 내 용어·합금 상호링크용 재료 맵.
   const wikiLookups = useWikiRefs();
   const materialMap = useMemo(() => (wikiLookups ? buildAutolinkMap(wikiLookups) : null), [wikiLookups]);
@@ -76,6 +84,17 @@ export default function GuideTermPage() {
                 <p className="text-[14px] leading-relaxed text-foreground/90">{term.short}</p>
               </div>
 
+              {measure && (
+                <div className="mt-3 rounded-lg border border-border bg-card p-3 text-[12.5px] leading-relaxed space-y-1" data-testid="term-measurement">
+                  {measure.std && <p><b>측정 규격:</b> <StandardText text={measure.std} /></p>}
+                  <p><b>가장 크게 바꾸는 것:</b> {measure.vary}</p>
+                  <p><b>비교 전에 맞출 것:</b> {measure.match.ko}</p>
+                  {measure.sections.length > 0 && (
+                    <p><b>가이드에서:</b> {measure.sections.map((no, i) => <Fragment key={no}>{i > 0 && ' · '}{sectionLink(no, `${no} ${MEASUREMENT_SECTION[no]}`)}</Fragment>)}</p>
+                  )}
+                </div>
+              )}
+
               {/* H5 W13 — Tools 계산기 딥링크 CTA (해당 용어를 실습할 계산기가 있으면) */}
               {article?.cta && (
                 <Link
@@ -92,7 +111,7 @@ export default function GuideTermPage() {
                   {article.sections.map((sec, i) => (
                     <section key={i}>
                       <h2 className="text-[15px] font-bold text-foreground border-b border-border/60 pb-1 mb-2">{sec.heading}</h2>
-                      <p className="text-[13.5px] leading-relaxed text-foreground/90 whitespace-pre-line"><GlossaryText excludeTermSlug={slug}>{sec.body}</GlossaryText></p>
+                      <p className="text-[13.5px] leading-relaxed text-foreground/90 whitespace-pre-line"><GlossaryText excludeTermSlug={slug}>{bold(sec.body)}</GlossaryText></p>
                       {/* H4d D7 — 열거형 정보 표 (탄화물 종류·grade 비교 등). 셀에도 용어 자동링크. */}
                       {sec.table && (
                         <div className="overflow-x-auto my-3">
@@ -109,7 +128,7 @@ export default function GuideTermPage() {
                                 <tr key={ri} className={ri % 2 ? 'bg-muted/20' : ''}>
                                   {row.map((cell, ci) => (
                                     <td key={ci} className={`px-2 py-1.5 border-b border-border/50 align-top ${ci === 0 ? 'font-semibold whitespace-nowrap' : ''}`}>
-                                      <GlossaryText excludeTermSlug={slug}>{cell}</GlossaryText>
+                                      <GlossaryText excludeTermSlug={slug}>{bold(cell)}</GlossaryText>
                                     </td>
                                   ))}
                                 </tr>

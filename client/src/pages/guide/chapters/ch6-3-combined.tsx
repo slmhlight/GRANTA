@@ -1,5 +1,6 @@
 /* Guide 6.3~6.6 — 비틀림 · 좌굴 · 복합 응력 · 압력 용기. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { F, Note, ExtLink, H3 } from '../components';
+import { tool } from '../blocks';
 import { SvgColumn, SvgTorsion, SvgMohr, SvgPressureVessel } from '../svgs';
 
 export default function combinedBody() {
@@ -31,7 +32,7 @@ export default function combinedBody() {
               </ul>
             </div>
           </div>
-          <Note tone="tip">강도(σy) 와 좌굴 둘 다 점검: <b>가는 부재는 좌굴이 먼저</b>, 굵은 부재는 강도가 먼저.</Note>
+          <Note tone="tip">강도(σy) 와 좌굴 둘 다 점검: <b>가는 부재는 좌굴이 먼저</b>, 굵은 부재는 강도가 먼저. 치수를 넣어 바로 보려면 {tool('buckling', '좌굴 (Euler / Johnson)')} 도구를 쓴다.</Note>
 
           <H3>6.5 복합 응력 (von Mises)</H3>
           <p className="text-sm leading-relaxed">굽힘과 비틀림이 동시에 작용하는 회전축처럼, 축응력 <F>σ_x</F> 와 전단응력 <F>τ</F> 가 같이 있을 때는 등가응력을 σy 와 비교합니다.</p>
@@ -39,6 +40,8 @@ export default function combinedBody() {
           <p className="text-[12px] mt-1 text-muted-foreground overflow-x-auto">일반 3축 응력: <F>σ_eq = √[½((σ₁−σ₂)² + (σ₂−σ₃)² + (σ₃−σ₁)²)]</F></p>
           <div className="rounded-lg border border-border bg-card p-3 my-3 h-[240px]"><SvgMohr /></div>
           <p className="text-[12px] text-muted-foreground">응력 요소(좌)의 σ_x·τ 가 작용할 때, 면의 회전에 따른 응력 변화를 <b>Mohr 원</b>(우)으로 시각화합니다. 원의 양 끝이 <b>주응력 σ₁, σ₂</b> 이고 정점이 <b>최대 전단 τ_max</b>.</p>
+
+          <p className="text-sm leading-relaxed mt-2">응력 성분을 넣으면 주응력과 최대 전단, 등가응력까지 {tool('mohr', 'Mohr 원')} 도구가 그려 준다.</p>
 
           <H3>6.6 얇은 압력 용기</H3>
           <p className="text-sm leading-relaxed">반경 <F>r</F>, 두께 <F>t</F>, 내압 <F>p</F> (<F>t ≪ r</F>):</p>
@@ -56,6 +59,7 @@ export default function combinedBody() {
             <p className="mt-1 font-mono text-[12.5px]">P_cr (Johnson) = σy · [1 − σy·(L/k)² / (4π²·E)] · A</p>
             <p className="mt-1 text-[12px]">k = √(I/A) = 회전 반경. (L/k) 가 임계값 = √(2π²·E/σy) 보다 작으면 Johnson, 크면 Euler. 강은 L/k ≈ 100, Al 은 ≈ 70.</p>
           </Note>
+          <p className="text-sm leading-relaxed mt-2">내압과 반지름으로 필요한 두께를 구하려면 {tool('pressure', '압력 용기 두께')} 도구를 쓴다.</p>
           <Note tone="info" title="📚 더 학습 — 단면·보·비틀림·좌굴·압력">
             <ul className="list-disc pl-5 space-y-1 text-sm">
               <li><ExtLink href="https://en.wikipedia.org/wiki/Second_moment_of_area">Wikipedia: Second moment of area</ExtLink> — 모든 표준 단면의 I 공식</li>

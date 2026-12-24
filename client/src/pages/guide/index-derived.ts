@@ -763,15 +763,15 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch6",
     "chapterN": 6,
     "chapterLabel": "모양과 하중",
-    "section": "단면의 I 계산 (6.1)",
+    "section": "단면의 I 계산 (6.1절)",
     "kind": "step",
     "keywords": [
-      "단면의 I 계산 (6.1)",
+      "단면의 I 계산 (6.1절)",
       "단면의",
       "계산",
-      "6.1"
+      "6.1절"
     ],
-    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 단면의 I 계산 (6.1)"
+    "snippet": "Ch.6 모양과 하중 › 6.2 보 — 하중·지지조건별 처짐과 모멘트 › 단계: 단면의 I 계산 (6.1절)"
   },
   {
     "ch": "ch6",
@@ -4295,13 +4295,14 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch17",
     "chapterN": 17,
     "chapterLabel": "성능과 표면 시험",
-    "section": "17.7 열전도와 전기전도",
+    "section": "17.7 열전도 · 전기전도 · 열팽창",
     "keywords": [
-      "열전도와 전기전도",
-      "열전도와",
-      "전기전도"
+      "열전도 · 전기전도 · 열팽창",
+      "열전도",
+      "전기전도",
+      "열팽창"
     ],
-    "snippet": "Ch.17 성능과 표면 시험 › 17.7 열전도와 전기전도"
+    "snippet": "Ch.17 성능과 표면 시험 › 17.7 열전도 · 전기전도 · 열팽창"
   },
   {
     "ch": "ch17",
@@ -4924,6 +4925,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "16.1 조성 — 무엇으로 되어 있나"
     },
     {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.3 경도"
+    },
+    {
       "ch": "ch18",
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
@@ -5045,6 +5052,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "tempering": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
     {
       "ch": "ch9",
       "chapterN": 9,
@@ -5290,6 +5302,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "hip": [
     {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
@@ -5354,6 +5371,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "toughness": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -5645,6 +5667,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "fracture-toughness": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -6214,6 +6241,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "casting": [
     {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
@@ -6736,7 +6768,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
-      "section": "17.6 고온 · 크리프 · 마모"
+      "section": "17.2 인장 시험"
     },
     {
       "ch": "ch18",
@@ -7073,6 +7105,14 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
     }
   ],
+  "controlled-expansion-alloy": [
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.7 열전도 · 전기전도 · 열팽창"
+    }
+  ],
   "electrical-conductivity": [
     {
       "ch": "ch1",
@@ -7107,7 +7147,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
-      "section": "17.7 열전도와 전기전도"
+      "section": "17.7 열전도 · 전기전도 · 열팽창"
     }
   ],
   "impact-strength": [
@@ -7162,7 +7202,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
-      "section": "17.3 경도"
+      "section": "17.2 인장 시험"
     }
   ],
   "glass-transition": [
@@ -7212,7 +7252,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
-      "section": "17.7 열전도와 전기전도"
+      "section": "17.7 열전도 · 전기전도 · 열팽창"
     }
   ],
   "crystallinity": [
@@ -7261,6 +7301,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
       "section": "14.6 합금별 경로 ③ 니켈 · 코발트 합금"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.7 열전도 · 전기전도 · 열팽창"
     }
   ],
   "dendrite": [
@@ -7384,6 +7430,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "lpbf": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
     {
       "ch": "ch2",
       "chapterN": 2,
@@ -8117,6 +8168,98 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.5 보고서에 꼭 적을 것과 흔한 오해"
+    }
+  ],
+  "specific-heat": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험"
+    }
+  ],
+  "melting-range": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.3 원리 ② — 결함은 몇 가족이고, 어느 쪽으로 고치나"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.7 열전도 · 전기전도 · 열팽창"
+    }
+  ],
+  "poissons-ratio": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.2 인장 시험"
+    }
+  ],
+  "max-service-temperature": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.6 고온 · 크리프 · 마모"
     }
   ]
 };

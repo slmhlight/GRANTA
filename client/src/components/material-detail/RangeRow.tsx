@@ -214,12 +214,12 @@ ${en ? 'Basis' : '근거'}: ${prov}` : ''}`}
           <span
             className="ml-1 text-[10px] px-1 py-px rounded bg-sky-100 text-sky-800 border border-sky-300 font-medium"
             title={en
-              ? `This value is the **specification minimum (floor)**, not an average.${specFloorSrc ? `
+              ? `This value is the specification minimum (floor), not an average.${specFloorSrc ? `
 Standard: ${specFloorSrc}` : ''}${specFloorNote ? `
 Checked: ${specFloorNote}` : ''}${specFloorVerified ? ` (${specFloorVerified})` : ''}
 
 Real material is usually higher. Do not compare it directly with typical rows — for safety-critical design this floor is the right value.`
-              : `이 값은 평균이 아니라 **규격 보증 최소값(floor)** 입니다.${specFloorSrc ? `
+              : `이 값은 평균이 아니라 규격 보증 최소값(floor)입니다.${specFloorSrc ? `
 근거 규격: ${specFloorSrc}` : ''}${specFloorNote ? `
 원문 대조: ${specFloorNote}` : ''}${specFloorVerified ? ` (${specFloorVerified})` : ''}
 

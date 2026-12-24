@@ -23,6 +23,7 @@ export interface TermSpan {
 /** 한글 동음이의 회피: 폼 뒤에 이 패턴이 오면 링크하지 않음(다른 단어의 일부). */
 const KO_AVOID: Record<string, RegExp> = {
   단조: /^(로운|로움|롭|로우)/, // 단조롭다(monotonous) ≠ 단조(forging)
+  비열: /^처리/, // 비열처리형(non-heat-treatable) ≠ 비열(specific heat)
 };
 
 interface FormMeta { slug: string; display: string; short: string }

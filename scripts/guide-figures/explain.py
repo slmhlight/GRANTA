@@ -4,6 +4,7 @@
   ex-index 성능지수(2장) · ex-pareto Pareto(2장) · ex-temp 사용온도(3장) · ex-stiffness 재료와 두께(5.2)
   ex-notch 노치(7.2) · ex-dfm LPBF 형상 한계(11.4) · ex-ratio 응력비(12.4) · ex-hip HIP(14.8)
   ex-prep 시편 준비(16.2) · ex-count 조직 정량(16.4) · ex-tensile 인장 곡선(17.2) · ex-fatigue 피로 시험(17.5)
+  ex-rate 당기는 속도(17.2) · ex-cte 열팽창의 온도 구간(17.7)
   ex-residual 잔류응력(17.9) · ex-judge 합격 판정(18.1) · ex-basis 통계 기준(19.2)
 본문 예제와 같은 숫자를 쓰는 그림은 본문의 값을 그대로 넣고 여기서 다시 계산한다.
 """
@@ -597,6 +598,62 @@ def fig_basis():
     save(fig, "ex-basis")
 
 
+# ───────────────────────── 17.2 당기는 속도 ─────────────────────────
+def fig_rate():
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 4.9), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    E, ref = 205e3, 2.5e-4
+    rows = [("ISO 6892-1 방법 A", "변형률 속도 0.00025 /s ± 20 %", ref * 0.8, ref * 1.2, C_A),
+            ("ASTM E8 방법 B", "변형률 속도 0.00025 /s ± 40 %", ref * 0.6, ref * 1.4, C_A),
+            ("ISO 6892-1 방법 B", "응력 속도 6~60 MPa/s", 6 / E, 60 / E, C_G),
+            ("ASTM E8 방법 A", "응력 속도 1.15~11.5 MPa/s", 1.15 / E, 11.5 / E, C_G)]
+    for i, (n, note, lo, hi, col) in enumerate(rows[::-1]):
+        ax.barh(i, hi - lo, left=lo, height=0.36, color=col, alpha=0.8)
+        ax.text(3.2e-6, i + 0.27, "%s — %s" % (n, note), fontsize=10.2, color=col, fontweight="bold", va="bottom")
+    ax.axvline(ref, color=C_MUTE, lw=1, ls=":", zorder=0)
+    ax.set_xscale("log"); ax.set_xlim(3e-6, 1e-3); ax.set_ylim(-0.45, 3.85); ax.set_yticks([])
+    ax.set_xticks([1e-5, 1e-4, 1e-3]); ax.set_xticklabels(["0.00001", "0.0001", "0.001"])
+    ax.set_xlabel("항복 전까지의 변형률 속도 (1/s) — 강, E = 205 GPa", fontsize=10.3); ax.grid(alpha=0.25, axis="x"); ax.set_axisbelow(True)
+    title(ax, "(a) 규격이 허용하는 속도")
+    x = np.logspace(-5.5, -2, 100)
+    for m, col, lab in ((0.022, C_M, "LPBF 316L (민감도 0.022)"), (0.006, C_AX, "단련 316L (민감도 0.006)")):
+        bx.semilogx(x, ((x / ref) ** m - 1) * 100, color=col, lw=2.5, label=lab)
+        for r in (1e-5, 1e-3):
+            v = ((r / ref) ** m - 1) * 100
+            bx.plot([r], [v], "o", color=col, ms=7, mec="white", zorder=5)
+            up = (r > ref) == (m > 0.01)
+            bx.annotate("%+.1f %%" % v, (r, v), textcoords="offset points", xytext=(-14 if up and r > ref else 0, 9 if up else -26 if r > ref else -10), ha="center", va="bottom" if up else "top", fontsize=10, color=col, fontweight="bold")
+    bx.axhline(0, color=C_MUTE, lw=1); bx.axvline(ref, color=C_MUTE, lw=1, ls=":")
+    bx.set_xlim(3e-6, 1e-2); bx.set_ylim(-11, 11); bx.set_xticks([1e-5, 1e-4, 1e-3, 1e-2]); bx.set_xticklabels(["0.00001", "0.0001", "0.001", "0.01"])
+    bx.set_xlabel("변형률 속도 (1/s)", fontsize=10.3); bx.set_ylabel("항복강도의 변화 (%)", fontsize=10.3); bx.grid(alpha=0.25)
+    bx.legend(loc="lower right", fontsize=9.5)
+    title(bx, "(b) 0.00025 /s 로 당긴 값과의 차이")
+    fig.tight_layout(w_pad=2.2)
+    save(fig, "ex-rate")
+
+
+# ───────────────────────── 17.7 열팽창의 온도 구간 ─────────────────────────
+def fig_cte():
+    # Invar 36: Re-Steel 데이터시트(20 °C 부터의 평균) · 718: Special Metals 표 5(70 °F 부터의 평균, 10⁻⁶/°F)
+    invar = np.array([(100, 1.5), (150, 2.0), (200, 2.6), (250, 3.5), (300, 5.5), (350, 7.2), (400, 8.4), (450, 9.3), (500, 10.1)])
+    f718 = np.array([(200, 7.31), (400, 7.53), (600, 7.74), (800, 7.97), (1000, 8.09), (1200, 8.39)])
+    in718 = np.c_[(f718[:, 0] - 32) / 1.8, f718[:, 1] * 1.8]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 4.9), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    ax.plot(in718[:, 0], in718[:, 1], "o-", color=C_G, lw=2.4, ms=6, mec="white"); ax.plot(invar[:, 0], invar[:, 1], "o-", color=C_A, lw=2.4, ms=6, mec="white")
+    ax.text(330, 14.9, "Inconel 718", fontsize=11, color=C_G, fontweight="bold", ha="center"); ax.text(330, 4.6, "인바 (Fe-36Ni)", fontsize=11, color=C_A, fontweight="bold")
+    for t, v, dy in ((100, 1.5, 9), (400, 8.4, 9)):
+        ax.annotate("%.1f" % v, (t, v), textcoords="offset points", xytext=(-3, dy), ha="right", fontsize=10.5, color=C_A, fontweight="bold")
+    ax.set_xlim(60, 680); ax.set_ylim(0, 17); ax.set_xlabel("상온에서 이 온도까지의 평균 (°C)", fontsize=10.3); ax.set_ylabel("평균 열팽창계수 (10$^{-6}$/K)", fontsize=10.3); ax.grid(alpha=0.25)
+    title(ax, "(a) 구간의 끝을 옮기면 숫자가 바뀐다")
+    vals = [("20~100 °C 값으로\n계산", 1.5 * 0.1 * 380, C_MUTE), ("20~400 °C 값으로\n계산", 8.4 * 0.1 * 380, C_A)]
+    for i, (n, v, c) in enumerate(vals):
+        bx.bar(i, v, 0.5, color=c); bx.text(i, v + 6, "%.0f µm" % v, ha="center", fontsize=12, fontweight="bold", color=C_AX)
+    bx.set_xticks([0, 1]); bx.set_xticklabels([v[0] for v in vals], fontsize=10.3); bx.set_xlim(-0.6, 1.6); bx.set_ylim(0, 370)
+    bx.set_ylabel("늘어난 길이 (µm)", fontsize=10.3); bx.grid(alpha=0.25, axis="y"); bx.set_axisbelow(True)
+    title(bx, "(b) 100 mm 인바를 20 → 400 °C 로 데울 때")
+    fig.tight_layout(w_pad=2.2)
+    save(fig, "ex-cte")
+
+
 if __name__ == "__main__":
-    for f in (fig_index, fig_pareto, fig_temp, fig_stiffness, fig_notch, fig_dfm, fig_ratio, fig_hip, fig_prep, fig_count, fig_tensile, fig_fatigue, fig_residual, fig_judge, fig_basis):
+    for f in (fig_rate, fig_cte, fig_index, fig_pareto, fig_temp, fig_stiffness, fig_notch, fig_dfm, fig_ratio, fig_hip, fig_prep, fig_count, fig_tensile, fig_fatigue, fig_residual, fig_judge, fig_basis):
         f()

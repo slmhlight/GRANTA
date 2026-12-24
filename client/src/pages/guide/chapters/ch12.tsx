@@ -36,12 +36,12 @@ export default function ch12Body() {
           <p className={P}>남은 후보는 아래 순서로 지운다. 앞쪽일수록 확인 비용이 싸다.</p>
           {tbl(['순서', '물을 것', '볼 곳'], [
             ['1. 값의 근거', '대표값이 측정인가 추정인가, 시편이 몇 개인가', <>재료 상세의 출처와 신뢰도, <Link href="/guide/ch19#19.1" className="text-accent hover:underline">19.1</Link></>],
-            ['2. 만들 수 있나', '검증된 파라미터 세트가 있나, 균열에 민감한가', '13.1 · 13.8'],
+            ['2. 만들 수 있나', '검증된 파라미터 세트가 있나, 균열에 민감한가', '13.1 · 13.8절'],
             ['3. 상태가 현실적인가', 'As-built 값으로 통과했다면 잔류응력을 푼 뒤에도 넘는가', 'Ch.14'],
             ['4. 환경', '부식·온도·접촉하는 금속', <>{tool('/tools?calc=galvanic', '갈바닉 부식')} · {tool('/tools?calc=lmp', 'Larson-Miller')}</>],
-            ['5. 반복 하중', '표면 상태와 가장 큰 결함으로도 견디나', '12.2 ~ 12.4'],
-            ['6. 시간과 비용', '한 판에 몇 개, 몇 시간, 얼마', '12.5'],
-            ['7. 업체', '이 값이 어느 파라미터 세트에서 나왔나, 증인 시편 자료가 있나', '13.9'],
+            ['5. 반복 하중', '표면 상태와 가장 큰 결함으로도 견디나', '12.2 ~ 12.4절'],
+            ['6. 시간과 비용', '한 판에 몇 개, 몇 시간, 얼마', '12.5절'],
+            ['7. 업체', '이 값이 어느 파라미터 세트에서 나왔나, 증인 시편 자료가 있나', '13.9절'],
           ], ['w-[20%]', 'w-[45%]', ''])}
           <Note tone="warn" title="피로강도 칸은 거르는 데 쓰지 않는다">
             <p>피로 값은 응력비·표면·시험 횟수가 자료마다 다르고 추정값도 많다. 요구값으로 넣으면 조건이 다른 숫자끼리 견주게 된다. 피로는 다음 세 절의 방법으로 따로 본다.</p>
@@ -54,7 +54,7 @@ export default function ch12Body() {
           <p className={P}>기호: <F>σw</F> 피로한도(응력진폭, MPa), <F>HV</F> Vickers 경도, <F>√area</F> 그림자 넓이의 제곱근(µm, 1000 이하), <F>R</F> 응력비. 지름 d 인 둥근 기공은 넓이가 πd²/4 이므로 √area = 0.89·d 다. 납작한 융합 불량은 층 면에 누워 있어 Z 방향으로 당길 때 그림자가 가장 크다. 세워 찍은 시편의 피로가 결함에 더 민감한 까닭이다.</p>
           <GuideFigure id="dc-murakami" caption="그림 · 표면 결함이 클수록 피로한도가 내려간다. 경도 세 수준에서 R = -1 로 계산한 값이다. 붉은 점은 HV 320 에서 기공 크기 셋을 넣은 예이고, 왼쪽 수평 구간은 결함이 너무 작아 재료 자체의 한도가 정하는 범위다." />
           <Step n={1} title="Ti-6Al-4V 수준(HV 320)의 가공면에 지름 100 µm 기공이 닿았다" formula="√area = 0.89 × 100 = 89 µm  →  σw = 1.43 × 440 / 89^(1/6)" result="298 MPa. 결함이 없을 때 상한(1.6 × 320 = 512 MPa)의 58 %" />
-          <Step n={2} title="거꾸로 — 응력진폭 300 MPa 를 견디려면 결함이 얼마나 작아야 하나" formula="√area = [ 1.43 × 440 / 300 ]⁶" result="85 µm (둥근 기공으로 지름 약 96 µm). 같은 결함이 내부에 있으면 143 µm 까지 견딘다" note="이 숫자가 13.6 의 1단계에서 정하는 '최대 결함 크기' 기준의 출발점이다." />
+          <Step n={2} title="거꾸로 — 응력진폭 300 MPa 를 견디려면 결함이 얼마나 작아야 하나" formula="√area = [ 1.43 × 440 / 300 ]⁶" result="85 µm (둥근 기공으로 지름 약 96 µm). 같은 결함이 내부에 있으면 143 µm 까지 견딘다" note="이 숫자가 13.6절의 1단계에서 정하는 '최대 결함 크기' 기준의 출발점이다." />
           <p className={P}>6제곱이라는 점이 중요하다. 응력을 10 % 낮추면 견딜 수 있는 결함이 약 1.9배로 커진다. 공정으로 결함을 절반으로 줄이는 것보다 <b>단면을 조금 키우거나 결함이 잘 생기는 곳을 응력이 낮은 자리로 옮기는 편</b>이 쉬울 때가 많다.</p>
           <Note tone="warn" title="이 식을 믿을 수 있는 범위">
             <ul className="list-disc pl-5 space-y-1">
@@ -79,7 +79,7 @@ export default function ch12Body() {
             ['보류', 'CT 한계 > 피로 한계 크기', '안 보인 것이지 없는 것이 아니다. 해상도를 높이거나 피로 시험으로 확인한다'],
             ['불합격 후보', '보인 결함 > 피로 한계 크기', '결함 자리의 응력을 해석해 다시 계산한다. 응력이 낮은 자리면 살 수 있다'],
           ], ['w-[16%]', 'w-[44%]', ''])}
-          <p className={P}>파괴인성 값을 쓸 때는 두께도 확인한다. 부품이 2.5·(KIC/σy)² 보다 얇으면 실제 저항은 KIC 보다 크게 나오므로, 이 계산은 안전 쪽으로 치우친다(17.1). 계산: {tool('/tools?calc=crack', '임계 균열 크기')} · {tool('/tools?calc=kt', '응력 집중 Kt')}</p>
+          <p className={P}>파괴인성 값을 쓸 때는 두께도 확인한다. 부품이 2.5·(KIC/σy)² 보다 얇으면 실제 저항은 KIC 보다 크게 나오므로, 이 계산은 안전 쪽으로 치우친다(17.1절). 계산: {tool('/tools?calc=crack', '임계 균열 크기')} · {tool('/tools?calc=kt', '응력 집중 Kt')}</p>
 
           <H3>12.4 응력비가 다른 피로 값 맞추기</H3>
           <p className={P}>피로 데이터시트를 비교할 때 강도보다 먼저 볼 것이 응력비 <F>R = σmin / σmax</F> 이다. 어떤 자료는 R = 0.1 의 <b>최대응력</b>으로, 어떤 자료는 R = −1 의 <b>응력진폭</b>으로 적는다. 같은 재료라도 앞의 숫자가 훨씬 커 보인다.</p>
@@ -90,7 +90,7 @@ export default function ch12Body() {
           <p className={P}>Goodman 은 직선이라 계산이 쉽고 대체로 안전 쪽이다. 단, <b>R = 0.1 자료를 R = −1 로 거꾸로 옮길 때</b>는 숫자를 크게 만들어 위험 쪽이 될 수 있다. 두 자료의 표면과 시험 횟수까지 같아야 비교가 뜻을 갖는다. 세 가지 보정선의 모양은 <Link href="/guide/ch7#7.1" className="text-accent hover:underline">7.1</Link>에 있다. 계산: {tool('/tools?calc=meanstress', '평균응력 보정')}</p>
 
           <Note tone="warn" title="Murakami 의 R 보정과 섞지 않는다">
-            <p>12.2 의 식에도 R 항 [(1 − R)/2]^α 이 있고, Goodman 과 답이 다르다. HV 320, 인장강도 950 MPa 에서 R = 0.1 진폭 248 MPa 를 R = −1 로 옮기면 Murakami 는 248 / 0.45^0.258 = <b>305 MPa</b>, Goodman 은 248 / (1 − 303/950) = <b>364 MPa</b> 로 약 19 % 차이가 난다. 어느 쪽이 늘 맞는 것은 아니다. 파단면에서 결함이 시작점으로 보이면 Murakami 쪽이 그 상황을 겨냥한 식이고, 결함 정보 없이 매끈한 시편 자료를 견줄 때는 Goodman 이 보통이다. 정해지지 않으면 낮은 값을 쓰고, 쓴 식을 보고서에 적는다. 가장 확실한 길은 같은 R 로 시험하는 것이다.</p>
+            <p>12.2절의 식에도 R 항 [(1 − R)/2]^α 이 있고, Goodman 과 답이 다르다. HV 320, 인장강도 950 MPa 에서 R = 0.1 진폭 248 MPa 를 R = −1 로 옮기면 Murakami 는 248 / 0.45^0.258 = <b>305 MPa</b>, Goodman 은 248 / (1 − 303/950) = <b>364 MPa</b> 로 약 19 % 차이가 난다. 어느 쪽이 늘 맞는 것은 아니다. 파단면에서 결함이 시작점으로 보이면 Murakami 쪽이 그 상황을 겨냥한 식이고, 결함 정보 없이 매끈한 시편 자료를 견줄 때는 Goodman 이 보통이다. 정해지지 않으면 낮은 값을 쓰고, 쓴 식을 보고서에 적는다. 가장 확실한 길은 같은 R 로 시험하는 것이다.</p>
           </Note>
 
           <H3>12.5 빌드 시간과 비용 어림</H3>
@@ -110,7 +110,7 @@ export default function ch12Body() {
             ['CuCrZr · 80 µm', '10.9 mm³/s', 'EOS M 400'],
           ], ['w-[36%]', 'w-[36%]', ''])}
           <p className="text-[11px] text-muted-foreground mt-1">EOS 데이터시트의 volume rate(2026-12 확인). 판과 장비에 따라 다르다 — AlSi10Mg 30 µm 는 4레이저 장비 자료에서 레이저당 7.4 mm³/s 다.</p>
-          <p className={P}>여기서 나오는 판단은 셋이다. ① 높고 가는 부품은 레이저를 늘려도 별로 빨라지지 않는다. ② 낮고 넓은 부품은 판을 채울수록 싸진다. ③ 층을 두껍게 하면 두 항이 모두 줄지만 표면과 결함이 달라지므로 다른 파라미터 세트로 보고 다시 검증한다(13.1).</p>
+          <p className={P}>여기서 나오는 판단은 셋이다. ① 높고 가는 부품은 레이저를 늘려도 별로 빨라지지 않는다. ② 낮고 넓은 부품은 판을 채울수록 싸진다. ③ 층을 두껍게 하면 두 항이 모두 줄지만 표면과 결함이 달라지므로 다른 파라미터 세트로 보고 다시 검증한다(13.1절).</p>
           <Note tone="info" title="이 시간은 하한이다">
             <p>윤곽과 스킨 스캔, 레이저의 헛걸음, 예열·냉각, 분말 회수, 열처리, 지지대 제거와 가공이 빠져 있다. 여러 레이저가 쉬지 않고 일한다고도 보았다. 배치를 견주는 데 쓰고, 견적은 장비 소프트웨어의 계산으로 받는다.</p>
           </Note>
@@ -205,7 +205,7 @@ export default function ch12Body() {
           <Step n={1} title="같은 이름부터 찾지 않는다" result="7075 를 그대로 찍으면 굳으면서 갈라진다. AM 용으로 설계한 알루미늄에서 찾는다" />
           <Step n={2} title="규격 최소값과 밀도로 거른다" formula="ASTM B211 7075-T6: 항복 455 · 인장 531 MPa · 연신 7 %,  밀도 ≤ 3.0" result="모두 넘는 LPBF 상태는 없다. 가장 가까운 것은 Aging 한 Scalmalloy 로 항복 490 · 연신 13.1 % 는 넘고 인장 520 MPa 가 2 % 모자란다" />
           <Step n={3} title="인장강도가 정말 필요한 요구인지 본다" result="브래킷이 항복이나 처짐으로 정해졌다면 520 은 문제가 아니다. 응력부식을 걱정해 T73 으로 바꾸려던 부품이라면 견줄 값은 항복 430 · 인장 505 · 연신 13 % 이고, Scalmalloy 가 셋 다 넘는다" />
-          <p className={P}><b>결론</b>: 인장 531 MPa 의 근거를 설계자에게 묻고, 항복 기준이면 Scalmalloy(325 °C·4 h Aging)로 진행한다. 진동을 받는 자리면 12.2 와 12.3 으로 피로를 따로 본다.</p>
+          <p className={P}><b>결론</b>: 인장 531 MPa 의 근거를 설계자에게 묻고, 항복 기준이면 Scalmalloy(325 °C·4 h Aging)로 진행한다. 진동을 받는 자리면 12.2절과 12.3절로 피로를 따로 본다.</p>
 
           <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 C. H13 금형 인서트에 굽은 냉각 유로를 넣고 싶다</h4>
           <Step n={1} title="경도를 범위로 적는다" formula="44 ~ 48 HRC → 434 ~ 484 HV" result="금형은 무르면 닳고 단단하면 갈라진다. 위쪽 한계도 요구값이다" />
@@ -214,7 +214,7 @@ export default function ch12Body() {
           <p className={P}><b>결론</b>: LPBF H13 에 높은 Tempering 을 주는 쪽으로 간다. H13 은 찍는 동안 갈라지기 쉬우므로 예열 조건과 균열 검사 결과를 업체에 먼저 묻는다. 유로 안쪽은 다듬기 어려우니 단면 시편으로 거칠기와 균열을 본다.</p>
 
           <h4 className="text-sm font-bold text-foreground mt-5 mb-1">예 D. 80 %IACS 가 필요한 구리 부품</h4>
-          <Step n={1} title="전도도를 열전도도로 옮긴다" formula="k ≈ 2.44×10⁻⁸ × 0.80 × 58.0×10⁶ × 293" result="약 332 W/m·K. 구리 합금은 이 어림이 잘 맞는다(12.6)" />
+          <Step n={1} title="전도도를 열전도도로 옮긴다" formula="k ≈ 2.44×10⁻⁸ × 0.80 × 58.0×10⁶ × 293" result="약 332 W/m·K. 구리 합금은 이 어림이 잘 맞는다(12.6절)" />
           <Step n={2} title="LPBF CuCrZr 의 상태를 견준다" result="As-built 는 95 W/m·K 로 탈락한다. 475~500 °C Aging 은 항복 510 MPa 로 강하지만 315 W/m·K 라 모자라고, 전도도를 앞세운 열처리는 352 W/m·K 에 항복 205 MPa 다" />
           <Step n={3} title="열처리 온도를 고른다" result="EOS 의 직접 Aging 은 550 °C·3 h 에서 88 %IACS·항복 230~255 MPa, 490 °C·1 h 에서 76 %IACS·항복 495~510 MPa 다. 80 %IACS 를 지키려면 550 °C 쪽이다" note="같은 550 °C·3 h 라도 장비가 다르면 항복이 210 MPa 인 자료도 있다. 요구가 220 MPa 라면 장비까지 정해야 한다." />
           <p className={P}><b>결론</b>: 항복 200 MPa 안팎이면 CuCrZr 을 550 °C·3 h 로 직접 Aging 한다. 항복 400 MPa 도 필요하면 한 상태로는 안 되므로 단면을 키우거나 요구를 나눈다. 납품 검사는 와전류 전도도와 경도를 짝으로 잰다.</p>
@@ -240,7 +240,7 @@ export default function ch12Body() {
             <li>결함과 피로: Y. Murakami, <i>Metal Fatigue: Effects of Small Defects and Nonmetallic Inclusions</i> · 식과 범위 정리 <ExtLink href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8383831/">PMC8383831</ExtLink> · LPBF Ti-6Al-4V 적용 <ExtLink href="https://www.mdpi.com/2075-4701/11/6/964">Metals 2021, 11, 964</ExtLink></li>
             <li>CT 한계: A. du Plessis 외, <ExtLink href="https://dx.doi.org/10.1089/3dp.2018.0060">3D Printing and Additive Manufacturing 5(3), 2018</ExtLink></li>
             <li>평균응력: <i>Shigley's Mechanical Engineering Design</i> · 파괴인성 시험 조건 ASTM E399</li>
-            <li>12.8 의 규격 값: AMS 5643 · ASTM B211 최소값은 도구의 '규격 최소값' 출처와 같다. CuCrZr 의 직접 Aging 은 EOS CopperAlloy CuCrZr 데이터시트(M 400, 80 µm)</li>
+            <li>12.8절의 규격 값: AMS 5643 · ASTM B211 최소값은 도구의 '규격 최소값' 출처와 같다. CuCrZr 의 직접 Aging 은 EOS CopperAlloy CuCrZr 데이터시트(M 400, 80 µm)</li>
             <li>빌드레이트: EOS 재료별 공정 데이터시트 — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/all-processes-and-materials?id=eos-stainlesssteel-17-4ph">17-4PH</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-316l-4404-eos-m-290-40um">316L</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um">AlSi10Mg</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-eos-m-290-60um">Ti64</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/all-processes-and-materials?id=eos-maragingsteel-ms1">MS1</ExtLink> · <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um">CuCrZr</ExtLink></li>
             <li>연신율: <ExtLink href="https://cdn.standards.iteh.ai/samples/81245/4918d8cc73464179a768743877577d45/ISO-2566-1-2021.pdf">ISO 2566-1:2021</ExtLink> · <ExtLink href="https://cdn.standards.iteh.ai/samples/81246/3c29a9f334c04f4a9daa557a2b374fc6/ISO-2566-2-2021.pdf">ISO 2566-2:2021</ExtLink> (공개된 앞부분에서 확인)</li>
             <li>허용 하한 계수: <ExtLink href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc263.htm">NIST e-Handbook 7.2.6.3</ExtLink></li>

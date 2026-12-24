@@ -79,7 +79,8 @@ describe('MaterialDetail — generic 경고 & 빈 행 정리 (C-9 / C-16 / C-11)
     // C-9 control — generic 박스 없음
     expect(Array.from(container.querySelectorAll('p')).some((p) => /vendor datasheet/.test(p.textContent || ''))).toBe(false);
     // C-16 control — 모든 물성 존재 → 빈 행 details 없음
-    expect(container.querySelectorAll('details').length).toBe(0);
+    expect(container.querySelectorAll('details:not([data-testid="measurement-notes"])').length).toBe(0);
+    expect(container.querySelectorAll('[data-testid="measurement-notes"] a[href="/guide/ch17#17.2"]').length).toBeGreaterThan(0);
     // 섹션은 여전히 렌더
     expect(container.textContent).toContain('기계적 물성');
   });
@@ -279,11 +280,11 @@ describe('W4-5 — 물성 라벨 → 용어 링크', () => {
   it('대응 용어가 없는 물성은 링크하지 않는다', () => {
     const m = mkMaterial({
       name: 'AISI 304', tier: 'verified',
-      ranges: { density: { typical: 8.0, min: 8.0, max: 8.0 } } as unknown as R,
+      price_per_kg: 4, ranges: { price_per_kg: { typical: 4, min: 4, max: 4 } } as unknown as R,
     } as never);
     const { container } = render(<MaterialDetail {...baseProps} material={m} />);
     const bad = [...container.querySelectorAll('a')].filter((e) => /guide\/term\//.test(e.getAttribute('href') || ''));
-    /* density 는 대응 용어가 없다 — 다른 행이 없으므로 용어 링크가 하나도 없어야 한다 */
+    /* 가격은 대응 용어가 없다 — 다른 행이 없으므로 용어 링크가 하나도 없어야 한다 */
     expect(bad.map((e) => e.getAttribute('href')), '대응 용어 없는 물성에 링크가 생겼다').toEqual([]);
   });
 });

@@ -13,12 +13,13 @@ export default function ch1Body() {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📊 핵심 그림 — 응력-변형률 곡선 한 장</p>
             <div className="h-[240px]"><SvgStressStrain /></div>
             <p className="text-[12px] text-muted-foreground mt-2 leading-relaxed">
-              인장 시험으로 얻는 이 한 곡선에 <span className="text-emerald-600 font-bold">σy</span>·<span className="text-violet-600 font-bold">UTS</span>·<span className="text-sky-600 font-bold">연신율</span>·<span className="text-amber-600 font-bold">E(탄성 영역의 기울기)</span>가 모두 들어 있습니다. 아래 카드들은 각각의 의미와 일반 범위를 따로 풉니다.
+              인장 시험으로 얻는 이 한 곡선에 <span className="text-emerald-600 font-bold">σy</span>·<span className="text-violet-600 font-bold">UTS</span>·<span className="text-sky-600 font-bold">연신율</span>·<span className="text-amber-600 font-bold">E(탄성 영역의 기울기)</span>가 모두 들어 있습니다. 아래 카드들은 각각의 의미와 일반 범위, 그리고 어떤 규격으로 재며 무엇이 숫자를 바꾸는지를 따로 풍니다. 두 재료의 숫자를 견줄 때는 값보다 <b>같은 조건에서 잰 것인지</b>를 먼저 보세요.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
             <PropCard
+              propKey="yield_strength"
               name="항복강도 σy"
               unit="MPa"
               icon={<IconYield />}
@@ -27,6 +28,7 @@ export default function ch1Body() {
               range="알루미늄 100~500 · 강 250~1500 · 티타늄 800~1100 · 폴리머 30~100"
             />
             <PropCard
+              propKey="uts"
               name="인장강도 UTS"
               unit="MPa"
               icon={<IconUTS />}
@@ -35,6 +37,7 @@ export default function ch1Body() {
               range="보통 σy의 1.1~1.5배"
             />
             <PropCard
+              propKey="elongation"
               name="연신율"
               unit="%"
               icon={<IconElongation />}
@@ -43,6 +46,7 @@ export default function ch1Body() {
               range="취성 세라믹 < 1 · 일반 금속 8~30 · 폴리머 50~500"
             />
             <PropCard
+              propKey="modulus"
               name="탄성계수 E"
               unit="GPa"
               icon={<IconE />}
@@ -51,6 +55,7 @@ export default function ch1Body() {
               range="고무 0.01 · 폴리머 1~5 · 알루미늄 70 · 티타늄 115 · 강 200 · 텅스텐 410"
             />
             <PropCard
+              propKey="hardness"
               name="경도 HV"
               unit="HV"
               icon={<IconHardness />}
@@ -59,6 +64,7 @@ export default function ch1Body() {
               range="알루미늄 30~150 · 강 150~700 · 공구강 700~"
             />
             <PropCard
+              propKey="fatigue_strength"
               name="피로강도"
               unit="MPa"
               icon={<IconFatigue />}
@@ -67,6 +73,16 @@ export default function ch1Body() {
               range="대략 UTS의 0.3~0.55. 알루미늄은 명확한 한도 없음(주의)"
             />
             <PropCard
+              propKey="fracture_toughness"
+              name="파괴인성 KIC"
+              unit="MPa√m"
+              icon={<IconUTS />}
+              intuition="균열이 있을 때 버티는 힘. 강도가 높아도 이 값이 낮으면 작은 균열에서 한꺼번에 갈라진다."
+              useFor="압력용기·항공 구조처럼 균열이 치명적인 부품. 어느 크기의 결함까지 허용할지 정한다."
+              range="세라믹 3~5 · 7075-T6 23 · Ti-6Al-4V 55~110 · 조질강 100~200"
+            />
+            <PropCard
+              propKey="density"
               name="밀도 ρ"
               unit="g/cm³"
               icon={<IconDensity />}
@@ -75,6 +91,7 @@ export default function ch1Body() {
               range="폴리머 1~1.4 · 알루미늄 2.7 · 티타늄 4.5 · 강 7.8 · 텅스텐 19"
             />
             <PropCard
+              propKey="thermal_expansion"
               name="열팽창계수 CTE"
               unit="10⁻⁶/K"
               icon={<IconCTE />}
@@ -83,6 +100,7 @@ export default function ch1Body() {
               range="Invar 1.3 (정밀) · 강 12 · 알루미늄 23 · 폴리머 50~150"
             />
             <PropCard
+              propKey="thermal_conductivity"
               name="열전도도 k"
               unit="W/m·K"
               icon={<IconK />}
@@ -91,6 +109,7 @@ export default function ch1Body() {
               range="단열 폴리머 0.2 · 강 50 · 알루미늄 240 · 구리 400"
             />
             <PropCard
+              propKey="max_service_temp"
               name="최대사용온도"
               unit="°C"
               icon={<IconMaxTemp />}
@@ -98,8 +117,36 @@ export default function ch1Body() {
               useFor="고온 부품(배기·터빈·열교환기)."
               range="폴리머 60~250 · 알루미늄 150 · 강 450 · Ni 초합금 800~1100"
             />
+            <PropCard
+              propKey="specific_heat"
+              name="비열 cp"
+              unit="J/kg·K"
+              icon={<IconK />}
+              intuition="1 kg 을 1 °C 데우는 데 드는 열. 가벼운 원자로 된 금속일수록 크다."
+              useFor="승온 시간, 용접 입열, 열을 잠깐 받아 두는 부품."
+              range="텅스텐 130 · 구리 385 · 강 480 · 티타늄 526 · 알루미늄 900 · 폴리머 1500"
+            />
+            <PropCard
+              propKey="melting_point"
+              name="녹는점 (고상선 · 액상선)"
+              unit="°C"
+              icon={<IconMaxTemp />}
+              intuition="합금은 한 온도가 아니라 구간에서 녹는다. 고상선에서 녹기 시작해 액상선에서 다 녹는다."
+              useFor="열처리·HIP 온도의 상한은 고상선. 주조·용접·LPBF 의 굳는 폭."
+              range="알루미늄 합금 480~660 · 구리 1083 · Ni 초합금 1260~1450 · 강 1420~1520 · 텅스텐 3410"
+            />
+            <PropCard
+              propKey="poisson_ratio"
+              name="푸아송비 ν"
+              unit="단위 없음"
+              icon={<IconE />}
+              intuition="당겼을 때 옆이 줄어드는 비율. 1 % 늘리면 금속은 옆이 0.3 % 쯤 줄어든다."
+              useFor="유한요소 해석, 넓은 판의 굽힘, 붙은 재료의 열응력, 접촉 응력."
+              range="강 0.29 · 니켈 합금 0.30 · 알루미늄 0.33 · 티타늄 0.34 · 폴리머 0.4"
+            />
             {/* H6 W3-6 — 표에는 나오는데 카드가 없던 물성 4종 (전기전도도 1038·충격강도 911·Tg 133·HDT 37 재료) */}
             <PropCard
+              propKey="electrical_conductivity"
               name="전기전도도 %IACS"
               unit="%IACS"
               icon={<IconK />}
@@ -108,6 +155,7 @@ export default function ch1Body() {
               range="순동 101 · 알루미늄 61 · CuCrZr 82 · 황동 28 · 스테인리스 2.4"
             />
             <PropCard
+              propKey="impact_strength"
               name="충격강도"
               unit="J (샤르피)"
               icon={<IconFatigue />}
@@ -116,6 +164,7 @@ export default function ch1Body() {
               range="온도·노치에 크게 좌우 — 값만 비교하면 안 되고 시험 조건을 함께 본다"
             />
             <PropCard
+              propKey="glass_transition_temp"
               name="유리전이온도 Tg"
               unit="°C"
               icon={<IconMaxTemp />}
@@ -124,6 +173,7 @@ export default function ch1Body() {
               range="PE −120 · PP −10 · PC 147 · PEEK 143 · PEI 217"
             />
             <PropCard
+              propKey="hdt_182"
               name="열변형온도 HDT"
               unit="°C"
               icon={<IconMaxTemp />}
