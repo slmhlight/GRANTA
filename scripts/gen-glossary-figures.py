@@ -252,17 +252,17 @@ def fig_ttt():
     # 냉각경로: 급랭 — 완전 수직이 아니라 약간의 기울기(현실 냉각속도)
     ax.annotate("", xy=(0.38, 165), xytext=(0.16, 735),
                 arrowprops=dict(arrowstyle="-|>", color=C_A, lw=2.5))
-    ax.text(0.115, 440, "급랭 → 마르텐사이트", color=C_A, fontsize=9.5, rotation=84, va="center", ha="center")
+    ax.text(0.05, 440, "급랭 → 마르텐사이트", color=C_A, fontsize=9.5, rotation=84, va="center", ha="center")
     # 냉각경로: 서랭 (완만·코 오른쪽 통과) → 펄라이트
     ax.annotate("", xy=(3.28, 470), xytext=(0.5, 735),
                 arrowprops=dict(arrowstyle="-|>", color=C_G, lw=2.5))
     ax.text(2.5, 655, "서랭 → 펄라이트", color=C_G, fontsize=9.5, ha="center")
     # 코(nose): 시작~완료 사이 음영 밴드 안(곡선 비접촉)에서 짧은 화살표로 지시
-    ax.annotate("코(nose)\n변태 최속점", xy=(0.585, nose), xytext=(0.8, 520), fontsize=8.0, color=C_AX,
+    ax.annotate("코(nose)\n변태 최속점", xy=(0.585, nose), xytext=(0.66, 500), fontsize=7.4, color=C_AX,
                 ha="left", va="center", arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.9))
     ax.set_xlabel("시간 (log)", fontsize=11, color=C_AX)
     ax.set_ylabel("온도 (°C)", fontsize=11, color=C_AX)
-    ax.set_xlim(0, 4.0); ax.set_ylim(120, 780)
+    ax.set_xlim(-0.2, 4.0); ax.set_ylim(120, 780)
     ax.set_xticks([]); ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(colors=C_AX, labelsize=9)
     save(fig, "ttt-curve")
@@ -361,7 +361,7 @@ def fig_creep_curve():
         ax.text(xc, 0.35, name, color=C_AX, fontsize=8.5, ha="center", va="center")
     ax.axvline(1.8, color=C_MUTE, lw=0.7, ls=":"); ax.axvline(6.5, color=C_MUTE, lw=0.7, ls=":")
     ax.plot(0, 0.6, "o", color=C_AX, ms=5)
-    ax.text(0.15, 0.72, "순간 변형", color=C_MUTE, fontsize=8)
+    ax.text(0.5, 0.72, "순간 변형", color=C_MUTE, fontsize=8)
     ax.set_xlabel("시간 →", fontsize=11, color=C_AX)
     ax.set_ylabel("변형률", fontsize=11, color=C_AX)
     ax.set_xlim(0, 9.6); ax.set_ylim(0, max(strain) + 0.4)
@@ -427,7 +427,7 @@ def fig_passivation_pitting():
                 fontsize=8.6, color="#2f6b4a", arrowprops=dict(arrowstyle="->", color="#2f6b4a", lw=0.9))
     # (좌) 자가재생: 긁힘 + O2 재생
     ax.add_patch(Polygon([(3.1, 2.2), (3.3, 2.2), (3.2, 2.05)], facecolor="white", edgecolor="#2f6b4a", lw=1.0))
-    ax.annotate("긁힘 → $\\mathrm{O_2}$ 만 있으면 수 초 내 재생(self-healing)", xy=(3.2, 2.28), xytext=(2.0, 3.7),
+    ax.annotate("긁힘 → $\\mathrm{O_2}$ 만 있으면 수 초 내 재생(self-healing)", xy=(3.2, 2.28), xytext=(3.4, 3.75),
                 fontsize=8.2, color="#2f6b4a", arrowprops=dict(arrowstyle="->", color="#2f6b4a", lw=0.9))
     # (우) 공식 pit — 내부 화학
     ax.add_patch(Polygon([(6.35, 2.2), (7.45, 2.2), (7.05, 0.85), (6.9, 0.6), (6.72, 0.85)],
@@ -437,19 +437,19 @@ def fig_passivation_pitting():
         ax.annotate("$\\mathrm{Cl^-}$", xy=(x0, 2.35), xytext=(x0 - 0.25, 3.35), fontsize=10, color=C_M,
                     arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.2))
     # pit 내부: 양극 용해·산성화
-    ax.text(6.92, 1.55, "$\\mathrm{M \\to M^{2+} + 2e^-}$", fontsize=8.2, color=C_M, ha="center")
-    ax.text(6.92, 1.15, "가수분해 → $\\mathrm{H^+}$ 축적\npH ↓ (2~3)", fontsize=7.4, color=C_M, ha="center")
+    ax.text(6.3, 1.72, "$\\mathrm{M \\to M^{2+} + 2e^-}$", fontsize=8.2, color=C_M, ha="right")
+    ax.text(6.3, 1.2, "가수분해 → $\\mathrm{H^+}$ 축적\npH ↓ (2~3)", fontsize=7.4, color=C_M, ha="right")
     # 전자 흐름(금속 내부) → 바깥 음극
     ax.annotate("", xy=(4.7, 1.0), xytext=(6.6, 0.95),
                 arrowprops=dict(arrowstyle="-|>", color=C_AX, lw=1.2, ls="--"))
     ax.text(5.6, 0.72, "$e^-$", fontsize=9, color=C_AX, ha="center")
     # 피막 표면 음극 반응
-    ax.text(4.4, 2.85, "음극(피막 표면): $\\mathrm{O_2+2H_2O+4e^- \\to 4OH^-}$", fontsize=8.0, color=C_A, ha="center")
+    ax.text(5.3, 2.6, "음극(피막 표면)\n$\\mathrm{O_2+2H_2O+4e^- \\to 4OH^-}$", fontsize=8.0, color=C_A, ha="center")
     # 자가촉매 사이클 화살표
     ax.annotate("", xy=(7.62, 1.7), xytext=(7.62, 2.6),
                 arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.3, connectionstyle="arc3,rad=-0.6"))
-    ax.text(8.6, 1.5, "산성화가 $\\mathrm{Cl^-}$ 를 더 부르고\n용해를 가속 — 자가촉매", fontsize=7.8, color=C_M, ha="center")
-    ax.annotate("공식(pit) — 좁고 깊게 진행", xy=(7.0, 0.75), xytext=(8.35, 0.7), fontsize=8.4, color=C_M,
+    ax.text(7.95, 1.25, "산성화가 $\\mathrm{Cl^-}$ 를\n더 부르고 용해를\n가속 — 자가촉매", fontsize=7.6, color=C_M)
+    ax.annotate("공식(pit) —\n좁고 깊게 진행", xy=(7.0, 0.75), xytext=(7.95, 0.5), fontsize=8.4, color=C_M,
                 arrowprops=dict(arrowstyle="->", color=C_M, lw=0.9))
     ax.set_xlim(0.2, 10.0); ax.set_ylim(0.1, 4.6); ax.axis("off")
     ax.set_title("부동태(passivation)와 공식(pitting) — 재생하는 방패, 뚫리면 자가촉매 (개략)", fontsize=11, color=C_AX, pad=6)
@@ -513,12 +513,12 @@ def fig_fracture_crack():
     ax.text(2.5, 1.85, "균열 길이 2a", ha="center", color=C_M, fontsize=9)
     # 원격 응력
     for x in [1.3, 2.5, 3.7]:
-        ax.annotate("", xy=(x, 4.35), xytext=(x, 5.0), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.7))
-        ax.annotate("", xy=(x, 0.7), xytext=(x, 0.05), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.7))
+        ax.annotate("", xy=(x, 5.0), xytext=(x, 4.35), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.7))
+        ax.annotate("", xy=(x, 0.05), xytext=(x, 0.7), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.7))
     ax.text(2.5, 5.25, "σ  (원격 인장응력)", ha="center", color=C_A, fontsize=9.5)
     # 소성역
     ax.add_patch(Circle((3.25, 2.5), 0.2, facecolor=C_G, alpha=0.35, edgecolor=C_G))
-    ax.annotate("소성역", xy=(3.42, 2.62), xytext=(3.95, 3.15), fontsize=8.5, color=C_G,
+    ax.annotate("소성역", xy=(3.36, 2.66), xytext=(3.35, 3.3), fontsize=8.5, color=C_G,
                 arrowprops=dict(arrowstyle="->", color=C_G, lw=0.8))
     ax.text(2.5, -0.35, r"$K = Y\,\sigma\,\sqrt{\pi a}$   →   $K \geq K_{IC}$ 이면 불안정 파괴", ha="center", fontsize=10, color=C_AX)
     ax.set_xlim(0.1, 5.0); ax.set_ylim(-0.7, 5.6); ax.axis("off")
@@ -592,8 +592,8 @@ def fig_pearlite():
             if lw:
                 ln, = ax.plot([px - dx * diag, px + dx * diag], [py - dy * diag, py + dy * diag], color=col, lw=lw)
                 ln.set_clip_path(clip)
-    ax.text(1.6, 3.75, "α 페라이트(밝음) + Fe₃C 시멘타이트(어둠) 교대 층상", ha="center", fontsize=8.5, color=C_AX)
-    ax.set_xlim(-0.1, 6.1); ax.set_ylim(-0.1, 4.2); ax.set_aspect("equal"); ax.axis("off")
+    ax.text(3.0, 4.15, "α 페라이트(밝음) + Fe₃C 시멘타이트(어둠) 교대 층상", ha="center", fontsize=8.5, color=C_AX)
+    ax.set_xlim(-0.1, 6.1); ax.set_ylim(-0.1, 4.5); ax.set_aspect("equal"); ax.axis("off")
     save(fig, "pearlite")
 
 
@@ -936,10 +936,10 @@ def fig_galvanic_cell():
     # 양극(용해로 거칠어진 윤곽)
     ax.add_patch(Polygon([(1.6, 1.3), (3.1, 1.3), (3.05, 1.8), (3.12, 2.3), (3.0, 2.8), (3.1, 3.3), (3.1, 3.7), (1.6, 3.7)],
                          facecolor="#b6bac0", edgecolor=C_M, lw=2.2))
-    ax.text(2.35, 4.06, "양극 (활성) — 가속 부식", ha="center", fontsize=9.2, color=C_M, fontweight="bold")
+    ax.text(1.55, 3.95, "양극 (활성)\n— 가속 부식", ha="right", fontsize=9.2, color=C_M, fontweight="bold")
     ax.text(2.35, 1.05, "예: 알루미늄·아연", ha="center", fontsize=7.6, color=C_M)
     ax.add_patch(Rectangle((6.9, 1.3), 1.5, 2.4, facecolor="#cdd0d5", edgecolor=C_A, lw=2.2))
-    ax.text(7.65, 4.06, "음극 (귀함) — 보호됨", ha="center", fontsize=9.2, color=C_A, fontweight="bold")
+    ax.text(8.45, 3.95, "음극 (귀함)\n— 보호됨", ha="left", fontsize=9.2, color=C_A, fontweight="bold")
     ax.text(7.65, 1.05, "예: 구리·SS·흑연", ha="center", fontsize=7.6, color=C_A)
     # 도선 + 전자 방향 (연결점을 라벨 밖 가장자리로)
     ax.plot([1.75, 1.75, 8.25, 8.25], [3.7, 4.55, 4.55, 3.7], color=C_AX, lw=1.6)
@@ -949,7 +949,7 @@ def fig_galvanic_cell():
     ax.annotate("$\\mathrm{M \\to M^{n+} + ne^-}$ (용해)", xy=(3.15, 2.5), xytext=(4.55, 2.75), fontsize=8.6, color=C_M,
                 va="center", arrowprops=dict(arrowstyle="<-", color=C_M, lw=1.1))
     ax.text(5.5, 1.85, "$\\mathrm{O_2+2H_2O+4e^- \\to 4OH^-}$", fontsize=8.4, color=C_A, ha="center")
-    ax.annotate("", xy=(6.85, 2.2), xytext=(6.2, 2.0), arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9))
+    ax.annotate("", xy=(6.85, 2.45), xytext=(6.2, 2.2), arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9))
     # 이온 전류(전해질 내)
     ax.annotate("", xy=(6.6, 0.85), xytext=(3.4, 0.85), arrowprops=dict(arrowstyle="-|>", color=C_A, lw=1.0, ls=":"))
     ax.text(5.0, 0.98, "이온 이동", fontsize=7.4, color=C_A, ha="center")
@@ -1028,7 +1028,7 @@ def fig_case_hardening():
     ax.plot(d, nitr, color=C_M, lw=2.4, label="질화 (얇고 매우 단단)")
     ax.plot(d, carb, color=C_A, lw=2.4, label="침탄 (두꺼운 경화층)")
     ax.axhline(core, color=C_MUTE, lw=1.2, ls="--")
-    ax.text(1.6, core + 22, "심부(core) — 연하고 인성 유지", color=C_MUTE, fontsize=8.6, ha="center")
+    ax.text(1.6, core - 42, "심부(core) — 연하고 인성 유지", color=C_MUTE, fontsize=8.6, ha="center")
     # 유효경화깊이(550HV 등가) 표시
     ax.axhline(550, color=C_AX, lw=0.8, ls=":")
     ax.text(1.97, 565, "경화깊이 기준", color=C_AX, fontsize=7.6, ha="right")
@@ -1038,7 +1038,7 @@ def fig_case_hardening():
                 arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9))
     ax.set_xlabel("표면으로부터의 깊이 (mm) →", fontsize=11, color=C_AX)
     ax.set_ylabel("경도 (HV)", fontsize=11, color=C_AX)
-    ax.set_xlim(0, 2.0); ax.set_ylim(250, 1150)
+    ax.set_xlim(0, 2.0); ax.set_ylim(230, 1150)
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(colors=C_AX, labelsize=9)
     ax.set_title("표면경화 — 단단한 표면 + 인성 있는 심부 (개략)", fontsize=11, color=C_AX, pad=8)
@@ -1118,9 +1118,9 @@ def fig_cold_work_effects():
     ax.plot(cw, uts, color=C_M, lw=2.4)
     ax.plot(cw, el, color=C_A, lw=2.4)
     ax.text(46, 92, "강도·경도 ↑", fontsize=10, color=C_M, fontweight="bold")
-    ax.text(46, 20, "연성(연신율) ↓", fontsize=10, color=C_A, fontweight="bold")
+    ax.text(44, 2.5, "연성(연신율) ↓", fontsize=10, color=C_A, fontweight="bold")
     ax.axvline(37, color=C_MUTE, lw=1.0, ls=":")
-    ax.annotate("연성 고갈 → 균열 위험\n(중간 Annealing 으로 회복 후 재가공)", xy=(37, 15), xytext=(15, 30),
+    ax.annotate("연성 고갈 → 균열 위험\n(중간 Annealing 으로 회복 후 재가공)", xy=(37, 14), xytext=(16.5, 43),
                 fontsize=8.2, color=C_MUTE, arrowprops=dict(arrowstyle="->", color=C_MUTE, lw=0.9))
     # 조직 인셋: 0%CW 등축(좌상 — 곡선 위 여백) vs 50%CW 연신(우하 — 곡선 아래 여백)
     for (x0, y0, mode, lab, above) in [(2.5, 79, "eq", "0 %CW — 등축립", False),
@@ -1488,7 +1488,7 @@ def fig_casting_process():
     ax.plot([0.5, 9.5], [2.5, 2.5], color=C_AX, lw=1.0, ls=":", zorder=3)  # 분할면(parting line)
     ax.text(9.42, 2.62, "분할면", fontsize=7.2, color=C_AX, ha="right", zorder=6)
     ax.text(9.42, 4.38, "상형(cope)", fontsize=7.5, color="#6b5d43", ha="right", zorder=6)
-    ax.text(9.42, 0.55, "하형(drag)", fontsize=7.5, color="#6b5d43", ha="right", zorder=6)
+    ax.text(0.62, 0.5, "하형(drag)", fontsize=7.5, color="#6b5d43", zorder=6)
     # ── 쇳물 시스템 (온도 그라데이션: 탕구 뜨거움 → 말단 식음) ──
     HOT, MID = "#f2903a", "#e8a34e"
     ax.add_patch(Polygon([(1.7, 4.6), (2.5, 4.6), (2.25, 3.9), (1.95, 3.9)], facecolor=HOT, edgecolor=C_M, lw=1.2, zorder=4))
@@ -1515,10 +1515,10 @@ def fig_casting_process():
                 arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.9))
     ax.annotate("제품 캐비티", xy=(5.6, 1.55), xytext=(5.3, 0.62), fontsize=8.4, color=C_M, zorder=6,
                 arrowprops=dict(arrowstyle="->", color=C_M, lw=1.0))
-    ax.annotate("라이저(압탕) — 마지막에 응고하도록 설계", xy=(6.4, 3.1), xytext=(6.9, 2.35), fontsize=7.8, color=C_AX, zorder=6,
+    ax.annotate("라이저(압탕) —\n마지막에 응고하도록 설계", xy=(6.4, 3.1), xytext=(6.9, 2.85), fontsize=7.8, color=C_AX, zorder=6,
                 arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.9))
     # ── 인셋: 응고 조직 (주형벽→중심: 칠층·주상정·등축정) ──
-    ix, iy, iw, ih = 7.6, 0.55, 2.2, 1.35
+    ix, iy, iw, ih = 7.2, 0.5, 2.2, 1.35
     ax.add_patch(Rectangle((ix, iy), iw, ih, facecolor="white", edgecolor=C_AX, lw=1.2, zorder=7))
     ax.add_patch(Rectangle((ix, iy), 0.18, ih, facecolor="#9aa4ae", edgecolor="none", zorder=8))  # 주형벽
     # 칠층(미세 등축)
@@ -1534,8 +1534,8 @@ def fig_casting_process():
     for _ in range(16):
         ax.add_patch(Circle((rng.uniform(ix + 1.3, ix + iw - 0.08), rng.uniform(iy + 0.1, iy + ih - 0.1)),
                             rng.uniform(0.035, 0.06), facecolor="#c9ccd2", edgecolor=C_AX, lw=0.4, zorder=8))
-    ax.text(ix + iw / 2, iy + ih + 0.08, "응고 조직: 칠층→주상정→등축정", fontsize=7.2, color=C_AX, ha="center", zorder=8)
-    ax.annotate("", xy=(ix - 0.05, iy + ih * 0.6), xytext=(6.85, 1.75), zorder=7,
+    ax.text(ix + iw / 2, iy + ih + 0.08, "응고 조직: 칠층→주상정→등축정", fontsize=6.8, color=C_AX, ha="center", zorder=8)
+    ax.annotate("", xy=(ix - 0.05, iy + ih * 0.6), xytext=(6.6, 1.75), zorder=7,
                 arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.8, ls=":"))
     ax.set_xlim(0, 10.2); ax.set_ylim(0.1, 5.75); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title("사형 주조 단면 (개략) — 쇳물의 길과 응고의 설계", fontsize=11.5, color=C_AX, pad=6)
@@ -1632,7 +1632,7 @@ def fig_stress_concentration_kt():
     for x, s in [(0.45, -1), (6.15, 1)]:
         for y in [1.2, 2.3, 3.4]:
             ax.annotate("", xy=(x + 0.38 * s, y), xytext=(x, y), arrowprops=dict(arrowstyle="-|>", color=C_AX, lw=1.6))
-    ax.text(6.35, 4.0, "σ (원격응력)", fontsize=9, color=C_AX)
+    ax.text(6.3, 0.62, "σ (원격응력)", fontsize=9, color=C_AX, ha="left")
     # 오른쪽: 구멍 단면의 응력 분포 곡선
     ybar = np.linspace(2.85, 4.05, 80)
     dist = (ybar - 2.85) / 1.2
@@ -1664,8 +1664,8 @@ def fig_hardness_tests():
     # 평면도 인셋: 원형 압흔 + d
     ax.add_patch(Circle((0.24, 0.315), 0.075, facecolor="white", edgecolor=C_AX, lw=1.1))
     ax.annotate("", xy=(0.165, 0.315), xytext=(0.315, 0.315), arrowprops=dict(arrowstyle="<->", color=C_M, lw=0.8))
-    ax.text(0.24, 0.21, "압흔 d 측정", fontsize=7.2, color=C_M, ha="center")
-    ax.text(0.68, 0.37, "$HB=\\frac{2F}{\\pi D(D-\\sqrt{D^2-d^2})}$", fontsize=8.5, color=C_AX, ha="center")
+    ax.text(0.24, 0.175, "압흔 d 측정", fontsize=7.2, color=C_M, ha="center")
+    ax.text(0.68, 0.32, "$HB=\\frac{2F}{\\pi D(D-\\sqrt{D^2-d^2})}$", fontsize=8.5, color=C_AX, ha="center")
     ax.text(0.5, 0.06, "범위 ~650 HB · 큰 압흔 = 거친 조직 평균(주물·모재)", ha="center", fontsize=7.4, color=C_MUTE)
     ax.set_title("Brinell (HB) — 구 압입", fontsize=10, color=C_AX, fontweight="bold")
     # ── Vickers ──
@@ -1681,7 +1681,7 @@ def fig_hardness_tests():
                          facecolor="white", edgecolor=C_AX, lw=1.1))
     ax.plot([dx - 0.08, dx + 0.08], [dy0, dy0], color=C_M, lw=0.7, ls=":")
     ax.plot([dx, dx], [dy0 - 0.08, dy0 + 0.08], color=C_M, lw=0.7, ls=":")
-    ax.text(dx, 0.21, "대각선 $d_1{\\cdot}d_2$", fontsize=7.2, color=C_M, ha="center")
+    ax.text(dx, 0.175, "대각선 $d_1{\\cdot}d_2$", fontsize=7.2, color=C_M, ha="center")
     ax.text(0.68, 0.37, "$HV=1.854\\,F/d^2$", fontsize=8.5, color=C_AX, ha="center")
     ax.text(0.5, 0.06, "전 경도역 한 척도 · 미세 압흔 = 얇은 층·상(相)별 측정", ha="center", fontsize=7.4, color=C_MUTE)
     ax.set_title("Vickers (HV) — 다이아몬드 피라미드", fontsize=10, color=C_AX, fontweight="bold")
@@ -1695,7 +1695,7 @@ def fig_hardness_tests():
     ax.plot([0.35, 0.65], [0.5, 0.5], color=C_AX, lw=0.8, ls=":")
     ax.plot([0.44, 0.56], [0.44, 0.44], color=C_M, lw=1.2)
     ax.annotate("", xy=(0.68, 0.5), xytext=(0.68, 0.44), arrowprops=dict(arrowstyle="<->", color=C_M, lw=0.9))
-    ax.annotate("깊이 t 직독 (다이얼/디지털)", xy=(0.68, 0.44), xytext=(0.72, 0.3), fontsize=7.2, color=C_M,
+    ax.annotate("깊이 t 직독\n(다이얼/디지털)", xy=(0.68, 0.44), xytext=(0.6, 0.23), fontsize=7.2, color=C_M,
                 arrowprops=dict(arrowstyle="->", color=C_M, lw=0.7))
     ax.text(0.24, 0.315, "HRC 20~70\nHRB(연질재)\nHRA(초경)", fontsize=7.2, color=C_AX, ha="center")
     ax.text(0.5, 0.06, "수 초 측정 = 현장·열처리 전수검사 표준", ha="center", fontsize=7.4, color=C_MUTE)
@@ -1748,16 +1748,16 @@ def fig_hip_densification():
     # lack-of-fusion(판상 결함)도 하나
     ax1.add_patch(Ellipse := Polygon([(0.32, 0.13), (0.5, 0.16), (0.52, 0.135), (0.34, 0.105)],
                                      facecolor="#2a2a2a", edgecolor="none", zorder=5))
-    ax1.annotate("구형 기공(가스)", xy=(0.72, 0.7), xytext=(0.72, 0.97), fontsize=7.4, color="#2a2a2a",
+    ax1.annotate("구형 기공(가스)", xy=(0.72, 0.7), xytext=(0.6, 0.89), fontsize=7.4, color="#2a2a2a", bbox=dict(fc="white", ec="none", alpha=0.9, pad=1.2),
                  arrowprops=dict(arrowstyle="->", color="#2a2a2a", lw=0.8))
-    ax1.annotate("판상 미융합(LoF)", xy=(0.42, 0.135), xytext=(0.6, 0.015), fontsize=7.4, color="#2a2a2a",
+    ax1.annotate("판상 미융합(LoF)", xy=(0.42, 0.135), xytext=(0.58, 0.045), fontsize=7.4, color="#2a2a2a", bbox=dict(fc="white", ec="none", alpha=0.9, pad=1.2),
                  arrowprops=dict(arrowstyle="->", color="#2a2a2a", lw=0.8))
     ax1.set_title("HIP 전 — 상대밀도 ~99.5%", fontsize=10.5, color=C_M, fontweight="bold")
     ax1.text(0.5, -0.06, "AM·주조 기공 — 피로 균열 시작점", ha="center", fontsize=7.6, color=C_MUTE, transform=ax1.transAxes)
     ax1.set_xlim(-0.02, 1.02); ax1.set_ylim(-0.02, 1.02); ax1.set_aspect("equal"); ax1.axis("off")
     # ── (우) HIP 후 조직 — 기공 소멸(닫힌 흔적 없음) ──
     _poly_grains(ax2, n=10, color="#e9e4da", lw=1.2, seed=83)
-    ax2.annotate("기공 확산 폐쇄 —\n흉터 없이 접합", xy=(0.55, 0.42), xytext=(0.62, 0.9), fontsize=7.6, color=C_A,
+    ax2.annotate("기공 확산 폐쇄 —\n흉터 없이 접합", xy=(0.55, 0.42), xytext=(0.58, 0.86), fontsize=7.6, color=C_A, bbox=dict(fc="white", ec="none", alpha=0.9, pad=1.2),
                  arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9))
     ax2.set_title("HIP 후 — ~100% 치밀", fontsize=10.5, color=C_A, fontweight="bold")
     ax2.text(0.5, -0.06, "피로수명 회복 (단조재 수준 근접) · 표면 연결 기공은 예외", ha="center", fontsize=7.6, color=C_MUTE, transform=ax2.transAxes)
@@ -1839,9 +1839,9 @@ def fig_stainless_families():
     C_D = "#3f8f6f"; C_P = "#7a5aa8"
     # 계열 영역(정성적 Cr–Ni 범위) — 반투명
     regions = [
-        ((20.0, 14.5), 13.5, 18.0, 12, C_G, "오스테나이트계", (24.5, 20.5)),
+        ((20.0, 14.5), 13.5, 18.0, 12, C_G, "오스테나이트계", (20.0, 16.6)),
         ((21.5, 1.0),  13.0, 3.4,  0,  C_A, "페라이트계",   (26.5, 2.8)),
-        ((12.8, 1.2),  3.8,  3.8,  0,  C_M, "마르텐사이트계", (10.2, 4.2)),
+        ((12.8, 1.2),  3.8,  3.8,  0,  C_M, "마르텐사이트계", (12.0, 3.5)),
         ((23.2, 5.6),  6.2,  4.2,  22, C_D, "듀플렉스",     (27.4, 7.2)),
         ((16.2, 5.2),  4.6,  5.6,  78, C_P, "석출경화(PH)", (13.0, 8.6)),
     ]
@@ -1880,7 +1880,7 @@ def fig_superalloy_strength():
     ax.text(825, 88, "초합금\n사용역", color=C_M, fontsize=9, ha="center")
     ax.text(150, 20, "알루미늄\n(~200°C↑ 급락)", color=C_G, fontsize=8.6, ha="center")
     ax.text(430, 74, "강", color=C_A, fontsize=10, fontweight="bold")
-    ax.text(720, 60, "니켈초합금", color=C_M, fontsize=10, fontweight="bold", ha="center")
+    ax.text(505, 93, "니켈초합금", color=C_M, fontsize=10, fontweight="bold", ha="center")
     ax.set_xlabel("온도 (°C) →", fontsize=11, color=C_AX)
     ax.set_ylabel("상대 강도 (상온 = 100)", fontsize=11, color=C_AX)
     ax.set_xlim(20, 1000); ax.set_ylim(0, 112)
@@ -1899,7 +1899,7 @@ def fig_red_hardness():
     ax.plot(T, hss, color=C_M, lw=2.4)
     ax.plot(T, carbon, color=C_A, lw=2.2)
     ax.axvline(560, color=C_M, lw=1, ls="--")
-    ax.text(566, 20, "적열경도 한계\n(~600°C)", color=C_M, fontsize=8.6, va="center")
+    ax.text(552, 15, "적열경도 한계\n(~600°C)", color=C_M, fontsize=8.6, va="center", ha="right")
     ax.text(120, 30, "탄소공구강\n(~200°C 연화)", color=C_A, fontsize=8.8, ha="center")
     ax.text(330, 63, "고속도강(HSS)", color=C_M, fontsize=10.5, fontweight="bold")
     ax.text(470, 55, "2차경화 융기", color=C_M, fontsize=8.2, ha="center")
@@ -2067,7 +2067,7 @@ def fig_polymer_pyramid():
     for x, y, w, h, c, name, resins, use in tiers:
         axL.add_patch(Polygon([(x, y), (x + w, y), (x + w * 0.86 + x * 0.14 if False else x + w - 0.65, y + h), (x + 0.65, y + h)],
                               closed=True, facecolor=c, edgecolor=C_AX, lw=1.4))
-        axL.text(5, y + h * 0.66, name, ha="center", fontsize=9.6, fontweight="bold", color=C_AX)
+        axL.text(5, y + h * 0.66, name, ha="center", fontsize=7.6 if w < 5 else 9.6, fontweight="bold", color=C_AX)
         axL.text(5, y + h * 0.40, resins, ha="center", fontsize=8.6, color="#1f2933")
         axL.text(5, y + h * 0.15, use, ha="center", fontsize=7.6, color=C_MUTE)
     # 가격·물량 화살표
@@ -2176,7 +2176,7 @@ def _family_barh(name, title, subtitle, items, xlabel, legend_map, xmax=None, no
     ax.legend(handles, labels, fontsize=7.8, loc=legend_loc, framealpha=0.95)
     if note:
         ax.text(0.0, 1.02, note, transform=ax.transAxes, ha="left", fontsize=7.8, color=C_MUTE)
-    ax.set_title(title + " — " + subtitle, fontsize=11, color=C_AX, fontweight="bold", pad=14)
+    ax.set_title(title + " — " + subtitle, fontsize=11, color=C_AX, fontweight="bold", pad=22 if note else 10)
     fig.subplots_adjust(left=0.30, right=0.97, top=0.86, bottom=0.16)
     save(fig, name)
 
@@ -2232,7 +2232,7 @@ def fig_refractory_melting():
          ("니오븀 Nb", 2477, "m")],
         "융점 (°C)",
         {"m": ("상온 취성 주의 (W·Mo·Nb — DBTT)", C_M), "d": ("상온 연성 (Ta·Re)", C_A)},
-        xmax=4300,
+        xmax=5600,
         note="비교: 철 1538 °C · 니켈 1455 °C — 초합금이 끝나는 곳에서 시작하는 가족",
         legend_loc="lower right")
 
@@ -2288,7 +2288,7 @@ def fig_schaeffler():
     for p in (A, M, F, AF, MF):
         ax.add_patch(p)
     ax.text(7, 19, "오스테나이트 (A)", fontsize=10.5, color="#8a5a1f", fontweight="bold")
-    ax.text(3.2, 4.5, "마르텐사이트 (M)", fontsize=9.5, color="#8f2f28", fontweight="bold")
+    ax.text(1.0, 7.2, "마르텐사이트 (M)", fontsize=9.5, color="#8f2f28", fontweight="bold")
     ax.text(25.5, 2.2, "페라이트 (F)", fontsize=9.5, color="#2f5b8f", fontweight="bold", ha="center")
     ax.text(23.5, 10.6, "A + F", fontsize=9.5, color="#5c6b2f", fontweight="bold")
     ax.text(16.6, 4.6, "M + F\n/ M + A", fontsize=8.2, color="#5b3a6b", ha="center")
@@ -2301,16 +2301,17 @@ def fig_schaeffler():
            ("309L", 24.5, 13.5), ("316L", 21.5, 11.6), ("2205", 25.5, 9.0)]
     for name, x, y in PTS:
         ax.scatter(x, y, s=52, color="#1f2933", zorder=5, edgecolor="white", linewidth=0.7)
-        dy = 0.55 if name not in ("308L", "316L") else -1.0
-        ax.text(x, y + dy, name, fontsize=8.4, ha="center", color="#1f2933",
-                va="bottom" if dy > 0 else "top", fontweight="bold")
+        # 점이 몰린 A+F 경계에서는 이름을 서로 다른 쪽에 둔다
+        dx, dy, ha = {"304": (0.1, -0.95, "center"), "308L": (0.35, -1.0, "center"), "316L": (0.5, -0.1, "left"),
+                      "309L": (0.5, -0.75, "left")}.get(name, (0, 0.95, "center"))
+        ax.text(x + dx, y + dy, name, fontsize=8.4, ha=ha, color="#1f2933", va="center", fontweight="bold", zorder=6)
     # 이종 용접 희석 화살표 (탄소강 × 309L)
     ax.scatter(1.2, 1.5, s=52, color=C_M, zorder=5, edgecolor="white", linewidth=0.7)
     ax.text(1.3, 0.7, "탄소강", fontsize=8.2, color=C_M, ha="left", fontweight="bold")
     ax.annotate("", xy=(24.0, 13.2), xytext=(1.8, 1.9),
                 arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.2, ls=(0, (4, 2))))
-    ax.text(9.2, 2.2, "이종 용접 희석 경로 — 중간이 M 지대를\n지나므로 309L 로 A 쪽에 착지시킨다",
-            fontsize=7.9, color=C_M, ha="center", va="center")
+    ax.text(3.9, 1.0, "이종 용접 희석 경로 — 중간이 M 지대를\n지나므로 309L 로 A 쪽에 착지시킨다",
+            fontsize=7.6, color=C_M, va="center")
     ax.set_title("쉐플러 다이어그램 — 용접금속 조직의 지도 (개략)", fontsize=11.5, color=C_AX, fontweight="bold")
     fig.subplots_adjust(left=0.09, right=0.97, top=0.93, bottom=0.09)
     save(fig, "schaeffler")
@@ -2351,7 +2352,7 @@ def fig_he_triangle():
 def fig_solidification_cracking():
     """고온균열 전용 — 응고 액막과 수축 구속 (Figure Quality v2)."""
     fig, ax = plt.subplots(figsize=(8.6, 4.4))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-2.6, 12.6); ax.set_ylim(-0.7, 7.9); ax.set_aspect("equal"); ax.axis("off")
     # 주상정 4기둥 (아래에서 위로 응고 성장)
     rng = np.random.RandomState(5)
     cols = [(0.8, 2.2), (2.6, 4.4), (4.8, 6.6), (7.0, 8.8)]
@@ -2369,15 +2370,16 @@ def fig_solidification_cracking():
                              closed=True, facecolor="#f0b27a", edgecolor="#c2621f", lw=1.0, alpha=0.9))
     ax.text(3.55, 7.3, "마지막 액막 (S·P 저융점 편석 — Fe-S 공정 988 °C)", fontsize=8.3, color="#c2621f", ha="center")
     # 수축 구속 화살표
-    ax.annotate("", xy=(0.2, 3.6), xytext=(1.6, 3.6), arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.6))
-    ax.annotate("", xy=(9.8, 3.6), xytext=(8.4, 3.6), arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.6))
-    ax.text(0.25, 4.15, "응고 수축\n+ 구속", fontsize=8.2, color=C_M)
-    ax.text(9.75, 4.15, "응고 수축\n+ 구속", fontsize=8.2, color=C_M, ha="right")
+    ax.annotate("", xy=(-0.8, 3.6), xytext=(0.6, 3.6), arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.6))
+    ax.annotate("", xy=(10.4, 3.6), xytext=(9.0, 3.6), arrowprops=dict(arrowstyle="-|>", color=C_M, lw=1.6))
+    ax.text(-0.1, 4.0, "응고 수축\n+ 구속", fontsize=8.2, color=C_M, ha="center")
+    ax.text(9.7, 4.0, "응고 수축\n+ 구속", fontsize=8.2, color=C_M, ha="center")
     # 균열 (세 번째 액막이 찢어짐 — gap 6.6~7.0)
     zz = [(6.82, 0.9), (6.72, 1.9), (6.92, 2.9), (6.76, 3.9), (6.9, 4.9), (6.8, 5.8)]
     ax.plot([p[0] for p in zz], [p[1] for p in zz], color="#1f2933", lw=2.2)
-    ax.text(7.15, 1.5, "응고 균열\n(액막이 찢김)", fontsize=8.4, color="#1f2933")
-    ax.text(5.0, 0.15, "대책 = 3요소 중 하나 제거: 저 S·P 청정도 · δ 페라이트 5~10% (SS) · 필러로 조성 이동 (Al) · 구속 완화",
+    ax.annotate("응고 균열\n(액막이 찢김)", xy=(6.75, 2.0), xytext=(9.0, 1.4), fontsize=8.4, color="#1f2933",
+                arrowprops=dict(arrowstyle="->", color="#1f2933", lw=0.9))
+    ax.text(5.0, -0.35, "대책 = 3요소 중 하나 제거: 저 S·P 청정도 · δ 페라이트 5~10% (SS) · 필러로 조성 이동 (Al) · 구속 완화",
             fontsize=8.0, color=C_AX, ha="center")
     ax.set_title("고온균열 — 응고 마지막 순간, 액막이 수축을 못 이길 때 (개략)", fontsize=11.5, color=C_AX, fontweight="bold")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.9, bottom=0.02)
@@ -2526,7 +2528,7 @@ def fig_mmc_stiffness():
     ax.set_xlim(0, 70); ax.set_ylim(-0.7, len(rows) - 0.02)
     ax.set_yticks([]); ax.tick_params(labelsize=8, colors=C_AX)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.set_title("MMC 비강성 — 왜 금속에 SiC 를 심는가 (개략)", fontsize=11.5, color=C_AX, pad=8)
+    ax.set_title("MMC 비강성 — 왜 금속에 SiC 를 심는가 (개략)", fontsize=11.5, color=C_AX, pad=30)
     fig.subplots_adjust(left=0.26, right=0.97, top=0.9, bottom=0.12)
     save(fig, "mmc-stiffness")
 
@@ -2572,7 +2574,7 @@ def fig_invar_valley():
         ax.annotate(lab, xy=(x, yv), xytext=(x - 1.3, yv + 2.7), fontsize=7.3, color=C_AX, ha="center",
                     arrowprops=dict(arrowstyle="->", color=C_MUTE, lw=0.7))
     ax.axhline(12, color=C_MUTE, lw=0.8, ls=":")
-    ax.text(58.5, 12.35, "보통 강 ~12", fontsize=7.4, color=C_MUTE)
+    ax.text(31.6, 12.35, "보통 강 ~12", fontsize=7.4, color=C_MUTE)
     ax.text(29.5, 15.3, "※ Kovar(Fe-29Ni-17Co)는 3원계 — CTE ~5 로 붕규산유리에 정합(별도 계열)",
             fontsize=6.8, color=C_MUTE)
     ax.set_xlabel("Ni 함량 (wt%)", fontsize=10, color=C_AX)
@@ -2604,16 +2606,17 @@ def fig_banana_diagram():
         ax.scatter(uts, el, s=54, color=colors[grp], alpha=0.85, edgecolor="white", lw=0.6, zorder=4,
                    label=labels_grp[grp] if grp not in seen else None)
         seen.add(grp)
-        ax.annotate(lab, (uts, el), textcoords="offset points", xytext=(0, 7), fontsize=6.4, color=C_AX, ha="center")
+        ax.annotate(lab, (uts, el), textcoords="offset points", xytext=(0, 7), fontsize=6.4, color=C_AX, ha="center",
+                    bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.6), zorder=3)
     bx = np.linspace(300, 1600, 60)
     by = 55 * (300 / bx) ** 1.4
     ax.plot(bx, by, color=C_MUTE, lw=1.1, ls="--", alpha=0.7, zorder=2)
     ax.text(1230, 12, "재래강의 '바나나'\n강도↑ → 연신↓", fontsize=7.6, color=C_MUTE)
-    ax.annotate("3세대·TWIP 가\n바나나 위 빈칸을 채움", xy=(1000, 42), xytext=(1180, 48), fontsize=7.8, color="#2f8f5f",
+    ax.annotate("3세대·TWIP 가\n바나나 위 빈칸을 채움", xy=(1010, 41), xytext=(1130, 34), fontsize=7.8, color="#2f8f5f",
                 arrowprops=dict(arrowstyle="->", color="#2f8f5f", lw=0.8))
     ax.set_xlabel("인장강도 UTS (MPa)", fontsize=10, color=C_AX)
     ax.set_ylabel("총 연신율 (%)", fontsize=10, color=C_AX)
-    ax.set_xlim(200, 1680); ax.set_ylim(0, 58)
+    ax.set_xlim(200, 1680); ax.set_ylim(0, 64)
     ax.tick_params(labelsize=8, colors=C_AX)
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(loc="upper right", fontsize=7.6, frameon=False)
@@ -2752,8 +2755,8 @@ def fig_modulus_temperature():
     # Tg / Tm 세로선
     ax.axvline(tg, color=C_MUTE, ls="--", lw=1.3)
     ax.axvline(tm, color=C_MUTE, ls="--", lw=1.3)
-    ax.text(tg, 5.5, "$T_g$\n유리전이", ha="center", va="bottom", fontsize=10, color=C_AX, fontweight="bold")
-    ax.text(tm, 5.5, "$T_m$\n융점", ha="center", va="bottom", fontsize=10, color=C_AX, fontweight="bold")
+    ax.text(tg, 13.5, "$T_g$\n유리전이", ha="center", va="bottom", fontsize=10, color=C_AX, fontweight="bold")
+    ax.text(tm, 13.5, "$T_m$\n융점", ha="center", va="bottom", fontsize=10, color=C_AX, fontweight="bold")
 
     # HDT — 규정 처짐에 이르는 강성 문턱을 가로선으로, 두 곡선과의 교점에 마커
     thr = 0.55
@@ -2774,7 +2777,7 @@ def fig_modulus_temperature():
     ax.axvspan(tg, tm, color=C_G, alpha=0.06)
     ax.axvspan(tm, 320, color=C_M, alpha=0.05)
     ax.text(tg / 2, 3.0e-4, "유리 상태\n(사슬 고정)", ha="center", fontsize=8.6, color=C_MUTE)
-    ax.text((tg + tm) / 2, 3.0e-4, "고무 상태\n(비정질부 유동)", ha="center", fontsize=8.6, color=C_MUTE)
+    ax.text((tg + tm) / 2, 1.6e-2, "고무 상태\n(비정질부 유동)", ha="center", fontsize=8.6, color=C_MUTE)
     ax.text(287, 3.0e-4, "용융", ha="center", fontsize=8.6, color=C_MUTE)
 
     ax.set_xlabel("온도 (°C)", fontsize=10, color=C_AX)
@@ -2786,7 +2789,7 @@ def fig_modulus_temperature():
     ax.legend(loc="upper right", fontsize=9, framealpha=0.95, bbox_to_anchor=(0.995, 0.62))
     ax.grid(alpha=0.25, which="both")
     ax.set_title("Tg·Tm·HDT 는 어디에 있나 — 탄성계수가 온도에 따라 떨어지는 방식 (개략)",
-                 fontsize=11.5, color=C_AX, fontweight="bold", pad=12)
+                 fontsize=11.5, color=C_AX, fontweight="bold", pad=42)
     fig.tight_layout()
     save(fig, "modulus-temperature")
 
@@ -2810,11 +2813,12 @@ def fig_conductivity_strength():
     LBL = {"순동 C11000": (-6, 0.72, "right"), "CuCrZr": (3, 0.80, "left"),
            "Cu-Fe-P": (-3, 1.30, "right"), "황동 C26000": (2.5, 0.74, "left"),
            "인청동 C51000": (2.5, 1.28, "left"), "베릴륨동 C17200": (3, 0.90, "left"),
-           "양백 C75200": (-1.5, 1.0, "right"), "알루미늄 1350": (3, 1.0, "left")}
+           "양백 C75200": (-4, 1.2, "left"), "알루미늄 1350": (3, 1.0, "left")}
     for name, iacs, sy, col, note in pts:
         ax.scatter(iacs, sy, s=110, color=col, edgecolor="white", lw=1.4, zorder=5)
         dx, fy, ha = LBL[name]
-        ax.annotate(name, (iacs, sy), xytext=(iacs + dx, sy * fy), fontsize=8.4, color=C_AX, ha=ha)
+        ax.annotate(name, (iacs, sy), xytext=(iacs + dx, sy * fy), fontsize=8.4, color=C_AX, ha=ha,
+                    bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.6), zorder=4)
 
     # 상충 추세선(고용강화 경로) — 설명은 점이 없는 우하단 공백에
     xs = np.linspace(8, 100, 100)
@@ -2839,7 +2843,8 @@ def fig_conductivity_strength():
     for n, x, y in mats:
         # Cu 는 우측 끝이라 라벨을 왼쪽으로 (경계 밖 잘림 방지 — 시각검수 발견)
         ha, fx = ("right", 0.84) if n == "Cu" else ("left", 1.18)
-        ax2.annotate(n, (x, y), xytext=(x * fx, y * 0.84), fontsize=8.6, color=C_AX, ha=ha)
+        ax2.annotate(n, (x, y), xytext=(x * fx, y * 0.84), fontsize=8.6, color=C_AX, ha=ha,
+                     bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.6), zorder=3)
     xf = np.linspace(2, 110, 50)
     ax2.plot(xf, 4.0 * xf, color=C_MUTE, ls="--", lw=1.5)
     ax2.text(2.6, 300, "비데만–프란츠\n전기가 잘 통하면\n열도 잘 통한다", fontsize=8.8, color=C_MUTE)
@@ -2892,13 +2897,13 @@ def fig_binary_phase_diagram():
     ax.text(96.5, 190, "β", fontsize=12, color=C_A, ha="center", zorder=8)
     ax.text(55, 165, "α + β  (공정 조직)", fontsize=10, color=C_AX, ha="center", zorder=8)
 
-    ax.annotate("액상선 (liquidus)\n— 위는 전부 액체", xy=(34, 545), xytext=(12, 660),
+    ax.annotate("액상선 (liquidus)\n— 위는 전부 액체", xy=(34, 545), xytext=(28, 676),
                 fontsize=8, color=C_M, ha="center",
                 arrowprops=dict(arrowstyle="->", color=C_M, lw=0.9), zorder=9)
     ax.annotate("고상선 (solidus)\n— 아래는 전부 고체", xy=(13, 480), xytext=(29, 302),
                 fontsize=8, color=C_A, ha="center",
                 arrowprops=dict(arrowstyle="->", color=C_A, lw=0.9), zorder=9)
-    ax.annotate("용해도선 (solvus)\n— 식으면 고용 한계가 줄어\n두 번째 상이 석출한다", xy=(8.5, 175), xytext=(26, 205),
+    ax.annotate("용해도선 (solvus)\n— 식으면 고용 한계가 줄어\n두 번째 상이 석출한다", xy=(8.5, 175), xytext=(31, 205),
                 fontsize=7.8, color=C_G, ha="center",
                 arrowprops=dict(arrowstyle="->", color=C_G, lw=0.9), zorder=9)
     ax.annotate("공정점 (eutectic)\n액체 → α + β 가 한 온도에서 동시에", xy=(CE, TE), xytext=(78, 292),
@@ -2974,11 +2979,11 @@ def fig_pren_ladder():
     """PREN 사다리 — 등급별 공식 저항 당량과 해석 밴드 (조성 계산값)."""
     pren = _pren_from_db()
     rows = [
-        ("AISI 410 — Quenched / tempered (Wrought)", "410 (마르텐사이트)", C_MUTE),
+        ("AISI 410 — Annealed (Wrought)", "410 (마르텐사이트)", C_MUTE),
         ("AISI 430 — Annealed (Wrought)", "430 (페라이트)", C_MUTE),
         ("17-4 PH (UNS S17400) — H900", "17-4 PH", C_MUTE),
         ("AISI 304 — Annealed (Wrought)", "304", C_A),
-        ("AISI 440C — Quenched / tempered (Wrought)", "440C", C_MUTE),
+        ("AISI 440C — Q+T (1038°C OQ + 316°C)", "440C", C_MUTE),
         ("AISI 316 — Annealed (Wrought)", "316", C_A),
         ("2304 lean duplex", "2304 lean duplex", C_G),
         ("904L (N08904)", "904L", C_A),
@@ -3074,13 +3079,13 @@ def fig_edge_dislocation():
     ax.text(0, 0.42, "⊥", fontsize=26, color=C_M, ha="center", va="center", fontweight="bold")
     ax.annotate("여분 반평면", xy=(0, 3.6), xytext=(-3.0, 4.45), fontsize=9.5, color=C_M,
                 arrowprops=dict(arrowstyle="->", color=C_M, lw=1))
-    ax.text(5.45, 0.58, "슬립면", fontsize=9, color=C_AX, ha="right")
+    ax.text(6.15, 0.0, "슬립면", fontsize=9, color=C_AX, va="center")
     ax.annotate("", xy=(4.6, 4.3), xytext=(2.6, 4.3), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.6))
     ax.annotate("", xy=(-4.6, -4.2), xytext=(-2.6, -4.2), arrowprops=dict(arrowstyle="->", color=C_AX, lw=1.6))
     ax.text(3.6, 4.48, "전단응력 τ", fontsize=8.5, color=C_AX, ha="center")
-    ax.text(-3.6, -4.02, "τ", fontsize=8.5, color=C_AX, ha="center")
+    ax.text(-2.4, -4.2, "τ", fontsize=8.5, color=C_AX, va="center")
     ax.text(0, -5.0, "전위선은 지면에 수직으로 뻗어 있다(⊥ = 그 단면)", fontsize=8.3, color=C_MUTE, ha="center")
-    ax.set_xlim(-6.2, 6.2); ax.set_ylim(-5.3, 4.8); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-6.2, 7.6); ax.set_ylim(-5.3, 4.8); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title("칼날전위 — 반 장 끼워진 원자면이 슬립면을 따라 한 줄씩 움직인다", fontsize=10.5, color=C_AX)
     save(fig, "edge-dislocation")
 
@@ -3140,9 +3145,9 @@ def fig_cct_curve():
     ax.plot(ttt_s, T, color=C_MUTE, lw=1.4, ls="--"); ax.plot(ttt_f, T, color=C_MUTE, lw=1.0, ls=":")
     ax.plot(cct_s, T, color=C_G, lw=2.2); ax.plot(cct_f, T, color=C_G, lw=1.4, ls="--")
     t = np.logspace(-1, 5, 400)
-    for tau, col, lab, pos in [(0.6, C_M, "급랭 → 마르텐사이트", (0.13, 330)),
-                               (40, C_A, "중간 → 베이나이트+마르텐사이트", (70, 192)),
-                               (4000, "#6b7280", "서랭 → 페라이트+펄라이트", (900, 640))]:
+    for tau, col, lab, pos in [(0.6, C_M, "급랭 → 마르텐사이트", (1.6, 178)),
+                               (40, C_A, "중간 →\n베이나이트+마르텐사이트", (90, 163)),
+                               (4000, "#6b7280", "서랭 → 페라이트+펄라이트", (1700, 655))]:
         Tc = 25 + 775 * np.exp(-t / tau)
         ax.plot(t, Tc, color=col, lw=1.6)
         ax.text(pos[0], pos[1], lab, fontsize=8, color=col)
@@ -3228,7 +3233,7 @@ def fig_strain_life():
     ax.text(3e4, 6e-3, "고주기 피로 (HCF)\n탄성(응력)이 수명 지배", fontsize=8.5, color=C_A)
     ax.text(2e5, 1.2e-3, "탄성 (Basquin)", fontsize=8.5, color=C_A)
     ax.text(25, 0.12, "소성 (Coffin–Manson)", fontsize=8.5, color=C_M)
-    ax.text(2.2e2, 2.3e-2, "전체 = 탄성 + 소성", fontsize=9, color=C_AX, fontweight="bold")
+    ax.text(3.2e2, 4.2e-2, "전체 = 탄성 + 소성", fontsize=8.5, color=C_AX, fontweight="bold")
     ax.set_xlim(10, 1e7); ax.set_ylim(5e-4, 0.5)
     ax.set_xlabel("파단까지 반전수 2Nf (log)", fontsize=10.5, color=C_AX)
     ax.set_ylabel("변형률 진폭 Δε/2 (log)", fontsize=10.5, color=C_AX)
@@ -3334,7 +3339,7 @@ def fig_spinodal():
     xb = (lo + hi) / 2
     gf = lambda v: v * np.log(v) + (1 - v) * np.log(1 - v) + om * v * (1 - v)
     a1.plot([xb, 1 - xb], [gf(xb), gf(1 - xb)], color=C_A, lw=1.2, ls="--")
-    for v, col, lab, off in [(xb, C_A, "바이노달(공통접선)", (-118, 8)), (xs, C_M, "스피노달(변곡점)", (14, 6))]:
+    for v, col, lab, off in [(xb, C_A, "바이노달(공통접선)", (-118, 8)), (xs, C_M, "스피노달(변곡점)", (-86, -13))]:
         a1.plot([v, 1 - v], [gf(v), gf(1 - v)], "o", color=col, ms=6)
         a1.annotate(lab, xy=(1 - v, gf(1 - v)), xytext=off, textcoords="offset points", fontsize=8, color=col)
     a1.axvspan(xs, 1 - xs, color=C_M, alpha=0.06)
@@ -3984,8 +3989,8 @@ def fig_weldability():
     ax2.plot(ti, 3 - 0.5 * ti, color=C_M, lw=1.4, ls="--")
     ax2.text(0.15, 5.85, "균열 민감 — 용접·LPBF 가 어렵다", fontsize=8.0, color=C_M, va="top")
     ax2.text(0.15, 0.25, "용접 가능", fontsize=8.0, color=C_OK)
-    pts = [("718", 0.90, 0.50, (6, 4)), ("282", 2.10, 1.50, (6, -10)), ("Waspaloy", 3.00, 1.40, (-14, -13)),
-           ("René 41", 3.15, 1.60, (-46, 8)), ("IN939", 3.70, 1.90, (5, 5)), ("IN738", 3.45, 3.45, (6, 3)),
+    pts = [("718", 0.90, 0.50, (6, 4)), ("282", 2.10, 1.50, (-21, -9)), ("Waspaloy", 3.00, 1.40, (-44, -13)),
+           ("René 41", 3.15, 1.60, (-18, 8)), ("IN939", 3.70, 1.90, (5, 5)), ("IN738", 3.45, 3.45, (6, 3)),
            ("CM247LC", 0.70, 5.50, (7, -3))]
     for name, x, y, off in pts:
         ok = y + 0.5 * x < 3

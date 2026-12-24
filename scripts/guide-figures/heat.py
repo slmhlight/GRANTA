@@ -63,7 +63,7 @@ def fig_microstructure():
     ax.scatter(pts[:, 0], pts[:, 1], s=sz, color=C_M, alpha=0.85, edgecolor="none")
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
-    panel_frame(ax, "AlSi10Mg · 270–300 °C Stress relief 이후")
+    panel_frame(ax, "AlSi10Mg\n270–300 °C Stress relief 이후")
     ax.text(5, -1.6, "Si 그물이 끊겨 입자로 (강도↓ 연성↑)", ha="center", fontsize=8, color=C_AX)
 
     # Ti-6Al-4V
@@ -96,7 +96,7 @@ def fig_microstructure():
         ax.plot([cx - L * np.cos(ang) + 0.18, cx + L * np.cos(ang) + 0.18], [cy - L * np.sin(ang), cy + L * np.sin(ang)], color=C_AX, lw=0.7)
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
-    panel_frame(ax, "Ti-6Al-4V · Annealing(700–800 °C) 이후")
+    panel_frame(ax, "Ti-6Al-4V\nAnnealing(700–800 °C) 이후")
     ax.text(5, -1.6, "α(굵은 청색) + β(가는 선) 층상", ha="center", fontsize=8, color=C_AX)
 
     # IN718
@@ -114,7 +114,7 @@ def fig_microstructure():
         x, y = rng.uniform(1, 9), rng.uniform(1, 9)
         a = rng.uniform(0, np.pi)
         ax.plot([x, x + 0.9 * np.cos(a)], [y, y + 0.9 * np.sin(a)], color=C_AGE, lw=1.6, alpha=0.9)
-    panel_frame(ax, "Inconel 718 · Solution treatment\n+ 2-stage Aging 이후")
+    panel_frame(ax, "Inconel 718\nSolution treatment + 2-stage Aging 이후")
     ax.text(5, -1.6, "Laves 용해 · 균일한 기지 (녹색: 미세 석출 γ″)", ha="center", fontsize=8, color=C_AX)
 
     # 316L
@@ -132,7 +132,7 @@ def fig_microstructure():
         x, y = rng.uniform(1.2, 8.8), rng.uniform(1.2, 8.8)
         a = rng.uniform(0, np.pi)
         ax.plot([x - 0.8 * np.cos(a), x + 0.8 * np.cos(a)], [y - 0.8 * np.sin(a), y + 0.8 * np.sin(a)], color=C_MUTE, lw=0.9)
-    panel_frame(ax, "316L · 1100 °C대 Solution treatment 이후")
+    panel_frame(ax, "316L\n1100 °C대 Solution treatment 이후")
     ax.text(5, -1.6, "셀 소실 · 등축 결정립 + 쌍정 (강도↓ 이방성↓)", ha="center", fontsize=8, color=C_AX)
 
     for a in axs.flat:
@@ -200,16 +200,16 @@ def fig_routes():
     # A. AlSi10Mg — EOS 데이터시트(M 290 · 30 µm)
     ax = axs[0, 0]
     ym = 800
-    t = draw_route(ax, [("Stress relief", 270, 1.5, C_SR, "270 °C · 90 min", False)], 0, ym)
+    t = draw_route(ax, [("Stress relief", 270, 1.5, C_SR, "270 °C\n90 min", False)], 0, ym)
     ax.axvline(t - 0.45, color=C_MUTE, ls=":", lw=1)
-    draw_route(ax, [("EOS T6\nSolution treatment", 530, 0.5, C_SOL, "530 °C · 30 min\n수냉(지연 ≤30 s)", False), ("Aging", 165, 6, C_AGE, "165 °C · 6 h · 공랭", False)], t, ym)
+    draw_route(ax, [("EOS T6\nSolution treatment", 530, 0.5, C_SOL, "530 °C · 30 min\n수냉(지연 ≤30 s)", False), ("Aging", 165, 6, C_AGE, "165 °C · 6 h · 공랭", False)], t + 1.0, ym)
     finish_axes(ax, "AlSi10Mg (EOS 데이터시트 · M 290 30 µm)", "택일: 왼쪽 Stress relief(분리 전) · 오른쪽 EOS T6", ym)
     # B. Ti64 — 열처리 주의사항 범위 + EOS 'heat treatment' 800 °C
     ax = axs[0, 1]
     ym = 1250
     t = draw_route(ax, [("Stress relief", (480, 650), 2.5, C_SR, "480–650 °C · 1–4 h", False)], 0, ym)
-    t = draw_route(ax, [("Annealing", (700, 800), 2, C_ANN, "700–800 °C · 1–2 h\n(EOS 'heat treatment':\n800 °C · 2 h)", False)], t, ym)
-    draw_route(ax, [("HIP", 920, 2, C_HIP, "920 °C · 100 MPa · 2 h", True)], t, ym)
+    t = draw_route(ax, [("Annealing", (700, 800), 2, C_ANN, "700–800 °C · 1–2 h\n(EOS: 800 °C · 2 h)", False)], t, ym)
+    draw_route(ax, [("HIP", 920, 2, C_HIP, "920 °C · 2 h\n100 MPa", True)], t, ym)
     finish_axes(ax, "Ti-6Al-4V (열처리 주의사항 · EOS · ASTM F2924)", "세 처리는 목적별 택일·조합 — 진공 또는 고순도 Ar (α-case 방지)", ym)
     # C. IN718
     ax = axs[0, 2]
@@ -296,7 +296,7 @@ def fig_sequence():
         ("① Stress relief\n(플레이트 위에서)", "#e8edf3", "분리하면 응력이 풀려\n휘고 치수가 틀어진다"),
         ("② 플레이트 분리\n서포트 제거", "#f3efe6", "와이어 EDM · 절단\n(열처리 순서의 기준점)"),
         ("③ HIP\n(선택)", "#dfeaf6", "내부 기공 폐쇄\n표면 연결 기공은 못 막음"),
-        ("④ Solution treatment ·\nAging · Tempering", "#fbeadb", "목표 강도·조직\n합금별 경로 (표 참고)"),
+        ("④ Solution\ntreatment · Aging\n· Tempering", "#fbeadb", "목표 강도·조직\n합금별 경로 (표 참고)"),
         ("⑤ 정삭 가공·표면", "#eaf3ea", "열처리 뒤 치수 변화\n(예 +0.02~0.2 %) 반영"),
     ]
     x = 0.15
@@ -341,14 +341,14 @@ def fig_flow():
     arrow(ax, 7.0, 7.5, 7.0, 6.85)
 
     arrow(ax, 5.0, 9.375, 4.4, 9.375)
-    ax.text(4.55, 9.5, "아니오", **lab)
+    ax.text(4.7, 9.5, "아니오", ha="center", **lab)
     box(ax, 0.2, 8.9, 4.2, 0.95, "SR 생략은 제조사가 허용한 조건에서만\n(예: 예열 플레이트로 응력이 낮게 빌드한 AlSi10Mg)", "#f1f1f1", fs=7.8)
     ax.plot([2.3, 2.3], [8.9, 6.35], color=C_AX, lw=1.4)
     arrow(ax, 2.3, 6.35, 5.0, 6.35)
 
     box(ax, 5.0, 5.9, 4.0, 0.95, "Q2  피로 · 기밀 · 압력 경계 부품이거나\n내부 기공이 허용되지 않는가?", Q, fs=8.2)
     arrow(ax, 9.0, 6.375, 9.5, 6.375)
-    ax.text(9.05, 6.5, "예", **lab)
+    ax.text(9.25, 6.5, "예", ha="center", **lab)
     box(ax, 9.5, 5.9, 2.4, 0.95, "HIP\n(표면 연결 기공은\n못 닫음)", "#dfeaf6", fs=7.8)
     ax.plot([10.7, 10.7], [5.9, 4.975], color=C_AX, lw=1.4)
     arrow(ax, 10.7, 4.975, 9.0, 4.975)
@@ -360,14 +360,14 @@ def fig_flow():
     ax.text(7.12, 4.22, "예", **lab)
     box(ax, 5.0, 3.1, 4.0, 0.95, "Q5  As-built 가 이미 과포화인가?\n(Sc·Zr Al · 마레이징 · CuCrZr)", Q, fs=8.0)
     arrow(ax, 9.0, 3.575, 9.5, 3.575)
-    ax.text(9.05, 3.7, "예", **lab)
+    ax.text(9.25, 3.7, "예", ha="center", **lab)
     box(ax, 9.5, 3.1, 2.4, 0.95, "Solution treatment\n없이 직접 Aging\n(제조사 값)", OK, fs=7.8)
     arrow(ax, 7.0, 3.1, 7.0, 2.65)
     ax.text(7.12, 2.82, "아니오", **lab)
     box(ax, 5.0, 1.7, 4.0, 0.95, "Solution treatment → Aging\n(재래 규격 눈금을 그대로 옮기지 말고\nLPBF 전용 값 확인)", OK, fs=7.8)
 
     arrow(ax, 5.0, 4.975, 4.4, 4.975)
-    ax.text(4.5, 5.1, "아니오", **lab)
+    ax.text(4.7, 5.1, "아니오", ha="center", **lab)
     box(ax, 0.2, 4.45, 4.2, 1.05, "Q4  As-built 강도가 요구를 이미 넘고\n연성 · 이방성이 허용되는가?", Q, fs=8.0)
     arrow(ax, 0.85, 4.45, 0.85, 3.95)
     ax.text(0.97, 4.12, "예", **lab)
@@ -375,10 +375,10 @@ def fig_flow():
     ax.text(2.42, 4.12, "아니오", **lab)
     arrow(ax, 3.75, 4.45, 3.75, 3.95)
     ax.text(3.87, 4.12, "아니오", **lab)
-    box(ax, 0.2, 2.75, 1.3, 1.2, "SR 만 하거나\nAs-built 로\n사용\n(316L ·\nAlSi10Mg)", OK, fs=7.0)
-    box(ax, 1.65, 2.75, 1.3, 1.2, "Annealing /\nSolution\ntreatment\n(Ti · 316L ·\nCoCr)", A, fs=7.0)
-    box(ax, 3.1, 2.75, 1.3, 1.2, "Quenching +\nTempering\n(H13 등\n마르텐사이트\n강)", A, fs=7.0)
-    ax.text(2.3, 2.55, "아니오 → 합금 계열에 따라 택일 (강도↓ 연성·등방성↑)", ha="center", fontsize=7.4, color=C_AX)
+    box(ax, 0.2, 2.45, 1.3, 1.5, "SR 만 하거나\nAs-built 로\n사용\n(316L ·\nAlSi10Mg)", OK, fs=7.0)
+    box(ax, 1.65, 2.45, 1.3, 1.5, "Annealing /\nSolution\ntreatment\n(Ti · 316L ·\nCoCr)", A, fs=7.0)
+    box(ax, 3.1, 2.45, 1.3, 1.5, "Quenching +\nTempering\n(H13 등\n마르텐사이트\n강)", A, fs=7.0)
+    ax.text(2.3, 2.3, "아니오 → 합금 계열에 따라 택일 (강도↓ 연성·등방성↑)", ha="center", va="top", fontsize=7.4, color=C_AX)
 
     box(ax, 0.2, 0.3, 11.7, 0.8, "마지막은 모두 검증 — 경도 · 조직 · 인장(시험법은 17장) · 치수 · 노 기록, 증인 시편 동행", "#f5f0fa", fs=8.4)
     fig.suptitle("이 부품에는 어떤 열처리가 필요한가 — 결정 흐름 (대략적 안내이며 합금별 표가 우선)", fontsize=11, color=C_AX, y=0.985)
@@ -431,7 +431,7 @@ def fig_diffusion_glossary():
     ax.plot(invT, 4.0 - 3.2 * (invT - 0.8) * 1.0, color=C_M, lw=2.2)
     ax.scatter([0.95, 1.75], [4.0 - 3.2 * 0.15, 4.0 - 3.2 * 0.95], color=C_M, zorder=3)
     ax.text(0.95, 3.75, "높은 온도 → D 큼", fontsize=8.5, color=C_AX)
-    ax.text(1.35, 1.75, "낮은 온도 → D 작음", fontsize=8.5, color=C_AX)
+    ax.text(1.68, 0.9, "낮은 온도 → D 작음", fontsize=8.5, color=C_AX, ha="right")
     ax.text(1.3, 3.1, "기울기 = -Q/R\n(Q 가 클수록 가파름)", fontsize=8.5, color=C_M)
     ax.set_xlabel("1/T  (오른쪽일수록 저온, 상대 눈금)", fontsize=9, color=C_AX)
     ax.set_ylabel("ln D (상대)", fontsize=9, color=C_AX)

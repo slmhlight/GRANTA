@@ -163,7 +163,7 @@ def fig_threshold():
         v = (a < t).mean() * 100
         print("문턱", t, round(v, 2))
         ax.plot([t], [v], "o", color=C_M)
-        ax.annotate(f"{v:.2f} %", (t, v), xytext=(-6, 6), textcoords="offset points", ha="right", fontsize=9.5, color=C_M)
+        ax.annotate(f"{v:.2f} %", (t, v), xytext=(0, 9) if t == 90 else (-6, 6), textcoords="offset points", ha="left" if t == 90 else "right", fontsize=9.5, color=C_M)
     ax.set_xlim(78, 172)
     plain(ax, "y")
     ax.set_xlabel("이진화 문턱값 (0~255)")
@@ -301,9 +301,8 @@ def fig_compliance():
     for E, c, n in ((70, C_A, "알루미늄 70 GPa"), (114, C_OK, "티타늄 114 GPa"), (200, C_M, "강 · 니켈 200 GPa")):
         r = K / (K + E * A / 30) * 100
         v = float(np.interp(50, K, r))
-        ax.plot(K, r, color=c, lw=2.2, label=n)
+        ax.plot(K, r, color=c, lw=2.2, label=f"{n} — 50 kN/mm 에서 {v:.0f} %")
         ax.plot([50], [v], "o", color=c)
-        ax.annotate(f"{v:.0f} %", (50, v), xytext=(7, -12), textcoords="offset points", fontsize=10, color=c, bbox=dict(facecolor="white", edgecolor="none", pad=0.8, alpha=0.85))
         print("겉보기 E %", n, round(v))
     ax.axvline(50, color=C_MUTE, ls=":")
     ax.set_ylim(0, 100)
@@ -376,6 +375,7 @@ def fig_cutoff():
     ax.bar(range(5), Ra, color=[C_MUTE, C_MUTE, C_M, C_A, C_MUTE], width=0.62)
     for i, v in enumerate(Ra):
         ax.text(i, v + 0.12, f"{v:.1f}", ha="center", fontsize=11, color=C_AX)
+    ax.set_ylim(0, max(Ra) * 1.12)
     ax.set_xticks(range(5))
     ax.set_xticklabels([str(v) for v in lcs])
     ax.set_xlabel("컷오프 λc (mm)")
@@ -528,7 +528,7 @@ def fig_conformal():
         ax.set_aspect("equal")
         ax.axis("off")
         title(ax, "(b) LPBF — 면을 따라 굽은 유로" if conf else "(a) 드릴 — 곧은 유로")
-    axs[0].text(0.15, 3.75, "플라스틱 제품", fontsize=10, color=C_G)
+    axs[0].text(0.15, 4.0, "플라스틱 제품", fontsize=10, color=C_G)
     axs[0].text(0.2, 0.35, "금형강", fontsize=10, color=C_AX)
     save(fig, "an-conformal")
 

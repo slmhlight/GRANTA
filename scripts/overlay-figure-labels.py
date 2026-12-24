@@ -135,7 +135,7 @@ def render(fig_id, spec):
     # 가로질러도 글자가 위에 그려져 읽기를 방해하지 않는다.
     for t in spec.get("titles", []):
         ax.text(t["x"], t["y"], t["s"], fontsize=t.get("fs", TITLE_FS), color=t.get("c", C_AX),
-                ha=t.get("ha", "center"), va="bottom", fontweight="bold", zorder=8)
+                ha=t.get("ha", "center"), va="bottom", fontweight="bold", zorder=8, bbox=dict(fc="white", ec="none", pad=1.5))
 
     # 콜아웃 — 글상자 + 리더선
     for lb in spec.get("labels", []):
@@ -295,7 +295,7 @@ SPECS["gamma-prime-micro"] = {
     ],
     "labels": [
         {"s": "γ′ 석출물 — Ni₃(Al,Ti) 규칙상.\n입방체가 줄지어 정렬한다", "at": (0.103, 0.290), "text": (0.115, -0.115), "c": C_M, "fs": 9.5},
-        {"s": "γ 기지 채널 — 전위가 지나는 통로", "at": (0.275, 0.120), "text": (0.415, -0.115), "c": C_A, "fs": 9.5},
+        {"s": "γ 기지 채널 — 전위가 지나는 통로", "at": (0.392, 0.300), "text": (0.415, -0.115), "c": C_A, "fs": 9.5},
         {"s": "정합 계면 — 격자가 이어져 있어\n전위가 뚫기 어렵다", "at": (0.247, 0.910), "text": (0.520, 1.055), "c": C_AX, "fs": 9.5},
         {"s": "응력 방향과 수직으로 뭉쳐\n판(raft)이 된다 — 크리프 수명의 신호", "at": (0.755, 0.243), "text": (0.775, 1.055), "c": C_M, "fs": 9.5},
     ],

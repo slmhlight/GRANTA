@@ -42,7 +42,7 @@ def fig_orientation():
     ax.set_aspect("equal"); ax.axis("off")
     draw_box(ax, 0, 0, -0.4, 12, 8, 0.4, "#b9c2cc")                       # 빌드 플레이트
     boxes = [
-        (0.9, 0.9, 0, 4.2, 1.2, 0.35, "#2f6fb0", "XY", (3.6, 1.4, 0.45)),   # 눕힘
+        (0.9, 0.9, 0, 4.2, 1.2, 0.35, "#2f6fb0", "XY", (5.35, 1.5, -0.35)),   # 눕힘 — 이름은 오른쪽 옆(위에 두면 뒤의 XZ 를 덮는다)
         (0.9, 4.2, 0, 4.2, 0.35, 1.2, "#2f6d3a", "XZ", (0.9, 4.2, 1.25)),   # 모서리로 세움
         (7.0, 2.2, 0, 1.2, 0.35, 4.2, "#c2621f", "ZX", (7.0, 2.2, 4.25)),   # 세움
         (10.0, 5.4, 0, 0.55, 0.55, 4.2, "#b4322a", "Z", (10.0, 5.4, 4.25)),  # 둥근 막대(Z)
@@ -54,12 +54,12 @@ def fig_orientation():
         ax.text(u + 0.1, v + 0.25, lab, fontsize=14, fontweight="bold", color=col)
     # 축
     o = proj(-0.2, -0.2, 0)
-    for (dx, dy, dz, lab) in ((3.6, 0, 0, "X"), (0, 3.6, 0, "Y"), (0, 0, 3.4, "Z (빌드 방향)")):
+    for (dx, dy, dz, lab, ox, oy) in ((3.6, 0, 0, "X", -0.1, -0.85), (0, 3.6, 0, "Y", -0.6, 0.05), (0, 0, 3.4, "Z (빌드 방향)", 0.15, 0.1)):
         e = proj(-0.2 + dx, -0.2 + dy, dz)
         ax.annotate("", xy=e, xytext=o, arrowprops=dict(arrowstyle="-|>", color="#111", lw=1.8))
-        ax.text(e[0] + 0.15, e[1] + 0.1, lab, fontsize=13, fontweight="bold")
-    u, v = proj(6, -0.2, -0.4)
-    ax.text(u, v - 0.9, "빌드 플레이트 (장비 앞면이 아래쪽)", ha="center", fontsize=10, color=C_AX)
+        ax.text(e[0] + ox, e[1] + oy, lab, fontsize=13, fontweight="bold")
+    u, v = proj(8.2, -0.2, -0.4)
+    ax.text(u, v - 0.75, "빌드 플레이트 (장비 앞면이 아래쪽)", ha="center", fontsize=10, color=C_AX)
     ax.set_xlim(-1, 17); ax.set_ylim(-2.2, 8.2)
     fig.suptitle("시편 방향 표기 - 가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에 쓴다", fontsize=12, color=C_AX, y=0.97)
     fig.text(0.5, 0.03, "납작한 시편: XY(눕힘) · XZ(모서리로 세움) · ZX(세움)     둥근 막대: 한 글자(X, Y, Z)     기울인 막대: 'B+45 from Z' 처럼 회전을 덧붙임",
@@ -94,12 +94,12 @@ def fig_archimedes():
     ax.plot([5, 5], [8.6, 6.0], color="#333", lw=1.2)
     ax.add_patch(Rectangle((1.6, 0.9), 6.8, 5.4, fc="#d7e9f7", ec="#333", lw=1.4, alpha=0.9))
     ax.plot([1.6, 8.4], [5.6, 5.6], color="#2f6fb0", lw=1.2, ls="--")
-    ax.text(8.4, 5.75, "수면", ha="right", fontsize=8.5, color=C_A)
+    ax.text(8.55, 5.6, "수면", va="center", fontsize=8.5, color=C_A)
     ax.add_patch(Rectangle((4.1, 2.3), 1.8, 1.8, fc="#2f6fb0", ec="#222"))
     ax.plot([5, 5], [4.1, 5.6], color="#333", lw=1.2)
     ax.text(5, 3.2, "시편", ha="center", va="center", color="white", fontsize=11, fontweight="bold")
     ax.annotate("", xy=(6.7, 4.0), xytext=(6.7, 2.4), arrowprops=dict(arrowstyle="-|>", color=C_OK, lw=2))
-    ax.text(6.95, 3.1, "부력\n= 밀어낸 물의 무게", fontsize=8.8, color=C_OK, va="center")
+    ax.text(6.95, 3.1, "부력\n= 밀어낸\n물의 무게", fontsize=8.3, color=C_OK, va="center")
     ax.add_patch(Circle((4.35, 2.55), 0.14, fc="white", ec="#555"))
     ax.text(2.0, 1.55, "표면 기포는 부피를 부풀린다 →\n밀도가 낮게 나온다", fontsize=8.3, color=C_M, va="center")
     ax.text(5, 7.2, "읽음  F = %.3f g   (물 %.1f °C, ρw = %.4f)" % (F, T, rw), ha="center", fontsize=11.5, fontweight="bold", color=C_A,
@@ -117,23 +117,23 @@ def fig_ct_limit():
     fig, axs = plt.subplots(1, 2, figsize=(10.6, 4.9), gridspec_kw={"width_ratios": [1.15, 1]})
     # (a) CT
     ax = axs[0]
-    size = np.logspace(np.log10(5), np.log10(200), 100)       # 부품에서 가장 넓은 치수, mm
+    size = np.logspace(np.log10(3.0), np.log10(200), 100)       # 부품에서 가장 넓은 치수, mm
     voxel_um = size / 2000.0 * 1000.0                         # 최선 voxel (µm) = 폭/2000
     pore_um = 3 * voxel_um
     ax.loglog(size, voxel_um, color=C_A, lw=2, label="최선 voxel 크기 (= 부품 폭 / 2000)")
     ax.loglog(size, pore_um, color=C_M, lw=2.4, label="신뢰해서 잡히는 최소 기공 (~ 3 voxel)")
     ax.fill_between(size, pore_um, 1e4, color=C_M, alpha=0.07)
     ax.fill_between(size, 0.1, pore_um, color=C_MUTE, alpha=0.12)
-    ax.text(50, 700, "이 선 위쪽 크기의 기공은\n잡힐 수 있다", fontsize=9.5, color=C_M)
-    ax.text(6.0, 1.15, "붉은 선 아래 크기의 기공은 놓칠 수 있다", fontsize=9.5, color=C_AX)
+    ax.text(3.3, 420, "붉은 선 위 크기의 기공은 잡힐 수 있다", fontsize=9.5, color=C_M)
+    ax.text(3.3, 1.15, "붉은 선 아래 크기의 기공은 놓칠 수 있다", fontsize=9.5, color=C_AX)
     for s in (10, 20, 50, 100):
         ax.plot([s], [3 * s / 2.0], "o", color=C_M, ms=6)
         ax.annotate("%d mm → %g µm" % (s, 3 * s / 2.0), (s, 3 * s / 2.0), textcoords="offset points", xytext=(-8, 8), ha="right", fontsize=8.8, color=C_M)
     ax.set_xlabel("부품에서 가장 넓은 치수 (mm)", fontsize=10.5)
     ax.set_ylabel("크기 (µm)", fontsize=10.5)
-    ax.set_xlim(5, 200); ax.set_ylim(0.9, 2000)
+    ax.set_xlim(3.0, 200); ax.set_ylim(0.9, 5000)
     ax.set_title("(a) X선 CT — 부품이 클수록 작은 기공을 놓친다", fontsize=11, color=C_AX)
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.93), fontsize=8.5, frameon=False)
+    ax.legend(loc="upper left", fontsize=8.5, frameon=False)
     ax.grid(alpha=0.25, which="both")
     # (b) 단면
     ax = axs[1]
@@ -149,7 +149,7 @@ def fig_ct_limit():
             rr = np.sqrt(r ** 2 - (y - cut_y) ** 2)
             ax.add_patch(Circle((x, cut_y), rr, fc="#333", ec="#333"))
     ax.plot([0.6, 9.4], [cut_y, cut_y], color=C_M, lw=2)
-    ax.text(0.7, 5.25, "단면 절단면", fontsize=9, color=C_M)
+    ax.text(0.75, 5.35, "단면 절단면", fontsize=9, color=C_M)
     ax.text(5, -0.2, "절단면에 걸린 기공만 검게 보이고,\n걸린 위치에 따라 실제보다 작게 보인다.\n그래서 여러 시야·여러 단면의 평균이 필요하다", ha="center", fontsize=9, color=C_AX)
     fig.suptitle("보이는 기공 크기의 한계 — 방법마다 놓치는 것이 다르다", fontsize=12.5, color=C_AX, y=1.02)
     save(fig, "ms-ct-limit")
@@ -169,16 +169,16 @@ def fig_plate_layout():
     ax.text(5, -0.8, "기계 앞면(front)이 아래쪽 · X 는 오른쪽 · Y 는 위쪽(뒤쪽)", ha="center", fontsize=8.8, color=C_AX)
     # 실제 부품
     ax.add_patch(Rectangle((3.4, 3.6), 3.2, 2.8, fc="#c9d3de", ec="#555", lw=1.2, hatch="//"))
-    ax.text(5.0, 5.0, "실제 부품\n(본체)", ha="center", va="center", fontsize=10.5, color=C_AX, fontweight="bold")
+    ax.text(5.0, 5.0, "실제 부품\n(본체)", ha="center", va="center", fontsize=10.5, color=C_AX, fontweight="bold", bbox=dict(fc="white", ec="none", alpha=0.9, pad=2.5))
     # witness : 네 모서리 + 중앙 근처
     spots = [(0.9, 0.9), (8.1, 0.9), (0.9, 8.1), (8.1, 8.1), (0.9, 4.6), (8.1, 4.6)]
     for i, (x, y) in enumerate(spots):
         ax.add_patch(Rectangle((x, y), 1.0, 1.0, fc=C_G, ec="#333", alpha=0.9))
         ax.text(x + 0.5, y + 0.5, "W%d" % (i + 1), ha="center", va="center", color="white", fontsize=9, fontweight="bold")
     ax.add_patch(Rectangle((4.3, 7.4), 1.4, 1.0, fc=C_A, ec="#333", zorder=3))
-    ax.text(5.0, 7.9, "밀도 큐브", ha="center", va="center", color="white", fontsize=8.8, fontweight="bold", zorder=5)
+    ax.text(5.85, 7.9, "밀도 큐브", va="center", color=C_A, fontsize=8.8, fontweight="bold", zorder=5)
     ax.add_patch(Rectangle((4.3, 1.4), 1.4, 1.0, fc=C_A, ec="#333", zorder=3))
-    ax.text(5.0, 1.9, "밀도 큐브", ha="center", va="center", color="white", fontsize=8.8, fontweight="bold", zorder=5)
+    ax.text(5.85, 1.9, "밀도 큐브", va="center", color=C_A, fontsize=8.8, fontweight="bold", zorder=5)
     ax.text(10.2, 0.9, "W = witness\n시편 묶음", fontsize=8.6, color=C_G, va="center")
     # (b) 옆면: 높이
     ax = axs[1]
@@ -187,7 +187,7 @@ def fig_plate_layout():
     ax.add_patch(Rectangle((0.5, 0.2), 9.5, 0.7, fc="#8a96a3", ec="#333"))
     ax.text(5, 0.55, "빌드 플레이트", ha="center", va="center", color="white", fontsize=9)
     ax.add_patch(Rectangle((2.6, 0.9), 2.4, 8.4, fc="#c9d3de", ec="#555", hatch="//"))
-    ax.text(3.8, 5.0, "부품", ha="center", va="center", fontsize=11, fontweight="bold", color=C_AX)
+    ax.text(3.8, 5.0, "부품", ha="center", va="center", fontsize=11, fontweight="bold", color=C_AX, bbox=dict(fc="white", ec="none", alpha=0.9, pad=2.5))
     ax.add_patch(Rectangle((6.0, 0.9), 0.9, 8.4, fc="#f3d9c4", ec="#222", lw=1.3))
     ax.text(6.45, 9.6, "세로(Z) 봉", ha="center", fontsize=9, color=C_AX)
     for yy, tag in ((0.9, "S (시작)"), (3.7, "M (중간)"), (6.5, "E (끝)")):
@@ -196,7 +196,7 @@ def fig_plate_layout():
         ax.add_patch(Rectangle((6.0, lo), 0.9, hi - lo, fc=C_G, ec="#222", lw=1.0, alpha=0.55 if tag[0] != "M" else 0.8))
         ax.text(7.2, (lo + hi) / 2, tag, ha="left", va="center", fontsize=9, color=C_AX)
     ax.add_patch(Rectangle((0.8, 0.9), 1.4, 0.5, fc=C_A, ec="#333"))
-    ax.text(1.5, 1.15, "XY 봉", ha="center", va="center", color="white", fontsize=9)
+    ax.text(1.5, 1.7, "XY 봉", ha="center", va="center", color=C_A, fontsize=9, fontweight="bold")
     ax.annotate("", xy=(10.0, 10.2), xytext=(10.0, 1.0), arrowprops=dict(arrowstyle="-|>", color="#222", lw=1.6))
     ax.text(10.0, 10.5, "Z", fontsize=12, fontweight="bold", ha="right")
     ax.text(5, -0.9, "세로 봉은 높이 구간마다 따로 시편을 떼어 시험한다", ha="center", fontsize=8.8, color=C_AX)
@@ -295,7 +295,7 @@ def gl_orientation():
     def bar(x, y, w, h, col, lab, sub, loadvert):
         ax.add_patch(Rectangle((x, y), w, h, fc=col, ec="#222", lw=1.2, alpha=0.95))
         ax.text(x + w / 2, y + h / 2, lab, color="white", fontsize=15, fontweight="bold", ha="center", va="center")
-        ax.text(x + w / 2, y + h + 0.25, sub, ha="center", va="bottom", fontsize=9, color=C_AX)
+        ax.text(x + w / 2, y + h + 0.25, sub, ha="center", va="bottom", fontsize=9, color=C_AX, bbox=dict(fc="white", ec="none", pad=1.0))
         if loadvert:
             ax.annotate("", xy=(x + w / 2, y + h + 1.0), xytext=(x + w / 2, y + h), arrowprops=dict(arrowstyle="-|>", color="#111", lw=2))
             ax.annotate("", xy=(x + w / 2, y - 1.0 + 0.0), xytext=(x + w / 2, y), arrowprops=dict(arrowstyle="-|>", color="#111", lw=2)) if False else None
@@ -313,7 +313,7 @@ def gl_orientation():
     ax.text(18.0, 8.8, "Z\n(+)", fontsize=12, fontweight="bold", va="center")
     ax.text(5.3, 7.4, "첫 글자 = 가장 긴 변이 놓인 축\n둘째 글자 = 둘째로 긴 변의 축", ha="center", fontsize=10.5, color=C_AX,
             bbox=dict(boxstyle="round,pad=0.4", fc="#f4f6f8", ec="#9aa5b1"))
-    ax.text(5.3, 9.0, "둥근 막대는 한 글자 (X · Y · Z)\n기울이면 'B+45 from Z' 처럼 각도를 덧붙임", ha="center", fontsize=9.5, color=C_MUTE)
+    ax.text(5.3, 9.0, "둥근 막대는 한 글자 (X · Y · Z)\n기울이면 'B+45 from Z' 처럼 각도를 덧붙임", ha="center", fontsize=9.5, color=C_MUTE, bbox=dict(fc="white", ec="none", pad=1.5))
     save_gl(fig, "orientation-designation")
 
 
@@ -332,8 +332,8 @@ def gl_xray_ct():
     for (x, y, r) in ((5.4, 4.5, 0.2), (6.5, 3.5, 0.28), (6.2, 4.7, 0.14)):
         ax.add_patch(Circle((x, y), r, fc="white", ec="#555", lw=0.8))
     ax.annotate("", xy=(7.9, 5.4), xytext=(7.5, 5.8), arrowprops=dict(arrowstyle="->", connectionstyle="arc3,rad=-0.6", color="#222"))
-    ax.text(6.0, 6.2, "시편 회전", ha="center", fontsize=9.5, color=C_AX)
-    ax.text(6.0, 1.6, "기공 쪽은 X선이 덜 약해져 밝게 찍힌다", ha="center", fontsize=9, color=C_AX)
+    ax.text(6.0, 6.45, "시편 회전", ha="center", fontsize=9.5, color=C_AX)
+    ax.text(6.0, 1.0, "기공 쪽은 X선이 덜 약해져 밝게 찍힌다", ha="center", fontsize=9, color=C_AX)
     ax = axs[1]
     ax.set_title("(b) 영상의 최소 단위 voxel - 3 voxel 이상이어야 믿고 잡힌다", fontsize=10.5, color=C_AX)
     ax.set_xlim(0, 12); ax.set_ylim(0, 8); ax.set_aspect("equal"); ax.axis("off")

@@ -73,7 +73,11 @@ def fig_murakami():
     for a, lab in pts:
         s = float(murakami(320, np.array(a)))
         ax.plot([a], [s], "o", color=C_M, ms=7, zorder=5)
-        ax.annotate("%s\n√area %.0f µm → %.0f MPa" % (lab, a, s), (a, s), textcoords="offset points", xytext=(-14, 14) if a > 300 else (8, 12), fontsize=9.3, color=C_M)
+        note = "%s\n√area %.0f µm → %.0f MPa" % (lab, a, s)
+        if a > 300:                                       # 오른쪽 끝이라 축 안에서 오른쪽 맞춤
+            ax.text(960, s + 36, note, ha="right", fontsize=9.3, color=C_M)
+        else:
+            ax.annotate(note, (a, s), textcoords="offset points", xytext=(8, 12), fontsize=9.3, color=C_M)
     ax.text(3.2, 1.6 * 320 + 8, "수평 구간 = 결함이 작아 재료 자체의 한도(약 1.6 · HV)가 정한다", fontsize=9, color=C_AX)
     ax.set_xlim(3, 1000); ax.set_ylim(0, 580)
     ax.set_xticks([3, 10, 30, 100, 300, 1000]); ax.set_xticklabels(["3", "10", "30", "100", "300", "1000"])
@@ -103,7 +107,7 @@ def fig_crack():
     for w in (20, 100):
         lim = 3 * w / 2000
         ax.axhline(lim, color=C_OK, lw=1.4, ls="--")
-        ax.text(795, lim * 1.1, "CT 한계 — 폭 %d mm 부위 (%d µm)" % (w, lim * 1000), fontsize=9.2, color=C_OK, ha="right")
+        ax.text(795, lim * 1.16, "CT 한계 — 폭 %d mm 부위 (%d µm)" % (w, lim * 1000), fontsize=9.2, color=C_OK, ha="right")
     ax.text(430, 75, "파란 선: 한 번의 하중으로 갑자기 깨지는 깊이 (KIC 단위 MPa√m)", fontsize=9.5, color=C_A)
     ax.set_xlim(150, 870); ax.set_ylim(0.004, 200)
     ax.set_xticks(range(200, 801, 100))

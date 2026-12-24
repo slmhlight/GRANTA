@@ -24,10 +24,10 @@ export default function ch7Body() {
               ))}
               {/* Steel curve (with endurance limit) — knee at x=370 (10⁶) */}
               <path d="M 50 30 L 370 110 L 460 110" fill="none" stroke="oklch(0.55 0.12 220)" strokeWidth="2.5" />
-              <text className="svg-text-bg-sm" x="460" y="105" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 220)" fontWeight="bold">강·Ti (σf 한계)</text>
+              <text className="svg-text-bg-sm" x="460" y="101" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 220)" fontWeight="bold">강·Ti (σf 한계)</text>
               {/* Al curve (no endurance limit, continues down) */}
               <path d="M 50 50 L 460 150" fill="none" stroke="oklch(0.55 0.12 30)" strokeWidth="2.5" />
-              <text className="svg-text-bg-sm" x="460" y="160" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 30)" fontWeight="bold">Al (한계 없음)</text>
+              <text className="svg-text-bg-sm" x="460" y="169" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 30)" fontWeight="bold">Al (한계 없음)</text>
               {/* Endurance limit dashed line at 10⁶ */}
               <line x1="370" y1="110" x2="370" y2="180" stroke="oklch(0.55 0.12 220)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
               <text className="svg-text-bg-sm" x="370" y="208" textAnchor="middle" fontSize="9" fill="oklch(0.45 0.12 220)">N = 10⁶ (σf)</text>
@@ -47,13 +47,6 @@ export default function ch7Body() {
           {/* R68 — Goodman diagram */}
           <div className="rounded-lg border border-border bg-card p-3 my-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📐 Goodman diagram — 평균응력 영향</p>
-            {/* R189 — Goodman diagram label 겹침 fix:
-             *   - Soderberg label y=138 (설계점 y=139 겹침) → y=80 (line 상부 위쪽 안전 영역)
-             *   - Goodman label x=290 y=108 그대로 (line 위쪽, OK)
-             *   - Gerber label x=300 y=170 → x=320 y=160 (오른쪽 약간, Goodman 과 거리 확보)
-             *   - 설계점 (170, 135) + label y=139 그대로 (Soderberg 이동 후 충분 공간)
-             *   - "✓ 안전 영역" x=120 → x=80 y=170 → y=160 (좌하단 더 명확)
-             *   - "✗ 파단" x=250 → x=320 y=50 (Goodman label 의 위쪽) */}
             <svg viewBox="0 0 420 220" className="w-full h-auto">
               {/* axes */}
               <line x1="50" y1="180" x2="380" y2="180" stroke="oklch(0.4 0.04 250)" />
@@ -61,17 +54,18 @@ export default function ch7Body() {
               {/* Goodman (linear) */}
               <line x1="50" y1="40" x2="370" y2="180" stroke="oklch(0.55 0.12 220)" strokeWidth="2" />
               <text className="svg-text-bg-sm" x="270" y="100" fontSize="11" fill="oklch(0.45 0.12 220)" fontWeight="bold">Goodman (σ_u)</text>
+              <line x1="272" y1="104" x2="243" y2="122" stroke="oklch(0.55 0.12 220)" strokeWidth="0.8" />
               {/* Soderberg */}
               <line x1="50" y1="40" x2="290" y2="180" stroke="oklch(0.55 0.12 110)" strokeWidth="2" />
-              <text className="svg-text-bg-sm" x="120" y="78" fontSize="10" fill="oklch(0.45 0.12 110)" fontWeight="bold">Soderberg (σ_y)</text>
+              <text className="svg-text-bg-sm" x="226" y="166" textAnchor="end" fontSize="10" fill="oklch(0.45 0.12 110)" fontWeight="bold">Soderberg (σ_y)</text>
               {/* Gerber parabolic */}
               <path d="M 50 40 Q 220 90 370 180" fill="none" stroke="oklch(0.55 0.12 30)" strokeWidth="2" strokeDasharray="4 3" />
-              <text className="svg-text-bg-sm" x="320" y="155" fontSize="10" fill="oklch(0.45 0.12 30)" fontWeight="bold">Gerber (실험)</text>
+              <text className="svg-text-bg-sm" x="336" y="142" fontSize="10" fill="oklch(0.45 0.12 30)" fontWeight="bold">Gerber (실험)</text>
               {/* Design point examples */}
-              <circle cx="170" cy="135" r="5" fill="oklch(0.5 0.18 30)" />
-              <text className="svg-text-bg-sm" x="178" y="139" fontSize="10" fill="oklch(0.4 0.18 30)" fontWeight="bold">설계점 (안전)</text>
+              <circle cx="100" cy="128" r="5" fill="oklch(0.5 0.18 30)" />
+              <text className="svg-text-bg-sm" x="109" y="132" fontSize="10" fill="oklch(0.4 0.18 30)" fontWeight="bold">설계점 (안전)</text>
               {/* Safe / unsafe zones */}
-              <text className="svg-text-bg-sm" x="75" y="160" fontSize="10" fill="oklch(0.45 0.15 145)" fontWeight="bold">✓ 안전 영역</text>
+              <text className="svg-text-bg-sm" x="62" y="164" fontSize="10" fill="oklch(0.45 0.15 145)" fontWeight="bold">✓ 안전 영역</text>
               <text className="svg-text-bg-sm" x="330" y="48" fontSize="10" fill="oklch(0.45 0.18 30)" fontWeight="bold">✗ 파단</text>
               {/* Labels */}
               <text className="svg-text-bg-sm" x="42" y="44" textAnchor="end" fontSize="11" fill="oklch(0.4 0.04 250)">σ_f</text>

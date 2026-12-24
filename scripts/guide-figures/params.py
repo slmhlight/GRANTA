@@ -63,7 +63,7 @@ def pool_geometry():
     ax.text(0.15, 1.35, "레이저", color=C_M, fontsize=9)
     ax.annotate("기화로 생긴\n증기 구멍", xy=(0.12, -0.55), xytext=(1.15, 0.7), fontsize=8.5, color=C_AX,
                 arrowprops=dict(arrowstyle="-", color=C_AX, lw=0.9))
-    ax.annotate("붕괴하며\n남은 둥근 기공", xy=(0.12, -1.55), xytext=(1.15, -1.85), fontsize=8.5, color=C_M,
+    ax.annotate("붕괴하며\n남은 둥근 기공", xy=(0.12, -1.55), xytext=(0.98, -1.9), fontsize=8.5, color=C_M,
                 arrowprops=dict(arrowstyle="-", color=C_M, lw=0.9))
     ax.annotate("", xy=(-0.85, -0.95), xytext=(-1.75, -0.95), arrowprops=dict(arrowstyle="-", color=C_MUTE, lw=0))
     ax.text(-2.1, -0.55, "깊이 D ≫ 폭/2", fontsize=8.5, color=C_AX)
@@ -72,9 +72,9 @@ def pool_geometry():
     W, D, t = 1.0, 0.8, 0.5
 
     def overlap(ax, h, title, ok):
-        x_lo, x_hi = -0.75, 3.15
-        base(ax, title, (x_lo, x_hi), (-1.05, 0.95))
-        ax.add_patch(Rectangle((x_lo, -1.05), x_hi - x_lo, 1.05 - t, fc=SOLID, ec="none"))
+        x_lo, x_hi = -0.75, 3.4
+        base(ax, title, (x_lo, x_hi), (-1.2, 1.15))
+        ax.add_patch(Rectangle((x_lo, -1.2), x_hi - x_lo, 1.2 - t, fc=SOLID, ec="none"))
         ax.add_patch(Rectangle((x_lo, -t), x_hi - x_lo, t, fc=POWDER, ec="none"))
         xs = [0.0, h, 2 * h]
         for x0 in xs:
@@ -95,9 +95,9 @@ def pool_geometry():
         ax.text(x_hi - 0.03, -t / 2, "분말층 두께 t", ha="right", va="center", fontsize=8.5, color=C_AX)
         ax.annotate("", xy=(0, 0.52), xytext=(h, 0.52), arrowprops=dict(arrowstyle="<->", color=C_AX, lw=1.1))
         ax.text(h / 2, 0.6, "해치 간격 h", ha="center", fontsize=9, color=C_AX)
-        ax.text(x_lo + 0.03, -0.95, "분말층 맨 아래(깊이 t)까지 모두 녹아야 한다", fontsize=8.5, color=C_MUTE, ha="left")
+        ax.text(x_lo + 0.03, -1.12, "분말층 맨 아래(깊이 t)까지 모두 녹아야 한다", fontsize=8.5, color=C_MUTE, ha="left")
         val = (h / W) ** 2 + (t / D) ** 2
-        ax.text(x_hi - 0.03, 0.75, f"(h/W)²+(t/D)² = {val:.2f}  {'≤ 1 → 합격' if ok else '> 1 → 융합 불량'}",
+        ax.text(x_hi - 0.03, 0.95, f"(h/W)²+(t/D)² = {val:.2f}  {'≤ 1 → 합격' if ok else '> 1 → 융합 불량'}",
                 ha="right", fontsize=9.2, color=C_OK if ok else C_M, fontweight="bold")
 
     overlap(axs[1, 0], 0.70, "③ 알맞은 해치 — 이웃 풀이 겹쳐 바닥까지 녹는다", True)
@@ -256,7 +256,7 @@ def doe_layout():
     random.seed(11)
     fig, axs = plt.subplots(1, 2, figsize=(11.0, 5.9), gridspec_kw=dict(width_ratios=[1.25, 1], wspace=0.08))
     ax = axs[0]
-    ax.set_xlim(-34, 284)
+    ax.set_xlim(-44, 284)
     ax.set_ylim(-30, 268)
     ax.set_aspect("equal")
     ax.axis("off")
@@ -284,8 +284,8 @@ def doe_layout():
         ax.add_patch(Rectangle((px - 5, py - 5), 10, 10, fc=cmap[2], ec=C_M, lw=2.2, zorder=4))
         ax.text(px, py - 12, "중심", ha="center", fontsize=6.4, color=C_M, fontweight="bold")
     # 가스·리코터
-    _arrow(ax, (-30, 125), (-4, 125), color=C_A, lw=2.2, ms=14)
-    ax.text(-17, 138, "Ar 유입", fontsize=8.5, color=C_A, ha="center")
+    _arrow(ax, (-36, 125), (-4, 125), color=C_A, lw=2.2, ms=14)
+    ax.text(-23, 138, "Ar 유입", fontsize=8.5, color=C_A, ha="center")
     _arrow(ax, (254, 125), (280, 125), color=C_A, lw=2.2, ms=14)
     ax.text(267, 138, "배기", fontsize=8.5, color=C_A, ha="center")
     _arrow(ax, (60, -22), (60, -4), color=C_G, lw=2.2, ms=14)
@@ -527,7 +527,7 @@ def witness_glossary():
     ax.text(1.95, 4.5, "부품", ha="center", fontsize=9, color=C_A)
     for k, yy in enumerate([1.6, 4.3, 7.0]):
         ax.add_patch(Rectangle((3.3, yy), 0.9, 0.7, fc=C_G, ec="white"))
-        ax.text(4.35, yy + 0.35, f"높이 {k + 1}", fontsize=8.0, color=C_G, va="center")
+        ax.text(3.75, yy + 0.95, f"높이 {k + 1}", fontsize=8.0, color=C_G, va="center", ha="center")
     _arrow(ax, (0.3, 1.3), (0.3, 8.2), color=C_AX, lw=1.3)
     ax.text(0.1, 8.5, "Z", fontsize=9, color=C_AX)
     # 오른쪽: 판정 도식
@@ -542,7 +542,7 @@ def witness_glossary():
     _arrow(ax, (7.55, 6.25), (7.55, 5.15), color=C_AX, lw=1.3)
     _arrow(ax, (7.0, 3.55), (6.6, 2.15), color=C_OK, lw=1.3)
     _arrow(ax, (8.1, 3.55), (8.5, 2.15), color=C_M, lw=1.3)
-    _arrow(ax, (5.2, 7.35), (5.55, 7.1), color=C_G, lw=1.2)
+    _arrow(ax, (4.3, 7.35), (5.55, 7.1), color=C_G, lw=1.2)
     fig.suptitle("증인 시편 — 부품 대신 시험하는, 같은 빌드의 쌍둥이 (개략)", fontsize=11, color=C_AX, y=1.0)
     _save_gl(fig, "witness-coupon-layout")
 
@@ -584,12 +584,13 @@ def qualification_glossary():
     ax.plot(x, y, color=C_A, lw=1.6)
     ax.axvline(0, color=C_AX, lw=1.0, ls=":")
     ax.annotate("", xy=(-1.2, 0.42), xytext=(1.2, 0.42), arrowprops=dict(arrowstyle="<->", color=C_OK, lw=1.4))
-    ax.text(0, 0.47, "평균의 허용 범위", ha="center", fontsize=8.6, color=C_OK)
+    ax.text(0, 0.47, "평균의 허용 범위", ha="center", fontsize=8.6, color=C_OK, bbox=dict(fc="#d4e3f3", ec="none", pad=1.0))
     ax.annotate("", xy=(-2.3, 0.1), xytext=(2.3, 0.1), arrowprops=dict(arrowstyle="<->", color=C_G, lw=1.4))
-    ax.text(0, 0.145, "흩어짐(표준편차)의 허용 범위", ha="center", fontsize=8.6, color=C_G)
+    ax.text(0, 0.14, "흩어짐(표준편차)의\n허용 범위", ha="center", fontsize=8.6, color=C_G, bbox=dict(fc="#d4e3f3", ec="none", pad=1.0))
     ax.axvline(-3.0, color=C_M, lw=1.6)
     ax.text(-2.9, 0.78, "가장 낮은 한 개의\n값에 대한 하한", ha="left", fontsize=8.4, color=C_M)
-    ax.text(0, 1.06, "PCRD: 이 장비의 정상 증인 시편 값의 분포", ha="center", fontsize=9, color=C_A, fontweight="bold")
+    ax.text(0, 1.06, "PCRD: 이 장비의 정상 증인 시편 값의 분포", ha="center", fontsize=9, color=C_A, fontweight="bold",
+            bbox=dict(fc="white", ec="none", pad=1.5))
     ax.set_xlim(-4, 4)
     ax.set_ylim(0, 1.2)
     ax.set_xlabel("증인 시편의 측정값(예: 인장강도)", fontsize=9, color=C_AX)

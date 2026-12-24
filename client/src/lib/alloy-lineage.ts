@@ -167,9 +167,9 @@ export const branchColumns = (familyId: string, data: LineageData = LINEAGE): Li
 
 export interface Box { x: number; y: number; w: number; h: number }
 
-/** 글자 폭 근사 — 한글 0.92em · 그 외 0.56em. SVG 는 글자 폭을 재지 못해 배치와 그리기가 같은 근사를 쓴다. */
+/** 글자 폭 근사 — 한글 0.98em · 말줄임표 0.9em · 그 외 0.56em. SVG 는 글자 폭을 재지 못해 배치와 그리기가 같은 근사를 쓴다. */
 export const textWidth = (text: string, fontPx: number): number =>
-  Array.from(text).reduce((w, ch) => w + (/[가-힣]/.test(ch) ? 0.92 : 0.56) * fontPx, 0);
+  Array.from(text).reduce((w, ch) => w + (/[가-힣]/.test(ch) ? 0.98 : ch === '…' ? 0.9 : 0.56) * fontPx, 0);
 
 /** maxPx 안에 들도록 자른다(끝에 …). */
 export function fitText(text: string, maxPx: number, fontPx: number): string {

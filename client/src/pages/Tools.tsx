@@ -31,68 +31,48 @@ const HARDNESS_LABEL: Record<HardnessScale, string> = { HV: 'Vickers HV', HRC: '
 const VESSEL_LABEL: Record<VesselShape, string> = { cyl: '원통 (후프 응력)', sph: '구형' };
 
 /* ───────── Tool illustrations (small SVG) ───────── */
-/* R141a — 가시성·직관성 ↑: 응력 흐름선 opacity 0.5 → 0.8, σ_max·σ_nom label 추가,
-   shape 별 feature 색상 강조. height 14 → 18 (px) 로 확대. */
-function KtIllust({ shape }: { shape: string }) {
+const INK = 'oklch(0.4 0.05 250)', RED = 'oklch(0.5 0.22 30)', RED_TXT = 'oklch(0.4 0.22 30)', TXT = 'oklch(0.3 0.04 250)';
+/** 화살촉 크기가 선 굵기를 따라 커지지 않게 직접 그린다(marker 는 촉이 커져 옆 글자를 덮었다). */
+function Arrow({ x1, y1, x2, y2, c = RED, w = 1.6, s = 6 }: { x1: number; y1: number; x2: number; y2: number; c?: string; w?: number; s?: number }) {
+  const l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l, uy = (y2 - y1) / l;
+  const bx = x2 - ux * s, by = y2 - uy * s, h = s * 0.45;
   return (
-    <svg viewBox="0 0 200 80" className="w-full h-[72px] mb-2">
-      {/* Plate */}
-      <rect x="20" y="25" width="160" height="30" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-      {/* Tension arrows (σ_nom) */}
-      <g stroke="oklch(0.5 0.15 30)" strokeWidth="2">
-        <line x1="2" y1="40" x2="18" y2="40" markerEnd="url(#arrLeft)" />
-        <line x1="198" y1="40" x2="182" y2="40" markerEnd="url(#arrRight)" />
-      </g>
-      <text x="9" y="34" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.15 30)" fontWeight="bold">σ_nom</text>
-      <text x="191" y="34" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.15 30)" fontWeight="bold">σ_nom</text>
-      <defs>
-        <marker id="arrLeft" markerWidth="7" markerHeight="7" refX="0" refY="3.5" orient="auto"><path d="M7,0 L0,3.5 L7,7 z" fill="oklch(0.5 0.15 30)" /></marker>
-        <marker id="arrRight" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.5 0.15 30)" /></marker>
-      </defs>
-      {/* Feature based on shape */}
-      {shape === 'hole' && (
-        <g>
-          <circle cx="100" cy="40" r="10" fill="oklch(0.9 0.012 250)" stroke="oklch(0.4 0.15 30)" strokeWidth="1.5" />
-          {/* σ_max hotspot */}
-          <circle cx="110" cy="40" r="2.5" fill="oklch(0.5 0.25 30)" />
-          <circle cx="90" cy="40" r="2.5" fill="oklch(0.5 0.25 30)" />
-          <text x="100" y="20" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.25 30)" fontWeight="bold">σ_max</text>
-          <line x1="100" y1="22" x2="108" y2="38" stroke="oklch(0.5 0.25 30)" strokeWidth="0.8" />
-        </g>
-      )}
-      {shape === 'fillet' && (
-        <g>
-          <rect x="20" y="15" width="80" height="50" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          <path d="M 100 15 Q 110 15 110 25 L 110 55 Q 110 65 100 65" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          {/* fillet radius arc */}
-          <path d="M 100 15 Q 110 15 110 25" fill="none" stroke="oklch(0.4 0.15 30)" strokeWidth="1.6" />
-          <text x="118" y="22" fontSize="8" fill="oklch(0.4 0.15 30)" fontWeight="bold">r</text>
-          <circle cx="108" cy="22" r="2" fill="oklch(0.5 0.25 30)" />
-          <text x="100" y="11" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.25 30)" fontWeight="bold">σ_max</text>
-        </g>
-      )}
-      {shape === 'sharpCorner' && (
-        <g>
-          <rect x="20" y="10" width="80" height="60" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          <line x1="100" y1="10" x2="100" y2="70" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          <rect x="100" y="25" width="80" height="30" fill="oklch(0.96 0.008 250)" stroke="oklch(0.4 0.05 250)" strokeWidth="1.2" />
-          {/* hotspot at corner */}
-          <circle cx="100" cy="25" r="3" fill="oklch(0.5 0.3 30)" />
-          <circle cx="100" cy="55" r="3" fill="oklch(0.5 0.3 30)" />
-          <text x="115" y="22" fontSize="9" fill="oklch(0.4 0.3 30)" fontWeight="bold">∞ Kt</text>
-          <text x="100" y="9" textAnchor="middle" fontSize="8" fill="oklch(0.45 0.3 30)" fontWeight="bold">⚠ 위험</text>
-        </g>
-      )}
-      {/* Stress flow lines (visibility ↑) */}
-      <g stroke="oklch(0.5 0.15 30)" strokeWidth="0.6" opacity="0.65" fill="none">
-        {[30, 34, 46, 50].map((y, i) => <path key={i} d={`M 25 ${y} Q 100 ${shape === 'hole' ? y - (y > 40 ? 6 : -6) : y} 175 ${y}`} />)}
-      </g>
-      {/* Kt formula */}
-      <text x="100" y="78" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontStyle="italic">Kt = σ_max / σ_nom</text>
-    </svg>
+    <g>
+      <line x1={x1} y1={y1} x2={bx} y2={by} stroke={c} strokeWidth={w} />
+      <polygon points={`${x2},${y2} ${bx - uy * h},${by + ux * h} ${bx + uy * h},${by - ux * h}`} fill={c} />
+    </g>
   );
 }
 
+function KtIllust({ shape }: { shape: string }) {
+  const hole = shape === 'hole', r = shape === 'fillet' ? 9 : 0;
+  const step = `M 50 22 H 145 V ${34 - r} ${r ? `A ${r} ${r} 0 0 0 ${145 + r} 34` : ''} H 250 V 66 H ${145 + r} ${r ? `A ${r} ${r} 0 0 0 145 ${66 + r}` : ''} V 78 H 50 Z`;
+  const hot: [number, number][] = hole ? [[150, 39], [150, 61]] : r ? [[147.6, 31.4], [147.6, 68.6]] : [[145, 34], [145, 66]];
+  return (
+    <svg viewBox="0 0 300 104" className="w-full h-[126px] mb-2" role="img" aria-label="응력 집중 도식 — 붉은 점이 최대 응력 자리">
+      {hole
+        ? <rect x="50" y="30" width="200" height="40" fill="oklch(0.96 0.008 250)" stroke={INK} strokeWidth="1.2" />
+        : <path d={step} fill="oklch(0.96 0.008 250)" stroke={INK} strokeWidth="1.2" />}
+      {/* 응력이 흐르는 선 — 좁아지는 자리로 모인다 */}
+      <g stroke="oklch(0.5 0.15 30)" strokeWidth="0.7" opacity="0.65" fill="none">
+        {(hole ? [[36, 33.5], [43, 36.5], [57, 63.5], [64, 66.5]] : [[29, 38], [42, 45], [58, 55], [71, 62]]).map(([y, m]) => (
+          <path key={y} d={hole ? `M 58 ${y} C 110 ${y} 122 ${m} 150 ${m} S 190 ${y} 242 ${y}` : `M 74 ${y} H 112 C 134 ${y} 138 ${m} 164 ${m} H 226`} />
+        ))}
+      </g>
+      {hole && <circle cx="150" cy="50" r="11" fill="white" stroke="oklch(0.4 0.15 30)" strokeWidth="1.5" />}
+      {!hole && <><text x="61" y="54" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">D</text><text x="238" y="54" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">d</text></>}
+      <Arrow x1={46} y1={50} x2={16} y2={50} /><Arrow x1={254} y1={50} x2={284} y2={50} />
+      <text x="24" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
+      <text x="276" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
+      {hot.map(([x, y]) => <circle key={y} cx={x} cy={y} r="2.8" fill={RED} />)}
+      {hole
+        ? <><line x1="150" y1="20" x2="150" y2="35" stroke={RED} strokeWidth="0.8" /><text x="150" y="15" textAnchor="middle" fontSize="10" fill={RED_TXT} fontWeight="bold">σ_max</text></>
+        : <><line x1="172" y1="18" x2={hot[0][0] + 3} y2={hot[0][1] - 2} stroke={RED} strokeWidth="0.8" /><text x="175" y="20" fontSize="10" fill={RED_TXT} fontWeight="bold">{r ? 'σ_max' : '⚠ Kt → ∞ (반경 0)'}</text></>}
+      {r > 0 && <><line x1="170" y1="78" x2="151" y2="71.5" stroke={INK} strokeWidth="0.8" /><text x="173" y="82" fontSize="10" fill={TXT} fontWeight="bold">r</text></>}
+      <text x="150" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">Kt = σ_max / σ_nom</text>
+    </svg>
+  );
+}
 /* AUD F16 — anode/cathode 라벨·전자 이동 방향·부식 화살표가 실제 전위 비교 결과를 따른다 (재료 순서에 고정하지 않는다). */
 function GalvanicIllust({ anode }: { anode: 'A' | 'B' | null }) {
   const roleA = anode === 'A' ? '(anode · 부식)' : anode === 'B' ? '(cathode)' : '(동전위)';
@@ -101,7 +81,7 @@ function GalvanicIllust({ anode }: { anode: 'A' | 'B' | null }) {
   // 전자는 anode → cathode 로 흐른다.
   const ePath = anode === 'B' ? 'M 120 46 Q 100 38 80 46' : 'M 80 46 Q 100 38 120 46';
   return (
-    <svg viewBox="0 0 200 70" className="w-full h-14 mb-2" role="img" aria-label={`갈바닉 쌍 도식 — ${anode === 'A' ? '금속 A 가 양극(부식)' : anode === 'B' ? '금속 B 가 양극(부식)' : '두 금속 동전위'}`}>
+    <svg viewBox="0 0 200 70" className="w-full h-[104px] mb-2" role="img" aria-label={`갈바닉 쌍 도식 — ${anode === 'A' ? '금속 A 가 양극(부식)' : anode === 'B' ? '금속 B 가 양극(부식)' : '두 금속 동전위'}`}>
       {/* Two metals + electrolyte */}
       <rect x="20" y="30" width="60" height="32" fill={anode === 'A' ? 'oklch(0.85 0.05 90)' : 'oklch(0.85 0.04 250)'} stroke="oklch(0.4 0.05 90)" />
       <text x="50" y="50" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.05 90)" fontWeight="bold">금속 A</text>
@@ -134,221 +114,129 @@ function GalvanicIllust({ anode }: { anode: 'A' | 'B' | null }) {
   );
 }
 
+/** 끝단 조건마다 휜 모양과 이름. K 는 유효길이 계수. */
+const BUCKLING = {
+  2: { name: 'Fixed-Free', d: 'M 112 26 C 118 54 140 68 140 96', top: 'free', bottom: 'fixed' },
+  1: { name: 'Pinned-Pinned', d: 'M 140 26 Q 178 61 140 96', top: 'pin', bottom: 'pin' },
+  0.7: { name: 'Fixed-Pinned', d: 'M 140 26 C 140 44 118 50 118 68 Q 118 82 140 96', top: 'fixed', bottom: 'pin' },
+  0.5: { name: 'Fixed-Fixed', d: 'M 140 26 C 140 44 118 44 118 61 S 140 78 140 96', top: 'fixed', bottom: 'fixed' },
+} as const;
+
 function BucklingIllust({ K }: { K: number }) {
-  /* R141a — End condition 4 종 모두 표시 (Fixed-Free K=2, Pinned-Pinned K=1, Fixed-Pinned K=0.7, Fixed-Fixed K=0.5) */
+  const b = BUCKLING[K as keyof typeof BUCKLING] ?? BUCKLING[1];
+  const px = b.top === 'free' ? 112 : 140;
+  const support = (kind: 'fixed' | 'pin', y: number, dir: 1 | -1) => (kind === 'fixed'
+    ? <g><rect x="126" y={dir > 0 ? y : y - 6} width="28" height="6" fill="oklch(0.78 0.02 250)" /><line x1="126" y1={y} x2="154" y2={y} stroke={INK} strokeWidth="1.2" /></g>
+    : <polygon points={`140,${y} 133,${y + 8 * dir} 147,${y + 8 * dir}`} fill="oklch(0.9 0.02 250)" stroke={INK} strokeWidth="1.2" />);
   return (
-    <svg viewBox="0 0 220 90" className="w-full h-[78px] mb-2">
-      {/* Straight column (reference) */}
-      <rect x="38" y="14" width="3.5" height="62" fill="oklch(0.45 0.04 250)" />
-      <text x="40" y="86" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.04 250)">P &lt; P_cr</text>
-      <text x="40" y="10" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.04 250)" fontWeight="bold">straight</text>
-      {/* Buckled column */}
-      <path
-        d={
-          K === 0.5 ? 'M 110 14 Q 95 45 110 76'
-          : K === 0.7 ? 'M 110 14 Q 95 30 110 45 Q 125 60 110 76'
-          : K === 1 ? 'M 110 14 Q 140 45 110 76'
-          : 'M 110 14 Q 85 45 110 76'
-        }
-        fill="none" stroke="oklch(0.5 0.17 30)" strokeWidth="3.5"
-      />
-      <text x="110" y="86" textAnchor="middle" fontSize="7" fill="oklch(0.45 0.17 30)" fontWeight="bold">좌굴 (K={K})</text>
-      {/* End condition supports — 가시성 강화 */}
-      <g fill="oklch(0.25 0.04 250)" stroke="oklch(0.25 0.04 250)">
-        {K === 0.5 && (
-          <g>
-            {/* fixed-fixed: 양끝 hatched 벽 */}
-            <rect x="100" y="8" width="20" height="6" fill="oklch(0.7 0.02 250)" />
-            <line x1="100" y1="14" x2="120" y2="14" strokeWidth="0.8" />
-            {[102,106,110,114,118].map(x=><line key={'th'+x} x1={x} y1="8" x2={x-2} y2="6" strokeWidth="0.5" />)}
-            <rect x="100" y="76" width="20" height="6" fill="oklch(0.7 0.02 250)" />
-            <line x1="100" y1="76" x2="120" y2="76" strokeWidth="0.8" />
-            {[102,106,110,114,118].map(x=><line key={'bh'+x} x1={x} y1="82" x2={x+2} y2="84" strokeWidth="0.5" />)}
-            <rect x="100" y="76" width="20" height="6" fill="oklch(0.7 0.02 250)" />
-            <text x="160" y="20" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">Fixed-Fixed</text>
-          </g>
-        )}
-        {K === 0.7 && (
-          <g>
-            <rect x="100" y="8" width="20" height="6" fill="oklch(0.7 0.02 250)" />
-            {[102,106,110,114,118].map(x=><line key={'th'+x} x1={x} y1="8" x2={x-2} y2="6" strokeWidth="0.5" />)}
-            <circle cx="110" cy="79" r="3" fill="oklch(0.95 0.01 250)" stroke="oklch(0.25 0.04 250)" />
-            <polygon points="104,84 116,84 110,79" fill="oklch(0.85 0.02 250)" />
-            <text x="160" y="20" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">Fixed-Pinned</text>
-          </g>
-        )}
-        {K === 1 && (
-          <g>
-            {/* pinned-pinned: 양끝 삼각받침 */}
-            <circle cx="110" cy="11" r="3" fill="oklch(0.95 0.01 250)" stroke="oklch(0.25 0.04 250)" />
-            <polygon points="104,8 116,8 110,11" fill="oklch(0.85 0.02 250)" />
-            <circle cx="110" cy="79" r="3" fill="oklch(0.95 0.01 250)" stroke="oklch(0.25 0.04 250)" />
-            <polygon points="104,84 116,84 110,79" fill="oklch(0.85 0.02 250)" />
-            <text x="160" y="20" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">Pinned-Pinned</text>
-          </g>
-        )}
-        {K === 2 && (
-          <g>
-            {/* fixed-free */}
-            <rect x="100" y="76" width="20" height="6" fill="oklch(0.7 0.02 250)" />
-            {[102,106,110,114,118].map(x=><line key={'bh'+x} x1={x} y1="82" x2={x+2} y2="84" strokeWidth="0.5" />)}
-            <circle cx="110" cy="11" r="2" fill="oklch(0.5 0.17 30)" />
-            <text x="160" y="20" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">Fixed-Free</text>
-          </g>
-        )}
-      </g>
-      {/* Force arrow P */}
-      <line x1="110" y1="0" x2="110" y2="12" stroke="oklch(0.5 0.22 30)" strokeWidth="2" markerEnd="url(#forceArr)" />
-      <text x="118" y="6" fontSize="9" fill="oklch(0.4 0.22 30)" fontWeight="bold">P</text>
-      <defs><marker id="forceArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.5 0.22 30)" /></marker></defs>
-      <text x="180" y="48" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontStyle="italic">L_eff = K·L</text>
-      <text x="180" y="60" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontStyle="italic">P_cr = π²EI/L_eff²</text>
+    <svg viewBox="0 0 320 126" className="w-full h-[150px] mb-2" role="img" aria-label={`좌굴 도식 — ${b.name}, K = ${K}`}>
+      <rect x="46" y="26" width="4" height="70" fill="oklch(0.45 0.04 250)" />
+      <text x="48" y="16" textAnchor="middle" fontSize="9" fill={TXT} fontWeight="bold">곧은 기둥</text>
+      <text x="48" y="120" textAnchor="middle" fontSize="9" fill={TXT}>P &lt; P_cr</text>
+      <path d={b.d} fill="none" stroke="oklch(0.5 0.17 30)" strokeWidth="3.5" />
+      {b.top !== 'free' && support(b.top, 26, -1)}
+      {support(b.bottom, 96, 1)}
+      <Arrow x1={px} y1={1} x2={px} y2={b.top === 'free' ? 24 : 17} w={2} s={7} />
+      <text x={px + 9} y="10" fontSize="10" fill={RED_TXT} fontWeight="bold">P</text>
+      <text x="140" y="120" textAnchor="middle" fontSize="9" fill="oklch(0.45 0.17 30)" fontWeight="bold">좌굴 (K = {K})</text>
+      <text x="246" y="40" textAnchor="middle" fontSize="11" fill={TXT} fontWeight="bold">{b.name}</text>
+      <text x="246" y="66" textAnchor="middle" fontSize="11" fill={TXT} fontStyle="italic">L_eff = K·L</text>
+      <text x="246" y="84" textAnchor="middle" fontSize="11" fill={TXT} fontStyle="italic">P_cr = π²EI / L_eff²</text>
     </svg>
   );
 }
 
 function CTEIllust() {
-  /* R141a — ΔL_A vs ΔL_B 명확화 + 응력 σ_thermal 표시 */
+  const hotC = 'oklch(0.7 0.15 30)', coldC = 'oklch(0.7 0.15 220)', hotE = 'oklch(0.35 0.15 30)', coldE = 'oklch(0.35 0.15 220)';
+  const bar = (x: number, y: number, w: number, fill: string, edge: string) => <rect x={x} y={y} width={w} height="15" fill={fill} stroke={edge} strokeWidth="1.1" />;
   return (
-    <svg viewBox="0 0 220 80" className="w-full h-[72px] mb-2">
-      {/* T1: equal length */}
-      <text x="55" y="9" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.04 250)" fontWeight="bold">T₁ (initial)</text>
-      <rect x="20" y="14" width="78" height="11" fill="oklch(0.7 0.15 30)" stroke="oklch(0.35 0.15 30)" strokeWidth="1.2" />
-      <text x="59" y="22" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">A (α 큼)</text>
-      <rect x="20" y="28" width="78" height="11" fill="oklch(0.7 0.15 220)" stroke="oklch(0.35 0.15 220)" strokeWidth="1.2" />
-      <text x="59" y="36" textAnchor="middle" fontSize="8" fill="white" fontWeight="bold">B (α 작음)</text>
-      <line x1="20" y1="43" x2="98" y2="43" stroke="oklch(0.45 0.04 250)" strokeWidth="0.6" strokeDasharray="2 2" />
-      <text x="59" y="52" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.04 250)" fontStyle="italic">L₀</text>
-      {/* Arrow → T2 */}
-      <line x1="103" y1="26" x2="118" y2="26" stroke="oklch(0.4 0.04 250)" strokeWidth="1.5" markerEnd="url(#cteArr)" />
-      <text x="110" y="22" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.04 250)">+ΔT</text>
-      <defs><marker id="cteArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.4 0.04 250)" /></marker></defs>
-      {/* T2: A expanded more, ΔL annotated */}
-      <text x="170" y="9" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.04 250)" fontWeight="bold">T₂ = T₁ + ΔT</text>
-      <rect x="123" y="14" width="93" height="11" fill="oklch(0.7 0.15 30)" stroke="oklch(0.35 0.15 30)" strokeWidth="1.2" />
-      <rect x="123" y="28" width="77" height="11" fill="oklch(0.7 0.15 220)" stroke="oklch(0.35 0.15 220)" strokeWidth="1.2" />
-      <line x1="123" y1="43" x2="216" y2="43" stroke="oklch(0.45 0.04 250)" strokeWidth="0.6" strokeDasharray="2 2" />
-      {/* ΔL_A bracket */}
-      <line x1="200" y1="11" x2="216" y2="11" stroke="oklch(0.5 0.22 30)" strokeWidth="1.2" markerStart="url(#dlA)" markerEnd="url(#dlA)" />
-      <text x="208" y="8" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">ΔL_A</text>
-      <defs><marker id="dlA" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><circle cx="2.5" cy="2.5" r="1.5" fill="oklch(0.5 0.22 30)" /></marker></defs>
-      {/* ΔL_B */}
-      <line x1="200" y1="49" x2="200" y2="55" stroke="oklch(0.5 0.15 220)" strokeWidth="0.8" />
-      <text x="200" y="62" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.15 220)" fontWeight="bold">ΔL_B &lt; ΔL_A</text>
-      {/* Formula */}
-      <text x="110" y="72" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontStyle="italic">ΔL = α · L₀ · ΔT  →  미스매치 σ = E·(α_A−α_B)·ΔT</text>
+    <svg viewBox="0 0 340 106" className="w-full h-[130px] mb-2" role="img" aria-label="열팽창 불일치 도식 — 같은 길이의 두 재료가 온도가 오르면 다르게 늘어난다">
+      <text x="64" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">T₁ (처음)</text>
+      {bar(14, 21, 100, hotC, hotE)}{bar(14, 41, 100, coldC, coldE)}
+      <text x="64" y="32" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">A (α 큼)</text>
+      <text x="64" y="52" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">B (α 작음)</text>
+      <Arrow x1={124} y1={42} x2={152} y2={42} c={INK} />
+      <text x="138" y="34" textAnchor="middle" fontSize="9" fill={TXT}>+ΔT</text>
+      <text x="222" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">T₂ = T₁ + ΔT</text>
+      {bar(162, 21, 124, hotC, hotE)}{bar(162, 41, 107, coldC, coldE)}
+      {/* 처음 길이 L₀ */}
+      <line x1="262" y1="17" x2="262" y2="70" stroke={INK} strokeWidth="0.8" strokeDasharray="2 2" />
+      <line x1="162" y1="58" x2="162" y2="70" stroke={INK} strokeWidth="0.8" strokeDasharray="2 2" />
+      <line x1="162" y1="65" x2="262" y2="65" stroke={INK} strokeWidth="0.8" />
+      <text x="212" y="77" textAnchor="middle" fontSize="9" fill={TXT} fontStyle="italic">L₀</text>
+      <text x="291" y="32" fontSize="9.5" fill={RED_TXT} fontWeight="bold">ΔL_A</text>
+      <text x="291" y="52" fontSize="9.5" fill="oklch(0.4 0.15 220)" fontWeight="bold">ΔL_B</text>
+      <line x1="270" y1="49" x2="288" y2="49" stroke="oklch(0.5 0.15 220)" strokeWidth="0.8" />
+      <text x="170" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">ΔL = α · L₀ · ΔT → 완전 구속이면 σ = E·(α_A − α_B)·ΔT</text>
     </svg>
   );
 }
 
 function HardnessIllust() {
-  /* R141a — Vickers (다이아몬드 피라미드) + Rockwell (원뿔 + 강구) 비교 표시.
-     각 indenter + indentation + 측정량 (d, h) 의 차이를 도식. */
+  const vick = 'oklch(0.3 0.15 220)', rock = 'oklch(0.3 0.15 140)';
   return (
-    <svg viewBox="0 0 220 80" className="w-full h-[72px] mb-2">
-      {/* Material surface (full width) */}
-      <rect x="10" y="44" width="200" height="30" fill="oklch(0.82 0.03 250)" stroke="oklch(0.35 0.04 250)" strokeWidth="1.2" />
-      {/* hatch pattern */}
-      {[20,40,60,80,100,120,140,160,180,200].map(x=><line key={'h'+x} x1={x} y1="74" x2={x-4} y2="78" stroke="oklch(0.4 0.04 250)" strokeWidth="0.5" />)}
-      <text x="110" y="64" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontStyle="italic">금속 표면</text>
-      {/* ===== Vickers (left half) ===== */}
-      <text x="50" y="9" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.15 220)" fontWeight="bold">Vickers (HV)</text>
-      <polygon points="40,16 60,16 50,38" fill="oklch(0.92 0.04 220)" stroke="oklch(0.3 0.15 220)" strokeWidth="1.4" />
-      <line x1="50" y1="12" x2="50" y2="18" stroke="oklch(0.5 0.22 30)" strokeWidth="2" markerEnd="url(#indentArr)" />
-      <text x="58" y="14" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">F</text>
-      {/* Diamond impression on surface */}
-      <polygon points="42,46 58,46 50,42" fill="oklch(0.55 0.04 250)" />
-      <line x1="42" y1="48" x2="58" y2="48" stroke="oklch(0.4 0.22 30)" strokeWidth="0.8" />
-      <text x="50" y="55" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.22 30)" fontWeight="bold">d (대각선)</text>
-      <text x="50" y="78" textAnchor="middle" fontSize="8" fill="oklch(0.3 0.15 220)" fontStyle="italic">HV = 1.854 F/d²</text>
-      {/* ===== Rockwell C (right half) ===== */}
-      <text x="160" y="9" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.15 140)" fontWeight="bold">Rockwell C (HRC)</text>
-      {/* 120° 다이아몬드 원뿔 */}
-      <polygon points="148,16 172,16 160,40" fill="oklch(0.92 0.04 140)" stroke="oklch(0.3 0.15 140)" strokeWidth="1.4" />
-      <line x1="160" y1="12" x2="160" y2="18" stroke="oklch(0.5 0.22 30)" strokeWidth="2" markerEnd="url(#indentArr)" />
-      <text x="168" y="14" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">F</text>
-      {/* small cone-shaped pit */}
-      <polygon points="155,46 165,46 160,50" fill="oklch(0.55 0.04 250)" />
-      <line x1="148" y1="46" x2="172" y2="46" stroke="oklch(0.4 0.22 30)" strokeWidth="0.4" strokeDasharray="2 1" />
-      <line x1="178" y1="46" x2="178" y2="50" stroke="oklch(0.4 0.22 30)" strokeWidth="0.8" />
-      <text x="184" y="50" fontSize="7" fill="oklch(0.4 0.22 30)" fontWeight="bold">h (깊이)</text>
-      <text x="160" y="78" textAnchor="middle" fontSize="8" fill="oklch(0.3 0.15 140)" fontStyle="italic">HRC = 100 − h/0.002</text>
-      <defs><marker id="indentArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.5 0.22 30)" /></marker></defs>
-      {/* central conversion arrow */}
-      <line x1="80" y1="28" x2="138" y2="28" stroke="oklch(0.4 0.04 250)" strokeWidth="0.8" strokeDasharray="3 2" markerEnd="url(#cnvArr)" />
-      <defs><marker id="cnvArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="oklch(0.4 0.04 250)" /></marker></defs>
-      <text x="109" y="26" textAnchor="middle" fontSize="7" fill="oklch(0.4 0.04 250)">ASTM E140 conv.</text>
+    <svg viewBox="0 0 340 118" className="w-full h-[144px] mb-2" role="img" aria-label="경도 시험 도식 — Vickers 는 자국의 대각선, Rockwell 은 눌린 깊이를 잰다">
+      <rect x="10" y="60" width="320" height="32" fill="oklch(0.88 0.02 250)" stroke="oklch(0.35 0.04 250)" strokeWidth="1.2" />
+      <text x="170" y="80" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">금속</text>
+      <text x="85" y="13" textAnchor="middle" fontSize="10.5" fill={vick} fontWeight="bold">Vickers (HV)</text>
+      <polygon points="71,34 99,34 85,58" fill="oklch(0.92 0.04 220)" stroke={vick} strokeWidth="1.4" />
+      <Arrow x1={85} y1={18} x2={85} y2={33} w={2} s={7} />
+      <text x="92" y="28" fontSize="10" fill={RED_TXT} fontWeight="bold">F</text>
+      <polygon points="75,60 95,60 85,66" fill="oklch(0.55 0.04 250)" />
+      <path d="M 75 69 V 74 M 95 69 V 74 M 75 71.5 H 95" stroke={RED_TXT} strokeWidth="1" fill="none" />
+      <text x="85" y="86" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">대각선 d</text>
+      <text x="85" y="109" textAnchor="middle" fontSize="10" fill={vick} fontStyle="italic">HV = 1.854 F/d²</text>
+      <text x="255" y="13" textAnchor="middle" fontSize="10.5" fill={rock} fontWeight="bold">Rockwell C (HRC)</text>
+      <polygon points="241,34 269,34 255,58" fill="oklch(0.92 0.04 140)" stroke={rock} strokeWidth="1.4" />
+      <Arrow x1={255} y1={18} x2={255} y2={33} w={2} s={7} />
+      <text x="262" y="28" fontSize="10" fill={RED_TXT} fontWeight="bold">F</text>
+      <polygon points="245,60 265,60 255,72" fill="oklch(0.55 0.04 250)" />
+      <path d="M 270 60.8 H 278 M 270 72 H 278 M 274 60.8 V 72" stroke={RED_TXT} strokeWidth="1" fill="none" />
+      <text x="282" y="73" fontSize="9" fill={RED_TXT} fontWeight="bold">깊이 h</text>
+      <text x="255" y="109" textAnchor="middle" fontSize="10" fill={rock} fontStyle="italic">HRC = 100 − h/0.002</text>
+      <line x1="118" y1="47" x2="222" y2="47" stroke={INK} strokeWidth="0.9" strokeDasharray="3 2" />
+      <text x="170" y="41" textAnchor="middle" fontSize="9" fill={TXT}>ASTM E140 환산표</text>
     </svg>
   );
 }
 
 function PVIllust({ shape }: { shape: string }) {
-  /* R141a — Wall thickness t 명시 + 내압 화살표 + σ_hoop / σ_axial 구분 */
+  const wall = 'oklch(0.86 0.04 250)', edge = TXT, inside = 'oklch(0.95 0.025 220)', blue = 'oklch(0.45 0.15 220)', green = 'oklch(0.4 0.18 140)';
   return (
-    <svg viewBox="0 0 220 88" className="w-full h-[78px] mb-2">
+    <svg viewBox="0 0 340 122" className="w-full h-[148px] mb-2" role="img" aria-label={shape === 'cyl' ? '원통형 압력용기 — 후프 응력과 축 응력' : '구형 압력용기 — 모든 방향의 응력이 같다'}>
       {shape === 'cyl' ? (
         <>
-          {/* Cylinder side view + wall thickness */}
-          <rect x="40" y="24" width="140" height="40" fill="oklch(0.86 0.04 250)" stroke="oklch(0.3 0.04 250)" strokeWidth="1.4" />
-          <rect x="44" y="28" width="132" height="32" fill="oklch(0.95 0.025 220)" stroke="oklch(0.45 0.12 220)" strokeWidth="0.6" strokeDasharray="3 2" />
-          {/* End caps (3D hint) */}
-          <ellipse cx="40" cy="44" rx="6" ry="20" fill="oklch(0.86 0.04 250)" stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
-          <ellipse cx="180" cy="44" rx="6" ry="20" fill="oklch(0.9 0.04 250 / 0.5)" stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
-          {/* Wall thickness t indicator */}
-          <line x1="40" y1="68" x2="44" y2="68" stroke="oklch(0.5 0.22 30)" strokeWidth="1.2" />
-          <line x1="42" y1="68" x2="42" y2="74" stroke="oklch(0.5 0.22 30)" strokeWidth="0.8" />
-          <text x="42" y="82" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">t</text>
-          {/* Hoop arrows (around top circumference) */}
-          <g stroke="oklch(0.5 0.22 30)" strokeWidth="1.8" fill="none">
-            <path d="M 80 18 Q 90 10 110 10 Q 130 10 140 18" markerEnd="url(#hoopArr)" />
-            <path d="M 140 70 Q 130 78 110 78 Q 90 78 80 70" markerEnd="url(#hoopArr)" />
-          </g>
-          <text x="110" y="8" textAnchor="middle" fontSize="9" fill="oklch(0.4 0.22 30)" fontWeight="bold">σ_hoop = p·D/(2t)</text>
-          {/* Axial arrows */}
-          <g stroke="oklch(0.4 0.18 140)" strokeWidth="1.4">
-            <line x1="30" y1="44" x2="20" y2="44" markerEnd="url(#axArr)" />
-            <line x1="190" y1="44" x2="200" y2="44" markerEnd="url(#axArr)" />
-          </g>
-          <text x="14" y="40" fontSize="8" fill="oklch(0.35 0.18 140)" fontWeight="bold">σ_axial</text>
-          <text x="100" y="86" textAnchor="middle" fontSize="8" fill="oklch(0.3 0.04 250)" fontStyle="italic">σ_axial = p·D/(4t) = ½·σ_hoop</text>
-          {/* Inner pressure radial arrows */}
-          <g stroke="oklch(0.45 0.15 220)" strokeWidth="1">
-            {[34, 44, 54].map((y, i) => <line key={'p'+i} x1="80" y1={y} x2="140" y2={y} strokeDasharray="3 2" markerEnd="url(#pArr)" markerStart="url(#pArr)" />)}
-          </g>
-          <text x="110" y="44" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.15 220)" fontWeight="bold">p</text>
+          <rect x="90" y="34" width="160" height="52" fill={wall} stroke={edge} strokeWidth="1.4" />
+          <rect x="94" y="39" width="152" height="42" fill={inside} stroke={blue} strokeWidth="0.6" strokeDasharray="3 2" />
+          <ellipse cx="90" cy="60" rx="7" ry="26" fill={wall} stroke={edge} strokeWidth="1.2" />
+          <ellipse cx="250" cy="60" rx="7" ry="26" fill="oklch(0.9 0.04 250)" stroke={edge} strokeWidth="1.2" />
+          <path d="M 128 29 Q 170 14 206 27" fill="none" stroke={RED} strokeWidth="1.8" />
+          <Arrow x1={203} y1={26} x2={213} y2={30} w={1.8} />
+          <text x="170" y="12" textAnchor="middle" fontSize="10.5" fill={RED_TXT} fontWeight="bold">σ_hoop = p·D/(2t)</text>
+          <Arrow x1={80} y1={60} x2={58} y2={60} c={green} /><Arrow x1={260} y1={60} x2={282} y2={60} c={green} />
+          <text x="53" y="63.5" textAnchor="end" fontSize="9.5" fill="oklch(0.35 0.18 140)" fontWeight="bold">σ_axial</text>
+          <text x="287" y="63.5" fontSize="9.5" fill="oklch(0.35 0.18 140)" fontWeight="bold">σ_axial</text>
+          {[136, 204].map((x) => <g key={x}><Arrow x1={x} y1={55} x2={x} y2={41} c={blue} w={1.1} s={5} /><Arrow x1={x} y1={65} x2={x} y2={79} c={blue} w={1.1} s={5} /></g>)}
+          <text x="170" y="64" textAnchor="middle" fontSize="11" fill="oklch(0.35 0.15 220)" fontWeight="bold">p</text>
+          <path d="M 112 81 V 86" stroke={RED} strokeWidth="2.4" /><line x1="112" y1="86" x2="112" y2="93" stroke={RED} strokeWidth="0.8" />
+          <text x="112" y="102" textAnchor="middle" fontSize="10" fill={RED_TXT} fontWeight="bold">t</text>
+          <text x="200" y="110" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">σ_axial = p·D/(4t) = ½·σ_hoop</text>
         </>
       ) : (
         <>
-          {/* Sphere */}
-          <circle cx="110" cy="44" r="28" fill="oklch(0.86 0.04 250)" stroke="oklch(0.3 0.04 250)" strokeWidth="1.4" />
-          <circle cx="110" cy="44" r="24" fill="oklch(0.95 0.025 220)" stroke="oklch(0.45 0.12 220)" strokeWidth="0.6" strokeDasharray="3 2" />
-          <ellipse cx="110" cy="44" rx="28" ry="6" fill="none" stroke="oklch(0.5 0.04 250)" strokeWidth="0.6" strokeDasharray="2 2" />
-          {/* Radial pressure arrows (8 directions, equal magnitude) */}
-          <g stroke="oklch(0.5 0.22 30)" strokeWidth="1.4">
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => {
-              const rad = a * Math.PI / 180;
-              const x = 110 + Math.cos(rad) * 36;
-              const y = 44 + Math.sin(rad) * 36;
-              const xi = 110 + Math.cos(rad) * 28;
-              const yi = 44 + Math.sin(rad) * 28;
-              return <line key={i} x1={xi} y1={yi} x2={x} y2={y} markerEnd="url(#sphArr)" />;
-            })}
-          </g>
-          {/* Wall thickness t indicator */}
-          <line x1="82" y1="44" x2="86" y2="44" stroke="oklch(0.4 0.22 30)" strokeWidth="1.2" />
-          <text x="76" y="40" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">t</text>
-          {/* Inner pressure */}
-          <text x="110" y="46" textAnchor="middle" fontSize="9" fill="oklch(0.35 0.15 220)" fontWeight="bold">p</text>
-          <text x="110" y="80" textAnchor="middle" fontSize="9" fill="oklch(0.4 0.22 30)" fontWeight="bold">σ = p·D/(4t) — 모든 방향 동일</text>
-          <text x="110" y="8" textAnchor="middle" fontSize="8" fill="oklch(0.3 0.04 250)" fontStyle="italic">최적 (같은 재료로 cylinder 대비 ½ 응력)</text>
+          <text x="170" y="12" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">지름·두께가 같으면 원통 후프 응력의 절반</text>
+          <circle cx="170" cy="61" r="36" fill={wall} stroke={edge} strokeWidth="1.4" />
+          <circle cx="170" cy="61" r="31" fill={inside} stroke={blue} strokeWidth="0.6" strokeDasharray="3 2" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+            const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+            return <Arrow key={a} x1={170 + c * 13} y1={61 + s * 13} x2={170 + c * 29} y2={61 + s * 29} c={blue} w={1.1} s={5} />;
+          })}
+          <text x="170" y="65" textAnchor="middle" fontSize="11" fill="oklch(0.35 0.15 220)" fontWeight="bold">p</text>
+          <path d="M 134 61 H 139" stroke={RED} strokeWidth="2.4" /><line x1="126" y1="61" x2="134" y2="61" stroke={RED} strokeWidth="0.8" />
+          <text x="120" y="64.5" textAnchor="middle" fontSize="10" fill={RED_TXT} fontWeight="bold">t</text>
+          <text x="170" y="114" textAnchor="middle" fontSize="10.5" fill={RED_TXT} fontWeight="bold">σ = p·D/(4t) — 모든 방향이 같다</text>
         </>
       )}
-      <defs>
-        <marker id="hoopArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.5 0.22 30)" /></marker>
-        <marker id="sphArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.5 0.22 30)" /></marker>
-        <marker id="axArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="oklch(0.4 0.18 140)" /></marker>
-        <marker id="pArr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="oklch(0.45 0.15 220)" /></marker>
-      </defs>
     </svg>
   );
 }
@@ -635,34 +523,22 @@ function LMPCalc() {
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Larson-Miller parameter (creep 수명)</p>
       <p className="text-[11px] text-muted-foreground mb-3">LMP = T·(C+log₁₀ t)/1000 — 같은 응력의 다른 (T,t) 예측. C 는 보통 20 을 쓰고 자료에 따라 20~30 입니다. <b>LMP 값을 빌려 올 때는 그 값을 만든 C 를 함께 넣어야 합니다</b> — C 가 다르면 숫자끼리 견줄 수 없습니다.</p>
-      {/* R141a — Master curve + 다중 (T,t) data point + (T1,t1) → (T2,t2) 화살표 */}
-      <svg viewBox="0 0 280 80" className="w-full h-[68px] mb-2">
-        {/* axes */}
-        <line x1="30" y1="62" x2="270" y2="62" stroke="oklch(0.4 0.04 250)" strokeWidth="1.2" />
-        <line x1="30" y1="10" x2="30" y2="62" stroke="oklch(0.4 0.04 250)" strokeWidth="1.2" />
-        {/* grid */}
-        {[20, 35, 50].map(y=><line key={'gy'+y} x1="30" y1={y} x2="270" y2={y} stroke="oklch(0.92 0.012 250)" strokeDasharray="2 3" />)}
-        {[80, 130, 180, 230].map(x=><line key={'gx'+x} x1={x} y1="10" x2={x} y2="62" stroke="oklch(0.92 0.012 250)" strokeDasharray="2 3" />)}
-        {/* master curve (log σ vs LMP) */}
-        <path d="M 30 18 Q 100 28 200 50 L 270 60" fill="none" stroke="oklch(0.45 0.15 220)" strokeWidth="2.2" />
-        {/* multiple (T,t) data points along curve */}
-        <g fill="oklch(0.45 0.15 220)">
-          <circle cx="60" cy="22" r="2.5" />
-          <circle cx="110" cy="32" r="2.5" />
-          <circle cx="170" cy="44" r="2.5" />
-          <circle cx="230" cy="55" r="2.5" />
-        </g>
-        {/* T1,t1 → T2,t2 (same LMP horizontal projection) */}
-        <line x1="60" y1="22" x2="60" y2="62" stroke="oklch(0.5 0.22 30)" strokeWidth="0.7" strokeDasharray="2 2" />
-        <text x="60" y="72" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">(T₁,t₁)</text>
-        <line x1="170" y1="44" x2="170" y2="62" stroke="oklch(0.4 0.18 140)" strokeWidth="0.7" strokeDasharray="2 2" />
-        <text x="170" y="72" textAnchor="middle" fontSize="8" fill="oklch(0.35 0.18 140)" fontWeight="bold">(T₂,t₂) — 같은 σ</text>
-        {/* labels */}
-        <text x="22" y="14" fontSize="8" fill="oklch(0.3 0.04 250)" fontWeight="bold">log σ</text>
-        <text x="22" y="22" fontSize="7" fill="oklch(0.5 0.04 250)">높음</text>
-        <text x="22" y="60" fontSize="7" fill="oklch(0.5 0.04 250)">낮음</text>
-        <text x="270" y="76" textAnchor="end" fontSize="9" fill="oklch(0.3 0.04 250)" fontWeight="bold">LMP = T(C+log t)/1000 →</text>
-        <text x="150" y="22" fontSize="9" fill="oklch(0.35 0.15 220)" fontStyle="italic">master curve (σ_rupture)</text>
+      {/* 같은 응력이면 LMP 가 같으므로 (T₁,t₁) 과 (T₂,t₂) 는 곡선의 같은 한 점이다. */}
+      <svg viewBox="0 0 340 120" className="w-full h-[146px] mb-2" role="img" aria-label="Larson-Miller 마스터 곡선 — 같은 응력이면 LMP 가 같다">
+        <line x1="42" y1="86" x2="328" y2="86" stroke="oklch(0.4 0.04 250)" strokeWidth="1.2" />
+        <line x1="42" y1="16" x2="42" y2="86" stroke="oklch(0.4 0.04 250)" strokeWidth="1.2" />
+        {[103, 164, 225, 286].map(x=><line key={'gx'+x} x1={x} y1="16" x2={x} y2="86" stroke="oklch(0.92 0.012 250)" strokeDasharray="2 3" />)}
+        <path d="M 42 22 Q 130 34 230 62 L 322 80" fill="none" stroke="oklch(0.45 0.15 220)" strokeWidth="2.2" />
+        <line x1="42" y1="49.1" x2="181" y2="49.1" stroke="oklch(0.5 0.22 30)" strokeWidth="0.8" strokeDasharray="2 2" />
+        <line x1="181" y1="49.1" x2="181" y2="86" stroke="oklch(0.5 0.22 30)" strokeWidth="0.8" strokeDasharray="2 2" />
+        <circle cx="181" cy="49.1" r="3.5" fill="oklch(0.5 0.22 30)" />
+        <text x="42" y="11" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontWeight="bold">log σ</text>
+        <text x="37" y="26" textAnchor="end" fontSize="8.5" fill="oklch(0.5 0.04 250)">높음</text>
+        <text x="37" y="52" textAnchor="end" fontSize="8.5" fill="oklch(0.4 0.22 30)" fontWeight="bold">같은 σ</text>
+        <text x="37" y="85" textAnchor="end" fontSize="8.5" fill="oklch(0.5 0.04 250)">낮음</text>
+        <text x="196" y="36" fontSize="9.5" fill="oklch(0.35 0.15 220)" fontStyle="italic">master curve (σ_rupture)</text>
+        <text x="181" y="98" textAnchor="middle" fontSize="9" fill="oklch(0.4 0.22 30)" fontWeight="bold">(T₁, t₁) 과 (T₂, t₂) 의 LMP 가 같다</text>
+        <text x="328" y="114" textAnchor="end" fontSize="9.5" fill="oklch(0.3 0.04 250)" fontWeight="bold">LMP = T(C + log t)/1000 →</text>
       </svg>
       <div className="grid grid-cols-2 gap-2 mb-2 text-[12px]">
         <NumField id="lmp-T" label="온도 T (°C)" value={T} onChange={setT} issue={issueOf(issues, 'T')} />
@@ -696,41 +572,52 @@ function MohrCalc() {
   const [txy, setTxy] = useState(30);
   // Mohr's circle — lib/engineering-calcs.
   const { center, R, s1, s2, tauMax: tmax, tauMaxAbs, angleDeg: angle } = mohrCircle(sx, sy, txy);
-  // SVG scale
-  const sw = 280, sh = 180;
-  const cx = sw / 2, cy = sh / 2 + 10;
-  const scale = (sh - 50) / (R * 2 + 20);
+  /* 그림 — 원의 크기는 고정하고 τ 축(σ = 0)이 원에서 얼마나 떨어졌는지로 평균응력을 보인다.
+     이름표는 응력점이 놓인 사분면의 바깥쪽에 둔다. 안쪽에 두면 연결선·축과 겹친다. */
+  const sw = 360, sh = 216, cx = sw / 2, cy = sh / 2 + 6;
+  const r = R > 1e-9 ? 74 : 0, k = r ? r / R : 0;
+  const tauX = cx - center * k;
+  const showTau = r > 0 && tauX > 14 && tauX < sw - 14;
+  const pts = [
+    { name: '(σ_x, τ_xy)', x: cx + (sx - center) * k, y: cy - txy * k, right: sx >= sy, up: txy >= 0 },
+    { name: '(σ_y, −τ_xy)', x: cx + (sy - center) * k, y: cy + txy * k, right: sx < sy, up: txy < 0 },
+  ];
+  const rightUp = pts[0].right === pts[0].up;
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Mohr's circle (주응력·최대 전단)</p>
       <p className="text-[11px] text-muted-foreground mb-3">2D 응력 상태 → 주응력 σ₁·σ₂, 최대 전단 τ_max, 회전각.</p>
-      {/* R141a — Mohr 원 가시성 ↑: τ_max line + 회전각 2θ + (σ_x, τ_xy) ↔ (σ_y, -τ_xy) connection */}
-      <svg viewBox={`0 0 ${sw} ${sh}`} className="w-full h-36 mb-2 border border-border rounded bg-white">
+      <svg viewBox={`0 0 ${sw} ${sh}`} className="w-full h-[216px] mb-2 border border-border rounded bg-white" role="img" aria-label="Mohr 원 — 응력점, 주응력, 최대 전단">
         {/* axes */}
-        <line x1="0" y1={cy} x2={sw} y2={cy} stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
-        <line x1={cx} y1="10" x2={cx} y2={sh - 10} stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
-        <text x={sw - 4} y={cy - 4} textAnchor="end" fontSize="10" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ</text>
-        <text x={cx + 4} y="14" fontSize="10" fill="oklch(0.3 0.04 250)" fontWeight="bold">τ</text>
-        {/* circle */}
-        <circle cx={cx} cy={cy} r={R * scale} fill="oklch(0.97 0.025 220 / 0.5)" stroke="oklch(0.45 0.15 220)" strokeWidth="2" />
-        {/* τ_max horizontal line */}
-        <line x1={cx - R * scale} y1={cy - R * scale} x2={cx + R * scale} y2={cy - R * scale} stroke="oklch(0.5 0.18 140)" strokeWidth="0.8" strokeDasharray="3 2" />
-        <text x={cx} y={cy - R * scale - 3} textAnchor="middle" fontSize="9" fill="oklch(0.35 0.18 140)" fontWeight="bold">τ_max = R</text>
-        {/* (σ_x, τ_xy) and (σ_y, -τ_xy) connection line through center */}
-        <line x1={cx + (sx - center) * scale} y1={cy - txy * scale} x2={cx + (sy - center) * scale} y2={cy + txy * scale} stroke="oklch(0.5 0.22 30)" strokeWidth="0.8" strokeDasharray="2 2" />
-        {/* current stress point markers */}
-        <circle cx={cx + (sx - center) * scale} cy={cy - txy * scale} r="4.5" fill="oklch(0.5 0.22 30)" stroke="white" strokeWidth="1.2" />
-        <text x={cx + (sx - center) * scale + 6} y={cy - txy * scale - 3} fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">(σ_x, τ_xy)</text>
-        <circle cx={cx + (sy - center) * scale} cy={cy + txy * scale} r="4.5" fill="oklch(0.5 0.22 30)" stroke="white" strokeWidth="1.2" />
-        <text x={cx + (sy - center) * scale + 6} y={cy + txy * scale + 12} fontSize="8" fill="oklch(0.4 0.22 30)" fontWeight="bold">(σ_y, −τ_xy)</text>
-        {/* sigma1 / sigma2 ticks */}
-        <line x1={cx + R * scale} y1={cy - 4} x2={cx + R * scale} y2={cy + 4} stroke="oklch(0.35 0.15 220)" strokeWidth="2" />
-        <text x={cx + R * scale} y={cy + 15} textAnchor="middle" fontSize="11" fill="oklch(0.3 0.15 220)" fontWeight="bold">σ₁</text>
-        <line x1={cx - R * scale} y1={cy - 4} x2={cx - R * scale} y2={cy + 4} stroke="oklch(0.35 0.15 220)" strokeWidth="2" />
-        <text x={cx - R * scale} y={cy + 15} textAnchor="middle" fontSize="11" fill="oklch(0.3 0.15 220)" fontWeight="bold">σ₂</text>
-        {/* center marker */}
-        <circle cx={cx} cy={cy} r="2" fill="oklch(0.3 0.04 250)" />
-        <text x={cx} y={cy + 14} textAnchor="middle" fontSize="8" fill="oklch(0.4 0.04 250)">C=(σ_x+σ_y)/2</text>
+        <line x1="8" y1={cy} x2={sw - 8} y2={cy} stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
+        <text x={sw - 10} y={cy - 6} textAnchor="end" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ</text>
+        {showTau && <line x1={tauX} y1="18" x2={tauX} y2={sh - 8} stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />}
+        {showTau && <text x={tauX} y="13" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">τ</text>}
+        {r === 0 ? (
+          <>
+            <circle cx={cx} cy={cy} r="4.5" fill="oklch(0.5 0.22 30)" />
+            <text x={cx} y={cy - 14} textAnchor="middle" fontSize="10" fill="oklch(0.4 0.22 30)" fontWeight="bold">σ₁ = σ₂ — 원이 한 점이 되고 면내 전단이 없다</text>
+          </>
+        ) : (
+          <>
+            <circle cx={cx} cy={cy} r={r} fill="oklch(0.97 0.025 220 / 0.5)" stroke="oklch(0.45 0.15 220)" strokeWidth="2" />
+            <line x1={cx - r} y1={cy - r} x2={cx + r} y2={cy - r} stroke="oklch(0.5 0.18 140)" strokeWidth="0.8" strokeDasharray="3 2" />
+            <text className="svg-text-bg" x={rightUp ? cx - 14 : cx + 14} y={cy - r - 6} textAnchor={rightUp ? 'end' : 'start'} fontSize="10" fill="oklch(0.35 0.18 140)" fontWeight="bold">τ_max = R</text>
+            <line x1={pts[0].x} y1={pts[0].y} x2={pts[1].x} y2={pts[1].y} stroke="oklch(0.5 0.22 30)" strokeWidth="0.8" strokeDasharray="2 2" />
+            {pts.map((p) => (
+              <g key={p.name}>
+                <circle cx={p.x} cy={p.y} r="4.5" fill="oklch(0.5 0.22 30)" stroke="white" strokeWidth="1.2" />
+                <text className="svg-text-bg" x={p.x + (p.right ? 9 : -9)} y={p.y + (p.up ? -6 : 13)} textAnchor={p.right ? 'start' : 'end'} fontSize="10" fill="oklch(0.4 0.22 30)" fontWeight="bold">{p.name}</text>
+              </g>
+            ))}
+            <line x1={cx + r} y1={cy - 4} x2={cx + r} y2={cy + 4} stroke="oklch(0.35 0.15 220)" strokeWidth="2" />
+            <text className="svg-text-bg" x={cx + r + 6} y={rightUp ? cy + 15 : cy - 6} fontSize="12" fill="oklch(0.3 0.15 220)" fontWeight="bold">σ₁</text>
+            <line x1={cx - r} y1={cy - 4} x2={cx - r} y2={cy + 4} stroke="oklch(0.35 0.15 220)" strokeWidth="2" />
+            <text className="svg-text-bg" x={cx - r - 6} y={rightUp ? cy - 6 : cy + 15} textAnchor="end" fontSize="12" fill="oklch(0.3 0.15 220)" fontWeight="bold">σ₂</text>
+            <circle cx={cx} cy={cy} r="2" fill="oklch(0.3 0.04 250)" />
+            <text x={rightUp ? cx + 6 : cx - 6} y={cy + 13} textAnchor={rightUp ? 'start' : 'end'} fontSize="8.5" fill="oklch(0.4 0.04 250)">(σ_x+σ_y)/2</text>
+          </>
+        )}
       </svg>
       <div className="grid grid-cols-3 gap-2 mb-2 text-[12px]">
         <NumField id="mohr-sx" label="σ_x (MPa)" value={sx} onChange={(v) => setSx(Number.isFinite(v) ? v : 0)} />
@@ -828,8 +715,8 @@ function SchaefflerCalc() {
 
         {/* 5) Boundary labels */}
         <g>
-          <rect x={X(26)-30} y={Y(A(26))-7} width="60" height="13" fill="white" fillOpacity="0.92" rx="2" stroke="#1d4ed8" strokeWidth="0.5" />
-          <text x={X(26)} y={Y(A(26))+3} textAnchor="middle" fontSize="10" fill="#1d4ed8" fontWeight="bold">0 % ferrite</text>
+          <rect x={X(30.5)-30} y={Y(A(30.5))-7} width="60" height="13" fill="white" fillOpacity="0.92" rx="2" stroke="#1d4ed8" strokeWidth="0.5" />
+          <text x={X(30.5)} y={Y(A(30.5))+3} textAnchor="middle" fontSize="10" fill="#1d4ed8" fontWeight="bold">0 % ferrite</text>
         </g>
         <g>
           <rect x={X(34)-35} y={Y(F(34))-7} width="70" height="13" fill="white" fillOpacity="0.92" rx="2" stroke="#b91c1c" strokeWidth="0.5" />
@@ -841,26 +728,22 @@ function SchaefflerCalc() {
         </g>
 
         {/* 6) Phase zone labels */}
-        <text x={X(3)} y={Y(29)} fontSize="13" fontWeight="bold" fill="#1e3a8a" stroke="white" strokeWidth="3" paintOrder="stroke">γ Austenite</text>
-        <text x={X(34)} y={Y(2)} fontSize="13" fontWeight="bold" fill="#7f1d1d" stroke="white" strokeWidth="3" paintOrder="stroke" textAnchor="middle">α Ferrite</text>
-        <text x={X(3)} y={Y(4)} fontSize="13" fontWeight="bold" fill="#7c2d12" stroke="white" strokeWidth="3" paintOrder="stroke">α′ Martensite</text>
-        <text x={X(17)} y={Y(2.5)} fontSize="10" fontWeight="bold" fill="#9a3412" stroke="white" strokeWidth="3" paintOrder="stroke" textAnchor="middle">M+F</text>
-        <text x={X(28)} y={Y(20)} fontSize="13" fontWeight="bold" fill="#064e3b" stroke="white" strokeWidth="3" paintOrder="stroke" textAnchor="middle">A + F</text>
-        <text x={X(28)} y={Y(17.5)} fontSize="10" fontStyle="italic" fill="#065f46" stroke="white" strokeWidth="3" paintOrder="stroke" textAnchor="middle">(Duplex)</text>
+        <text x={X(3)} y={Y(28.5)} fontSize="13" fontWeight="bold" fill="#1e3a8a">γ Austenite</text>
+        <text x={X(34.5)} y={Y(2)} fontSize="13" fontWeight="bold" fill="#7f1d1d" textAnchor="middle">α Ferrite</text>
+        <text x={X(1)} y={Y(5)} fontSize="12" fontWeight="bold" fill="#7c2d12">α′ Martensite</text>
+        <text x={X(17)} y={Y(2.5)} fontSize="10" fontWeight="bold" fill="#9a3412" textAnchor="middle">M+F</text>
+        <text x={X(33)} y={Y(19)} fontSize="13" fontWeight="bold" fill="#064e3b" textAnchor="middle">A + F</text>
+        <text x={X(33)} y={Y(16.5)} fontSize="10" fontStyle="italic" fill="#065f46" textAnchor="middle">(Duplex)</text>
 
-        {/* 7) User point */}
-        {res && (
-          <>
-            <circle cx={X(Math.min(40, res.crEq))} cy={Y(clampY(res.niEq))} r="9" fill="white" stroke="#dc2626" strokeWidth="3" />
-            <circle cx={X(Math.min(40, res.crEq))} cy={Y(clampY(res.niEq))} r="5" fill="#dc2626" />
-            <text x={X(Math.min(40, res.crEq)) + 12} y={Y(clampY(res.niEq)) - 5} fontSize="11" fontWeight="bold" fill="#7f1d1d" stroke="white" strokeWidth="3" paintOrder="stroke">현재 조성</text>
-          </>
-        )}
+        {/* 7) User point — 이름은 도표 밖 범례에 둔다. 점 옆에 두면 조성에 따라 영역 이름을 덮는다. */}
+        {res && <circle cx={X(Math.min(40, res.crEq))} cy={Y(clampY(res.niEq))} r="6.5" fill="none" stroke="#dc2626" strokeWidth="2.5" />}
+        {res && <circle cx={X(Math.min(40, res.crEq))} cy={Y(clampY(res.niEq))} r="2.5" fill="#dc2626" />}
+        <circle cx={sw - 66} cy={12} r="4.5" fill="none" stroke="#dc2626" strokeWidth="2" /><circle cx={sw - 66} cy={12} r="1.8" fill="#dc2626" />
+        <text x={sw - 57} y={16} fontSize="11" fontWeight="bold" fill="#7f1d1d">현재 조성</text>
 
         {/* 8) Axis labels */}
         <text x={(X(0) + X(40)) / 2} y={sh - 6} textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e293b">Cr-eq = Cr + Mo + 1.5 Si + 0.5 Nb  (%)</text>
-        <text x={4} y={16} fontSize="11" fontWeight="bold" fill="#1e293b">Ni-eq (%)</text>
-        <text x={4} y={28} fontSize="9" fill="#64748b">= Ni + 30C + 30N + 0.5Mn</text>
+        <text x={8} y={16} fontSize="11" fontWeight="bold" fill="#1e293b">Ni-eq = Ni + 30C + 30N + 0.5Mn  (%)</text>
       </svg>
       <p className="text-[10px] text-muted-foreground -mt-1 mb-1 leading-tight">
         <span className="inline-block w-3 h-0.5 bg-[#1d4ed8] align-middle mr-1"/> 0% ferrite (γ↔A+F)  ·

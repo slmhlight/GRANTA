@@ -117,7 +117,7 @@ function LoadArrow({ axis, cx, cy, h }: { axis?: 'strong' | 'weak'; cx: number; 
       <g className="stroke-rose-500" strokeWidth="2.4" fill="none">
         <line x1={x} y1={y0} x2={x} y2={y1} />
         <polyline points={`${x - 4},${y1 - 6} ${x},${y1} ${x + 4},${y1 - 6}`} />
-        <text x={x + 6} y={y0 + 12} fontSize="11" className="fill-rose-500 font-bold" fontFamily="monospace">F</text>
+        <text x={x + 8} y={y0 + 10} fontSize="11" className="fill-rose-500 stroke-none font-bold">F</text>
       </g>
     );
   } else {
@@ -127,7 +127,7 @@ function LoadArrow({ axis, cx, cy, h }: { axis?: 'strong' | 'weak'; cx: number; 
       <g className="stroke-rose-500" strokeWidth="2.4" fill="none">
         <line x1={x0} y1={y} x2={x1} y2={y} />
         <polyline points={`${x1 - 6},${y - 4} ${x1},${y} ${x1 - 6},${y + 4}`} />
-        <text x={x0 - 2} y={y + 4} fontSize="11" className="fill-rose-500 font-bold" fontFamily="monospace">F</text>
+        <text x={x0 - 4} y={y + 4} fontSize="11" textAnchor="end" className="fill-rose-500 stroke-none font-bold">F</text>
       </g>
     );
   }
@@ -136,13 +136,13 @@ function LoadArrow({ axis, cx, cy, h }: { axis?: 'strong' | 'weak'; cx: number; 
 /** 중립축 라벨 — 현재 활성 축에 "x (강축)" 또는 "y (약축)" 표기 (NB9). */
 function AxisLabel({ axis, hasAxes, isWeakOrientation }: { axis?: 'strong' | 'weak'; hasAxes?: boolean; isWeakOrientation: boolean }) {
   if (!hasAxes) return null;
-  // 약축 모드면 중립축은 수직 (가운데 100, 위 14~106). 강축이면 수평 (60).
+  // 단면은 y 10 아래에만 그려지므로 이름은 그 위 여백(viewBox 가 -14 부터)에 둔다.
   // AUD F17 — 중립축 라벨도 방향만 표기 (강·약 판정은 치수로 계산한 배지가 담당).
   const text = axis === 'weak' ? 'y (b 방향 하중)' : 'x (h 방향 하중)';
   if (isWeakOrientation) {
-    return <text x="106" y="20" fontSize="9" className="fill-emerald-600 font-bold" fontFamily="monospace">{text}</text>;
+    return <text x="106" y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
   }
-  return <text x="4" y="12" fontSize="9" className="fill-emerald-600 font-bold" fontFamily="monospace">{text}</text>;
+  return <text x="4" y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
 }
 
 /** 단면 SVG 큰 미리보기 — 현재 선택한 단면·치수·하중 방향을 시각화.
@@ -152,12 +152,8 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
   const stroke = 'stroke-accent';
   const fill = 'fill-accent/25';
   const txt = 'fill-foreground';
-  // 라벨에 white background pill — SVG 위 글자 가독성 ↑
   const label = (x: number, y: number, t: string, anchor: 'start' | 'middle' | 'end' = 'middle') => (
-    <g>
-      <text x={x} y={y} fontSize="10" textAnchor={anchor} className="fill-white stroke-white" strokeWidth="3" paintOrder="stroke fill" fontFamily="monospace" fontWeight="600">{t}</text>
-      <text x={x} y={y} fontSize="10" textAnchor={anchor} className={`${txt} font-semibold`} fontFamily="monospace">{t}</text>
-    </g>
+    <text x={x} y={y} fontSize="10" textAnchor={anchor} className={`${txt} stroke-background font-semibold`} strokeWidth="3" paintOrder="stroke fill">{t}</text>
   );
   const dash = 'stroke-foreground/30';
   switch (id) {
@@ -168,16 +164,16 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const x0 = 100 - W / 2, y0 = 60 - H / 2;
       const isWeak = hasAxes && axis === 'weak';
       return (
-        <svg viewBox="0 0 230 140" className="w-full h-full">
+        <svg viewBox="0 -14 230 146" className="w-full h-full">
           <rect x={x0} y={y0} width={W} height={H} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           {/* 중립축: 강축이면 수평, 약축이면 수직 (하중에 직각). */}
           {isWeak
-            ? <line x1="100" y1="14" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
-            : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
-          <text x={isWeak ? 104 : 4} y={isWeak ? 118 : 56} fontSize="9" className={txt}>중립축</text>
+            ? <line x1="100" y1="-12" x2="100" y2={y0 + H + 3} strokeDasharray="3 2" className={dash} strokeWidth="1" />
+            : <line x1="4" y1="60" x2="196" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
+          <text x={isWeak ? 94 : 4} y={isWeak ? -4 : 56} fontSize="9" textAnchor={isWeak ? 'end' : 'start'} className={txt}>중립축</text>
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, y0 + H + 14, `b = ${b} mm`)}
-          {label(x0 + W + (isWeak ? 34 : 6), y0 + H / 2 + (isWeak ? 16 : 3), `h = ${h} mm`, 'start')}
+          {label(x0 + W + 6, isWeak ? 63 : 55, `h = ${h} mm`, 'start')}
           <LoadArrow axis={hasAxes ? axis : undefined} cx={100} cy={60} h={isWeak ? W : H} />
         </svg>
       );
@@ -186,7 +182,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const a = dims.a ?? 12;
       const scale = 100 / a; const A = a * scale;
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <rect x={100 - A / 2} y={60 - A / 2} width={A} height={A} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />
           {label(100, 60 + A / 2 + 14, `a = ${a} mm`)}
@@ -197,7 +193,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const d = dims.d ?? 10;
       const scale = 100 / d; const r = d * scale / 2;
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <circle cx="100" cy="60" r={r} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />
           {label(100, 60 + r + 14, `d = ${d} mm`)}
@@ -208,7 +204,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const D = dims.D ?? 20, di = dims.d ?? 16;
       const scale = 100 / D; const R = D * scale / 2; const ri = di * scale / 2;
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <circle cx="100" cy="60" r={R} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           <circle cx="100" cy="60" r={ri} className="fill-background stroke-accent" strokeWidth="1.4" />
           <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />
@@ -218,15 +214,15 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
     }
     case 'box': {
       const B = dims.B ?? 30, H = dims.H ?? 20, b = dims.bi ?? 24, h = dims.hi ?? 14;
-      const scale = 120 / Math.max(B, H); const W = B * scale, He = H * scale, w = b * scale, he2 = h * scale;
+      const scale = Math.min(120 / B, 100 / H); const W = B * scale, He = H * scale, w = b * scale, he2 = h * scale;
       const x0 = 100 - W / 2, y0 = 60 - He / 2;
       const isWeak = hasAxes && axis === 'weak';
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <rect x={x0} y={y0} width={W} height={He} className={`${fill} ${stroke}`} strokeWidth="2.2" />
           <rect x={100 - w / 2} y={60 - he2 / 2} width={w} height={he2} className="fill-background stroke-accent" strokeWidth="1.4" />
           {isWeak
-            ? <line x1="100" y1="14" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
+            ? <line x1="100" y1="-12" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, y0 + He + 14, `B=${B}·H=${H}·b=${b}·h=${h}`)}
@@ -240,14 +236,14 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const xc = 100;
       const isWeak = hasAxes && axis === 'weak';
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <g className={`${fill} ${stroke}`} strokeWidth="2">
             <rect x={xc - BF / 2} y={60 - H / 2} width={BF} height={TF} />
             <rect x={xc - TW / 2} y={60 - H / 2 + TF} width={TW} height={H - 2 * TF} />
             <rect x={xc - BF / 2} y={60 + H / 2 - TF} width={BF} height={TF} />
           </g>
           {isWeak
-            ? <line x1="100" y1="14" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
+            ? <line x1="100" y1="-12" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, 60 + H / 2 + 14, `bf=${bf}·h=${h}·tf=${tf}·tw=${tw}`)}
@@ -261,14 +257,14 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const xL = 100 - (bf + tw) * scale / 2;
       const isWeak = hasAxes && axis === 'weak';
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <g className={`${fill} ${stroke}`} strokeWidth="2">
             <rect x={xL} y={60 - H / 2} width={TW} height={H} />
             <rect x={xL} y={60 - H / 2} width={BF + TW} height={TF} />
             <rect x={xL} y={60 + H / 2 - TF} width={BF + TW} height={TF} />
           </g>
           {isWeak
-            ? <line x1="100" y1="14" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
+            ? <line x1="100" y1="-12" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, 60 + H / 2 + 14, `bf=${bf}·h=${h}·tf=${tf}·tw=${tw}`)}
@@ -282,7 +278,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const scale = 100 / Math.max(bf, Htot); const BF = bf * scale, TF = tf * scale, TW = tw * scale, HW = hw * scale;
       const yTop = 60 - Htot * scale / 2;
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <g className={`${fill} ${stroke}`} strokeWidth="2">
             <rect x={100 - BF / 2} y={yTop} width={BF} height={TF} />
             <rect x={100 - TW / 2} y={yTop + TF} width={TW} height={HW} />
@@ -296,7 +292,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
       const scale = 90 / a; const A = a * scale, T = t * scale;
       const x0 = 100 - A / 2, y0 = 60 - A / 2;
       return (
-        <svg viewBox="0 0 200 140" className="w-full h-full">
+        <svg viewBox="0 -14 200 146" className="w-full h-full">
           <g className={`${fill} ${stroke}`} strokeWidth="2">
             <polygon points={`${x0},${y0} ${x0 + T},${y0} ${x0 + T},${y0 + A - T} ${x0 + A},${y0 + A - T} ${x0 + A},${y0 + A} ${x0},${y0 + A}`} />
           </g>

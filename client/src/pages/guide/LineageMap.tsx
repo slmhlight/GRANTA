@@ -18,6 +18,7 @@ const W_OVERVIEW = 960;
 const W_FAMILY = 720;
 /** 연도·부제·연결 라벨·시대 라벨 — 개요(960)가 xl 화면 프레임(약 920px)에 줄어도 10px 이상 남는 크기. */
 const SMALL_PX = 10.5;
+const ERA_FILL = 'oklch(0.975 0.004 250)';
 const ROUTE_STROKE: Record<string, string> = { direct: 'oklch(0.55 0.14 220)', cast: 'oklch(0.55 0.12 170)', am: 'oklch(0.6 0.15 50)' };
 
 const edgeKey = (e: LineageEdge) => `${e.from}>${e.to}`;
@@ -80,12 +81,11 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
         <svg viewBox={`0 0 ${W} ${layout.height}`} className={`block w-full xl:min-w-0 ${family ? 'min-w-[720px]' : 'min-w-[960px]'}`} role="group" aria-label="재료 개발 계보 흐름도">
           {layout.eras.map((era, i) => (
             <g key={era.label}>
-              {i % 2 === 0 && <rect x={0} y={era.y} width={W} height={era.h} fill="oklch(0.975 0.004 250)" />}
-              <text x={6} y={era.y + 12} fontSize={SMALL_PX} fontFamily="var(--font-mono)" fill="oklch(0.48 0.04 250)">{era.label}</text>
+              {i % 2 === 0 && <rect x={0} y={era.y} width={W} height={era.h} fill={ERA_FILL} />}
             </g>
           ))}
           <rect x={0} y={layout.lpbfTop} width={W} height={layout.height - layout.lpbfTop} fill="oklch(0.97 0.02 220)" />
-          <text x={6} y={layout.lpbfTop + 18} fontSize={11} fontWeight={700} fill="oklch(0.4 0.12 220)">LPBF 로 만들 수 있는 재료</text>
+          <text x={6} y={layout.lpbfTop + 18} fontSize={11} fontWeight={700} fill="oklch(0.4 0.12 220)">LPBF 로 만드는 재료</text>
           {layout.columns.map((c) => {
             const head = (
               <text x={c.x + c.w / 2} y={18} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="oklch(0.22 0.055 250)">
@@ -123,8 +123,12 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
             let label: { x: number; y: number } | null = null;
             if (layout.adjacent.has(k)) {
               const x = a.x + a.w / 2;
-              d = `M${x},${a.y + a.h} L${x},${b.y}`;
-              label = { x, y: (a.y + a.h + b.y) / 2 + 4 };
+              /* 첫 열에서는 이름이 다음 시대 이름과 같은 줄에 놓일 수 있다 — 그 줄 위로 올린다. */
+              const mid = (a.y + a.h + b.y) / 2 + 4;
+              const era = ca === 0 ? layout.eras.find((r) => mid > r.y - 2 && mid < r.y + 26) : undefined;
+              label = { x, y: era ? era.y - 3 : mid };
+              /* 선이 이름을 지나가지 않게 이름 자리에서 끊는다. */
+              d = e.label ? `M${x},${a.y + a.h} V${label.y - 9.5} M${x},${label.y + 3.5} V${b.y}` : `M${x},${a.y + a.h} V${b.y}`;
             } else if (ca !== cb) {
               // 열을 건널 때: 출발 열의 가장자리 틈으로 내려가, 도착 노드 위 빈 줄(또는 칩 높이)에서 옆으로.
               const col = layout.columns[ca];
@@ -148,14 +152,21 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
                   <title>{`${lineageLabel(e.from)} → ${lineageLabel(e.to)}${e.label ? ` · ${e.label}` : ''}${e.via ? ` (${e.via.map(lineageLabel).join(' → ')} 경유)` : ''}`}</title>
                 </path>
                 {label && e.label && (
-                  <text x={label.x} y={label.y} textAnchor="middle" fontSize={SMALL_PX} fill={hot ? 'oklch(0.22 0.055 250)' : 'oklch(0.45 0.04 250)'} fontWeight={hot ? 700 : 400}
-                    stroke="oklch(1 0 0)" strokeWidth={3} paintOrder="stroke">
+                  <text x={label.x} y={label.y} textAnchor="middle" fontSize={SMALL_PX} fill={hot ? 'oklch(0.22 0.055 250)' : 'oklch(0.45 0.04 250)'} fontWeight={hot ? 700 : 400}>
                     {fitText(e.label, a.w - 4, SMALL_PX)}
                   </text>
                 )}
               </g>
             );
           })}
+
+          {/* 시대 이름 — 옆 연결선이 지나가는 자리라 띠 색 바탕을 깔고 선 위에 그린다. */}
+          {layout.eras.map((era, i) => (
+            <g key={era.label}>
+              <rect x={8} y={era.y + 1} width={era.label.length * 6.6 + 4} height={14} fill={i % 2 === 0 ? ERA_FILL : 'var(--card)'} />
+              <text x={10} y={era.y + 12} fontSize={SMALL_PX} fill="oklch(0.48 0.04 250)">{era.label}</text>
+            </g>
+          ))}
 
           {/* 노드 */}
           {LINEAGE.nodes.filter((n) => layout.boxes.has(n.id)).map((n) => {
@@ -179,7 +190,7 @@ export function LineageMap({ family, initialSelected = null }: { family?: string
                   stroke={sel ? 'oklch(0.62 0.17 220)' : 'oklch(0.82 0.015 250)'} strokeWidth={sel ? 2.2 : 1.1}
                   strokeDasharray={n.kind === 'event' ? '4 3' : undefined} />
                 <title>{`${n.year_label ?? n.year} ${n.name} — ${n.sub}${hasLpbf(n) ? ' · LPBF 재료 있음' : ''}`}</title>
-                <text x={bx.x + 5} y={bx.y + 12} fontSize={SMALL_PX} fontFamily="var(--font-mono)" fill="oklch(0.45 0.04 250)">
+                <text x={bx.x + 5} y={bx.y + 12} fontSize={SMALL_PX} fill="oklch(0.45 0.04 250)">
                   {fitText(String(n.year_label ?? n.year), bx.w - 10 - (hasLpbf(n) ? 31 : 0), SMALL_PX)}
                 </text>
                 {hasLpbf(n) && (
