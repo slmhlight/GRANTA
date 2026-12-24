@@ -649,12 +649,12 @@ export const SvgAMAnisotropy = () => (
       ))}
       {/* load arrow - parallel to layers */}
       <g stroke="#e11d48" strokeWidth="2.5" fill="none">
-        <line x1="20" y1="110" x2="38" y2="110" />
-        <polyline points="34,106 38,110 34,114" />
+        <line x1="38" y1="110" x2="20" y2="110" />
+        <polyline points="24,106 20,110 24,114" />
         <line x1="162" y1="110" x2="180" y2="110" />
-        <polyline points="166,106 162,110 166,114" />
+        <polyline points="176,106 180,110 176,114" />
       </g>
-      <text x="100" y="180" fontSize="12" fontWeight="700" fill="#e11d48" textAnchor="middle">하중 ∥ layer</text>
+      <text x="100" y="180" fontSize="12" fontWeight="700" fill="#e11d48" textAnchor="middle">층을 따라 당김</text>
       <text x="100" y="200" fontSize="13" fontWeight="800" fill="#047857" textAnchor="middle">층 경계 결함이 하중과 나란함</text>
       <text x="100" y="218" fontSize="11" fill="#374151" textAnchor="middle">(대개 유리)</text>
       </g>
@@ -671,7 +671,7 @@ export const SvgAMAnisotropy = () => (
       {/* load arrow - perpendicular to layers */}
       <g stroke="#e11d48" strokeWidth="2.5" fill="none">
         <line x1="340" y1="40" x2="340" y2="58" />
-        <polyline points="336,54 340,58 344,54" />
+        <polyline points="336,44 340,40 344,44" />
         <line x1="340" y1="162" x2="340" y2="180" />
         <polyline points="336,176 340,180 344,176" />
       </g>
@@ -751,11 +751,12 @@ export const SvgCantileverV2 = () => (
     {wallHatch(20)}
     <line x1="20" y1="38" x2="180" y2="38" className="stroke-foreground/30" strokeDasharray="3 2" strokeWidth="1.2" />
     <path d="M 20 38 Q 110 38 180 64" fill="none" className="stroke-accent" strokeWidth="3" />
-    <g className={force} strokeWidth="2.4" fill="none"><line x1="180" y1="40" x2="180" y2="76"/><polyline points="176,70 180,78 184,70"/></g>
-    <text x="184" y="58" fontSize="11" className="fill-rose-500 svg-text-bg-sm">F</text>
-    <g className="stroke-emerald-600" strokeWidth="1" fill="none"><line x1="140" y1="38" x2="140" y2="51" /><polyline points="137,42 140,38 143,42" /><polyline points="137,47 140,51 143,47" /></g>
-    <text x="140" y="69" textAnchor="end" fontSize="9" className="fill-emerald-700 font-bold svg-text-bg-sm">δ_max</text>
-    <text x="92" y="86" fontSize="11" className="fill-foreground/70 svg-text-bg-sm">L</text>
+    <g className={force} strokeWidth="2.4" fill="none"><line x1="180" y1="67" x2="180" y2="86"/><polyline points="176,80 180,88 184,80"/></g>
+    <text x="187" y="84" fontSize="11" className="fill-rose-500 svg-text-bg-sm">F</text>
+    <g className="stroke-emerald-600" strokeWidth="1" fill="none"><line x1="180" y1="38" x2="180" y2="62" /><polyline points="177,42 180,38 183,42" /><polyline points="177,58 180,62 183,58" /></g>
+    <text x="172" y="76" textAnchor="end" fontSize="9" className="fill-emerald-700 font-bold svg-text-bg-sm">δ_max</text>
+    <path d="M 20 24 H 180 M 20 21 V 27 M 180 21 V 27" className="stroke-foreground/50" strokeWidth="1" />
+    <text x="100" y="20" textAnchor="middle" fontSize="11" className="fill-foreground/70">L</text>
   </svg>
 );
 export const SvgCantileverUDLV2 = () => (

@@ -65,6 +65,12 @@ describe('R226p Phase 5b — family-color Material-ID 전환 (behavior identical
     expect(body.includes('profiles?.colorFamily')).toBe(true);
   });
 
+  it('먼저 받는 목록(index.json)에도 같은 색 key 가 있다 — 샤드 도착 전 금속이 Other 로 뭉치지 않게', () => {
+    const slim: Material[] = JSON.parse(fs.readFileSync(path.join(ROOT, 'client', 'public', 'materials', 'index.json'), 'utf8'));
+    const full = new Map(all.map((m) => [m.id, m.profiles?.colorFamily]));
+    expect(slim.filter((m) => m.profiles?.colorFamily !== full.get(m.id)).map((m) => m.name)).toEqual([]);
+  });
+
   it('classOf 색 = CLASS_COLOR[stamp] · 모든 스탬프 key 가 CLASS_COLOR 에 실재', () => {
     const known = new Set(Object.keys(CLASS_COLOR));
     for (const m of all) {

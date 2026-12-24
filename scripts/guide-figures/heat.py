@@ -114,7 +114,7 @@ def fig_microstructure():
         x, y = rng.uniform(1, 9), rng.uniform(1, 9)
         a = rng.uniform(0, np.pi)
         ax.plot([x, x + 0.9 * np.cos(a)], [y, y + 0.9 * np.sin(a)], color=C_AGE, lw=1.6, alpha=0.9)
-    panel_frame(ax, "Inconel 718\nSolution treatment + 2-stage Aging 이후")
+    panel_frame(ax, "Inconel 718\n균질화(HIP) · Solution treatment · Aging 이후")
     ax.text(5, -1.6, "Laves 용해 · 균일한 기지 (녹색: 미세 석출 γ″)", ha="center", fontsize=8, color=C_AX)
 
     # 316L

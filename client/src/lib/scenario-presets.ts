@@ -170,6 +170,15 @@ const SHAPE_IBEAM: CrossSection = {
   A: (v) => 2 * v.bf * v.tf + (v.h - 2 * v.tf) * v.tw,
   hasAxes: true,
 };
+/** ㄷ-채널 약축 — 좌우가 다른 단면이라 중립축은 웹 바깥면에서 xc 만큼 떨어진 도심을 지난다. */
+export function channelWeakAxis(v: Record<string, number>): { xc: number; I: number; Z: number } {
+  const hw = v.h - 2 * v.tf;
+  const Af = 2 * v.bf * v.tf, Aw = hw * v.tw;
+  const xc = (Af * v.bf / 2 + Aw * v.tw / 2) / (Af + Aw);
+  const I = 2 * v.tf * Math.pow(v.bf, 3) / 12 + Af * Math.pow(v.bf / 2 - xc, 2)
+    + hw * Math.pow(v.tw, 3) / 12 + Aw * Math.pow(xc - v.tw / 2, 2);
+  return { xc, I, Z: I / Math.max(xc, v.bf - xc) };
+}
 // ㄷ-채널 (U-channel) — 강축 굽힘(수평 중립축). bf 는 전체 플랜지 길이(웹 두께 포함).
 // 강축에 대해 I_x 는 채널을 "닫힌 박스 − 측면 빈공간"으로 보는 식이 가장 정확.
 const SHAPE_CHANNEL: CrossSection = {
@@ -181,21 +190,12 @@ const SHAPE_CHANNEL: CrossSection = {
     { id: 'h', label: '전체 높이 h', unit: 'mm', type: 'number', default: 100, min: 1, step: 1 },
   ],
   // 강축(수평): I_x = (b_f·h³ − (b_f − t_w)·(h − 2·t_f)³) / 12 — 박스 − 한쪽 측면 빈공간.
-  // 약축(수직): 약식 — 신경통이 웹에서 약간 떨어져 있어 정확식은 복잡. 대수적 근사:
-  //   I_y ≈ 2·(tf·bf³/12) + (h−2tf)·tw³/12  (대칭으로 가정한 보수적 근사).
   I: (v, axis) => {
-    if (axis === 'weak') {
-      const hw = v.h - 2 * v.tf;
-      return 2 * (v.tf * Math.pow(v.bf, 3) / 12) + hw * Math.pow(v.tw, 3) / 12;
-    }
+    if (axis === 'weak') return channelWeakAxis(v).I;
     return (v.bf * Math.pow(v.h, 3) - (v.bf - v.tw) * Math.pow(v.h - 2 * v.tf, 3)) / 12;
   },
   Z: (v, axis) => {
-    if (axis === 'weak') {
-      const hw = v.h - 2 * v.tf;
-      const Iy = 2 * (v.tf * Math.pow(v.bf, 3) / 12) + hw * Math.pow(v.tw, 3) / 12;
-      return Iy / (v.bf / 2);  // 약식 — 신경통 offset 무시
-    }
+    if (axis === 'weak') return channelWeakAxis(v).Z;
     return ((v.bf * Math.pow(v.h, 3) - (v.bf - v.tw) * Math.pow(v.h - 2 * v.tf, 3)) / 12) / (v.h / 2);
   },
   A: (v) => 2 * v.bf * v.tf + v.tw * (v.h - 2 * v.tf),

@@ -8,7 +8,7 @@ import { useLocation } from 'wouter';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Play, Sigma, ChevronDown, ChevronRight } from 'lucide-react';
-import { SCENARIO_PRESETS, encodeFiltersToParams, indexKeyFromHint, axisVerdict, AXIS_VERDICT_KEY, type ScenarioKey, type ConfigField, type CrossSection } from '@/lib/scenario-presets';
+import { SCENARIO_PRESETS, encodeFiltersToParams, indexKeyFromHint, axisVerdict, channelWeakAxis, AXIS_VERDICT_KEY, type ScenarioKey, type ConfigField, type CrossSection } from '@/lib/scenario-presets';
 import { useT } from '@/lib/i18n';
 
 /** 접을 수 있는 그룹 — defaultOpen 첫 그룹은 열려, 나머지는 닫혀 시작.
@@ -134,13 +134,13 @@ function LoadArrow({ axis, cx, cy, h }: { axis?: 'strong' | 'weak'; cx: number; 
 }
 
 /** 중립축 라벨 — 현재 활성 축에 "x (강축)" 또는 "y (약축)" 표기 (NB9). */
-function AxisLabel({ axis, hasAxes, isWeakOrientation }: { axis?: 'strong' | 'weak'; hasAxes?: boolean; isWeakOrientation: boolean }) {
+function AxisLabel({ axis, hasAxes, isWeakOrientation, x = 100 }: { axis?: 'strong' | 'weak'; hasAxes?: boolean; isWeakOrientation: boolean; x?: number }) {
   if (!hasAxes) return null;
   // 단면은 y 10 아래에만 그려지므로 이름은 그 위 여백(viewBox 가 -14 부터)에 둔다.
   // AUD F17 — 중립축 라벨도 방향만 표기 (강·약 판정은 치수로 계산한 배지가 담당).
   const text = axis === 'weak' ? 'y (b 방향 하중)' : 'x (h 방향 하중)';
   if (isWeakOrientation) {
-    return <text x="106" y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
+    return <text x={x + 6} y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
   }
   return <text x="4" y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
 }
@@ -253,22 +253,24 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
     }
     case 'channel': {
       const bf = dims.bf ?? 50, tf = dims.tf ?? 8, tw = dims.tw ?? 6, h = dims.h ?? 100;
-      const scale = 90 / Math.max(bf + tw, h); const BF = bf * scale, TF = tf * scale, TW = tw * scale, H = h * scale;
-      const xL = 100 - (bf + tw) * scale / 2;
+      const scale = 90 / Math.max(bf, h); const BF = bf * scale, TF = tf * scale, TW = tw * scale, H = h * scale;
+      const xL = 100 - BF / 2;
       const isWeak = hasAxes && axis === 'weak';
+      /* 좌우가 다른 단면이라 약축 중립축은 폭 가운데가 아니라 도심을 지난다. */
+      const xc = xL + channelWeakAxis({ bf, tf, tw, h }).xc * scale;
       return (
         <svg viewBox="0 -14 200 146" className="w-full h-full">
           <g className={`${fill} ${stroke}`} strokeWidth="2">
             <rect x={xL} y={60 - H / 2} width={TW} height={H} />
-            <rect x={xL} y={60 - H / 2} width={BF + TW} height={TF} />
-            <rect x={xL} y={60 + H / 2 - TF} width={BF + TW} height={TF} />
+            <rect x={xL} y={60 - H / 2} width={BF} height={TF} />
+            <rect x={xL} y={60 + H / 2 - TF} width={BF} height={TF} />
           </g>
           {isWeak
-            ? <line x1="100" y1="-12" x2="100" y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
+            ? <line x1={xc} y1="-12" x2={xc} y2="106" strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="20" y1="60" x2="180" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
-          <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
+          <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} x={xc} />
           {label(100, 60 + H / 2 + 14, `bf=${bf}·h=${h}·tf=${tf}·tw=${tw}`)}
-          <LoadArrow axis={hasAxes ? axis : undefined} cx={100} cy={60} h={isWeak ? BF + TW : H} />
+          <LoadArrow axis={hasAxes ? axis : undefined} cx={100} cy={60} h={isWeak ? BF : H} />
         </svg>
       );
     }

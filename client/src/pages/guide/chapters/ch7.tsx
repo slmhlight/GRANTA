@@ -9,9 +9,9 @@ export default function ch7Body() {
           <H3>7.1 반복하중 — Basquin 식 + Goodman diagram</H3>
           <p className="text-sm leading-relaxed">정적 σy 만으로는 회전축·임펠러·스프링 같이 반복 하중 받는 부품 설계 불가. <b>S-N 곡선</b>이 사이클 수 N 에 따른 허용 응력진폭 σ_a 를 줍니다.</p>
           {/* R68 — S-N 곡선 도식 */}
-          <div className="rounded-lg border border-border bg-card p-3 my-3">
+          <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📈 S-N 곡선 — Basquin 식 (log-log)</p>
-            <svg viewBox="0 0 480 220" className="w-full h-auto">
+            <svg viewBox="0 0 480 220" className="w-full min-w-[460px] h-auto">
               {/* axes */}
               <line x1="50" y1="180" x2="460" y2="180" stroke="oklch(0.4 0.04 250)" />
               <line x1="50" y1="20" x2="50" y2="180" stroke="oklch(0.4 0.04 250)" />
@@ -36,7 +36,6 @@ export default function ch7Body() {
               <text className="svg-text-bg-sm" x="255" y="215" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">사이클 수 N</text>
               <text className="svg-text-bg-sm" x="42" y="28" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">UTS</text>
               <text className="svg-text-bg-sm" x="42" y="115" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">σf</text>
-              <text className="svg-text-bg-sm" x="42" y="180" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">0</text>
             </svg>
             <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">강·Ti 는 10⁶ 사이클 이후 σf 한계 — 그 아래는 무한수명. Al·Mg 는 한계 없이 계속 감소 → 사이클 수 명시 必.</p>
           </div>

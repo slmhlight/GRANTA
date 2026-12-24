@@ -59,7 +59,8 @@
   --color-data-surface: oklch(0.97 0.005 250);
   --color-metal: oklch(0.55 0.15 220);
   --color-polymer: oklch(0.55 0.15 145);
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* 한글과 아래첨자는 Plex Mono 에 없다 — monospace 로 넘어가면 Windows 는 굴림체로 넓게 그린다. */
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', ui-monospace, monospace;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 }
 
@@ -185,7 +186,7 @@
 
   /* Numeric data — monospace */
   .font-mono, .tabular-nums {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
   }
 }
 
@@ -220,7 +221,7 @@
 
   /* AM Materials custom components */
   .data-cell {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: -0.01em;
   }
@@ -232,7 +233,7 @@
     border-radius: 3px;
     font-size: 11px;
     font-weight: 500;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-mono);
   }
 
   .sidebar-nav-item {
@@ -279,7 +280,7 @@
     border-radius: 4px;
     padding: 8px 12px;
     font-size: 12px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-mono);
     backdrop-filter: blur(4px);
   }
 

@@ -369,7 +369,7 @@ export default function Guide() {
                 className="group flex flex-col gap-1 rounded-lg border border-border bg-card p-2 text-left hover:border-accent hover:shadow-md transition-all"
                 title="세부 조건 입력 다이얼로그를 엽니다"
               >
-                <div className="w-full h-14 bg-muted/30 rounded border border-border/60 flex items-center justify-center p-1 group-hover:bg-accent/5 transition-colors">
+                <div className="w-full h-14 bg-muted/30 rounded border border-border/60 flex items-center justify-center p-1 group-hover:bg-accent/5 transition-colors [&_text]:hidden">
                   <t.svg />
                 </div>
                 <span className="text-sm font-semibold text-foreground leading-tight px-1">{t.title}</span>
@@ -394,7 +394,7 @@ export default function Guide() {
         {/* R65 A — 설계 의사결정 흐름도. "지금 어느 단계에 있나" 큰 그림 + 챕터 anchor 링크. */}
         <div className="mt-6 rounded-lg border border-accent/30 bg-accent/5 p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-accent mb-3 flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> 설계 → 재료 선택 의사결정 흐름</p>
-          <svg viewBox="0 0 760 200" className="w-full h-auto">
+          <div className="overflow-x-auto"><svg viewBox="0 0 768 200" className="w-full min-w-[680px] h-auto">
             {/* R188 — sub label 단축 (box 92px width 가독성 확보, AS9100·ISO 13485 → AS9100 / ISO 등). */}
             {[
               { x: 8,   label: '① 요구 정의', sub: '기능·하중·환경', href: '#ch5', n: 5 },
@@ -426,7 +426,7 @@ export default function Guide() {
             </defs>
             <text className="svg-text-bg-sm" x="380" y="20" textAnchor="middle" fontSize="10" fontWeight="bold" fill="oklch(0.3 0.04 250)">전체 7단계 — 박스 클릭으로 해당 챕터로</text>
             <text className="svg-text-bg-sm" x="380" y="38" textAnchor="middle" fontSize="9" fill="oklch(0.5 0.04 250)">앱은 ②~④ 단계 자동화. ①·⑤·⑥·⑦ 은 가이드 + 외부 검증.</text>
-          </svg>
+          </svg></div>
           <p className="text-[11.5px] text-foreground/80 mt-2">기존 금속 부품을 LPBF 로 바꾸는 일이라면 ②~④ 대신 <Link href="/tools?calc=match" className="text-accent hover:underline">LPBF 대체 후보 비교</Link>로 후보를 뽑고, 열처리와 시험은 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11</Link>의 순서를 따릅니다.</p>
         </div>
 

@@ -2564,21 +2564,22 @@ def fig_invar_valley():
     """Fe-Ni 팽창 골짜기 — CTE vs Ni%(인바 효과, 36%에서 최소) (개략)."""
     fig, ax = plt.subplots(figsize=(8.2, 5.0))
     ni = [30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 55, 64]
-    cte = [12.0, 7.0, 3.0, 1.2, 2.6, 5.0, 6.5, 8.0, 9.0, 9.8, 10.2, 11.5, 13.0]
+    # 42·48 은 상용 합금 20~100 °C 평균(4.8~5.3 · 8.5)에 맞춘다
+    cte = [12.0, 7.0, 3.0, 1.2, 2.5, 3.8, 5.0, 6.4, 7.6, 8.5, 9.4, 11.3, 13.0]
     ax.plot(ni, cte, color=C_A, lw=2.4, marker="o", ms=3.5, zorder=3)
     ax.plot(36, 1.2, "o", color=C_M, ms=9, zorder=5)
     ax.annotate("Invar 36 — CTE ~1.2 (골짜기 바닥)", xy=(36, 1.2), xytext=(38.5, -1.6),
                 fontsize=8.2, color=C_M, arrowprops=dict(arrowstyle="->", color=C_M, lw=0.9))
-    for x, yv, lab in [(42, 6.5, "42 합금\n(리드프레임)"), (48, 9.8, "48 합금\n(연질유리 실링)")]:
+    for x, yv, lab in [(42, 5.0, "42 합금\n(리드프레임)"), (48, 8.5, "48 합금\n(연질유리 실링)")]:
         ax.plot(x, yv, "s", color=C_AX, ms=6, zorder=4)
-        ax.annotate(lab, xy=(x, yv), xytext=(x - 1.3, yv + 2.7), fontsize=7.3, color=C_AX, ha="center",
+        ax.annotate(lab, xy=(x, yv), xytext=(x - 1.3, yv + 1.8), fontsize=7.3, color=C_AX, ha="center",
                     arrowprops=dict(arrowstyle="->", color=C_MUTE, lw=0.7))
     ax.axhline(12, color=C_MUTE, lw=0.8, ls=":")
     ax.text(31.6, 12.35, "보통 강 ~12", fontsize=7.4, color=C_MUTE)
     ax.text(29.5, 15.3, "※ Kovar(Fe-29Ni-17Co)는 3원계 — CTE ~5 로 붕규산유리에 정합(별도 계열)",
             fontsize=6.8, color=C_MUTE)
     ax.set_xlabel("Ni 함량 (wt%)", fontsize=10, color=C_AX)
-    ax.set_ylabel("선팽창계수 CTE (ppm/K, 상온)", fontsize=10, color=C_AX)
+    ax.set_ylabel("선팽창계수 CTE (ppm/K, 20~100 °C)", fontsize=10, color=C_AX)
     ax.set_xlim(28, 66); ax.set_ylim(-3, 16.5)
     ax.tick_params(labelsize=8, colors=C_AX)
     ax.spines[["top", "right"]].set_visible(False)

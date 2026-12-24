@@ -18,8 +18,8 @@ export default function ch11Body() {
           <H3>11.2 빌드 방향 이방성 (XY vs Z)</H3>
           <p className="text-sm leading-relaxed">LPBF 부품은 적층 방향 (보통 Z, "build direction") 과 적층면 (XY) 사이에 미세조직 차이가 큽니다. 성질마다 영향이 다릅니다.</p>
           {/* R68 — AM 빌드 방향 이방성 도식 */}
-          <div className="rounded-lg border border-border bg-card p-3 my-3">
-            <svg viewBox="0 0 480 220" className="w-full h-auto">
+          <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto">
+            <svg viewBox="0 0 480 220" className="w-full min-w-[460px] h-auto">
               {/* Build plate */}
               <rect x="20" y="170" width="200" height="10" fill="oklch(0.6 0.04 250)" />
               <text className="svg-text-bg-sm" x="120" y="200" textAnchor="middle" fontSize="10" fill="oklch(0.4 0.04 250)">빌드 플레이트</text>
@@ -61,13 +61,13 @@ export default function ch11Body() {
             <li><b>피로 강도 σf</b>: 표면 거칠기와 층 경계 결함에 민감하다. 같은 결함이라도 하중과 수직일 때 더 불리하다. 가공·HIP 후에는 방향 차이가 줄어든다.</li>
             <li><b>탄성계수 E</b>: 보통 방향 차이가 작다고 보고 하나의 값을 쓴다. 다만 결정 방향이 한쪽으로 강하게 쏠린 니켈 합금과 316L 은 방향마다 달라질 수 있어, 처짐이 중요하면 쓰는 방향으로 잰다(쏠림을 보는 법은 <Link href="/guide/ch16#16.3" className="text-accent hover:underline">16.3</Link>).</li>
           </ul>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[280px]"><SvgAMAnisotropy /></div>
+          <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto"><div className="min-w-[460px] h-[256px]"><SvgAMAnisotropy /></div></div>
           <Note tone="tip">
             <b>실무 팁.</b> 응력이 한 방향이면 XY 평면을 그 방향으로 배치하도록 빌드 방향 설계. 회전 부품·복잡 형상은 <b>HIP 처리로 이방성·기공 동시 감소</b>가 표준.
           </Note>
 
           <H3>11.3 후처리 표준 워크플로우</H3>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[260px]"><SvgHIPEffect /></div>
+          <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto"><div className="min-w-[460px] h-[236px]"><SvgHIPEffect /></div></div>
           {/* R68 — 후처리 7단계 flow 도식 */}
           <div className="rounded-lg border border-border bg-card p-3 my-3 overflow-x-auto">
             <svg viewBox="0 0 980 180" className="min-w-[900px] h-auto">

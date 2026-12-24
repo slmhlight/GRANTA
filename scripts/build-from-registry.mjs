@@ -590,9 +590,10 @@ const slimEntries = all.map(m => {
   if (m.uns?.length) slim.uns = m.uns;               // R226f/축4c — UNS 정규 필드 (외부 연동·검색)
   if (m.manufacturer) slim.manufacturer = m.manufacturer;
   if (m.process) slim.process = m.process;
-  /* R08(2026-09-22) — 환경별 내식 필터(passesCorrosionEnv)가 읽는 두 스탬프만 slim 에 싣는다(entry 당 ~20 B).
-     샤드가 도착하기 전에도 필터 결과가 갈라지지 않게 — 나머지 profiles 는 상세 전용이라 샤드에 남긴다. */
-  if (m.profiles && (m.profiles.corr || m.profiles.htc)) slim.profiles = { ...(m.profiles.corr ? { corr: m.profiles.corr } : {}), ...(m.profiles.htc ? { htc: m.profiles.htc } : {}) };
+  /* R08(2026-09-22) — 샤드가 도착하기 전에도 결과가 갈라지지 않게, 목록 화면이 읽는 스탬프만 slim 에 싣는다:
+     환경별 내식 필터(corr·htc)와 차트·표의 계열 색(colorFamily). 나머지 profiles 는 상세 전용이라 샤드에 남긴다. */
+  const slimProfiles = Object.fromEntries(['corr', 'htc', 'colorFamily'].filter((k) => m.profiles?.[k]).map((k) => [k, m.profiles[k]]));
+  if (Object.keys(slimProfiles).length) slim.profiles = slimProfiles;
   if (m.ranges) {
     const slimRanges = {};
     for (const p of SLIM_PROPS) {

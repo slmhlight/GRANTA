@@ -44,8 +44,9 @@ function Arrow({ x1, y1, x2, y2, c = RED, w = 1.6, s = 6 }: { x1: number; y1: nu
   );
 }
 
-function KtIllust({ shape }: { shape: string }) {
+function KtIllust({ shape, load }: { shape: KtShape; load: KtLoad }) {
   const hole = shape === 'hole', r = shape === 'fillet' ? 9 : 0;
+  const mode = shape === 'fillet' ? load : 'tension', sym = mode === 'torsion' ? 'τ' : 'σ';
   const step = `M 50 22 H 145 V ${34 - r} ${r ? `A ${r} ${r} 0 0 0 ${145 + r} 34` : ''} H 250 V 66 H ${145 + r} ${r ? `A ${r} ${r} 0 0 0 145 ${66 + r}` : ''} V 78 H 50 Z`;
   const hot: [number, number][] = hole ? [[150, 39], [150, 61]] : r ? [[147.6, 31.4], [147.6, 68.6]] : [[145, 34], [145, 66]];
   return (
@@ -54,22 +55,35 @@ function KtIllust({ shape }: { shape: string }) {
         ? <rect x="50" y="30" width="200" height="40" fill="oklch(0.96 0.008 250)" stroke={INK} strokeWidth="1.2" />
         : <path d={step} fill="oklch(0.96 0.008 250)" stroke={INK} strokeWidth="1.2" />}
       {/* 응력이 흐르는 선 — 좁아지는 자리로 모인다 */}
-      <g stroke="oklch(0.5 0.15 30)" strokeWidth="0.7" opacity="0.65" fill="none">
+      {mode === 'tension' && <g stroke="oklch(0.5 0.15 30)" strokeWidth="0.7" opacity="0.65" fill="none">
         {(hole ? [[36, 33.5], [43, 36.5], [57, 63.5], [64, 66.5]] : [[29, 38], [42, 45], [58, 55], [71, 62]]).map(([y, m]) => (
           <path key={y} d={hole ? `M 58 ${y} C 110 ${y} 122 ${m} 150 ${m} S 190 ${y} 242 ${y}` : `M 74 ${y} H 112 C 134 ${y} 138 ${m} 164 ${m} H 226`} />
         ))}
-      </g>
+      </g>}
+      {mode !== 'tension' && <line x1="74" y1="50" x2="226" y2="50" stroke={INK} strokeWidth="0.7" strokeDasharray="8 2 2 2" opacity="0.6" />}
       {hole && <circle cx="150" cy="50" r="11" fill="white" stroke="oklch(0.4 0.15 30)" strokeWidth="1.5" />}
       {!hole && <><text x="61" y="54" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">D</text><text x="238" y="54" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">d</text></>}
-      <Arrow x1={46} y1={50} x2={16} y2={50} /><Arrow x1={254} y1={50} x2={284} y2={50} />
-      <text x="24" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
-      <text x="276" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
+      {mode === 'tension' && <>
+        <Arrow x1={46} y1={50} x2={16} y2={50} /><Arrow x1={254} y1={50} x2={284} y2={50} />
+        <text x="24" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
+        <text x="276" y="40" textAnchor="middle" fontSize="9" fill={RED_TXT} fontWeight="bold">σ_nom</text>
+      </>}
+      {/* 굽힘은 양 끝이 서로 반대로 꺾이고(M), 비틀림은 축 둘레로 서로 반대로 돈다(T). */}
+      {mode === 'bending' && <g fill="none" stroke={RED} strokeWidth="1.6">
+        <path d="M 40 72 A 22 22 0 0 1 36 29" /><polygon points="43,28 36,25 37,33" fill={RED} stroke="none" />
+        <path d="M 260 72 A 22 22 0 0 0 264 29" /><polygon points="257,28 264,25 263,33" fill={RED} stroke="none" />
+      </g>}
+      {mode === 'torsion' && <g fill="none" stroke={RED} strokeWidth="1.6">
+        <path d="M 38 27 A 7 23 0 1 0 41 70" /><polygon points="45,64 43,73 37,68" fill={RED} stroke="none" />
+        <path d="M 262 73 A 7 23 0 1 0 259 30" /><polygon points="255,36 257,27 263,32" fill={RED} stroke="none" />
+      </g>}
+      {mode !== 'tension' && [10, 290].map((x) => <text key={x} x={x} y="54" textAnchor="middle" fontSize="11" fill={RED_TXT} fontWeight="bold">{mode === 'bending' ? 'M' : 'T'}</text>)}
       {hot.map(([x, y]) => <circle key={y} cx={x} cy={y} r="2.8" fill={RED} />)}
       {hole
         ? <><line x1="150" y1="20" x2="150" y2="35" stroke={RED} strokeWidth="0.8" /><text x="150" y="15" textAnchor="middle" fontSize="10" fill={RED_TXT} fontWeight="bold">σ_max</text></>
-        : <><line x1="172" y1="18" x2={hot[0][0] + 3} y2={hot[0][1] - 2} stroke={RED} strokeWidth="0.8" /><text x="175" y="20" fontSize="10" fill={RED_TXT} fontWeight="bold">{r ? 'σ_max' : '⚠ Kt → ∞ (반경 0)'}</text></>}
+        : <><line x1="172" y1="18" x2={hot[0][0] + 3} y2={hot[0][1] - 2} stroke={RED} strokeWidth="0.8" /><text x="175" y="20" fontSize="10" fill={RED_TXT} fontWeight="bold">{r ? `${sym}_max` : '⚠ Kt → ∞ (반경 0)'}</text></>}
       {r > 0 && <><line x1="170" y1="78" x2="151" y2="71.5" stroke={INK} strokeWidth="0.8" /><text x="173" y="82" fontSize="10" fill={TXT} fontWeight="bold">r</text></>}
-      <text x="150" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">Kt = σ_max / σ_nom</text>
+      <text x="150" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">Kt = {sym}_max / {sym}_nom</text>
     </svg>
   );
 }
@@ -77,38 +91,26 @@ function KtIllust({ shape }: { shape: string }) {
 function GalvanicIllust({ anode }: { anode: 'A' | 'B' | null }) {
   const roleA = anode === 'A' ? '(anode · 부식)' : anode === 'B' ? '(cathode)' : '(동전위)';
   const roleB = anode === 'B' ? '(anode · 부식)' : anode === 'A' ? '(cathode)' : '(동전위)';
-  const anodeX = anode === 'B' ? 120 : 20;   // 부식 화살표를 그릴 금속의 x
-  // 전자는 anode → cathode 로 흐른다.
-  const ePath = anode === 'B' ? 'M 120 46 Q 100 38 80 46' : 'M 80 46 Q 100 38 120 46';
+  const dir = anode === 'B' ? -1 : 1;   // 전자는 맞닿은 금속 속으로 anode → cathode 로 간다
+  const metal = (x: number, name: string, role: string, isAnode: boolean) => (
+    <g>
+      <rect x={x} y="28" width="70" height="46" fill={isAnode ? 'oklch(0.85 0.05 90)' : 'oklch(0.85 0.04 250)'} stroke="oklch(0.4 0.05 90)" />
+      <text x={x + 35} y="59" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.05 90)" fontWeight="bold">{name}</text>
+      <text x={x + 35} y="69" textAnchor="middle" fontSize="7" fill={isAnode ? 'oklch(0.45 0.18 30)' : 'oklch(0.45 0.04 250)'}>{role}</text>
+    </g>
+  );
   return (
-    <svg viewBox="0 0 200 70" className="w-full h-[104px] mb-2" role="img" aria-label={`갈바닉 쌍 도식 — ${anode === 'A' ? '금속 A 가 양극(부식)' : anode === 'B' ? '금속 B 가 양극(부식)' : '두 금속 동전위'}`}>
-      {/* Two metals + electrolyte */}
-      <rect x="20" y="30" width="60" height="32" fill={anode === 'A' ? 'oklch(0.85 0.05 90)' : 'oklch(0.85 0.04 250)'} stroke="oklch(0.4 0.05 90)" />
-      <text x="50" y="50" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.05 90)" fontWeight="bold">금속 A</text>
-      <text x="50" y="60" textAnchor="middle" fontSize="7" fill={anode === 'A' ? 'oklch(0.5 0.18 30)' : 'oklch(0.5 0.04 250)'}>{roleA}</text>
-      <rect x="120" y="30" width="60" height="32" fill={anode === 'B' ? 'oklch(0.85 0.05 90)' : 'oklch(0.85 0.04 250)'} stroke="oklch(0.4 0.04 250)" />
-      <text x="150" y="50" textAnchor="middle" fontSize="9" fill="oklch(0.3 0.04 250)" fontWeight="bold">금속 B</text>
-      <text x="150" y="60" textAnchor="middle" fontSize="7" fill={anode === 'B' ? 'oklch(0.5 0.18 30)' : 'oklch(0.5 0.04 250)'}>{roleB}</text>
-      {/* Electrolyte */}
-      <path d="M 0 8 Q 100 -3 200 8 L 200 26 Q 100 18 0 26 z" fill="oklch(0.85 0.08 220 / 0.3)" />
-      <text x="100" y="22" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.12 220)" fontStyle="italic">전해질 (해수·산)</text>
-      {/* Current flow (anode → cathode) */}
+    <svg viewBox="0 0 200 78" className="w-full h-[118px] mb-2" role="img" aria-label={`갈바닉 쌍 도식 — ${anode === 'A' ? '금속 A 가 양극(부식)' : anode === 'B' ? '금속 B 가 양극(부식)' : '두 금속 동전위'}`}>
+      <rect x="16" y="3" width="168" height="25" fill="oklch(0.92 0.04 220)" />
+      <text x="100" y="17" textAnchor="middle" fontSize="8" fill="oklch(0.4 0.12 220)" fontStyle="italic">전해질 (해수·산)</text>
+      {metal(30, '금속 A', roleA, anode === 'A')}{metal(100, '금속 B', roleB, anode === 'B')}
       {anode && (
         <>
-          <path d={ePath} fill="none" stroke="oklch(0.55 0.18 30)" strokeWidth="1.5" markerEnd="url(#galvArrow)" />
-          <text x="100" y="36" textAnchor="middle" fontSize="8" fill="oklch(0.55 0.18 30)" fontWeight="bold">e⁻</text>
+          <Arrow x1={100 - 16 * dir} y1={42} x2={100 + 20 * dir} y2={42} />
+          <text x={100 - 23 * dir} y="45" textAnchor="middle" fontSize="8" fill={RED_TXT} fontWeight="bold">e⁻</text>
+          {/* 양극 표면이 녹아 파인 자리 */}
+          {[10, 24, 38].map((k) => <path key={k} d={`M ${100 - dir * (20 + k) - 5} 28 a 5 4 0 0 0 10 0 z`} fill="oklch(0.92 0.04 220)" stroke={RED} strokeWidth="1" />)}
         </>
-      )}
-      <defs>
-        <marker id="galvArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="oklch(0.55 0.18 30)" /></marker>
-      </defs>
-      {/* Corrosion arrows on the anode */}
-      {anode && (
-        <g stroke="oklch(0.55 0.18 30)" strokeWidth="1" opacity="0.7">
-          <line x1={anodeX + 10} y1="65" x2={anodeX + 10} y2="69" />
-          <line x1={anodeX + 30} y1="65" x2={anodeX + 30} y2="69" />
-          <line x1={anodeX + 50} y1="65" x2={anodeX + 50} y2="69" />
-        </g>
       )}
     </svg>
   );
@@ -116,7 +118,7 @@ function GalvanicIllust({ anode }: { anode: 'A' | 'B' | null }) {
 
 /** 끝단 조건마다 휜 모양과 이름. K 는 유효길이 계수. */
 const BUCKLING = {
-  2: { name: 'Fixed-Free', d: 'M 112 26 C 118 54 140 68 140 96', top: 'free', bottom: 'fixed' },
+  2: { name: 'Fixed-Free', d: 'M 112 26 Q 140 70 140 96', top: 'free', bottom: 'fixed' },
   1: { name: 'Pinned-Pinned', d: 'M 140 26 Q 178 61 140 96', top: 'pin', bottom: 'pin' },
   0.7: { name: 'Fixed-Pinned', d: 'M 140 26 C 140 44 118 50 118 68 Q 118 82 140 96', top: 'fixed', bottom: 'pin' },
   0.5: { name: 'Fixed-Fixed', d: 'M 140 26 C 140 44 118 44 118 61 S 140 78 140 96', top: 'fixed', bottom: 'fixed' },
@@ -146,28 +148,31 @@ function BucklingIllust({ K }: { K: number }) {
   );
 }
 
-function CTEIllust() {
-  const hotC = 'oklch(0.7 0.15 30)', coldC = 'oklch(0.7 0.15 220)', hotE = 'oklch(0.35 0.15 30)', coldE = 'oklch(0.35 0.15 220)';
+function CTEIllust({ a, b, dT }: { a: number; b: number; dT: number }) {
+  const redC = 'oklch(0.7 0.15 30)', blueC = 'oklch(0.7 0.15 220)', redE = 'oklch(0.35 0.15 30)', blueE = 'oklch(0.35 0.15 220)';
+  const n = (v: number) => (Number.isFinite(v) ? v : 0);
+  const top = Math.max(Math.abs(n(a)), Math.abs(n(b))) * Math.abs(n(dT)) || 1;
+  const wA = 100 + (26 * n(a) * n(dT)) / top, wB = 100 + (26 * n(b) * n(dT)) / top;
+  const step = `${n(dT) < 0 ? '−' : '+'}${Math.abs(n(dT))} °C`;
   const bar = (x: number, y: number, w: number, fill: string, edge: string) => <rect x={x} y={y} width={w} height="15" fill={fill} stroke={edge} strokeWidth="1.1" />;
   return (
-    <svg viewBox="0 0 340 106" className="w-full h-[130px] mb-2" role="img" aria-label="열팽창 불일치 도식 — 같은 길이의 두 재료가 온도가 오르면 다르게 늘어난다">
-      <text x="64" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">T₁ (처음)</text>
-      {bar(14, 21, 100, hotC, hotE)}{bar(14, 41, 100, coldC, coldE)}
-      <text x="64" y="32" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">A (α 큼)</text>
-      <text x="64" y="52" textAnchor="middle" fontSize="9" fill="white" fontWeight="bold">B (α 작음)</text>
-      <Arrow x1={124} y1={42} x2={152} y2={42} c={INK} />
-      <text x="138" y="34" textAnchor="middle" fontSize="9" fill={TXT}>+ΔT</text>
-      <text x="222" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">T₂ = T₁ + ΔT</text>
-      {bar(162, 21, 124, hotC, hotE)}{bar(162, 41, 107, coldC, coldE)}
+    <svg viewBox="0 0 340 106" className="w-full h-[130px] mb-2" role="img" aria-label="열팽창 불일치 도식 — 같은 길이의 두 재료가 온도가 바뀌면 다르게 늘거나 준다. 길이 변화는 크게 부풀려 그렸다">
+      <text x="64" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">처음</text>
+      {bar(14, 21, 100, redC, redE)}{bar(14, 41, 100, blueC, blueE)}
+      <text x="64" y="32" textAnchor="middle" fontSize="9" fill={TXT} fontWeight="bold">A (α {n(a)})</text>
+      <text x="64" y="52" textAnchor="middle" fontSize="9" fill={TXT} fontWeight="bold">B (α {n(b)})</text>
+      <Arrow x1={122} y1={42} x2={154} y2={42} c={INK} />
+      <text x="138" y="34" textAnchor="middle" fontSize="9" fill={TXT}>{step}</text>
+      <text x="212" y="13" textAnchor="middle" fontSize="10" fill={TXT} fontWeight="bold">풀어 두었을 때</text>
+      {bar(162, 21, wA, redC, redE)}{bar(162, 41, wB, blueC, blueE)}
       {/* 처음 길이 L₀ */}
       <line x1="262" y1="17" x2="262" y2="70" stroke={INK} strokeWidth="0.8" strokeDasharray="2 2" />
       <line x1="162" y1="58" x2="162" y2="70" stroke={INK} strokeWidth="0.8" strokeDasharray="2 2" />
       <line x1="162" y1="65" x2="262" y2="65" stroke={INK} strokeWidth="0.8" />
       <text x="212" y="77" textAnchor="middle" fontSize="9" fill={TXT} fontStyle="italic">L₀</text>
-      <text x="291" y="32" fontSize="9.5" fill={RED_TXT} fontWeight="bold">ΔL_A</text>
-      <text x="291" y="52" fontSize="9.5" fill="oklch(0.4 0.15 220)" fontWeight="bold">ΔL_B</text>
-      <line x1="270" y1="49" x2="288" y2="49" stroke="oklch(0.5 0.15 220)" strokeWidth="0.8" />
-      <text x="170" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">ΔL = α · L₀ · ΔT → 완전 구속이면 σ = E·(α_A − α_B)·ΔT</text>
+      <text x={Math.max(wA, 100) + 167} y="32" fontSize="9.5" fill={RED_TXT} fontWeight="bold">ΔL_A</text>
+      <text x={Math.max(wB, 100) + 167} y="52" fontSize="9.5" fill="oklch(0.4 0.15 220)" fontWeight="bold">ΔL_B</text>
+      <text x="170" y="98" textAnchor="middle" fontSize="10" fill={TXT} fontStyle="italic">ΔL = α · L₀ · ΔT → 완전 구속이면 |σ| = E·|α_A − α_B|·|ΔT|</text>
     </svg>
   );
 }
@@ -259,7 +264,7 @@ function KtCalc() {
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 응력 집중 계수 Kt</p>
       <p className="text-[11px] text-muted-foreground mb-3">노치·구멍·필렛에 의한 국부 응력 증대. σ_max = K_t · σ_nom.</p>
-      <KtIllust shape={shape} />
+      <KtIllust shape={shape} load={load} />
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div>
           <label htmlFor="kt-shape" className={Lab}>형상</label>
@@ -406,7 +411,7 @@ function CTEMismatch() {
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> CTE mismatch 열응력</p>
       <p className="text-[11px] text-muted-foreground mb-3">함께 묶인 두 재료의 열팽창 차이가 만드는 응력. 두 재료가 나란히 붙어 같은 길이만큼 늘어난다고 봅니다. 늘지 못한 변형 = ΔCTE × ΔT.</p>
-      <CTEIllust />
+      <CTEIllust a={cteA} b={cteB} dT={dT} />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
         <NumField id="cte-a" label="재료 A CTE (×10⁻⁶/K)" value={cteA} onChange={setCteA} />
         <NumField id="cte-b" label="재료 B CTE (×10⁻⁶/K)" value={cteB} onChange={setCteB} />
@@ -511,6 +516,7 @@ function PressureVessel() {
 }
 
 /* ───────── #H1 Larson-Miller parameter (creep lifetime) ───────── */
+const fmtHours = (h: number) => (h < 1 || h >= 1e7 ? `${h.toExponential(2)} h` : `${Number(h.toPrecision(3)).toLocaleString('en-US')} h${h >= 8766 ? ` (약 ${(h / 8766).toFixed(1)}년)` : ''}`);
 function LMPCalc() {
   const [T, setT] = useState(600);   // °C
   const [t, setT_h] = useState(1000); // h
@@ -550,7 +556,7 @@ function LMPCalc() {
       {res && res.finite && (
         <div className="rounded bg-muted/30 p-2 text-sm font-mono space-y-0.5" data-testid="lmp-result">
           <div>LMP = <b className="text-base">{res.LMP.toFixed(2)}</b> × 10³</div>
-          <div className="text-emerald-700">→ T₂={T2}°C 에서 같은 LMP 의 수명 ≈ <b className="text-base">{res.t2.toExponential(2)} h</b> <span className="text-muted-foreground">(log₁₀ t₂ = {res.log10t2.toFixed(2)})</span></div>
+          <div className="text-emerald-700">→ T₂={T2}°C 에서 같은 LMP 의 수명 ≈ <b className="text-base">{fmtHours(res.t2)}</b> <span className="text-muted-foreground">(log₁₀ t₂ = {res.log10t2.toFixed(2)})</span></div>
           {res.extrapolated && <div className="text-[11px] text-amber-700 font-sans">주의: T₂ 가 T 와 150°C 넘게 떨어져 있습니다 — 마스터 곡선 밖 외삽이라 실제 수명과 크게 다를 수 있습니다.</div>}
         </div>
       )}

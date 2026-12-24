@@ -525,8 +525,8 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     const mTickFont = isMobile ? 9 : 11;
     const mBaseFont = isMobile ? 10 : 12;
     // R37 — 모바일 b 마진 확장 (44→78) — legend 가 X축 아래 horizontal 로 떨어질 때 X축 라벨과 겹침 방지.
-    //        데스크탑 t 도 28→36 (legend y=1.07 + envelope group 다수일 때 2줄 여유).
-    const mMargin = isMobile ? { l: 50, r: 8, t: 24, b: 78 } : { l: 72, r: 20, t: 36, b: 56 };
+    //        데스크탑 t 는 도구 아이콘 줄(약 30 px) 아래에 legend 세 줄이 들어갈 높이.
+    const mMargin = isMobile ? { l: 50, r: 8, t: 24, b: 78 } : { l: 72, r: 20, t: 94, b: 56 };
     // 모바일에서 단위 축약 — "yield_strength (MPa)" → "σ_y (MPa)" 식으로 짧게.
     const shortLabel = (label: string | undefined, key: string) => {
       if (!isMobile) return label ?? key;
@@ -555,7 +555,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
       //   font.size 9→12 (가독성), itemwidth 30 (탭 영역), tracegroupgap 8 (밀집 완화), threshold 6→8.
       legend: isMobile
         ? { orientation: 'h', y: -0.42, x: 0, yanchor: 'top', font: { size: 12, color: fontC }, bgcolor: 'rgba(0,0,0,0)', itemwidth: 30, tracegroupgap: 8 }
-        : { orientation: 'h', y: 1.09, x: 0, yanchor: 'bottom', font: { size: 11, color: fontC }, bgcolor: 'rgba(0,0,0,0)' },
+        : { orientation: 'h', y: 1.01, x: 0, yanchor: 'bottom', font: { size: 11, color: fontC }, bgcolor: 'rgba(0,0,0,0)' },
       paper_bgcolor: darkChart ? '#0b1220' : '#ffffff', plot_bgcolor: darkChart ? '#0f172a' : '#ffffff',
       font: { family: 'IBM Plex Sans, system-ui, sans-serif', size: mBaseFont, color: fontC },
     };

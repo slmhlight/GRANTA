@@ -66,6 +66,16 @@ describe('단면 형상별 I·Z·A 정확성', () => {
     expect(I).toBeCloseTo(ref, 0.5);
   });
 
+  it('ㄷ-채널 약축 — 도심이 웹 쪽으로 치우친 것을 넣은 값(I≈317,800 mm⁴, Z≈9,490 mm³)', () => {
+    const s = get('channel');
+    const dims = { bf: 50, h: 100, tf: 8, tw: 6 };
+    // 바깥면 기준 2차 모멘트에서 평행축으로 되돌리는 다른 길로 검산: I₀ = (2·8·50³ + 84·6³)/3, xc = 21512/1304
+    const A = 1304, xc = 21512 / A;
+    const ref = (2 * 8 * 50 ** 3 + 84 * 6 ** 3) / 3 - A * xc ** 2;
+    expect(s.I(dims, 'weak')).toBeCloseTo(ref, 3);
+    expect(s.Z(dims, 'weak')).toBeCloseTo(ref / (50 - xc), 3);
+  });
+
   it('T-단면 b_f=80,t_f=10,t_w=8,h_w=80: y_c≈25mm, I≈1,068,000 mm⁴', () => {
     const s = get('tsec');
     const I = s.I({ bf: 80, tf: 10, tw: 8, hw: 80 });
