@@ -324,14 +324,62 @@
     "poisson": 0.3,
     "vendor_count": 4,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          955,
+          1305,
+          18.9
+        ],
+        "z": [
+          825,
+          1200,
+          21.3
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-290-40um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400-4",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          957,
+          1310,
+          20.3
+        ],
+        "z": [
+          880,
+          1237,
+          19.1
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-400-4-40um"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 956,
+        "uts": 1307.5,
+        "el": 19.6
+      },
+      "z": {
+        "ys": 852.5,
+        "uts": 1218.5,
+        "el": 20.2
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true,
     "specs": [
       {
         "id": "AMS 5410C",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       }
     ]
   },

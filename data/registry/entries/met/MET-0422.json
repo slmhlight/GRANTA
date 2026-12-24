@@ -42,23 +42,23 @@
     },
     "yield_strength": {
       "min": 150,
-      "max": 510,
-      "typical": 210,
-      "n": 18,
+      "max": 255,
+      "typical": 205,
+      "n": 19,
       "confidence": "measured"
     },
     "uts": {
       "min": 260,
-      "max": 590,
-      "typical": 340,
-      "n": 22,
+      "max": 410,
+      "typical": 320,
+      "n": 19,
       "confidence": "measured"
     },
     "elongation": {
       "min": 18,
       "max": 36,
-      "typical": 27,
-      "n": 29,
+      "typical": 29,
+      "n": 24,
       "confidence": "measured"
     },
     "modulus": {
@@ -70,22 +70,23 @@
     },
     "hardness": {
       "min": 95,
-      "max": 190,
+      "max": 120,
       "typical": 107.5,
-      "n": 5,
+      "n": 4,
       "confidence": "measured"
     },
     "thermal_conductivity": {
-      "min": 320,
-      "max": 320,
-      "typical": 320,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 352,
+      "typical": 352,
+      "max": 352,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um"
     },
     "fatigue_strength": {
-      "min": 59,
-      "max": 88,
-      "typical": 74,
+      "min": 57,
+      "max": 86,
+      "typical": 72,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
@@ -108,13 +109,11 @@
       "provenance": "class:Cu-Cr-Zr / Cu-Ni-Si-Cr family"
     },
     "electrical_conductivity": {
-      "min": 68,
-      "max": 92,
-      "typical": 80,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper Alloy"
+      "min": 85,
+      "typical": 85,
+      "max": 85,
+      "confidence": "handbook",
+      "provenance": "교정: EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um"
     },
     "max_service_temp": {
       "min": 408,
@@ -229,7 +228,7 @@
       27,
       130,
       107.5,
-      320
+      352
     ],
     [
       8.89,
@@ -238,16 +237,7 @@
       29,
       130,
       107.5,
-      320
-    ],
-    [
-      8.89,
-      490,
-      580,
-      25,
-      130,
-      null,
-      320
+      352
     ],
     [
       8.89,
@@ -256,7 +246,7 @@
       35,
       130,
       null,
-      320
+      352
     ],
     [
       8.89,
@@ -265,7 +255,7 @@
       25,
       130,
       null,
-      320
+      352
     ],
     [
       8.89,
@@ -274,7 +264,7 @@
       25,
       130,
       null,
-      320
+      352
     ],
     [
       8.89,
@@ -283,7 +273,7 @@
       30,
       130,
       120,
-      320
+      352
     ],
     [
       8.89,
@@ -292,25 +282,7 @@
       36,
       130,
       120,
-      320
-    ],
-    [
-      8.89,
-      510,
-      590,
-      18,
-      130,
-      190,
-      320
-    ],
-    [
-      8.89,
-      495,
-      540,
-      18,
-      130,
-      190,
-      320
+      352
     ],
     [
       8.89,
@@ -319,7 +291,7 @@
       30,
       130,
       95,
-      320
+      352
     ],
     [
       8.89,
@@ -328,7 +300,7 @@
       32,
       130,
       95,
-      320
+      352
     ],
     [
       8.89,
@@ -337,7 +309,7 @@
       27,
       130,
       95,
-      320
+      352
     ],
     [
       8.89,
@@ -346,7 +318,7 @@
       29,
       130,
       95,
-      320
+      352
     ]
   ],
   "machinability": "Good",
@@ -361,25 +333,131 @@
     "poisson": 0.34,
     "vendor_count": 12,
     "anisotropy": true,
+    "limitations": "전도도를 우선한 열처리만 모은 상태다(EOS 550 °C·3 h, 3D Systems 700 °C, Annealing 뒤 Aging 등). 항복강도가 필요하면 'Aged 475–500°C' 상태와 견준다. 두 상태의 강도와 전도도를 섞어 한 재료처럼 쓰지 않는다.",
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "heat-treated (700°C aging)",
+        "cycle": "700 °C Aging",
+        "xy": [
+          170,
+          305,
+          35
+        ],
+        "z": null,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-07/3d-systems-certified-cucr1zra-material-datasheet-usen-2023-07-14-a-web_0.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M290 1kW",
+        "t": 80,
+        "post": "heat-treated",
+        "cycle": "550 °C·3 h",
+        "xy": [
+          210,
+          340,
+          25
+        ],
+        "z": [
+          210,
+          340,
+          25
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-290-1kw-80um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400",
+        "t": 80,
+        "post": "heat-treated (conductivity optimized)",
+        "cycle": "550 °C·3 h",
+        "xy": [
+          255,
+          410,
+          30
+        ],
+        "z": [
+          230,
+          350,
+          36
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "heat-treated",
+        "cycle": "950 °C·15 min 수랭 + 500 °C·6 h",
+        "xy": [
+          200,
+          320,
+          30
+        ],
+        "z": [
+          180,
+          280,
+          32
+        ],
+        "lxy": 165,
+        "lz": 150,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/05/MDS_CuCr1Zr_2026-05.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "950 °C·15 min 수랭 + 500 °C·6 h",
+        "xy": [
+          220,
+          340,
+          27
+        ],
+        "z": [
+          205,
+          295,
+          29
+        ],
+        "lxy": 180,
+        "lz": 160,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/05/MDS_CuCr1Zr_2026-05.1_EN.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 220,
+        "uts": 340,
+        "el": 27
+      },
+      "z": {
+        "ys": 210,
+        "uts": 340,
+        "el": 29
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true,
     "specs": [
       {
         "id": "ASTM B441",
-        "org": "ASTM"
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
   "fracture_toughness": 60,
-  "fatigue_strength": 74,
+  "fatigue_strength": 72,
   "density": 8.89,
-  "yield_strength": 210,
-  "uts": 340,
-  "elongation": 27,
+  "yield_strength": 205,
+  "uts": 320,
+  "elongation": 29,
   "modulus": 130,
   "hardness": 107.5,
-  "thermal_conductivity": 320,
+  "thermal_conductivity": 352,
   "impact_strength": 80,
   "manufacturer": "3D Systems, EOS, Nikon SLM Solutions",
   "process": "LPBF",
@@ -394,7 +472,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "electrical_conductivity": 80,
+  "electrical_conductivity": 85,
   "max_service_temp": 480,
   "thermal_expansion": 17,
   "poisson_ratio": 0.34,
@@ -416,9 +494,141 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "industry_note": "UNS C18150 / EN CW106C / CuCr1Zr / DIN 2.1293 — precipitation-hardened Cu alloy (Cr 0.5-1.5, Zr 0.03-0.30, Cu bal). 우수한 thermal/electrical conductivity (IACS 80%) + moderate strength. AM LPBF Tmax 480°C. Resistance welding electrode tip, EDM electrode, motor rotor bar, fusion reactor (ITER divertor cooling), NASA rocket engine combustion chamber. AM LPBF for rocket nozzle (Ti-CuCrZr brazing 대안).",
   "_corrections": {
     "subcategory": {
       "from": "Copper Alloy"
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 320,
+        "max": 320,
+        "typical": 320,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 320
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 68,
+        "max": 92,
+        "typical": 80,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 80
+    },
+    "_basis": "전도도 우선 Aging(550 °C·3 h) 85 %IACS(EOS PDS; 같은 회사 MDS 판에는 88). Annealing + Aging 은 90 %IACS(Nikon SLM). 열전도는 85 %IACS 에서 Wiedemann–Franz 식으로 환산했다(측정값 아님) — 기존 320 W/m·K 는 가공재 C18150 의 핸드북 값이었다.",
+    "_src": "EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um",
+    "points": {
+      "from": [
+        [
+          8.89,
+          220,
+          340,
+          27,
+          130,
+          107.5,
+          320
+        ],
+        [
+          8.89,
+          210,
+          340,
+          29,
+          130,
+          107.5,
+          320
+        ],
+        [
+          8.89,
+          170,
+          305,
+          35,
+          130,
+          null,
+          320
+        ],
+        [
+          8.89,
+          210,
+          340,
+          25,
+          130,
+          null,
+          320
+        ],
+        [
+          8.89,
+          210,
+          340,
+          25,
+          130,
+          null,
+          320
+        ],
+        [
+          8.89,
+          255,
+          410,
+          30,
+          130,
+          120,
+          320
+        ],
+        [
+          8.89,
+          230,
+          350,
+          36,
+          130,
+          120,
+          320
+        ],
+        [
+          8.89,
+          200,
+          320,
+          30,
+          130,
+          95,
+          320
+        ],
+        [
+          8.89,
+          180,
+          280,
+          32,
+          130,
+          95,
+          320
+        ],
+        [
+          8.89,
+          220,
+          340,
+          27,
+          130,
+          95,
+          320
+        ],
+        [
+          8.89,
+          205,
+          295,
+          29,
+          130,
+          95,
+          320
+        ]
+      ]
     }
   }
 }

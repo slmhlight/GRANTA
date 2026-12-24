@@ -223,16 +223,6 @@
   },
   "sources": [
     {
-      "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys",
-      "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
-      "verified": true
-    },
-    {
-      "label": "ASTM B26/B108 — 알루미늄 사형·금형 주조 규격 (3xx/4xx 주조 조성군)",
-      "url": "https://www.astm.org/b0026_b0026m-18.html",
-      "verified": false
-    },
-    {
       "label": "EOS — AlSi10Mg for DMLS/LPBF",
       "url": "https://www.eos.info/metal-solutions/metal-materials",
       "verified": true
@@ -313,8 +303,26 @@
     "poisson": 0.33,
     "vendor_count": 66,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          195,
+          310,
+          13
+        ],
+        "z": [
+          195,
+          310,
+          13
+        ],
+        "url": "https://www.xa-blt.com/en/powder/alsi10mg/"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true,
     "specs": [
       {
@@ -394,41 +402,8 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "industry_note": "EN AC-43000 / AlSi10Mg / DIN 3.2381 — AM LPBF 표준 알루미늄 (Si 9-11, Mg 0.2-0.45). Cast equiv A360. T6 (530°C SHT + 165°C aging): σy 250 / UTS 360 / El 8% (시멘트네트 dissolve, Mg2Si precip). Stress-relieved (260°C/2h): σy 165 / UTS 280 / El 14% (ductility 우선). Anisotropy: Z (vertical build) 이 XY 대비 σy 약 7% 낮음 (열-축 효과). 항공·자동차·heat exchanger·열교환기.",
   "_corrections": {
-    "sources": {
-      "from": [
-        {
-          "label": "EOS — AlSi10Mg for DMLS/LPBF",
-          "url": "https://www.eos.info/metal-solutions/metal-materials",
-          "verified": true
-        },
-        {
-          "label": "Nikon SLM AlSi10Mg MDS 2026-01.1",
-          "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_AlSi10Mg_2026-01.1_EN.pdf",
-          "verified": true
-        },
-        {
-          "label": "EOS AlSi10Mg",
-          "url": "https://www.eos.info/metal-solutions/metal-materials/aluminium",
-          "verified": true
-        },
-        {
-          "label": "EOS — AlSi10Mg material data sheet",
-          "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-alsi10mg",
-          "verified": true
-        },
-        {
-          "label": "ASTM F3318 / ISO/ASTM 52907 — AM Powder Aluminum AlSi10Mg",
-          "url": "https://www.astm.org/f3318-18.html",
-          "verified": false
-        },
-        {
-          "label": "Aluminum Association — AlSi10Mg cast (~A360)",
-          "url": "https://www.aluminum.org/",
-          "verified": false
-        }
-      ]
-    },
     "aliases": {
       "from": [
         "EN AC-43000",

@@ -306,7 +306,7 @@ export function LineagePanel({ selected }: { selected: string | null }) {
       {source && (
         <p className="text-[12px] text-muted-foreground">
           근거 스토리: {source.rep_id
-            ? <Link href={explorerHref(source.rep_id)} className="text-accent hover:underline">{source.story_display}</Link>
+            ? <Link href={`${explorerHref(source.rep_id)}&dt=process&dx=story`} className="text-accent hover:underline">{source.story_display}</Link>
             : source.story_display}
         </p>
       )}

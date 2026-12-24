@@ -99,13 +99,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 18,
-      "max": 18,
-      "typical": 18,
-      "n": 0,
-      "estimated": false,
+      "min": 11.6,
+      "typical": 11.6,
+      "max": 11.6,
       "confidence": "handbook",
-      "provenance": "alloy:we43"
+      "provenance": "교정: Luxfer MEL Technologies Elektron WE43B DS-467 (148 nΩ·m · 51 W/m·K)"
     },
     "max_service_temp": {
       "min": 250,
@@ -227,24 +225,6 @@
       44,
       85,
       51
-    ],
-    [
-      1.84,
-      150,
-      230,
-      1,
-      44,
-      80,
-      51
-    ],
-    [
-      1.84,
-      195,
-      280,
-      5,
-      44,
-      95,
-      51
     ]
   ],
   "machinability": "Excellent",
@@ -304,7 +284,7 @@
     "Magnesium-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 18,
+  "electrical_conductivity": 11.6,
   "max_service_temp": 250,
   "thermal_expansion": 26.6,
   "poisson_ratio": 0.35,
@@ -354,6 +334,53 @@
           "url": "https://www.azom.com/article.aspx?ArticleID=9279",
           "verified": true
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 11.6,
+        "max": 11.6,
+        "typical": 11.6,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:we43"
+      },
+      "had_scalar": true,
+      "val_scalar": 11.6
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 18 이 비저항 148 nΩ·m 와 맞지 않았다.",
+    "_src": "Luxfer MEL Technologies Elektron WE43B DS-467 (148 nΩ·m · 51 W/m·K)",
+    "points": {
+      "from": [
+        [
+          1.84,
+          165,
+          250,
+          2,
+          44,
+          85,
+          51
+        ],
+        [
+          1.84,
+          150,
+          230,
+          1,
+          44,
+          80,
+          51
+        ],
+        [
+          1.84,
+          195,
+          280,
+          5,
+          44,
+          95,
+          51
+        ]
       ]
     }
   }

@@ -10,13 +10,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LineageMap } from '@/pages/guide/LineageMap';
 import GuideLineagePage from '@/pages/guide/GuideLineagePage';
-import ch15Body from '@/pages/guide/chapters/ch15';
+import ch14Body from '@/pages/guide/chapters/ch14';
 import { LineageLink } from '@/components/material-detail/LineageLink';
 import { LINEAGE } from '@/lib/alloy-lineage';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-const withRouter = (ui: React.ReactNode, at = '/guide/ch16') => {
+const withRouter = (ui: React.ReactNode, at = '/guide/ch15') => {
   const { hook } = memoryLocation({ path: at });
   return render(<Router hook={hook}>{ui}</Router>);
 };
@@ -97,13 +97,13 @@ describe('family 계보 페이지', () => {
     const { hook } = memoryLocation({ path: '/guide/lineage/unknown' });
     render(<Router hook={hook}><Route path="/guide/lineage/:family" component={GuideLineagePage} /></Router>);
     expect(screen.getByText(/계보를 찾을 수 없습니다/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: '← 재료 개발 계보로' }).getAttribute('href')).toBe('/guide/ch16');
+    expect(screen.getByRole('link', { name: '← 재료 개발 계보로' }).getAttribute('href')).toBe('/guide/ch15');
   });
 });
 
 describe('계보로 들어오는 링크', () => {
   it('기본론 챕터의 계보 링크는 실제 family 페이지를 그 family 이름으로 가리킨다', () => {
-    withRouter(<>{ch15Body()}</>, '/guide/ch15');
+    withRouter(<>{ch14Body()}</>, '/guide/ch14');
     const links = screen.getAllByRole('link').filter((a) => (a.getAttribute('href') ?? '').startsWith('/guide/lineage/'));
     expect(links.length).toBe(8);
     for (const a of links) {

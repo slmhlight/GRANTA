@@ -11,7 +11,7 @@
   "legacy_id": "C_0115",
   "origin": "curated(material_db)",
   "id": "C_0115",
-  "name": "Haynes 282 — HT HIP Age",
+  "name": "Haynes 282 — HIP + Solution + Age",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -29,7 +29,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "HT HIP Age",
+  "heat_treatment": "HIP + Solution + Age",
   "ranges": {
     "density": {
       "min": 8.27,
@@ -39,25 +39,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 743,
+      "min": 711,
       "max": 743,
       "typical": 743,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
-      "min": 1158,
+      "min": 1141,
       "max": 1158,
       "typical": 1158,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
-      "min": 34.5,
+      "min": 29.3,
       "max": 34.5,
       "typical": 34.5,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 6,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 215,
@@ -219,6 +219,15 @@
       215,
       null,
       11
+    ],
+    [
+      8.27,
+      743,
+      1158,
+      34.5,
+      215,
+      null,
+      11
     ]
   ],
   "machinability": "Poor",
@@ -233,18 +242,26 @@
     "poisson": 0.31,
     "vendor_count": 11,
     "anisotropy": true,
-    "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
-    "anisotropy_reduced": true,
-    "price_verified_date": "2026-04",
-    "price_verified_source": "Haynes 282",
-    "_r173_note_applied": true,
-    "specs": [
+    "datasheets": [
       {
-        "id": "AMS 5951",
-        "org": "AMS"
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "HIP+solution+age",
+        "cycle": "HIP 1175 °C·102 MPa·4 h + 1135 °C·30 min + 1010 °C·2 h + 790 °C·8 h",
+        "xy": null,
+        "z": [
+          743,
+          1158,
+          34.5
+        ],
+        "lz": 711,
+        "url": "https://velo3d.com/pdfs/haynes-282-datasheet.pdf"
       }
-    ]
+    ],
+    "anisotropic": true,
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
+    "anisotropy_reduced": true
   },
   "fracture_toughness": 100,
   "fatigue_strength": 475,
@@ -346,6 +363,18 @@
           "verified": true
         }
       ]
-    }
+    },
+    "fields": {
+      "name": {
+        "from": "Haynes 282 — HT HIP Age",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "HT HIP Age",
+        "had": true
+      }
+    },
+    "_fbasis": "표기 정리 — 원자료 조건 \"HIP + solution + age\".",
+    "_fsrc": "Velo3D Haynes 282 datasheet"
   }
 }

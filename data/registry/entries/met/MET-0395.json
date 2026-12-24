@@ -68,10 +68,10 @@
     },
     "thermal_conductivity": {
       "min": 159,
-      "max": 159,
       "typical": 159,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 159,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
     },
     "fatigue_strength": {
       "min": 70,
@@ -81,7 +81,23 @@
       "confidence": "handbook",
       "provenance": "handbook:hand-verified override — Red Brass (C21000/C22000/C23000) — handbook σf ~95 MPa annealed. CSV의 28-30 mock 정정."
     },
-    "impact_strength": null,
+    "impact_strength": {
+      "min": 22,
+      "max": 71.5,
+      "typical": 44,
+      "n": 0,
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Cu-based × HT:H08/H10 hard (i×0.55)",
+      "base_value": 80,
+      "base_range": [
+        40,
+        130
+      ],
+      "factor": 0.55,
+      "condition": "H08/H10 hard",
+      "model": "ht-multiplier:impact"
+    },
     "fracture_toughness": {
       "min": 30,
       "max": 56.3,
@@ -99,12 +115,80 @@
       "condition": "H08/H10 hard",
       "model": "ht-multiplier:kic"
     },
+    "electrical_conductivity": {
+      "min": 37,
+      "typical": 37,
+      "max": 37,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+    },
     "max_service_temp": {
-      "typical": 175,
       "min": 150,
       "max": 200,
+      "typical": 175,
+      "n": 1,
+      "estimated": false,
       "confidence": "handbook",
-      "n": 1
+      "provenance": "handbook:verified range override — R173 — Full-hard CW reduce Tmax."
+    },
+    "thermal_expansion": {
+      "min": 18.7,
+      "typical": 18.7,
+      "max": 18.7,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+    },
+    "poisson_ratio": {
+      "min": 0.31,
+      "max": 0.35,
+      "typical": 0.33,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy"
+    },
+    "specific_heat": {
+      "min": 323,
+      "max": 437,
+      "typical": 380,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy"
+    },
+    "melting_point": {
+      "min": 1027,
+      "typical": 1027,
+      "max": 1027,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+    },
+    "price_per_kg": {
+      "min": 7.65,
+      "max": 10.35,
+      "typical": 9,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy"
+    },
+    "price_per_cm3": {
+      "min": 0.067,
+      "max": 0.0906,
+      "typical": 0.0788,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy"
+    },
+    "delivered_price_per_kg": {
+      "min": 11.66,
+      "max": 11.66,
+      "typical": 11.66,
+      "n": 0,
+      "estimated": true,
+      "confidence": "derived",
+      "provenance": "raw 9 × condition 1.08 × form 1.2 × grade 1 = 11.66 USD/kg"
     }
   },
   "composition": {
@@ -175,7 +259,7 @@
   "modulus": 115,
   "hardness": 145,
   "thermal_conductivity": 159,
-  "impact_strength": null,
+  "impact_strength": 44,
   "manufacturer": "Reference data",
   "process": "Wrought (cold-rolled strip)",
   "source": "Datasheet 4",
@@ -185,14 +269,25 @@
   ],
   "families": [
     "Metal",
-    "Copper Alloy"
+    "Copper Alloy",
+    "Copper-based"
   ],
+  "electrical_conductivity": 37,
+  "max_service_temp": 200,
+  "thermal_expansion": 18.7,
+  "poisson_ratio": 0.33,
+  "specific_heat": 380,
+  "melting_point": 1027,
+  "price_per_kg": 9,
+  "price_per_cm3": 0.0788,
   "popularity": 4.15,
   "machining_cost_factor": 0.5,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.08,
   "price_form_factor": 1.2,
   "price_grade_premium": 1,
+  "delivered_price_per_kg": 11.66,
+  "total_cost_estimate": 17.5,
   "tolerance_class": "IT10-12",
   "rohs_compliant": true,
   "rohs_basis": "declared_within_limits",
@@ -204,6 +299,75 @@
     "aliases": {
       "from": [
         "Red Brass 85Cu-15Zn"
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 23.8,
+        "max": 32.2,
+        "typical": 28,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 28
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 159,
+        "max": 159,
+        "typical": 159,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 159
+    },
+    "thermal_expansion": {
+      "had_range": true,
+      "val_range": {
+        "min": 17,
+        "max": 23,
+        "typical": 20,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 20
+    },
+    "melting_point": {
+      "had_range": true,
+      "val_range": {
+        "min": 790.5,
+        "max": 1069.5,
+        "typical": 930,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 930
+    },
+    "_basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
+    "_src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000",
+    "points": {
+      "from": [
+        [
+          8.75,
+          380,
+          430,
+          8,
+          115,
+          145,
+          159
+        ]
       ]
     }
   }

@@ -1,0 +1,800 @@
+{
+ "_note": "material_db.json(외부 사본)이 한 상태로 뭉친 열처리를 나누거나 상태별 주의를 붙인다. vendors 를 적으면 그 데이터시트만 그 상태로 읽는다. 값은 데이터시트에 적힌 것만 쓴다. _post_treatments: 자료마다 다른 열처리 표기(또는 데이터시트 이름 하나)를 상태에 잇는다(null = 어느 상태에도 넣지 않음). _cycles: 데이터시트가 밝힌 온도·시간. 찾는 말은 '이름 | 열처리 표기 | 링크' 에서 찾고, ' & ' 로 이으면 모두 맞아야 한다. 먼저 맞는 줄을 쓴다.",
+ "CuCr1Zr": {
+  "heat-treated": {
+   "vendors": [
+    "3D Systems [DMP Flex 350] @ heat-treated 700C (30μm)",
+    "EOS [M290 1kW] @ heat-treated (80μm)",
+    "EOS [M400] @ heat-treated cond-opt (80μm)",
+    "Nikon SLM Solutions [SLM 280 PREC] @ heat-treated (30μm)",
+    "Nikon SLM Solutions [SLM 280 PRIM] @ heat-treated (60μm)"
+   ],
+   "limitations": "전도도를 우선한 열처리만 모은 상태다(EOS 550 °C·3 h, 3D Systems 700 °C, Annealing 뒤 Aging 등). 항복강도가 필요하면 'Aged 475–500°C' 상태와 견준다. 두 상태의 강도와 전도도를 섞어 한 재료처럼 쓰지 않는다."
+  },
+  "aged": {
+   "uts": 590.0,
+   "uts_z": 540.0,
+   "ys": 510.0,
+   "ys_z": 495.0,
+   "elong": 18.0,
+   "elong_z": 18.0,
+   "hardness_HV": 190.0,
+   "vendors": [
+    "3D Systems [DMP Flex 350] @ heat-treated 500C (30μm)",
+    "EOS [M400] @ heat-treated tensile-opt (80μm)",
+    "Nikon SLM Solutions [NXG XII 600 PRIM] @ DA (60μm)"
+   ],
+   "notes": "EOS M 400 인장 우선 490 °C·1 h · 3D Systems 500 °C · Nikon SLM 475 °C·1 h",
+   "limitations": "강도를 우선한 직접 Aging 이다. 전기전도도는 약 76 %IACS 로, 전도도를 우선한 열처리(85–90 %IACS)보다 낮다."
+  }
+ },
+ "Cu (Pure)": {
+  "heat-treated": {
+   "limitations": "열전도도 306 W/m·K 는 상대밀도 96 % 인 Renishaw 시편을 잰 값이고, 전기전도도 90 %IACS 는 EOS 자료다. 서로 다른 시편이므로 '열처리하면 열전도도가 떨어진다'고 읽지 않는다. 치밀하게 찍힌 순동이라면 90 %IACS 에서 약 375 W/m·K 가 기대된다."
+  },
+  "as_built": {
+   "limitations": "열전도도 327 W/m·K 는 상대밀도 96 % 인 Renishaw 시편을 잰 값이다. 순동 As-built 의 전기전도도는 장비 출력에 따라 80–101 %IACS 로 크게 다르므로(EOS), 쓰려는 장비의 값을 받는다."
+  }
+ },
+ "Stainless Steel 17-4PH": {
+  "as_built": {
+   "limitations": "As-built 17-4PH 는 마르텐사이트·잔류 오스테나이트·δ 페라이트의 비율이 분말과 장비에 따라 크게 달라진다. 같은 As-built 인데도 제조사 항복강도가 525–947 MPa 로 벌어진다. 강도가 필요한 부품에는 그대로 쓰지 말고 Solution treatment 와 Aging(H900 등)을 한 상태로 견준다(가이드 16.3.5)."
+  }
+ },
+ "H13": {
+  "as_built": {
+   "limitations": "찍은 그대로의 H13 은 Tempering 하지 않은 마르텐사이트라 단단하지만 잘 깨지고(연신 1–9.5 %) 잔류응력도 크다. 경도가 요구값을 넘어도 금형에 그대로 쓰지 말고, Quenching 과 Tempering 을 마친 상태로 견준다."
+  }
+ },
+ "Inconel 718": {
+  "api_over_aged": {
+   "uts": 1267.0,
+   "uts_z": 1236.0,
+   "ys": 882.0,
+   "ys_z": 865.0,
+   "elong": 26.0,
+   "elong_z": 28.0,
+   "hardness_HRC": 37,
+   "vendors": [
+    "EOS [EOS M 290 API] @ heat-treated (40μm)"
+   ],
+   "notes": "1060 °C·2 h Ar 급랭 + 815 °C·6 h · 37 HRC",
+   "limitations": "유정 부품용 규격 API 6ACRA 를 겨냥한 열처리다. 815 °C 에서 일부러 과하게 Aging 해, 954–980 °C Solution + 2단 Aging 상태보다 항복이 약 350 MPa 낮다. 항공용 AMS 5662 계열의 항복 요구(약 1030 MPa)에는 맞지 않는다."
+  }
+ },
+ "_post_treatments": {
+  "Ti6Al4V (Gr5)": {
+   "anneal Gr5": "annealed",
+   "HIP Gr5": "HT_HIP"
+  },
+  "Ti6Al4V ELI (Gr23)": {
+   "anneal Gr23": "annealed",
+   "HIP Gr23": "HT_HIP",
+   "stress-relieved (SR2) + HIP": "HT_HIP"
+  },
+  "AlSi7Mg": {
+   "HIP+T6": "HT_HIP",
+   "3D Systems [ProX DMP 320] @ heat-treated (layer ?)": "aged"
+  },
+  "Scalmalloy": {
+   "heat-treated": "stress_relieved",
+   "HT": "stress_relieved"
+  },
+  "Inconel 718": {
+   "HIP+SA": "HT_HIP",
+   "HIP + solution anneal + age": "HT_HIP_age",
+   "HIP+solution+age": "HT_HIP_age",
+   "EOS [EOS M 290 API] @ heat-treated (40μm)": "api_over_aged"
+  },
+  "CuNi2SiCr": {
+   "heat-treated (SOLN+AGE)": [
+    "heat-treated",
+    "solution+age"
+   ]
+  },
+  "Haynes 282": {
+   "HT_option1": "heat-treated",
+   "HIP+solution+age": "HT_HIP_age"
+  },
+  "Aheadd CP1 (Al-Fe-Zr)": {
+   "HT 400C": "heat-treated"
+  },
+  "Inconel 738 (IN738)": {
+   "hip + heat-treated": "HT_HIP"
+  },
+  "CM247LC (IN247)": {
+   "hip + heat-treated": [
+    "heat-treated",
+    "HT_HIP"
+   ]
+  },
+  "M789 (Co-free Maraging)": {
+   "solution-annealed + aged (1000°C/1h + 500°C/3h)": "solution+age"
+  },
+  "Hastelloy C22 (N06022)": {
+   "as-built+SR": null,
+   "HIP+SR": "HT_HIP"
+  },
+  "Stainless Steel 415 (PH)": {
+   "HT sol+temper": "tempered"
+  },
+  "Haynes 214": {
+   "HIP+HT": "HT_HIP"
+  },
+  "AlSi10Mg": {
+   "Nikon SLM Solutions [SLM 500] @ heat-treated (120μm)": "aged"
+  },
+  "Maraging Steel (1.2709/MS1/M300)": {
+   "heat-treated (AGE)": "aged"
+  },
+  "CoCr (CoCrMo)": {
+   "GE Additive [M2 Series 5] @ heat-treated (50μm)": "HT_HIP"
+  }
+ },
+ "_cycles": {
+  "Ti6Al4V (Gr5)": [
+   [
+    "anneal Gr5",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "HIP Gr5",
+    "HIP 899 °C·100 MPa·2 h"
+   ],
+   [
+    "ti64-eos-m-290 & | heat-treated",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "ti64-eos-m-400-4 & | heat-treated",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "m4-onyx & | heat-treated",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "grade5-eos-m-290 & | heat-treated",
+    "800 °C·2 h, 진공"
+   ],
+   [
+    "grade5-eos-m-400-4 & | heat-treated",
+    "800 °C·2 h, 진공"
+   ],
+   [
+    "grade5-eos-m-400-4 & | HIP",
+    "HIP 820 °C·140 MPa·2 h (자료의 최적 조건)"
+   ],
+   [
+    "GE Additive & | stress-relieved",
+    "900 °C·1 h, Ar, 노냉"
+   ]
+  ],
+  "Ti6Al4V ELI (Gr23)": [
+   [
+    "[M400] @ heat-treated (30μm) (ELI)",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "anneal Gr23",
+    "800 °C·2 h, Ar"
+   ],
+   [
+    "HIP Gr23",
+    "HIP 899 °C·100 MPa·2 h"
+   ],
+   [
+    "Nikon & | annealed",
+    "800 °C·2 h, 진공"
+   ],
+   [
+    "Nikon & HT_HIP",
+    "HIP 920 °C·105 MPa·2 h + 704 °C·2 h"
+   ],
+   [
+    "Renishaw & | annealed",
+    "800 °C·4 h, 진공, 노냉"
+   ],
+   [
+    "EOS & | heat-treated",
+    "800 °C·2 h"
+   ],
+   [
+    "EOS & | HIP",
+    "HIP 820 °C·140 MPa·2 h (자료의 최적 조건)"
+   ],
+   [
+    "(SR2) + HIP",
+    "730 °C·2 h + HIP 920 °C·100 MPa·2 h"
+   ],
+   [
+    "Rematitan & (SR2)",
+    "850 °C·1.5 h, Ar, 노냉"
+   ],
+   [
+    "Rematitan & (SR3)",
+    "730 °C·2 h, Ar, 노냉"
+   ],
+   [
+    "GE Additive & (SR2)",
+    "840 °C·2 h, Ar, 노냉"
+   ],
+   [
+    "GE Additive & | stress-relieved",
+    "900 °C·1 h, Ar, 노냉"
+   ]
+  ],
+  "AlSi7Mg": [
+   [
+    "Velo3D & @ T6",
+    "540 °C·30 min 수랭 + 160 °C·6 h"
+   ],
+   [
+    "@ HIP+T6",
+    "HIP 510 °C·103 MPa·4 h + T6"
+   ],
+   [
+    "Renishaw & | aged",
+    "165 °C·7 h, 공랭"
+   ],
+   [
+    "EOS [ & | heat-treated",
+    "540 °C·30 min 수랭 + 165 °C·6 h"
+   ]
+  ],
+  "Scalmalloy": [
+   [
+    "Velo3D",
+    "325 °C·4 h, 공랭"
+   ],
+   [
+    "3D Systems",
+    "325 °C·4 h, 공랭"
+   ],
+   [
+    "@ heat-treated",
+    "325 °C·4 h"
+   ]
+  ],
+  "Inconel 625": [
+   [
+    "solution-anneal-1",
+    "900 °C·1 h + 1010 °C·1 h"
+   ],
+   [
+    "solution-anneal-2",
+    "1177 °C·1 h (AMS 7000)"
+   ],
+   [
+    "[Sapphire (1kW)] @ HIP",
+    "HIP 1149–1204 °C·100 MPa·3–5 h (AMS 7000)"
+   ],
+   [
+    "ANN1",
+    "870 °C·1 h, 질소 급랭"
+   ],
+   [
+    "ANN2",
+    "1038 °C·1 h, 질소 급랭"
+   ],
+   [
+    "Renishaw & | annealed",
+    "1048 °C·1 h, Ar 급랭"
+   ],
+   [
+    "EOS & | heat-treated",
+    "870 °C·1 h, 급랭"
+   ],
+   [
+    "GE Additive [M2 & | stress-relieved",
+    "875 °C·30 min, Ar"
+   ],
+   [
+    "GE Additive [X Line & | stress-relieved",
+    "870 °C·1 h, Ar, 노냉"
+   ]
+  ],
+  "Inconel 718": [
+   [
+    "3D Systems [DMP Flex 350] @ solution+age",
+    "Homogenization + Solution treatment + 2단 Aging (ASTM F3055)"
+   ],
+   [
+    "3D Systems [DMP Factory 500] @ aged",
+    "Homogenization + 2단 Aging (ASTM F3055)"
+   ],
+   [
+    "@ HIP+SA",
+    "HIP (ASTM F3055) + Solution treatment + Aging (AMS 2774)"
+   ],
+   [
+    "Nikon SLM Solutions [NXG XII 600 PRIM] @ HIP",
+    "HIP 1155 °C·100 MPa·3 h + 954 °C·1 h + 718 °C·8 h → 621 °C, 합계 18 h"
+   ],
+   [
+    "290 API",
+    "1060 °C·2 h Ar 급랭 + 815 °C·6 h"
+   ],
+   [
+    "EOS & | heat-treated",
+    "954 °C·1 h(두께 25 mm 당) + 718 °C·8 h → 621 °C, 합계 18 h"
+   ],
+   [
+    "Renishaw & high-temp",
+    "1155 °C·4 h + 950 °C·1 h + 745 °C·4 h → 645 °C·4 h"
+   ],
+   [
+    "GE Additive & | HIP+solution+age",
+    "950 °C·2 h + HIP 1160 °C·100 MPa·4 h + 980 °C·1 h + 720 °C·8 h → 620 °C·8 h"
+   ],
+   [
+    "SOLN2",
+    "1065 °C·1 h + 720 °C·8 h → 620 °C·8 h"
+   ],
+   [
+    "GE Additive & | solution+age",
+    "980 °C·1 h + 720 °C·8 h → 620 °C·8 h"
+   ],
+   [
+    "GE Additive [M2 Series 5 (1kW)] & | heat-treated",
+    "980 °C·1 h + 720 °C·8 h → 620 °C·8 h"
+   ],
+   [
+    "Renishaw & | solution+age",
+    "980 °C·1 h + 720 °C·8 h → 620 °C·8 h"
+   ]
+  ],
+  "Haynes 282": [
+   [
+    "HIP+solution+age",
+    "HIP 1175 °C·102 MPa·4 h + 1135 °C·30 min + 1010 °C·2 h + 790 °C·8 h"
+   ],
+   [
+    "Nikon & | heat-treated",
+    "1135 °C·45 min + 1010 °C·2 h + 788 °C·8 h"
+   ],
+   [
+    "HT_option1",
+    "1250 °C·2 h 급랭 + 1010 °C·2 h + 788 °C·8 h"
+   ]
+  ],
+  "Aheadd CP1 (Al-Fe-Zr)": [
+   [
+    "HT 400C",
+    "400 °C·4 h"
+   ],
+   [
+    "@ aged",
+    "400 °C·4 h, 공기, 노냉"
+   ],
+   [
+    "@ stress-relieved",
+    "400 °C·4 h, 공기, 공랭"
+   ]
+  ],
+  "CP-Nickel": [
+   [
+    "Velo3D & | stress-relieved",
+    "482 °C·2 h, 진공"
+   ],
+   [
+    "EOS & | stress-relieved",
+    "580 °C·2 h 이상, 공랭"
+   ]
+  ],
+  "Al5x1 (Al-X)": [
+   [
+    "@ heat-treated",
+    "400 °C·6 h, 공랭"
+   ]
+  ],
+  "Superduplex Stainless": [
+   [
+    "superduplex-eos",
+    "1100 °C·30 min, 수랭"
+   ],
+   [
+    "Renishaw & | heat-treated",
+    "1100 °C·30 min, 진공, 수랭"
+   ],
+   [
+    "stainlesssteel-2507",
+    "1100 °C·1–2 h, 수랭"
+   ]
+  ],
+  "GRCop-42 (Cu-Cr-Nb)": [
+   [
+    "3D Systems",
+    "HIP 954 °C·103 MPa·3 h"
+   ],
+   [
+    "Velo3D & HIP",
+    "HIP 954 °C·103 MPa·3 h"
+   ]
+  ],
+  "C-103 (Nb-Hf-Ti)": [
+   [
+    "@ heat-treated",
+    "고진공 1100 °C·1 h (ASTM F3635)"
+   ]
+  ],
+  "Maraging Steel (1.2709/MS1/M300)": [
+   [
+    "Nikon SLM Solutions [SLM 280] @ heat-treated",
+    "500 °C·6 h"
+   ],
+   [
+    "EOS [EOS M 290] @ heat-treated (40μm)",
+    "940 °C·2 h + 490 °C·6 h"
+   ],
+   [
+    "GE Additive [M2 Series 5] @ solution+age (40μm)",
+    "940 °C·2 h + 490 °C·6 h"
+   ],
+   [
+    "Renishaw & | aged",
+    "490 °C·6 h, 공랭"
+   ],
+   [
+    "Nikon & heat-treated (AGE)",
+    "500 °C·6 h, 노냉"
+   ],
+   [
+    "maragingsteel-ms1 & | heat-treated",
+    "940 °C·2 h + 490 °C·6 h"
+   ],
+   [
+    "toolsteel-1-2709 & | heat-treated",
+    "940 °C·2 h + 510 °C·3–6 h"
+   ],
+   [
+    "GE Additive & | solution+age",
+    "940 °C·2 h + 490 °C·6 h"
+   ]
+  ],
+  "Stainless Steel 17-4PH": [
+   [
+    "GE Additive [M2 Series 5] @ solution+age (50μm)",
+    "1040 °C·1 h 수랭 + 480 °C·45 min"
+   ],
+   [
+    "Nikon & H900",
+    "1040 °C·30 min + 480 °C·1 h"
+   ],
+   [
+    "Renishaw & | solution+age",
+    "1040 °C·30 min + 480 °C·1 h"
+   ],
+   [
+    "GE Additive & | solution+age",
+    "1040 °C·1 h 수랭 + 480 °C·45 min"
+   ]
+  ],
+  "CR-PH (PH 13-8 Mo type)": [
+   [
+    "@ solution+age (30μm)",
+    "850 °C·30 min, Ar + 530 °C·3 h"
+   ]
+  ],
+  "M789 (Co-free Maraging)": [
+   [
+    "solution-annealed + aged",
+    "1000 °C·1 h + 500 °C·3 h"
+   ],
+   [
+    "Nikon & heat-treated",
+    "500 °C·3 h, 공랭"
+   ]
+  ],
+  "CuCr1Zr": [
+   [
+    "500C (30μm)",
+    "500 °C Aging"
+   ],
+   [
+    "700C (30μm)",
+    "700 °C Aging"
+   ],
+   [
+    "cond-opt",
+    "550 °C·3 h"
+   ],
+   [
+    "tensile-opt",
+    "490 °C·1 h"
+   ],
+   [
+    "Nikon & | heat-treated",
+    "950 °C·15 min 수랭 + 500 °C·6 h"
+   ],
+   [
+    "Nikon & | DA",
+    "직접 Aging 475 °C·1 h"
+   ],
+   [
+    "[M290 1kW] & | heat-treated",
+    "550 °C·3 h"
+   ]
+  ],
+  "CuCr2.4": [
+   [
+    "500C",
+    "500 °C"
+   ],
+   [
+    "700C",
+    "700 °C"
+   ]
+  ],
+  "Hastelloy C22 (N06022)": [
+   [
+    "@ HIP (50μm)",
+    "HIP 1120 °C·100 MPa·4 h"
+   ],
+   [
+    "@ HIP+SR",
+    "1038 °C·45 min + HIP 1120 °C·100 MPa·4 h"
+   ],
+   [
+    "EOS & solution-annealed",
+    "1200 °C·2 h, 수랭 또는 급랭"
+   ]
+  ],
+  "Stainless Steel 415 (PH)": [
+   [
+    "sol+temper",
+    "1052 °C·2 h + 613 °C·5 h"
+   ]
+  ],
+  "Haynes 214": [
+   [
+    "HIP+HT",
+    "HIP 1163 °C·103 MPa·3 h + AMS 2774"
+   ]
+  ],
+  "Hastelloy X": [
+   [
+    "Velo3D [Sapphire (1kW)] @ solution-annealed",
+    "1177 °C·2 h, 급속 공랭"
+   ],
+   [
+    "Velo3D [Sapphire (1kW)] @ HIP",
+    "HIP 1177 °C·100 MPa·3–5 h"
+   ],
+   [
+    "@ HT_HIP",
+    "Stress relief + HIP 약 1130 °C·100 MPa·4 h + 1177 °C·2 h"
+   ],
+   [
+    "GE Additive & solution-annealed",
+    "1177 °C·1 h, 공랭"
+   ],
+   [
+    "Renishaw & | annealed",
+    "1020 °C·30 min, 공랭"
+   ]
+  ],
+  "H13": [
+   [
+    "Renishaw",
+    "1020 °C·30 min 공랭 + 560 °C·2 h"
+   ],
+   [
+    "EOS & | heat-treated",
+    "1045 °C·30 min 급랭 + 580–650 °C·2 h ×2"
+   ],
+   [
+    "Nikon & [SLM 280 PRIM & | heat-treated",
+    "1020 °C·45 min 질소 급랭 + 550 °C·4 h"
+   ],
+   [
+    "Nikon & | DA",
+    "직접 Aging 575 °C·2 h"
+   ],
+   [
+    "Nikon & | heat-treated",
+    "1040 °C·45 min 질소 급랭 + 550 °C·4 h"
+   ],
+   [
+    "GE Additive & austenitized",
+    "788 °C·2 h + 1010 °C·15 min + 552 °C·2 h ×2"
+   ]
+  ],
+  "20MnCr5": [
+   [
+    "20mncr5-eos-m-290",
+    "840–870 °C·30 min 수랭 또는 유랭 + 160–200 °C·2 h"
+   ]
+  ],
+  "42CrMo4": [
+   [
+    "42crmo4",
+    "550 °C Tempering (시간은 자료에 없음)"
+   ]
+  ],
+  "A2024-RAM2C (Al MMC ceramic)": [
+   [
+    "mds5146",
+    "500 °C·1.5 h 수랭 + 165 °C·24 h"
+   ]
+  ],
+  "AISI 254 SMO": [
+   [
+    "254-eos",
+    "1180 °C·2 h, 수랭"
+   ]
+  ],
+  "Stainless Steel 316L": [
+   [
+    "GE Additive [X Line & | stress-relieved",
+    "550 °C·6 h, Ar, 공랭"
+   ],
+   [
+    "GE Additive & solution_annealed 1",
+    "1066 °C·1 h, Ar, 공랭"
+   ],
+   [
+    "GE Additive & solution_annealed 2",
+    "1100 °C·4 h, 수랭"
+   ],
+   [
+    "GE Additive & | stress-relieved",
+    "899 °C·1 h, 공랭"
+   ],
+   [
+    "GE Additive [M Line] & solution-annealed",
+    "1066 °C·1 h, 공랭"
+   ],
+   [
+    "Renishaw",
+    "900 °C·2 h, Ar 급랭"
+   ]
+  ],
+  "AlSi10Mg": [
+   [
+    "EOS [ & | heat-treated",
+    "530 °C·30 min 수랭 + 165 °C·6 h"
+   ],
+   [
+    "Nikon & | stress-relieved",
+    "285 °C·2 h, 공랭"
+   ],
+   [
+    "Nikon & (120μm) & | heat-treated",
+    "직접 Aging 160 °C·6 h, 공랭"
+   ],
+   [
+    "GE Additive & | stress-relieved",
+    "295 °C·2 h, 공랭"
+   ],
+   [
+    "3D Systems & | stress-relieved",
+    "285 °C·2 h"
+   ],
+   [
+    "3D Systems & | aged",
+    "190 °C·6 h"
+   ],
+   [
+    "Renishaw & | stress-relieved",
+    "275 °C·2 h, 공랭"
+   ]
+  ],
+  "CM55 Tool Steel": [
+   [
+    "EOS_ToolSteel_CM55",
+    "950 °C·2 h + 550 °C·4 h"
+   ]
+  ],
+  "CoCr (CoCrMo)": [
+   [
+    "Renishaw & | annealed",
+    "1150 °C·6 h, 노냉"
+   ],
+   [
+    "Renishaw & | solution-annealed",
+    "1050 °C·2 h, Ar 급랭"
+   ],
+   [
+    "GE Additive [M Line & solution-annealed",
+    "1190 °C·1 h, 수랭"
+   ],
+   [
+    "GE Additive [M2 & | heat-treated",
+    "1052 °C·2 h + HIP 1204 °C·100 MPa·3–5 h + 1190 °C·1 h"
+   ],
+   [
+    "EOS & | heat-treated",
+    "1150 °C·6 h, 수랭"
+   ]
+  ],
+  "Cu (Pure)": [
+   [
+    "EOS & | heat-treated",
+    "1000 °C·1 h, Ar, 서랭"
+   ],
+   [
+    "Renishaw & | heat-treated",
+    "650 °C·4 h, 진공, 노냉"
+   ]
+  ],
+  "CuNi2SiCr": [
+   [
+    "SOLN+AGE",
+    "950 °C·30 min 수랭 + 540 °C·1.25 h"
+   ]
+  ],
+  "CuNi30 (Copper-Nickel 70/30)": [
+   [
+    "Nikon & heat-treated",
+    "600 °C·1 h, 진공"
+   ],
+   [
+    "EOS & | heat-treated",
+    "600 °C·2 h, 공랭"
+   ],
+   [
+    "Velo3D & | heat-treated",
+    "600 °C·2 h, 질소 급랭"
+   ]
+  ],
+  "Inconel 738 (IN738)": [
+   [
+    "EOS & hip + heat-treated",
+    "HIP 1120 °C·200 MPa·4 h + 850 °C·24 h"
+   ]
+  ],
+  "Inconel 939 (IN939)": [
+   [
+    "EOS & | heat-treated",
+    "1190 °C·4 h + 1000 °C·6 h + 800 °C·4 h"
+   ]
+  ],
+  "Invar 36 (Fe-36Ni)": [
+   [
+    "EOS & | heat-treated",
+    "875 °C·1 h 이상, 300 °C/h 이하로 서랭"
+   ],
+   [
+    "Nikon & | heat-treated",
+    "880 °C·30 min 수랭 + 300 °C·1 h + 100 °C·48 h"
+   ]
+  ],
+  "Monel K-500": [
+   [
+    "EOS & | heat-treated",
+    "직접 Aging 595 °C·2 h, Ar, 서랭"
+   ]
+  ],
+  "Ti CP Gr2": [
+   [
+    "EOS & | heat-treated",
+    "700 °C·2 h, Ar"
+   ],
+   [
+    "GE Additive & | stress-relieved",
+    "625 °C·1.25 h, Ar, 노냉"
+   ]
+  ],
+  "Ti6242 (Ti-6Al-2Sn-4Zr-2Mo)": [
+   [
+    "GE Additive & | stress-relieved",
+    "900 °C·1 h, Ar, 노냉"
+   ]
+  ],
+  "remanium star CL (CoCrW)": [
+   [
+    "simulated firing",
+    "1150 °C·1 h + 950 °C·15 min"
+   ],
+   [
+    "(SR1)",
+    "1150 °C·1 h, Ar, 노냉"
+   ],
+   [
+    "(SR2)",
+    "1050 °C·1 h, Ar, 공랭 (예열한 로에 넣음)"
+   ]
+  ]
+ }
+}

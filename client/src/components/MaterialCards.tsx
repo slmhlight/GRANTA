@@ -165,6 +165,7 @@ export function MaterialCards({
                   key={m.id}
                   role="button"
                   tabIndex={0}
+                  data-result
                   aria-label={m.name}
                   aria-pressed={isSelected}
                   className={`

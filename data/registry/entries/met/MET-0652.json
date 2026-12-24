@@ -98,13 +98,11 @@
       "provenance": "class:ASM Vol.2 Refractory"
     },
     "electrical_conductivity": {
-      "min": 15.5,
-      "max": 46.5,
-      "typical": 31,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "class:Refractory Metal"
+      "min": 10.6,
+      "typical": 10.6,
+      "max": 10.6,
+      "confidence": "handbook",
+      "provenance": "교정: NIST J. Res. 77A (1973) 45 — Cezairliyan, Nb-1 wt% Zr 16.2×10⁻⁸ Ω·m at 293 K"
     },
     "max_service_temp": {
       "min": 1100,
@@ -242,7 +240,7 @@
     "Refractory Metal",
     "Refractory"
   ],
-  "electrical_conductivity": 31,
+  "electrical_conductivity": 10.6,
   "max_service_temp": 1200,
   "thermal_expansion": 7.3,
   "poisson_ratio": 0.3,
@@ -287,12 +285,22 @@
         }
       ]
     },
-    "fields": {
-      "heat_treatment": {
-        "from": "Mill-annealed (ASTM default)"
-      }
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 15.5,
+        "max": 46.5,
+        "typical": 31,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Refractory Metal"
+      },
+      "had_scalar": true,
+      "val_scalar": 31
     },
-    "_fbasis": "mill-annealed(astm default) placeholder → Annealed (단일조건 alloy)",
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 내화금속 일괄값 31 %IACS(텅스텐 수준)를 Nb-1Zr 값으로 교정.",
+    "_src": "NIST J. Res. 77A (1973) 45 — Cezairliyan, Nb-1 wt% Zr 16.2×10⁻⁸ Ω·m at 293 K",
     "points": {
       "from": [
         [
@@ -477,6 +485,11 @@
         ]
       ]
     },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    "fields": {
+      "heat_treatment": {
+        "from": "Mill-annealed (ASTM default)"
+      }
+    },
+    "_fbasis": "mill-annealed(astm default) placeholder → Annealed (단일조건 alloy)"
   }
 }

@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Mg alloys"
     },
     "electrical_conductivity": {
-      "min": 16.5,
-      "max": 49.5,
-      "typical": 33,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Magnesium Alloy"
+      "min": 10,
+      "typical": 10,
+      "max": 10,
+      "confidence": "handbook",
+      "provenance": "교정: Magnesium Elektron WE54 data sheet (173 nΩ·m · 52 W/m·K)"
     },
     "max_service_temp": {
       "min": 60,
@@ -227,15 +225,6 @@
       44,
       90,
       51
-    ],
-    [
-      1.85,
-      185,
-      265,
-      2,
-      44,
-      85,
-      51
     ]
   ],
   "machinability": "Excellent",
@@ -281,7 +270,7 @@
     "Magnesium Alloy",
     "Magnesium-based"
   ],
-  "electrical_conductivity": 33,
+  "electrical_conductivity": 10,
   "max_service_temp": 120,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -331,6 +320,44 @@
           "url": "https://www.makeitfrom.com/material-properties/WE54A-M18410-Magnesium",
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 16.5,
+        "max": 49.5,
+        "typical": 33,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Magnesium Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 33
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 마그네슘 일반값 33 %IACS 를 WE54 값으로 교정.",
+    "_src": "Magnesium Elektron WE54 data sheet (173 nΩ·m · 52 W/m·K)",
+    "points": {
+      "from": [
+        [
+          1.85,
+          200,
+          285,
+          4,
+          44,
+          90,
+          51
+        ],
+        [
+          1.85,
+          185,
+          265,
+          2,
+          44,
+          85,
+          51
+        ]
       ]
     }
   }

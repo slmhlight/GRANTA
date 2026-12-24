@@ -108,10 +108,14 @@ export function suggestAutolink(form, ambiguous) {
   /* AUD N05 (2026-09-22) — "grade 2"·"Gr70"·"Type 2"·"Class 1" 같은 등급 토큰 홀로는 규격마다 뜻이 달라(AGMA grade 2 ≠ Ti CP Grade 2)
      자동 링크 금지. 합금명이 붙은 합성 form(ticpgr2·cpgr2·a516gr70)만 링크한다. */
   if (GRADE_TOKEN_RE.test(form)) return false;
+  if (QUANTITY_RE.test(form)) return false;
   return true;
 }
 /** 등급 토큰 단독 형태 — grade2 · gr70 · type316 · class1 (합금명 없는 등급 번호). */
 export const GRADE_TOKEN_RE = /^(?:grade|gr|type|class|cl|no|nr)\d{1,3}[a-z]?$/;
+
+/** 값·조성 토큰 — '400 W'(철근 SD400W)·'25 mm'(판 두께)·'18Cr'(조성)은 재료 이름이 아니라 숫자다. 가이드 본문의 레이저 출력이 철근으로 링크됐다. */
+export const QUANTITY_RE = /^\d+(?:mm|mpa|kg|g|wt|vol|mol|min|hrc|hbw|hwq|gf|w|gr|mg|cu|zn|ni|cr|mo|si|hf|re|fe|al|ti)$/;
 
 /** autolink 제외 — 산문에 흔히 등장하는 단독 토큰(원소명·일반 영어단어·서술어).
  *  §D "원소기호/명·약어·일반어 기본 false". 재료 지정력이 낮거나 과링크 위험이 큰 form 만.
@@ -136,6 +140,9 @@ export const AUTOLINK_STOP = new Set([
   'nasa', 'alli', 'density', 'derivative', 'natural', 'section', 'variant', 'crystal', 'cryogenic',
   'electrical', 'russian', 'injection', 'honeycomb', 'strengthened', 'ductile',
   // 일반 서술 접두/복합(산문에 단독 토큰으로 새어나오면 오탐)
+  // 가이드 본문에서 실제로 잘못 걸린 낱말과 같은 부류(제목의 metal → MIM 17-4PH, 'Core TRL' → Foam Core), 여러 강종을 묶는 규격 번호(A240 → Zeron 100)
+  'metal', 'molded', 'mpif', 'core', 'star', 'white', 'matrix', 'multiphase', 'reformer', 'compacted', 'graphite', 'spinodal', 'propylene',
+  'highimpact', 'glassfilled', 'heavyhaul', 'coldwork', 'zinc', 'iiia', 'highcr', 'vmodified', 'a240', 'b265',
   'hightemp', 'mediumcarbon', 'microcarbon', 'maragingsteel', 'superduplex',
 ]);
 

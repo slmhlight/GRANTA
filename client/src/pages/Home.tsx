@@ -13,7 +13,7 @@ import {
   ChevronRight,
   Upload,
 } from 'lucide-react';
-import { useSearch } from 'wouter';
+import { Link, useSearch } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import FilterSidebar from '@/components/FilterSidebar';
@@ -51,7 +51,7 @@ import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 /** Saved collection — pinned material IDs + optional filter snapshot + scenario provenance + viewMode.
  *  Older entries (pre-U10) lack `filters` / `viewMode`; we render conditionally and restore safely. */
 type Collection = { name: string; ids: string[]; filters?: Partial<FilterState>; preset?: { key: string; label: string }; viewMode?: 'table' | 'cards' | 'ashby'; createdAt?: number };
-import { saveExplorerState } from '@/lib/explorer-return';   // AUD R15
+import { saveExplorerState, takeCompareOpen } from '@/lib/explorer-return';   // AUD R15
 import { RemovedIdNotice } from '@/components/RemovedIdNotice';   // AUD Q03 — 제거된 ID 딥링크 안내
 import { PartialDataNotice } from '@/components/PartialDataNotice';   // AUD-3 D02 — 범위 검색의 로딩 상태 고지
 type CollectionSort = 'recent' | 'name' | 'size';
@@ -79,15 +79,19 @@ export default function Home() {
   useEffect(() => {
     const isMobile = window.matchMedia('(max-width: 640px)').matches;
     if (!isMobile || viewMode !== 'table') return;
-    try { if (localStorage.getItem('am_cards_hint_shown')) return; } catch { /* ignore */ }
+    try { if (localStorage.getItem('am_cards_hint_shown') || !localStorage.getItem('am_onboarding_done')) return; } catch { /* ignore */ }   // 온보딩 창 위에 겹치지 않게, 온보딩을 마친 다음 방문에 띄운다
     toast(t('home.cardsHint.title'), {
+      id: 'cards-hint',
       description: t('home.cardsHint.desc'),
       duration: 6000,
+      position: 'top-center',   // 아래쪽은 하단 메뉴를 가린다
+      cancel: { label: t('home.cardsHint.close'), onClick: () => {} },
       action: { label: t('home.cardsHint.action'), onClick: () => setViewMode('cards') },
     });
     try { localStorage.setItem('am_cards_hint_shown', '1'); } catch { /* ignore */ }
   }, [viewMode, t]);
   const [selectedMaterial, setSelectedMaterial] = useState<Material | null>(null);
+  useEffect(() => { if (selectedMaterial) toast.dismiss('cards-hint'); }, [selectedMaterial]);   // 상세 제목을 가린다
   /* R227/E14 — 메인 상세 popup 의 링크 네비게이션 back-stack. 위키 링크/유사재료로 다른 재료를
      열면 현재 재료를 stack 에 push → 헤더 ← 로 복귀. 닫으면 stack 초기화. (버그: 링크로 연 재료를
      닫으면 원래 재료도 닫히던 문제 — 교체만 하고 이력이 없었음.) */
@@ -138,7 +142,16 @@ export default function Home() {
   /* R101 — 모바일 ashby preview: 첫 클릭 시 작은 floating card 만 표시, 같은 점 두 번째 클릭 시 detail open.
      desktop 은 종전대로 즉시 detail open. previewMaterial 이 차트 위 작은 card 로 렌더링됨. */
   const [previewMaterial, setPreviewMaterial] = useState<Material | null>(null);
-  const [compareList, setCompareList] = useState<string[]>([]);
+  /* 도구·가이드로 갔다 오거나 새로고침해도 담아 둔 후보가 남는다 — 탭을 닫으면 지워진다. */
+  const [compareList, setCompareList] = useState<string[]>(() => {
+    try { const s = JSON.parse(sessionStorage.getItem('am_compare') ?? '[]'); return Array.isArray(s) ? s.filter((x) => typeof x === 'string').slice(0, MAX_COMPARE) : []; } catch { return []; }
+  });
+  useEffect(() => { try { sessionStorage.setItem('am_compare', JSON.stringify(compareList)); } catch { /* 저장소를 막은 브라우저 */ } }, [compareList]);
+  useEffect(() => {
+    if (!materials.length) return;
+    const ids = new Set(materials.map((m) => m.id));
+    setCompareList((prev) => (prev.every((id) => ids.has(id)) ? prev : prev.filter((id) => ids.has(id))));
+  }, [materials]);
   const [restrictIds, setRestrictIds] = useState<string[] | null>(null);
   // R49f — URL filter restore 직후에만 URL encode 활성화 (encode/decode race 방지).
   const urlRestoredRef = useRef(false);
@@ -166,6 +179,7 @@ export default function Home() {
   /* AUD Q03 (2026-09-22) — ?d=<id> 가 살아 있는 entry 에 없을 때(제거·오타) 안내 배너. slim 인덱스가 전 재료를 담으므로 거기 없으면 확정. */
   const [removedNoticeId, setRemovedNoticeId] = useState<string | null>(null);
   const [showCompare, setShowCompare] = useState(false);
+  useEffect(() => { if (takeCompareOpen()) setShowCompare(true); }, []);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   // R49c — 모바일 검색창 펼침 토글 (default: 모바일 닫힘, 데스크탑 항상 표시).
@@ -178,6 +192,7 @@ export default function Home() {
   const [recentOpen, setRecentOpen] = useState(false);
   // Sprint2 B1 — first-visit 온보딩 (4-step: Search/Filter/Detail/Compare).
   const [tourOpen, setTourOpen] = useState(() => {
+    if (new URLSearchParams(window.location.search).has('d')) return false;   // 재료 링크로 들어온 첫 방문은 그 상세를 가리지 않는다
     try { return !localStorage.getItem('am_onboarding_done'); } catch { return false; }
   });
   // R69 A — 즐겨찾기. localStorage 'am_favorites' = string[].
@@ -261,6 +276,7 @@ export default function Home() {
     restoreFilters,
     mergeFilters,
     filtered,
+    hiddenByPopularity,
     sortKey,
     sortDir,
     toggleSort,
@@ -563,7 +579,7 @@ export default function Home() {
     const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
     // Trigger ensureCategory (non-blocking — slim 데이터만으로도 일부 정보 표시 가능)
     ensureCategory(m.category).catch(() => { /* swallow — non-fatal */ });
-    if (isMobile) {
+    if (isMobile && viewMode === 'ashby') {   // 미리보기 카드는 차트에만 있다 — 표·카드에서는 한 번에 연다
       if (previewMaterial?.id === m.id) {
         // 두 번째 클릭 → detail open + preview close
         setPreviewMaterial(null);
@@ -576,7 +592,7 @@ export default function Home() {
       setSelectedMaterial(m);
       setDetailHistory([]); // 새 선택 = 이력 초기화
     }
-  }, [previewMaterial, ensureCategory]);
+  }, [previewMaterial, ensureCategory, viewMode]);
 
   // click a material inside Compare → open its detail popup AND locate it on the Ashby chart
   const handleSelectFromCompare = useCallback((m: Material) => {
@@ -651,11 +667,28 @@ export default function Home() {
       } else if (e.key === '?' && !isTypingEl(e.target)) {
         e.preventDefault();
         setTourOpen(true);
+      } else if (e.key === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTypingEl(e.target)) {
+        document.querySelector<HTMLElement>('[data-compare-toggle]')?.click();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  /* 비교 패널 — 열면 초점을 패널로 옮기고, Esc 로 닫으면 열었던 자리로 되돌린다(상세 패널과 같은 동작). */
+  const comparePanelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showCompare) return;
+    const opener = document.activeElement as HTMLElement | null;
+    comparePanelRef.current?.focus({ preventScroll: true });
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || selectedMaterial || document.querySelector('[role="menu"], [role="dialog"]')) return;
+      setShowCompare(false);
+      opener?.focus?.({ preventScroll: true });
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [showCompare, selectedMaterial]);
 
   // Right Compare panel: persisted, drag-to-resize on desktop (full-screen overlay on mobile)
   useEffect(() => { try { window.localStorage.setItem('am_panel_w', String(Math.round(panelWidth))); } catch { /* ignore */ } }, [panelWidth]);
@@ -841,7 +874,7 @@ export default function Home() {
             totalCount={materials.length}
           />
           {/* Toolbar */}
-          <div className="flex-shrink-0 flex items-center gap-3 px-4 py-2 border-b border-border bg-muted/20">
+          <div className="flex-shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2 border-b border-border bg-muted/20">
             <span className="text-[11px] font-mono text-muted-foreground">
               <span className="font-semibold text-foreground">{filtered.length.toLocaleString()}</span>
               {' '}{t('results.count')}
@@ -855,8 +888,9 @@ export default function Home() {
               )}
             </span>
 
+            <Link href="/tools?calc=match" data-testid="lpbf-entry" className="text-[11px] font-semibold px-2 py-1 rounded border border-accent/50 bg-accent/10 text-accent hover:bg-accent/20">{t('home.lpbfEntry')}</Link>
             {/* Active filter chips */}
-            <div className="flex flex-wrap gap-1 flex-1">
+            <div className="flex flex-wrap gap-1 flex-1 min-w-fit">
               {filters.categories.map(c => (
                 <span key={c} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-accent/15 text-accent border border-accent/30">
                   {c}
@@ -877,7 +911,7 @@ export default function Home() {
 
             {compareList.length > 0 && (
               <span className="text-[10px] text-muted-foreground">
-                {compareList.length}/{MAX_COMPARE} selected for comparison
+                {t('results.compareCount').replace('{n}', String(compareList.length))}
               </span>
             )}
             {/* 가공집 재료 목록 import — 텍스트 파일 → collection. localStorage(쿠키 대체)에 영속. */}
@@ -915,6 +949,19 @@ export default function Home() {
               backupFileRef={backupFileRef}
             />
           </div>
+
+          {/^(lpbf|l-pbf|slm|dmls|pbf|적층|3d\s*프린팅)$/i.test(filters.search.trim()) && (
+            <div className="flex-shrink-0 px-4 py-1 border-b border-border bg-accent/5 text-[11px]" role="status" data-testid="process-hint">
+              {t('results.processHint')}{' '}
+              <button type="button" className="font-semibold text-accent underline underline-offset-2" onClick={() => mergeFilters({ search: '', processes: ['LPBF'], popularityRange: null })}>{t('results.processHint.action').replace('{n}', String(materials.filter((m) => m.process === 'LPBF').length))}</button>
+            </div>
+          )}
+          {hiddenByPopularity > 0 && filters.popularityRange && (
+            <div className="flex-shrink-0 px-4 py-1 border-b border-border bg-amber-50/70 text-[11px] text-amber-900" role="status" data-testid="popularity-hidden">
+              {t('results.hiddenByPopularity').replace('{range}', filters.popularityRange.join('~')).replace('{n}', hiddenByPopularity.toLocaleString())}{' '}
+              <button type="button" className="font-semibold underline underline-offset-2 hover:text-accent" onClick={() => updateFilter('popularityRange', null)}>{t('results.showHidden')}</button>
+            </div>
+          )}
 
           {/* R157b — preset banner → HomePresetBanner 컴포넌트로 추출. */}
           <HomePresetBanner
@@ -1020,7 +1067,7 @@ export default function Home() {
 
         {/* ─── Right Compare Panel (resizable) ─── R99: 모바일에서 bottom nav (z-50) 위 영역만 차지 → 사용자가 nav 누르고 탈출 가능. */}
         {showCompare && (
-          <div className="fixed top-12 left-0 right-0 bottom-[50px] z-40 md:relative md:top-auto md:left-auto md:right-auto md:bottom-auto md:z-auto md:inset-auto flex-shrink-0 w-full overflow-hidden md:border-l border-border bg-background" style={{ width: isDesktop ? panelWidth : undefined }}>
+          <div ref={comparePanelRef} tabIndex={-1} className="outline-none fixed top-12 left-0 right-0 bottom-[50px] z-40 md:relative md:top-auto md:left-auto md:right-auto md:bottom-auto md:z-auto md:inset-auto flex-shrink-0 w-full overflow-hidden md:border-l border-border bg-background" style={{ width: isDesktop ? panelWidth : undefined }}>
             {/* drag handle (desktop): drag to resize, double-click to reset */}
             <div
               onPointerDown={startPanelResize}

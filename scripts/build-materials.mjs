@@ -763,8 +763,8 @@ const ALLOY_SPECIFIC = {
   '2024':  { ec: 30,  tmax: 150, price: 5.0, cte: 22.9, poisson: 0.33, cp: 875, melt: 638, kic: 25 },
   '2014':  { ec: 38,  tmax: 150, price: 4.5, cte: 22.5, poisson: 0.33, cp: 880, melt: 638, kic: 22 },
   '2219':  { ec: 30,  tmax: 200, price: 6.0, cte: 22.3, poisson: 0.33, cp: 864, melt: 638, kic: 32 },
-  '2090':  { ec: 39,  tmax: 150, price: 12,  cte: 21.5, poisson: 0.33, cp: 920, melt: 625, kic: 28 },
-  '2195':  { ec: 39,  tmax: 200, price: 18,  cte: 21.6, poisson: 0.33, cp: 920, melt: 625, kic: 30 },
+  '2090':  { ec: 18,  tmax: 150, price: 12,  cte: 21.5, poisson: 0.33, cp: 920, melt: 625, kic: 28 },
+  '2195':  { tmax: 200, price: 18,  cte: 21.6, poisson: 0.33, cp: 920, melt: 625, kic: 30 },
   '5052':  { ec: 35,  tmax: 200, price: 3.0, cte: 23.8, poisson: 0.33, cp: 880, melt: 650, kic: 38 },
   '5083':  { ec: 29,  tmax: 200, price: 3.2, cte: 23.8, poisson: 0.33, cp: 900, melt: 638, kic: 40 },
   '5086':  { ec: 31,  tmax: 200, price: 3.2, cte: 23.9, poisson: 0.33, cp: 900, melt: 638, kic: 38 },
@@ -845,7 +845,7 @@ const ALLOY_SPECIFIC = {
   // ─── Magnesium ───
   'az31b': { ec: 32, tmax: 150, price: 7.0, cte: 26.0, poisson: 0.35, cp: 1024, melt: 632, kic: 28 },
   'az61a': { ec: 28, tmax: 150, price: 6.5, cte: 26.0, poisson: 0.35, cp: 1024, melt: 605, kic: 25 },
-  'az91':  { ec: 25, tmax: 150, price: 5.5, cte: 26.0, poisson: 0.35, cp: 1024, melt: 595, kic: 18 },
+  'az91':  { ec: 12.2, tmax: 150, price: 5.5, cte: 26.0, poisson: 0.35, cp: 1024, melt: 595, kic: 18 },
   'ze41':  { ec: 25, tmax: 200, price: 8.0, cte: 27.0, poisson: 0.35, cp: 1020, melt: 595, kic: 22 },
   // ─── Refractory ───
   'tungsten':   { ec: 31, tmax: 1700, price: 70, cte: 4.5, poisson: 0.28, cp: 135, melt: 3410, kic: 8 },
@@ -865,14 +865,14 @@ const ALLOY_SPECIFIC = {
   'eh36':      { ec: 8,   tmax: 450, price: 1.5, cte: 12.0, poisson: 0.29, cp: 470, melt: 1500, kic: 110 }, // Shipbuilding EH36
   'ah36':      { ec: 8,   tmax: 450, price: 1.5, cte: 12.0, poisson: 0.29, cp: 470, melt: 1500, kic: 100 },
   'dh36':      { ec: 8,   tmax: 450, price: 1.5, cte: 12.0, poisson: 0.29, cp: 470, melt: 1500, kic: 105 },
-  '9ni':       { ec: 7,   tmax: 200, price: 5.0, cte: 12.0, poisson: 0.29, cp: 470, melt: 1430, kic: 130 }, // A553 Type I LNG
   'a553':      { ec: 7,   tmax: 200, price: 5.0, cte: 12.0, poisson: 0.29, cp: 470, melt: 1430, kic: 130 },
   '8ni':       { ec: 7,   tmax: 200, price: 4.7, cte: 12.0, poisson: 0.29, cp: 470, melt: 1430, kic: 120 }, // A553 Type II
   '7ni':       { ec: 7,   tmax: 200, price: 4.2, cte: 12.0, poisson: 0.29, cp: 470, melt: 1430, kic: 110 }, // A553 Type III TMCP
   'zeron100':  { ec: 1.5, tmax: 315, price: 12,  cte: 12.6, poisson: 0.32, cp: 460, melt: 1410, kic: 100 }, // Super-duplex S32760
   's32760':    { ec: 1.5, tmax: 315, price: 12,  cte: 12.6, poisson: 0.32, cp: 460, melt: 1410, kic: 100 },
   'twip500':   { ec: 7,   tmax: 300, price: 2.5, cte: 12.0, poisson: 0.30, cp: 470, melt: 1450, kic: 67 },  // TWIP500
-  'twip1180':  { ec: 7,   tmax: 300, price: 3.0, cte: 12.0, poisson: 0.30, cp: 470, melt: 1450, kic: 60 },  // TWIP1180 POSCO
+  'hp 9-4-30': { price: 5.0 },   // 9Ni-4Co 초고장력강 — 물성은 저합금강 계열 추정으로 두고 단가만
+  'twip1180':  { tmax: 300, price: 3.0, poisson: 0.30, cp: 470, melt: 1450, kic: 60 },  // TWIP1180 POSCO
   'sae21-4n':  { ec: 2.0, tmax: 815, price: 12, cte: 18.4, poisson: 0.30, cp: 500, melt: 1400, kic: 140 },  // austenitic high-N exhaust valve
   '21-4n':     { ec: 2.0, tmax: 815, price: 12, cte: 18.4, poisson: 0.30, cp: 500, melt: 1400, kic: 140 },
   'narloyz':   { ec: 88,  tmax: 540, price: 350, cte: 17.5, poisson: 0.34, cp: 380, melt: 1080, kic: 70 },   // SSME chamber NASA-developed
@@ -947,8 +947,8 @@ const ALLOY_SPECIFIC = {
   '7068': { ec: 38,  tmax: 120, price: 18,  cte: 23.5, poisson: 0.33, cp: 875, melt: 632, kic: 24 },
   '7150': { ec: 39,  tmax: 120, price: 10,  cte: 23.5, poisson: 0.33, cp: 860, melt: 635, kic: 28 },
   '7449': { ec: 38,  tmax: 120, price: 12,  cte: 23.4, poisson: 0.33, cp: 860, melt: 633, kic: 26 },
-  '2050': { ec: 38,  tmax: 175, price: 20,  cte: 21.7, poisson: 0.33, cp: 875, melt: 627, kic: 28 },
-  '2099': { ec: 39,  tmax: 175, price: 20,  cte: 21.6, poisson: 0.33, cp: 875, melt: 625, kic: 30 },
+  '2050': { tmax: 175, price: 20,  cte: 21.7, poisson: 0.33, cp: 875, melt: 627, kic: 28 },
+  '2099': { tmax: 175, price: 20,  cte: 21.6, poisson: 0.33, cp: 875, melt: 625, kic: 30 },
   // ─── Titanium 추가 ───
   'tigr3': { ec: 3.1, tmax: 300, price: 23, cte: 8.6,  poisson: 0.34, cp: 520, melt: 1665, kic: 65 },
   'tigr4': { ec: 3.1, tmax: 300, price: 24, cte: 8.6,  poisson: 0.34, cp: 520, melt: 1660, kic: 65 },
@@ -989,7 +989,7 @@ const ALLOY_SPECIFIC = {
   // ─── Mg 추가 ───
   'am50a': { ec: 30, tmax: 150, price: 6.5, cte: 26.0, poisson: 0.35, cp: 1024, melt: 600, kic: 20 },
   'am60b': { ec: 28, tmax: 150, price: 6.0, cte: 26.0, poisson: 0.35, cp: 1024, melt: 595, kic: 18 },
-  'we43':  { ec: 18, tmax: 250, price: 25,  cte: 26.6, poisson: 0.35, cp: 1020, melt: 545, kic: 22 },
+  'we43':  { ec: 11.6, tmax: 250, price: 25,  cte: 26.6, poisson: 0.35, cp: 1020, melt: 545, kic: 22 },
   'zk60':  { ec: 27, tmax: 200, price: 12,  cte: 27.0, poisson: 0.35, cp: 1020, melt: 520, kic: 24 },
   // ─── Refractory 추가 ───
   'rhenium': { ec: 7.5, tmax: 2000, price: 1500, cte: 6.6, poisson: 0.30, cp: 137, melt: 3186, kic: 25 },
@@ -1164,7 +1164,6 @@ const ALLOY_FAT_IMPACT = {
   'eh36':        { fatigue: [180, 220, 260], impact: [27, 70, 130] },  // R137 ABS/DNV/KR/LR class
   'ah36':        { fatigue: [180, 220, 260], impact: [20, 50, 100] },
   'dh36':        { fatigue: [180, 220, 260], impact: [24, 60, 115] },
-  '9ni':         { fatigue: [240, 290, 340], impact: [80, 130, 200] },  // R137 A553 Type I 9% Ni
   'a553':        { fatigue: [240, 290, 340], impact: [80, 130, 200] },
   '8ni':         { fatigue: [240, 290, 340], impact: [70, 115, 180] },  // A553 Type II
   '7ni':         { fatigue: [240, 290, 340], impact: [60, 100, 160] },  // A553 Type III TMCP
@@ -1280,12 +1279,13 @@ function assignPhysicals(m) {
   if (fam.includes('Copper-based')) {
     /* R126 — Cu 3rd_family 분기 확장: BeCu / brass / bronze / Cu-Ni / nickel silver / Cu-Cr-Zr / 순수 Cu */
     if (has(/becu|beryllium|c17[2-5]00/)) return { ec: 22, tmax: 200, price: 40, cte: 17.5, poisson: 0.30, cp: 420, melt: 980, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
-    if (has(/cuni|c70[567]00|c71[5]00|copper.?nickel/)) return { ec: 7, tmax: 350, price: 18, cte: 16.5, poisson: 0.34, cp: 380, melt: 1170, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Good', weldability: 'Good' } };
+    if (has(/cuni|cu.?15ni|c72[79]00|c70[567]00|c71[5]00|copper.?nickel/)) return { ec: 7, tmax: 350, price: 18, cte: 16.5, poisson: 0.34, cp: 380, melt: 1170, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Good', weldability: 'Good' } };
     if (has(/nickel.?silver|c7[5][24]00|german.?silver/)) return { ec: 6, tmax: 250, price: 14, cte: 16.0, poisson: 0.34, cp: 380, melt: 1110, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
     if (has(/brass|c[23][67890]\d{3}|cu.?zn/)) return { ec: 28, tmax: 200, price: 9, cte: 20, poisson: 0.33, cp: 380, melt: 930, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Excellent', weldability: 'Fair' } };
+    /* 순동을 청동보다 먼저 — 'C10300 (Phosphorus-Deoxidized …)' 의 phosphor 가 인청동으로 읽힌다. */
+    if (has(/pure.?copper|ofc|ofhc|c10\d{3}|c11\d{3}|c12[12]00/)) return { ec: 100, tmax: 250, price: 10, cte: 17.0, poisson: 0.34, cp: 385, melt: 1083, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
     if (has(/bronze|c5[1-3]\d{3}|c6[0-5]\d{3}|c9[0-9]\d{3}|cu.?sn|phosphor|aluminum.?bronze|tin.?bronze/)) return { ec: 15, tmax: 250, price: 12, cte: 17.5, poisson: 0.34, cp: 380, melt: 990, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
     if (has(/cucr|crzr|grcop|glidcop|c181[5-9]0|c182[0-9]0/)) return { ec: 80, tmax: 480, price: 25, cte: 17.0, poisson: 0.34, cp: 380, melt: 1075, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Good' } };
-    if (has(/pure.?copper|ofc|ofhc|c10\d{3}|c11\d{3}|c12[12]00/)) return { ec: 100, tmax: 250, price: 10, cte: 17.0, poisson: 0.34, cp: 385, melt: 1083, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
     // 2nd_family: Cu-Zn group / Cu-Sn group
     if (has(/c[2-3]\d{4}/)) return { ec: 25, tmax: 200, price: 9, cte: 19, poisson: 0.33, cp: 380, melt: 920, level: '2nd_family', qual: { corrosion: 'Good', machinability: 'Excellent', weldability: 'Fair' } };
     if (has(/c[4-6]\d{4}/)) return { ec: 14, tmax: 250, price: 13, cte: 17, poisson: 0.34, cp: 380, melt: 990, level: '2nd_family', qual: { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' } };
@@ -1294,6 +1294,8 @@ function assignPhysicals(m) {
   if (fam.includes('Aluminum-based')) {
     /* R126 — Al 3rd_family 분기: 1xxx ~ 8xxx + cast (3xx.x, 4xx.x) */
     if (has(/\b1[0-9]{3}\b|1050|1060|1100|pure.?al/) && !has(/seri|series/)) return { ec: 60, tmax: 150, price: 2.5, cte: 23.5, poisson: 0.33, cp: 900, melt: 660, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Excellent', weldability: 'Excellent' } };
+    /* Al-Li 는 Li 고용으로 2xxx 보다 전도도가 훨씬 낮다 — ECSS-E-HB-32-20 Part 5A Table 46.5-1: 2090 17–19 · AMC500 19 %IACS. */
+    if (has(/lithium|\bal-?li\b|al-cu-li/)) return { ec: 19, tmax: 175, price: 6, cte: 22.5, poisson: 0.33, cp: 875, melt: 638, level: '3rd_family', qual: { corrosion: 'Moderate', machinability: 'Good', weldability: 'Fair' } };
     if (has(/2024|2014|2219|2090|2195|2050|2099|2618|2[0-9]{3}.?series|al.?li/)) return { ec: 30, tmax: 175, price: 6, cte: 22.5, poisson: 0.33, cp: 875, melt: 638, level: '3rd_family', qual: { corrosion: 'Moderate', machinability: 'Good', weldability: 'Fair' } };
     if (has(/3003|3004|3105|3xxx/)) return { ec: 50, tmax: 200, price: 2.5, cte: 23.2, poisson: 0.33, cp: 893, melt: 660, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Excellent', weldability: 'Good' } };
     if (has(/5052|5083|5086|5454|5456|5754|5[0-9]{3}.?series|al.?mg/)) return { ec: 30, tmax: 200, price: 3.2, cte: 23.8, poisson: 0.33, cp: 900, melt: 638, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Good', weldability: 'Excellent' } };
@@ -1482,6 +1484,7 @@ function curatedRanges(m) {
     pts.yield_strength.push(v.yield_MPa, v.yield_z_MPa); pts.uts.push(v.uts_xy_MPa, v.uts_z_MPa);
     pts.elongation.push(v.elongation_pct, v.elongation_xy_pct, v.elongation_z_pct); pts.hardness.push(v.hardness_HV);
     const vr = v._value_ranges || {};
+    if (vr.yield_MPa_xy) pts.yield_strength.push(...vr.yield_MPa_xy);
     if (vr.yield_MPa_z) pts.yield_strength.push(...vr.yield_MPa_z);
     if (vr.tensile_MPa_xy) pts.uts.push(...vr.tensile_MPa_xy);
     if (vr.tensile_MPa_z) pts.uts.push(...vr.tensile_MPa_z);
@@ -1496,6 +1499,55 @@ function prettyHT(k) {
   const map = { as_built: 'As-built', annealed: 'Annealed', HT_HIP: 'HIP', stress_relieved: 'Stress-relieved', solution_annealed: 'Solution-annealed' };
   return map[k] || String(k).replace(/[_+]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
+/* 외부 사본이 한 상태로 뭉친 열처리를 나눈다 (data/curated-state-patches.json) — 사본 자체는 고치지 않는다. */
+const statePatches = JSON.parse(fs.readFileSync(path.join(DATA, 'curated-state-patches.json'), 'utf8'));
+for (const [key, states] of Object.entries(statePatches)) {
+  if (key.startsWith('_')) continue;
+  const m = db.materials[key];
+  if (!m) throw new Error(`curated-state-patches: '${key}' 가 material_db 에 없다`);
+  for (const [ht, patch] of Object.entries(states)) {
+    const missing = (patch.vendors || []).filter((v) => !m.vendors?.[v]);
+    if (missing.length) throw new Error(`curated-state-patches: ${key} — 없는 데이터시트 ${missing.join(', ')}`);
+    m.heat_treatments[ht] = { ...(m.heat_treatments[ht] || {}), ...patch };
+  }
+}
+const keyOfMaterial = new Map(Object.entries(db.materials).map(([k, m]) => [m, k]));
+for (const [key, map] of Object.entries(statePatches._post_treatments)) {
+  const m = db.materials[key];
+  for (const [post, ht] of Object.entries(map)) {
+    if (!Object.entries(m?.vendors || {}).some(([k, v]) => k === post || v.post_treatment === post)) throw new Error(`curated-state-patches: ${key} 에 '${post}' 표기가 없다`);
+    for (const h of [ht].flat()) if (h && !m.heat_treatments[h]) throw new Error(`curated-state-patches: ${key} 에 '${h}' 상태가 없다`);
+  }
+}
+const vendorEntriesOfState = (m, htKey) => {
+  const forced = statePatches._post_treatments[keyOfMaterial.get(m)] || {};
+  return Object.entries(m.vendors || {}).filter(([k, v]) => {
+    const only = m.heat_treatments?.[htKey]?.vendors;
+    if (only) return only.includes(k);
+    const to = k in forced ? k : v.post_treatment;
+    return to in forced ? [forced[to]].flat().includes(htKey) : vendorMatchesHT(v.post_treatment, htKey);
+  });
+};
+const vendorsOfState = (m, htKey) => vendorEntriesOfState(m, htKey).map(([, v]) => v);
+/* 한 상태에 묶인 데이터시트를 그대로 보여 준다 — 상태 이름만으로는 열처리 사이클도, 대표값이 어디서 왔는지도 알 수 없다. */
+function curatedDatasheets(m, htKey) {
+  const cycles = statePatches._cycles[keyOfMaterial.get(m)] || [];
+  const triple = (ys, uts, el) => (ys == null && uts == null ? null : [ys ?? null, uts ?? null, el ?? null]);
+  const rows = vendorEntriesOfState(m, htKey).map(([k, v]) => {
+    const vr = v._value_ranges || {};
+    const low = (r) => (Array.isArray(r) ? r[0] : null);
+    const hay = `${k} | ${v.post_treatment} | ${v.tds_link || ''}`;
+    const cycle = /as.?built/i.test(v.post_treatment) ? undefined : cycles.find(([part]) => part.split(' & ').every((p) => hay.includes(p)))?.[1];
+    return {
+      by: v.manufacturer, on: String(v.machine ?? '').replace(/^EOS (?=M )/, '').replace(/\s*\[discontinued\]/, ''), ...(v.layer_thickness_um ? { t: v.layer_thickness_um } : {}),
+      post: v.post_treatment, ...(cycle ? { cycle } : {}),
+      xy: triple(v.yield_MPa, v.uts_xy_MPa, v.elongation_xy_pct ?? v.elongation_pct), z: triple(v.yield_z_MPa, v.uts_z_MPa, v.elongation_z_pct),
+      ...(low(vr.yield_MPa_xy) ? { lxy: low(vr.yield_MPa_xy) } : {}), ...(low(vr.yield_MPa_z) ? { lz: low(vr.yield_MPa_z) } : {}),
+      ...(v.tds_link ? { url: v.tds_link } : {}),
+    };
+  }).filter((r) => r.xy || r.z);
+  return rows.length ? rows : null;
+}
 function vendorMatchesHT(vPost, htKey) {
   if (!vPost) return false;
   const a = norm(vPost), b = norm(htKey);
@@ -1504,18 +1556,20 @@ function vendorMatchesHT(vPost, htKey) {
 function curatedRangesForHT(m, htKey) {
   const ht = m.heat_treatments[htKey];
   const pts = { yield_strength: [ht.ys, ht.ys_z], uts: [ht.uts, ht.uts_z], elongation: [ht.elong, ht.elong_z], hardness: [ht.hardness_HV], modulus: [m.E], density: [m.density], thermal_conductivity: [m.thermal_k], fatigue_strength: [], impact_strength: [] };
-  for (const v of Object.values(m.vendors || {})) {
-    if (!vendorMatchesHT(v.post_treatment, htKey)) continue;
+  for (const v of vendorsOfState(m, htKey)) {
     pts.yield_strength.push(v.yield_MPa, v.yield_z_MPa); pts.uts.push(v.uts_xy_MPa, v.uts_z_MPa);
     pts.elongation.push(v.elongation_pct, v.elongation_xy_pct, v.elongation_z_pct); pts.hardness.push(v.hardness_HV);
     const vr = v._value_ranges || {};
+    if (vr.yield_MPa_xy) pts.yield_strength.push(...vr.yield_MPa_xy);
     if (vr.yield_MPa_z) pts.yield_strength.push(...vr.yield_MPa_z);
     if (vr.tensile_MPa_xy) pts.uts.push(...vr.tensile_MPa_xy);
     if (vr.tensile_MPa_z) pts.uts.push(...vr.tensile_MPa_z);
     if (vr.elongation_pct_xy) pts.elongation.push(...vr.elongation_pct_xy);
     if (vr.elongation_pct_z) pts.elongation.push(...vr.elongation_pct_z);
   }
-  const ranges = {}; for (const p of NUM_PROPS) ranges[p] = rangeFrom(pts[p]);
+  const TENSILE = ['yield_strength', 'uts', 'elongation'];   // 제조사 시편을 잰 값 — 점이 적다고 핸드북 값이 되지 않는다
+  const fromSheets = vendorsOfState(m, htKey).length > 0;
+  const ranges = {}; for (const p of NUM_PROPS) ranges[p] = rangeFrom(pts[p], fromSheets && TENSILE.includes(p) ? 'measured' : undefined);
   return ranges;
 }
 // raw data points per material (for convex-hull property envelopes on the chart)
@@ -1526,12 +1580,19 @@ function curatedPointsForHT(m, htKey) {
   const out = [];
   const push = (ys, uts, el, hv) => out.push([D, ys ?? null, uts ?? null, el ?? null, E, hv ?? null, K]);
   if (ht) { push(ht.ys, ht.uts, ht.elong, ht.hardness_HV); push(ht.ys_z, ht.uts_z, ht.elong_z, ht.hardness_HV); }
-  for (const v of Object.values(m.vendors || {})) {
-    if (htKey && !vendorMatchesHT(v.post_treatment, htKey)) continue;
+  for (const v of htKey ? vendorsOfState(m, htKey) : Object.values(m.vendors || {})) {
     push(v.yield_MPa, v.uts_xy_MPa, v.elongation_xy_pct ?? v.elongation_pct, v.hardness_HV);
     push(v.yield_z_MPa, v.uts_z_MPa, v.elongation_z_pct, v.hardness_HV);
   }
   return out.filter(t => (t[1] > 0) || (t[2] > 0)); // keep points with a yield or UTS value
+}
+/* 방향별(가로 XY · 세로 Z) 대표값과 데이터시트가 적은 열처리 표기 — 대표값 하나로는 약한 방향도, 실제 조건도 알 수 없다. */
+function curatedDirections(m, htKey) {
+  const ht = m.heat_treatments[htKey];
+  const row = (ys, uts, el) => (ys == null && uts == null && el == null ? null : { ys: ys ?? null, uts: uts ?? null, el: el ?? null });
+  const xy = row(ht.ys, ht.uts, ht.elong), z = row(ht.ys_z, ht.uts_z, ht.elong_z);
+  if (!xy || !z || xy.ys == null || z.ys == null) return null;
+  return xy.ys === z.ys && xy.uts === z.uts && xy.el === z.el ? null : { xy, z };   // 두 방향이 모두 같게 적힌 자료는 방향을 나누지 않은 것이다
 }
 // Curated AM alloys → one entry PER heat-treatment (different heat treatment = different material).
 /* C_ id 는 위치가 아니라 이름으로 정한다 (2026-12, NSLMDB 동기화). material_db.json 은 MDS_VIEWER(NSLMDB)를
@@ -1567,7 +1628,7 @@ for (const key of dbKeys) {
   for (const htKey of (htKeys.length ? htKeys : [null])) {
     const ranges = htKey ? curatedRangesForHT(m, htKey) : curatedRanges(m);
     if (!ranges.yield_strength && !ranges.uts && !ranges.hardness && !ranges.elongation) continue; // no mechanical data for this condition
-    const htLabel = htKey ? prettyHT(htKey) : 'AM (combined)';
+    const htLabel = htKey ? m.heat_treatments[htKey].label || prettyHT(htKey) : 'AM (combined)';
     const name = htKey ? `${key} — ${htLabel}` : key;
     curated.push({
       id: curatedId(name),
@@ -1576,7 +1637,12 @@ for (const key of dbKeys) {
       manufacturers, machines, processes: ['LPBF'], heat_treatment: htLabel,
       ranges, composition, sources, points: curatedPointsForHT(m, htKey),
       machinability: null, weldability: null, corrosion_resistance: null,
-      meta: baseMeta,
+      meta: {
+        ...baseMeta,   // 상태마다 새 객체 — 공유하면 HIP 상태의 표시가 다른 상태까지 번진다
+        ...(m.heat_treatments?.[htKey]?.limitations ? { limitations: m.heat_treatments[htKey].limitations } : {}),
+        ...(htKey && curatedDatasheets(m, htKey) ? { datasheets: curatedDatasheets(m, htKey) } : {}),
+        ...(htKey && curatedDirections(m, htKey) ? { directions: curatedDirections(m, htKey) } : {}),
+      },
     });
   }
 }
@@ -3463,8 +3529,8 @@ for (const m of all) {
   if (isAM && m.category === 'Metal') {
     m.meta.anisotropic = true;
     m.meta.anisotropy_note = isHipped
-      ? 'HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.'
-      : 'AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.';
+      ? 'HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.'
+      : '빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.';
     if (isHipped) m.meta.anisotropy_reduced = true;
   }
   // R20 — 핵심 Ni 초합금 5종에 elevated_temp (σy/UTS/E vs T) + creep_rupture 데이터 주입.
@@ -4695,6 +4761,8 @@ const SPEC_PATTERNS = [
   { rx: /\bAPI\s?(\d{1,2}[A-Z]{1,3})\b/gi, org: 'API' },
   { rx: /\bNACE\s?(MR\s?\d{4})\b/gi, org: 'NACE' },
 ];
+/* LPBF(PBF) 완성품 규격 — 가이드 10.4·16.2.7 과 같은 번호. */
+const AM_SPECS = [[/316L/, 'ASTM F3184'], [/Inconel 718/, 'ASTM F3055'], [/Inconel 625/, 'ASTM F3056'], [/Ti-?6Al-?4V(?!.*(ELI|Gr(ade )?23))/, 'ASTM F2924'], [/Ti-?6Al-?4V.*(ELI|Gr(ade )?23)/, 'ASTM F3001'], [/AlSi10Mg/, 'ASTM F3318'], [/CoCrMo/, 'ASTM F3213']];
 let withSpec = 0, totalSpecs = 0;
 for (const m of all) {
   const haystack = [m.name || '', m.heat_treatment || '', ...(m.sources || []).map(s => s?.label || '')].join(' \n ');
@@ -4708,6 +4776,11 @@ for (const m of all) {
       const id = `${org} ${idPart}`;
       if (!seen.has(id)) { seen.add(id); specs.push({ id, org }); }
     }
+  }
+  /* LPBF 재료에 붙은 AMS·ASTM B·F138 같은 번호는 같은 합금의 가공재·주조재 규격이다 — 그대로 두면 LPBF 구매 사양에 옮겨 적는다. */
+  if (m.category === 'Metal' && (m.processes || []).includes('LPBF')) {
+    for (const s of specs) if (['AMS', 'ASTM', 'ASME', 'EN', 'DIN', 'JIS', 'MIL'].includes(s.org) && !/^ASTM F3\d{3}|^AMS 70\d\d/.test(s.id)) s.wrought = true;
+    for (const [re, id] of AM_SPECS) if (re.test(m.name) && !seen.has(id)) { seen.add(id); specs.unshift({ id, org: 'ASTM' }); }
   }
   if (specs.length) {
     if (!m.meta) m.meta = {};

@@ -3,220 +3,177 @@
  *
  * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
  *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch1 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
+ *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
  *     그 챕터가 실제로 렌더될 때만 호출된다.
  *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
  *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
  *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
  * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
  */
-import { Lightbulb } from 'lucide-react';
-import { F, Note, ExtLink, Chapter, H3, Step } from '../components';
-import { SvgSafetyFactor } from '../svgs';
+import { X } from 'lucide-react';
+import { F, Note, ExtLink, H3 } from '../components';
+import { SvgAshbyChart, SvgFCOF } from '../svgs';
 
 export default function ch2Body() {
   return (<>
-
-          <H3><Lightbulb className="w-4 h-4 text-amber-500"/> 5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식</H3>
-          <p className="leading-relaxed">
-            막대를 잡아당기는 힘 <F>F</F> 가 단면적 <F>A</F> 에 골고루 퍼진다면, 단면 안 어디서나 같은 응력이 작용합니다. 이게 <F>σ = F / A</F>.
-            영구 변형을 막으려면 <b>작용 응력이 항복강도 σy 보다 충분히 작아야</b> 합니다.
-          </p>
-          <Note tone="why">
-            <p>σy 를 그대로 쓰지 않고 “안전계수 SF” 로 나눠 “허용응력” 을 만듭니다. 측정 오차, 결함, 충격, 환경, 데이터 불확실성 같은 미지의 요소에 대비하는 여유분이죠.</p>
-            <p className="mt-1 font-mono text-[13px]">허용응력 = σy / SF &nbsp;→&nbsp; 필요 σy ≥ SF · σ = SF · F / A</p>
-            <p className="mt-1 text-muted-foreground">정적·연성 부품은 보통 <F>SF = 1.5~2</F>, 인명·취성·불확실 영역은 더 높게.</p>
-          </Note>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[260px]"><SvgSafetyFactor /></div>
-          <div className="rounded-lg border border-emerald-400/30 bg-emerald-50/40 p-4 my-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 mb-2">📐 워크드 예제 — 인장 부재</p>
-            <p className="text-sm text-foreground/85 mb-3">
-              지름 약 5 mm, 단면적 <F>A = 20 mm²</F>인 봉이 <F>F = 4000 N</F>의 인장하중을 받습니다. <F>SF = 2</F>로 설계합니다.
-            </p>
-            <Step n={1} title="작용 응력 계산" formula={<>σ = F / A</>} result={<>σ = 4000 / 20 = <b>200 MPa</b></>} />
-            <Step n={2} title="안전계수 적용 → 필요 σy" formula={<>필요 σy ≥ SF · σ</>} result={<>≥ 2 × 200 = <b>400 MPa</b></>} />
-            <Step n={3} title="앱에서 후보 좁히기" result={<>좌측 <b>Yield Strength</b> 필터 하한을 <b>400</b>으로 설정.</>} note="알루미늄 일반품은 탈락, 고강도 알루미늄 일부·강·티타늄·니켈 통과." />
+          <p className="leading-relaxed">Ashby 방법은 문제를 네 가지로 분리합니다.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>① 기능 (Function)</b><br/>부품이 무엇을 하는가 (인장재·보·패널·축…).</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>② 제약 (Constraints)</b><br/>반드시 만족할 조건 (σy ≥ X · 온도 ≥ Y · 공정 = LPBF…).</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>③ 목적 (Objective)</b><br/>최대/최소화할 것 (무게 ↓ · 원가 ↓ · 강성 ↑).</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>④ 자유변수 (Free)</b><br/>설계가 바꿀 수 있는 것 (단면적, 두께…) + 재료.</div>
           </div>
 
-          <H3><Lightbulb className="w-4 h-4 text-amber-500"/> 5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?”</H3>
-          <p className="leading-relaxed">
-            “덜 휜다”는 <b>강성</b>의 문제이고, 강성은 <b>형상(I)</b> + <b>재료 E</b>로 결정됩니다. 가장 단순한 예는 외팔보:
-          </p>
-          <p className="font-mono text-[13px] mt-1 bg-muted/40 inline-block px-2 py-1 rounded">δ_max = F · L³ / (3 · E · I)</p>
-          <p className="text-sm mt-2 text-muted-foreground">
-            <F>I</F> = 단면 2차모멘트(단면 모양으로 결정, Chapter 6). 처짐 한계 <F>δ_max</F> 를 정하면 식을 뒤집어서 <F>필요 E·I</F> 를 알 수 있고, <F>I</F> 가 단면으로 정해지면 <F>필요 E</F> 가 나옵니다.
-          </p>
-
-          <div className="rounded-lg border border-emerald-400/30 bg-emerald-50/40 p-4 my-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 mb-2">📐 워크드 예제 — 외팔보 처짐 한계</p>
-            <p className="text-sm text-foreground/85 mb-3">
-              길이 <F>L = 100 mm</F>, 단면 2차모멘트 <F>I = 1,000 mm⁴</F> 인 외팔보가 <F>F = 200 N</F> 끝하중에서 <F>δ ≤ 0.5 mm</F> 로 유지되어야 합니다.
-            </p>
-            <Step n={1} title="처짐 식 뒤집기" formula={<>필요 E = F·L³ / (3·I·δ_max)</>} />
-            <Step n={2} title="값 대입" formula={<>= 200 × 100³ / (3 × 1000 × 0.5)</>} result={<>= 133,000 MPa = <b>133 GPa</b></>} />
-            <Step n={3} title="앱에서 후보 좁히기" result={<><b>Modulus</b> 필터 하한 133 GPa.</>} note="알루미늄(~70) 탈락 · 티타늄(~115) 부족 · 강(~200)·텅스텐 통과." />
+          {/* 핵심 도식: F-C-O-Free → M */}
+          <div className="rounded-lg border border-border bg-card p-3 my-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📊 핵심 그림 — 4요소를 모아 성능지수 M 도출</p>
+            <div className="h-[260px]"><SvgFCOF /></div>
           </div>
 
-          <Note tone="tip">
-            <b>강성 직관.</b> 강성이 부족하면 보통 <b>단면을 키우는 게 재료를 바꾸는 것보다 효과적</b>입니다 (<F>I</F> 는 두께의 <b>세제곱</b>에 비례 — Chapter 6 참고). 무게·공간 제약이 빡빡할 때만 “더 단단한 재료”로 갑니다.
+          <H3>성능지수(material index) — 왜 거듭제곱이 분수가 될까?</H3>
+          <Note tone="why" title="유도 (경량 인장 부재)">
+            <p>강도 제약: <F>F/A ≤ σy</F> → 필요 단면 <F>A ≥ F/σy</F>.</p>
+            <p>질량: <F>m = A · L · ρ = F · L · (ρ/σy)</F>.</p>
+            <p><F>F, L</F> 은 고정 → 질량 최소화는 <F>ρ/σy</F> 최소화 = <F>σy/ρ</F> <b>최대화</b>. ⇒ 성능지수 <F>M = σy/ρ</F>.</p>
+            <p className="mt-2">기능이 “굽힘 보/패널”이면 두께·폭이 자유변수로 들어가고 단면 2차모멘트(<F>I ∝ h³</F>)를 통해 식이 정리되면서 <b>거듭제곱이 분수</b>가 됩니다. 그래서 보는 <F>E^½/ρ</F>, 패널은 <F>E^⅓/ρ</F>.</p>
           </Note>
 
-          <H3><Lightbulb className="w-4 h-4 text-amber-500"/> 5.3 그 밖의 흔한 변환 (치트시트)</H3>
+          <div className="overflow-x-auto mt-3">
+            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">기능 / 목적</th><th className="p-2 font-semibold">성능지수 M (클수록 우수)</th></tr></thead>
+              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
+                <tr><td className="p-2">경량 강성 인장재</td><td className="p-2 font-mono"><F>E/ρ</F></td></tr>
+                <tr><td className="p-2">경량 강성 보</td><td className="p-2 font-mono"><F>E^½/ρ</F></td></tr>
+                <tr><td className="p-2">경량 강성 패널</td><td className="p-2 font-mono"><F>E^⅓/ρ</F></td></tr>
+                <tr><td className="p-2">경량 강도 인장재</td><td className="p-2 font-mono"><F>σy/ρ</F></td></tr>
+                <tr><td className="p-2">경량 강도 보 / 패널</td><td className="p-2 font-mono"><F>σy^⅔/ρ</F> / <F>σy^½/ρ</F></td></tr>
+                <tr><td className="p-2">탄성 스프링·힌지 (에너지 저장)</td><td className="p-2 font-mono"><F>σy²/E</F></td></tr>
+                <tr><td className="p-2">경량 방열</td><td className="p-2 font-mono"><F>k/ρ</F></td></tr>
+                <tr><td className="p-2">저원가 강성 / 강도</td><td className="p-2 font-mono"><F>E/Cm</F> / <F>σy/Cm</F></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <H3>차트 활용 (이 앱과 1:1 매핑)</H3>
+          <p className="text-sm leading-relaxed">Ashby 차트는 보통 <b>로그-로그 축</b>에 두 물성을 그립니다. 한계선(필터)·외피(재료군 분포)·등지수선(성능지수 방향)을 함께 보면 좋은 후보가 어디에 모이는지 한눈에 잡힙니다.</p>
+          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[320px]"><SvgAshbyChart /></div>
+          <p className="text-[12px] text-muted-foreground">위 그림은 ρ vs σy 샘플 — <span className="text-amber-600 font-semibold">한계선(노랑)</span> 위쪽이 σy 제약 통과, <span className="text-rose-500 font-semibold">등지수선(빨강)</span>을 위쪽으로 옮길수록 더 좋은 재료. 둘 다 만족하는 영역에 모인 재료가 최종 후보입니다.</p>
           <div className="overflow-x-auto mt-2">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">요구</th><th className="p-2 font-semibold">보는 물성 / 식</th></tr></thead>
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">Ashby 개념</th><th className="p-2 font-semibold">이 앱에서</th></tr></thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
-                <tr><td className="p-2">반복·진동 하중</td><td className="p-2"><b>피로강도</b> ≥ 응력진폭 × SF — 정적 σy 만으로 부족</td></tr>
-                <tr><td className="p-2">충격·갑작스런 하중</td><td className="p-2"><b>연신율·충격값</b> 충분 (취성 회피), 동시에 강도</td></tr>
-                <tr><td className="p-2">고온 사용</td><td className="p-2"><b>최대사용온도</b> ≥ 사용온도, 그리고 <b>그 온도에서의</b> σy/UTS (상세의 “온도-강도” 곡선)</td></tr>
-                <tr><td className="p-2">열변형/끼워맞춤</td><td className="p-2">열응력 <F>σ ≈ E·CTE·ΔT</F>, 치수변화 <F>ΔL = L·CTE·ΔT</F> → 작은 <b>CTE</b></td></tr>
-                <tr><td className="p-2">방열</td><td className="p-2">높은 <b>열전도도 k</b> (경량 방열은 <F>k/ρ</F>)</td></tr>
-                <tr><td className="p-2">부식·내후</td><td className="p-2">환경에 맞는 <b>내식성</b> 등급(정성) — 정량은 데이터시트 확인</td></tr>
+                <tr><td className="p-2">제약 (반드시 만족)</td><td className="p-2">좌측 <b>필터</b> 범위 · 차트 축 <b>한계 슬라이더</b></td></tr>
+                <tr><td className="p-2">목적 (성능지수)</td><td className="p-2">상단 <b>Index</b> 프리셋 + <b>M 임계값</b> 슬라이더</td></tr>
+                <tr><td className="p-2">다목적 (여러 지수)</td><td className="p-2"><b>+ constraint</b> 로 N개 AND</td></tr>
+                <tr><td className="p-2">재료군 분포</td><td className="p-2"><b>Envelopes</b>(category/family/sub) 토글</td></tr>
+                <tr><td className="p-2">후보 추리기</td><td className="p-2"><b>박스 선택</b> → Add all → Compare 또는 표 헤더 <b>＋ 체크박스</b>로 현재 페이지 전체 추가</td></tr>
+                <tr><td className="p-2">비교·검증</td><td className="p-2"><b>Compare</b> 패널 · Radar 오버레이(≤20) · CSV · PNG export · 상세 팝업 · 출처 링크</td></tr>
+                <tr><td className="p-2">차트 인터랙션</td><td className="p-2">마우스 휠로 zoom · 더블클릭으로 reset · modeBar 의 <b>Spike Lines</b> 로 점 좌표 가이드</td></tr>
+                <tr><td className="p-2"><b>Pareto frontier</b> (다목적 외곽선)</td><td className="p-2">상단 <b>Pareto</b> 체크박스 → 골드 별표 + 라인</td></tr>
               </tbody>
             </table>
           </div>
 
-          {/* R65 B — 안전계수 사전 (산업·조건·규격별). 학생들이 가장 자주 막히는 부분. */}
-          <H3>5.5 안전계수 (SF) 사전 — "얼마로 잡아야 하나"</H3>
-          <p className="text-sm leading-relaxed">SF = 작용응력 대비 허용응력의 여유. 너무 낮으면 위험·인명, 너무 높으면 무겁고 비쌈. 산업·조건·규격이 SF 의 기준을 정합니다.</p>
-
-          <H3>5.5.1 산업·용도별 일반 SF</H3>
-          <div className="overflow-x-auto mt-1">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[24%]">산업·용도</th><th className="p-2 font-semibold w-[14%]">SF 범위</th><th className="p-2 font-semibold">근거·규격</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-medium">항공 (구조)</td><td className="p-2 text-emerald-700 font-mono">1.5 (Ultimate) · 1.0 (Limit)</td><td className="p-2">FAR 25.303 / EASA CS-25 — 무게 critical 한 만큼 SF 낮춤. 시험 검증 필수.</td></tr>
-                <tr><td className="p-2 font-medium">자동차 (구조)</td><td className="p-2 text-emerald-700 font-mono">2 ~ 3</td><td className="p-2">SAE J1100 / 일반 OEM. 충돌·피로 별도 마진.</td></tr>
-                <tr><td className="p-2 font-medium">일반 기계 (정적)</td><td className="p-2 text-emerald-700 font-mono">1.5 ~ 2</td><td className="p-2">교과서 기본값. ASME B&PV Sec.II Pt.D 의 σ_allow = σy/1.5.</td></tr>
-                <tr><td className="p-2 font-medium">압력 용기</td><td className="p-2 text-amber-700 font-mono">3 ~ 4 (UTS), 1.5 (σy)</td><td className="p-2">ASME B&PV Sec.VIII Div.1 — 누설·파열 인명 안전.</td></tr>
-                <tr><td className="p-2 font-medium">크레인·리프팅</td><td className="p-2 text-amber-700 font-mono">5 ~ 10</td><td className="p-2">OSHA · ASME B30 — 충격 + 인명. wire rope 는 10.</td></tr>
-                <tr><td className="p-2 font-medium">엘리베이터·승강기</td><td className="p-2 text-amber-700 font-mono">8 ~ 12</td><td className="p-2">EN 81 / ASME A17.1 — 인명 + 사이클 큼.</td></tr>
-                <tr><td className="p-2 font-medium">의료 임플란트</td><td className="p-2 text-amber-700 font-mono">5 ~ 10 (피로)</td><td className="p-2">ISO 14801 (치아) · ISO 7206 (고관절). 10⁶ 사이클 무파손.</td></tr>
-                <tr><td className="p-2 font-medium">건축 구조 강재</td><td className="p-2 text-emerald-700 font-mono">1.5 ~ 2.5</td><td className="p-2">AISC / EUROCODE 3 · KBC. LRFD load·resistance factor.</td></tr>
-                <tr><td className="p-2 font-medium">시제품·실험</td><td className="p-2 text-emerald-700 font-mono">1.5</td><td className="p-2">설계 검증용. 양산 전 SF 재조정.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <H3>5.5.2 조건·하중 종류별 SF 가산 (multiplicative)</H3>
-          <div className="overflow-x-auto mt-1">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[28%]">조건</th><th className="p-2 font-semibold">가산</th><th className="p-2 font-semibold">이유</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
-                <tr><td className="p-2 font-medium">반복 하중 (피로)</td><td className="p-2 font-mono">× 2 ~ 4</td><td className="p-2">σf ≈ 0.4~0.5·UTS (Shigley, 강). 노치·표면 거칠기 영향 포함.</td></tr>
-                <tr><td className="p-2 font-medium">충격 하중</td><td className="p-2 font-mono">× 2 ~ 3</td><td className="p-2">동적 응력 = 정적 응력 × √(낙하높이/처짐) 의 2~3 배 가산.</td></tr>
-                <tr><td className="p-2 font-medium">취성 재료 (tool steel · 세라믹)</td><td className="p-2 font-mono">× 2 ~ 5</td><td className="p-2">변형 경고 없이 파단. Weibull 분포 큰 편차.</td></tr>
-                <tr><td className="p-2 font-medium">고온 (creep 영역)</td><td className="p-2 font-mono">× 1.5 ~ 3</td><td className="p-2">10⁵ h creep rupture stress 별도 적용 + 추가 SF.</td></tr>
-                <tr><td className="p-2 font-medium">부식·환경 (해수·산성)</td><td className="p-2 font-mono">× 1.3 ~ 2</td><td className="p-2">두께 손실 보정 (보통 1 mm/10년).</td></tr>
-                <tr><td className="p-2 font-medium">데이터 불확실성 (class·derived)</td><td className="p-2 font-mono">× 1.5 ~ 2</td><td className="p-2">측정값 아닌 추정. detail 패널의 confidence 라벨 확인.</td></tr>
-                <tr><td className="p-2 font-medium">제조 변동 (cast · AM)</td><td className="p-2 font-mono">× 1.2 ~ 2</td><td className="p-2">batch 간 변동, 빌드 방향 영향.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <Note tone="tip" title="실무 SF 계산 — 예제">
-            <p>자동차 부품 (일반 기계 SF=2) + 반복 하중 (×3) + 부식 (×1.3) + AM 제조 (×1.5)</p>
-            <p className="mt-1 font-mono text-[13px]">→ 최종 SF = 2 × 3 × 1.3 × 1.5 ≈ <b>11.7</b></p>
-            <p className="mt-1 text-muted-foreground">실제로는 각 항목 root 평균이나 max 사용 (보수성 vs 비용 trade-off). 위 값은 상한선 — 시험 결과로 점진적 조정.</p>
+          {/* R30 — Pareto frontier 섹션 신규 */}
+          <H3>Pareto Frontier — 다목적 trade-off 외곽선</H3>
+          <Note tone="why" title="언제 쓰나요?">
+            "<b>무게는 가볍게 (ρ ↓) + 강도는 높게 (σy ↑)</b>" 같이 <b>두 목적이 충돌하는</b> 상황.
+            성능지수 M 하나로 줄세우면 한 축만 보지만, Pareto frontier 는 두 목적 모두 더 좋게 만들 수 있는 점이 <b>존재하지 않는</b> 재료들만 골라 외곽선을 그립니다.
           </Note>
 
-          <Note tone="warn" title="SF 가 너무 높으면">
-            과한 SF = 무겁고 비싸고 가공 어려움. <b>SF 낮추는 방법</b>: ① 측정 데이터 (n=N · handbook) 사용 → 추정 SF 제거 / ② 시제품 시험으로 실제 분포 확인 / ③ 동적 / 환경 SF 는 시험으로 직접 확인. 학생 프로젝트는 SF=2 로 시작 후 점진 조정.
-          </Note>
+          <p className="text-sm leading-relaxed mt-3">
+            <b>정의:</b> 어떤 후보 A 가 있을 때, "A 보다 ρ 가 작으면서 σy 가 같거나 크다" 거나 "ρ 가 같거나 작은데 σy 가 크다" 는 후보 B 가 <b>없으면</b> A 는 <b>Pareto 최적</b>. 모든 Pareto 최적 점을 연결한 곡선이 Pareto frontier 입니다.
+          </p>
 
-          {/* R66 B — 피로 (Basquin + Goodman) + 외부 링크 */}
-          <H3>5.6 반복하중 — Basquin 식 + Goodman diagram</H3>
-          <p className="text-sm leading-relaxed">정적 σy 만으로는 회전축·임펠러·스프링 같이 반복 하중 받는 부품 설계 불가. <b>S-N 곡선</b>이 사이클 수 N 에 따른 허용 응력진폭 σ_a 를 줍니다.</p>
-          {/* R68 — S-N 곡선 도식 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            <div className="rounded border border-amber-400/40 bg-amber-50/60 p-3">
+              <p className="font-semibold text-amber-800 mb-1">⭐ Frontier 위 재료의 의미</p>
+              <p className="text-sm leading-relaxed">"<b>두 목적 모두 동시에</b> 이 합금보다 더 좋게 만족하는 다른 후보가 <b>현재 풀에</b> 없다." → 후보로 남길 만함.</p>
+            </div>
+            <div className="rounded border border-border bg-card p-3">
+              <p className="font-semibold text-foreground mb-1">🔍 자동 방향 매핑</p>
+              <p className="text-sm leading-relaxed">앱이 X·Y 축 물성에 따라 <b>max/min 방향을 자동 결정</b>. 예: density·price·CTE 는 <b>min</b>, σy·E·HV·k·T_max 는 <b>max</b>. 토글 옆에 'X↑ Y↑' 형식으로 표시.</p>
+            </div>
+          </div>
+
           <div className="rounded-lg border border-border bg-card p-3 my-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📈 S-N 곡선 — Basquin 식 (log-log)</p>
-            <svg viewBox="0 0 480 220" className="w-full h-auto">
-              {/* axes */}
-              <line x1="50" y1="180" x2="460" y2="180" stroke="oklch(0.4 0.04 250)" />
-              <line x1="50" y1="20" x2="50" y2="180" stroke="oklch(0.4 0.04 250)" />
-              {/* gridlines — R209 B-2: knee 가 10⁶ 에 오도록 축을 10²~10⁷ 로. (이전 10¹~10⁶ 에서 knee 가 10⁴ 로 그려져 본문/라벨 10⁶ 과 2 decade 어긋남) */}
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <g key={i}>
-                  <line x1={50 + i * 80} y1="20" x2={50 + i * 80} y2="180" stroke="oklch(0.92 0.012 250)" />
-                  <text className="svg-text-bg-sm" x={50 + i * 80} y="195" textAnchor="middle" fontSize="10" fill="oklch(0.5 0.04 250)">10{['²', '³', '⁴', '⁵', '⁶', '⁷'][i]}</text>
-                </g>
-              ))}
-              {/* Steel curve (with endurance limit) — knee at x=370 (10⁶) */}
-              <path d="M 50 30 L 370 110 L 460 110" fill="none" stroke="oklch(0.55 0.12 220)" strokeWidth="2.5" />
-              <text className="svg-text-bg-sm" x="460" y="105" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 220)" fontWeight="bold">강·Ti (σf 한계)</text>
-              {/* Al curve (no endurance limit, continues down) */}
-              <path d="M 50 50 L 460 150" fill="none" stroke="oklch(0.55 0.12 30)" strokeWidth="2.5" />
-              <text className="svg-text-bg-sm" x="460" y="160" textAnchor="end" fontSize="11" fill="oklch(0.45 0.12 30)" fontWeight="bold">Al (한계 없음)</text>
-              {/* Endurance limit dashed line at 10⁶ */}
-              <line x1="370" y1="110" x2="370" y2="180" stroke="oklch(0.55 0.12 220)" strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
-              <text className="svg-text-bg-sm" x="370" y="208" textAnchor="middle" fontSize="9" fill="oklch(0.45 0.12 220)">N = 10⁶ (σf)</text>
-              {/* Labels */}
-              <text className="svg-text-bg-sm" x="255" y="14" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_a (응력 진폭)</text>
-              <text className="svg-text-bg-sm" x="255" y="215" textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">사이클 수 N</text>
-              <text className="svg-text-bg-sm" x="42" y="28" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">UTS</text>
-              <text className="svg-text-bg-sm" x="42" y="115" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">σf</text>
-              <text className="svg-text-bg-sm" x="42" y="180" textAnchor="end" fontSize="9" fill="oklch(0.5 0.04 250)">0</text>
-            </svg>
-            <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">강·Ti 는 10⁶ 사이클 이후 σf 한계 — 그 아래는 무한수명. Al·Mg 는 한계 없이 계속 감소 → 사이클 수 명시 必.</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">사용 흐름</p>
+            <ol className="list-decimal pl-5 text-sm space-y-1 leading-relaxed">
+              <li>차트 X / Y 축 선택 (예: X=density, Y=yield_strength)</li>
+              <li>좌측 필터로 후보 풀 좁히기 (예: Metal·LPBF·sy ≥ 200)</li>
+              <li>상단 <b>"Pareto"</b> 체크박스 ON → 골드 별표 + 라인 등장 ("N pts · X↓ Y↑" 정보 표시)</li>
+              <li>Frontier 위 별표 클릭 → 상세 popup → Compare 추가</li>
+            </ol>
           </div>
-          <Note tone="why" title="Basquin 식 (High-Cycle Fatigue)">
-            <p className="font-mono text-[12.5px]">σ_a = σ'_f · (2N)^b</p>
-            <p className="mt-1 text-[12px] leading-relaxed">σ'_f = 피로 강도계수 (≈ σf at 1 cycle) · b = Basquin 지수 (보통 -0.05 ~ -0.12). 강·Ti 는 N=10⁶ 부근 무한수명 한계 (σf), Al 은 한계 없음 — Basquin 식이 끝까지 적용.</p>
+
+          <Note tone="tip" title="Index 와의 차이">
+            <ul className="list-disc pl-5 space-y-1">
+              <li><b>Index (M = σy/ρ 등)</b>: 하나의 성능지수 임계값(M ≥ X) 으로 잘라 후보를 가른다. 두 목적의 trade-off 를 <b>일직선</b>으로 가정.</li>
+              <li><b>Pareto</b>: trade-off 가 <b>곡선</b> 일 때도 작동. 두 목적의 가중치가 명확하지 않을 때 유용 — frontier 위 후보를 모두 추리고 가공성·비용 등 다른 기준으로 최종 선택.</li>
+              <li>둘 다 켜면: Index 통과 + Pareto 위 = <b>가장 강한 후보</b>.</li>
+            </ul>
           </Note>
-          {/* R68 — Goodman diagram */}
-          <div className="rounded-lg border border-border bg-card p-3 my-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📐 Goodman diagram — 평균응력 영향</p>
-            {/* R189 — Goodman diagram label 겹침 fix:
-             *   - Soderberg label y=138 (설계점 y=139 겹침) → y=80 (line 상부 위쪽 안전 영역)
-             *   - Goodman label x=290 y=108 그대로 (line 위쪽, OK)
-             *   - Gerber label x=300 y=170 → x=320 y=160 (오른쪽 약간, Goodman 과 거리 확보)
-             *   - 설계점 (170, 135) + label y=139 그대로 (Soderberg 이동 후 충분 공간)
-             *   - "✓ 안전 영역" x=120 → x=80 y=170 → y=160 (좌하단 더 명확)
-             *   - "✗ 파단" x=250 → x=320 y=50 (Goodman label 의 위쪽) */}
-            <svg viewBox="0 0 420 220" className="w-full h-auto">
-              {/* axes */}
-              <line x1="50" y1="180" x2="380" y2="180" stroke="oklch(0.4 0.04 250)" />
-              <line x1="50" y1="20" x2="50" y2="180" stroke="oklch(0.4 0.04 250)" />
-              {/* Goodman (linear) */}
-              <line x1="50" y1="40" x2="370" y2="180" stroke="oklch(0.55 0.12 220)" strokeWidth="2" />
-              <text className="svg-text-bg-sm" x="270" y="100" fontSize="11" fill="oklch(0.45 0.12 220)" fontWeight="bold">Goodman (σ_u)</text>
-              {/* Soderberg */}
-              <line x1="50" y1="40" x2="290" y2="180" stroke="oklch(0.55 0.12 110)" strokeWidth="2" />
-              <text className="svg-text-bg-sm" x="120" y="78" fontSize="10" fill="oklch(0.45 0.12 110)" fontWeight="bold">Soderberg (σ_y)</text>
-              {/* Gerber parabolic */}
-              <path d="M 50 40 Q 220 90 370 180" fill="none" stroke="oklch(0.55 0.12 30)" strokeWidth="2" strokeDasharray="4 3" />
-              <text className="svg-text-bg-sm" x="320" y="155" fontSize="10" fill="oklch(0.45 0.12 30)" fontWeight="bold">Gerber (실험)</text>
-              {/* Design point examples */}
-              <circle cx="170" cy="135" r="5" fill="oklch(0.5 0.18 30)" />
-              <text className="svg-text-bg-sm" x="178" y="139" fontSize="10" fill="oklch(0.4 0.18 30)" fontWeight="bold">설계점 (안전)</text>
-              {/* Safe / unsafe zones */}
-              <text className="svg-text-bg-sm" x="75" y="160" fontSize="10" fill="oklch(0.45 0.15 145)" fontWeight="bold">✓ 안전 영역</text>
-              <text className="svg-text-bg-sm" x="330" y="48" fontSize="10" fill="oklch(0.45 0.18 30)" fontWeight="bold">✗ 파단</text>
-              {/* Labels */}
-              <text className="svg-text-bg-sm" x="42" y="44" textAnchor="end" fontSize="11" fill="oklch(0.4 0.04 250)">σ_f</text>
-              <text className="svg-text-bg-sm" x="42" y="184" textAnchor="end" fontSize="11" fill="oklch(0.4 0.04 250)">0</text>
-              <text className="svg-text-bg-sm" x="290" y="195" textAnchor="middle" fontSize="11" fill="oklch(0.4 0.04 250)">σ_y</text>
-              <text className="svg-text-bg-sm" x="370" y="195" textAnchor="middle" fontSize="11" fill="oklch(0.4 0.04 250)">σ_u</text>
-              <text className="svg-text-bg-sm" x="42" y="14" textAnchor="end" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_a</text>
-              <text className="svg-text-bg-sm" x="380" y="215" textAnchor="end" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_m  (평균응력)</text>
-            </svg>
-            <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">설계점 (σ_m, σ_a) 이 직선 아래면 안전. Goodman 가장 일반적, Soderberg 보수적, Gerber 실험 데이터 적합. Compare 패널의 <a href="/" className="text-accent hover:underline">Goodman view</a> 에서 alloy 별 SF 계산 가능.</p>
+
+          <Note tone="warn" title="주의 사항">
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Pareto frontier 는 <b>현재 필터 통과 풀 안에서만</b> 계산. 풀을 좁히면 frontier 도 다시 그려짐.</li>
+              <li>방향이 자동 매핑되지만 <b>특수 응용</b> (예: 의료 임플란트 modulus 는 너무 높지 않아야 함) 에서는 의미가 달라질 수 있음 — 사용자가 판단.</li>
+              <li>Frontier 위 재료라도 가공성·내식·환경 규제 (RoHS) 까지 자동 반영 안 됨 — Compare 패널로 추가 검증.</li>
+            </ul>
+          </Note>
+
+          {/* R64 — Ashby 인터랙션 상세 (modeBar, box select, slider). 차트 사용 흐름. */}
+          <H3>차트 인터랙션 빠른 참조</H3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">동작</th><th className="p-2 font-semibold">방법</th></tr></thead>
+              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
+                <tr><td className="p-2 font-medium">확대</td><td className="p-2">마우스 휠 (위/아래) — 차트 위 어디든 가능</td></tr>
+                <tr><td className="p-2 font-medium">초기화</td><td className="p-2">차트 더블클릭 또는 modeBar 의 <b>Reset axes</b></td></tr>
+                <tr><td className="p-2 font-medium">패닝(이동)</td><td className="p-2">modeBar 의 <b>Pan</b> 선택 후 드래그</td></tr>
+                <tr><td className="p-2 font-medium">박스 선택</td><td className="p-2">modeBar <b>Box Select</b> → 영역 드래그 → 좌측 하단 "Add all" 또는 "→ Filter"</td></tr>
+                <tr><td className="p-2 font-medium">점 정확 위치</td><td className="p-2">modeBar <b>Toggle Spike Lines</b> — 점 hover 시 X·Y 가이드 라인</td></tr>
+                <tr><td className="p-2 font-medium">PNG 저장</td><td className="p-2">modeBar 좌측 <b>Download plot as PNG</b> (1000×700, scale 2)</td></tr>
+                <tr><td className="p-2 font-medium">Index 임계 조정</td><td className="p-2">빨간 실선 (Index line) <b>드래그</b> → M 임계값 실시간 변경</td></tr>
+                <tr><td className="p-2 font-medium">Envelope 토글</td><td className="p-2">상단 <b>Envelopes</b> 의 category / class / family 중 선택. Show 토글로 ON/OFF.</td></tr>
+                <tr><td className="p-2 font-medium">축 변경</td><td className="p-2">상단 <b>X / Y</b> 드롭다운에서 물성 선택. Log / Linear 토글.</td></tr>
+              </tbody>
+            </table>
           </div>
-          <Note tone="why" title="Goodman / Soderberg / Gerber — 평균응력 보정">
-            <p className="leading-relaxed">실제 부품은 평균응력 σ_m ≠ 0 인 경우가 많음 (예: 베어링 안 회전축). 평균응력은 피로 한계를 낮춤.</p>
-            <p className="mt-1 font-mono text-[12.5px]">Goodman: σ_a/σ_f + σ_m/σ_u = 1/SF</p>
-            <p className="mt-1 font-mono text-[12.5px]">Soderberg: σ_a/σ_f + σ_m/σ_y = 1/SF (보수적, σy 기준)</p>
-            <p className="mt-1 font-mono text-[12.5px]">Gerber: σ_a/σ_f + (σ_m/σ_u)² = 1/SF (실험 데이터 적합)</p>
-            <p className="mt-2 text-[12px] text-muted-foreground">설계에서는 Goodman (most common) 또는 Soderberg (보수적). 인장 평균응력 위험, 압축 평균응력은 비교적 안전.</p>
+
+          {/* R64 — Compare 패널 활용 흐름. */}
+          <H3>Compare 패널 활용 흐름</H3>
+          <p className="text-sm leading-relaxed">차트·표에서 좁힌 후보를 모아 <b>객관적으로 비교 → 1 ~ 3 후보로 선정 → 데이터시트 검증</b> 까지 한 패널 안에서.</p>
+          <div className="overflow-x-auto mt-2">
+            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">단계</th><th className="p-2 font-semibold">동작</th></tr></thead>
+              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
+                <tr><td className="p-2 font-medium">① 후보 추가</td><td className="p-2">표 row 의 <b>＋</b> 체크박스 · 헤더 ＋ 로 페이지 전체 (최대 500) · Ashby 박스선택 후 "Add all" · Cards 의 ＋ 도 동일.</td></tr>
+                <tr><td className="p-2 font-medium">② Compare 패널 열기</td><td className="p-2">우상단 <b>Compare (N)</b> 클릭 · 배너의 "Compare (N)" 단축버튼</td></tr>
+                <tr><td className="p-2 font-medium">③ 컬럼 선택</td><td className="p-2">좌상단 <b>Columns</b> → 비교할 물성 multi-select (default: ρ·σy·UTS·El·E·HV·price·total_cost·popularity)</td></tr>
+                <tr><td className="p-2 font-medium">④ 정렬·필터</td><td className="p-2">컬럼 헤더 클릭으로 정렬 · 가로 막대 = 그 컬럼 최댓값 대비 비율 시각화</td></tr>
+                <tr><td className="p-2 font-medium">⑤ Radar 오버레이</td><td className="p-2">상단 <b>Radar</b> 토글 (≤20 alloy). 축 6개 선택 + 정규화 base (Compare set / 패밀리 / 카테고리) 토글. legend 클릭 = focus mode.</td></tr>
+                <tr><td className="p-2 font-medium">⑥ 신뢰도 확인</td><td className="p-2">각 셀의 <b>confidence dot</b> 색 — measured / handbook / class / derived. detail 팝업으로 출처 확인.</td></tr>
+                <tr><td className="p-2 font-medium">⑦ Export</td><td className="p-2"><b>CSV</b> (열 헤더 + 행 typical), <b>PNG</b> (Radar 차트 캡처). 결과를 보고서 / 회의 자료로.</td></tr>
+                <tr><td className="p-2 font-medium">⑧ 최종 검증</td><td className="p-2">상위 1~3 후보의 <b>출처 URL</b> 직접 방문 → 측정 조건 (heat treatment, build direction) 확인 후 시험 발주.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* R66 B — Ashby 깊은 학습 + 외부 링크 */}
+          <H3>Ashby 방법 깊은 학습</H3>
+          <Note tone="why" title="성능지수 M 의 일반 유도 (인장 부재 예)">
+            <p className="leading-relaxed">기능 = 인장 (단면적 A·길이 L), 제약 = 강도 σy, 목적 = 무게 최소화, 자유변수 = A.</p>
+            <p className="mt-1 font-mono text-[12px]">m = ρ·A·L 이고, F ≤ σy·A 이므로 A ≥ F/σy. 대입하면 m ≥ F·L·(ρ/σy) = (F·L) · (1/M) — <b>M = σy/ρ</b> 최대화.</p>
+            <p className="mt-2 leading-relaxed">기능이 보·패널이면 단면 2차모멘트 <F>I ∝ b·h³</F> 의 자유변수가 더 많아 거듭제곱이 분수 (E^½/ρ · E^⅓/ρ) 가 됩니다.</p>
           </Note>
-          <Note tone="info" title="📚 더 학습 — 응력·피로·SF">
+          <Note tone="info" title="📚 더 학습 — 외부 자료">
             <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Stress%E2%80%93strain_curve">Wikipedia: Stress-strain curve</ExtLink> — σy · UTS · 연신율 그래프 설명</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Factor_of_safety">Wikipedia: Factor of safety</ExtLink> — 산업·규격별 SF 정리</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Fatigue_(material)">Wikipedia: Fatigue (material)</ExtLink> — Basquin · S-N · Goodman 등</li>
-              <li><ExtLink href="https://www.engineeringtoolbox.com/factors-safety-fos-d_1624.html">Engineering Toolbox: Factors of Safety</ExtLink> — 빠른 참조</li>
-              <li><ExtLink href="https://www.doitpoms.ac.uk/tlplib/index.php">DoITPoMS: Fatigue</ExtLink> — interactive 학습</li>
-              <li><ExtLink href="https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/">MIT OCW 3.11 Mechanics of Materials</ExtLink> — 응력·변형률·피로 강의</li>
+              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Material selection</ExtLink> — Ashby methodology 개요</li>
+              <li><ExtLink href="https://www.doitpoms.ac.uk/tlplib/index.php">DoITPoMS (Cambridge): Materials selection</ExtLink> — interactive Ashby 차트 학습</li>
+              <li><ExtLink href="https://ocw.mit.edu/search/?d=Materials%20Science%20and%20Engineering&s=department_course_numbers.sort_coursenum">MIT OCW 3.094 Materials in Human Experience</ExtLink> — 재료의 사회·역사·기술 통합 강의</li>
+              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Ashby chart</ExtLink> — chart 구조와 envelope 이론</li>
+              <li>M. F. Ashby, <i>Materials Selection in Mechanical Design</i> (4th/5th ed.) — 표준 교과서. <ExtLink href="https://www.elsevier.com/books/materials-selection-in-mechanical-design/ashby/978-0-08-100599-6">Elsevier 페이지</ExtLink></li>
             </ul>
           </Note>
   </>);

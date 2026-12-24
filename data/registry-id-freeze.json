@@ -1,6 +1,6 @@
 {
   "_note": "frozen legacy_id→stable_id (R226). 이름/subcat/공정 변경해도 ID 불변; 신규 entry 만 새 ID. 이 파일이 안정 ID 의 권위 소스. fp = 부여 시점 name fingerprint (R226f — positional legacy_id 오염 게이트).",
-  "count": 1295,
+  "count": 1296,
   "map": {
     "CER_024": "CER-0001",
     "CER_022": "CER-0002",
@@ -1296,7 +1296,8 @@
     "C_0129": "MET-1089",
     "C_0150": "MET-1090",
     "C_0151": "MET-1091",
-    "C_0153": "MET-1092"
+    "C_0153": "MET-1092",
+    "C_0154": "MET-1093"
   },
   "fp": {
     "CER_024": "Silica Aerogel",
@@ -2593,6 +2594,7 @@
     "C_0129": "M789 (Co-free Maraging) — Solution Age",
     "C_0150": "Al5x1 (Al-X) — Heat-Treated",
     "C_0151": "CX (PH Tool Stainless) — Heat-Treated",
-    "C_0153": "CuCr2.4 — Heat-Treated 700°C"
+    "C_0153": "CuCr2.4 — Heat-Treated 700°C",
+    "C_0154": "Inconel 718 — Api Over Aged"
   }
 }

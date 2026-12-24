@@ -1,5 +1,5 @@
 /*
- * Guide ch17 16.4 — 측정과 검증. 순수 함수(훅 금지) — ch17.tsx 가 호출한다.
+ * Guide ch16 16.4 — 측정과 검증. 순수 함수(훅 금지) — ch16.tsx 가 호출한다.
  * 표는 컴포넌트가 아니라 JSX 를 돌려주는 함수(tbl)로 만든다 — 자동링크 walker 가 완성된 트리를 걸어야 한다.
  * 도표: scripts/guide-figures/measure.py (ms-*). 도표의 시험값은 계산 연습용 가상값이다.
  */
@@ -28,11 +28,11 @@ function tbl(head: string[], rows: ReactNode[][], widths?: string[]) {
   );
 }
 
-export default function ch17MeasureBody() {
+export default function ch16MeasureBody() {
   return (<>
           <H3>16.4 측정과 검증</H3>
           <p className={P}>파라미터를 잡고(16.2) 열처리 경로를 정했다면(16.3), 마지막 관문은 "이 부품이 데이터시트에 적힌 그 재료가 맞는가"를 숫자로 확인하는 일이다. 이 절은 세 가지를 차례로 다룬다. ① 같은 합금인데 숫자가 왜 달라지는지(원리와 기초 통계), ② 무엇을 어떻게 만들어 어떤 시험으로 재는지(시편·밀도·기계 시험·분말·조직·표면·잔류응력), ③ 결과를 데이터시트와 어떻게 비교해 합격·불합격을 정하고 계속 감시하는지.</p>
-          <p className={P}>재료를 처음 배우는 사람은 16.4.1~16.4.4 에서 용어와 원리를 잡으면 된다. 시험을 직접 계획하는 사람은 16.4.9 의 시험 계획표와 점검표를 먼저 열어 두고, 모르는 항목이 나오면 해당 절로 돌아와 절차를 따라가면 된다. 시험 방법의 표 일람은 <Link href="/guide/ch12" className="text-accent hover:underline">Ch.11 인증·가공·시제품 시험</Link>의 11.3 에 있으므로 여기서는 반복하지 않고, LPBF 에서 달라지는 점만 덧붙인다.</p>
+          <p className={P}>재료를 처음 배우는 사람은 16.4.1~16.4.4 에서 용어와 원리를 잡으면 된다. 시험을 직접 계획하는 사람은 16.4.9 의 시험 계획표와 점검표를 먼저 열어 두고, 모르는 항목이 나오면 해당 절로 돌아와 절차를 따라가면 된다. 시험 방법의 표 일람은 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 인증·가공·시제품 시험</Link>의 11.3 에 있으므로 여기서는 반복하지 않고, LPBF 에서 달라지는 점만 덧붙인다.</p>
           {tbl(['하고 싶은 일', '볼 곳'], [
             ['숫자가 왜 데이터시트와 다른지 알고 싶다', '16.4.1 · 16.4.2'],
             ['시편을 어떻게 만들고 어디에 놓고 몇 개 쓸지 정한다', '16.4.3'],
@@ -71,21 +71,29 @@ export default function ch17MeasureBody() {
             <li><b>95 % 신뢰구간 <F>x̄ ± t · s / √n</F></b>: 같은 방법으로 시편을 새로 뽑아 구간을 만드는 일을 되풀이하면 그 구간들의 95 % 가 "참 평균"을 포함한다는 뜻이다. 이미 계산한 한 구간 안에 참 평균이 있을 확률이 95 % 라는 말이 아니다(참 평균은 하나의 고정된 값이고, 흔들리는 것은 구간이다). t 는 시편 수로 정해지는 계수(Student t 분포표, <ExtLink href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm">NIST e-Handbook 1.3.6.7.2</ExtLink>). 자유도 n − 1 이 4 이면 2.776, 9 이면 2.262.</li>
           </ul>
           <Note tone="warn" title="신뢰구간은 '개별 부품이 들어오는 범위'가 아니다">
-            <p>신뢰구간은 평균에 대한 말이다. 부품 하나하나가 이 범위에 든다는 뜻이 아니다. 개별 값의 하한을 보증하려면 평균에서 s 의 여러 배를 뺀 "허용 하한"(A-basis · B-basis)이 필요하고, 시편 수가 적을수록 그 배수가 커진다. 이 통계 기준의 의미와 읽는 법은 <Link href="/guide/ch8" className="text-accent hover:underline">Ch.13 데이터 해석</Link>의 "Datasheet 읽기"에 있다.</p>
+            <p>신뢰구간은 평균에 대한 말이다. 부품 하나하나가 이 범위에 든다는 뜻이 아니다. 개별 값의 하한을 보증하려면 평균에서 s 의 여러 배를 뺀 "허용 하한"(A-basis · B-basis)이 필요하고, 시편 수가 적을수록 그 배수가 커진다. 이 통계 기준의 의미와 읽는 법은 <Link href="/guide/ch13" className="text-accent hover:underline">Ch.13 데이터 해석</Link>의 "Datasheet 읽기"에 있다.</p>
           </Note>
           <Step n={1} title="같은 빌드에서 Z 방향 항복강도를 5개 측정했다 (가상 측정값, MPa)" formula="905 · 921 · 889 · 930 · 912" result="평균 x̄ = 4557 / 5 = 911.4 MPa" />
           <Step n={2} title="편차를 제곱해 더한다" formula="(−6.4)² + 9.6² + (−22.4)² + 18.6² + 0.6² = 981.2" result="s = √(981.2 / 4) = 15.7 MPa  (평균의 1.7 %)" note="편차가 가장 큰 889 가 제곱합의 절반을 차지한다 — 한 개의 이상값이 s 를 크게 바꾼다." />
           <Step n={3} title="평균의 95 % 신뢰구간을 구한다" formula="SE = 15.7 / √5 = 7.00,  t(자유도 4) = 2.776 → 2.776 × 7.00 = 19.4" result="911.4 ± 19.4 → 892.0 ~ 930.8 MPa" note="시편이 n = 3 이면 폭이 ±2.48 s, 5 이면 ±1.24 s, 10 이면 ±0.72 s, 30 이면 ±0.37 s 로 줄어든다." />
           <GuideFigure id="ms-stat" caption="그림 · 시편 수가 늘수록 평균이 좁혀지고 방향마다 따로 본다. (a) 평균의 95 % 신뢰구간 반폭(t/√n)이 시편 수 n 에 따라 줄어드는 모양. (b) 같은 빌드에서 XY 와 Z 방향 시편 5개씩의 가상 측정값과 평균의 신뢰구간, 요구 하한(가정)." />
           <Step n={4} title="신뢰구간 반폭을 ±10 MPa 로 줄이려면 시편이 몇 개 필요한가? (s = 16 MPa 가정)" formula="n ≥ (t · s / E)²,  E = 10 MPa" result="n = 13  (t = 2.179 → (2.179 × 16 / 10)² = 12.2 → 13 개; n = 12 이면 반폭 10.2 MPa 로 모자란다)" note="s 는 예비 시험이나 이전 빌드의 값으로 가정한다. t 가 n 에 따라 변하므로 n 을 하나씩 올리며 확인한다." />
+          <h4 className="text-sm font-bold text-foreground mt-4 mb-1">개별 부품의 하한 — 허용 하한 계수 k</h4>
+          <p className={P}>신뢰구간이 평균에 대한 말이라면, "부품의 90 % 가 이 값을 넘는다"는 말은 <b>허용 하한</b> <F>x̄ − k · s</F> 로 한다. k 는 시편 수와 몇 % 를 보증할지로 정해지며, 시편이 적으면 가파르게 커진다. 아래는 값이 정규분포를 따를 때 95 % 신뢰로 말하는 한쪽 하한의 k 다(<ExtLink href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc263.htm">NIST e-Handbook 7.2.6.3</ExtLink>).</p>
+          {tbl(['시편 수 n', '3', '5', '10', '30', '100'], [
+            ['90 % 가 넘는 하한의 k', '6.16', '3.41', '2.35', '1.78', '1.53'],
+            ['99 % 가 넘는 하한의 k', '10.55', '5.74', '3.98', '3.06', '2.68'],
+          ])}
+          <Step n={5} title="위 5개 값으로 개별 부품의 하한을 말해 본다" formula="911.4 − 3.41 × 15.7 = 858,   911.4 − 5.74 × 15.7 = 821" result="90 % 는 858 MPa, 99 % 는 821 MPa 를 넘는다고 95 % 신뢰로 말할 수 있다" note="평균의 하한 892 와 크게 다르다. 요구가 860 이면 평균은 합격이지만 개별 부품의 90 % 가 넘는다고는 아직 말할 수 없다." />
+          <p className={P}>90 %·99 % 하한은 B-basis·A-basis 와 확률의 뜻이 같다. 그러나 MMPDS 의 공식 허용값은 시편 수와 lot 수, 분포 검정을 따로 요구하므로 이 계산으로 대신하지 못한다. 자기 시편 값은 <Link href="/tools?calc=stats" className="text-accent hover:underline">시편 통계와 합격 판정</Link> 도구로 바로 계산할 수 있다.</p>
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">측정 불확도 — 시편 사이의 흩어짐과는 다른 것</h4>
           <p className={P}>시편 5개의 값이 다른 것은 재료·빌드가 실제로 흩어진 탓도 있고, <b>측정 자체의 오차(불확도)</b> 탓도 있다. 불확도에는 힘 센서의 교정 오차, 시편 치수 측정 오차, 시편을 물린 정렬 오차, 변형률 측정 오차 같은 성분이 있고, 서로 독립이면 제곱해서 더한 뒤 제곱근을 취해 합친다(<ExtLink href="https://www.bipm.org/en/committees/jc/jcgm/publications">GUM 보고서 JCGM-100 (2008)</ExtLink>): <F>u = √(u₁² + u₂² + …)</F>.</p>
           <Step n={1} title="둥근 시편의 응력 σ = F / A, A = π d² / 4 (불확도 값은 가정)" formula="힘 상대불확도 0.50 %,  지름 d = 6.00 mm 를 ±0.01 mm 로 측정" result="A 는 d 의 제곱 → 면적 상대불확도 2 × 0.01 / 6.00 = 0.33 %" />
           <Step n={2} title="합성" formula="u(σ)/σ = √(0.50² + 0.33²)" result="0.60 % — 시편 사이의 s(1.7 %)보다 작으므로, 흩어짐은 재료가 만든 것이라고 읽는다" note="반대로 불확도가 s 와 비슷하면 시편이 흩어진 것인지 측정이 흩어진 것인지 구분할 수 없다." />
 
           <H3>16.4.3 시편 — 좌표계, 방향 표기, 위치, 개수</H3>
-          <h4 className="text-sm font-bold text-foreground mt-3 mb-1">좌표계와 방향 표기 (ISO/ASTM 52921 · ISO 17295 · ISO/ASTM 52909)</h4>
-          <p className={P}>데이터시트의 "XY"나 "Z"가 무슨 뜻인지 알려면 장비 좌표계부터 알아야 한다. ISO/ASTM 52921 은 다음처럼 정한다. <b>Z 축</b>은 층에 수직이고, 첫 층에서 다음 층으로 가는 쪽이 +Z(위)다. <b>X 축</b>은 Z 에 수직이고 장비 앞면에 나란하며, 앞면에서 볼 때 왼쪽에서 오른쪽이 +X 다. <b>Y 축</b>은 오른손 법칙을 만족하도록 정해져 보통 앞에서 뒤쪽이 +Y 다. 부품이 놓인 방향을 나타내는 "직교 방향 표기"는 <b>가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에, 가장 짧은 변의 축을 마지막에</b> 쓴다. 대칭 때문에 하나로 정해지면 글자를 줄인다.</p>
+          <h4 className="text-sm font-bold text-foreground mt-3 mb-1">좌표계와 방향 표기 (ISO 17295:2023 · ISO/ASTM 52909)</h4>
+          <p className={P}>데이터시트의 "XY"나 "Z"가 무슨 뜻인지 알려면 장비 좌표계부터 알아야 한다. ISO 17295:2023(철회된 ISO/ASTM 52921 을 대신한다)은 다음처럼 정한다. 사양서에도 ISO 17295 를 적는다. <b>Z 축</b>은 층에 수직이고, 첫 층에서 다음 층으로 가는 쪽이 +Z(위)다. <b>X 축</b>은 Z 에 수직이고 장비 앞면에 나란하며, 앞면에서 볼 때 왼쪽에서 오른쪽이 +X 다. <b>Y 축</b>은 오른손 법칙을 만족하도록 정해져 보통 앞에서 뒤쪽이 +Y 다. 부품이 놓인 방향을 나타내는 "직교 방향 표기"는 <b>가장 긴 변이 놓인 축을 먼저, 둘째로 긴 변의 축을 다음에, 가장 짧은 변의 축을 마지막에</b> 쓴다. 대칭 때문에 하나로 정해지면 글자를 줄인다.</p>
           <GuideFigure id="ms-orientation" caption="그림 · 시편 방향 표기는 가장 긴 변의 축부터 쓴다. 빌드 플레이트 위에 눕힌 XY, 모서리로 세운 XZ, 세운 ZX 납작한 시편과, 한 글자로 쓰는 Z 방향 둥근 막대." />
           {tbl(['표기', '뜻', '인장 시편에서는'], [
             ['XY', '가장 긴 변이 X, 둘째가 Y (두께가 Z) — 플레이트 위에 눕힘', '층 면 안에서 당긴다. 어느 쪽이 더 강하고 연신이 큰지는 합금·상태마다 다르다'],
@@ -109,7 +117,7 @@ export default function ch17MeasureBody() {
           <p className={P}><b>가공 여유(machining allowance)</b>는 표면 거칠기 깊이, 붙은 분말층, 표면 바로 아래의 기공층을 모두 걷어내고도 남는 두께여야 한다. 몇 mm 로 해야 하는지는 합금·장비·파라미터마다 달라서 일률적인 값이 없다 — 재료 규격(ASTM F2924·F3001·F3184 등)이나 공급사 지침을 따르고, 처음에는 가공 전후 시편의 값을 비교해 여유가 충분한지 확인한다. 시편 형상은 시험 규격이 정한다. 인장은 ASTM E8/E8M 의 표준 둥근 시편(지름 12.5 mm, 게이지 길이 E8 은 4D = 50 mm, E8M 은 5D = 62.5 mm)이나 소형 둥근 시편(지름 6 mm, 게이지 길이 E8 은 24 mm, E8M 은 30 mm)을 쓴다. ISO 6892-1 은 비례 게이지 L₀ = 5.65√S₀(둥근 시편은 5d)이다. <b>게이지 길이 정의가 다르면 연신율을 비교할 수 없다.</b></p>
 
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">시편을 몇 개 만들고 어디에 놓나</h4>
-          <p className={P}>개수의 출발점은 16.4.2 의 식 <F>n ≥ (t · s / E)²</F> 이다. 원하는 신뢰구간 폭 E 와 예비 시험의 s 로 정한다. 인증 허용값(A-basis·B-basis)에는 MMPDS 절차가 정한 표본 수와 로트 수가 따로 있다. 단순 시제품 확인이라면 <Link href="/guide/ch12" className="text-accent hover:underline">Ch.11 의 11.3</Link>이 권하는 인장 5개 이상, 경도 10회, 피로 10~20개를 최소선으로 삼는다. NASA-STD-6030 은 독립 빌드마다 부품 등급에 따라 witness 시편의 종류와 수량을 정하며(NASA-HDBK-5026 의 작성 사례에는 등급 A 부품의 표 5 요구로 인장 coupon 2개와 피로 witness 시험이 나온다), 이처럼 개수는 대개 규격·고객 요구가 먼저 정한다.</p>
+          <p className={P}>개수의 출발점은 16.4.2 의 식 <F>n ≥ (t · s / E)²</F> 이다. 원하는 신뢰구간 폭 E 와 예비 시험의 s 로 정한다. 인증 허용값(A-basis·B-basis)에는 MMPDS 절차가 정한 표본 수와 로트 수가 따로 있다. 단순 시제품 확인이라면 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 의 11.3</Link>이 권하는 인장 5개 이상, 경도 10회, 피로 10~20개를 최소선으로 삼는다. NASA-STD-6030 은 독립 빌드마다 부품 등급에 따라 witness 시편의 종류와 수량을 정하며(NASA-HDBK-5026 의 작성 사례에는 등급 A 부품의 표 5 요구로 인장 coupon 2개와 피로 witness 시험이 나온다), 이처럼 개수는 대개 규격·고객 요구가 먼저 정한다.</p>
           <GuideFigure id="ms-plate-layout" caption="그림 · witness 시편은 같은 빌드의 여러 위치와 높이에 둔다. (a) 위에서 본 플레이트에서 부품 둘레의 witness 시편 묶음 W1~W6 과 밀도 큐브, (b) 옆에서 본 세로 봉의 시작·중간·끝 높이 구간." />
           <ol className="list-decimal pl-6 mt-1 space-y-1 text-sm leading-relaxed">
             <li><b>같은 빌드에 같이 찍는다.</b> 부품과 다른 빌드에서 찍은 시편은 그 빌드를 대표하지 못한다. 이렇게 부품과 함께 찍어 두는 시험 시편을 증인 시편(witness coupon)이라 한다.</li>
@@ -141,6 +149,7 @@ export default function ch17MeasureBody() {
           <Step n={2} title="밀도" formula="D = 14.930 × 0.9978 / 3.370" result="4.4205 g/cm³ → 규격대로 보고하면 4.42 g/cm³" />
           <Step n={3} title="기준 밀도 4.43 g/cm³ (앱의 Ti-6Al-4V 항목 handbook 값)로 상대밀도" formula="4.4205 / 4.43 × 100" result="99.79 % → 기공률은 약 0.2 %" note="기준을 4.42 로 잡으면 100.01 % 로, 4.43 이면 99.79 % 로 나온다. 0.01 g/cm³ 의 기준 차이가 0.2 % p 를 만든다." />
           <Step n={4} title="오차를 추정한다" formula="저울 ±0.001 g → 0.001 / 3.370 = 0.03 %.  표면에 지름 약 1.8 mm 기포(0.003 cm³) 하나 → 부피가 0.003 cm³ 커 보여 F 가 0.003 g 작아짐" result="저울 오차는 0.03 % 지만 기포 하나는 밀도를 4.4166 으로 −0.09 % 낮춘다. 기포가 가장 큰 오차원" />
+          <p className={P}>계산: <Link href="/tools?calc=archimedes" className="text-accent hover:underline">아르키메데스 밀도 → 상대밀도</Link></p>
           <Note tone="warn" title="아르키메데스 결과를 읽을 때 조심할 점">
             <ul className="list-disc pl-5 space-y-1">
               <li><b>기포</b>가 붙으면 부피가 부풀어 밀도가 낮게 나온다. 반대로 <b>표면과 연결된 틈</b>에 물이 들어가면 부피가 작아 보여 밀도가 높게 나온다(du Plessis 외 2018). 둘 다 거친 As-built 표면에서 일어나기 쉽다.</li>
@@ -171,7 +180,7 @@ export default function ch17MeasureBody() {
           </Note>
 
           <H3>16.4.5 기계 시험 — LPBF 에서 달라지는 점</H3>
-          <p className={P}>시험 방법의 표는 <Link href="/guide/ch12" className="text-accent hover:underline">Ch.11 의 11.3</Link>에 있다. ISO/ASTM 52909 는 "AM 이라고 시험 규격이 따로 있는 것이 아니라, 기존 규격을 쓰되 방향·위치를 표기하고 보고하라"는 입장이며, 표 3 에서 인장(E8/E8M, ISO 6892-1), 압축(E9, ISO 4506), 힘 제어 피로(E466, ISO 1099), 변형률 제어 피로(E606, ISO 12106), 선형탄성 파괴인성(E399), 비선형 파괴인성(E1820 등, ISO 12135), 피로 균열 성장(E647, ISO 12108)을 연결했다. 아래는 LPBF 에서 특히 달라지는 점이다.</p>
+          <p className={P}>시험 방법의 표는 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 의 11.3</Link>에 있다. ISO/ASTM 52909 는 "AM 이라고 시험 규격이 따로 있는 것이 아니라, 기존 규격을 쓰되 방향·위치를 표기하고 보고하라"는 입장이며, 표 3 에서 인장(E8/E8M, ISO 6892-1), 압축(E9, ISO 4506), 힘 제어 피로(E466, ISO 1099), 변형률 제어 피로(E606, ISO 12106), 선형탄성 파괴인성(E399), 비선형 파괴인성(E1820 등, ISO 12135), 피로 균열 성장(E647, ISO 12108)을 연결했다. 아래는 LPBF 에서 특히 달라지는 점이다.</p>
           {tbl(['시험', '규격', 'LPBF 에서 달라지는 점', '비교할 때 맞출 것'], [
             ['인장', 'ASTM E8/E8M · ISO 6892-1 (A370 은 강 제품)', '방향(XY·ZX·Z)마다 값이 다르다. As-built 표면 시편은 연신이 가공 시편보다 낮게 나온다. 얇은 시편은 소형 시편 규격을 쓴다.', '방향 · 상태 · 표면 · 게이지 길이 정의(4D / 5D / 5.65√S₀). 항복강도는 0.2 % 오프셋인지'],
             ['경도', 'ASTM E18 (Rockwell) · E384 (미소경도) · E92 (Vickers)', '층 면(XY)과 단면(Z)에서 값이 다를 수 있다. 용융풀 경계·열영향부 때문에 압흔 위치에 따라 흩어진다. 변환(E140)은 근사치.', '측정면 방향 · 압흔 크기가 조직 크기보다 작은지 · 상태. 가능하면 HV 로 직접 비교하고, HRC↔HV 변환값은 참고만'],
@@ -187,7 +196,7 @@ export default function ch17MeasureBody() {
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">파괴인성 — 시편 두께 조건</h4>
           <p className={P}>ASTM E399 의 KIC 가 유효하려면 시편 두께 B 와 균열 길이 a 가 모두 <F>≥ 2.5 (K / σy)²</F> 이어야 한다(평면 변형률 조건). 예를 들어 KQ 가 60 MPa·√m, σy 가 900 MPa 라고 가정하면 2.5 × (60 / 900)² = 0.0111 m, 즉 약 11 mm 가 필요하다. 얇은 부품에서 잘라낸 시편으로는 유효한 KIC 를 얻지 못하는 경우가 많다. 이때는 E1820 의 J 적분 방식을 쓰고, 값이 KIC 와 다르다는 점을 보고서에 적는다.</p>
           <Note tone="tip" title="앱 데이터와 비교할 때 시험별 우선순위">
-            <p>가장 먼저 인장 시험(방향 XY 와 Z)과 밀도를 확인한다. 그 결과가 데이터시트와 맞으면 경도로 열처리 상태를, 피로나 파괴인성은 요구가 있는 부품에서만 추가한다. 피로·인성은 앱에서 derived·class 라벨이 붙은 값이 많으므로(<Link href="/guide/ch8" className="text-accent hover:underline">Ch.13</Link>) 직접 측정이 가장 가치 있다.</p>
+            <p>가장 먼저 인장 시험(방향 XY 와 Z)과 밀도를 확인한다. 그 결과가 데이터시트와 맞으면 경도로 열처리 상태를, 피로나 파괴인성은 요구가 있는 부품에서만 추가한다. 피로·인성은 앱에서 derived·class 라벨이 붙은 값이 많으므로(<Link href="/guide/ch13" className="text-accent hover:underline">Ch.13</Link>) 직접 측정이 가장 가치 있다.</p>
           </Note>
 
           <H3>16.4.6 분말 시험 — 로트 확인과 재사용 관리</H3>
@@ -206,7 +215,7 @@ export default function ch17MeasureBody() {
             <p>ASTM F3049 는 분말 특성을 재는 방법의 가이드이고, 재료별 합격 기준(조성·인장 하한 등)은 합금마다 있는 별도 규격이다: Ti-6Al-4V 는 F2924(ELI 는 F3001), 니켈 합금 UNS N07718 은 F3055, UNS N06625 는 F3056, 316L 은 F3184, AlSi10Mg 는 F3318, CoCr 는 F3213 등. 규격은 개정·재승인되므로 인용 전에 제목과 판을 확인한다.</p>
           </Note>
 
-          <H3>16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수</H3>
+          <H3>16.4.7 부품 자체 시험 — 조성, 조직, 표면, 잔류응력, 치수, 부식·누설</H3>
           <h4 className="text-sm font-bold text-foreground mt-3 mb-1">조성</h4>
           <p className={P}>분말이 규격에 맞아도 부품의 조성은 달라질 수 있다. 용융 중 증기압이 높은 원소는 증발하고, 산소·질소는 가스에서 흡수된다. 그래서 재료 규격(예: F3318 AlSi10Mg)은 분말 조성과 빌드 후 조성을 따로 요구한다. 부품 조성은 시편을 같은 빌드에서 만들어 분광(OES·ICP)과 침입형 원소 분석(E1409·E1447·E1019)으로 확인한다.</p>
           <h4 className="text-sm font-bold text-foreground mt-3 mb-1">미세조직</h4>
@@ -215,7 +224,7 @@ export default function ch17MeasureBody() {
           <p className={P}><b>Ra</b>(산술평균 거칠기)는 단면 곡선이 평균선에서 벗어난 높이 |z| 의 평균 <F>Ra = (1/L) ∫|z(x)| dx</F> 이다(한 줄을 훑는 프로파일 측정). <b>Sa</b>는 같은 개념을 면적으로 확장한 <F>Sa = (1/A) ∬|z(x, y)| dx dy</F> 이다(ISO 25178-2 의 3차원 면 측정, 광학식). Ra 와 Sa 는 같은 숫자가 아니므로 섞어 비교하지 않는다. 프로파일 규격 ISO 4287 은 철회되고 ISO 21920-2:2021 로 대체되었으며, Ra·Rq 같은 "전체 길이" 변수는 평가 길이 전체에서 한 번에 계산하고 샘플링 길이는 "section length"로 불린다. 측정 방향(층을 가로지르는지 따라가는지)과 컷오프, 어떤 면인지를 보고서에 적는다.</p>
           <ul className="list-disc pl-6 mt-1 space-y-1 text-sm leading-relaxed">
             <li><b>업스킨(upskin)</b>: 위쪽을 향한 면(층 윗면). <b>다운스킨(downskin)</b>: 아래를 향한 면(오버행·서포트 닿는 면), 가장 거칠다. <b>옆면</b>은 계단 효과(층 계단 자국)가 보인다.</li>
-            <li>문헌에 보고된 As-built Ra 는 수 µm 에서 20여 µm 까지 흩어진다. 예: 316L 업스킨 5.03~24.2 µm, Ti-6Al-4V 위쪽 면 14.9 µm · 아래쪽 면 19.1 µm (리뷰 <ExtLink href="https://www.mdpi.com/2075-4701/15/10/1069">Metals 2025, 15(10), 1069</ExtLink>). 값은 장비·파라미터·측정법에 따라 크게 달라지므로 우리 부품의 면을 직접 쟀다.</li>
+            <li>문헌에 보고된 As-built Ra 는 수 µm 에서 20여 µm 까지 흩어진다. 예: 316L 업스킨 5.03~24.2 µm, Ti-6Al-4V 위쪽 면 14.9 µm · 아래쪽 면 19.1 µm (리뷰 <ExtLink href="https://www.mdpi.com/2075-4701/15/10/1069">Metals 2025, 15(10), 1069</ExtLink>). 값은 장비·파라미터·측정법에 따라 크게 달라지므로 우리 부품의 면을 직접 잰다.</li>
           </ul>
           <h4 className="text-sm font-bold text-foreground mt-3 mb-1">잔류응력과 변형</h4>
           <p className={P}><b>잔류응력</b>은 하중이 없는데도 재료 안에 남아 있는 응력으로, LPBF 에서는 급한 가열·냉각의 열 수축이 원인이다. 크면 플레이트에서 떼어낼 때 부품이 휘거나(변형) 균열이 생기고 피로 수명이 줄어든다. 측정 방법은 깊이와 용도가 다르다.</p>
@@ -226,7 +235,15 @@ export default function ch17MeasureBody() {
             ['브리지 곡률', 'Kruth 외, Proc. IMechE Part B, vol. 226 (2012) 980–991', '다리 모양 시편을 찍어 플레이트에서 떼어낸 뒤 휜 정도로 응력 수준을 비교', '정량 응력이 아니라 공정 조건끼리의 상대 비교용'],
           ], ['w-[17%]', 'w-[24%]', 'w-[26%]', ''])}
           <h4 className="text-sm font-bold text-foreground mt-3 mb-1">치수와 비파괴 검사</h4>
-          <p className={P}>플레이트에서 떼어낸 뒤, 그리고 Stress relief 전후로 3차원 스캔이나 CMM 으로 CAD 와 비교해 변형을 정량한다. 내부 결함은 CT(16.4.4), 표면 균열은 침투탐상(PT)·형광침투(FPI)로 본다(<Link href="/guide/ch12" className="text-accent hover:underline">Ch.11 의 11.3</Link>). 금속 AM 부품의 비파괴 검사 방법과 시기(빌드 직후·중간 가공·완성)는 ASTM E3166 가 안내한다. 이 가이드는 "어떤 크기의 결함이 불합격인가"를 정하지 않으며, 그 기준은 구조 해석(파괴 역학) 쪽에서 정해야 한다.</p>
+          <p className={P}>플레이트에서 떼어낸 뒤, 그리고 Stress relief 전후로 3차원 스캔이나 CMM 으로 CAD 와 비교해 변형을 정량한다. 내부 결함은 CT(16.4.4), 표면 균열은 침투탐상(PT)·형광침투(FPI)로 본다(<Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 의 11.3</Link>). 금속 AM 부품의 비파괴 검사 방법과 시기(빌드 직후·중간 가공·완성)는 ASTM E3166 가 안내한다. 이 가이드는 "어떤 크기의 결함이 불합격인가"를 정하지 않으며, 그 기준은 구조 해석(파괴 역학) 쪽에서 정해야 한다.</p>
+          <h4 className="text-sm font-bold text-foreground mt-3 mb-1">부식과 누설 (316L 매니폴드·배관처럼 유체가 닿는 부품)</h4>
+          <p className={P}>강도가 넘어도 새거나 녹슬면 쓸 수 없다. 스테인리스 부품이면 아래 세 가지를 열처리까지 마친 상태에서 확인한다. 시편의 표면은 실제 부품과 같게 둔다. 갈거나 산세한 시편의 값은 거친 As-built 표면을 대신하지 못한다(G48 4.4.3).</p>
+          {tbl(['무엇을 보나', '규격', '어떻게', '읽을 때 주의'], [
+            ['공식·틈 부식', 'ASTM G48', '염화제이철 용액에 담가 무게 감소와 구멍을 본다(A 공식, B 틈). 스테인리스가 견디는 가장 높은 온도는 E·F 법으로 잰다', '재료끼리 순위를 매기는 가속 시험이다. 실제 염화물 농도와 온도에서의 수명을 말해 주지 않는다'],
+            ['입계 부식(Sensitization)', 'ASTM A262', '먼저 A 법(옥살산 에칭)으로 거르고, 의심되면 B·E 법 등 산 침지 시험을 한다', 'LPBF 316L 은 결정립이 서로 맞물려 덜 떨어져 나가므로 B 법의 무게 감소가 작게 나올 수 있다. 에칭한 단면을 함께 본다'],
+            ['누설·내압', 'ASME B31.3 (배관)', '설계 압력의 1.5배 수압으로 누설을 본다. 설계 온도가 높으면 허용응력 비만큼 더 올린다', '압력 용기나 식품 설비는 적용 코드가 다르다. 시험 압력은 코드 담당과 정한다. 벽을 뚫은 기공은 HIP 으로도 닫히지 않는다'],
+          ], ['w-[17%]', 'w-[17%]', 'w-[33%]', ''])}
+          <p className={P}>염화물이 있고 약 60 °C 를 넘으면 316L 은 응력부식 균열도 따로 검토한다. 이때는 시험을 늘리기 전에 듀플렉스 같은 다른 합금과 먼저 견주는 편이 빠르다.</p>
 
           <H3>16.4.8 결과 판정 — 데이터시트와 비교하고 계속 감시하기</H3>
           <h4 className="text-sm font-bold text-foreground mt-3 mb-1">비교 가능한가? — 6가지 질문</h4>
@@ -239,7 +256,7 @@ export default function ch17MeasureBody() {
             <li><b>통계 기준</b>이 같은가? (typical 과 최소·A/B-basis 를 섞지 않았는가)</li>
           </ol>
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">앱의 데이터시트 값 읽기</h4>
-          <p className={P}>앱의 각 행은 합금 + 열처리 상태별이고, 값은 대표값(typical)과 min~max 범위, 표본 수 n, confidence 라벨(measured · handbook · class · derived)로 적혀 있다(<Link href="/guide/ch8" className="text-accent hover:underline">Ch.13</Link>). 예를 들어 "Ti-6Al-4V ELI Grade 23 (AM) — Annealed" 항목의 항복강도는 범위 800~1050 MPa, 대표값 995 MPa, n = 39 (measured)이다. 이 범위의 폭 250 MPa 는 장비·분말·방향·공급사가 섞인 결과의 흩어짐이므로, <b>측정값이 이 범위 안에 있다는 것만으로 "합격"이 아니고, 범위 밖이라는 것만으로 "불합격"도 아니다.</b> 판정은 (1) 같은 조건으로 좁힌 비교, (2) 설계가 요구하는 값에 대한 시험, 두 단계로 나눈다.</p>
+          <p className={P}>앱의 각 행은 합금 + 열처리 상태별이고, 값은 대표값(typical)과 min~max 범위, 표본 수 n, confidence 라벨(measured · handbook · class · derived)로 적혀 있다(<Link href="/guide/ch13" className="text-accent hover:underline">Ch.13</Link>). 예를 들어 "Ti-6Al-4V ELI Grade 23 (AM) — Annealed" 항목의 항복강도는 범위 775~1050 MPa, 대표값 990 MPa, n = 57 (measured)이다. 이 범위의 폭 275 MPa 는 장비·분말·방향·공급사가 섞인 결과의 흩어짐이므로, <b>측정값이 이 범위 안에 있다는 것만으로 "합격"이 아니고, 범위 밖이라는 것만으로 "불합격"도 아니다.</b> 판정은 (1) 같은 조건으로 좁힌 비교, (2) 설계가 요구하는 값에 대한 시험, 두 단계로 나눈다.</p>
           <Step n={1} title="Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다" formula="평균 신뢰구간 하한 892.0 ≥ 800,  개별 최솟값 889 ≥ 800" result="요구를 평균·개별 모두 만족 → 이 빌드·방향·상태에서는 통과 (여유 89 MPa, 11 %)" note="규격이 '개별 시편 하한'을 요구하는지 '평균 하한'을 요구하는지 확인한다. 설계 허용값(A·B-basis)은 이 5개로 정할 수 없다." />
           <Step n={2} title="같은 비교를 연신율로도 한다 (요구 ≥ 10 % 가정, 값은 가상)" formula="Z 방향 연신 8.5 · 9.0 · 11.2 · 10.4 · 9.3 % → 평균 9.7 %" result="평균은 요구에 못 미치고 5개 중 3개가 미달 → 불합격. 강도는 되는데 연신만 낮다 → 열처리 상태·산소·표면 결함을 의심 (아래 표)" />
           <h4 className="text-sm font-bold text-foreground mt-4 mb-1">결과가 다를 때 — 증상별 원인 좁히기</h4>
@@ -310,6 +327,7 @@ export default function ch17MeasureBody() {
             <li>분말: <ExtLink href="https://store.astm.org/b0215-20.html">ASTM B215</ExtLink> · <ExtLink href="https://webstore.ansi.org/standards/astm/astmb82217">ASTM B822</ExtLink> · ISO 13320 · <ExtLink href="https://store.astm.org/b0213-11.html">ASTM B213</ExtLink> · <ExtLink href="https://www.astm.org/Standards/B964.htm">B964</ExtLink> · <ExtLink href="https://store.astm.org/standards/b212">B212</ExtLink> · B417 · <ExtLink href="https://www.astm.org/Standards/B527.htm">B527</ExtLink> · <ExtLink href="https://www.astm.org/Standards/E1409.htm">ASTM E1409</ExtLink> · E1019 · E1447 · <ExtLink href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4487284/">NIST 의 ASTM F3049 배경 논문</ExtLink> · <ExtLink href="https://www.astm.org/Standards/ISOASTM52907.htm">ISO/ASTM 52907</ExtLink> · <ExtLink href="https://standards.globalspec.com/std/14511685/f3456">ASTM F3456</ExtLink> · <ExtLink href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=932159">NIST — Oxidation in Reused PBF Ti-6Al-4V Feedstock</ExtLink></li>
             <li>재료 규격: <ExtLink href="https://www.astm.org/Standards/additive-manufacturing-technology-standards.html">ASTM F2924 · F3001 · F3055 · F3056 · F3184 · F3213 · F3302 · F3318 목록</ExtLink> · <ExtLink href="https://store.astm.org/standards/f3301">ASTM F3301 (열처리)</ExtLink></li>
             <li>조직·표면·잔류응력: <ExtLink href="https://www.astm.org/Standards/E3.htm">ASTM E3</ExtLink> · <ExtLink href="https://www.astm.org/Standards/E407.htm">E407</ExtLink> · <ExtLink href="https://store.astm.org/standards/e112">E112</ExtLink> · <ExtLink href="https://www.ptb.de/cms/en/ptb/fachabteilungen/abt5/fb-51/ag-514/ag-514-rauheitskenngroessen/rauheitsmesstechniknormen515.html">ISO 21920-2 (PTB: ISO 4287 대체)</ExtLink> · <ExtLink href="https://www.iso.org/obp/ui/#iso:std:iso:25178:-2:ed-2:v1:en">ISO 25178-2</ExtLink> · <ExtLink href="https://store.astm.org/standards/e915">ASTM E915</ExtLink> · <ExtLink href="https://www.astm.org/Standards/E2860.htm">E2860</ExtLink> · <ExtLink href="https://store.astm.org/e0837-13a.html">E837</ExtLink> · <ExtLink href="https://doi.org/10.1177/0954405412437085">Kruth 외, Proc. IMechE Part B, vol. 226 (2012)</ExtLink></li>
+            <li>부식·누설: <ExtLink href="https://store.astm.org/g0048-11r20e01.html">ASTM G48</ExtLink> · <ExtLink href="https://store.astm.org/a0262-15r21.html">ASTM A262</ExtLink> · <ExtLink href="https://www.nature.com/articles/s41529-026-00786-9">Montoya 외, npj Materials Degradation 10, 98 (2026)</ExtLink> (LPBF 316L 의 A262 시험) · ASME B31.3 345.4.2 의 시험 압력은 <ExtLink href="https://www.petersenproducts.com/articles/asme-hydrostatic-test-requirements.html">요약 자료</ExtLink>로 확인(원문은 유료)</li>
             <li>통계·관리: <ExtLink href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm">NIST e-Handbook — t 분포표</ExtLink> · <ExtLink href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm">NIST e-Handbook 6.3.2.2 — 개별값 관리도</ExtLink> · <ExtLink href="https://www.bipm.org/en/committees/jc/jcgm/publications">GUM 보고서 JCGM-100 (2008)</ExtLink></li>
             <li>witness 시편의 요구: <ExtLink href="https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/NASA-HDBK-5026-Final-8-12-2024.pdf">NASA-HDBK-5026</ExtLink> · NASA-STD-6030</li>
           </ul>

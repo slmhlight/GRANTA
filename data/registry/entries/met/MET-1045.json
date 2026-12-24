@@ -252,8 +252,56 @@
     "poisson": null,
     "vendor_count": 4,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 60,
+        "post": "heat-treated",
+        "xy": [
+          460,
+          540,
+          6
+        ],
+        "z": [
+          460,
+          520,
+          4
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400-4",
+        "t": 50,
+        "post": "heat-treated",
+        "xy": [
+          460,
+          550,
+          7
+        ],
+        "z": [
+          450,
+          530,
+          6
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-400-4-50um"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 460,
+        "uts": 545,
+        "el": 6.5
+      },
+      "z": {
+        "ys": 455,
+        "uts": 525,
+        "el": 5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 24,
   "fatigue_strength": 175,

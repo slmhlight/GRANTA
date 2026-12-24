@@ -105,8 +105,8 @@ test('가이드 챕터 라우트 — 부팅하고 자동링크가 살아 있다'
   const seen = await watch(page);
   /* F1 에서 챕터 본문을 분리하며 자동링크가 한 번 전멸했다(텍스트는 그대로라 눈으로는 안 보인다).
      단위 게이트가 계약을 고정하지만, **배포 산출물에서도** 살아 있는지는 여기서만 보인다. */
-  await page.goto('./guide/ch10', { waitUntil: 'domcontentloaded' });
-  const section = page.locator('section#ch10');
+  await page.goto('./guide/ch3', { waitUntil: 'domcontentloaded' });
+  const section = page.locator('section#ch3');
   await expect(section).toBeVisible();
   expect(await section.locator('a').count(), '챕터 본문에 링크가 하나도 없다 — wiki-index 404 또는 자동링크 파손').toBeGreaterThan(5);
   expect(seen.failed, `실패한 요청: ${seen.failed.join(' · ')}`).toEqual([]);

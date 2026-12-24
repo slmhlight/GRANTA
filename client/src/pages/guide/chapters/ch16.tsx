@@ -1,138 +1,30 @@
 /*
- * Guide ch16 본문 — 재료 개발 계보. 다른 챕터와 같은 이유로 컴포넌트가 아니라 호출되는 순수 함수다
- * (훅 금지 · GlossaryText 자동링크 walker 가 완성된 트리를 걸어야 한다). 지도만 상태를 가진 컴포넌트.
- * 표·카드는 data/alloy-lineage.json(해석본)에서 그린다.
+ * Guide ch16 본문 — LPBF 로 옮기기: 파라미터 개발 · 열처리 · 측정과 검증 · 판단과 환산.
+ * 다른 챕터와 같이 컴포넌트가 아니라 호출되는 순수 함수다(훅 금지 · GlossaryText 자동링크 walker 가
+ * 완성된 트리를 걸어야 한다). 네 부분은 chapters/ch16-<n>-<part>.tsx 에 나눠 두고 여기서 이어 붙인다.
  */
 import { Link } from 'wouter';
-import { Note, H3 } from '../components';
-import { LineageMap } from '../LineageMap';
-import {
-  LINEAGE, ROUTE_LABEL, lineageLabel, lineageNode, lpbfGroup, membersByBase, explorerHref, familyHref, nodeHref, type LineageRoute,
-} from '@/lib/alloy-lineage';
-
-const exampleHref = (id: string) => {
-  const node = lineageNode(id);
-  if (node) return nodeHref(node);
-  const lp = lpbfGroup(id);
-  return lp ? `${familyHref(lp.family.id)}#lp-${lp.group.story}` : '/guide/ch16';
-};
-
-const ROUTE_NOTE: Record<LineageRoute, string> = {
-  direct: '기존 단조·주조 조성을 그대로 분말로 만들어 인쇄한다 — 비교 기준이 되는 기존 재료가 분명하다.',
-  cast: '주조용으로 다듬어진 조성이 레이저 용융에도 잘 맞아 그대로 넘어왔다.',
-  am: '기존 조성이 응고 균열 등으로 인쇄되지 않아, 프린팅을 전제로 새로 설계된 합금이다.',
-};
+import { Note, H3, Step } from '../components';
+import ch16ParamsBody from './ch16-2-params';
+import ch16HeatBody from './ch16-3-heat';
+import ch16MeasureBody from './ch16-4-measure';
+import ch16DecideBody from './ch16-5-decide';
 
 export default function ch16Body() {
-  const routes: LineageRoute[] = ['direct', 'cast', 'am'];
   return (<>
-          <H3>15.1 합금은 앞 합금의 한계에서 태어난다</H3>
-          <p className="text-sm leading-relaxed">기존 금속 부품을 LPBF 로 바꿀 때 첫 질문은 "이 재료의 어느 친척이 LPBF 로 만들어지는가" 다. 합금 대부분은 앞 합금이 부딪힌 한계 — 녹, 염화물 공식, 용접부 Sensitization, 고온 크리프 — 를 풀려고 태어났다. 그래서 기존 소재가 계보의 어디에 있는지 알면, 같은 문제를 이미 푼 형제·후손 가운데 LPBF 재료로 들어와 있는 것을 곧바로 찾을 수 있다.</p>
-          <p className="text-sm leading-relaxed">계보는 LPBF 에서 끝나지 않는다. 내진 H형강, 초초임계 발전 배관, Al-Li 날개 외피, 단결정 터빈 블레이드처럼 오늘도 단조·압연·주조로 만드는 현역 합금까지 이어 그렸다. 기존 부품의 재료가 그런 노드라면, 그 노드가 왜 나왔는지(풀려던 문제)를 읽고 같은 갈래에서 LPBF 재료가 있는 가장 가까운 노드와 요구 물성을 비교한다.</p>
-          <Note tone="tip" title="지도 읽는 법">
-            <p>상자는 합금(실선)이나 공정·사건(점선), 선은 "왜 갈라졌나", 상자 귀퉁이의 LPBF 표시는 같은 합금의 LPBF 재료가 DB 에 있다는 뜻이고, 맨 아래 띠의 칩은 LPBF 재료 묶음이다. 처음에는 핵심 갈래만 보이고 "전체"를 누르면 모든 노드가 펼쳐진다. 상자를 누르면 개발 사유, 스토리 본문 인용 근거, DB 의 같은 합금 재료(단조·주조·LPBF)가 열린다. 열 제목을 누르면 그 family 의 갈래별 계보 페이지로 간다.</p>
+          <H3>16.1 기존 부품을 LPBF 로 옮기는 세 관문</H3>
+          <p className="text-sm leading-relaxed">재료 후보를 골랐다고 해서 LPBF 부품이 되는 것은 아니다. 같은 이름의 합금이라도 분말을 어떤 레이저 조건으로 녹였는지, 녹인 뒤 어떤 열처리를 했는지, 그 결과를 어떤 시편으로 어떻게 쟀는지에 따라 강도·연신·피로가 크게 달라진다. 이 장은 그 세 관문을 순서대로 다룬다.</p>
+          <Step n={1} title="파라미터 개발 — 분말을 빈틈없이, 균열 없이 녹이는 조건 찾기" result="목표 밀도에 이르고 균열이 없는 시편이 빌드마다 반복해서 나오는 고정된 파라미터 세트" />
+          <Step n={2} title="열처리 — As-built 조직을 쓰임새에 맞는 조직으로 바꾸기" result="기존 부품의 요구 물성을 만족하는 LPBF 전용 열처리 경로" />
+          <Step n={3} title="측정과 검증 — 정해진 방향·위치·상태의 시편으로 재고 판정하기" result="데이터시트와 같은 조건에서 비교할 수 있는 측정값과 합격 판정" />
+          <p className="text-sm leading-relaxed">재료를 처음 배우는 사람은 각 절의 "원리" 부분과 그림으로 왜 그런지를 이해하고, 실무자는 "따라 하기" 부분의 절차와 점검표를 그대로 쓰면 된다. 후보를 숫자로 거르고, 남은 결함과 빌드 시간을 어림하고, 다른 방법으로 적힌 데이터시트 값을 맞추는 계산은 16.5 에 모았다. 재료 후보를 고르는 방법은 <Link href="/guide/ch14" className="text-accent hover:underline">Ch.14 재료 family 기본론</Link>과 <Link href="/guide/ch15" className="text-accent hover:underline">Ch.15 재료 개발 계보</Link>, AM 부품의 이방성과 후처리 개요는 <Link href="/guide/ch10" className="text-accent hover:underline">Ch.10 AM 특화</Link>, 시험 규격 일람은 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 인증·가공·시제품 시험</Link>에 있다.</p>
+          <Note tone="warn" title="이 장의 범위">
+            <p>레이저 분말 베드 용융(LPBF) 한 공정만 다룬다. 수치는 규격·제조사 데이터시트·논문에서 온 것이며, 출처는 각 절 끝에 적었다. 장비·분말 lot 이 바뀌면 같은 절차를 다시 밟아 확인해야 한다.</p>
           </Note>
 
-          <H3>15.2 계보 지도 — {LINEAGE.families.length}개 family, 1868년부터 오늘까지</H3>
-          <LineageMap />
-
-          <H3>15.3 갈래를 만든 문제들</H3>
-          <p className="text-sm leading-relaxed">지도의 갈래마다 붙은 라벨을 문제별로 모으면, 합금 설계가 되풀이해 온 답이 보인다. 맨 아래 줄이 LPBF 가 새로 만든 문제다.</p>
-          <div className="overflow-x-auto my-3">
-            <table className="w-full text-[12.5px] border border-border rounded">
-              <thead>
-                <tr className="bg-muted/60">
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">문제</th>
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border whitespace-nowrap">해법</th>
-                  <th className="px-2 py-1.5 text-left font-semibold border-b border-border">계보의 예</th>
-                </tr>
-              </thead>
-              <tbody>
-                {LINEAGE.problems.map((p, i) => (
-                  <tr key={p.problem} className={i % 2 ? 'bg-muted/20' : ''}>
-                    <td className="px-2 py-1.5 border-b border-border/50 font-semibold whitespace-nowrap align-top">{p.problem}</td>
-                    <td className="px-2 py-1.5 border-b border-border/50 align-top">{p.answer}</td>
-                    <td className="px-2 py-1.5 border-b border-border/50 align-top">
-                      <span className="flex flex-wrap gap-1">
-                        {p.examples.map((x) => (
-                          <Link key={x} href={exampleHref(x)} className="text-[11.5px] px-1.5 py-0.5 rounded border border-accent/30 bg-accent/5 text-accent hover:bg-accent/10">
-                            {lineageNode(x) ? `${lineageNode(x)!.year_label ?? lineageNode(x)!.year} ${lineageLabel(x)}` : `LPBF ${lineageLabel(x)}`}
-                          </Link>
-                        ))}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <H3>15.4 family 별 계보</H3>
-          <p className="text-sm leading-relaxed">family 페이지는 모두 같은 틀이다 — 갈래별로 나눈 지도, 해설(뿌리와 갈래 → 갈래를 만든 문제 → 오늘의 도착점 → 대체할 때 볼 것), 갈래별 합금 카드(개발 사유·근거·어디서 왔나·DB 재료 링크), 그리고 LPBF 재료 전부의 상태별 링크.</p>
-          <div className="grid sm:grid-cols-2 gap-2 my-3">
-            {LINEAGE.families.map((f) => {
-              const nMat = f.lpbf_groups.reduce((s, g) => s + g.members.length, 0);
-              const nodes = LINEAGE.nodes.filter((n) => n.family === f.id).sort((a, b) => a.year - b.year);
-              return (
-                <Link key={f.id} href={familyHref(f.id)} className="group rounded-lg border border-border bg-card p-3 hover:border-accent/60 hover:bg-accent/5 transition-colors">
-                  <p className="text-[14px] font-bold text-foreground group-hover:underline">{f.display}</p>
-                  <p className="text-[12px] text-foreground/75 mt-0.5">{f.hook}</p>
-                  <p className="text-[11px] text-muted-foreground mt-1.5 font-mono">
-                    {nodes[0]?.year_label ?? nodes[0]?.year}–{nodes[nodes.length - 1]?.year} · 계보 {nodes.length} · LPBF {nMat}
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-
-          <H3>15.5 LPBF 가 계보에 낸 세 갈래</H3>
-          <p className="text-sm leading-relaxed">LPBF 재료는 계보에 세 가지 방식으로 들어왔다. 어느 갈래인지에 따라 "기존 재료와 무엇을 비교할지" 가 달라진다. 반대로 구조강·내열강·Al-Li·단결정 주조처럼 LPBF 재료가 없는 갈래는 계보의 끝이 단조·주조에 머물러 있다 — 그런 부품은 같은 family 의 LPBF 재료 가운데 풀려던 문제가 같은 것을 고른다.</p>
-          <div className="space-y-3 my-3">
-            {routes.map((r) => (
-              <div key={r} className="rounded-lg border border-border p-3">
-                <p className="text-[13px] font-bold">{ROUTE_LABEL[r]}</p>
-                <p className="text-[12px] text-muted-foreground mb-2">{ROUTE_NOTE[r]}</p>
-                <span className="flex flex-wrap gap-1.5">
-                  {LINEAGE.families.flatMap((f) => f.lpbf_groups.filter((g) => g.route === r).map((g) => (
-                    <Link key={g.story} href={`${familyHref(f.id)}#lp-${g.story}`} className="text-[12px] px-2 py-1 rounded-full border border-accent/40 bg-accent/5 hover:bg-accent/10" title={f.display}>
-                      {g.label}
-                    </Link>
-                  )))}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <H3>15.6 계보로 대체 후보 찾기 — 예제 3개</H3>
-          <div className="space-y-3 my-3 text-sm leading-relaxed">
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">① 단조 AA 7075 브래킷</p>
-              <p>AA 7075 는 1943년 Alcoa 의 X-7075 로 이어진 알루미늄 최고 강도 계열이지만, LPBF 로 같은 조성을 찍으면 응고 균열이 생겨 그대로 쓰기 어렵다. 그래서 후보는 같은 문제를 Sc·Zr 결정핵 등으로 푼 AM 전용 합금(Scalmalloy·A205·Aheadd CP1·Al5x1)이다. 요구 강도가 AA 6061-T6 급이면 as-built 항복강도가 그 90% 급인 AlSi10Mg 도 후보에 든다.</p>
-              <Link href={familyHref('aluminum')} className="text-accent hover:underline text-[13px] inline-block py-1">알루미늄 계보 보기</Link>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">② 단조 Inconel 718 · Waspaloy 부품</p>
-              <p>Inconel 718 은 Waspaloy 의 용접 균열을 γ″ 석출로 넘은 합금이다. LPBF 718 은 STA 표준 cycle 후 σy 1180 MPa·UTS 1310 MPa 로 단조재급 강도를 회복할 수 있어 AM 분말의 첫 선택이 됐으므로, 단조 718 부품은 STA 상태의 LPBF 718 과 비교한다. Waspaloy 급 크리프 강도가 필요하면 Waspaloy 급 강도에 용접·성형성을 개선한 Haynes 282 가 같은 니켈 계보의 LPBF 재료로 들어와 있다.</p>
-              <Link href={familyHref('nickel')} className="text-accent hover:underline text-[13px] inline-block py-1">니켈 계보 보기</Link>
-            </div>
-            <div className="rounded-lg border border-border p-3">
-              <p className="font-bold">③ CuCrZr 냉각·전극 부품</p>
-              <p>CuCr1Zr 는 순동의 무름·연화를 크롬 석출로 고친 계보이고, LPBF CuCr1Zr 가 직계 후보다. 같은 묶음의 CuCr2.4 는 열처리 온도로 갈린다 — 전도도가 우선이면 700°C 상태(약 93 %IACS), 강도가 우선이면 500°C 상태(항복 725 MPa)를 본다. 로켓 연소실처럼 고온 강도가 걸리면 GRCop-42 가 같은 구리 계보의 AM 용 후속이다.</p>
-              <Link href={familyHref('copper')} className="text-accent hover:underline text-[13px] inline-block py-1">구리 계보 보기</Link>
-            </div>
-          </div>
-
-          <H3>15.7 계보 지도 밖의 LPBF 재료</H3>
-          <p className="text-sm leading-relaxed">아래 LPBF 재료는 위 {LINEAGE.families.length}개 family 계보에 넣지 않았다. 기존 부품이 이 계열이면 탐색기에서 직접 비교한다.</p>
-          <ul className="list-disc pl-6 space-y-1 text-sm my-2">
-            {LINEAGE.others.map((o) => (
-              <li key={o.story}>
-                <b>{o.label}</b> <span className="text-muted-foreground">— {o.story_display}</span>{' '}
-                {membersByBase(o.members).map(({ base, items }) => (
-                  <Link key={base} href={explorerHref(items[0].id)} className="text-accent hover:underline mr-2">{base}</Link>
-                ))}
-              </li>
-            ))}
-          </ul>
+          {ch16ParamsBody()}
+          {ch16HeatBody()}
+          {ch16MeasureBody()}
+          {ch16DecideBody()}
   </>);
 }

@@ -36,21 +36,21 @@
       "typical": 345,
       "max": 345,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
     },
     "uts": {
       "min": 485,
       "typical": 485,
       "max": 485,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
     },
     "elongation": {
       "min": 28,
       "typical": 28,
       "max": 28,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
     },
     "modulus": {
       "min": 102,
@@ -99,13 +99,11 @@
       "provenance": "class:MMPDS-2018 Titanium"
     },
     "electrical_conductivity": {
-      "min": 2.55,
-      "max": 3.45,
-      "typical": 3,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Titanium - Pure/Other"
+      "min": 3.3,
+      "typical": 3.3,
+      "max": 3.3,
+      "confidence": "handbook",
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
     },
     "max_service_temp": {
       "min": 300,
@@ -260,7 +258,7 @@
     "Titanium - Pure/Other",
     "Titanium-based"
   ],
-  "electrical_conductivity": 3,
+  "electrical_conductivity": 3.3,
   "max_service_temp": 315,
   "thermal_expansion": 8.6,
   "poisson_ratio": 0.34,
@@ -362,8 +360,22 @@
       "had_scalar": true,
       "val_scalar": 28
     },
-    "_basis": "Ti Grade 2 소둔의 275/345/28 은 B265 Gr2 최소값(275/345/20). 제조사 대표값(TIMETAL 50A = ASTM Gr.2)으로 교정.",
-    "_src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28)",
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 2.55,
+        "max": 3.45,
+        "typical": 3,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Titanium - Pure/Other"
+      },
+      "had_scalar": true,
+      "val_scalar": 3
+    },
+    "_basis": "Ti Grade 2 소둔의 275/345/28 은 B265 Gr2 최소값(275/345/20). 제조사 대표값(TIMETAL 50A = ASTM Gr.2)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+    "_src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)",
     "points": {
       "from": [
         [

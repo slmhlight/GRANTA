@@ -7,7 +7,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown, Plus, Check, Minus, BookText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { propValue } from '@/lib/materials';
+import { hardnessScale, propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
 import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/materials';
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
@@ -234,6 +234,7 @@ export function MaterialTable({
                   /* R210 B6 — 키보드 접근성: 행을 tab 이동·Enter/Space 선택 가능하게.
                      ArrowUp/Down 으로 인접 행 포커스 이동 (table grid 패턴). */
                   tabIndex={0}
+                  data-result
                   role="row"
                   aria-selected={isSelected}
                   onKeyDown={(e) => {
@@ -313,7 +314,7 @@ export function MaterialTable({
                   <td className="px-3 py-1.5 data-cell text-right">{formatValue(displayNumber('elongation', propValue(m, 'elongation'), sys), displayDigits('elongation', 1, sys))}</td>
                   <td className="px-3 py-1.5 data-cell text-right">{formatValue(displayNumber('modulus', propValue(m, 'modulus'), sys), displayDigits('modulus', 0, sys))}</td>
                   {/* AUD F03 — 환산되지 않은 원 스케일(HB) 값은 열 제목(HV)과 다르므로 스케일을 함께 적는다. */}
-                  <td className="px-3 py-1.5 data-cell text-right">{formatValue(propValue(m, 'hardness'), 0)}{(() => { const sc = (m.ranges?.hardness as { scale?: string } | undefined)?.scale; return sc && sc !== 'HV' ? <span className="ml-0.5 text-[9px] text-muted-foreground">{sc}</span> : null; })()}</td>
+                  <td className="px-3 py-1.5 data-cell text-right">{formatValue(propValue(m, 'hardness'), 0)}{(() => { const sc = hardnessScale(m); return sc !== 'HV' && propValue(m, 'hardness') != null ? <span className="ml-0.5 text-[9px] text-muted-foreground">{sc}</span> : null; })()}</td>
                 </tr>
               );
             })}

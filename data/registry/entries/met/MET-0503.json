@@ -217,7 +217,7 @@
     "reference": true,
     "condition": "LPBF as-built (HIP)",
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
     "anisotropy_reduced": true,
     "_r173_note_applied": true
   },

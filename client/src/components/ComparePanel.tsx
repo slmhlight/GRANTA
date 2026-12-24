@@ -346,6 +346,8 @@ ${panel.outerHTML}
     };
   })();
 
+  const hasLpbf = sortedMaterials.some((m) => m.process === 'LPBF');
+
   return (
     <div data-compare-panel className="flex flex-col h-full bg-card border-l border-border">
       {/* R115 — Header layout 수정. X 닫기를 button group 밖으로 분리하여 모바일에서 항상 보이게 (스크롤 영역 밖). */}
@@ -453,6 +455,7 @@ ${panel.outerHTML}
       </div>
 
       <p className="text-[10px] text-muted-foreground px-4 py-1.5 border-b border-border/50">{t('compare.hint')}</p>
+      {hasLpbf && <p className="text-[10.5px] text-amber-800 bg-amber-50/60 px-4 py-1.5 border-b border-border/50">LPBF 재료의 단가는 봉·판 시세나 추정으로 어림한 값이고 재료마다 근거가 달라 순위를 매기지 않습니다. 부품 비용은 <a href={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/tools?calc=partcost`} className="text-accent underline">LPBF 부품 비용 어림</a>으로 견주세요.</p>}
       {/* R113 — 가중치 score: 기본 비활성 + collapse. 버튼으로 활성화 + 체크박스로 항목별 활성화. */}
       {sortedMaterials.length >= 2 && (
         <div className="border-b border-border/50 bg-sky-50/30">
@@ -547,7 +550,7 @@ ${panel.outerHTML}
                 { l: '최대 강성 E', m: bestPicks.stiffness, c: 'sky' },
                 { l: '비강도 σy/ρ', m: bestPicks.specStrength, c: 'rose' },
                 { l: '비강성 E/ρ', m: bestPicks.specStiffness, c: 'sky' },
-                { l: '최저 가격', m: bestPicks.cheap, c: 'emerald' },
+                { l: '최저 가격', m: hasLpbf ? null : bestPicks.cheap, c: 'emerald' },
                 { l: '최대 경도', m: bestPicks.hard, c: 'violet' },
               ].filter(b => b.m).map((b, i) => (
                 <span key={i} className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 border min-w-0 ${

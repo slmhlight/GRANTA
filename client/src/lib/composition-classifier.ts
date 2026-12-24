@@ -168,6 +168,9 @@ export function classifyMaterialByComposition(material: Material): string {
     return 'Carbon Steel';
   }
 
+  /* 알루미늄·니켈·티타늄·코발트·구리는 재료마다 붙은 계열 이름을 그대로 쓴다 — 조성으로 새 이름을 지으면 같은 계열이 두 줄로 갈라져, 하나를 누르면 나머지를 놓친다. */
+  if (/^(Aluminum|Nickel|Titanium|Cobalt|Copper)\b/.test(material.subcategory ?? '')) return material.subcategory as string;
+
   // Aluminum-based alloys — AUD F04: 빌드 subcategory 와 같은 이름 체계 (6xxx Mg-Si / 7xxx Zn / Al-Si cast·AM)
   if (isElementHigh(material, 'Al', 85)) {
     if (isElementInRange(material, 'Si', 4, 13)) {

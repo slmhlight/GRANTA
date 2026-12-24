@@ -2,7 +2,7 @@
   "stable_id": "MET-0164",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-aluminum-pure-other",
+    "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
     "alloy_base": "F-AB-a319-cast-al",
     "element_families": [
       "F-EL-aluminum-based"
@@ -13,7 +13,7 @@
   "id": "R_0113",
   "name": "A319 (cast Al)",
   "category": "Metal",
-  "subcategory": "Aluminum - Pure/Other",
+  "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
   "tier": "reference",
   "manufacturers": [
     "Reference data"
@@ -104,13 +104,11 @@
       "provenance": "class:Aluminum Association handbook"
     },
     "electrical_conductivity": {
-      "min": 20,
-      "max": 60,
-      "typical": 40,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Aluminum"
+      "min": 27,
+      "typical": 27,
+      "max": 27,
+      "confidence": "handbook",
+      "provenance": "교정: MatWeb Aluminum 319.0-F permanent mold (27 %IACS · 109 W/m·K)"
     },
     "max_service_temp": {
       "min": 85,
@@ -265,7 +263,7 @@
     "Aluminum",
     "Aluminum-based"
   ],
-  "electrical_conductivity": 40,
+  "electrical_conductivity": 27,
   "max_service_temp": 170,
   "thermal_expansion": 23,
   "poisson_ratio": 0.33,
@@ -288,6 +286,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Aluminum - Pure/Other"
+    },
     "aliases": {
       "from": [
         "UNS A03190",
@@ -295,19 +296,22 @@
         "319 cast aluminium"
       ]
     },
-    "hardness": {
+    "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 75,
-        "max": 95,
-        "typical": 80,
-        "n": 3,
-        "confidence": "measured"
+        "min": 20,
+        "max": 60,
+        "typical": 40,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Aluminum"
       },
       "had_scalar": true,
-      "val_scalar": 80
+      "val_scalar": 40
     },
-    "_hardness_scale": "Al HB500 80 → HV 92 (E140 T9)",
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 알루미늄 일반값 40 %IACS 를 319.0 주조재 값으로 교정.",
+    "_src": "MatWeb Aluminum 319.0-F permanent mold (27 %IACS · 109 W/m·K)",
     "points": {
       "from": [
         [
@@ -339,6 +343,18 @@
         ]
       ]
     },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 75,
+        "max": 95,
+        "typical": 80,
+        "n": 3,
+        "confidence": "measured"
+      },
+      "had_scalar": true,
+      "val_scalar": 80
+    },
+    "_hardness_scale": "Al HB500 80 → HV 92 (E140 T9)"
   }
 }

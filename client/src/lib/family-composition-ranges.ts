@@ -70,6 +70,13 @@ export function getCompositionRangesForFamily(family: string): CompositionRange 
       Mg: [1, 3],
       Cu: [1, 2],
     },
+    'Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)': {
+      Al: [90, 99],
+    },
+    'Aluminum - Lithium': {
+      Al: [90, 98],
+      Li: [0.5, 3],
+    },
     'Aluminum - Pure/Other': {
       Al: [99, 100],
     },
@@ -104,6 +111,24 @@ export function getCompositionRangesForFamily(family: string): CompositionRange 
     },
 
     // Titanium alloys
+    'Titanium - α+β': {
+      Ti: [80, 95],
+      Al: [2, 8],
+      V: [0, 7],
+    },
+    'Titanium - α / near-α': {
+      Ti: [80, 98],
+      Al: [2, 9],
+    },
+    'Titanium - β': {
+      Ti: [65, 95],
+    },
+    'Titanium - Pure / CP Grades': {
+      Ti: [98, 100],
+    },
+    'Nickel Superalloy': {
+      Ni: [40, 100],
+    },
     'Titanium - Ti6Al4V': {
       Ti: [88, 92],
       Al: [5.5, 6.5],

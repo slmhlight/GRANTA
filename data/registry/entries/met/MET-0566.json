@@ -67,9 +67,9 @@
     },
     "yield_strength": {
       "min": 540,
-      "max": 810,
+      "max": 815,
       "typical": 660,
-      "n": 74,
+      "n": 84,
       "confidence": "measured"
     },
     "uts": {
@@ -796,20 +796,530 @@
     "poisson": 0.29,
     "vendor_count": 67,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 100,
+        "post": "as-built",
+        "xy": [
+          555,
+          910,
+          37
+        ],
+        "z": [
+          540,
+          905,
+          34.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Nickel718_1kW_CMDS_20241031_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          740,
+          1060,
+          29
+        ],
+        "z": [
+          620,
+          970,
+          33
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          705,
+          1020,
+          30.5
+        ],
+        "z": [
+          580,
+          950,
+          32.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          800,
+          1090,
+          25
+        ],
+        "z": [
+          650,
+          970,
+          32
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290 HiPro",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          790,
+          1080,
+          26
+        ],
+        "z": [
+          650,
+          990,
+          32
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290 HiPro",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          770,
+          1070,
+          27
+        ],
+        "z": [
+          660,
+          1010,
+          32
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 300-4",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          796,
+          1092,
+          27
+        ],
+        "z": [
+          634,
+          957,
+          36
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 300-4 HiPro",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          760,
+          1000,
+          33
+        ],
+        "z": [
+          620,
+          1070,
+          26
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-4 HiPro",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          770,
+          1060,
+          26
+        ],
+        "z": [
+          630,
+          970,
+          30
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-4 HiPro",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          750,
+          1060,
+          25
+        ],
+        "z": [
+          630,
+          980,
+          29
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          660,
+          930,
+          30
+        ],
+        "lz": 640,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni718a-mds-letter-us-revd-web.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Factory 500",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          790,
+          1080,
+          29
+        ],
+        "z": [
+          660,
+          1010,
+          32
+        ],
+        "lxy": 765,
+        "lz": 630,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni718a-mds-letter-us-revd-web.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line (400W)",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          765,
+          1050,
+          31
+        ],
+        "z": [
+          670,
+          975,
+          36
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_Nickel718_400W_CMDS_20241029_RevF.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line (1kW)",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          735,
+          1040,
+          30.5
+        ],
+        "z": [
+          580,
+          955,
+          34.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_Nickel718_1kW_CMDS_20251114_RevA.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          785,
+          1070,
+          28
+        ],
+        "z": [
+          660,
+          980,
+          33
+        ],
+        "lxy": 775,
+        "lz": 635,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          690,
+          1010,
+          29
+        ],
+        "z": [
+          605,
+          930,
+          37
+        ],
+        "lxy": 640,
+        "lz": 585,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          760,
+          1055,
+          28
+        ],
+        "z": [
+          660,
+          975,
+          34
+        ],
+        "lxy": 730,
+        "lz": 630,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          700,
+          1010,
+          30
+        ],
+        "z": [
+          610,
+          945,
+          36
+        ],
+        "lxy": 670,
+        "lz": 590,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          655,
+          970,
+          32
+        ],
+        "lz": 635,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          585,
+          930,
+          35
+        ],
+        "lz": 555,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          570,
+          930,
+          30
+        ],
+        "lz": 550,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds-in718-2026-06.1-en.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          735,
+          1051,
+          33
+        ],
+        "z": [
+          632,
+          1002,
+          36
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          731,
+          1048,
+          34
+        ],
+        "z": [
+          588,
+          951,
+          40
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "as-built",
+        "xy": [
+          810,
+          1080,
+          25.5
+        ],
+        "z": [
+          675,
+          980,
+          30
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          755,
+          1065,
+          25.5
+        ],
+        "z": [
+          705,
+          1040,
+          30
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 100,
+        "post": "as-built",
+        "xy": [
+          690,
+          1035,
+          33.5
+        ],
+        "z": [
+          645,
+          1020,
+          32.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          780,
+          1090,
+          24
+        ],
+        "z": [
+          650,
+          1000,
+          29
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-eos-m-400-40um"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290 HiPro",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          790,
+          1070,
+          27
+        ],
+        "z": [
+          660,
+          970,
+          33
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-eos-m-290-40-80-um-hipro"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290 HiPro",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          740,
+          1040,
+          29
+        ],
+        "z": [
+          640,
+          980,
+          32.5
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-eos-m-290-40-80-um-hipro"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 760,
+        "uts": 1060,
+        "el": 29
+      },
+      "z": {
+        "ys": 640,
+        "uts": 970,
+        "el": 32.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "Inconel 718",
     "_r173_note_applied": true,
     "specs": [
       {
+        "id": "ASTM F3055",
+        "org": "ASTM"
+      },
+      {
         "id": "AMS 5662",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       },
       {
         "id": "ASTM B637",
-        "org": "ASTM"
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
@@ -839,7 +1349,7 @@
   "families": [
     "Metal",
     "Nickel Superalloy",
-    "Iron-based",
+    "Nickel-based",
     "Superalloy"
   ],
   "fatigue_estimated": true,

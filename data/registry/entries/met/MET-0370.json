@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Cu alloys general"
     },
     "electrical_conductivity": {
-      "min": 12.75,
-      "max": 17.25,
-      "typical": 15,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper Alloy"
+      "min": 99,
+      "typical": 99,
+      "max": 99,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
     },
     "max_service_temp": {
       "min": 212.5,
@@ -117,9 +115,9 @@
       "provenance": "3rd_family:Copper Alloy"
     },
     "thermal_expansion": {
-      "min": 14.875,
-      "max": 20.125,
-      "typical": 17.5,
+      "min": 14.45,
+      "max": 19.55,
+      "typical": 17,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
@@ -135,49 +133,49 @@
       "provenance": "3rd_family:Copper Alloy"
     },
     "specific_heat": {
-      "min": 323,
-      "max": 437,
-      "typical": 380,
+      "min": 327.25,
+      "max": 442.75,
+      "typical": 385,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
       "provenance": "3rd_family:Copper Alloy"
     },
     "melting_point": {
-      "min": 841.5,
-      "max": 1138.5,
-      "typical": 990,
+      "min": 920.55,
+      "max": 1245.45,
+      "typical": 1083,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
       "provenance": "3rd_family:Copper Alloy"
     },
     "price_per_kg": {
-      "min": 10.2,
-      "max": 13.8,
-      "typical": 12,
+      "min": 8.5,
+      "max": 11.5,
+      "typical": 10,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
       "provenance": "3rd_family:Copper Alloy"
     },
     "price_per_cm3": {
-      "min": 0.0912,
-      "max": 0.1234,
-      "typical": 0.1073,
+      "min": 0.076,
+      "max": 0.1028,
+      "typical": 0.0894,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
       "provenance": "3rd_family:Copper Alloy"
     },
     "delivered_price_per_kg": {
-      "min": 15.55,
-      "max": 15.55,
-      "typical": 15.55,
+      "min": 12.96,
+      "max": 12.96,
+      "typical": 12.96,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 12 × condition 1.08 × form 1.2 × grade 1 = 15.55 USD/kg"
+      "provenance": "raw 10 × condition 1.08 × form 1.2 × grade 1 = 12.96 USD/kg"
     }
   },
   "composition": {
@@ -244,22 +242,22 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "electrical_conductivity": 15,
+  "electrical_conductivity": 99,
   "max_service_temp": 250,
-  "thermal_expansion": 17.5,
+  "thermal_expansion": 17,
   "poisson_ratio": 0.34,
-  "specific_heat": 380,
-  "melting_point": 990,
-  "price_per_kg": 12,
-  "price_per_cm3": 0.1073,
+  "specific_heat": 385,
+  "melting_point": 1083,
+  "price_per_kg": 10,
+  "price_per_cm3": 0.0894,
   "popularity": 2,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.08,
   "price_form_factor": 1.2,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 15.55,
-  "total_cost_estimate": 29.55,
+  "delivered_price_per_kg": 12.96,
+  "total_cost_estimate": 24.62,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
@@ -285,6 +283,35 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 85,
+        "max": 115,
+        "typical": 100,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 100
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
+    "_src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)",
+    "points": {
+      "from": [
+        [
+          8.94,
+          250,
+          275,
+          15,
+          117,
+          100,
+          380
+        ]
       ]
     }
   }

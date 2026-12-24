@@ -99,13 +99,11 @@
       "provenance": "class:AA 5xxx Al-Mg"
     },
     "electrical_conductivity": {
-      "min": 12.75,
-      "max": 17.25,
-      "typical": 15,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper"
+      "min": 7,
+      "typical": 7,
+      "max": 7,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association alloys.copper.org C65500 (7 %IACS · 21 Btu/ft·h·°F)"
     },
     "max_service_temp": {
       "min": 212.5,
@@ -221,24 +219,6 @@
       105,
       110,
       36
-    ],
-    [
-      8.53,
-      130,
-      370,
-      40,
-      105,
-      100,
-      36
-    ],
-    [
-      8.53,
-      400,
-      460,
-      60,
-      105,
-      130,
-      36
     ]
   ],
   "machinability": "Good",
@@ -282,7 +262,7 @@
     "Copper",
     "Copper-based"
   ],
-  "electrical_conductivity": 15,
+  "electrical_conductivity": 7,
   "max_service_temp": 250,
   "thermal_expansion": 17.5,
   "poisson_ratio": 0.34,
@@ -309,6 +289,53 @@
     },
     "subcategory": {
       "from": "Copper Alloy"
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 12.75,
+        "max": 17.25,
+        "typical": 15,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper"
+      },
+      "had_scalar": true,
+      "val_scalar": 15
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 청동 계열 일반값 15 %IACS 를 규소청동 값으로 교정.",
+    "_src": "Copper Development Association alloys.copper.org C65500 (7 %IACS · 21 Btu/ft·h·°F)",
+    "points": {
+      "from": [
+        [
+          8.53,
+          145,
+          390,
+          55,
+          105,
+          110,
+          36
+        ],
+        [
+          8.53,
+          130,
+          370,
+          40,
+          105,
+          100,
+          36
+        ],
+        [
+          8.53,
+          400,
+          460,
+          60,
+          105,
+          130,
+          36
+        ]
+      ]
     }
   }
 }

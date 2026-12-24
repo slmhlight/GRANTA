@@ -50,23 +50,23 @@
     },
     "yield_strength": {
       "min": 227,
-      "max": 241,
-      "typical": 235,
-      "n": 6,
+      "max": 330,
+      "typical": 260,
+      "n": 12,
       "confidence": "measured"
     },
     "uts": {
       "min": 339,
-      "max": 369,
-      "typical": 354,
-      "n": 6,
+      "max": 460,
+      "typical": 400,
+      "n": 12,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 7,
+      "min": 2,
       "max": 15,
-      "typical": 12,
-      "n": 8,
+      "typical": 10,
+      "n": 15,
       "confidence": "measured"
     },
     "modulus": {
@@ -84,11 +84,11 @@
       "confidence": "measured"
     },
     "thermal_conductivity": {
-      "min": 145,
-      "max": 145,
-      "typical": 145,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 160,
+      "typical": 160,
+      "max": 160,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
     },
     "fatigue_strength": {
       "min": 80,
@@ -117,12 +117,10 @@
     },
     "electrical_conductivity": {
       "min": 40,
-      "max": 40,
       "typical": 40,
-      "n": 0,
-      "estimated": false,
+      "max": 40,
       "confidence": "handbook",
-      "provenance": "alloy:alsi7mg"
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
     },
     "max_service_temp": {
       "min": 175,
@@ -237,7 +235,7 @@
       13.5,
       73,
       103,
-      145
+      160
     ],
     [
       2.68,
@@ -246,7 +244,25 @@
       8,
       73,
       103,
-      145
+      160
+    ],
+    [
+      2.68,
+      310,
+      430,
+      10,
+      73,
+      null,
+      160
+    ],
+    [
+      2.68,
+      280,
+      430,
+      5,
+      73,
+      null,
+      160
     ],
     [
       2.68,
@@ -255,7 +271,7 @@
       15,
       73,
       102,
-      145
+      160
     ],
     [
       2.68,
@@ -264,7 +280,7 @@
       9,
       73,
       102,
-      145
+      160
     ],
     [
       2.68,
@@ -273,7 +289,7 @@
       12,
       73,
       104,
-      145
+      160
     ],
     [
       2.68,
@@ -282,7 +298,7 @@
       7,
       73,
       104,
-      145
+      160
     ]
   ],
   "machinability": "Good",
@@ -297,20 +313,86 @@
     "poisson": 0.33,
     "vendor_count": 27,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "heat-treated",
+        "xy": [
+          310,
+          430,
+          10
+        ],
+        "z": [
+          280,
+          430,
+          5
+        ],
+        "lxy": 290,
+        "lz": 260,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "aged",
+        "cycle": "165 °C·7 h, 공랭",
+        "xy": [
+          231,
+          339,
+          15
+        ],
+        "z": [
+          227,
+          350,
+          9
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/b4f9412a300d414faeef09511e006aaa.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "aged",
+        "cycle": "165 °C·7 h, 공랭",
+        "xy": [
+          241,
+          354,
+          12
+        ],
+        "z": [
+          235,
+          369,
+          7
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/b4f9412a300d414faeef09511e006aaa.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 236,
+        "uts": 346.5,
+        "el": 13.5
+      },
+      "z": {
+        "ys": 231,
+        "uts": 359.5,
+        "el": 8
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "_r173_note_applied": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 19,
   "fatigue_strength": 100,
   "density": 2.68,
-  "yield_strength": 235,
-  "uts": 354,
-  "elongation": 12,
+  "yield_strength": 260,
+  "uts": 400,
+  "elongation": 10,
   "modulus": 73,
   "hardness": 103,
-  "thermal_conductivity": 145,
+  "thermal_conductivity": 160,
   "impact_strength": 6,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
   "process": "LPBF",
@@ -384,6 +466,110 @@
           "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_AlSi7Mg_400W_CMDS_20241113_RevG.pdf",
           "verified": true
         }
+      ]
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 145,
+        "max": 145,
+        "typical": 145,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 145
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 40,
+        "max": 40,
+        "typical": 40,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:alsi7mg"
+      },
+      "had_scalar": true,
+      "val_scalar": 40
+    },
+    "_basis": "3D Systems DA(직접 Aging) — 열전도 150–170 W/m·K(전기저항에서 계산), 전기전도 22–24 MS/m.",
+    "_src": "3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
+    "points": {
+      "from": [
+        [
+          2.68,
+          236,
+          346.5,
+          13.5,
+          73,
+          103,
+          145
+        ],
+        [
+          2.68,
+          231,
+          359.5,
+          8,
+          73,
+          103,
+          145
+        ],
+        [
+          2.68,
+          310,
+          430,
+          10,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          280,
+          430,
+          5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          231,
+          339,
+          15,
+          73,
+          102,
+          145
+        ],
+        [
+          2.68,
+          227,
+          350,
+          9,
+          73,
+          102,
+          145
+        ],
+        [
+          2.68,
+          241,
+          354,
+          12,
+          73,
+          104,
+          145
+        ],
+        [
+          2.68,
+          235,
+          369,
+          7,
+          73,
+          104,
+          145
+        ]
       ]
     }
   }

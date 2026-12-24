@@ -39,7 +39,7 @@
       "min": 1585,
       "max": 1665,
       "typical": 1660,
-      "n": 6,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
@@ -254,8 +254,42 @@
     "poisson": null,
     "vendor_count": 4,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 30,
+        "post": "heat-treated (AGE)",
+        "cycle": "500 °C·3 h, 공랭",
+        "xy": [
+          1665,
+          1815,
+          10
+        ],
+        "z": [
+          1660,
+          1810,
+          8
+        ],
+        "lxy": 1605,
+        "lz": 1585,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5148.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1665,
+        "uts": 1815,
+        "el": 10
+      },
+      "z": {
+        "ys": 1660,
+        "uts": 1810,
+        "el": 8
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 25,
   "fatigue_strength": 697,

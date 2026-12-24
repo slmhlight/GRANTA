@@ -11,7 +11,7 @@
   "legacy_id": "C_0106",
   "origin": "curated(material_db)",
   "id": "C_0106",
-  "name": "AlSi7Mg — HIP",
+  "name": "AlSi7Mg — HIP + T6",
   "category": "Metal",
   "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
   "tier": "curated",
@@ -39,7 +39,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "HIP",
+  "heat_treatment": "HIP + T6",
   "ranges": {
     "density": {
       "min": 2.68,
@@ -49,25 +49,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 262,
+      "min": 226,
       "max": 262,
       "typical": 262,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
-      "min": 329,
+      "min": 302,
       "max": 329,
       "typical": 329,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
-      "min": 12.8,
+      "min": 9.12,
       "max": 12.8,
-      "typical": 12.8,
-      "n": 2,
-      "confidence": "handbook"
+      "typical": 12.76,
+      "n": 6,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 73,
@@ -232,6 +232,15 @@
       73,
       null,
       145
+    ],
+    [
+      2.68,
+      262,
+      329,
+      12.76,
+      73,
+      null,
+      145
     ]
   ],
   "machinability": "Good",
@@ -246,17 +255,33 @@
     "poisson": 0.33,
     "vendor_count": 27,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "HIP+T6",
+        "cycle": "HIP 510 °C·103 MPa·4 h + T6",
+        "xy": null,
+        "z": [
+          262,
+          329,
+          12.76
+        ],
+        "lz": 226,
+        "url": "https://velo3d.com/pdfs/aluminum-f357-datasheet.pdf"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "_r173_note_applied": true
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
+    "anisotropy_reduced": true
   },
   "fracture_toughness": 19,
   "fatigue_strength": 100,
   "density": 2.68,
   "yield_strength": 262,
   "uts": 329,
-  "elongation": 12.8,
+  "elongation": 12.76,
   "modulus": 73,
   "hardness": null,
   "thermal_conductivity": 145,
@@ -334,6 +359,18 @@
           "verified": true
         }
       ]
-    }
+    },
+    "fields": {
+      "name": {
+        "from": "AlSi7Mg — HIP",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "HIP",
+        "had": true
+      }
+    },
+    "_fbasis": "원자료 조건은 HIP 510 °C/15 ksi/4 h 뒤 T6. HIP 만 한 상태가 아니다.",
+    "_fsrc": "Velo3D Aluminum F357 datasheet"
   }
 }

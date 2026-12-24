@@ -322,7 +322,8 @@
   ],
   "families": [
     "Metal",
-    "Copper Alloy - Brass"
+    "Copper Alloy - Brass",
+    "Copper-based"
   ],
   "electrical_conductivity": 25,
   "max_service_temp": 200,

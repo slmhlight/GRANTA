@@ -26,6 +26,8 @@ export function CompositionFamilyBrowser({
   onApplyCompositionFilter,
 }: CompositionFamilyBrowserProps) {
   const familyGroups = useCompositionFamilyGroups(materials);
+  /* 가벼운 색인에는 조성이 없어 분류가 이름표로 대신된다 — 금속 조성이 도착하면 숫자가 바뀐다. */
+  const provisional = !materials.some((m) => m.category === 'Metal' && m.composition && Object.keys(m.composition).length > 0);
   const [expandedFamilies, setExpandedFamilies] = useState<Set<string>>(new Set());
   const [showStats, setShowStats] = useState<Set<string>>(new Set());
 
@@ -74,6 +76,7 @@ export function CompositionFamilyBrowser({
         Composition-Based Families
       </div>
 
+      {provisional && <p className="text-[10px] text-amber-700" role="status">조성을 읽는 중입니다. 지금은 임시 분류이며 다 읽으면 숫자가 바뀝니다.</p>}
       <div className="space-y-1">
         {families.map(([family, items]) => {
           const isExpanded = expandedFamilies.has(family);

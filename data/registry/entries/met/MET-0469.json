@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Mg alloys"
     },
     "electrical_conductivity": {
-      "min": 25.5,
-      "max": 34.5,
-      "typical": 30,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Magnesium"
+      "min": 11.9,
+      "typical": 11.9,
+      "max": 11.9,
+      "confidence": "handbook",
+      "provenance": "교정: Luxfer MEL Technologies Elektron AZ80 (145 nΩ·m · 78 W/m·K)"
     },
     "max_service_temp": {
       "min": 127.5,
@@ -270,7 +268,7 @@
     "Magnesium",
     "Magnesium-based"
   ],
-  "electrical_conductivity": 30,
+  "electrical_conductivity": 11.9,
   "max_service_temp": 150,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -318,6 +316,35 @@
           "url": "https://www.azom.com/article.aspx?ArticleID=9255",
           "verified": true
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 25.5,
+        "max": 34.5,
+        "typical": 30,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Magnesium"
+      },
+      "had_scalar": true,
+      "val_scalar": 30
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AZ 계 일반값 30 %IACS 를 AZ80 값으로 교정.",
+    "_src": "Luxfer MEL Technologies Elektron AZ80 (145 nΩ·m · 78 W/m·K)",
+    "points": {
+      "from": [
+        [
+          1.8,
+          250,
+          340,
+          7,
+          45,
+          80,
+          78
+        ]
       ]
     }
   }

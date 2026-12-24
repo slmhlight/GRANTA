@@ -46,24 +46,27 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 785,
+      "min": 525,
       "typical": 785,
-      "max": 785,
-      "confidence": "handbook",
+      "max": 947,
+      "n": 37,
+      "confidence": "measured",
       "provenance": "교정: Nikon SLM Solutions — 17-4PH Material Data Sheet 2026-02, SLM 280 PRECISION (30 µm) Machined Horizontal Mean — Non-heat-treated: Rm 880 · Rp0.2 785 MPa · A 20% · HV10 303 · https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
     },
     "uts": {
-      "min": 880,
+      "min": 760,
       "typical": 880,
-      "max": 880,
-      "confidence": "handbook",
+      "max": 1190,
+      "n": 37,
+      "confidence": "measured",
       "provenance": "교정: Nikon SLM Solutions — 17-4PH Material Data Sheet 2026-02, SLM 280 PRECISION (30 µm) Machined Horizontal Mean — Non-heat-treated: Rm 880 · Rp0.2 785 MPa · A 20% · HV10 303 · https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
     },
     "elongation": {
-      "min": 20,
+      "min": 14,
       "typical": 20,
-      "max": 20,
-      "confidence": "handbook",
+      "max": 23,
+      "n": 48,
+      "confidence": "measured",
       "provenance": "교정: Nikon SLM Solutions — 17-4PH Material Data Sheet 2026-02, SLM 280 PRECISION (30 µm) Machined Horizontal Mean — Non-heat-treated: Rm 880 · Rp0.2 785 MPa · A 20% · HV10 303 · https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
     },
     "modulus": {
@@ -74,10 +77,11 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 303,
+      "min": 275,
       "typical": 303,
-      "max": 303,
-      "confidence": "handbook",
+      "max": 354,
+      "n": 9,
+      "confidence": "measured",
       "provenance": "교정: Nikon SLM Solutions — 17-4PH Material Data Sheet 2026-02, SLM 280 PRECISION (30 µm) Machined Horizontal Mean — Non-heat-treated: Rm 880 · Rp0.2 785 MPa · A 20% · HV10 303 · https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
     },
     "thermal_conductivity": {
@@ -278,8 +282,210 @@
     "poisson": 0.27,
     "vendor_count": 28,
     "anisotropy": true,
+    "limitations": "As-built 17-4PH 는 마르텐사이트·잔류 오스테나이트·δ 페라이트의 비율이 분말과 장비에 따라 크게 달라진다. 같은 As-built 인데도 제조사 항복강도가 525–947 MPa 로 벌어진다. 강도가 필요한 부품에는 그대로 쓰지 말고 Solution treatment 와 Aging(H900 등)을 한 상태로 견준다(가이드 16.3.5).",
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          830,
+          1100,
+          19
+        ],
+        "lz": 720,
+        "url": "https://www.3dsystems.com/sites/default/files/2017-09/3D-Systems_LaserForm_17-4PH%28A%29_DATASHEET_A4_US_2017.08.30_WEB.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M300-4",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          941,
+          1015,
+          16.8
+        ],
+        "z": [
+          947,
+          1052,
+          15.7
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-17-4ph-eos-m-300-4-40um"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          895,
+          1000,
+          18
+        ],
+        "z": [
+          855,
+          915,
+          15
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          670,
+          1115,
+          16
+        ],
+        "z": [
+          700,
+          1115,
+          16
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "as-built",
+        "xy": [
+          780,
+          855,
+          22
+        ],
+        "z": [
+          765,
+          805,
+          22
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          855,
+          1010,
+          16
+        ],
+        "z": [
+          855,
+          985,
+          15.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "post": "as-built",
+        "xy": [
+          765,
+          935,
+          18
+        ],
+        "z": [
+          775,
+          935,
+          18.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          785,
+          880,
+          20
+        ],
+        "z": [
+          790,
+          895,
+          20
+        ],
+        "lxy": 755,
+        "lz": 760,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          780,
+          1030,
+          18
+        ],
+        "z": [
+          715,
+          1015,
+          17
+        ],
+        "lxy": 715,
+        "lz": 525,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/01/MDS_17-4PH_2026-02_1_EN.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          890,
+          860,
+          20
+        ],
+        "z": [
+          860,
+          920,
+          20
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/stainlesssteel/pds-eos-stainlesssteel-17-4ph-eos-m-290-40um"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 200",
+        "post": "as-built",
+        "xy": [
+          620,
+          1100,
+          16
+        ],
+        "z": [
+          620,
+          1100,
+          16
+        ],
+        "lxy": 590,
+        "lz": 590,
+        "url": "https://www.3dsystems.com/sites/default/files/2017-06/3D-Systems_17-4PH_%28B%29_DMP_DATASHEET_USEN_2017.06.21_WEB.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 782.5,
+        "uts": 1005,
+        "el": 18
+      },
+      "z": {
+        "ys": 790,
+        "uts": 985,
+        "el": 17
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 99,
   "fatigue_strength": 552,
@@ -364,7 +570,7 @@
         "min": 525,
         "max": 947,
         "typical": 780,
-        "n": 31,
+        "n": 37,
         "confidence": "measured"
       },
       "had_scalar": true,

@@ -4,7 +4,7 @@
   "ASM Handbook Vol.5 Surface Engineering",
   "MIL-A-8625 · MIL-DTL-5541 · MIL-DTL-16232",
   "ASTM B633·B733·A967/A380·A123·B545·F519/B850",
-  "AMS 2430(피닝)·2406(경질Cr)·2444(PVD)·2488(Ti 양극산화)·2753(QPQ)·2759(Nitriding, 질화)·4782(알루미나이징)",
+  "AMS 2430(피닝)·2406(경질Cr)·2444(PVD)·2488(Ti 양극산화)·2753(QPQ)·2759(Nitriding, 질화)",
   "ISO 1461·2081 · Ensinger/MCAM 가공·Annealing(풀림) 가이드"
  ],
  "assignment": {
@@ -241,7 +241,7 @@
   "ni-super": {
    "title": "Ni 초내열합금",
    "recs": [
-    { "coating": "aluminizing", "purpose": "thermal", "when": "고온 산화·황화 방호 (>800°C 가스경로 부품)", "why": "확산 알루미나이드 (AMS 4782) — 터빈 블레이드 표준, TBC 하지층." },
+    { "coating": "aluminizing", "purpose": "thermal", "when": "고온 산화·황화 방호 (>800°C 가스경로 부품)", "why": "확산 알루미나이드 — 터빈 블레이드의 대표 산화 방호층이자 TBC 하지층. 규격은 엔진 제조사 사양을 따른다." },
     { "coating": "shot-peening", "purpose": "fatigue", "when": "디스크·블레이드 루트 피로", "why": "항공 엔진 회전부 관행 (AMS 2430)." }
    ],
    "notes": ["수용액 내식은 합금 자체가 담당 — 방청 도금(아연 등) 불필요. 과제는 고온 산화·피로 쪽."]

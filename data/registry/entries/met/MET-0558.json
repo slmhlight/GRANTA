@@ -55,9 +55,9 @@
     },
     "yield_strength": {
       "min": 575,
-      "max": 750,
-      "typical": 645,
-      "n": 12,
+      "max": 810,
+      "typical": 660,
+      "n": 14,
       "confidence": "measured"
     },
     "uts": {
@@ -342,27 +342,118 @@
     "poisson": 0.31,
     "vendor_count": 46,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "stress-relieved",
+        "xy": [
+          750,
+          1110,
+          19
+        ],
+        "z": [
+          700,
+          1050,
+          23
+        ],
+        "lxy": 690,
+        "lz": 660,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni625a-mds-letter-us-revb-web.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "stress-relieved",
+        "cycle": "875 °C·30 min, Ar",
+        "xy": [
+          670,
+          990,
+          37.5
+        ],
+        "z": [
+          625,
+          905,
+          44.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Alloy625_400W_CMDS_20241030_RevA_0.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved",
+        "cycle": "875 °C·30 min, Ar",
+        "xy": [
+          605,
+          955,
+          40
+        ],
+        "z": [
+          590,
+          895,
+          43.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Alloy625_400W_CMDS_20241030_RevA_0.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "stress-relieved",
+        "cycle": "870 °C·1 h, Ar, 노냉",
+        "xy": [
+          620,
+          980,
+          39
+        ],
+        "z": [
+          575,
+          900,
+          45.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_Ni625_1kW_CMDS_20241114_RevC.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 645,
+        "uts": 985,
+        "el": 38.2
+      },
+      "z": {
+        "ys": 607.5,
+        "uts": 902.5,
+        "el": 44
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "Inconel 625",
     "_r173_note_applied": true,
     "specs": [
       {
+        "id": "ASTM F3056",
+        "org": "ASTM"
+      },
+      {
         "id": "AMS 5599",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       },
       {
         "id": "ASTM B443",
-        "org": "ASTM"
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
   "fracture_toughness": 110,
   "fatigue_strength": 415,
   "density": 8.44,
-  "yield_strength": 645,
+  "yield_strength": 660,
   "uts": 990,
   "elongation": 38.2,
   "modulus": 207,
@@ -458,6 +549,7 @@
     }
   ],
   "confidence_tier": "high",
+  "industry_note": "UNS N06625 / EN 2.4856 / NiCr22Mo9Nb / Alloy 625 — Ni-base solid-solution-strengthened superalloy (Ni ≥58, Cr 20-23, Mo 8-10, Fe ≤5, Nb+Ta 3.15-4.15). Solution-strengthened (no aging required). 우수한 oxidation 저항 1100°C + chloride pitting/SCC 저항. AM LPBF 해수 환경 valve / piping (FPSO topside), aerospace afterburner liner, nuclear reactor 부품, AM LPBF 의 standard nickel superalloy.",
   "_corrections": {
     "aliases": {
       "from": [

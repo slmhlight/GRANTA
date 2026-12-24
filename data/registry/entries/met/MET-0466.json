@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Mg alloys"
     },
     "electrical_conductivity": {
-      "min": 24.65,
-      "max": 33.35,
-      "typical": 29,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Magnesium Alloy"
+      "min": 13,
+      "typical": 13,
+      "max": 13,
+      "confidence": "handbook",
+      "provenance": "교정: MakeItFrom AM60A-F (13 %IACS)"
     },
     "max_service_temp": {
       "min": 127.5,
@@ -216,24 +214,6 @@
       45,
       65,
       62
-    ],
-    [
-      1.8,
-      115,
-      220,
-      6,
-      45,
-      60,
-      62
-    ],
-    [
-      1.8,
-      145,
-      260,
-      13,
-      45,
-      70,
-      62
     ]
   ],
   "machinability": "Excellent",
@@ -272,7 +252,7 @@
     "Magnesium Alloy",
     "Magnesium-based"
   ],
-  "electrical_conductivity": 29,
+  "electrical_conductivity": 13,
   "max_service_temp": 150,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -293,5 +273,54 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 24.65,
+        "max": 33.35,
+        "typical": 29,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Magnesium Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 29
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AM 계 일반값 29 %IACS 를 AM60 값으로 교정.",
+    "_src": "MakeItFrom AM60A-F (13 %IACS)",
+    "points": {
+      "from": [
+        [
+          1.8,
+          130,
+          240,
+          8,
+          45,
+          65,
+          62
+        ],
+        [
+          1.8,
+          115,
+          220,
+          6,
+          45,
+          60,
+          62
+        ],
+        [
+          1.8,
+          145,
+          260,
+          13,
+          45,
+          70,
+          62
+        ]
+      ]
+    }
+  }
 }

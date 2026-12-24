@@ -43,10 +43,10 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 775,
+      "min": 725,
       "max": 1085,
       "typical": 990,
-      "n": 20,
+      "n": 28,
       "confidence": "measured"
     },
     "uts": {
@@ -367,8 +367,116 @@
     "poisson": 0.3,
     "vendor_count": 12,
     "anisotropy": true,
+    "limitations": "찍은 그대로의 H13 은 Tempering 하지 않은 마르텐사이트라 단단하지만 잘 깨지고(연신 1–9.5 %) 잔류응력도 크다. 경도가 요구값을 넘어도 금형에 그대로 쓰지 말고, Quenching 과 Tempering 을 마친 상태로 견준다.",
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          825,
+          1625,
+          2.5
+        ],
+        "z": [
+          985,
+          2025,
+          9.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1080,
+          1910,
+          6
+        ],
+        "z": [
+          990,
+          1920,
+          6
+        ],
+        "lxy": 920,
+        "lz": 780,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_H13_2026-02.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM (Argon)",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1030,
+          1990,
+          9
+        ],
+        "z": [
+          955,
+          1940,
+          8
+        ],
+        "lxy": 900,
+        "lz": 775,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_H13_2026-02.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM (Nitrogen)",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1040,
+          1955,
+          7
+        ],
+        "z": [
+          1035,
+          1910,
+          7
+        ],
+        "lxy": 910,
+        "lz": 790,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_H13_2026-02.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": [
+          925,
+          1695,
+          3
+        ],
+        "z": [
+          1085,
+          1610,
+          2
+        ],
+        "lxy": 725,
+        "lz": 785,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_H13_2026-02.1_EN.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1030,
+        "uts": 1910,
+        "el": 6
+      },
+      "z": {
+        "ys": 990,
+        "uts": 1920,
+        "el": 7
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "H13 tool steel"
   },

@@ -326,7 +326,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 />
               </div>
             </div>
-            <p className="text-[10px] text-muted-foreground/60 -mt-1">{lang === 'en' ? 'Value = typical · sub-line = min–max across' : '값 = 대표값 · 아랫줄 = 최소–최대 (범위:'} {meta.vendor_count ? `${meta.vendor_count} ${lang === 'en' ? 'vendors' : '벤더'}` : (lang === 'en' ? 'conditions' : '조건')}{lang === 'en' ? '' : ')'}</p>
+            <p className="text-[10px] text-muted-foreground/60 -mt-1">{lang === 'en' ? 'Value = typical · sub-line = min–max across' : '값 = 대표값 · 아랫줄 = 최소–최대 (범위:'} {meta.datasheets ? `${lang === 'en' ? '' : '제조사 자료 '}${meta.datasheets.length}${lang === 'en' ? ' datasheets' : '건'}` : (lang === 'en' ? 'conditions' : '조건')}{lang === 'en' ? '' : ')'}</p>
             {/* 신뢰도 뱃지 범례 — R210 B5: CONFIDENCE 단일 소스에서 매핑 (RangeRow·ComparePanel 과 색 일치). */}
             <div className="rounded border border-border/50 bg-muted/20 p-2 text-[10px] flex flex-wrap gap-x-3 gap-y-1 items-center">
               <span className="text-foreground/70 font-semibold">{t('detail.confidence')}:</span>
@@ -340,7 +340,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 </span>
               ))}
               {/* R67 #11 — MMPDS A/B basis 안내 link → Guide datasheet section */}
-              <Link href="/guide/ch8" className="ml-auto text-accent hover:underline">{lang === 'en' ? 'What A/B basis means →' : 'A/B basis 의미 →'}</Link>
+              <Link href="/guide/ch13" className="ml-auto text-accent hover:underline">{lang === 'en' ? 'What A/B basis means →' : 'A/B basis 의미 →'}</Link>
             </div>
             {(() => {
               /* R112 — Category-aware property filter. polymer 만 Tg/HDT 표시, metal/ceramic/composite 에서는 hide. */
@@ -393,7 +393,13 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               };
               return (
                 <>
+                  {material.process === 'LPBF' && meta.limitations && (
+                    <p className="rounded border border-amber-400/40 bg-amber-50/60 p-2 text-[11px] leading-relaxed" data-testid="lpbf-caution"><b className="text-amber-700">⚠ 사용 한계 · 주의:</b> {meta.limitations}</p>
+                  )}
                   {renderSection(<FlaskConical className="w-3 h-3" />, t('detail.section.mechanical'), mechProps)}
+                  {material.category === 'Metal' && propValue(material, 'fatigue_strength') != null && (
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="fatigue-note">{!['measured', 'handbook'].includes(propRange(material, 'fatigue_strength')?.confidence ?? 'measured') && <b className="text-amber-800">{t('detail.fatigueDerived')} </b>}{material.process === 'LPBF' && /^realprops:/.test(propRange(material, 'fatigue_strength')?.provenance ?? '') && propRange(material, 'fatigue_strength')?.confidence === 'handbook' && <b className="text-amber-800">{t('detail.fatigueWrought')} </b>}{t('detail.fatigueNote')}</p>
+                  )}
                   {renderSection(<Layers className="w-3 h-3" />, t('detail.section.physical'), physProps)}
                 </>
               );
@@ -416,6 +422,11 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} />
                   ))}
                 </div>
+                {material.process === 'LPBF' && (
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800">
+                    봉·판 같은 <b>원소재 시세</b>를 바탕으로 어림한 값입니다. LPBF 용 분말은 대개 이보다 비싸고 장비 시간도 빠져 있으니 견적에 쓰지 마세요. <Link href="/tools?calc=partcost" className="text-accent hover:underline whitespace-nowrap">LPBF 부품 비용 어림 →</Link>
+                  </p>
+                )}
               </div>
             )}
             {/* R112 — 제조성/HT/용접성 종합 카드는 Process 탭으로 이동. Properties 탭은 순수 물성만. */}
@@ -471,7 +482,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <SuspenseRD fallback={<div className="h-[200px]" />}>
                   <CreepRuptureChart points={material.creep_rupture} height={200} />
                 </SuspenseRD>
-                <p className="text-[10px] text-muted-foreground mt-1">{t('detail.creep.source')}</p>
+                <p className="text-[10px] text-muted-foreground mt-1">{t(/Nickel|Cobalt/.test(material.subcategory) && material.process !== 'LPBF' ? 'detail.creep.source' : 'detail.creep.sourceGeneric')}</p>
               </div>
             )}
             <div>
@@ -539,13 +550,15 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               const machAdj = machinabilityConditionMult(material);
               const adjMcf = (material.machining_cost_factor != null && machAdj.applies)
                 ? material.machining_cost_factor * machAdj.cost : material.machining_cost_factor;
-              const machCost = machiningCostBand(adjMcf, material.category);
+              /* LPBF 재료의 가공비 배율은 합금을 가리지 않는 고정값(1.8)이라, 띄우면 잘 깎이는 알루미늄도 '매우 어려움' 이 된다. 열처리 배율도 실제 단계 수·분위기와 어긋난다. */
+              const isLpbf = material.process === 'LPBF';
+              const machCost = isLpbf ? null : machiningCostBand(adjMcf, material.category);
               // R226i — 폴리머는 금속 tool-life 모델 대신 카테고리 전용 정성 절삭성
               const polyMach = resolvePolymerMachinability(material);
               // R226j — 조건(variation)별 가공 노트 + 가족별 가공 가이드
               const condNote = resolveConditionNote(material);
               const machGuidance = resolveMachiningGuidance(material);
-              const htCost = htCostBand(material.ht_cost_factor, material.category);
+              const htCost = isLpbf ? null : htCostBand(material.ht_cost_factor, material.category);
               const cet = computeCET(material);
               const ce_iiw = computeCEIIW(material);
               const pcm = computePcm(material);
@@ -1134,7 +1147,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <span
                       className="ml-1.5 text-[10px] text-sky-700 italic"
                       title={`${alloyHt.description.title}\n공정: ${alloyHt.description.process}\n결과: ${alloyHt.description.resulting}\n적용: ${alloyHt.description.useCase}${alloyHt.description.caveat ? `\n⚠ ${alloyHt.description.caveat}` : ''}\n출처: ${alloyHt.description.source}`}
-                    >— {alloyHt.description.title} (Process 탭 참조)</span>
+                    >— {alloyHt.description.title}</span>
                   ) : g ? (
                     <span className="ml-1.5 text-[10px] text-muted-foreground italic" title={g.short}>— {g.effect}</span>
                   ) : null}
@@ -1145,7 +1158,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               <Field label="Fabrication & durability">
                 <div className="space-y-0.5 text-[11px]">
                   {material.corrosion_resistance != null && material.corrosion_resistance !== '' && <div>Corrosion: <span className="font-medium text-foreground">{String(material.corrosion_resistance)}</span></div>}
-                  {material.machinability && <div>Machinability: <span className="font-medium text-foreground">{material.machinability}</span></div>}
+                  {material.machinability && !resolveMachinability(material) && <div>Machinability: <span className="font-medium text-foreground">{material.machinability}</span></div>}
                   {material.weldability && <div>Weldability: <span className="font-medium text-foreground">{material.weldability}</span></div>}
                 </div>
               </Field>
@@ -1158,7 +1171,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 {/* W4-5 — 공정을 알려주고 끝내지 않는다. AM 은 방향·후처리에 따라 물성이 갈리므로
                     "무엇을 조심해야 하는지" 로 가는 길을 붙인다. */}
                 {processes.length > 0 && (
-                  <Link href="/guide/ch9" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
+                  <Link href="/guide/ch10" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
                     공정 주의사항 →
                   </Link>
                 )}
@@ -1197,9 +1210,51 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
             )}
             {(meta.anisotropy || meta.anisotropic) && (
               <div className={`mt-2 rounded border p-2 text-[12px] leading-relaxed ${meta.anisotropy_reduced ? 'border-emerald-400/40 bg-emerald-50/60' : 'border-amber-400/40 bg-amber-50/60'}`}>
-                <b className={meta.anisotropy_reduced ? 'text-emerald-700' : 'text-amber-700'}>{meta.anisotropy_reduced ? 'ℹ HIP 처리 — 이방성 감소:' : '⚠ AM 이방성 주의:'}</b> {(meta.anisotropy_note || 'AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로가 ~10–30% 차이날 수 있습니다. 데이터시트의 방향·후처리(HIP·열처리) 조건을 반드시 확인하세요.')}
+                <b className={meta.anisotropy_reduced ? 'text-emerald-700' : 'text-amber-700'}>{meta.anisotropy_reduced ? 'ℹ HIP 처리 — 이방성 감소:' : '⚠ AM 이방성 주의:'}</b> {(meta.anisotropy_note || '빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다릅니다. 데이터시트의 방향과 열처리 조건을 확인하세요.')}
               </div>
             )}
+            {meta.directions && (
+              <div className="mt-2 rounded border border-border p-2 text-[11.5px]" data-testid="directions">
+                <p className="font-semibold mb-1">방향별 값 <span className="font-normal text-muted-foreground">(제조사 자료의 가운데값)</span></p>
+                <table className="w-full">
+                  <thead><tr className="text-muted-foreground"><th className="text-left font-normal">당기는 방향</th><th className="text-right font-normal">항복 MPa</th><th className="text-right font-normal">인장 MPa</th><th className="text-right font-normal">연신 %</th></tr></thead>
+                  <tbody>
+                    {([['xy', '가로 (XY)'], ['z', '세로 (Z, 쌓는 방향)']] as const).map(([k, label]) => {
+                      const d = meta.directions?.[k];
+                      return d && (
+                        <tr key={k} className="border-t border-border/30"><td className="py-0.5">{label}</td>{[d.ys, d.uts, d.el].map((v, i) => <td key={i} className="text-right font-mono">{v == null ? '—' : i < 2 ? Math.round(v) : v}</td>)}</tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                <p className="text-[10.5px] text-muted-foreground mt-1">장비와 층 두께가 다른 자료가 섞여 있어 두 줄의 차이가 모두 방향 때문은 아닙니다. 같은 자료 안의 방향 차이는 출처에서 확인하세요. 물성 탭의 대표값은 다른 자료까지 묶은 값이라 이 표와 다를 수 있습니다.</p>
+              </div>
+            )}
+            {meta.datasheets && (
+              <details open className="mt-2 rounded border border-border p-2 text-[11px]" data-testid="datasheets">
+                <summary className="font-semibold cursor-pointer select-none">이 상태에 묶인 제조사 자료 {meta.datasheets.length}건 <span className="font-normal text-muted-foreground">— 열처리와 값을 여기서 확인하세요</span></summary>
+                <div className="overflow-auto max-h-72 mt-1">
+                  <table className="w-full">
+                    <thead><tr className="text-muted-foreground text-left"><th className="font-normal pr-2">장비 · 층 두께</th><th className="font-normal pr-2">자료가 적은 열처리</th><th className="font-normal text-right pr-2">가로 XY</th><th className="font-normal text-right">세로 Z</th></tr></thead>
+                    <tbody>
+                      {meta.datasheets.map((s, i) => {
+                        const cell = (v: (number | null)[] | null, low?: number) => (v ? <>{v.map((x) => (x == null ? '—' : Math.round(x * 10) / 10)).join(' / ')}{low != null && v[0] != null && low < v[0] && <span className="block text-[10px] text-amber-700">항복 최저 {low}</span>}</> : '—');
+                        return (
+                          <tr key={i} className="border-t border-border/30 align-top">
+                            <td className="py-0.5 pr-2">{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{s.by} {s.on || '(장비 표기 없음)'}</a> : `${s.by} ${s.on || '(장비 표기 없음)'}`}{s.t ? ` · ${s.t} µm` : ''}</td>
+                            <td className="py-0.5 pr-2">{s.post.replace(/_/g, ' ')}{s.cycle ? <span className="block text-[10.5px] text-foreground/80">{s.cycle}</span> : !/as.?built/i.test(s.post) && <span className="block text-[10.5px] text-muted-foreground">자료에 온도·시간 없음</span>}</td>
+                            <td className="py-0.5 pr-2 text-right font-mono whitespace-nowrap">{cell(s.xy, s.lxy)}</td>
+                            <td className="py-0.5 text-right font-mono whitespace-nowrap">{cell(s.z, s.lz)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-[10.5px] text-muted-foreground mt-1">항복 / 인장 (MPa) / 연신 (%). ‘자료에 온도·시간 없음’이라고 적힌 줄은 제조사에 열처리 조건을 물어보세요. 상태 이름이 같아도 자료마다 열처리가 다를 수 있으니, 사양서에는 이름이 아니라 온도와 시간을 적습니다.</p>
+              </details>
+            )}
+            {material.process === 'LPBF' && !meta.directions && <p className="mt-2 text-[11px] text-muted-foreground" data-testid="no-directions">방향별 값: 가로와 세로를 구분한 자료가 없거나 두 방향이 같게 적혀 있습니다. 증인 시편으로 확인하세요.</p>}
             {/* AUD-3 D05 — 규제 자료 부족은 '통과' 가 아니다. 판정하지 않았다는 사실을 밝힌다. */}
             {material.rohs_compliant == null && (
               <div className="mt-2 rounded border border-border bg-muted/40 p-2 text-[11px] leading-relaxed" data-testid="rohs-unknown">
@@ -1217,7 +1272,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <p className="text-[10px] text-muted-foreground mt-1">
                   {t('detail.regulated.note')}{' '}
                   {/* W4-5 — 규제 표시만으로는 무엇을 해야 하는지 알 수 없다. 인증·시험 챕터로 잇는다. */}
-                  <Link href="/guide/ch12" className="text-accent hover:underline whitespace-nowrap" title="인증·가공·시제품 시험 — 규제 대응과 인증 절차">인증·시험 가이드 →</Link>
+                  <Link href="/guide/ch11" className="text-accent hover:underline whitespace-nowrap" title="인증·가공·시제품 시험 — 규제 대응과 인증 절차">인증·시험 가이드 →</Link>
                 </p>
               </div>
             )}

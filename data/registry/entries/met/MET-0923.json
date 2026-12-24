@@ -45,24 +45,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 890,
+      "min": 795,
       "max": 960,
-      "typical": 910,
-      "n": 10,
+      "typical": 900,
+      "n": 15,
       "confidence": "measured"
     },
     "uts": {
       "min": 970,
       "max": 1070,
-      "typical": 1010,
-      "n": 12,
+      "typical": 1001,
+      "n": 15,
       "confidence": "measured"
     },
     "elongation": {
       "min": 11,
-      "max": 18,
+      "max": 18.8,
       "typical": 16,
-      "n": 15,
+      "n": 19,
       "confidence": "measured"
     },
     "modulus": {
@@ -316,6 +316,15 @@
       114,
       null,
       6.7
+    ],
+    [
+      4.43,
+      833,
+      1001,
+      18.8,
+      114,
+      null,
+      6.7
     ]
   ],
   "machinability": "Poor",
@@ -330,17 +339,105 @@
     "poisson": 0.34,
     "vendor_count": 29,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 80,
+        "post": "HIP",
+        "xy": [
+          900,
+          1010,
+          16
+        ],
+        "z": [
+          920,
+          1020,
+          16
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-grade5-eos-m-290-80um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400-4",
+        "t": 80,
+        "post": "HIP",
+        "cycle": "HIP 820 °C·140 MPa·2 h (자료의 최적 조건)",
+        "xy": [
+          890,
+          1000,
+          16
+        ],
+        "z": [
+          910,
+          1010,
+          16
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-grade5-eos-m-400-4-80um"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "HIP",
+        "xy": [
+          910,
+          1000,
+          15
+        ],
+        "z": [
+          930,
+          1020,
+          14
+        ],
+        "lxy": 880,
+        "lz": 900,
+        "url": "https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr5%28a%29-datasheet-usen-2020-07-24-a-print.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (500W)",
+        "t": 50,
+        "post": "HIP Gr5",
+        "cycle": "HIP 899 °C·100 MPa·2 h",
+        "xy": null,
+        "z": [
+          833,
+          1001,
+          18.8
+        ],
+        "lz": 795,
+        "url": "https://velo3d.com/pdfs/ti-6al-4v-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 900,
+        "uts": 1000,
+        "el": 16
+      },
+      "z": {
+        "ys": 915,
+        "uts": 1015,
+        "el": 16
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
     "anisotropy_reduced": true,
     "price_verified_date": "2026-04",
-    "price_verified_source": "Ti6Al4V (Gr5, Gr23)"
+    "price_verified_source": "Ti6Al4V (Gr5, Gr23)",
+    "specs": [
+      {
+        "id": "ASTM F2924",
+        "org": "ASTM"
+      }
+    ]
   },
   "fracture_toughness": 78.8,
   "fatigue_strength": 551,
   "density": 4.43,
-  "yield_strength": 910,
-  "uts": 1010,
+  "yield_strength": 900,
+  "uts": 1001,
   "elongation": 16,
   "modulus": 114,
   "hardness": null,

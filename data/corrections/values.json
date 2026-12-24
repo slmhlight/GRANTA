@@ -56,18 +56,24 @@
   },
   "MET-0175": {
    "hardness_src": { "scale": "HRB", "value": 40, "family": "aluminum" },
-   "basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산).",
-   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+   "thermal_conductivity": null,
+   "electrical_conductivity": 23,
+   "basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산). · As manufactured 전기전도 23 %IACS(EOS). 열전도는 열처리 상태 값만 있어 비운다.",
+   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
   },
   "MET-1090": {
    "hardness_src": { "scale": "HRB", "value": 71, "family": "aluminum" },
-   "basis": "경도 공백 — 원 행은 EOS Al5X1 heat-treated. M 290 PDS 의 Heat Treated 71 HRB(같은 표 127 HBW 2.5/62.5).",
-   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness Heat Treated 71 HRB / 127 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+   "thermal_conductivity": 132,
+   "electrical_conductivity": 34,
+   "basis": "경도 공백 — 원 행은 EOS Al5X1 heat-treated. M 290 PDS 의 Heat Treated 71 HRB(같은 표 127 HBW 2.5/62.5). · Heat treated — 열전도 132 W/m·K(ASTM E1461), 전기전도 34 %IACS.",
+   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness Heat Treated 71 HRB / 127 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
   },
   "MET-0224": {
    "hardness_src": { "scale": "HRB", "value": 39, "family": "aluminum" },
-   "basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa).",
-   "src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
+   "thermal_conductivity": 185,
+   "electrical_conductivity": 45,
+   "basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa). · 3D Systems SR — 열전도 180–190 W/m·K(전기저항에서 계산), 전기전도 25–27 MS/m.",
+   "src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf · 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
   },
   "MET-0162": {
    "density": 2.74,
@@ -78,8 +84,10 @@
   "MET-0163": {
    "density": 2.74,
    "modulus": 76,
-   "basis": "MET-0162 와 같은 합금(T6) — 밀도·탄성계수는 조성 성질이라 열처리와 무관.",
-   "src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf"
+   "thermal_conductivity": 144,
+   "electrical_conductivity": 34.5,
+   "basis": "MET-0162 와 같은 합금(T6) — 밀도·탄성계수는 조성 성질이라 열처리와 무관. · 열전도 144 W/m·K(Elementum 3D 시험값), 전기전도 20 MS/m(ASTM B193).",
+   "src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf · 3D Systems Certified A6061-RAM2 (A) MDS · https://www.3dsystems.com/sites/default/files/2024-07/3d-systems-certified-a6061-ram2-a-mds-letter-us-web.pdf"
   },
   "MET-1052": {
    "density": 8.6,
@@ -128,8 +136,9 @@
   },
   "MET-1036": {
    "max_service_temp": 200,
-   "basis": "계열 폴백(Magnesium Alloy 120°C)은 일반 Mg 합금 기준이라 희토류 내열 합금인 Elektron 21 의 설계 사용온도를 낮게 표시했다. 제조사 datasheet 가 명시한 사용온도 상한으로 교정.",
-   "src": "Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf"
+   "basis": "계열 폴백(Magnesium Alloy 120°C)은 일반 Mg 합금 기준이라 희토류 내열 합금인 Elektron 21 의 설계 사용온도를 낮게 표시했다. 제조사 datasheet 가 명시한 사용온도 상한으로 교정. | 2026-12-24 전도도 교정: 마그네슘 일반값 33 %IACS 를 Elektron 21 값으로 교정.",
+   "src": "Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf · Luxfer MEL Technologies Elektron 21 (94.6 nΩ·m · 116 W/m·K)",
+   "electrical_conductivity": 18.2
   },
   "MET-0795": {
    "yield_strength": 1655,
@@ -443,45 +452,46 @@
    "src": "Modern Steels and Their Properties (Bethlehem Steel Handbook 2757) — 1040 Oil-quenched 페이지의 Annealed 행, 1 in. round, 1450 F 소둔 (75,250 / 51,250 psi · 30.2% · RA 57.2% · HB 149) · https://www.akronsteeltreating.com/upload/documents/ast_modern_steels_book.pdf"
   },
   "MET-0868": {
-   "electrical_conductivity": 1.5,
+   "electrical_conductivity": 3.8,
    "thermal_expansion": 8.8,
    "poisson_ratio": 0.34,
    "specific_heat": 560,
-   "basis": "CP Ti Grade 1 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 1 소둔의 170/240/28 은 ASTM B265 Gr1 **최소값**(170/240/24)이 typical 자리에 실린 것. 제조사 대표값(TIMETAL 35A = ASTM Gr.1)으로 교정. 최소값은 standard-min-specs 표가 따로 보유(E4 배지).",
-   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties of TIMETAL alloys (TIMETAL 35A / ASTM Gr.1: 0.2% PS 220 · TS 345 · El 35)",
+   "basis": "CP Ti Grade 1 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 1 소둔의 170/240/28 은 ASTM B265 Gr1 **최소값**(170/240/24)이 typical 자리에 실린 것. 제조사 대표값(TIMETAL 35A = ASTM Gr.1)으로 교정. 최소값은 standard-min-specs 표가 따로 보유(E4 배지). | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
+   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties of TIMETAL alloys (TIMETAL 35A / ASTM Gr.1: 0.2% PS 220 · TS 345 · El 35) · TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)",
    "yield_strength": 220,
    "uts": 345,
    "elongation": 35
   },
   "MET-0883": {
-   "electrical_conductivity": 1.5,
+   "electrical_conductivity": 3.2,
    "thermal_expansion": 8.8,
    "poisson_ratio": 0.34,
    "specific_heat": 560,
-   "basis": "CP Ti Grade 3 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 3 소둔의 380/450/18 은 B265 Gr3 최소값. 제조사 대표값(TIMETAL 65A = ASTM Gr.3)으로 교정.",
-   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 65A / ASTM Gr.3: 450 · 585 · 25)",
+   "basis": "CP Ti Grade 3 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 3 소둔의 380/450/18 은 B265 Gr3 최소값. 제조사 대표값(TIMETAL 65A = ASTM Gr.3)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 54 µΩ·cm 를 %IACS 로 환산.",
+   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 65A / ASTM Gr.3: 450 · 585 · 25) · TIMET TIMETAL 65A (ASTM Grade 3) data sheet (Electrical Resistivity 0.54 µΩ·m · Thermal Conductivity 21.79 W/m·K)",
    "yield_strength": 450,
    "uts": 585,
    "elongation": 25
   },
   "MET-0887": {
-   "electrical_conductivity": 1.5,
+   "electrical_conductivity": 2.9,
    "thermal_expansion": 8.8,
    "poisson_ratio": 0.34,
    "specific_heat": 560,
-   "basis": "CP Ti Grade 4 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 4 소둔의 480/550/15 은 B265 Gr4 최소값(483/550/15). 제조사 대표값(TIMETAL 75A = ASTM Gr.4)으로 교정.",
-   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 75A / ASTM Gr.4: 560 · 680 · 23)",
+   "basis": "CP Ti Grade 4 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 4 소둔의 480/550/15 은 B265 Gr4 최소값(483/550/15). 제조사 대표값(TIMETAL 75A = ASTM Gr.4)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 60 µΩ·cm 를 %IACS 로 환산. 열전도도도 Grade 1 급(21.8)이 실려 있어 Grade 4 값으로 교정.",
+   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 75A / ASTM Gr.4: 560 · 680 · 23) · TIMET TIMETAL 75A (ASTM Grade 4) data sheet (Electrical Resistivity 0.60 µΩ·m · Thermal Conductivity 16.95 W/m·K)",
    "yield_strength": 560,
    "uts": 680,
-   "elongation": 23
+   "elongation": 23,
+   "thermal_conductivity": 16.95
   },
   "MET-0892": {
-   "electrical_conductivity": 1.5,
+   "electrical_conductivity": 3.4,
    "thermal_expansion": 8.8,
    "poisson_ratio": 0.34,
    "specific_heat": 560,
-   "basis": "CP Ti Grade 7 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 7 소둔의 275/345/20 은 B265 Gr7 최소값(= Gr2 최소). Gr7 은 Gr2 + 0.15Pd 라 기계적 성질이 Gr2 급(TIMET 50A 345/485)이나 Gr7 자체의 대표값 인용(MakeItFrom)을 채택 — 420 은 Gr2 대표(485)보다 낮은 산포.",
-   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · MakeItFrom — Grade 7 (3.7235, R52400) Titanium, annealed (420 / 340 / 24% / HB 150) · [경도 스케일] MakeItFrom Grade 7 annealed 150 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님).",
+   "basis": "CP Ti Grade 7 가 알루미늄 계열 typical 을 상속(CTE 23·비열 900·%IACS 40 — 알루미늄 값). 조성의 주원소가 \"balance\" 문자열이라 계열 태깅에서 탈락한 결과다. 같은 CP Ti 계열의 다른 entry 들이 이미 갖고 있는 계열 typical 로 정렬 — 융점 1668 은 이미 CP Ti 실측이라 유지. | A3 Ti (2026-09-21): Ti Grade 7 소둔의 275/345/20 은 B265 Gr7 최소값(= Gr2 최소). Gr7 은 Gr2 + 0.15Pd 라 기계적 성질이 Gr2 급(TIMET 50A 345/485)이나 Gr7 자체의 대표값 인용(MakeItFrom)을 채택 — 420 은 Gr2 대표(485)보다 낮은 산포. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 50 µΩ·cm 를 %IACS 로 환산.",
+   "src": "Carpenter CP Titanium Grade 2 datasheet (CTE 8.6×10⁻⁶/°C 20~100°C · 비열 522 J/kg·K · 융점 1665°C) — DB CP Ti 계열 typical(8.8 / 560)이 이 범위임을 확인 · MakeItFrom — Grade 7 (3.7235, R52400) Titanium, annealed (420 / 340 / 24% / HB 150) · [경도 스케일] MakeItFrom Grade 7 annealed 150 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 7 (3.7235) data sheet (0.5 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/126/",
    "yield_strength": 340,
    "uts": 420,
    "elongation": 24,
@@ -1211,15 +1221,17 @@
    "yield_strength": 345,
    "uts": 485,
    "elongation": 28,
-   "basis": "Ti Grade 2 소둔의 275/345/28 은 B265 Gr2 최소값(275/345/20). 제조사 대표값(TIMETAL 50A = ASTM Gr.2)으로 교정.",
-   "src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28)"
+   "basis": "Ti Grade 2 소둔의 275/345/28 은 B265 Gr2 최소값(275/345/20). 제조사 대표값(TIMETAL 50A = ASTM Gr.2)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 50A / ASTM Gr.2: 345 · 485 · 28) · TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)",
+   "electrical_conductivity": 3.3
   },
   "MET-0873": {
    "yield_strength": 460,
    "uts": 600,
    "elongation": 22,
-   "basis": "Ti Grade 12 의 380/500/18 은 최소값(345/483)과 대표값 사이의 근거 없는 값. 제조사 대표값(TIMETAL Code 12 = ASTM Gr.12)으로 교정.",
-   "src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22)"
+   "basis": "Ti Grade 12 의 380/500/18 은 최소값(345/483)과 대표값 사이의 근거 없는 값. 제조사 대표값(TIMETAL Code 12 = ASTM Gr.12)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 52 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)",
+   "electrical_conductivity": 3.3
   },
   "MET-0896": {
    "yield_strength": 550,
@@ -1232,14 +1244,15 @@
    "yield_strength": 230,
    "uts": 310,
    "elongation": 29,
-   "basis": "Titanium Grade 11(Ti-0.2Pd)의 200/295/30 은 인용 미상(단독 'Ti Grade 11' 170/240 은 B265 최소값). Gr11 = Gr1 + Pd — 대표값 인용(MakeItFrom)으로 교정. 두 base 를 이 entry 로 통합.",
-   "src": "MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님).",
+   "basis": "Titanium Grade 11(Ti-0.2Pd)의 200/295/30 은 인용 미상(단독 'Ti Grade 11' 170/240 은 B265 최소값). Gr11 = Gr1 + Pd — 대표값 인용(MakeItFrom)으로 교정. 두 base 를 이 entry 로 통합. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 47 µΩ·cm 를 %IACS 로 환산.",
+   "src": "MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/",
    "hardness_src": {
     "scale": "HB",
     "value": 120,
     "family": "titanium",
     "keep": true
-   }
+   },
+   "electrical_conductivity": 3.7
   },
   "MET-0900": {
    "yield_strength": 1210,
@@ -1348,8 +1361,12 @@
    "yield_strength": 779,
    "uts": 1194,
    "elongation": 24,
-   "basis": "σy 1020 은 데이터시트 779 대비 +31%, UTS 1280 vs 1194 — 무출처('Datasheet 2'). 표준 열처리(1121°C/1h AC 용체화 + 845°C/4h β-age + 718°C/8h FC 621°C/8h 시효)의 RT 값으로 교정. 같은 합금의 'Solution annealed (1120°C)' entry(σy 800 > 시효재 779 — 물리 역전, 데이터시트에 용체화 단독 값 없음)는 제거.",
-   "src": "Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44%"
+   "basis": "σy 1020 은 데이터시트 779 대비 +31%, UTS 1280 vs 1194 — 무출처('Datasheet 2'). 표준 열처리(1121°C/1h AC 용체화 + 845°C/4h β-age + 718°C/8h FC 621°C/8h 시효)의 RT 값으로 교정. 같은 합금의 'Solution annealed (1120°C)' entry(σy 800 > 시효재 779 — 물리 역전, 데이터시트에 용체화 단독 값 없음)는 제거. | 2026-12-24 전도도 교정: 열전도도 16.6 은 상온값이 아니었다(표의 400–600 °C 사이 값). 열팽창·비열·융점도 초합금 일반값이라 저팽창 합금인 783 의 값으로 교정.",
+   "src": "Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)",
+   "thermal_conductivity": 10.1,
+   "thermal_expansion": 10.08,
+   "specific_heat": 455,
+   "melting_point": 1407
   },
   "MET-0541": {
    "yield_strength": 832,
@@ -2306,9 +2323,566 @@
    "elongation": 10,
    "basis": "조건 표기 없이 1410/1520·10% 였다 — AMS 5629 H950 종방향 보증 최소(205/220 ksi = 1415/1515 MPa·10%)의 반올림이다(출처 라벨의 'H1000' 과도 맞지 않는다). 최소값으로 정확히 맞추고 H950 조건을 적은 뒤 규격 하한으로 선언.",
    "src": "Carpenter Technology — 13-8Mo datasheet p.3 (AMS 5629 발췌, 0.625 in. 봉 종방향): H950 205/220 ksi (1415/1515 MPa) · El 10% · RA 45% · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+  },
+  "MET-0861": {
+   "electrical_conductivity": 3.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
+  },
+  "MET-0864": {
+   "electrical_conductivity": 3.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
+  },
+  "MET-1078": {
+   "electrical_conductivity": 3.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
+  },
+  "MET-0862": {
+   "electrical_conductivity": 3.3,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
+  },
+  "MET-0863": {
+   "electrical_conductivity": 3.3,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
+  },
+  "MET-0865": {
+   "electrical_conductivity": 3.3,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+   "src": "TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
+  },
+  "MET-0123": {
+   "electrical_conductivity": 18,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. Al-Li 에 2xxx 급보다 높은 39 %IACS 가 실려 있었다. Li 고용으로 전도도가 크게 낮다.",
+   "src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 2090: 17–19 %IACS · 88 W/m·K"
+  },
+  "MET-0124": {
+   "electrical_conductivity": 18,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. Al-Li 에 2xxx 급보다 높은 39 %IACS 가 실려 있었다. Li 고용으로 전도도가 크게 낮다.",
+   "src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 2090: 17–19 %IACS · 88 W/m·K"
+  },
+  "MET-0131": {
+   "electrical_conductivity": 20,
+   "thermal_conductivity": 95.3,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 2xxx 계열 추정값 30 %IACS 와 열전도도 105 를 8090 값으로 교정.",
+   "src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)"
+  },
+  "MET-0132": {
+   "electrical_conductivity": 20,
+   "thermal_conductivity": 95.3,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 2xxx 계열 추정값 30 %IACS 와 열전도도 105 를 8090 값으로 교정.",
+   "src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)"
+  },
+  "MET-0370": {
+   "electrical_conductivity": 99,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+  },
+  "MET-0371": {
+   "electrical_conductivity": 99,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+  },
+  "MET-0372": {
+   "electrical_conductivity": 99,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+  },
+  "MET-0373": {
+   "electrical_conductivity": 99,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+  },
+  "MET-0446": {
+   "electrical_conductivity": 7,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 청동 계열 일반값 15 %IACS 를 규소청동 값으로 교정.",
+   "src": "Copper Development Association alloys.copper.org C65500 (7 %IACS · 21 Btu/ft·h·°F)"
+  },
+  "MET-0441": {
+   "electrical_conductivity": 7,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 청동 계열 일반값 15 %IACS 를 니켈알루미늄청동 값으로 교정.",
+   "src": "Copper Development Association alloys.copper.org C95800 (7 %IACS · 20.8 Btu/ft·h·°F)"
+  },
+  "MET-0412": {
+   "electrical_conductivity": 7.5,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 청동 계열 일반값 15 %IACS 를 니켈알루미늄청동 값으로 교정.",
+   "src": "MakeItFrom UNS C95820 (7.5 %IACS · 38 W/m·K)"
+  },
+  "MET-0402": {
+   "electrical_conductivity": 14,
+   "thermal_conductivity": 65.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 열전도도 110 W/m·K 가 같은 재료의 전기전도도(14 %IACS)와 맞지 않았다. 38 Btu/ft·h·°F = 65.8 W/m·K.",
+   "src": "Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
+  },
+  "MET-0403": {
+   "electrical_conductivity": 14,
+   "thermal_conductivity": 65.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 열전도도 110 W/m·K 가 같은 재료의 전기전도도(14 %IACS)와 맞지 않았다. 38 Btu/ft·h·°F = 65.8 W/m·K.",
+   "src": "Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
+  },
+  "MET-0404": {
+   "electrical_conductivity": 14,
+   "thermal_conductivity": 65.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 열전도도 110 W/m·K 가 같은 재료의 전기전도도(14 %IACS)와 맞지 않았다. 38 Btu/ft·h·°F = 65.8 W/m·K.",
+   "src": "Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
+  },
+  "MET-0405": {
+   "electrical_conductivity": 14,
+   "thermal_conductivity": 65.8,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 열전도도 110 W/m·K 가 같은 재료의 전기전도도(14 %IACS)와 맞지 않았다. 38 Btu/ft·h·°F = 65.8 W/m·K.",
+   "src": "Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
+  },
+  "MET-1034": {
+   "electrical_conductivity": 7,
+   "thermal_expansion": 16.4,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 순동 계열값 90 %IACS · 융점 1083 °C 를 물려받았다. Ni 15 % · Sn 8 % 합금이다.",
+   "src": "Smiths High Performance ToughMet 3 data sheet (<7 %IACS · 38 W/m·°C · CTE 16.4×10⁻⁶/°C)"
+  },
+  "MET-0602": {
+   "electrical_conductivity": 18.0,
+   "melting_point": 1446,
+   "specific_heat": 456,
+   "max_service_temp": 315,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 니켈 초합금 일반값(1.3 %IACS · 융점 1350 °C · 사용 900 °C)을 물려받았다. 순니켈이며 315 °C 를 넘으면 흑연화로 제한된다.",
+   "src": "Special Metals Nickel 200/201 bulletin (융점 1435–1446 °C · 비열 456 J/kg·°C · 상용 315 °C 이하) · Alloy Wire Nickel 200 (9.6 µΩ·cm · 70.2 W/m·°C)"
+  },
+  "MET-0498": {
+   "electrical_conductivity": 20.3,
+   "thermal_conductivity": 79.3,
+   "melting_point": 1446,
+   "specific_heat": 456,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 니켈 초합금 일반값(1.3 %IACS · 융점 1350 °C)을 물려받았다. C ≤0.02 % 라 저탄소 순니켈(Nickel 201) 값으로 맞춘다. 열전도도 90 은 99.97 % 고순도 니켈(86)보다도 높았다.",
+   "src": "Alloy Wire Nickel 201 (8.5 µΩ·cm · 79.3 W/m·°C) · Special Metals Nickel 200/201 bulletin (융점 1435–1446 °C · 비열 456 J/kg·°C)"
+  },
+  "MET-0500": {
+   "electrical_conductivity": 20.3,
+   "thermal_conductivity": 79.3,
+   "melting_point": 1446,
+   "specific_heat": 456,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 니켈 초합금 일반값(1.3 %IACS · 융점 1350 °C)을 물려받았다. C ≤0.02 % 라 저탄소 순니켈(Nickel 201) 값으로 맞춘다. 열전도도 90 은 99.97 % 고순도 니켈(86)보다도 높았다.",
+   "src": "Alloy Wire Nickel 201 (8.5 µΩ·cm · 79.3 W/m·°C) · Special Metals Nickel 200/201 bulletin (융점 1435–1446 °C · 비열 456 J/kg·°C)"
+  },
+  "MET-0471": {
+   "electrical_conductivity": 12.2,
+   "thermal_conductivity": 72,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AZ 계 일반값 25 %IACS 와 다른 합금 수준의 열전도도 51 을 AZ91D 값으로 교정.",
+   "src": "Magnesium Elektron Datasheet 475 (AZ91D 72 W/m·K — LessCAD 인용) · Sunrise Metal AZ91D (14.3 µΩ·cm · 12.2 %IACS · 72 W/m·K)"
+  },
+  "MET-0470": {
+   "electrical_conductivity": 11.9,
+   "thermal_conductivity": 78,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AZ 계 일반값 30 %IACS 와 열전도도 51 을 AZ80 값으로 교정.",
+   "src": "Luxfer MEL Technologies Elektron AZ80 (145 nΩ·m · 78 W/m·K)"
+  },
+  "MET-0468": {
+   "electrical_conductivity": 11.9,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AZ 계 일반값 30 %IACS 를 AZ80 값으로 교정.",
+   "src": "Luxfer MEL Technologies Elektron AZ80 (145 nΩ·m · 78 W/m·K)"
+  },
+  "MET-0469": {
+   "electrical_conductivity": 11.9,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AZ 계 일반값 30 %IACS 를 AZ80 값으로 교정.",
+   "src": "Luxfer MEL Technologies Elektron AZ80 (145 nΩ·m · 78 W/m·K)"
+  },
+  "MET-0467": {
+   "electrical_conductivity": 18.7,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 32 는 비저항 9.2 µΩ·cm 의 두 배 가까운 값이었다.",
+   "src": "OSTI 4349580 — Baker, Dow Chemical (1957), Investigation of Alloys of Magnesium and Their Properties: AZ31A·B 9.2 µΩ·cm (20 °C)"
+  },
+  "MET-0466": {
+   "electrical_conductivity": 13,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. AM 계 일반값 29 %IACS 를 AM60 값으로 교정.",
+   "src": "MakeItFrom AM60A-F (13 %IACS)"
+  },
+  "MET-0474": {
+   "electrical_conductivity": 11.6,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 18 이 비저항 148 nΩ·m 와 맞지 않았다.",
+   "src": "Luxfer MEL Technologies Elektron WE43B DS-467 (148 nΩ·m · 51 W/m·K)"
+  },
+  "MET-0475": {
+   "electrical_conductivity": 10.0,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 마그네슘 일반값 33 %IACS 를 WE54 값으로 교정.",
+   "src": "Magnesium Elektron WE54 data sheet (173 nΩ·m · 52 W/m·K)"
+  },
+  "MET-0473": {
+   "electrical_conductivity": 22.4,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 마그네슘 일반값 33 %IACS 를 HK31A-T6 값으로 교정.",
+   "src": "OSTI 4349580 — Baker, Dow Chemical (1957): cast HK31A-T6 7.7 µΩ·cm (20 °C)"
+  },
+  "MET-0652": {
+   "electrical_conductivity": 10.6,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 내화금속 일괄값 31 %IACS(텅스텐 수준)를 Nb-1Zr 값으로 교정.",
+   "src": "NIST J. Res. 77A (1973) 45 — Cezairliyan, Nb-1 wt% Zr 16.2×10⁻⁸ Ω·m at 293 K"
+  },
+  "MET-0647": {
+   "electrical_conductivity": 10.6,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 순수 몰리브덴의 30 %IACS 를 물려받았다. Mo-41Re 의 비저항은 Nb-1Zr 과 거의 같다고 측정돼 그 값을 쓴다.",
+   "src": "OSTI 20516109 — Production and properties of Mo-41%Re for AMTEC cell construction (\"electrical resistivity and thermal conductivity … about the same as those of Nb-1Zr\") · NIST J. Res. 77A (1973) 45 (Nb-1Zr 16.2×10⁻⁸ Ω·m)"
+  },
+  "MET-0648": {
+   "electrical_conductivity": 10.6,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 순수 몰리브덴의 30 %IACS 를 물려받았다. Mo-41Re 의 비저항은 Nb-1Zr 과 거의 같다고 측정돼 그 값을 쓴다.",
+   "src": "OSTI 20516109 — Production and properties of Mo-41%Re for AMTEC cell construction (\"electrical resistivity and thermal conductivity … about the same as those of Nb-1Zr\") · NIST J. Res. 77A (1973) 45 (Nb-1Zr 16.2×10⁻⁸ Ω·m)"
+  },
+  "MET-0657": {
+   "electrical_conductivity": null,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 내화금속 일괄값 31 %IACS(텅스텐 수준)를 물려받았다. Ta-10W 의 비저항은 자료마다 13~40 µΩ·cm 로 갈려 확정할 수 없어 비운다.",
+   "src": "ATI Ta10W technical data sheet v5 (비저항 미수록)"
+  },
+  "MET-1000": {
+   "electrical_conductivity": 23,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 알루미늄 일반값 40 %IACS 를 ADC12/A383 값으로 교정.",
+   "src": "Gabrian A383 (ADC12) 물성표 (23 %IACS · 96 W/m·K)"
+  },
+  "MET-0164": {
+   "electrical_conductivity": 27,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 알루미늄 일반값 40 %IACS 를 319.0 주조재 값으로 교정.",
+   "src": "MatWeb Aluminum 319.0-F permanent mold (27 %IACS · 109 W/m·K)"
+  },
+  "MET-0983": {
+   "electrical_conductivity": 2.5,
+   "thermal_expansion": 18.2,
+   "specific_heat": 500,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 저합금강 일반값(8 %IACS · 열팽창 12)을 물려받았다. 고망간 오스테나이트강이라 전도도는 낮고 열팽창은 크다.",
+   "src": "West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
+  },
+  "MET-0984": {
+   "electrical_conductivity": 2.5,
+   "thermal_expansion": 18.2,
+   "specific_heat": 500,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 저합금강 일반값(8 %IACS · 열팽창 12)을 물려받았다. 고망간 오스테나이트강이라 전도도는 낮고 열팽창은 크다.",
+   "src": "West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
+  },
+  "MET-0985": {
+   "electrical_conductivity": 2.5,
+   "thermal_expansion": 18.2,
+   "specific_heat": 500,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 저합금강 일반값(8 %IACS · 열팽창 12)을 물려받았다. 고망간 오스테나이트강이라 전도도는 낮고 열팽창은 크다.",
+   "src": "West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
+  },
+  "MET-0325": {
+   "electrical_conductivity": null,
+   "thermal_expansion": null,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 페라이트계 강판의 7 %IACS · 열팽창 12 가 실려 있었다. 고망간 오스테나이트강인데 같은 기준 온도의 측정값을 찾지 못해 비운다.",
+   "src": "Materials 18 (2025) 890 doi:10.3390/ma18040890 (TWIP 강 평균 열팽창 25–900 °C 22.4×10⁻⁶/°C — 상온 기준값 아님)"
+  },
+  "MET-0763": {
+   "electrical_conductivity": 2.4,
+   "thermal_expansion": 16.9,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"18Cr-9Ni\" 가 9 % 니켈강으로 읽혀 페라이트계 저온강의 물성(7 %IACS · 열팽창 12 · 비열 470)을 물려받았다. 같은 18-8 오스테나이트 기지인 304H 값으로 맞춘다.",
+   "src": "Rolled Alloys 304/304H data sheet (28.3 µΩ·in = 72 µΩ·cm · CTE 9.4×10⁻⁶/°F = 16.9×10⁻⁶/°C 21–100 °C)"
+  },
+  "MET-0452": {
+   "electrical_conductivity": 3.6,
+   "thermal_conductivity": 29.9,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 일반 강판의 9 %IACS 가 실려 있었다. Si 3 % 가 비저항을 크게 올린다. 열전도도도 같은 문서 값으로 교정(0.0715 cal/cm·s·°C).",
+   "src": "ATI / Allegheny Ludlum GOES technical data sheet Table 1 (48 µΩ·cm at 20 °C · 0.0715 cal/cm·s·°C, 20–600 °C)"
+  },
+  "MET-0674": {
+   "electrical_conductivity": 2.1,
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.1 이 비저항 76–82 µΩ·cm(오스테나이트 82)와 맞지 않았다.",
+   "src": "Nitinol Devices & Components SM495 data sheet (76 µΩ·cm) · SPACEMATDB Nitinol (76–82 µΩ·cm, 높은 값이 오스테나이트)"
+  },
+  "MET-0218": {
+   "thermal_conductivity": 105,
+   "electrical_conductivity": 25,
+   "basis": "EOS M 290 30 µm As manufactured — 열전도 세로 100·가로 110 W/m·K, 전기전도 25 %IACS. 3D Systems NHT 는 120–130 W/m·K(전기저항에서 계산).",
+   "src": "EOS AlSi10Mg M 290 30 µm (EN ISO 22007-2 · ASTM E1004) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um"
+  },
+  "MET-0220": {
+   "thermal_conductivity": 160,
+   "electrical_conductivity": 44,
+   "basis": "EOS T6 — 열전도 세로 165·가로 155 W/m·K, 전기전도 44 %IACS.",
+   "src": "EOS AlSi10Mg M 290 30 µm, EOS T6 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um"
+  },
+  "MET-0221": {
+   "thermal_conductivity": 162,
+   "electrical_conductivity": 44,
+   "basis": "EOS Stress relief(270 °C·90 분) — 열전도 세로 160·가로 165 W/m·K, 전기전도 44 %IACS. 3D Systems SR1(285 °C·2 h) 160–170 W/m·K.",
+   "src": "EOS AlSi10Mg MDS · https://www.eos.info/metal-solutions/data-sheets/all-processes-and-materials?id=eos-aluminium-alsi10mg"
+  },
+  "MET-1047": {
+   "thermal_conductivity": 150,
+   "electrical_conductivity": 36,
+   "basis": "3D Systems SR2(190 °C·6 h, 직접 Aging) — 열전도 140–160 W/m·K(전기저항에서 계산), 전기전도 20–22 MS/m.",
+   "src": "3D Systems LaserForm AlSi10Mg (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi10mga-mds-letter-us-revd-web.pdf"
+  },
+  "MET-0222": {
+   "thermal_conductivity": 140,
+   "electrical_conductivity": 32,
+   "basis": "EOS AlF357 As manufactured — 열전도 140 W/m·K(가로·세로), 전기전도 28–36 %IACS.",
+   "src": "EOS Aluminium AlF357 M 290 30 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-290-30um"
+  },
+  "MET-0223": {
+   "thermal_conductivity": 150,
+   "electrical_conductivity": 38,
+   "basis": "EOS AlF357 T6 — 열전도 150 W/m·K, 전기전도 35–40 %IACS.",
+   "src": "EOS Aluminium AlF357 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um"
+  },
+  "MET-0225": {
+   "thermal_conductivity": 150,
+   "electrical_conductivity": 38,
+   "basis": "EOS AlF357 T6 — 열전도 150 W/m·K, 전기전도 35–40 %IACS.",
+   "src": "EOS Aluminium AlF357 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um"
+  },
+  "MET-1048": {
+   "thermal_conductivity": 160,
+   "electrical_conductivity": 40,
+   "basis": "3D Systems DA(직접 Aging) — 열전도 150–170 W/m·K(전기저항에서 계산), 전기전도 22–24 MS/m.",
+   "src": "3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
+  },
+  "MET-0177": {
+   "thermal_conductivity": 97.5,
+   "electrical_conductivity": 23,
+   "basis": "3D Systems 325 °C·4 h — 열전도 95–100 W/m·K(전기저항에서 계산), 전기전도 13–14 MS/m.",
+   "src": "3D Systems Certified Scalmalloy (A) MDS · https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
+  },
+  "MET-0176": {
+   "thermal_conductivity": null,
+   "electrical_conductivity": null,
+   "basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 325 °C·4 h 처리 후 값이 95–100 W/m·K 이고 처리 전은 Sc·Zr 이 녹아 있어 더 낮다 — 기존 값 130 W/m·K 는 맞지 않는다.",
+   "src": "3D Systems Certified Scalmalloy (A) MDS (SR 상태만 수록)"
+  },
+  "MET-0173": {
+   "thermal_conductivity": 124,
+   "electrical_conductivity": 29,
+   "basis": "As-built — 열전도 124 W/m·K(Constellium), 전기전도 29 %IACS(Nikon SLM)·28 %IACS(EOS).",
+   "src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
+  },
+  "MET-0174": {
+   "thermal_conductivity": 187,
+   "electrical_conductivity": 46,
+   "basis": "400 °C·4 h — 열전도 187 W/m·K(Constellium), 전기전도 46 %IACS(EOS).",
+   "src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · EOS Aluminium Constellium CP1"
+  },
+  "MET-1042": {
+   "thermal_conductivity": 187,
+   "electrical_conductivity": 47,
+   "basis": "400 °C·4 h — 열전도 187 W/m·K(Constellium), 전기전도 47–48 %IACS(Nikon SLM Aging).",
+   "src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
+  },
+  "MET-1043": {
+   "thermal_conductivity": 187,
+   "electrical_conductivity": 48,
+   "basis": "열처리 후 — 열전도 187 W/m·K(Constellium 400 °C·4 h), 전기전도 28 MS/m(3D Systems SR).",
+   "src": "Constellium Aheadd CP1 product sheet · 3D Systems Aheadd CP1 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-aheadd-cp1a-mds-letter-us-reva-web.pdf"
+  },
+  "MET-0417": {
+   "thermal_conductivity": 327,
+   "electrical_conductivity": 89,
+   "basis": "As-built — 열전도 가로 321·세로 333 W/m·K, 전기전도 가로 91·세로 87 %IACS(Renishaw). EOS 는 400 W 장비 80·1 kW 장비 약 101 %IACS 로 장비 출력에 따라 다르다.",
+   "src": "Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu·CuCP"
+  },
+  "MET-0418": {
+   "thermal_conductivity": 306,
+   "electrical_conductivity": 90,
+   "basis": "열처리 후 — 열전도 가로 294·세로 318 W/m·K(Renishaw), 전기전도 90 %IACS(EOS Cu, 1000 °C·1 h).",
+   "src": "Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu"
+  },
+  "MET-0424": {
+   "thermal_conductivity": null,
+   "electrical_conductivity": null,
+   "basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 40 %IACS·264–269 W/m·K 는 Solution + Aging 후 값이다.",
+   "src": "Colibrium M2 Series 5 CuNi2SiCr CMDS (SOLN+AGE 만 수록)"
+  },
+  "MET-0426": {
+   "thermal_conductivity": 266,
+   "electrical_conductivity": 40,
+   "basis": "Solution + Aging — 22 °C 열전도 세로 264·가로 269 W/m·K, 전기전도 40 %IACS(23 MS/m).",
+   "src": "Colibrium M2 Series 5 CuNi2SiCr 1 kW CMDS · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf"
+  },
+  "MET-0425": {
+   "thermal_conductivity": 266,
+   "electrical_conductivity": 40,
+   "basis": "Solution + Aging — 22 °C 열전도 세로 264·가로 269 W/m·K, 전기전도 40 %IACS(23 MS/m).",
+   "src": "Colibrium M2 Series 5 CuNi2SiCr 1 kW CMDS · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf"
+  },
+  "MET-0421": {
+   "thermal_conductivity": 95,
+   "derived": ["thermal_conductivity"],
+   "electrical_conductivity": 23,
+   "basis": "As manufactured 전기전도 23 %IACS(EOS M 400)·23–26 %IACS(Nikon SLM). 열전도는 열처리 전 값을 준 자료가 없어 23 %IACS 에서 Wiedemann–Franz 식(L 2.44e-8, 20 °C)으로 환산했다(측정값 아님).",
+   "src": "EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um · Nikon SLM CuCr1Zr MDS 2026-05.1"
+  },
+  "MET-0422": {
+   "thermal_conductivity": 352,
+   "derived": ["thermal_conductivity"],
+   "electrical_conductivity": 85,
+   "basis": "전도도 우선 Aging(550 °C·3 h) 85 %IACS(EOS PDS; 같은 회사 MDS 판에는 88). Annealing + Aging 은 90 %IACS(Nikon SLM). 열전도는 85 %IACS 에서 Wiedemann–Franz 식으로 환산했다(측정값 아님) — 기존 320 W/m·K 는 가공재 C18150 의 핸드북 값이었다.",
+   "src": "EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um"
+  },
+  "MET-0420": {
+   "thermal_conductivity": 315,
+   "derived": ["thermal_conductivity"],
+   "electrical_conductivity": 76,
+   "basis": "강도 우선 직접 Aging(490 °C·1 h) 76 %IACS(EOS). 열전도는 76 %IACS 에서 Wiedemann–Franz 식으로 환산했다(측정값 아님).",
+   "src": "EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um"
+  },
+  "MET-0966": {
+   "yield_strength": 1530, "uts": 1835, "elongation": 13.1, "hardness": 513,
+   "hardness_src": { "scale": "HRC", "value": 50, "family": "steel" },
+   "basis": "HRC 50 이라는 이름과 경도(540 HV = 51.8 HRC)·강도(1610/1940)가 맞지 않았다. 1010 °C 유냉, 2회 Tempering 한 봉재의 555 °C 행으로 맞춘다. Uddeholm Orvar Supreme 의 52 HRC 1520/1820 MPa 와도 같은 수준이다.",
+   "src": "ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf"
+  },
+  "MET-0967": {
+   "max_service_temp": 527,
+   "yield_strength": 1570, "uts": 1960, "elongation": 13.0, "hardness": 544,
+   "hardness_src": { "scale": "HRC", "value": 52, "family": "steel" },
+   "basis": "같은 Tempering 온도(540 °C)에 HRC 50 과 53 두 줄이 있어 조건을 알 수 없었다. 같은 표의 527 °C 행(52 HRC)으로 맞춘다. 상용 최고온도는 Tempering 온도를 넘을 수 없어 527 °C 로 묶는다.",
+   "src": "ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/"
+  },
+  "MET-0968": {
+   "yield_strength": 1290, "uts": 1495, "elongation": 15.4, "hardness": 434,
+   "hardness_src": { "scale": "HRC", "value": 44, "family": "steel" },
+   "basis": "HRC 44 이름에 470 HV(46.9 HRC)가 붙어 있었다. 같은 표의 605 °C 행으로 맞춘다.",
+   "src": "위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html"
+  },
+  "MET-0434": {
+   "thermal_conductivity": 340,
+   "electrical_conductivity": 85,
+   "basis": "HIP 후 25 °C 열전도 323–351 W/m·K(Velo3D, 분말 3종), 전기전도 85 %IACS 초과(3D Systems).",
+   "src": "Velo3D GRCop-42 datasheet · https://velo3d.com/pdfs/grcop-42-datasheet.pdf · 3D Systems Certified GRCop-42 (A) MDS"
+  },
+  "MET-0386": {
+   "electrical_conductivity": 56,
+   "thermal_conductivity": 234,
+   "thermal_expansion": 18.0,
+   "melting_point": 1066,
+   "basis": "C21000 CDA 표준값 — 전기전도 56 %IACS, 열전도 234 W/m·K, 열팽창 18.0×10⁻⁶/K(20–300 °C), 액상선 1066 °C.",
+   "src": "Copper Development Association C21000 · https://alloys.copper.org/alloy/C21000"
+  },
+  "MET-0385": {
+   "electrical_conductivity": 56,
+   "thermal_conductivity": 234,
+   "thermal_expansion": 18.0,
+   "melting_point": 1066,
+   "basis": "C21000 CDA 표준값 — 전기전도 56 %IACS, 열전도 234 W/m·K, 열팽창 18.0×10⁻⁶/K(20–300 °C), 액상선 1066 °C.",
+   "src": "Copper Development Association C21000 · https://alloys.copper.org/alloy/C21000"
+  },
+  "MET-0384": {
+   "electrical_conductivity": 56,
+   "thermal_conductivity": 234,
+   "thermal_expansion": 18.0,
+   "melting_point": 1066,
+   "basis": "C21000 CDA 표준값 — 전기전도 56 %IACS, 열전도 234 W/m·K, 열팽창 18.0×10⁻⁶/K(20–300 °C), 액상선 1066 °C.",
+   "src": "Copper Development Association C21000 · https://alloys.copper.org/alloy/C21000"
+  },
+  "MET-0387": {
+   "electrical_conductivity": 56,
+   "thermal_conductivity": 234,
+   "thermal_expansion": 18.0,
+   "melting_point": 1066,
+   "basis": "C21000 CDA 표준값 — 전기전도 56 %IACS, 열전도 234 W/m·K, 열팽창 18.0×10⁻⁶/K(20–300 °C), 액상선 1066 °C.",
+   "src": "Copper Development Association C21000 · https://alloys.copper.org/alloy/C21000"
+  },
+  "MET-0390": {
+   "electrical_conductivity": 44,
+   "thermal_conductivity": 189,
+   "thermal_expansion": 18.4,
+   "melting_point": 1043,
+   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
+   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+  },
+  "MET-0389": {
+   "electrical_conductivity": 44,
+   "thermal_conductivity": 189,
+   "thermal_expansion": 18.4,
+   "melting_point": 1043,
+   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
+   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+  },
+  "MET-0388": {
+   "electrical_conductivity": 44,
+   "thermal_conductivity": 189,
+   "thermal_expansion": 18.4,
+   "melting_point": 1043,
+   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
+   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+  },
+  "MET-0391": {
+   "electrical_conductivity": 44,
+   "thermal_conductivity": 189,
+   "thermal_expansion": 18.4,
+   "melting_point": 1043,
+   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
+   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+  },
+  "MET-0394": {
+   "electrical_conductivity": 37,
+   "thermal_conductivity": 159,
+   "thermal_expansion": 18.7,
+   "melting_point": 1027,
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+  },
+  "MET-0393": {
+   "electrical_conductivity": 37,
+   "thermal_conductivity": 159,
+   "thermal_expansion": 18.7,
+   "melting_point": 1027,
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+  },
+  "MET-0392": {
+   "electrical_conductivity": 37,
+   "thermal_conductivity": 159,
+   "thermal_expansion": 18.7,
+   "melting_point": 1027,
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+  },
+  "MET-0395": {
+   "electrical_conductivity": 37,
+   "thermal_conductivity": 159,
+   "thermal_expansion": 18.7,
+   "melting_point": 1027,
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+  },
+  "MET-0408": {
+   "electrical_conductivity": 6,
+   "thermal_conductivity": 33,
+   "thermal_expansion": 16.2,
+   "melting_point": 1110,
+   "basis": "C75200 CDA 표준값 — 전기전도 6 %IACS, 열전도 33 W/m·K, 열팽창 16.2×10⁻⁶/K(20–300 °C), 액상선 1110 °C.",
+   "src": "Copper Development Association C75200 · https://alloys.copper.org/alloy/C75200"
+  },
+  "MET-0407": {
+   "electrical_conductivity": 6,
+   "thermal_conductivity": 33,
+   "thermal_expansion": 16.2,
+   "melting_point": 1110,
+   "basis": "C75200 CDA 표준값 — 전기전도 6 %IACS, 열전도 33 W/m·K, 열팽창 16.2×10⁻⁶/K(20–300 °C), 액상선 1110 °C.",
+   "src": "Copper Development Association C75200 · https://alloys.copper.org/alloy/C75200"
+  },
+  "MET-0410": {
+   "electrical_conductivity": 6,
+   "thermal_conductivity": 33,
+   "thermal_expansion": 16.2,
+   "melting_point": 1110,
+   "basis": "C75200 CDA 표준값 — 전기전도 6 %IACS, 열전도 33 W/m·K, 열팽창 16.2×10⁻⁶/K(20–300 °C), 액상선 1110 °C.",
+   "src": "Copper Development Association C75200 · https://alloys.copper.org/alloy/C75200"
+  },
+  "MET-0409": {
+   "electrical_conductivity": 6,
+   "thermal_conductivity": 33,
+   "thermal_expansion": 16.2,
+   "melting_point": 1110,
+   "basis": "C75200 CDA 표준값 — 전기전도 6 %IACS, 열전도 33 W/m·K, 열팽창 16.2×10⁻⁶/K(20–300 °C), 액상선 1110 °C.",
+   "src": "Copper Development Association C75200 · https://alloys.copper.org/alloy/C75200"
   }
  },
  "fields": {
+  "MET-0420": { "name": "CuCr1Zr — Aged 475–500°C", "heat_treatment": "Aged 475–500°C", "basis": "예전 값 330/442.5 MPa 는 3D Systems 의 500 °C(490/580)와 700 °C(170/305) 두 열처리를 평균한 것이라 실제로 있는 상태가 아니었다. 강도 우선 직접 Aging(Nikon SLM 475 °C, EOS 490 °C, 3D Systems 500 °C)만 남기고 700 °C 자료는 Heat-Treated 로 옮겼다.", "src": "EOS CopperAlloy CuCrZr M 400 80 µm · 3D Systems Certified CuCr1Zr (A) MDS · Nikon SLM CuCr1Zr MDS 2026-05.1" },
+  "MET-1086": { "name": "H13 — Austenitized + Tempered (1010°C + 552°C ×2)", "heat_treatment": "Austenitized + Tempered (1010°C + 552°C ×2)", "basis": "자료의 상태는 P+A+T(788 °C·2 h 예열, 1010 °C·15 min, 552 °C·2 h 두 번)다. 'Tempered' 로만 적으면 Quenching 없이 Tempering 만 한 것으로 읽힌다.", "src": "Colibrium Additive M2 Series 5 H13 CMDS RevA · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf" },
+  "MET-1093": { "name": "Inconel 718 — Solution + Over-aged 815°C (API 6ACRA)", "heat_treatment": "Solution + Over-aged 815°C (API 6ACRA)", "basis": "1060 °C·2 h 뒤 815 °C·6 h 로 과하게 Aging 한 유정용 상태(항복 865–882 MPa, 37 HRC)다. 954 °C Solution + 2단 Aging 상태(항복 1140–1300 MPa)에 섞여 있던 것을 나눴다.", "src": "EOS NickelAlloy IN718 API M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-api-eos-m-290-40um" },
+  "MET-1063": { "name": "Inconel 718 — Homogenized + Double Aged (ASTM F3055)", "heat_treatment": "Homogenized + Double Aged (ASTM F3055)", "basis": "3D Systems 표의 HAA(homogenization and double aging per ASTM F3055)다. 'Aged' 로만 적으면 Solution treatment 없는 직접 Aging 으로 읽힌다.", "src": "3D Systems LaserForm Ni718 (A) MDS Rev D · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni718a-mds-letter-us-revd-web.pdf" },
+  "MET-0966": { "name": "Tool Steel H13 — Q+T 555°C (HRC 50)", "heat_treatment": "Q+T 555°C (HRC 50)", "basis": "위 ranges 의 표 행에 맞춘 이름", "src": "ranges.MET-0966 과 같음" },
+  "MET-0967": { "name": "Tool Steel H13 — Q+T 527°C (HRC 52)", "heat_treatment": "Q+T 527°C (HRC 52)", "basis": "위 ranges 의 표 행에 맞춘 이름", "src": "ranges.MET-0967 과 같음" },
+  "MET-0968": { "name": "Tool Steel H13 — Q+T 605°C (HRC 44)", "heat_treatment": "Q+T 605°C (HRC 44)", "basis": "위 ranges 의 표 행에 맞춘 이름", "src": "ranges.MET-0968 과 같음" },
   "MET-0662": {
    "name": "Tantalum (Ta) — Wrought, Annealed",
    "process": "Wrought",
@@ -2803,6 +3377,72 @@
    "heat_treatment": "H950 (510°C 4 h, AMS 5629)",
    "basis": "값이 H950 최소값이라 조건을 이름·열처리에 적었다(원래 조건 표기 없음).",
    "src": "Carpenter 13-8Mo datasheet (AMS 5629) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+  },
+  "MET-1064": {
+   "name": "Inconel 718 — Heat-Treated (BLT, cycle not published)",
+   "heat_treatment": "Heat-Treated (cycle not published)",
+   "basis": "BLT 표는 \"Mechanical Properties (Annealing)\" 로만 적고 온도·시간을 밝히지 않는다. 항복 1030–1280 MPa 는 γ″ Aging 을 거친 수준이라 \"Annealed\" 로 부르면 풀림재(약 480 MPa)로 읽힌다.",
+   "src": "BLT Inconel 718 powder 표 · https://www.xa-blt.com/en/powder/inconel-718/"
+  },
+  "MET-1065": {
+   "name": "Inconel 718 — HIP + Solution + Age (Velo3D)",
+   "heat_treatment": "HIP + Solution + Age",
+   "basis": "원자료 조건은 HIP(ASTM F3055 Class D) 뒤 Solution + Aging(AMS 2774 S1750DP). HIP 만 한 상태가 아니다.",
+   "src": "Velo3D Inconel 718 datasheet · https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
+  },
+  "MET-1066": {
+   "name": "Inconel 718 — HIP + Solution + Age (Colibrium · Nikon SLM)",
+   "heat_treatment": "HIP + Solution + Age",
+   "basis": "원자료 조건은 SR + HIP + SOLN + AGE(Colibrium), HIP + solution anneal + age(Nikon SLM).",
+   "src": "Colibrium M2 Series 5 Nickel 718 CMDS · Nikon SLM MDS_IN718_2026-06.1"
+  },
+  "MET-1068": {
+   "name": "Inconel 738 (IN738) — HIP + Heat-Treated",
+   "heat_treatment": "HIP + Heat-Treated",
+   "basis": "원자료 조건 \"HIP + heat-treated\". HIP 만 한 상태가 아니다.",
+   "src": "EOS NickelAlloy IN738 process data sheet"
+  },
+  "MET-1057": {
+   "name": "CM247LC (IN247) — HIP + Heat-Treated",
+   "heat_treatment": "HIP + Heat-Treated",
+   "basis": "원자료 조건 \"HIP + heat-treated\". HIP 만 한 상태가 아니다.",
+   "src": "EOS NickelAlloy IN247 process data sheet"
+  },
+  "MET-1056": {
+   "name": "CM247LC (IN247) — Heat-Treated (after HIP)",
+   "heat_treatment": "Heat-Treated (after HIP)",
+   "basis": "원자료 조건 \"HIP + heat-treated\".",
+   "src": "EOS NickelAlloy IN247 process data sheet"
+  },
+  "MET-0521": {
+   "name": "Haynes 214 — HIP + Heat-Treated",
+   "heat_treatment": "HIP + Heat-Treated",
+   "basis": "원자료 조건 \"HIP + HT\".",
+   "src": "Velo3D Haynes 214 datasheet"
+  },
+  "MET-1061": {
+   "name": "Haynes 282 — HIP + Solution + Age",
+   "heat_treatment": "HIP + Solution + Age",
+   "basis": "표기 정리 — 원자료 조건 \"HIP + solution + age\".",
+   "src": "Velo3D Haynes 282 datasheet"
+  },
+  "MET-1050": {
+   "name": "AlSi7Mg — HIP + T6",
+   "heat_treatment": "HIP + T6",
+   "basis": "원자료 조건은 HIP 510 °C/15 ksi/4 h 뒤 T6. HIP 만 한 상태가 아니다.",
+   "src": "Velo3D Aluminum F357 datasheet"
+  },
+  "MET-1085": {
+   "name": "H13 — Hardened + Tempered (1020°C AC + 560°C)",
+   "heat_treatment": "Hardened + Tempered",
+   "basis": "Renishaw 표의 \"Annealed\" 는 1020 °C·30 분 뒤 공랭하고 560 °C·2 h Tempering 한 상태다. 공랭 경화강인 H13 에서는 Quenching + Tempering 과 같다.",
+   "src": "Renishaw H13 RenAM 500 material data sheet · https://www.renishaw.com/media/pdf/en/2911ca109f9344c38db9bf1c5533633b.pdf"
+  },
+  "MET-0177": {
+   "name": "Scalmalloy — Aged (325°C/4h)",
+   "heat_treatment": "Aged (325°C/4h)",
+   "basis": "3D Systems 표의 \"SR\" 은 325 °C·4 h 공랭(APWORKS 권장)으로, Al₃(Sc,Zr) 이 석출하는 직접 Aging 이다. 낮은 온도의 Stress relief 로 읽으면 강도가 나오지 않는다.",
+   "src": "3D Systems Certified Scalmalloy (A) MDS · Nikon SLM Scalmalloy MDS (325 °C)"
   }
  }
 }

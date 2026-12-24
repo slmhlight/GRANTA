@@ -2,7 +2,7 @@
   "stable_id": "MET-0177",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-aluminum-pure-other",
+    "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
     "alloy_base": "F-AB-scalmalloy",
     "element_families": [
       "F-EL-aluminum-based"
@@ -11,9 +11,9 @@
   "legacy_id": "C_0024",
   "origin": "curated(material_db)",
   "id": "C_0024",
-  "name": "Scalmalloy — Stress-relieved",
+  "name": "Scalmalloy — Aged (325°C/4h)",
   "category": "Metal",
-  "subcategory": "Aluminum - Pure/Other",
+  "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
   "tier": "curated",
   "manufacturers": [
     "3D Systems",
@@ -30,7 +30,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "Stress-relieved",
+  "heat_treatment": "Aged (325°C/4h)",
   "ranges": {
     "density": {
       "min": 2.67,
@@ -40,24 +40,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 475,
-      "max": 505,
+      "min": 470,
+      "max": 540,
       "typical": 490,
-      "n": 10,
+      "n": 23,
       "confidence": "measured"
     },
     "uts": {
-      "min": 505,
-      "max": 540,
+      "min": 496,
+      "max": 545,
       "typical": 520,
-      "n": 14,
+      "n": 23,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 10.1,
+      "min": 7.8,
       "max": 18.5,
-      "typical": 15.8,
-      "n": 16,
+      "typical": 13.1,
+      "n": 27,
       "confidence": "measured"
     },
     "modulus": {
@@ -67,13 +67,19 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
-    "thermal_conductivity": {
-      "min": 130,
-      "max": 130,
-      "typical": 130,
+    "hardness": {
+      "min": 170,
+      "max": 170,
+      "typical": 170,
       "n": 1,
       "confidence": "handbook"
+    },
+    "thermal_conductivity": {
+      "min": 97.5,
+      "typical": 97.5,
+      "max": 97.5,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems Certified Scalmalloy (A) MDS · https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
     },
     "fatigue_strength": {
       "min": 136,
@@ -102,13 +108,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 28,
-      "max": 28,
-      "typical": 28,
-      "n": 0,
-      "estimated": false,
+      "min": 23,
+      "typical": 23,
+      "max": 23,
       "confidence": "handbook",
-      "provenance": "alloy:scalmalloy"
+      "provenance": "교정: 3D Systems Certified Scalmalloy (A) MDS · https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
     },
     "max_service_temp": {
       "min": 250,
@@ -220,7 +224,7 @@
       15.8,
       70,
       null,
-      130
+      97.5
     ],
     [
       2.67,
@@ -229,7 +233,7 @@
       15.8,
       70,
       null,
-      130
+      97.5
     ],
     [
       2.67,
@@ -238,7 +242,7 @@
       15.8,
       70,
       null,
-      130
+      97.5
     ],
     [
       2.67,
@@ -247,7 +251,7 @@
       15.8,
       70,
       null,
-      130
+      97.5
     ],
     [
       2.67,
@@ -256,7 +260,7 @@
       14,
       70,
       null,
-      130
+      97.5
     ],
     [
       2.67,
@@ -265,7 +269,34 @@
       13.1,
       70,
       null,
-      130
+      97.5
+    ],
+    [
+      2.67,
+      540,
+      545,
+      13,
+      70,
+      170,
+      97.5
+    ],
+    [
+      2.67,
+      525,
+      535,
+      12,
+      70,
+      170,
+      97.5
+    ],
+    [
+      2.67,
+      477,
+      503,
+      11.7,
+      70,
+      null,
+      97.5
     ]
   ],
   "machinability": "Good",
@@ -280,18 +311,95 @@
     "poisson": 0.33,
     "vendor_count": 7,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "stress-relieved",
+        "cycle": "325 °C·4 h, 공랭",
+        "xy": [
+          490,
+          520,
+          15.8
+        ],
+        "z": [
+          490,
+          520,
+          15.8
+        ],
+        "lxy": 480,
+        "lz": 475,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 60,
+        "post": "stress-relieved",
+        "cycle": "325 °C·4 h, 공랭",
+        "xy": [
+          500,
+          530,
+          14
+        ],
+        "z": [
+          490,
+          520,
+          13.1
+        ],
+        "lxy": 490,
+        "lz": 480,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 30,
+        "post": "heat-treated",
+        "cycle": "325 °C·4 h",
+        "xy": [
+          540,
+          545,
+          13
+        ],
+        "z": [
+          525,
+          535,
+          12
+        ],
+        "lxy": 525,
+        "lz": 505,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5143.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "HT",
+        "cycle": "325 °C·4 h, 공랭",
+        "xy": null,
+        "z": [
+          477,
+          503,
+          11.7
+        ],
+        "lz": 470,
+        "url": "https://velo3d.com/pdfs/scalmalloy-datasheet.pdf"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 30,
   "fatigue_strength": 160,
   "density": 2.67,
   "yield_strength": 490,
   "uts": 520,
-  "elongation": 15.8,
+  "elongation": 13.1,
   "modulus": 70,
-  "hardness": null,
-  "thermal_conductivity": 130,
+  "hardness": 170,
+  "thermal_conductivity": 97.5,
   "impact_strength": 20,
   "manufacturer": "3D Systems, Nikon SLM Solutions, GE Additive, Velo3D",
   "process": "LPBF",
@@ -307,7 +415,7 @@
     "Aluminum-based"
   ],
   "fatigue_estimated": true,
-  "electrical_conductivity": 28,
+  "electrical_conductivity": 23,
   "max_service_temp": 250,
   "thermal_expansion": 23,
   "poisson_ratio": 0.33,
@@ -330,6 +438,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Aluminum - Pure/Other"
+    },
     "sources": {
       "from": [
         {
@@ -348,6 +459,131 @@
           "verified": true
         }
       ]
-    }
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 130,
+        "max": 130,
+        "typical": 130,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 130
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 28,
+        "max": 28,
+        "typical": 28,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:scalmalloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 28
+    },
+    "_basis": "3D Systems 325 °C·4 h — 열전도 95–100 W/m·K(전기저항에서 계산), 전기전도 13–14 MS/m.",
+    "_src": "3D Systems Certified Scalmalloy (A) MDS · https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf",
+    "points": {
+      "from": [
+        [
+          2.67,
+          490,
+          520,
+          15.8,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          490,
+          520,
+          15.8,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          490,
+          520,
+          15.8,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          490,
+          520,
+          15.8,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          500,
+          530,
+          14,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          490,
+          520,
+          13.1,
+          70,
+          null,
+          130
+        ],
+        [
+          2.67,
+          540,
+          545,
+          13,
+          70,
+          170,
+          130
+        ],
+        [
+          2.67,
+          525,
+          535,
+          12,
+          70,
+          170,
+          130
+        ],
+        [
+          2.67,
+          477,
+          503,
+          11.7,
+          70,
+          null,
+          130
+        ]
+      ]
+    },
+    "fields": {
+      "name": {
+        "from": "Scalmalloy — Stress-relieved",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "Stress-relieved",
+        "had": true
+      }
+    },
+    "_fbasis": "3D Systems 표의 \"SR\" 은 325 °C·4 h 공랭(APWORKS 권장)으로, Al₃(Sc,Zr) 이 석출하는 직접 Aging 이다. 낮은 온도의 Stress relief 로 읽으면 강도가 나오지 않는다.",
+    "_fsrc": "3D Systems Certified Scalmalloy (A) MDS · Nikon SLM Scalmalloy MDS (325 °C)"
   }
 }

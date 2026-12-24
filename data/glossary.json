@@ -1532,7 +1532,7 @@
     "이방성",
     "anisotropy"
    ],
-   "short": "방향에 따라 물성이 다른 성질. 적층제조(AM) 부품은 적층방향(Z)의 강도·연성·피로가 XY 평면보다 낮은 경향이 있어 방향을 고려해 설계·시험한다.",
+   "short": "방향에 따라 물성이 다른 성질. LPBF 부품은 쌓는 방향(세로 Z)과 가로(XY)의 강도·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태에 따라 다르고, 층 사이에 결함이 남으면 Z 방향이 낮아진다. 그래서 방향을 적어 시험하고 비교한다.",
    "sources": [
     "ASTM F42 AM Standards",
     "AM 재료 문헌"
@@ -4256,6 +4256,7 @@
    ],
    "autolink": [
     "as-built 조직",
+    "as-built",
     "셀 구조",
     "cellular structure",
     "주상정",
@@ -5252,6 +5253,116 @@
     "metal-powder",
     "energy-density",
     "lpbf-substitution"
+   ]
+  },
+  "tolerance-bound": {
+   "display": "허용 하한 · B-basis (Tolerance bound)",
+   "category": "mechanical",
+   "surface_forms": [
+    "허용 하한",
+    "B-basis",
+    "A-basis",
+    "신뢰구간",
+    "표준편차",
+    "tolerance bound",
+    "confidence interval",
+    "허용 하한 계수"
+   ],
+   "autolink": [
+    "허용 하한",
+    "B-basis",
+    "A-basis",
+    "신뢰구간",
+    "표준편차"
+   ],
+   "short": "시편 몇 개의 평균과 흩어짐으로 '개별 부품의 90 % 또는 99 % 가 이 값을 넘는다'고 말할 수 있는 아래쪽 값. 평균 x̄ 에서 표준편차 s 의 k 배를 뺀다(x̄ − k·s). 평균의 신뢰구간과 다르며, 시편이 적을수록 k 가 커져 값이 내려간다.",
+   "sources": [
+    "NIST/SEMATECH e-Handbook 7.2.6.3",
+    "MMPDS (A-basis · B-basis 정의)"
+   ],
+   "related": [
+    "witness-coupon",
+    "tensile-strength",
+    "process-qualification"
+   ]
+  },
+  "stress-ratio": {
+   "display": "응력비 R (Stress ratio)",
+   "category": "mechanical",
+   "surface_forms": [
+    "응력비",
+    "stress ratio",
+    "R-ratio",
+    "평균응력",
+    "mean stress",
+    "run-out",
+    "미파단"
+   ],
+   "autolink": [
+    "응력비",
+    "stress ratio",
+    "평균응력",
+    "run-out"
+   ],
+   "short": "반복 하중에서 가장 작은 응력을 가장 큰 응력으로 나눈 값, R = σmin/σmax. 당기고 누르기를 똑같이 되풀이하면 −1, 0 과 최대 사이를 오가면 0 이다. R 이 다르면 같은 재료라도 피로 값이 달라지므로 자료를 비교하기 전에 맞춘다.",
+   "sources": [
+    "Shigley's Mechanical Engineering Design",
+    "ASTM E466"
+   ],
+   "related": [
+    "fatigue",
+    "fatigue-limit",
+    "sqrt-area"
+   ]
+  },
+  "gauge-length": {
+   "display": "게이지 길이 (Gauge length)",
+   "category": "mechanical",
+   "surface_forms": [
+    "게이지 길이",
+    "표점거리",
+    "gauge length",
+    "gage length",
+    "비례 시편"
+   ],
+   "autolink": [
+    "게이지 길이",
+    "표점거리",
+    "gauge length"
+   ],
+   "short": "인장 시편에서 늘어난 양을 재는 구간의 처음 길이. 끊어지기 직전 한 곳이 잘록해지므로, 이 구간이 짧을수록 연신율이 크게 나온다. ASTM 은 흔히 지름의 4배(4D), ISO 는 5배(5D)를 쓴다.",
+   "sources": [
+    "ISO 2566-1:2021",
+    "ASTM E8/E8M",
+    "ISO 6892-1"
+   ],
+   "related": [
+    "elongation",
+    "ductility",
+    "tensile-strength"
+   ]
+  },
+  "sqrt-area": {
+   "display": "√area 파라미터 (Murakami)",
+   "category": "mechanical",
+   "surface_forms": [
+    "√area",
+    "Murakami",
+    "무라카미",
+    "sqrt area"
+   ],
+   "autolink": [
+    "√area",
+    "Murakami"
+   ],
+   "short": "결함을 하중 방향에서 본 그림자 넓이의 제곱근(µm). Murakami 는 작은 결함의 피로한도가 결함의 모양이나 종류보다 이 크기와 재료의 경도로 정해진다고 보고 식을 냈다. 기공이나 융합 불량이 있는 LPBF 부품의 피로를 어림할 때 쓴다.",
+   "sources": [
+    "Y. Murakami, Metal Fatigue: Effects of Small Defects and Nonmetallic Inclusions"
+   ],
+   "related": [
+    "fatigue-limit",
+    "porosity",
+    "stress-ratio"
    ]
   }
  }

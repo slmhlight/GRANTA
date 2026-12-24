@@ -90,13 +90,11 @@
       "provenance": "alloy:nitinol"
     },
     "electrical_conductivity": {
-      "min": 1.1,
-      "max": 1.1,
-      "typical": 1.1,
-      "n": 0,
-      "estimated": false,
+      "min": 2.1,
+      "typical": 2.1,
+      "max": 2.1,
       "confidence": "handbook",
-      "provenance": "alloy:nitinol"
+      "provenance": "교정: Nitinol Devices & Components SM495 data sheet (76 µΩ·cm) · SPACEMATDB Nitinol (76–82 µΩ·cm, 높은 값이 오스테나이트)"
     },
     "max_service_temp": {
       "min": 100,
@@ -210,24 +208,6 @@
       75,
       350,
       18
-    ],
-    [
-      6.45,
-      350,
-      830,
-      10,
-      70,
-      330,
-      18
-    ],
-    [
-      6.45,
-      480,
-      960,
-      15,
-      83,
-      380,
-      18
     ]
   ],
   "machinability": "Poor",
@@ -264,10 +244,10 @@
   "families": [
     "Metal",
     "Shape Memory Alloy",
-    "Titanium-based"
+    "Nickel-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 1.1,
+  "electrical_conductivity": 2.1,
   "max_service_temp": 100,
   "thermal_expansion": 11,
   "poisson_ratio": 0.33,
@@ -290,5 +270,54 @@
   "svhc_concerns": [
     "Ni 57% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 1.1,
+        "max": 1.1,
+        "typical": 1.1,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:nitinol"
+      },
+      "had_scalar": true,
+      "val_scalar": 1.1
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.1 이 비저항 76–82 µΩ·cm(오스테나이트 82)와 맞지 않았다.",
+    "_src": "Nitinol Devices & Components SM495 data sheet (76 µΩ·cm) · SPACEMATDB Nitinol (76–82 µΩ·cm, 높은 값이 오스테나이트)",
+    "points": {
+      "from": [
+        [
+          6.45,
+          400,
+          900,
+          12,
+          75,
+          350,
+          18
+        ],
+        [
+          6.45,
+          350,
+          830,
+          10,
+          70,
+          330,
+          18
+        ],
+        [
+          6.45,
+          480,
+          960,
+          15,
+          83,
+          380,
+          18
+        ]
+      ]
+    }
+  }
 }

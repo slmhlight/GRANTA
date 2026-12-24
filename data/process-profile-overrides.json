@@ -1,6 +1,14 @@
 {
   "_note": "공정 프로파일 할당 수동 교정 (stable_id 키). 각 항목: 교정할 필드(mach/weld/ht/htc/insight, null=제거) + src(근거 인용, 필수). build-process-profiles.mjs 가 분류기 출력 위에 merge. 예: \"MET-0459\": { \"mach\": \"crmo\", \"src\": \"ASM Vol.16 ...\" }",
   "overrides": {
+    "MET-0161": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Cu-Ag) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-1041": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Cu-Ag) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-0176": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Mg-Sc-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-0177": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Mg-Sc-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-0173": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Fe-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-0174": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Fe-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-1042": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Fe-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
+    "MET-1043": { "cg": "al-wrought", "corr": "al-wrought", "src": "Si 를 주성분으로 넣지 않은 LPBF 알루미늄(Al-Fe-Zr) — AlSi 주조·AM 안내(Si 상 때문에 아노다이즈 불균일 등)가 맞지 않는다. 조성 기준." },
     "MET-0424": { "wg": "w51-c1", "src": "CuNi2SiCr = CuNiSiCr(C18000 계열) 석출경화 Cu. w55-c70(Cupronickel)의 ^cuni 패턴이 오포착 → PH Cu 용접 블록 w51-c1(C18000/CuNiSiCr 포함)이 정확. ASM Handbook Vol.6 (Cu-Ni-Si welding)." },
     "MET-0425": { "wg": "w51-c1", "src": "CuNi2SiCr = CuNiSiCr(C18000) 석출경화 Cu — w55-c70 ^cuni 오포착 교정. ASM Handbook Vol.6." },
     "MET-0426": { "wg": "w51-c1", "src": "CuNi2SiCr = CuNiSiCr(C18000) 석출경화 Cu — w55-c70 ^cuni 오포착 교정. ASM Handbook Vol.6." },

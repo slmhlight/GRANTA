@@ -45,7 +45,7 @@ export function listRoutes() {
   });
   const chapters = [...toc.matchAll(/\{\s*id:\s*'([^']+)',\s*n:\s*\d+,\s*label:\s*[`'"]([^`'"]+)/g)].map((m) => ({ id: m[1], label: fillTokens(m[2]) }));
   const routes = [
-    { route: 'tools', title: 'Engineering Tools — AM Materials Explorer', desc: '9 개 기계공학 계산기 — 응력집중 Kt · 갈바닉 부식 · 좌굴 · CTE mismatch · ASTM E140 경도 환산 · 압력용기 · Larson-Miller · Mohr 원 · Schaeffler.' },
+    { route: 'tools', title: 'Engineering Tools — AM Materials Explorer', desc: '판단·계산·환산 도구 20 개 — LPBF 대체 후보 비교 · 공정 지표 · 빌드 시간 · 시편 통계 · 결함 피로 · 임계 균열 · 응력집중 Kt · 좌굴 · 압력용기 · Larson-Miller · Schaeffler · 단위·경도·연신율·전도도 환산.' },
     { route: 'guide', title: 'Guide — AM Materials Explorer', desc: `재료 선택 학습 가이드 ${chapters.length} 챕터 — 실전 사례 · Ashby 선택법 · 물성 사전 · 단면·보·좌굴 · AM 특화 · 데이터 해석 · 글로서리.` },
     ...chapters.map((c) => ({ route: `guide/${c.id}`, title: `${c.label} — Guide · AM Materials Explorer`, desc: `학습 가이드: ${c.label}.` })),
     ...terms.map((t) => ({ route: `guide/term/${t.slug}`, title: `${t.display} — 기술용어 · AM Materials Explorer`, desc: t.short.slice(0, 160) })),

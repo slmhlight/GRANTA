@@ -169,6 +169,13 @@
     "verified": false
    }
   ],
+  "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)": [
+   {
+    "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys",
+    "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
+    "verified": true
+   }
+  ],
   "Aluminum - Pure/Other": [
    {
     "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys",

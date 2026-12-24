@@ -96,13 +96,11 @@
       "provenance": "class:AA 5xxx Al-Mg"
     },
     "electrical_conductivity": {
-      "min": 12.75,
-      "max": 17.25,
-      "typical": 15,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper Alloy"
+      "min": 7.5,
+      "typical": 7.5,
+      "max": 7.5,
+      "confidence": "handbook",
+      "provenance": "교정: MakeItFrom UNS C95820 (7.5 %IACS · 38 W/m·K)"
     },
     "max_service_temp": {
       "min": 212.5,
@@ -251,7 +249,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "electrical_conductivity": 15,
+  "electrical_conductivity": 7.5,
   "max_service_temp": 250,
   "thermal_expansion": 17.5,
   "poisson_ratio": 0.34,
@@ -297,6 +295,35 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 12.75,
+        "max": 17.25,
+        "typical": 15,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 15
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 청동 계열 일반값 15 %IACS 를 니켈알루미늄청동 값으로 교정.",
+    "_src": "MakeItFrom UNS C95820 (7.5 %IACS · 38 W/m·K)",
+    "points": {
+      "from": [
+        [
+          7.6,
+          275,
+          670,
+          16,
+          112,
+          160,
+          41
+        ]
       ]
     }
   }

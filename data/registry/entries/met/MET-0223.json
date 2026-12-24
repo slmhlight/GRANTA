@@ -49,24 +49,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 260,
-      "max": 310,
+      "min": 265,
+      "max": 270,
       "typical": 270,
-      "n": 10,
+      "n": 6,
       "confidence": "measured"
     },
     "uts": {
       "min": 330,
-      "max": 460,
-      "typical": 400,
-      "n": 12,
+      "max": 340,
+      "typical": 340,
+      "n": 6,
       "confidence": "measured"
     },
     "elongation": {
-      "min": 2,
-      "max": 13,
+      "min": 11.5,
+      "max": 11.5,
       "typical": 11.5,
-      "n": 15,
+      "n": 8,
       "confidence": "measured"
     },
     "modulus": {
@@ -78,11 +78,11 @@
     },
     "hardness": null,
     "thermal_conductivity": {
-      "min": 145,
-      "max": 145,
-      "typical": 145,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 150,
+      "typical": 150,
+      "max": 150,
+      "confidence": "handbook",
+      "provenance": "교정: EOS Aluminium AlF357 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um"
     },
     "fatigue_strength": {
       "min": 80,
@@ -110,13 +110,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 40,
-      "max": 40,
-      "typical": 40,
-      "n": 0,
-      "estimated": false,
+      "min": 38,
+      "typical": 38,
+      "max": 38,
       "confidence": "handbook",
-      "provenance": "alloy:alsi7mg"
+      "provenance": "교정: EOS Aluminium AlF357 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um"
     },
     "max_service_temp": {
       "min": 175,
@@ -236,7 +234,7 @@
       11.5,
       73,
       null,
-      145
+      150
     ],
     [
       2.68,
@@ -245,25 +243,7 @@
       11.5,
       73,
       null,
-      145
-    ],
-    [
-      2.68,
-      310,
-      430,
-      10,
-      73,
-      null,
-      145
-    ],
-    [
-      2.68,
-      280,
-      430,
-      5,
-      73,
-      null,
-      145
+      150
     ],
     [
       2.68,
@@ -272,7 +252,7 @@
       11.5,
       73,
       null,
-      145
+      150
     ],
     [
       2.68,
@@ -281,7 +261,7 @@
       11.5,
       73,
       null,
-      145
+      150
     ],
     [
       2.68,
@@ -290,7 +270,7 @@
       11.5,
       73,
       null,
-      145
+      150
     ],
     [
       2.68,
@@ -299,7 +279,7 @@
       11.5,
       73,
       null,
-      145
+      150
     ]
   ],
   "machinability": "Good",
@@ -314,20 +294,69 @@
     "poisson": 0.33,
     "vendor_count": 27,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 30,
+        "post": "heat-treated",
+        "cycle": "540 °C·30 min 수랭 + 165 °C·6 h",
+        "xy": [
+          270,
+          340,
+          11.5
+        ],
+        "z": [
+          265,
+          330,
+          11.5
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-290-30um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "540 °C·30 min 수랭 + 165 °C·6 h",
+        "xy": [
+          270,
+          340,
+          11.5
+        ],
+        "z": [
+          265,
+          330,
+          11.5
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 270,
+        "uts": 340,
+        "el": 11.5
+      },
+      "z": {
+        "ys": 265,
+        "uts": 330,
+        "el": 11.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true
   },
   "fracture_toughness": 19,
   "fatigue_strength": 100,
   "density": 2.68,
   "yield_strength": 270,
-  "uts": 400,
+  "uts": 340,
   "elongation": 11.5,
   "modulus": 73,
   "hardness": null,
-  "thermal_conductivity": 145,
+  "thermal_conductivity": 150,
   "impact_strength": 6,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
   "process": "LPBF",
@@ -361,7 +390,7 @@
     }
   ],
   "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
-  "electrical_conductivity": 40,
+  "electrical_conductivity": 38,
   "max_service_temp": 175,
   "thermal_expansion": 21.5,
   "poisson_ratio": 0.33,
@@ -382,5 +411,94 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "industry_note": "UNS A03560 / EN AC-42000 / AlSi7Mg / DIN AC-AlSi7Mg — 가장 흔한 cast aluminum (Si 6.5-7.5, Mg 0.25-0.45, Mn ≤ 0.35). 변종: A356 (sand cast, 0.20 Mg high), A356.2 (low Fe), B356 (low Cu). T6 (T7 (over-자동차 휠 (cast wheel), 엔진 블록 (V6), suspension control arm, mil aircraft structural cast. AlSi10Mg 와 거의 동등 (AM 의 AlSi10Mg ≈ casting 의 A356).",
+  "_corrections": {
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 145,
+        "max": 145,
+        "typical": 145,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 145
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 40,
+        "max": 40,
+        "typical": 40,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:alsi7mg"
+      },
+      "had_scalar": true,
+      "val_scalar": 40
+    },
+    "_basis": "EOS AlF357 T6 — 열전도 150 W/m·K, 전기전도 35–40 %IACS.",
+    "_src": "EOS Aluminium AlF357 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-400-60um",
+    "points": {
+      "from": [
+        [
+          2.68,
+          270,
+          340,
+          11.5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          265,
+          330,
+          11.5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          270,
+          340,
+          11.5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          265,
+          330,
+          11.5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          270,
+          340,
+          11.5,
+          73,
+          null,
+          145
+        ],
+        [
+          2.68,
+          265,
+          330,
+          11.5,
+          73,
+          null,
+          145
+        ]
+      ]
+    }
+  }
 }

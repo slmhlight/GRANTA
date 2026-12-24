@@ -49,6 +49,7 @@ export const SUBCAT_TO_SLUG = {
   'Aluminum - Mn Alloys (3xxx)': 'aluminum-alloy',
   'Aluminum - Pure/Other': 'aluminum-alloy',
   'Aluminum - Lithium': 'aluminum-alloy',
+  'Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)': 'aluminum-alloy',
   'Titanium - α+β': 'titanium-alloy',
   'Titanium - Pure / CP Grades': 'titanium-alloy',
   'Titanium - α / near-α': 'titanium-alloy',

@@ -64,10 +64,10 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 975,
-      "max": 1200,
-      "typical": 1122.5,
-      "n": 69,
+      "min": 880,
+      "max": 1270,
+      "typical": 1115,
+      "n": 89,
       "confidence": "measured"
     },
     "uts": {
@@ -691,14 +691,434 @@
     "poisson": 0.34,
     "vendor_count": 71,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 100",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1130,
+          1310,
+          8
+        ],
+        "z": [
+          1070,
+          1280,
+          8
+        ],
+        "lxy": 990,
+        "lz": 1000,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Factory 500",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1150,
+          1310,
+          9
+        ],
+        "z": [
+          1150,
+          1290,
+          11
+        ],
+        "lxy": 1130,
+        "lz": 1095,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1145,
+          1295,
+          8
+        ],
+        "z": [
+          1140,
+          1270,
+          8.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1115,
+          1255,
+          7
+        ],
+        "z": [
+          1125,
+          1275,
+          8
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 120,
+        "post": "as-built",
+        "xy": [
+          1115,
+          1225,
+          8.5
+        ],
+        "z": [
+          1160,
+          1275,
+          6
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1130,
+          1255,
+          8.5
+        ],
+        "z": [
+          1150,
+          1280,
+          8
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1085,
+          1225,
+          5.7
+        ],
+        "z": [
+          1040,
+          1185,
+          7.9
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          1115,
+          1285,
+          7.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1085,
+          1240,
+          8
+        ],
+        "z": [
+          1190,
+          1295,
+          9
+        ],
+        "lxy": 880,
+        "lz": 1115,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1145,
+          1270,
+          7
+        ],
+        "z": [
+          1180,
+          1280,
+          9
+        ],
+        "lxy": 1070,
+        "lz": 1000,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PROD",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1150,
+          1260,
+          8
+        ],
+        "z": [
+          1155,
+          1245,
+          8
+        ],
+        "lxy": 1090,
+        "lz": 1075,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1130,
+          1290,
+          9
+        ],
+        "z": [
+          1200,
+          1305,
+          9
+        ],
+        "lxy": 1030,
+        "lz": 1130,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1155,
+          1300,
+          6
+        ],
+        "z": [
+          1195,
+          1295,
+          8
+        ],
+        "lxy": 1080,
+        "lz": 1145,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1090,
+          1245,
+          8
+        ],
+        "z": [
+          1095,
+          1215,
+          7
+        ],
+        "lxy": 1045,
+        "lz": 1035,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          1030,
+          1160,
+          4
+        ],
+        "lz": 980,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PROD+",
+        "t": 120,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          1035,
+          1145,
+          7
+        ],
+        "lz": 980,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW coarse)",
+        "t": 120,
+        "post": "as-built",
+        "xy": [
+          1055,
+          1175,
+          8.5
+        ],
+        "z": [
+          1020,
+          1155,
+          7.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_COARSE_Ti64_400W_CMDS_20241112_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          975,
+          1125,
+          10
+        ],
+        "z": [
+          1070,
+          1190,
+          8.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 120,
+        "post": "as-built",
+        "xy": [
+          1005,
+          1115,
+          11
+        ],
+        "z": [
+          990,
+          1130,
+          8
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": [
+          1080,
+          1205,
+          7
+        ],
+        "z": [
+          1095,
+          1190,
+          9
+        ],
+        "lxy": 1040,
+        "lz": 1060,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_Ti6Al4V-G23_45_106_2025-12.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": [
+          1135,
+          1270,
+          6
+        ],
+        "z": [
+          1165,
+          1250,
+          10
+        ],
+        "lxy": 1090,
+        "lz": 1045,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          1145,
+          1295,
+          8
+        ],
+        "z": [
+          1140,
+          1270,
+          8.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          1115,
+          1255,
+          7
+        ],
+        "z": [
+          1125,
+          1275,
+          8
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1122.5,
+        "uts": 1255,
+        "el": 8
+      },
+      "z": {
+        "ys": 1125,
+        "uts": 1270,
+        "el": 8
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
+    "specs": [
+      {
+        "id": "ASTM F3001",
+        "org": "ASTM"
+      }
+    ]
   },
   "fracture_toughness": 67.5,
   "fatigue_strength": 446,
   "density": 4.43,
-  "yield_strength": 1122.5,
+  "yield_strength": 1115,
   "uts": 1250,
   "elongation": 8,
   "modulus": 114,

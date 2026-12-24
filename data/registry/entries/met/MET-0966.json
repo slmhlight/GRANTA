@@ -11,7 +11,7 @@
   "legacy_id": "R_0008_1",
   "origin": "reference(supplementary)",
   "id": "R_0008_1",
-  "name": "Tool Steel H13 — Q+T 540°C (HRC 50)",
+  "name": "Tool Steel H13 — Q+T 555°C (HRC 50)",
   "category": "Metal",
   "subcategory": "Tool Steel",
   "tier": "reference",
@@ -22,7 +22,7 @@
   "processes": [
     "Wrought"
   ],
-  "heat_treatment": "Q+T 540°C (HRC 50)",
+  "heat_treatment": "Q+T 555°C (HRC 50)",
   "ranges": {
     "density": {
       "min": 7.77,
@@ -32,25 +32,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1610,
-      "max": 1610,
-      "typical": 1610,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1530,
+      "typical": 1530,
+      "max": 1530,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf"
     },
     "uts": {
-      "min": 1940,
-      "max": 1940,
-      "typical": 1940,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1835,
+      "typical": 1835,
+      "max": 1835,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf"
     },
     "elongation": {
-      "min": 9.7,
-      "max": 9.7,
-      "typical": 9.7,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 13.1,
+      "typical": 13.1,
+      "max": 13.1,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf"
     },
     "modulus": {
       "min": 216,
@@ -60,11 +60,15 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 540,
-      "max": 540,
-      "typical": 540,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 513,
+      "typical": 513,
+      "max": 513,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 50,
+      "conversion": "ASTM E140-12b Table 1"
     },
     "thermal_conductivity": {
       "min": 27,
@@ -224,11 +228,11 @@
   "points": [
     [
       7.77,
-      1610,
-      1940,
-      9.7,
+      1530,
+      1835,
+      13.1,
       216,
-      540,
+      513,
       27
     ]
   ],
@@ -246,11 +250,11 @@
   "fracture_toughness": 30,
   "fatigue_strength": 620,
   "density": 7.77,
-  "yield_strength": 1610,
-  "uts": 1940,
-  "elongation": 9.7,
+  "yield_strength": 1530,
+  "uts": 1835,
+  "elongation": 13.1,
   "modulus": 216,
-  "hardness": 540,
+  "hardness": 513,
   "thermal_conductivity": 27,
   "impact_strength": 18,
   "manufacturer": "Reference data",
@@ -346,6 +350,81 @@
         "KS STD61",
         "AISI H13"
       ]
-    }
+    },
+    "yield_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 1610,
+        "max": 1610,
+        "typical": 1610,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 1610
+    },
+    "uts": {
+      "had_range": true,
+      "val_range": {
+        "min": 1940,
+        "max": 1940,
+        "typical": 1940,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 1940
+    },
+    "elongation": {
+      "had_range": true,
+      "val_range": {
+        "min": 9.7,
+        "max": 9.7,
+        "typical": 9.7,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 9.7
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 540,
+        "max": 540,
+        "typical": 540,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 540
+    },
+    "_basis": "HRC 50 이라는 이름과 경도(540 HV = 51.8 HRC)·강도(1610/1940)가 맞지 않았다. 1010 °C 유냉, 2회 Tempering 한 봉재의 555 °C 행으로 맞춘다. Uddeholm Orvar Supreme 의 52 HRC 1520/1820 MPa 와도 같은 수준이다.",
+    "_src": "ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 555 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/ · 대조 Uddeholm Orvar Supreme https://www.uddeholm.com/app/uploads/sites/216/productdb/api/tech_uddeholm-orvar-supreme_en.pdf",
+    "points": {
+      "from": [
+        [
+          7.77,
+          1610,
+          1940,
+          9.7,
+          216,
+          540,
+          27
+        ]
+      ]
+    },
+    "fields": {
+      "name": {
+        "from": "Tool Steel H13 — Q+T 540°C (HRC 50)",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "Q+T 540°C (HRC 50)",
+        "had": true
+      }
+    },
+    "_fbasis": "위 ranges 의 표 행에 맞춘 이름",
+    "_fsrc": "ranges.MET-0966 과 같음"
   }
 }

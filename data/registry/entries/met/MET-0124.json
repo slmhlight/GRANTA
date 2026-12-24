@@ -104,13 +104,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 39,
-      "max": 39,
-      "typical": 39,
-      "n": 0,
-      "estimated": false,
+      "min": 18,
+      "typical": 18,
+      "max": 18,
       "confidence": "handbook",
-      "provenance": "alloy:2090"
+      "provenance": "교정: ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 2090: 17–19 %IACS · 88 W/m·K"
     },
     "max_service_temp": {
       "min": 150,
@@ -263,7 +261,7 @@
     "Aluminum-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 39,
+  "electrical_conductivity": 18,
   "max_service_temp": 150,
   "thermal_expansion": 21.5,
   "poisson_ratio": 0.33,
@@ -308,19 +306,22 @@
         }
       ]
     },
-    "hardness": {
+    "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 155,
-        "max": 155,
-        "typical": 155,
-        "n": 1,
-        "confidence": "handbook"
+        "min": 18,
+        "max": 18,
+        "typical": 18,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:2090"
       },
       "had_scalar": true,
-      "val_scalar": 155
+      "val_scalar": 18
     },
-    "_hardness_scale": "Al HB500 155 → HV 183 (E140 T9)",
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. Al-Li 에 2xxx 급보다 높은 39 %IACS 가 실려 있었다. Li 고용으로 전도도가 크게 낮다.",
+    "_src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 2090: 17–19 %IACS · 88 W/m·K",
     "points": {
       "from": [
         [
@@ -334,6 +335,18 @@
         ]
       ]
     },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 155,
+        "max": 155,
+        "typical": 155,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 155
+    },
+    "_hardness_scale": "Al HB500 155 → HV 183 (E140 T9)"
   }
 }

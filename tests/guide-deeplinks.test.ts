@@ -8,6 +8,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { TOC } from '@/pages/guide/toc';
+import { guideChapters } from '../scripts/lib/guide-sources.mjs';
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -54,6 +55,22 @@ describe('가이드 딥링크 (H6 A-1)', () => {
     for (const f of walk(chDir)) {
       const src = fs.readFileSync(f, 'utf8');
       for (const m of src.matchAll(/href=["'`]#(ch\w+)["'`]/g)) bad.push(`${path.relative(SRC, f)}: #${m[1]}`);
+    }
+    expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  it('장 주소·본문 파일·절 번호·링크 글자가 모두 장 번호와 같다', () => {
+    expect(TOC.filter((t) => t.id !== 'chGloss' && t.id !== `ch${t.n}`).map((t) => `${t.id} ≠ ${t.n}`)).toEqual([]);
+    const bad: string[] = [];
+    for (const c of guideChapters()) {
+      if (c.n !== TOC.find((t) => t.id === c.id)?.n) bad.push(`<Chapter id=${c.id}> n=${c.n}`);
+      for (const m of c.body.matchAll(/<H3>(\d+)\.\d+/g)) if (Number(m[1]) !== c.n) bad.push(`${c.id}: 절 ${m[0]}`);
+    }
+    for (const f of files) {
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/(?:\/guide\/|["']#)ch(\d+)(?:#(\d+)[\d.]*)?["'][^>]*>(?:<[^>]*>|→|Guide|\s)*(?:Ch\.\s?(\d+))?/g)) {
+        for (const n of [m[2], m[3]]) if (n && n !== m[1]) bad.push(`${path.relative(SRC, f)}: ${m[0].slice(0, 120)}`);
+      }
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/#ch(\d+)', n: (\d+)|ch: 'ch(\d+)', chapterN: (\d+)/g)) if ((m[1] ?? m[3]) !== (m[2] ?? m[4])) bad.push(`${path.relative(SRC, f)}: ${m[0]}`);
     }
     expect(bad, bad.join('\n')).toEqual([]);
   });

@@ -64,24 +64,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 805,
+      "min": 720,
       "max": 990,
-      "typical": 890,
-      "n": 21,
+      "typical": 865,
+      "n": 35,
       "confidence": "measured"
     },
     "uts": {
-      "min": 925,
+      "min": 910,
       "max": 1080,
-      "typical": 990,
-      "n": 27,
+      "typical": 975,
+      "n": 35,
       "confidence": "measured"
     },
     "elongation": {
       "min": 10,
       "max": 22,
       "typical": 16,
-      "n": 33,
+      "n": 43,
       "confidence": "measured"
     },
     "modulus": {
@@ -383,11 +383,47 @@
     ],
     [
       4.43,
+      915,
+      1010,
+      13.8,
+      114,
+      null,
+      6.7
+    ],
+    [
+      4.43,
+      850,
+      990,
+      15.4,
+      114,
+      null,
+      6.7
+    ],
+    [
+      4.43,
       825,
       935,
       15,
       114,
       305,
+      6.7
+    ],
+    [
+      4.43,
+      840,
+      948,
+      15.4,
+      114,
+      null,
+      6.7
+    ],
+    [
+      4.43,
+      743,
+      926,
+      19.8,
+      114,
+      null,
       6.7
     ]
   ],
@@ -403,15 +439,181 @@
     "poisson": 0.34,
     "vendor_count": 71,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 100",
+        "t": 30,
+        "post": "HIP",
+        "xy": [
+          930,
+          1020,
+          14
+        ],
+        "z": [
+          930,
+          1020,
+          14
+        ],
+        "lxy": 870,
+        "lz": 870,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Dual",
+        "t": 30,
+        "post": "HIP",
+        "xy": [
+          845,
+          955,
+          17
+        ],
+        "z": [
+          835,
+          960,
+          19
+        ],
+        "lxy": 825,
+        "lz": 815,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "HIP",
+        "xy": [
+          890,
+          990,
+          17
+        ],
+        "z": [
+          900,
+          990,
+          17
+        ],
+        "lxy": 860,
+        "lz": 850,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 80,
+        "post": "HIP",
+        "cycle": "HIP 820 °C·140 MPa·2 h (자료의 최적 조건)",
+        "xy": [
+          900,
+          1010,
+          16
+        ],
+        "z": [
+          920,
+          1020,
+          16
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-grade23-eos-m-290-80um"
+      },
+      {
+        "by": "EOS",
+        "on": "M400-4",
+        "t": 80,
+        "post": "HIP",
+        "cycle": "HIP 820 °C·140 MPa·2 h (자료의 최적 조건)",
+        "xy": [
+          890,
+          1000,
+          16
+        ],
+        "z": [
+          910,
+          1010,
+          16
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-grade23-eos-m-400-4-80um"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "stress-relieved (SR2) + HIP",
+        "cycle": "730 °C·2 h + HIP 920 °C·100 MPa·2 h",
+        "xy": [
+          915,
+          1010,
+          13.8
+        ],
+        "z": [
+          850,
+          990,
+          15.4
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PROD+",
+        "t": 120,
+        "post": "HT_HIP",
+        "cycle": "HIP 920 °C·105 MPa·2 h + 704 °C·2 h",
+        "xy": null,
+        "z": [
+          825,
+          935,
+          15
+        ],
+        "lz": 805,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/11/mds5137.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (500W)",
+        "t": 50,
+        "post": "HIP Gr23",
+        "cycle": "HIP 899 °C·100 MPa·2 h",
+        "xy": [
+          840,
+          948,
+          15.4
+        ],
+        "z": [
+          743,
+          926,
+          19.8
+        ],
+        "lxy": 835,
+        "lz": 720,
+        "url": "https://velo3d.com/pdfs/ti-6al-4v-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 890,
+        "uts": 1000,
+        "el": 15.7
+      },
+      "z": {
+        "ys": 875,
+        "uts": 990,
+        "el": 16
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
+    "anisotropy_reduced": true,
+    "specs": [
+      {
+        "id": "ASTM F3001",
+        "org": "ASTM"
+      }
+    ]
   },
   "fracture_toughness": 78.8,
   "fatigue_strength": 551,
   "density": 4.43,
-  "yield_strength": 890,
-  "uts": 990,
+  "yield_strength": 865,
+  "uts": 975,
   "elongation": 16,
   "modulus": 114,
   "hardness": 305,

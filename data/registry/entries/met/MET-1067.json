@@ -66,24 +66,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1050,
+      "min": 1102,
       "max": 1350,
-      "typical": 1230,
-      "n": 36,
+      "typical": 1240,
+      "n": 34,
       "confidence": "measured"
     },
     "uts": {
-      "min": 1290,
+      "min": 1300,
       "max": 1539,
-      "typical": 1440,
-      "n": 38,
+      "typical": 1450,
+      "n": 34,
       "confidence": "measured"
     },
     "elongation": {
       "min": 6,
       "max": 28,
-      "typical": 18,
-      "n": 56,
+      "typical": 17.5,
+      "n": 50,
       "confidence": "measured"
     },
     "modulus": {
@@ -94,10 +94,10 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 443,
+      "min": 465,
       "max": 486,
       "typical": 475,
-      "n": 16,
+      "n": 15,
       "confidence": "measured"
     },
     "thermal_conductivity": {
@@ -432,24 +432,6 @@
     ],
     [
       8.19,
-      1100,
-      1355,
-      24.5,
-      200,
-      null,
-      11.4
-    ],
-    [
-      8.19,
-      1105,
-      1350,
-      24,
-      200,
-      null,
-      11.4
-    ],
-    [
-      8.19,
       1270,
       1475,
       18.5,
@@ -537,24 +519,6 @@
       200,
       475,
       11.4
-    ],
-    [
-      8.19,
-      1080,
-      1330,
-      22,
-      200,
-      443,
-      11.4
-    ],
-    [
-      8.19,
-      1050,
-      1290,
-      22,
-      200,
-      443,
-      11.4
     ]
   ],
   "machinability": "Poor",
@@ -569,19 +533,299 @@
     "poisson": 0.29,
     "vendor_count": 67,
     "anisotropy": true,
-    "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "price_verified_date": "2026-04",
-    "price_verified_source": "Inconel 718",
-    "_r173_note_applied": true,
-    "specs": [
+    "datasheets": [
       {
-        "id": "AMS 5662",
-        "org": "AMS"
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "solution+age",
+        "cycle": "Homogenization + Solution treatment + 2단 Aging (ASTM F3055)",
+        "xy": [
+          1230,
+          1400,
+          15
+        ],
+        "z": [
+          1200,
+          1340,
+          14
+        ],
+        "lxy": 1170,
+        "lz": 1160,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni718a-mds-letter-us-revd-web.pdf"
       },
       {
-        "id": "ASTM B637",
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution+age (high-temp)",
+        "cycle": "1155 °C·4 h + 950 °C·1 h + 745 °C·4 h → 645 °C·4 h",
+        "xy": null,
+        "z": [
+          1102,
+          1369,
+          28
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 120,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": null,
+        "z": [
+          1264,
+          1461,
+          22
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": null,
+        "z": [
+          1163,
+          1414,
+          27
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1350,
+          1539,
+          17
+        ],
+        "z": [
+          1256,
+          1448,
+          24
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1275,
+          1480,
+          18
+        ],
+        "z": [
+          1201,
+          1440,
+          18
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1280,
+          1484,
+          16
+        ],
+        "z": [
+          1196,
+          1399,
+          25
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 90,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": null,
+        "z": [
+          1221,
+          1461,
+          19
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/506dc35bce86494e8300d08891530ff1.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1305,
+          1495,
+          15
+        ],
+        "z": [
+          1220,
+          1400,
+          17.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1245,
+          1475,
+          15
+        ],
+        "z": [
+          1165,
+          1365,
+          18
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1315,
+          1480,
+          15
+        ],
+        "z": [
+          1285,
+          1450,
+          18
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 100,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1270,
+          1475,
+          18.5
+        ],
+        "z": [
+          1265,
+          1455,
+          18.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_NIckel718_400W_CMDS_20241031_RevA%20%281%29.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line (1kW)",
+        "t": 60,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1260,
+          1470,
+          17.5
+        ],
+        "z": [
+          1175,
+          1390,
+          20.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_Nickel718_1kW_CMDS_20251114_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line (400W)",
+        "t": 50,
+        "post": "solution+age",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1285,
+          1505,
+          17.5
+        ],
+        "z": [
+          1220,
+          1425,
+          19
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_Nickel718_400W_CMDS_20241029_RevF.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "solution+age (SOLN1)",
+        "cycle": "980 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1220,
+          1460,
+          16.5
+        ],
+        "z": [
+          1170,
+          1405,
+          15
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "solution+age (SOLN2)",
+        "cycle": "1065 °C·1 h + 720 °C·8 h → 620 °C·8 h",
+        "xy": [
+          1305,
+          1460,
+          17
+        ],
+        "z": [
+          1235,
+          1390,
+          16
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1277.5,
+        "uts": 1477.5,
+        "el": 17.2
+      },
+      "z": {
+        "ys": 1210.5,
+        "uts": 1409.5,
+        "el": 18.8
+      }
+    },
+    "anisotropic": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
+    "specs": [
+      {
+        "id": "ASTM F3055",
         "org": "ASTM"
       }
     ]
@@ -589,9 +833,9 @@
   "fracture_toughness": 100,
   "fatigue_strength": 535,
   "density": 8.19,
-  "yield_strength": 1230,
-  "uts": 1440,
-  "elongation": 18,
+  "yield_strength": 1240,
+  "uts": 1450,
+  "elongation": 17.5,
   "modulus": 200,
   "hardness": 475,
   "thermal_conductivity": 11.4,
@@ -612,7 +856,7 @@
   "families": [
     "Metal",
     "Nickel Superalloy",
-    "Iron-based",
+    "Nickel-based",
     "Superalloy"
   ],
   "fatigue_estimated": false,

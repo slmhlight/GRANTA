@@ -134,7 +134,7 @@ export default function GoodmanChart({ materials, series }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="text-[11px] text-muted-foreground mt-2">σ_f 없는 alloy 는 σ_f ≈ 0.45·σy 근사 사용 (Shigley). σ_u 없으면 1.3·σy. <Link href="/guide/ch2" className="text-accent hover:underline">Guide Ch.5 Basquin·Goodman →</Link></p>
+      <p className="text-[11px] text-muted-foreground mt-2">σ_f 없는 alloy 는 σ_f ≈ 0.45·σy 근사 사용 (Shigley). σ_u 없으면 1.3·σy. <Link href="/guide/ch5" className="text-accent hover:underline">Guide Ch.5 Basquin·Goodman →</Link></p>
     </div>
   );
 }

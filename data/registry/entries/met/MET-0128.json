@@ -127,15 +127,6 @@
       "model": "ht-multiplier:kic",
       "provenance": "alloy-specific KIC × HT:T8 CW + aged (k×0.95)"
     },
-    "electrical_conductivity": {
-      "min": 39,
-      "max": 39,
-      "typical": 39,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:2195"
-    },
     "max_service_temp": {
       "min": 200,
       "max": 200,
@@ -198,6 +189,15 @@
       "estimated": false,
       "confidence": "handbook",
       "provenance": "alloy:2195"
+    },
+    "electrical_conductivity": {
+      "min": 16.15,
+      "max": 21.85,
+      "typical": 19,
+      "n": 0,
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Aluminum Alloy"
     },
     "delivered_price_per_kg": {
       "min": 25.8,
@@ -291,7 +291,6 @@
     "Aluminum-based"
   ],
   "fatigue_estimated": true,
-  "electrical_conductivity": 39,
   "max_service_temp": 200,
   "thermal_expansion": 21.6,
   "poisson_ratio": 0.33,
@@ -299,6 +298,7 @@
   "melting_point": 625,
   "price_per_kg": 18,
   "price_per_cm3": 0.0488,
+  "electrical_conductivity": 19,
   "popularity": 3.2,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1.45,

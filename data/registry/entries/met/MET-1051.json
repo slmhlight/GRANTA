@@ -46,9 +46,9 @@
     },
     "yield_strength": {
       "min": 700,
-      "max": 930,
-      "typical": 800,
-      "n": 6,
+      "max": 1030,
+      "typical": 830,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
@@ -262,22 +262,56 @@
     "poisson": 0.3,
     "vendor_count": 18,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 200",
+        "post": "stress-relieved",
+        "xy": [
+          930,
+          1180,
+          12
+        ],
+        "z": [
+          750,
+          1080,
+          16
+        ],
+        "lxy": 830,
+        "lz": 700,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-07/3d-systems-laserform-cocr%28b%29-datasheet-usen-2022-07-22-a-print.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 930,
+        "uts": 1180,
+        "el": 12
+      },
+      "z": {
+        "ys": 750,
+        "uts": 1080,
+        "el": 16
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "price_verified_date": "2026-04",
-    "price_verified_source": "CoCrMo F75",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "specs": [
       {
-        "id": "ASTM F75",
+        "id": "ASTM F3213",
         "org": "ASTM"
+      },
+      {
+        "id": "ASTM F75",
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
   "fracture_toughness": 50,
   "fatigue_strength": 450,
   "density": 8.3,
-  "yield_strength": 800,
+  "yield_strength": 830,
   "uts": 1150,
   "elongation": 12,
   "modulus": 230,

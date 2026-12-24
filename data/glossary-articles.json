@@ -436,7 +436,11 @@
      "label": "Ti-6Al-4V AM+HIP (피로 회복)",
      "id": "C_0008"
     }
-   ]
+   ],
+   "cta": {
+    "label": "평균응력 보정(Goodman) 계산하기",
+    "href": "/tools?calc=meanstress"
+   }
   },
   "creep": {
    "sections": [
@@ -1264,7 +1268,11 @@
    "refs": [
     "ASM Handbook Vol.19 (Fatigue & Fracture)",
     "T. L. Anderson, Fracture Mechanics"
-   ]
+   ],
+   "cta": {
+    "label": "임계 균열 크기 계산하기",
+    "href": "/tools?calc=crack"
+   }
   },
   "ductility": {
    "sections": [
@@ -3334,7 +3342,11 @@
     "ASTM E8/E8M",
     "Callister, Materials Science & Engineering",
     "Dieter, Mechanical Metallurgy"
-   ]
+   ],
+   "cta": {
+    "label": "단위(ksi↔MPa) 환산하기",
+    "href": "/tools?calc=unit"
+   }
   },
   "elastic-modulus": {
    "sections": [
@@ -3420,7 +3432,11 @@
    "refs": [
     "ASTM E8/E8M",
     "Callister, Materials Science & Engineering"
-   ]
+   ],
+   "cta": {
+    "label": "연신율 게이지 길이 환산하기",
+    "href": "/tools?calc=elongation"
+   }
   },
   "fatigue-limit": {
    "sections": [
@@ -3460,7 +3476,11 @@
     "Shigley's Mechanical Engineering Design",
     "ASM Handbook Vol.19 (Fatigue and Fracture)",
     "Callister, Materials Science & Engineering"
-   ]
+   ],
+   "cta": {
+    "label": "결함 크기로 피로한도 어림하기",
+    "href": "/tools?calc=defect"
+   }
   },
   "dbtt": {
    "sections": [
@@ -7848,7 +7868,11 @@
     "IEC 60028 — International Annealed Copper Standard",
     "ASTM B193 — 전기저항 시험법",
     "ASM Handbook Vol.2 — Properties and Selection: Nonferrous Alloys"
-   ]
+   ],
+   "cta": {
+    "label": "%IACS·열전도도 환산하기",
+    "href": "/tools?calc=conductivity"
+   }
   },
   "impact-strength": {
    "sections": [
@@ -8984,7 +9008,11 @@
      "label": "Ti-6Al-4V (AM) — as-built",
      "id": "C_0006"
     }
-   ]
+   ],
+   "cta": {
+    "label": "LPBF 공정 지표(에너지 밀도·겹침) 계산하기",
+    "href": "/tools?calc=window"
+   }
   },
   "lpbf": {
    "sections": [
@@ -9030,7 +9058,11 @@
      "label": "AlSi10Mg — as-built (LPBF)",
      "id": "C_0015"
     }
-   ]
+   ],
+   "cta": {
+    "label": "빌드 시간 어림해 보기",
+    "href": "/tools?calc=buildtime"
+   }
   },
   "as-built-microstructure": {
    "sections": [
@@ -9310,7 +9342,11 @@
      "label": "AA 7075 — T6 (가공재)",
      "id": "R_0439_1"
     }
-   ]
+   ],
+   "cta": {
+    "label": "LPBF 대체 후보 비교하기",
+    "href": "/tools?calc=match"
+   }
   },
   "gamma-prime": {
    "sections": [
@@ -9826,7 +9862,11 @@
     "ISO 3369:2006, Impermeable sintered metal materials and hardmetals — Determination of density",
     "A. du Plessis, I. Yadroitsev, I. Yadroitsava, S. G. Le Roux, \"X-Ray Microcomputed Tomography in Additive Manufacturing: A Review of the Current Technology and Applications\", 3D Printing and Additive Manufacturing 5(3), 2018",
     "A. B. Spierings, M. Schneider, R. Eggenberger, \"Comparison of density measurement techniques for additive manufactured metallic parts\", Rapid Prototyping Journal 17(5), 2011"
-   ]
+   ],
+   "cta": {
+    "label": "아르키메데스 밀도로 상대밀도 계산하기",
+    "href": "/tools?calc=archimedes"
+   }
   },
   "build-orientation": {
    "sections": [
@@ -10068,7 +10108,11 @@
     "A. Glendening, R. Russell, \"NASA's Standards and Qualification for Additive Manufacturing\", TRISMAC 2021 (NTRS 20210013995)",
     "M. Walter (EOS), D. Bauer (Linde), \"The Influence of Process Gas on Additively Manufactured AlSi10Mg\", whitepaper",
     "A. B. Anwar, Q.-C. Pham, \"Selective laser melting of AlSi10Mg: Effects of scan direction, part placement and inert gas flow velocity on tensile strength\", J. Mater. Process. Technol. 240 (2017) 388–396"
-   ]
+   ],
+   "cta": {
+    "label": "시편 통계와 합격 판정 계산하기",
+    "href": "/tools?calc=stats"
+   }
   },
   "process-qualification": {
    "sections": [
@@ -10110,6 +10154,147 @@
     "NASA-STD-6030 \"Additive Manufacturing Requirements for Spaceflight Systems\"; NASA-STD-6033 \"Additive Manufacturing Requirements for Equipment and Facility Control\" (2021)",
     "ISO/ASTM 52941:2020 Additive manufacturing — System performance and reliability — Acceptance tests for laser metal powder-bed fusion machines for metallic materials for aerospace application"
    ]
+  },
+  "tolerance-bound": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "tolerance-bound",
+     "body": "시편 5개의 항복강도 평균이 911 MPa 라고 해서 모든 부품이 911 MPa 를 넘는 것은 아니다. 평균은 가운데일 뿐이고 절반쯤은 그보다 낮다. '부품의 90 % 가 이 값을 넘는다'고 말하려면 평균에서 흩어짐을 넉넉히 빼야 한다. 그렇게 뺀 값이 허용 하한이다."
+    },
+    {
+     "heading": "표준편차와 신뢰구간부터",
+     "body": "표준편차 s 는 값 하나하나가 평균에서 얼마나 흩어지는지를 나타낸다. 평균의 신뢰구간은 '참 평균이 어디쯤 있나'에 대한 말이고, 시편을 늘리면 얼마든지 좁아진다. 허용 하한은 '개별 값이 어디까지 내려가나'에 대한 말이라 시편을 아무리 늘려도 흩어짐 자체보다 좁아지지 않는다. 둘을 바꿔 쓰면 부품의 강도를 실제보다 높게 본다."
+    },
+    {
+     "heading": "계수 k 와 계산 예",
+     "body": "허용 하한은 x̄ − k·s 다. k 는 시편 수와 보증할 비율로 정해진다. 95 % 신뢰로 90 % 가 넘는 값을 말할 때 시편 3개면 6.16, 5개면 3.41, 10개면 2.35, 30개면 1.78 이다(정규분포 가정). 평균 911.4, s 15.7 MPa, 시편 5개면 911.4 − 3.41 × 15.7 = 858 MPa 다. 시편을 늘리면 k 가 작아져 같은 재료로도 더 높은 값을 쓸 수 있다."
+    },
+    {
+     "heading": "A-basis 와 B-basis",
+     "body": "항공 재료 자료(MMPDS)에서 B-basis 는 95 % 신뢰로 90 % 가, A-basis 는 99 % 가 넘는 값이다. 뜻은 위의 하한과 같지만 공식 값은 시편 수와 lot 수, 분포 검정을 따로 요구한다. 시편 몇 개로 계산한 값을 B-basis 라고 적으면 안 된다. 데이터시트의 typical 이나 평균값은 어느 쪽도 아니다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — Annealed",
+     "id": "C_0100"
+    }
+   ],
+   "refs": [
+    "NIST/SEMATECH e-Handbook of Statistical Methods, 7.2.6.3 Tolerance intervals for a normal distribution",
+    "MMPDS, Metallic Materials Properties Development and Standardization — A-basis · B-basis"
+   ],
+   "cta": {
+    "label": "시편 통계와 합격 판정 계산하기",
+    "href": "/tools?calc=stats"
+   }
+  },
+  "stress-ratio": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "stress-ratio-waves",
+     "body": "피로 시험은 응력을 올렸다 내렸다 되풀이한다. 이때 가장 작은 응력을 가장 큰 응력으로 나눈 값이 응력비 R 이다. 당김을 양수, 누름을 음수로 적는다. +300 과 −300 MPa 를 오가면 R = −1, 0 과 300 을 오가면 R = 0, 30 과 300 을 오가면 R = 0.1 이다."
+    },
+    {
+     "heading": "왜 비교하기 전에 맞춰야 하나",
+     "body": "어떤 자료는 R = −1 의 응력진폭(가운데에서 끝까지의 크기)을, 어떤 자료는 R = 0.1 의 최대응력을 적는다. 최대응력 600 MPa, R = 0.1 이면 진폭은 270 MPa 뿐이고 나머지는 늘 당겨져 있는 평균응력 330 MPa 다. 600 을 다른 자료의 진폭과 견주면 재료가 두 배 가까이 좋아 보인다."
+    },
+    {
+     "heading": "평균응력을 옮기는 법",
+     "body": "늘 당겨져 있는 응력(평균응력)이 크면 같은 진폭에서도 균열이 빨리 자란다. Goodman 식은 σa/(1 − σm/σu) 로 R = −1 의 진폭을 어림한다. 위의 예에서 인장강도가 1050 MPa 면 270/(1 − 330/1050) = 394 MPa 다. 결함에서 시작한 파단이면 Murakami 의 R 항을 쓰기도 하는데 답이 다르다. 쓴 식을 함께 적는다."
+    },
+    {
+     "heading": "run-out — 끝까지 안 깨진 시편",
+     "body": "정해 둔 횟수(흔히 10⁷ 회)까지 깨지지 않아 시험을 멈춘 시편을 run-out 이라 하고 그림에는 화살표로 표시한다. 그 응력에서 영원히 안 깨진다는 뜻이 아니라 그 횟수까지는 견뎠다는 뜻이다. 자료마다 멈춘 횟수가 다르므로 응력비와 함께 확인한다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — HIP",
+     "id": "C_0101"
+    }
+   ],
+   "refs": [
+    "Shigley's Mechanical Engineering Design — 평균응력과 피로 파손 기준",
+    "ASTM E466, Standard Practice for Conducting Force Controlled Constant Amplitude Axial Fatigue Tests of Metallic Materials"
+   ],
+   "cta": {
+    "label": "평균응력 보정 계산하기",
+    "href": "/tools?calc=meanstress"
+   }
+  },
+  "gauge-length": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "gauge-length",
+     "body": "인장 시험에서는 시편 가운데에 두 점을 찍고, 끊어진 뒤 두 점 사이가 얼마나 늘었는지 잰다. 두 점 사이의 처음 길이가 게이지 길이다. 연신율은 늘어난 길이를 이 길이로 나눈 값이라, 어디를 기준으로 쟀는지에 따라 같은 시편에서도 다른 숫자가 나온다."
+    },
+    {
+     "heading": "왜 짧을수록 크게 나오나",
+     "body": "금속은 끊어지기 직전 한 곳이 잘록해지고 그 자리만 크게 늘어난다. 게이지가 짧으면 잘록한 부분이 차지하는 몫이 커져 연신율이 크게 나온다. 같은 강이 지름의 4배(4D)로 재면 20 %, 5배(5D)로 재면 약 18.3 %, 10배로 재면 약 14 % 가 된다. 재료가 달라진 것이 아니다."
+    },
+    {
+     "heading": "규격마다 다른 기준",
+     "body": "ASTM E8 의 둥근 시편은 흔히 4D, ISO 6892-1 의 비례 시편은 5D(A 또는 A5 로 적음)를 쓴다. 판재는 50 mm 나 80 mm 처럼 길이를 고정하기도 한다. 데이터시트의 연신율을 요구값과 견주기 전에 A5, A50mm, 4D 같은 표기를 먼저 본다."
+    },
+    {
+     "heading": "환산과 한계",
+     "body": "ISO 2566-1 은 탄소강과 저합금강, ISO 2566-2 는 오스테나이트 스테인리스강의 환산식을 정한다. 알루미늄·티타늄·니켈 합금과 냉간가공재에는 쓰지 않는다. LPBF 재료는 환산보다 같은 게이지로 다시 재는 편이 확실하므로 시험을 맡길 때 게이지를 정해 준다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "AISI 316L (AM) — Stress-relieved",
+     "id": "C_0002"
+    }
+   ],
+   "refs": [
+    "ISO 2566-1:2021, Steel — Conversion of elongation values — Part 1: Carbon and low-alloy steels",
+    "ISO 2566-2:2021, Part 2: Austenitic steels",
+    "ASTM E8/E8M · ISO 6892-1"
+   ],
+   "cta": {
+    "label": "연신율 게이지 길이 환산하기",
+    "href": "/tools?calc=elongation"
+   }
+  },
+  "sqrt-area": {
+   "sections": [
+    {
+     "heading": "개요",
+     "figure": "sqrt-area",
+     "body": "피로 균열은 부품에서 가장 나쁜 한 곳에서 시작한다. LPBF 부품에서는 그 한 곳이 기공이나 덜 녹은 틈인 경우가 많다. √area 는 그 결함을 하중 방향에서 비췄을 때 생기는 그림자 넓이의 제곱근이며 단위는 µm 다. 지름 100 µm 인 둥근 기공이면 약 89 µm 다."
+    },
+    {
+     "heading": "식과 읽는 법",
+     "body": "피로한도(응력진폭, R = −1)는 σw = C·(HV + 120)/(√area)^(1/6) 이다. C 는 결함이 표면에 닿으면 1.43, 바로 아래면 1.41, 내부면 1.56 이다. 경도 320 HV 에 √area 89 µm 인 표면 결함이면 약 298 MPa 다. 6제곱근이라 결함이 두 배가 되어도 피로한도는 약 11 % 만 내려가고, 거꾸로 응력을 10 % 낮추면 견딜 수 있는 결함은 거의 두 배가 된다."
+    },
+    {
+     "heading": "LPBF 에서 쓰는 법",
+     "body": "CT 나 파단면에서 가장 큰 결함을 찾아 넣는다. 평균 기공 크기나 상대밀도로는 피로를 알 수 없다. 납작한 융합 불량은 층 면에 누워 있어, 쌓는 방향(Z)으로 당길 때 그림자가 가장 크다. 견뎌야 할 응력에서 거꾸로 풀면 파라미터 개발과 검사에서 쓸 최대 결함 크기가 나온다."
+    },
+    {
+     "heading": "쓰면 안 되는 곳",
+     "body": "√area 는 1000 µm 이하의 작은 결함에 쓴다. 거친 As-built 표면은 골이 이어져 있어 깊이 하나로 대신할 수 없다. HV 400 이 넘는 강에서는 맞지 않는 경우가 많다. 잔류응력도 들어 있지 않으므로 인장 잔류응력이 남아 있으면 실제 한도는 더 낮다."
+    }
+   ],
+   "example_materials": [
+    {
+     "label": "Ti-6Al-4V ELI (AM) — Annealed",
+     "id": "C_0100"
+    }
+   ],
+   "refs": [
+    "Y. Murakami, Metal Fatigue: Effects of Small Defects and Nonmetallic Inclusions",
+    "Metals 2021, 11, 964 (LPBF Ti-6Al-4V 적용)"
+   ],
+   "cta": {
+    "label": "결함 크기로 피로한도 계산하기",
+    "href": "/tools?calc=defect"
+   }
   }
  }
 }

@@ -36,21 +36,21 @@
       "typical": 230,
       "max": 230,
       "confidence": "handbook",
-      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님)."
+      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/"
     },
     "uts": {
       "min": 310,
       "typical": 310,
       "max": 310,
       "confidence": "handbook",
-      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님)."
+      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/"
     },
     "elongation": {
       "min": 29,
       "typical": 29,
       "max": 29,
       "confidence": "handbook",
-      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님)."
+      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/"
     },
     "modulus": {
       "min": 103,
@@ -64,7 +64,7 @@
       "typical": 120,
       "max": 120,
       "confidence": "handbook",
-      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님).",
+      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/",
       "scale": "HB",
       "source_scale": "HB",
       "source_value": 120,
@@ -101,13 +101,11 @@
       "provenance": "class:ASTM B265 Ti Gr11"
     },
     "electrical_conductivity": {
-      "min": 0.75,
-      "max": 2.25,
-      "typical": 1.5,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Titanium - Pure / CP Grades"
+      "min": 3.7,
+      "typical": 3.7,
+      "max": 3.7,
+      "confidence": "handbook",
+      "provenance": "교정: MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/"
     },
     "max_service_temp": {
       "min": 200,
@@ -263,7 +261,7 @@
     "Titanium - Pure / CP Grades",
     "Titanium-based"
   ],
-  "electrical_conductivity": 1.5,
+  "electrical_conductivity": 3.7,
   "max_service_temp": 400,
   "thermal_expansion": 8.8,
   "poisson_ratio": 0.34,
@@ -339,6 +337,20 @@
       "had_scalar": true,
       "val_scalar": 30
     },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 0.75,
+        "max": 2.25,
+        "typical": 1.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Titanium - Pure / CP Grades"
+      },
+      "had_scalar": true,
+      "val_scalar": 1.5
+    },
     "hardness": {
       "had_range": true,
       "val_range": {
@@ -351,8 +363,8 @@
       "had_scalar": true,
       "val_scalar": 120
     },
-    "_basis": "Titanium Grade 11(Ti-0.2Pd)의 200/295/30 은 인용 미상(단독 'Ti Grade 11' 170/240 은 B265 최소값). Gr11 = Gr1 + Pd — 대표값 인용(MakeItFrom)으로 교정. 두 base 를 이 entry 로 통합.",
-    "_src": "MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님).",
+    "_basis": "Titanium Grade 11(Ti-0.2Pd)의 200/295/30 은 인용 미상(단독 'Ti Grade 11' 170/240 은 B265 최소값). Gr11 = Gr1 + Pd — 대표값 인용(MakeItFrom)으로 교정. 두 base 를 이 entry 로 통합. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 47 µΩ·cm 를 %IACS 로 환산.",
+    "_src": "MakeItFrom — Grade 11 (3.7225, R52250) Titanium, annealed (310 / 230 / 29% / HB 120) · [경도 스케일] MakeItFrom Grade 11 annealed 120 HB — ASTM E140 에 Ti 환산표가 없어 Brinell 그대로 표기(HV 아님). · Metalcor Titanium Grade 11 data sheet (0.47 Ω·mm²/m, 20 °C) · https://www.metalcor.de/en/datenblatt/128/",
     "points": {
       "from": [
         [

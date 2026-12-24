@@ -97,85 +97,81 @@
       "provenance": "class:AA 2xxx Al-Cu"
     },
     "electrical_conductivity": {
-      "min": 45,
-      "max": 135,
-      "typical": 90,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "min": 7,
+      "typical": 7,
+      "max": 7,
+      "confidence": "handbook",
+      "provenance": "교정: Smiths High Performance ToughMet 3 data sheet (<7 %IACS · 38 W/m·°C · CTE 16.4×10⁻⁶/°C)"
     },
     "max_service_temp": {
-      "min": 100,
-      "max": 300,
-      "typical": 200,
+      "min": 297.5,
+      "max": 402.5,
+      "typical": 350,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "thermal_expansion": {
-      "min": 8.75,
-      "max": 26.25,
-      "typical": 17.5,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "min": 16.4,
+      "typical": 16.4,
+      "max": 16.4,
+      "confidence": "handbook",
+      "provenance": "교정: Smiths High Performance ToughMet 3 data sheet (<7 %IACS · 38 W/m·°C · CTE 16.4×10⁻⁶/°C)"
     },
     "poisson_ratio": {
-      "min": 0.3,
-      "max": 0.38,
+      "min": 0.32,
+      "max": 0.36,
       "typical": 0.34,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "specific_heat": {
-      "min": 192.5,
-      "max": 577.5,
-      "typical": 385,
+      "min": 323,
+      "max": 437,
+      "typical": 380,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "melting_point": {
-      "min": 541.5,
-      "max": 1624.5,
-      "typical": 1083,
+      "min": 994.5,
+      "max": 1345.5,
+      "typical": 1170,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "price_per_kg": {
-      "min": 4.5,
-      "max": 13.5,
-      "typical": 9,
+      "min": 15.3,
+      "max": 20.7,
+      "typical": 18,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "price_per_cm3": {
-      "min": 0.0405,
-      "max": 0.1215,
-      "typical": 0.081,
+      "min": 0.1377,
+      "max": 0.1863,
+      "typical": 0.162,
       "n": 0,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper Alloy - Cu-Ni"
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Copper Alloy - Cu-Ni"
     },
     "delivered_price_per_kg": {
-      "min": 10.68,
-      "max": 10.68,
-      "typical": 10.68,
+      "min": 21.36,
+      "max": 21.36,
+      "typical": 21.36,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 9 × condition 1.13 × form 1.05 × grade 1 = 10.68 USD/kg"
+      "provenance": "raw 18 × condition 1.13 × form 1.05 × grade 1 = 21.36 USD/kg"
     }
   },
   "composition": {
@@ -223,8 +219,8 @@
     ]
   ],
   "machinability": "Good",
-  "weldability": "Fair",
-  "corrosion_resistance": "Good",
+  "weldability": "Good",
+  "corrosion_resistance": "Excellent",
   "industry_note": "Cu-15Ni-8Sn 스피노달 경화 구리합금(Materion ToughMet 3). 냉간가공 뒤 스피노달 분해로 강화되어 베릴륨 없이도 고강도, 내마모, 내갤링 특성을 갖고 해수·사워 환경과도 잘 맞는다. 비자성이며 가공성이 좋아 굴착 장비·항공 착륙장치 부싱, 베어링, 해양 장비 부품에 쓰인다.",
   "meta": {
     "reference": true,
@@ -262,22 +258,22 @@
     "Copper Alloy - Cu-Ni",
     "Copper-based"
   ],
-  "electrical_conductivity": 90,
-  "max_service_temp": 200,
-  "thermal_expansion": 17.5,
+  "electrical_conductivity": 7,
+  "max_service_temp": 350,
+  "thermal_expansion": 16.4,
   "poisson_ratio": 0.34,
-  "specific_heat": 385,
-  "melting_point": 1083,
-  "price_per_kg": 9,
-  "price_per_cm3": 0.081,
+  "specific_heat": 380,
+  "melting_point": 1170,
+  "price_per_kg": 18,
+  "price_per_cm3": 0.162,
   "popularity": 2.73,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1.2,
   "price_condition_factor": 1.13,
   "price_form_factor": 1.05,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 10.68,
-  "total_cost_estimate": 20.29,
+  "delivered_price_per_kg": 21.36,
+  "total_cost_estimate": 40.58,
   "tolerance_class": "IT10-12",
   "rohs_compliant": true,
   "rohs_basis": "declared_within_limits",
@@ -303,6 +299,49 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.95,
+        "max": 8.05,
+        "typical": 7,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy - Cu-Ni"
+      },
+      "had_scalar": true,
+      "val_scalar": 7
+    },
+    "thermal_expansion": {
+      "had_range": true,
+      "val_range": {
+        "min": 14.025,
+        "max": 18.975,
+        "typical": 16.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy - Cu-Ni"
+      },
+      "had_scalar": true,
+      "val_scalar": 16.5
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 순동 계열값 90 %IACS · 융점 1083 °C 를 물려받았다. Ni 15 % · Sn 8 % 합금이다.",
+    "_src": "Smiths High Performance ToughMet 3 data sheet (<7 %IACS · 38 W/m·°C · CTE 16.4×10⁻⁶/°C)",
+    "points": {
+      "from": [
+        [
+          9,
+          655,
+          730,
+          18,
+          144,
+          192,
+          38
+        ]
       ]
     }
   }

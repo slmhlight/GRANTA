@@ -51,10 +51,11 @@
       "confidence": "measured"
     },
     "elongation": {
-      "min": 24.5,
+      "min": 21,
       "typical": 24.5,
-      "max": 24.5,
-      "confidence": "handbook",
+      "max": 28,
+      "n": 8,
+      "confidence": "measured",
       "provenance": "교정: EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %)"
     },
     "modulus": {
@@ -230,8 +231,58 @@
     "poisson": 0.32,
     "vendor_count": 5,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M 290",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "직접 Aging 595 °C·2 h, Ar, 서랭",
+        "xy": [
+          840,
+          1090,
+          21
+        ],
+        "z": [
+          810,
+          1030,
+          27
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-k500-eos-m-290-60um"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-4",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "직접 Aging 595 °C·2 h, Ar, 서랭",
+        "xy": [
+          840,
+          1085,
+          22
+        ],
+        "z": [
+          785,
+          1020,
+          28
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-k500-eos-m-400-4-60um"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 840,
+        "uts": 1087.5,
+        "el": 21.5
+      },
+      "z": {
+        "ys": 797.5,
+        "uts": 1025,
+        "el": 27.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
   "fatigue_strength": 370,
@@ -254,7 +305,7 @@
   "families": [
     "Metal",
     "Nickel Alloy",
-    "Copper-based",
+    "Nickel-based",
     "Superalloy"
   ],
   "fatigue_estimated": false,

@@ -93,6 +93,8 @@ export interface Material {
   rohs_basis?: 'declared_within_limits' | 'declared_exceeds' | 'no_regulated_element_data' | 'no_composition';
   /** R16: REACH SVHC / EU 규제 우려 항목 목록. 합금에 Pb/Cd/Be/Co/Ni-allergen 등 있으면 노출. */
   svhc_concerns?: string[];
+  /** 안정 ID (MET-0183 …) — 빌드 순서가 바뀌어도 같다. */
+  stable_id?: string;
   popularity?: number | null; // 0–5, 산업 사용 빈도 휴리스틱 (5 = 가장 흔히 쓰이는 표준 합금)
   /** R20: Tensile properties at elevated temperature. E (Young's modulus, GPa) 추가. */
   elevated_temp?: Array<{ temp: number; ys?: number | null; uts?: number | null; E?: number | null }>;
@@ -168,7 +170,7 @@ export interface Material {
     /** AUD R02 — 취성 재료: 항복점이 없어 yield_strength 를 비운 이유. */
     no_yield?: string;
     /** R144c — Standard spec refs (AMS, ASTM, ASME, DNV, EN, DIN, JIS, MIL, UNS, API, NACE) extracted from name+heat_treatment+sources. */
-    specs?: Array<{ id: string; org: 'AMS' | 'ASTM' | 'ASME' | 'DNV' | 'EN' | 'DIN' | 'JIS' | 'MIL' | 'UNS' | 'API' | 'NACE' | 'OTHER'; grade?: string; description?: string }>;
+    specs?: Array<{ id: string; org: 'AMS' | 'ASTM' | 'ASME' | 'DNV' | 'EN' | 'DIN' | 'JIS' | 'MIL' | 'UNS' | 'API' | 'NACE' | 'OTHER'; grade?: string; description?: string; wrought?: boolean }>;
     applications?: string[] | string;
     /** R146 — Q2 2026 verified price (YYYY-MM format) — UI 에 ✓ verified 2026-04 badge 표시. */
     price_verified_date?: string;
@@ -182,6 +184,10 @@ export interface Material {
     anisotropic?: boolean;
     anisotropy_note?: string;
     anisotropy_reduced?: boolean;
+    /** LPBF — 제조사 자료의 방향별 가운데값 (가로 XY · 세로 Z). 항복·인장 MPa, 연신 %. */
+    directions?: Partial<Record<'xy' | 'z', { ys?: number; uts?: number; el?: number }>>;
+    /** LPBF — 이 상태에 묶인 제조사 데이터시트. xy·z 는 [항복, 인장, 연신], lxy·lz 는 그 자료가 적은 항복 최저. */
+    datasheets?: Array<{ by: string; on: string; t?: number; post: string; cycle?: string; xy: (number | null)[] | null; z: (number | null)[] | null; lxy?: number; lz?: number; url?: string }>;
     /** 복합재 적층 — 섬유 체적분율(0~1) · 적층 방향(UD 0° 등). W4-2b. */
     fiber_vf?: number;
     ply_direction?: string;
@@ -379,6 +385,8 @@ export const FAMILY_TREE: FamilyGroup[] = [
       'Aluminum - Mg-Si Alloys (6xxx)',
       'Aluminum - Zn Alloys (7xxx)',
       'Aluminum - Si Alloys (cast/AM 3xx·4xx)',
+      'Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)',
+      'Aluminum - Lithium',
     ],
   },
   {
@@ -483,6 +491,7 @@ export const SUBCATEGORY_COLORS: Record<string, string> = {
   'Aluminum - Mn Alloys (3xxx)': '#FCD34D',
   'Aluminum - Mg Alloys (5xxx)': '#FDE68A',
   'Aluminum - Pure/Other': '#FEF3C7',
+  'Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)': '#D97706',
   'Titanium - Pure/Other': '#8B5CF6',
   'Nickel Superalloy': '#A78BFA',
   'Nickel - Inconel Superalloy': '#C4B5FD',

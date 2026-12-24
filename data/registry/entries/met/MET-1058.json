@@ -36,24 +36,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 490,
+      "min": 515,
       "max": 537,
-      "typical": 515,
-      "n": 7,
+      "typical": 537,
+      "n": 4,
       "confidence": "measured"
     },
     "uts": {
       "min": 780,
-      "max": 845,
-      "typical": 814.5,
-      "n": 7,
+      "max": 814.5,
+      "typical": 784,
+      "n": 4,
       "confidence": "measured"
     },
     "elongation": {
       "min": 34.5,
-      "max": 41.6,
-      "typical": 40,
-      "n": 10,
+      "max": 40,
+      "typical": 38.3,
+      "n": 6,
       "confidence": "measured"
     },
     "modulus": {
@@ -72,9 +72,9 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 206,
-      "max": 283,
-      "typical": 247,
+      "min": 215,
+      "max": 295,
+      "typical": 258,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.48·σy (Special Metals fatigue data)"
@@ -229,15 +229,6 @@
       206,
       null,
       10.1
-    ],
-    [
-      8.69,
-      493,
-      845,
-      41.6,
-      206,
-      null,
-      10.1
     ]
   ],
   "machinability": "Poor",
@@ -252,23 +243,31 @@
     "poisson": 0.31,
     "vendor_count": 6,
     "anisotropy": true,
-    "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "_r173_note_applied": true,
-    "specs": [
+    "datasheets": [
       {
-        "id": "AMS 5750",
-        "org": "AMS"
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          537,
+          784,
+          38.3
+        ],
+        "lz": 520,
+        "url": "https://velo3d.com/pdfs/hastelloy-c22-datasheet.pdf"
       }
-    ]
+    ],
+    "anisotropic": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 247,
+  "fatigue_strength": 258,
   "density": 8.69,
-  "yield_strength": 515,
-  "uts": 814.5,
-  "elongation": 40,
+  "yield_strength": 537,
+  "uts": 784,
+  "elongation": 38.3,
   "modulus": 206,
   "hardness": null,
   "thermal_conductivity": 10.1,

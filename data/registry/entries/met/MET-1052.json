@@ -169,8 +169,56 @@
     "poisson": null,
     "vendor_count": 8,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          915,
+          1235,
+          15
+        ],
+        "z": [
+          775,
+          1150,
+          24
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "as-built",
+        "xy": [
+          980,
+          1310,
+          13.5
+        ],
+        "z": [
+          800,
+          1070,
+          29.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 947.5,
+        "uts": 1272.5,
+        "el": 14.2
+      },
+      "z": {
+        "ys": 787.5,
+        "uts": 1110,
+        "el": 26.8
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 72,
   "fatigue_strength": 439,

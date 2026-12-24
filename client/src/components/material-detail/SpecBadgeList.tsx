@@ -11,6 +11,8 @@ export interface Spec {
   id: string;
   org: string;
   description?: string;
+  /** LPBF 재료에 붙은 가공재·주조재 규격 — LPBF 부품의 구매 규격이 아니다. */
+  wrought?: boolean;
   /** Optional vendor / standards-body URL where this spec can be purchased / viewed. */
   url?: string;
 }
@@ -90,8 +92,9 @@ function SpecBadge({ spec, color }: { spec: Spec; color: { color: string; bg: st
 
 export function SpecBadgeList({ specs, colorMap, maxInline = 8 }: SpecBadgeListProps) {
   if (!specs || specs.length === 0) return null;
-  const inline = specs.slice(0, maxInline);
-  const overflow = specs.slice(maxInline);
+  const own = specs.filter((s) => !s.wrought), ref = specs.filter((s) => s.wrought);
+  const inline = own.slice(0, maxInline);
+  const overflow = own.slice(maxInline);
   return (
     <div className="flex flex-wrap gap-1 mt-1.5">
       {inline.map((s) => (
@@ -119,6 +122,12 @@ export function SpecBadgeList({ specs, colorMap, maxInline = 8 }: SpecBadgeListP
             </div>
           </PopoverContent>
         </Popover>
+      )}
+      {ref.length > 0 && (
+        <span className="flex flex-wrap items-center gap-1 text-[9.5px] text-muted-foreground" title="같은 합금의 단조·압연·주조 재료 규격입니다. LPBF 부품의 구매 사양에 옮겨 적지 마세요.">
+          가공재 규격(비교용):
+          {ref.map((s) => <SpecBadge key={s.id} spec={s} color={FALLBACK} />)}
+        </span>
       )}
     </div>
   );

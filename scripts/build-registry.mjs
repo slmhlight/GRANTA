@@ -315,13 +315,23 @@ try {
         }
         // R226g/축1b — per-property 인용: 기존 스키마의 provenance(R129, UI tooltip 노출)에 교정 출처(src)를 스탬프.
         //   spec-min 교정(basis_kind)은 basis 필드(R139b 'min_spec')로 의미 명시 — A/B-basis(축4a) 실사용 시작.
-        r.ranges[p] = { min: rg[p], typical: rg[p], max: rg[p], confidence: 'handbook', provenance: rg.src ? `교정: ${rg.src}` : 'r226-correction', ...(rg.basis_kind ? { basis: rg.basis_kind } : {}) };
+        /* LPBF 상태의 대표값을 한 데이터시트의 행으로 고칠 때도 다른 제조사 값의 폭은 남긴다 — 지우면 요구값에 못 미치는 자료가 있다는 사실이 사라진다. */
+        const old = r.ranges[p], keep = r.tier === 'curated' && r.meta?.datasheets && old?.n >= 3 && old.min <= rg[p] && rg[p] <= old.max;
+        r.ranges[p] = { min: keep ? old.min : rg[p], typical: rg[p], max: keep ? old.max : rg[p], ...(keep ? { n: old.n } : {}), confidence: keep ? 'measured' : rg.derived?.includes(p) ? 'derived' : 'handbook', ...(rg.derived?.includes(p) ? { estimated: true } : {}), provenance: rg.src ? `교정: ${rg.src}` : 'r226-correction', ...(rg.basis_kind ? { basis: rg.basis_kind } : {}) };
         r[p] = rg[p];   // top-level scalar (MaterialDetail·audit 가 ranges.typical ?? scalar 로 읽음)
       }
       if (hardnessMeta && r.ranges.hardness) Object.assign(r.ranges.hardness, hardnessMeta);
       ch._basis = rg.basis; ch._src = rg.src;
       // points[] = CSV 합성 조건값 → 교정 ranges 로부터 재생성 (레지스트리 자체를 self-consistent 로). 원본은 _corrections.points 보존.
-      if (r.points) {
+      const PT_COLS = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];
+      const ptTouched = PT_COLS.filter(p => p in ch);
+      if (r.points && ptTouched.length === 1 && ptTouched[0] === 'thermal_conductivity') {
+        // 열전도도만 고치면 강도·연신의 산포는 원자료 그대로다 — 그 열만 바꿔 분포를 남긴다.
+        ch.points = { from: r.points };
+        ch._rawPoints = true;   // 나머지 열은 원자료라 4d 정합 검사를 받아야 한다
+        const tc = typeof rg.thermal_conductivity === 'number' ? rg.thermal_conductivity : null;
+        r.points = r.points.map(pt => [...pt.slice(0, 6), tc]);
+      } else if (r.points) {
         ch.points = { from: r.points };
         const PO = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];
         r.points = [PO.map(p => { const v = r.ranges && r.ranges[p] && r.ranges[p].typical; return (typeof v === 'number' && isFinite(v)) ? v : null; })];
@@ -386,7 +396,7 @@ try {
     //     points 가 stale 원시(CSV 합성·오염)행으로 남은 entry 99건 (예: Be-Cu points=순수 Be 값 ρ1.86·E310,
     //     AISI 5140 Annealed points σy624.8=합성 vs ranges 260~340=실제). 표(ranges)와 Ashby(points)가 다른
     //     이야기를 하지 않도록 typical 단일행으로 재생성. ch.points 추적 → round-trip 무손실.
-    if (!ch.points && Array.isArray(r.points) && r.points.length && r.ranges) {
+    if ((!ch.points || ch._rawPoints) && Array.isArray(r.points) && r.points.length && r.ranges) {
       const PO = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];
       /* AUD-3 D06 (2026-09-22) — 허용오차가 너무 컸다: 절대 바닥 0.51 이 밀도(7.83±0.51)를 거의 무검사로 만들고,
          2% 상대는 4340 소둔 σy(점 540 vs 범위 415~530)를 1.9% 로 통과시켰다. 1% 상대 + 정수 반올림 바닥은 정수로 실리는
@@ -403,11 +413,12 @@ try {
         }
       }
       if (stale) {
-        ch.points = { from: r.points };
+        ch.points ??= { from: r.points };
         ch._points_resync = 'points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성';
         r.points = [PO.map(p => { const v = r.ranges[p] && r.ranges[p].typical; return (typeof v === 'number' && isFinite(v)) ? v : null; })];
       }
     }
+    delete ch._rawPoints;
     if (Object.keys(ch).length) { r._corrections = ch; corrApplied++; }
   }
 } catch (e) { console.log('⚠ 교정 로드 실패:', e.message); }
@@ -472,7 +483,7 @@ for (const cc of fs.readdirSync(entriesRoot)) {
     if (rec._corrections) {
       const c = rec._corrections;
       if (c.composition) { if (c.composition.from == null) delete rec.composition; else rec.composition = c.composition.from; }
-      for (const p of Object.keys(c)) {
+      for (const p of Object.keys(c).reverse()) {   // 위치는 앞선 삭제가 끝난 상태의 것이라 거꾸로 되돌린다
         if (['composition', 'subcategory', 'points', 'sources', 'aliases', 'fields', 'industry_note', '_basis', '_src', 'points_stale'].includes(p) || !c[p] || c[p].had_range === undefined) continue;
         if (c[p].had_range) putAt(rec.ranges, p, c[p].val_range === undefined ? null : c[p].val_range, c[p].range_pos); else delete rec.ranges[p];
         if (c[p].had_scalar) putAt(rec, p, c[p].val_scalar === undefined ? null : c[p].val_scalar, c[p].scalar_pos); else delete rec[p];

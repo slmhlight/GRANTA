@@ -72,11 +72,11 @@
       "confidence": "handbook"
     },
     "thermal_conductivity": {
-      "min": 380,
-      "max": 380,
-      "typical": 380,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 327,
+      "typical": 327,
+      "max": 327,
+      "confidence": "handbook",
+      "provenance": "교정: Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu·CuCP"
     },
     "fatigue_strength": {
       "min": 45,
@@ -104,13 +104,11 @@
       "provenance": "class:ASM Vol.2 Cu alloys general"
     },
     "electrical_conductivity": {
-      "min": 45,
-      "max": 135,
-      "typical": 90,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Copper"
+      "min": 89,
+      "typical": 89,
+      "max": 89,
+      "confidence": "handbook",
+      "provenance": "교정: Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu·CuCP"
     },
     "max_service_temp": {
       "min": 100,
@@ -219,7 +217,7 @@
       20,
       117,
       75,
-      380
+      327
     ],
     [
       8.96,
@@ -228,7 +226,7 @@
       7,
       117,
       75,
-      380
+      327
     ],
     [
       8.96,
@@ -237,7 +235,7 @@
       5,
       117,
       null,
-      380
+      327
     ],
     [
       8.96,
@@ -246,7 +244,7 @@
       5,
       117,
       null,
-      380
+      327
     ],
     [
       8.96,
@@ -255,7 +253,7 @@
       45,
       117,
       null,
-      380
+      327
     ],
     [
       8.96,
@@ -264,7 +262,7 @@
       48,
       117,
       null,
-      380
+      327
     ],
     [
       8.96,
@@ -273,7 +271,7 @@
       20,
       117,
       75,
-      380
+      327
     ],
     [
       8.96,
@@ -282,7 +280,7 @@
       7,
       117,
       75,
-      380
+      327
     ]
   ],
   "machinability": "Poor",
@@ -297,8 +295,74 @@
     "poisson": 0.34,
     "vendor_count": 5,
     "anisotropy": true,
+    "limitations": "열전도도 327 W/m·K 는 상대밀도 96 % 인 Renishaw 시편을 잰 값이다. 순동 As-built 의 전기전도도는 장비 출력에 따라 80–101 %IACS 로 크게 다르므로(EOS), 쓰려는 장비의 값을 받는다.",
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 20,
+        "post": "as-built",
+        "xy": [
+          180,
+          200,
+          5
+        ],
+        "z": [
+          180,
+          200,
+          5
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copper-cu-eos-m-290-20um"
+      },
+      {
+        "by": "EOS",
+        "on": "M290 1kW CuCP",
+        "t": 40,
+        "post": "as-built",
+        "xy": [
+          155,
+          230,
+          45
+        ],
+        "z": [
+          160,
+          225,
+          48
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copper-cucp-eos-m-290-1kw-40um"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          155,
+          212,
+          20
+        ],
+        "z": [
+          123,
+          139,
+          7
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 155,
+        "uts": 212,
+        "el": 20
+      },
+      "z": {
+        "ys": 160,
+        "uts": 200,
+        "el": 7
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 80,
   "fatigue_strength": 56,
@@ -308,7 +372,7 @@
   "elongation": 20,
   "modulus": 117,
   "hardness": 75,
-  "thermal_conductivity": 380,
+  "thermal_conductivity": 327,
   "impact_strength": 80,
   "manufacturer": "EOS, Renishaw",
   "process": "LPBF",
@@ -319,7 +383,7 @@
     "Copper",
     "Copper-based"
   ],
-  "electrical_conductivity": 90,
+  "electrical_conductivity": 89,
   "max_service_temp": 200,
   "thermal_expansion": 17.5,
   "poisson_ratio": 0.34,
@@ -362,6 +426,110 @@
           "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-copper-cu",
           "verified": true
         }
+      ]
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 380,
+        "max": 380,
+        "typical": 380,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 380
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 45,
+        "max": 135,
+        "typical": 90,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Copper"
+      },
+      "had_scalar": true,
+      "val_scalar": 90
+    },
+    "_basis": "As-built — 열전도 가로 321·세로 333 W/m·K, 전기전도 가로 91·세로 87 %IACS(Renishaw). EOS 는 400 W 장비 80·1 kW 장비 약 101 %IACS 로 장비 출력에 따라 다르다.",
+    "_src": "Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu·CuCP",
+    "points": {
+      "from": [
+        [
+          8.96,
+          155,
+          212,
+          20,
+          117,
+          75,
+          380
+        ],
+        [
+          8.96,
+          160,
+          200,
+          7,
+          117,
+          75,
+          380
+        ],
+        [
+          8.96,
+          180,
+          200,
+          5,
+          117,
+          null,
+          380
+        ],
+        [
+          8.96,
+          180,
+          200,
+          5,
+          117,
+          null,
+          380
+        ],
+        [
+          8.96,
+          155,
+          230,
+          45,
+          117,
+          null,
+          380
+        ],
+        [
+          8.96,
+          160,
+          225,
+          48,
+          117,
+          null,
+          380
+        ],
+        [
+          8.96,
+          155,
+          212,
+          20,
+          117,
+          75,
+          380
+        ],
+        [
+          8.96,
+          123,
+          139,
+          7,
+          117,
+          75,
+          380
+        ]
       ]
     }
   }

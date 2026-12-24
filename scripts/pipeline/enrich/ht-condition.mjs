@@ -21,7 +21,8 @@ export function htConditionMultiplier(m) {
   const name = String(m.name || '').toLowerCase();
   const ht = String(m.heat_treatment || '').toLowerCase();
   const sub = String(m.subcategory || '').toLowerCase();
-  const combined = name + ' ' + ht;
+  /* LPBF 데이터시트의 'Solution Age' 는 Solution treatment 뒤 Aging 까지 마친 상태다 — 그대로 두면 아래 규칙이 'solution' 만 보고 연한 상태로 읽는다. */
+  const combined = (name + ' ' + ht).replace(/solution\s*\+?\s*age\b/g, 'solution + aged');
 
   /* R155b — Aluminum detection at TOP. Spring steel regex `\b5\d{3}\b` 와 alloy steel `\b5\d{3}\b`
      이 AA 5xxx Al alloy 와 충돌 → 사전에 Al alloy 임을 식별하면 직접 Al branch 로 jump.

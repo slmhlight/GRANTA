@@ -98,15 +98,6 @@
       "confidence": "class",
       "provenance": "class:ASM Vol.2 Refractory"
     },
-    "electrical_conductivity": {
-      "min": 15.5,
-      "max": 46.5,
-      "typical": 31,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "class:Refractory Metal"
-    },
     "max_service_temp": {
       "min": 500,
       "max": 1500,
@@ -220,15 +211,6 @@
       200,
       250,
       54
-    ],
-    [
-      16.8,
-      440,
-      580,
-      15,
-      200,
-      240,
-      54
     ]
   ],
   "machinability": "Fair",
@@ -270,7 +252,6 @@
     "Refractory Metal",
     "Refractory"
   ],
-  "electrical_conductivity": 31,
   "max_service_temp": 1000,
   "thermal_expansion": 5.5,
   "poisson_ratio": 0.3,
@@ -289,5 +270,47 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 15.5,
+        "max": 46.5,
+        "typical": 31,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Refractory Metal"
+      },
+      "had_scalar": true,
+      "val_scalar": 31,
+      "range_pos": 10,
+      "scalar_pos": 37
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 내화금속 일괄값 31 %IACS(텅스텐 수준)를 물려받았다. Ta-10W 의 비저항은 자료마다 13~40 µΩ·cm 로 갈려 확정할 수 없어 비운다.",
+    "_src": "ATI Ta10W technical data sheet v5 (비저항 미수록)",
+    "points": {
+      "from": [
+        [
+          16.8,
+          480,
+          620,
+          20,
+          200,
+          250,
+          54
+        ],
+        [
+          16.8,
+          440,
+          580,
+          15,
+          200,
+          240,
+          54
+        ]
+      ]
+    }
+  }
 }

@@ -160,8 +160,130 @@
     "poisson": null,
     "vendor_count": 8,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "stress-relieved (SR1)",
+        "cycle": "1150 °C·1 h, Ar, 노냉",
+        "xy": [
+          720,
+          1175,
+          18.5
+        ],
+        "z": [
+          695,
+          1150,
+          20
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "stress-relieved (SR2)",
+        "cycle": "1050 °C·1 h, Ar, 공랭 (예열한 로에 넣음)",
+        "xy": [
+          865,
+          1280,
+          12
+        ],
+        "z": [
+          825,
+          1235,
+          19.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "stress-relieved (SR1) + simulated firing",
+        "cycle": "1150 °C·1 h + 950 °C·15 min",
+        "xy": [
+          635,
+          1055,
+          9.5
+        ],
+        "z": [
+          625,
+          1050,
+          12.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "stress-relieved (SR1)",
+        "cycle": "1150 °C·1 h, Ar, 노냉",
+        "xy": [
+          745,
+          1210,
+          19
+        ],
+        "z": [
+          695,
+          1115,
+          22.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "stress-relieved (SR2)",
+        "cycle": "1050 °C·1 h, Ar, 공랭 (예열한 로에 넣음)",
+        "xy": [
+          900,
+          1330,
+          9
+        ],
+        "z": [
+          820,
+          1130,
+          21.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "stress-relieved (SR1) + simulated firing",
+        "cycle": "1150 °C·1 h + 950 °C·15 min",
+        "xy": [
+          655,
+          1070,
+          9.5
+        ],
+        "z": [
+          630,
+          1015,
+          9
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_remaniumstar_400W_CMDS_20241107_RevC.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 732.5,
+        "uts": 1192.5,
+        "el": 10.8
+      },
+      "z": {
+        "ys": 695,
+        "uts": 1122.5,
+        "el": 19.8
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 80,
   "fatigue_strength": 346,

@@ -67,21 +67,21 @@
       "min": 830,
       "max": 1115,
       "typical": 940,
-      "n": 54,
+      "n": 62,
       "confidence": "measured"
     },
     "uts": {
       "min": 955,
       "max": 1185,
       "typical": 1035,
-      "n": 64,
+      "n": 62,
       "confidence": "measured"
     },
     "elongation": {
       "min": 8,
       "max": 23,
       "typical": 15,
-      "n": 85,
+      "n": 82,
       "confidence": "measured"
     },
     "modulus": {
@@ -449,24 +449,6 @@
     ],
     [
       4.43,
-      915,
-      1010,
-      13.8,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
-      850,
-      990,
-      15.4,
-      114,
-      null,
-      6.7
-    ],
-    [
-      4.43,
       905,
       1005,
       16,
@@ -658,9 +640,393 @@
     "poisson": 0.34,
     "vendor_count": 71,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 100",
+        "t": 30,
+        "post": "stress-relieved",
+        "xy": [
+          960,
+          1060,
+          12
+        ],
+        "z": [
+          930,
+          1040,
+          14
+        ],
+        "lxy": 920,
+        "lz": 890,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 200",
+        "t": 30,
+        "post": "stress-relieved",
+        "xy": [
+          1025,
+          1120,
+          13
+        ],
+        "z": [
+          1040,
+          1130,
+          15
+        ],
+        "lxy": 985,
+        "lz": 965,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Dual",
+        "t": 30,
+        "post": "stress-relieved",
+        "xy": [
+          940,
+          1045,
+          19
+        ],
+        "z": [
+          950,
+          1040,
+          19
+        ],
+        "lxy": 920,
+        "lz": 910,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Factory 500",
+        "t": 60,
+        "post": "stress-relieved",
+        "xy": [
+          960,
+          1060,
+          17
+        ],
+        "z": [
+          950,
+          1060,
+          18
+        ],
+        "lxy": 945,
+        "lz": 920,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          920,
+          1010,
+          15.5
+        ],
+        "z": [
+          915,
+          1005,
+          15
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          940,
+          1015,
+          16
+        ],
+        "z": [
+          940,
+          1015,
+          14.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 120,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          945,
+          1035,
+          16
+        ],
+        "z": [
+          950,
+          1035,
+          16.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR2)",
+        "cycle": "840 °C·2 h, Ar, 노냉",
+        "xy": [
+          995,
+          1050,
+          13.5
+        ],
+        "z": [
+          995,
+          1050,
+          14.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          915,
+          1015,
+          16.5
+        ],
+        "z": [
+          915,
+          1005,
+          17
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti64_400W_CMDS_20241018_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "X Line 2000R",
+        "t": 60,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          925,
+          1015,
+          13.3
+        ],
+        "z": [
+          865,
+          990,
+          13.7
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/Xline_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 60,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          905,
+          1005,
+          16
+        ],
+        "z": [
+          830,
+          965,
+          16
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 60,
+        "post": "stress-relieved (SR2)",
+        "cycle": "840 °C·2 h, Ar, 노냉",
+        "xy": [
+          907,
+          1025,
+          14
+        ],
+        "z": [
+          840,
+          990,
+          11
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 120,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          900,
+          1005,
+          15.5
+        ],
+        "z": [
+          830,
+          970,
+          14.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_TI64_1kW_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "stress-relieved",
+        "xy": [
+          970,
+          1060,
+          15
+        ],
+        "z": [
+          960,
+          1060,
+          15
+        ],
+        "lxy": 955,
+        "lz": 940,
+        "url": "https://www.3dsystems.com/sites/default/files/2022-11/3d-systems-laserform-ti-gr23%28a%29-datasheet-usen-2022-11-08-a-print.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW coarse)",
+        "t": 120,
+        "post": "stress-relieved",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          870,
+          970,
+          15.5
+        ],
+        "z": [
+          835,
+          955,
+          13.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_COARSE_Ti64_400W_CMDS_20241112_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          920,
+          1010,
+          15.5
+        ],
+        "z": [
+          915,
+          1005,
+          15
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "stress-relieved (SR2)",
+        "cycle": "850 °C·1.5 h, Ar, 노냉",
+        "xy": [
+          940,
+          1030,
+          14.5
+        ],
+        "z": [
+          945,
+          1025,
+          14.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR1)",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          940,
+          1015,
+          16
+        ],
+        "z": [
+          940,
+          1015,
+          14.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR2)",
+        "cycle": "850 °C·1.5 h, Ar, 노냉",
+        "xy": [
+          945,
+          1030,
+          15
+        ],
+        "z": [
+          940,
+          1030,
+          14
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "stress-relieved (SR3)",
+        "cycle": "730 °C·2 h, Ar, 노냉",
+        "xy": [
+          1080,
+          1135,
+          12
+        ],
+        "z": [
+          1075,
+          1130,
+          11.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Rematitan_400W_CMDS_20240712_RevA.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 940,
+        "uts": 1027.5,
+        "el": 15.5
+      },
+      "z": {
+        "ys": 940,
+        "uts": 1020,
+        "el": 14.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
+    "specs": [
+      {
+        "id": "ASTM F3001",
+        "org": "ASTM"
+      }
+    ]
   },
   "fracture_toughness": 75,
   "fatigue_strength": 525,

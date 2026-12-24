@@ -79,93 +79,41 @@
       "typical": 540,
       "n": 0,
       "confidence": "handbook",
-      "provenance": "handbook:hand-verified override — HP 9-4-30 (ultra-high-strength low-alloy steel) — σf ~540 (peak σy=1240, ratio 0.44). CSV의 145 mock 정정.",
-      "estimated": false
+      "provenance": "handbook:hand-verified override — HP 9-4-30 (ultra-high-strength low-alloy steel) — σf ~540 (peak σy=1240, ratio 0.44). CSV의 145 mock 정정."
     },
     "impact_strength": {
-      "min": 200,
-      "max": 500,
-      "typical": 325,
+      "min": 37.5,
+      "max": 150,
+      "typical": 87.5,
       "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:9ni × HT:fully annealed (f×0.5, i×2.5)",
       "estimated": true,
-      "base_n": 3,
-      "base_value": 130,
+      "confidence": "class",
+      "provenance": "class:Iron-based generic × HT:fully annealed (i×2.5)",
+      "base_value": 35,
       "base_range": [
-        80,
-        200
+        15,
+        60
       ],
       "factor": 2.5,
       "condition": "fully annealed",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 234,
-      "max": 234,
+      "min": 180,
+      "max": 306,
       "typical": 234,
       "n": 0,
+      "confidence": "class",
+      "provenance": "class:ASTM A553 9% Ni LNG × HT:fully annealed (k×1.8)",
       "estimated": true,
-      "confidence": "derived",
       "base_value": 130,
+      "base_range": [
+        100,
+        170
+      ],
       "factor": 1.8,
       "condition": "fully annealed",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:fully annealed (k×1.8)"
-    },
-    "electrical_conductivity": {
-      "min": 7,
-      "max": 7,
-      "typical": 7,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
-    },
-    "max_service_temp": {
-      "min": 200,
-      "max": 200,
-      "typical": 200,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
-    },
-    "thermal_expansion": {
-      "min": 12,
-      "max": 12,
-      "typical": 12,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
-    },
-    "poisson_ratio": {
-      "min": 0.29,
-      "max": 0.29,
-      "typical": 0.29,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
-    },
-    "specific_heat": {
-      "min": 470,
-      "max": 470,
-      "typical": 470,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
-    },
-    "melting_point": {
-      "min": 1430,
-      "max": 1430,
-      "typical": 1430,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:9ni"
+      "model": "ht-multiplier:kic"
     },
     "price_per_kg": {
       "min": 5,
@@ -174,7 +122,7 @@
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
-      "provenance": "alloy:9ni"
+      "provenance": "alloy:hp 9-4-30"
     },
     "price_per_cm3": {
       "min": 0.0389,
@@ -183,7 +131,61 @@
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
-      "provenance": "alloy:9ni"
+      "provenance": "alloy:hp 9-4-30"
+    },
+    "electrical_conductivity": {
+      "min": 5.6,
+      "max": 10.4,
+      "typical": 8,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
+    },
+    "max_service_temp": {
+      "min": 315,
+      "max": 585,
+      "typical": 450,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
+    },
+    "thermal_expansion": {
+      "min": 8.4,
+      "max": 15.6,
+      "typical": 12,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
+    },
+    "poisson_ratio": {
+      "min": 0.26,
+      "max": 0.32,
+      "typical": 0.29,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
+    },
+    "specific_heat": {
+      "min": 332.5,
+      "max": 617.5,
+      "typical": 475,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
+    },
+    "melting_point": {
+      "min": 1043,
+      "max": 1937,
+      "typical": 1490,
+      "n": 0,
+      "estimated": true,
+      "confidence": "family",
+      "provenance": "2nd_family:Alloy Steel"
     },
     "delivered_price_per_kg": {
       "min": 5.86,
@@ -276,7 +278,7 @@
   "modulus": 200,
   "hardness": 380,
   "thermal_conductivity": 28,
-  "impact_strength": 325,
+  "impact_strength": 87.5,
   "manufacturer": "Reference data",
   "process": "Forged",
   "source": "Datasheet 1",
@@ -288,15 +290,14 @@
     "Alloy Steel",
     "Iron-based"
   ],
-  "fatigue_estimated": true,
-  "electrical_conductivity": 7,
-  "max_service_temp": 200,
-  "thermal_expansion": 12,
-  "poisson_ratio": 0.29,
-  "specific_heat": 470,
-  "melting_point": 1430,
   "price_per_kg": 5,
   "price_per_cm3": 0.0389,
+  "electrical_conductivity": 8,
+  "max_service_temp": 450,
+  "thermal_expansion": 12,
+  "poisson_ratio": 0.29,
+  "specific_heat": 475,
+  "melting_point": 1490,
   "popularity": 3.2,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1.1,

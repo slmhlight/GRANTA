@@ -110,9 +110,9 @@
       "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
-      "min": 25.5,
-      "max": 34.5,
-      "typical": 30,
+      "min": 16.15,
+      "max": 21.85,
+      "typical": 19,
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
@@ -265,7 +265,7 @@
     "Aluminum - Lithium",
     "Aluminum-based"
   ],
-  "electrical_conductivity": 30,
+  "electrical_conductivity": 19,
   "max_service_temp": 175,
   "thermal_expansion": 22.5,
   "poisson_ratio": 0.33,

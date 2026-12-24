@@ -88,53 +88,29 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 303,
-      "max": 358,
-      "typical": 330,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "realprops:174ph × HT:solution annealed (soft) (f×0.55, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 600,
-      "base_range": [
-        550,
-        650
-      ],
-      "factor": 0.55,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:fatigue"
+      "min": 550,
+      "max": 650,
+      "typical": 600,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:174ph"
     },
     "impact_strength": {
-      "min": 70,
-      "max": 140,
-      "typical": 105,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "realprops:174ph × HT:solution annealed (soft) (f×0.55, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 30,
-      "base_range": [
-        20,
-        40
-      ],
-      "factor": 3.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:impact"
+      "min": 20,
+      "max": 40,
+      "typical": 30,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:174ph"
     },
     "fracture_toughness": {
-      "min": 135,
-      "max": 135,
-      "typical": 135,
+      "min": 90,
+      "max": 90,
+      "typical": 90,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 90,
-      "factor": 1.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:solution annealed (soft) (k×1.5)"
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 2.5,
@@ -395,11 +371,132 @@
     "poisson": 0.27,
     "vendor_count": 28,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution+age",
+        "cycle": "1040 °C·1 h 수랭 + 480 °C·45 min",
+        "xy": [
+          1300,
+          1440,
+          11
+        ],
+        "z": [
+          1310,
+          1440,
+          10
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution+age",
+        "cycle": "1040 °C·1 h 수랭 + 480 °C·45 min",
+        "xy": [
+          1330,
+          1490,
+          10.5
+        ],
+        "z": [
+          1330,
+          1490,
+          9.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 25,
+        "post": "solution+age",
+        "cycle": "1040 °C·1 h 수랭 + 480 °C·45 min",
+        "xy": [
+          1280,
+          1420,
+          12.5
+        ],
+        "z": [
+          1315,
+          1450,
+          8
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 80,
+        "post": "solution+age",
+        "cycle": "1040 °C·1 h 수랭 + 480 °C·45 min",
+        "xy": [
+          1285,
+          1430,
+          11.5
+        ],
+        "z": [
+          1290,
+          1430,
+          11
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "post": "solution+age",
+        "cycle": "1040 °C·1 h 수랭 + 480 °C·45 min",
+        "xy": [
+          1290,
+          1430,
+          13
+        ],
+        "z": [
+          1300,
+          1435,
+          10
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_17-4PH_400W_CMDS_20241107_RevG.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution+age",
+        "cycle": "1040 °C·30 min + 480 °C·1 h",
+        "xy": [
+          893,
+          1119,
+          17
+        ],
+        "z": [
+          1046,
+          1299,
+          17
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/7f28049f280e4a35b1aba06b7d8ab811.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1287.5,
+        "uts": 1430,
+        "el": 12
+      },
+      "z": {
+        "ys": 1305,
+        "uts": 1437.5,
+        "el": 10
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
-  "fracture_toughness": 135,
-  "fatigue_strength": 330,
+  "fracture_toughness": 90,
+  "fatigue_strength": 600,
   "density": 7.8,
   "yield_strength": 1300,
   "uts": 1435,
@@ -407,7 +504,7 @@
   "modulus": 197,
   "hardness": 451.5,
   "thermal_conductivity": 16,
-  "impact_strength": 105,
+  "impact_strength": 30,
   "manufacturer": "3D Systems, EOS, GE Additive, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Carpenter Technology — Custom 630 (17-4 PH) datasheet",
@@ -424,7 +521,7 @@
     "Iron-based",
     "Stainless Steel"
   ],
-  "fatigue_estimated": true,
+  "fatigue_estimated": false,
   "elevated_temp": [
     {
       "temp": 20,

@@ -285,7 +285,8 @@
   ],
   "families": [
     "Metal",
-    "Copper Alloy - Brass"
+    "Copper Alloy - Brass",
+    "Copper-based"
   ],
   "fatigue_estimated": true,
   "electrical_conductivity": 28,

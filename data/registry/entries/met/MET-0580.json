@@ -36,21 +36,21 @@
       "typical": 779,
       "max": 779,
       "confidence": "handbook",
-      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44%"
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "uts": {
       "min": 1194,
       "typical": 1194,
       "max": 1194,
       "confidence": "handbook",
-      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44%"
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "elongation": {
       "min": 24,
       "typical": 24,
       "max": 24,
       "confidence": "handbook",
-      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44%"
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "modulus": {
       "min": 165,
@@ -67,11 +67,11 @@
       "confidence": "handbook"
     },
     "thermal_conductivity": {
-      "min": 16.6,
-      "max": 16.6,
-      "typical": 16.6,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 10.1,
+      "typical": 10.1,
+      "max": 10.1,
+      "confidence": "handbook",
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "fatigue_strength": {
       "min": 408,
@@ -117,13 +117,11 @@
       "provenance": "2nd_family:Nickel Superalloy"
     },
     "thermal_expansion": {
-      "min": 9.1,
-      "max": 16.9,
-      "typical": 13,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Nickel Superalloy"
+      "min": 10.08,
+      "typical": 10.08,
+      "max": 10.08,
+      "confidence": "handbook",
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "poisson_ratio": {
       "min": 0.27,
@@ -135,22 +133,18 @@
       "provenance": "2nd_family:Nickel Superalloy"
     },
     "specific_heat": {
-      "min": 308,
-      "max": 572,
-      "typical": 440,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Nickel Superalloy"
+      "min": 455,
+      "typical": 455,
+      "max": 455,
+      "confidence": "handbook",
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "melting_point": {
-      "min": 945,
-      "max": 1755,
-      "typical": 1350,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Nickel Superalloy"
+      "min": 1407,
+      "typical": 1407,
+      "max": 1407,
+      "confidence": "handbook",
+      "provenance": "교정: Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)"
     },
     "price_per_kg": {
       "min": 42,
@@ -224,7 +218,7 @@
       24,
       165,
       380,
-      16.6
+      10.1
     ]
   ],
   "machinability": "Poor",
@@ -250,7 +244,7 @@
   "elongation": 24,
   "modulus": 165,
   "hardness": 380,
-  "thermal_conductivity": 16.6,
+  "thermal_conductivity": 10.1,
   "impact_strength": 60,
   "manufacturer": "PCC / Special Metals (Inconel)",
   "process": "Wrought",
@@ -266,10 +260,10 @@
   ],
   "electrical_conductivity": 1.3,
   "max_service_temp": 900,
-  "thermal_expansion": 13,
+  "thermal_expansion": 10.08,
   "poisson_ratio": 0.3,
-  "specific_heat": 440,
-  "melting_point": 1350,
+  "specific_heat": 455,
+  "melting_point": 1407,
   "price_per_kg": 60,
   "price_per_cm3": 0.4686,
   "popularity": 2.37,
@@ -325,8 +319,62 @@
       "had_scalar": true,
       "val_scalar": 20
     },
-    "_basis": "σy 1020 은 데이터시트 779 대비 +31%, UTS 1280 vs 1194 — 무출처('Datasheet 2'). 표준 열처리(1121°C/1h AC 용체화 + 845°C/4h β-age + 718°C/8h FC 621°C/8h 시효)의 RT 값으로 교정. 같은 합금의 'Solution annealed (1120°C)' entry(σy 800 > 시효재 779 — 물리 역전, 데이터시트에 용체화 단독 값 없음)는 제거.",
-    "_src": "Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44%",
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 16.6,
+        "max": 16.6,
+        "typical": 16.6,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 16.6
+    },
+    "thermal_expansion": {
+      "had_range": true,
+      "val_range": {
+        "min": 9.1,
+        "max": 16.9,
+        "typical": 13,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Nickel Superalloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 13
+    },
+    "specific_heat": {
+      "had_range": true,
+      "val_range": {
+        "min": 308,
+        "max": 572,
+        "typical": 440,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Nickel Superalloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 440
+    },
+    "melting_point": {
+      "had_range": true,
+      "val_range": {
+        "min": 945,
+        "max": 1755,
+        "typical": 1350,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Nickel Superalloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 1350
+    },
+    "_basis": "σy 1020 은 데이터시트 779 대비 +31%, UTS 1280 vs 1194 — 무출처('Datasheet 2'). 표준 열처리(1121°C/1h AC 용체화 + 845°C/4h β-age + 718°C/8h FC 621°C/8h 시효)의 RT 값으로 교정. 같은 합금의 'Solution annealed (1120°C)' entry(σy 800 > 시효재 779 — 물리 역전, 데이터시트에 용체화 단독 값 없음)는 제거. | 2026-12-24 전도도 교정: 열전도도 16.6 은 상온값이 아니었다(표의 400–600 °C 사이 값). 열팽창·비열·융점도 초합금 일반값이라 저팽창 합금인 783 의 값으로 교정.",
+    "_src": "Special Metals INCONEL alloy 783 bulletin Table 6 — Tensile Properties, 70°F/21°C: 113.0 ksi/779 MPa YS · 171.0 ksi/1194 MPa UTS · 24% · RA 44% · Special Metals INCONEL alloy 783 bulletin (10.1 W/m·°C at 21 °C · CTE 10.08×10⁻⁶/°C 25–93 °C · 비열 455 J/kg·°C · 융점 1336–1407 °C)",
     "points": {
       "from": [
         [

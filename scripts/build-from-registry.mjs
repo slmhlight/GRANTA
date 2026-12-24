@@ -607,6 +607,20 @@ const slimEntries = all.map(m => {
   }
   /* AUD-3 D03 (2026-09-22) — 경도는 숫자만으로 비교할 수 없다. 환산표 밖이라 원 스케일(HB)로 남긴 값이 20 개 있고,
      상세만 그 사실을 알고 CSV·검색·차트는 HV 로 취급했다. 스케일을 slim 에 실어 모든 소비자가 같이 읽게 한다. */
+  /* 대체 후보 비교 도구용 — 제조사 범위의 아래쪽(lo), 약한 방향 값(wk), 열처리 상태를 구분하지 않은 열전도도(tcg). */
+  if (m.process === 'LPBF') {
+    const lo = {}, wk = {}, d = m.meta?.directions;
+    for (const [p, k] of [['yield_strength', 'ys'], ['uts', 'uts'], ['elongation', 'el']]) {
+      const mn = m.ranges?.[p]?.min;
+      if (typeof mn === 'number' && mn < slim[p]) lo[p] = mn;
+      if (d && d.xy[k] != null && d.z[k] != null) wk[p] = Math.min(d.xy[k], d.z[k], slim[p] ?? Infinity);
+    }
+    if (Object.keys(lo).length) slim.lo = lo;
+    if (m.meta?.limitations) slim.cau = true;   // 상세의 '사용 한계·주의'를 먼저 읽어야 하는 상태
+    if (Object.keys(wk).length) slim.wk = wk;
+    if (slim.thermal_conductivity != null && !/^교정:/.test(m.ranges.thermal_conductivity.provenance || '')) slim.tcg = true;
+    if (slim.thermal_conductivity != null && m.ranges.thermal_conductivity.confidence === 'derived') slim.tcd = true;   // 전기전도도에서 환산
+  }
   const hsc = m.ranges?.hardness?.scale;
   if (hsc && hsc !== 'HV') slim.hardness_scale = hsc;
   return slim;

@@ -36,21 +36,21 @@
       "typical": 460,
       "max": 460,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)"
     },
     "uts": {
       "min": 600,
       "typical": 600,
       "max": 600,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)"
     },
     "elongation": {
       "min": 22,
       "typical": 22,
       "max": 22,
       "confidence": "handbook",
-      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22)"
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)"
     },
     "modulus": {
       "min": 103,
@@ -99,13 +99,11 @@
       "provenance": "class:MMPDS-2018 Titanium"
     },
     "electrical_conductivity": {
-      "min": 0.75,
-      "max": 2.25,
-      "typical": 1.5,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Titanium"
+      "min": 3.3,
+      "typical": 3.3,
+      "max": 3.3,
+      "confidence": "handbook",
+      "provenance": "교정: TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)"
     },
     "max_service_temp": {
       "min": 200,
@@ -249,7 +247,7 @@
     "Titanium",
     "Titanium-based"
   ],
-  "electrical_conductivity": 1.5,
+  "electrical_conductivity": 3.3,
   "max_service_temp": 400,
   "thermal_expansion": 8.8,
   "poisson_ratio": 0.34,
@@ -309,8 +307,22 @@
       "had_scalar": true,
       "val_scalar": 18
     },
-    "_basis": "Ti Grade 12 의 380/500/18 은 최소값(345/483)과 대표값 사이의 근거 없는 값. 제조사 대표값(TIMETAL Code 12 = ASTM Gr.12)으로 교정.",
-    "_src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22)",
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 0.75,
+        "max": 2.25,
+        "typical": 1.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Titanium"
+      },
+      "had_scalar": true,
+      "val_scalar": 1.5
+    },
+    "_basis": "Ti Grade 12 의 380/500/18 은 최소값(345/483)과 대표값 사이의 근거 없는 값. 제조사 대표값(TIMETAL Code 12 = ASTM Gr.12)으로 교정. | 2026-12-24 전도도 교정: %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 52 µΩ·cm 를 %IACS 로 환산.",
+    "_src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL Code 12 / ASTM Gr.12: 460 · 600 · 22) · TIMET TIMETAL Grade 12 data sheet (52 µΩ·cm · 19.02 W/m·K, 24 °C)",
     "points": {
       "from": [
         [

@@ -183,7 +183,7 @@ export const SvgDieMold = () => (
   </svg>
 );
 
-/* ─── 단면 형상 SVG (Chapter 3 카드) ─────────────────────────────────────── */
+/* ─── 단면 형상 SVG (Chapter 6 카드) ─────────────────────────────────────── */
 export const SvgRect = () => (
   <svg viewBox="0 0 90 80" className="w-full h-full">
     <rect x="22" y="10" width="46" height="60" className="fill-accent/15 stroke-accent" strokeWidth="2"/>
@@ -255,7 +255,7 @@ const udl = (x1: number, x2: number) => (
   </g>
 );
 
-/* 좌굴 다이어그램 (Chapter 5) */
+/* 좌굴 다이어그램 (Chapter 8) */
 export const SvgColumn = () => (
   <svg viewBox="0 0 120 100" className="w-full h-full">
     <g className={stroke} strokeWidth="1"><line x1="20" y1="88" x2="100" y2="88"/>{[24,34,44,54,64,74,84].map(x => <line key={x} x1={x} y1={88} x2={x-4} y2={96}/>)}</g>
@@ -742,7 +742,7 @@ export const SvgSafetyFactor = () => (
   </svg>
 );
 
-/* 개선된 LoadCard 처짐 곡선 오버레이 (Chapter 4) — 변형 모양·δ_max 표시 */
+/* 개선된 LoadCard 처짐 곡선 오버레이 (Chapter 7) — 변형 모양·δ_max 표시 */
 /* R189 — Cantilever F + δ_max label 겹침 fix.
  *   기존: F arrow at x=180 (y=40-76), δ_max indicator at x=170 (y=38-64), δ_max label at x=150 y=76.
  *         "δ_max" text width ~30px → 150+30=180 = F arrow x=180 → 정확히 겹침.

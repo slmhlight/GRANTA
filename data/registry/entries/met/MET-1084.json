@@ -265,12 +265,45 @@
     "poisson": 0.32,
     "vendor_count": 2,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "stress-relieved",
+        "cycle": "900 °C·1 h, Ar, 노냉",
+        "xy": [
+          985,
+          1065,
+          12
+        ],
+        "z": [
+          910,
+          1060,
+          15
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Ti6242_400W_CMDS_20241108_RevA.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 985,
+        "uts": 1065,
+        "el": 12
+      },
+      "z": {
+        "ys": 910,
+        "uts": 1060,
+        "el": 15
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "specs": [
       {
         "id": "AMS 4975",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       }
     ]
   },

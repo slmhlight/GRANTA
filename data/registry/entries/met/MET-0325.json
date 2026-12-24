@@ -98,28 +98,10 @@
       "confidence": "handbook",
       "provenance": "alloy-specific KIC"
     },
-    "electrical_conductivity": {
-      "min": 7,
-      "max": 7,
-      "typical": 7,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:twip1180"
-    },
     "max_service_temp": {
       "min": 300,
       "max": 300,
       "typical": 300,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:twip1180"
-    },
-    "thermal_expansion": {
-      "min": 12,
-      "max": 12,
-      "typical": 12,
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
@@ -258,9 +240,7 @@
     "Iron-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 7,
   "max_service_temp": 300,
-  "thermal_expansion": 12,
   "poisson_ratio": 0.3,
   "specific_heat": 470,
   "melting_point": 1450,
@@ -296,6 +276,53 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 2.04,
+        "max": 2.76,
+        "typical": 2.4,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Carbon Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 2.4,
+      "range_pos": 16,
+      "scalar_pos": 44
+    },
+    "thermal_expansion": {
+      "had_range": true,
+      "val_range": {
+        "min": 14.45,
+        "max": 19.55,
+        "typical": 17,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Carbon Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 17,
+      "range_pos": 16,
+      "scalar_pos": 44
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 페라이트계 강판의 7 %IACS · 열팽창 12 가 실려 있었다. 고망간 오스테나이트강인데 같은 기준 온도의 측정값을 찾지 못해 비운다.",
+    "_src": "Materials 18 (2025) 890 doi:10.3390/ma18040890 (TWIP 강 평균 열팽창 25–900 °C 22.4×10⁻⁶/°C — 상온 기준값 아님)",
+    "points": {
+      "from": [
+        [
+          7.95,
+          580,
+          1180,
+          45,
+          195,
+          280,
+          14
+        ]
       ]
     }
   }

@@ -280,7 +280,8 @@
   ],
   "families": [
     "Metal",
-    "Copper"
+    "Copper",
+    "Copper-based"
   ],
   "fatigue_estimated": false,
   "electrical_conductivity": 26,

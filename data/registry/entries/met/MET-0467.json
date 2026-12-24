@@ -99,13 +99,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 32,
-      "max": 32,
-      "typical": 32,
-      "n": 0,
-      "estimated": false,
+      "min": 18.7,
+      "typical": 18.7,
+      "max": 18.7,
       "confidence": "handbook",
-      "provenance": "alloy:az31b"
+      "provenance": "교정: OSTI 4349580 — Baker, Dow Chemical (1957), Investigation of Alloys of Magnesium and Their Properties: AZ31A·B 9.2 µΩ·cm (20 °C)"
     },
     "max_service_temp": {
       "min": 150,
@@ -227,24 +225,6 @@
       45,
       73,
       96
-    ],
-    [
-      1.77,
-      150,
-      245,
-      12,
-      45,
-      60,
-      96
-    ],
-    [
-      1.77,
-      220,
-      290,
-      16,
-      45,
-      80,
-      96
     ]
   ],
   "machinability": "Excellent",
@@ -289,7 +269,7 @@
     "Magnesium-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 32,
+  "electrical_conductivity": 18.7,
   "max_service_temp": 150,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -308,5 +288,54 @@
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 32,
+        "max": 32,
+        "typical": 32,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:az31b"
+      },
+      "had_scalar": true,
+      "val_scalar": 32
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 32 는 비저항 9.2 µΩ·cm 의 두 배 가까운 값이었다.",
+    "_src": "OSTI 4349580 — Baker, Dow Chemical (1957), Investigation of Alloys of Magnesium and Their Properties: AZ31A·B 9.2 µΩ·cm (20 °C)",
+    "points": {
+      "from": [
+        [
+          1.77,
+          200,
+          260,
+          15,
+          45,
+          73,
+          96
+        ],
+        [
+          1.77,
+          150,
+          245,
+          12,
+          45,
+          60,
+          96
+        ],
+        [
+          1.77,
+          220,
+          290,
+          16,
+          45,
+          80,
+          96
+        ]
+      ]
+    }
+  }
 }

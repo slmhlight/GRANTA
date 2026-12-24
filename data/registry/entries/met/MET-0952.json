@@ -49,24 +49,24 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1854,
-      "max": 2180,
-      "typical": 2030,
-      "n": 13,
+      "min": 1750,
+      "max": 2220,
+      "typical": 1920,
+      "n": 31,
       "confidence": "measured"
     },
     "uts": {
-      "min": 1916,
+      "min": 1840,
       "max": 2290,
-      "typical": 2160,
-      "n": 17,
+      "typical": 1980,
+      "n": 31,
       "confidence": "measured"
     },
     "elongation": {
       "min": 1,
       "max": 8,
       "typical": 5,
-      "n": 21,
+      "n": 38,
       "confidence": "measured"
     },
     "modulus": {
@@ -77,10 +77,11 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 577,
+      "min": 562,
       "typical": 577,
-      "max": 577,
-      "confidence": "handbook",
+      "max": 587,
+      "n": 4,
+      "confidence": "measured",
       "provenance": "교정: Sandvik Osprey 18Ni300 datasheet (시효 후 최대 54 HRC) · ISO 18265 환산 54 HRC ≈ 577 HV · [경도 스케일] Sandvik Osprey 18Ni300 시효 후 54 HRC → HV 577 (ASTM E140-12b Table 1; ISO 18265 환산과 일치).",
       "scale": "HV",
       "source_scale": "HRC",
@@ -217,8 +218,8 @@
   "points": [
     [
       8,
-      2030,
-      2160,
+      1920,
+      1980,
       5,
       180,
       577,
@@ -237,14 +238,154 @@
     "poisson": 0.3,
     "vendor_count": 32,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 60,
+        "post": "heat-treated (AGE)",
+        "cycle": "500 °C·6 h",
+        "xy": [
+          1890,
+          1975,
+          6
+        ],
+        "z": [
+          1920,
+          1980,
+          4
+        ],
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_1.2709_2026-04.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600",
+        "t": 50,
+        "post": "heat-treated (AGE)",
+        "cycle": "500 °C·6 h, 노냉",
+        "xy": [
+          1890,
+          1975,
+          7
+        ],
+        "z": [
+          1865,
+          1935,
+          5
+        ],
+        "lxy": 1795,
+        "lz": 1800,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_1.2709_2026-04.1_EN.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 50,
+        "post": "aged",
+        "cycle": "490 °C·6 h, 공랭",
+        "xy": null,
+        "z": [
+          1854,
+          1916,
+          8
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/510b36b7ac0045df9a1d325aaa02f7cb.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "aged",
+        "cycle": "490 °C·6 h, 공랭",
+        "xy": [
+          1969,
+          2029,
+          6
+        ],
+        "z": [
+          1870,
+          1942,
+          6
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/510b36b7ac0045df9a1d325aaa02f7cb.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "aged",
+        "xy": [
+          2125,
+          2210,
+          5
+        ],
+        "z": [
+          2030,
+          2120,
+          5
+        ],
+        "lxy": 2095,
+        "lz": 1970,
+        "url": "https://www.3dsystems.com/sites/default/files/2017-11/3d-systems-laserform-maraging-steel-%28a%29-datasheet-en-a4-web-2017-11-03.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "aged",
+        "xy": [
+          2180,
+          2260,
+          5
+        ],
+        "z": [
+          2070,
+          2160,
+          2
+        ],
+        "lxy": 2140,
+        "lz": 1990,
+        "url": "https://www.3dsystems.com/sites/default/files/2017-11/3d-systems-laserform-maraging-steel-%28a%29-datasheet-en-a4-web-2017-11-03.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 50,
+        "post": "heat-treated (AGE)",
+        "cycle": "500 °C·6 h",
+        "xy": [
+          1840,
+          1920,
+          6
+        ],
+        "z": [
+          1870,
+          1955,
+          5
+        ],
+        "lxy": 1775,
+        "lz": 1750,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_1.2709_2026-04.1_EN.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 2125,
+        "uts": 2210,
+        "el": 5.5
+      },
+      "z": {
+        "ys": 1950,
+        "uts": 2031,
+        "el": 5.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 25,
   "fatigue_strength": 650,
   "density": 8,
-  "yield_strength": 2030,
-  "uts": 2160,
+  "yield_strength": 1920,
+  "uts": 1980,
   "elongation": 5,
   "modulus": 180,
   "hardness": 577,
@@ -463,11 +604,11 @@
     "hardness": {
       "had_range": true,
       "val_range": {
-        "min": 587,
+        "min": 562,
         "max": 587,
         "typical": 587,
-        "n": 2,
-        "confidence": "handbook"
+        "n": 4,
+        "confidence": "measured"
       },
       "had_scalar": true,
       "val_scalar": 587
@@ -492,6 +633,42 @@
           5.5,
           180,
           587,
+          14.2
+        ],
+        [
+          8,
+          1890,
+          1975,
+          6,
+          180,
+          null,
+          14.2
+        ],
+        [
+          8,
+          1920,
+          1980,
+          4,
+          180,
+          null,
+          14.2
+        ],
+        [
+          8,
+          1890,
+          1975,
+          7,
+          180,
+          562,
+          14.2
+        ],
+        [
+          8,
+          1865,
+          1935,
+          5,
+          180,
+          562,
           14.2
         ],
         [
@@ -555,6 +732,24 @@
           2,
           180,
           null,
+          14.2
+        ],
+        [
+          8,
+          1840,
+          1920,
+          6,
+          180,
+          572,
+          14.2
+        ],
+        [
+          8,
+          1870,
+          1955,
+          5,
+          180,
+          572,
           14.2
         ]
       ]

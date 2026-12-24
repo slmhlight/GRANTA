@@ -30,12 +30,11 @@ interface Props {
 
 /* ───────── R61 #8 — Step illustrations (inline SVG, no extra bundle weight) ───────── */
 function IllustWelcome() {
-  // R209 C-6 — 1,206 entries (1,040 → 정정, 헤더·본문과 일치).
   return (
     <svg viewBox="0 0 200 64" className="w-full h-16">
       <g transform="translate(10 12)">
         <rect width="52" height="40" rx="6" fill="oklch(0.6 0.12 220 / 0.15)" stroke="oklch(0.6 0.12 220)" />
-        <text x="26" y="22" textAnchor="middle" fontSize="14" fontWeight="bold" fill="oklch(0.45 0.12 220)">1,206</text>
+        <text x="26" y="22" textAnchor="middle" fontSize="14" fontWeight="bold" fill="oklch(0.45 0.12 220)">{N_MATERIALS}</text>
         <text x="26" y="34" textAnchor="middle" fontSize="7" fill="oklch(0.45 0.12 220)">alloys</text>
       </g>
       <g transform="translate(74 12)">
@@ -46,7 +45,7 @@ function IllustWelcome() {
       </g>
       <g transform="translate(138 12)">
         <rect width="52" height="40" rx="6" fill="oklch(0.6 0.12 110 / 0.15)" stroke="oklch(0.6 0.12 110)" />
-        <text x="26" y="22" textAnchor="middle" fontSize="14" fontWeight="bold" fill="oklch(0.45 0.12 110)">16</text>
+        <text x="26" y="22" textAnchor="middle" fontSize="14" fontWeight="bold" fill="oklch(0.45 0.12 110)">{N_SCENARIOS}</text>
         <text x="26" y="34" textAnchor="middle" fontSize="7" fill="oklch(0.45 0.12 110)">사례</text>
       </g>
     </svg>
@@ -219,6 +218,11 @@ export default function OnboardingTour({ open, onClose, onQuickStart }: Props) {
           {cur.body}
         </div>
         {/* R187 — Welcome step 에 Guide 직접 link CTA. 신규 사용자가 차근차근 학습 진입. */}
+        {(step === 0 || cur.quickStart) && (
+          <Link href="/tools?calc=match" onClick={onClose} data-testid="tour-lpbf">
+            <Button size="sm" className="w-full h-9 text-xs justify-center font-medium">{lang === 'en' ? 'Replacing a metal part with LPBF? Find substitutes' : '기존 금속 부품을 LPBF 로 바꾸려면 → 후보 찾기'}</Button>
+          </Link>
+        )}
         {step === 0 && (
           <Link href="/guide" onClick={onClose}>
             <Button variant="outline" size="sm" className="w-full h-9 text-xs justify-center font-medium border-accent/40 text-accent hover:bg-accent/10">

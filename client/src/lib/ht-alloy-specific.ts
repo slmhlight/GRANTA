@@ -643,29 +643,29 @@ export const FAMILIES: AlloyHtFamily[] = [
     alloyPattern: /\bh13\b|skd61|x40crmov5|tool.*hot|hot.*tool/i,
     familyName: 'Tool steel H13 (AISI H13 / DIN 1.2344 / JIS SKD61)',
     conditions: {
-      'q+t (single 550°c × 2)': {
-        code: 'Q+T 540°C (HRC 50)',
-        title: 'Q+T — Tempered 540°C × 2 (HRC 50)',
-        process: '1010°C / AQ (air-hardening) → Tempered 540°C / 2 h × 2 (double temper for stability)',
-        resulting: 'σy 1380 MPa · UTS 1700 MPa · El 10% · HRC 50 · KIC 24',
+      'q+t 555°c (hrc 50)': {
+        code: 'Q+T 555°C (HRC 50)',
+        title: 'Q+T — Tempered 555°C × 2 (HRC 50)',
+        process: '1010°C / OQ → Tempered 555°C / 2 h × 2 (double temper for stability)',
+        resulting: 'σy 1530 MPa · UTS 1835 MPa · El 13% · HRC 50',
         useCase: 'Mold for Al casting (low service temp), forging die — 인성 우선.',
-        source: 'AISI H13 / Bohler W302 datasheet',
+        source: 'ASM Handbook Vol.1 Table 31 (H13 봉재, 1010 °C 유냉, 2회 Tempering). 실제 금형은 대개 공랭하므로 경도로 확인',
       },
-      'q+t (double 540°c × 2)': {
-        code: 'Q+T 540°C (HRC 53)',
-        title: 'Q+T — Tempered 540°C × 2 (HRC 53, peak)',
-        process: '1020°C / AQ (air-hardening) → 540°C / 2 h × 2 (peak hardness)',
-        resulting: 'σy 1450 MPa · UTS 1750 MPa · El 8% · HRC 53 · KIC 24',
+      'q+t 527°c (hrc 52)': {
+        code: 'Q+T 527°C (HRC 52)',
+        title: 'Q+T — Tempered 527°C × 2 (HRC 52)',
+        process: '1010°C / OQ → 527°C / 2 h × 2',
+        resulting: 'σy 1570 MPa · UTS 1960 MPa · El 13% · HRC 52',
         useCase: 'Hot forging die (high), die-casting mold (Al/Mg), extrusion die.',
-        source: 'AISI H13 / Granta verified',
+        source: 'ASM Handbook Vol.1 Table 31 (H13 봉재, 1010 °C 유냉, 2회 Tempering). 실제 금형은 대개 공랭하므로 경도로 확인',
       },
-      'q+t (610°c, softer)': {
-        code: 'Q+T 610°C (HRC 44)',
-        title: 'Q+T — Tempered 610°C (HRC 44, soft)',
-        process: '1020°C / AQ (air-hardening) → Tempered 610°C / 2 h',
-        resulting: 'σy 1100 MPa · UTS 1380 MPa · El 13% · HRC 44 · KIC 30',
+      'q+t 605°c (hrc 44)': {
+        code: 'Q+T 605°C (HRC 44)',
+        title: 'Q+T — Tempered 605°C (HRC 44)',
+        process: '1010°C / OQ → Tempered 605°C / 2 h × 2',
+        resulting: 'σy 1290 MPa · UTS 1495 MPa · El 15% · HRC 44',
         useCase: 'Toughness 우선 — shock-resisting tool, punch.',
-        source: 'AISI H13',
+        source: 'ASM Handbook Vol.1 Table 31 (H13 봉재, 1010 °C 유냉, 2회 Tempering). 실제 금형은 대개 공랭하므로 경도로 확인',
       },
       'annealed (soft)': {
         code: 'Annealed',

@@ -11,7 +11,7 @@
   "legacy_id": "R_0008_2",
   "origin": "reference(supplementary)",
   "id": "R_0008_2",
-  "name": "Tool Steel H13 — Q+T 540°C (HRC 53)",
+  "name": "Tool Steel H13 — Q+T 527°C (HRC 52)",
   "category": "Metal",
   "subcategory": "Tool Steel",
   "tier": "reference",
@@ -22,7 +22,7 @@
   "processes": [
     "Wrought"
   ],
-  "heat_treatment": "Q+T 540°C (HRC 53)",
+  "heat_treatment": "Q+T 527°C (HRC 52)",
   "ranges": {
     "density": {
       "min": 7.77,
@@ -32,25 +32,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1690,
-      "max": 1690,
-      "typical": 1690,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1570,
+      "typical": 1570,
+      "max": 1570,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/"
     },
     "uts": {
-      "min": 2040,
-      "max": 2040,
-      "typical": 2040,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1960,
+      "typical": 1960,
+      "max": 1960,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/"
     },
     "elongation": {
-      "min": 8.3,
-      "max": 8.3,
-      "typical": 8.3,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 13,
+      "typical": 13,
+      "max": 13,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/"
     },
     "modulus": {
       "min": 216,
@@ -60,11 +60,15 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 580,
-      "max": 580,
-      "typical": 580,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 544,
+      "typical": 544,
+      "max": 544,
+      "confidence": "handbook",
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 52,
+      "conversion": "ASTM E140-12b Table 1"
     },
     "thermal_conductivity": {
       "min": 27,
@@ -108,13 +112,11 @@
       "provenance": "alloy:h13"
     },
     "max_service_temp": {
-      "min": 540,
-      "max": 540,
-      "typical": 540,
-      "n": 0,
-      "estimated": false,
+      "min": 527,
+      "typical": 527,
+      "max": 527,
       "confidence": "handbook",
-      "provenance": "alloy:h13"
+      "provenance": "교정: ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/"
     },
     "thermal_expansion": {
       "min": 12.5,
@@ -224,11 +226,11 @@
   "points": [
     [
       7.77,
-      1690,
-      2040,
-      8.3,
+      1570,
+      1960,
+      13,
       216,
-      580,
+      544,
       27
     ]
   ],
@@ -246,11 +248,11 @@
   "fracture_toughness": 30,
   "fatigue_strength": 620,
   "density": 7.77,
-  "yield_strength": 1690,
-  "uts": 2040,
-  "elongation": 8.3,
+  "yield_strength": 1570,
+  "uts": 1960,
+  "elongation": 13,
   "modulus": 216,
-  "hardness": 580,
+  "hardness": 544,
   "thermal_conductivity": 27,
   "impact_strength": 18,
   "manufacturer": "Reference data",
@@ -300,7 +302,7 @@
   ],
   "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
   "electrical_conductivity": 5,
-  "max_service_temp": 540,
+  "max_service_temp": 527,
   "thermal_expansion": 12.5,
   "poisson_ratio": 0.29,
   "specific_heat": 460,
@@ -346,6 +348,95 @@
         "KS STD61",
         "AISI H13"
       ]
-    }
+    },
+    "max_service_temp": {
+      "had_range": true,
+      "val_range": {
+        "min": 540,
+        "max": 540,
+        "typical": 540,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:h13"
+      },
+      "had_scalar": true,
+      "val_scalar": 540
+    },
+    "yield_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 1690,
+        "max": 1690,
+        "typical": 1690,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 1690
+    },
+    "uts": {
+      "had_range": true,
+      "val_range": {
+        "min": 2040,
+        "max": 2040,
+        "typical": 2040,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 2040
+    },
+    "elongation": {
+      "had_range": true,
+      "val_range": {
+        "min": 8.3,
+        "max": 8.3,
+        "typical": 8.3,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 8.3
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 580,
+        "max": 580,
+        "typical": 580,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 580
+    },
+    "_basis": "같은 Tempering 온도(540 °C)에 HRC 50 과 53 두 줄이 있어 조건을 알 수 없었다. 같은 표의 527 °C 행(52 HRC)으로 맞춘다. 상용 최고온도는 Tempering 온도를 넘을 수 없어 527 °C 로 묶는다.",
+    "_src": "ASM Handbook Vol.1 (10th ed.) Ultrahigh-Strength Steels, Table 31 (H13 봉재, 1010 °C 유냉, 2 h + 2 h Tempering) 527 °C 행 · 재게시 https://aobosteel.com/tool-steel-tempering-chart/",
+    "points": {
+      "from": [
+        [
+          7.77,
+          1690,
+          2040,
+          8.3,
+          216,
+          580,
+          27
+        ]
+      ]
+    },
+    "fields": {
+      "name": {
+        "from": "Tool Steel H13 — Q+T 540°C (HRC 53)",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "Q+T 540°C (HRC 53)",
+        "had": true
+      }
+    },
+    "_fbasis": "위 ranges 의 표 행에 맞춘 이름",
+    "_fsrc": "ranges.MET-0967 과 같음"
   }
 }

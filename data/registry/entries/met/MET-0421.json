@@ -44,7 +44,7 @@
       "min": 145,
       "max": 190,
       "typical": 175,
-      "n": 15,
+      "n": 19,
       "confidence": "measured"
     },
     "uts": {
@@ -76,11 +76,12 @@
       "confidence": "measured"
     },
     "thermal_conductivity": {
-      "min": 320,
-      "max": 320,
-      "typical": 320,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 95,
+      "typical": 95,
+      "max": 95,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um · Nikon SLM CuCr1Zr MDS 2026-05.1"
     },
     "fatigue_strength": {
       "min": 49,
@@ -108,13 +109,11 @@
       "provenance": "class:Cu-Cr-Zr / Cu-Ni-Si-Cr family"
     },
     "electrical_conductivity": {
-      "min": 68,
-      "max": 92,
-      "typical": 80,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper Alloy"
+      "min": 23,
+      "typical": 23,
+      "max": 23,
+      "confidence": "handbook",
+      "provenance": "교정: EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um · Nikon SLM CuCr1Zr MDS 2026-05.1"
     },
     "max_service_temp": {
       "min": 408,
@@ -229,7 +228,7 @@
       41,
       130,
       79,
-      320
+      95
     ],
     [
       8.89,
@@ -238,7 +237,7 @@
       51,
       130,
       79,
-      320
+      95
     ],
     [
       8.89,
@@ -247,7 +246,7 @@
       40,
       130,
       null,
-      320
+      95
     ],
     [
       8.89,
@@ -256,7 +255,7 @@
       40,
       130,
       null,
-      320
+      95
     ],
     [
       8.89,
@@ -265,7 +264,7 @@
       41,
       130,
       80,
-      320
+      95
     ],
     [
       8.89,
@@ -274,7 +273,7 @@
       52,
       130,
       80,
-      320
+      95
     ],
     [
       8.89,
@@ -283,7 +282,7 @@
       41,
       130,
       75,
-      320
+      95
     ],
     [
       8.89,
@@ -292,7 +291,7 @@
       50,
       130,
       75,
-      320
+      95
     ],
     [
       8.89,
@@ -301,7 +300,7 @@
       60,
       130,
       79,
-      320
+      95
     ]
   ],
   "machinability": "Good",
@@ -316,13 +315,97 @@
     "poisson": 0.34,
     "vendor_count": 12,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "M290 1kW",
+        "t": 80,
+        "post": "as-built",
+        "xy": [
+          160,
+          210,
+          40
+        ],
+        "z": [
+          160,
+          210,
+          40
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-290-1kw-80um"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          190,
+          265,
+          41
+        ],
+        "z": [
+          185,
+          235,
+          52
+        ],
+        "lxy": 180,
+        "lz": 175,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/05/MDS_CuCr1Zr_2026-05.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          180,
+          260,
+          41
+        ],
+        "z": [
+          175,
+          225,
+          50
+        ],
+        "lxy": 170,
+        "lz": 165,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/05/MDS_CuCr1Zr_2026-05.1_EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          160,
+          215,
+          60
+        ],
+        "lz": 145,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2026/05/MDS_CuCr1Zr_2026-05.1_EN.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 180,
+        "uts": 260,
+        "el": 41
+      },
+      "z": {
+        "ys": 167.5,
+        "uts": 220,
+        "el": 51
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true,
     "specs": [
       {
         "id": "ASTM B441",
-        "org": "ASTM"
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
@@ -334,7 +417,7 @@
   "elongation": 41,
   "modulus": 130,
   "hardness": 79,
-  "thermal_conductivity": 320,
+  "thermal_conductivity": 95,
   "impact_strength": 80,
   "manufacturer": "3D Systems, EOS, Nikon SLM Solutions",
   "process": "LPBF",
@@ -349,7 +432,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "electrical_conductivity": 80,
+  "electrical_conductivity": 23,
   "max_service_temp": 480,
   "thermal_expansion": 17,
   "poisson_ratio": 0.34,
@@ -375,6 +458,119 @@
   "_corrections": {
     "subcategory": {
       "from": "Copper Alloy"
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 320,
+        "max": 320,
+        "typical": 320,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 320
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 68,
+        "max": 92,
+        "typical": 80,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 80
+    },
+    "_basis": "As manufactured 전기전도 23 %IACS(EOS M 400)·23–26 %IACS(Nikon SLM). 열전도는 열처리 전 값을 준 자료가 없어 23 %IACS 에서 Wiedemann–Franz 식(L 2.44e-8, 20 °C)으로 환산했다(측정값 아님).",
+    "_src": "EOS CopperAlloy CuCrZr M 400 80 µm · https://www.eos.info/metal-solutions/data-sheets/copper/pds-eos-copperalloy-cucrzr-eos-m-400-80um · Nikon SLM CuCr1Zr MDS 2026-05.1",
+    "points": {
+      "from": [
+        [
+          8.89,
+          180,
+          260,
+          41,
+          130,
+          79,
+          320
+        ],
+        [
+          8.89,
+          167.5,
+          220,
+          51,
+          130,
+          79,
+          320
+        ],
+        [
+          8.89,
+          160,
+          210,
+          40,
+          130,
+          null,
+          320
+        ],
+        [
+          8.89,
+          160,
+          210,
+          40,
+          130,
+          null,
+          320
+        ],
+        [
+          8.89,
+          190,
+          265,
+          41,
+          130,
+          80,
+          320
+        ],
+        [
+          8.89,
+          185,
+          235,
+          52,
+          130,
+          80,
+          320
+        ],
+        [
+          8.89,
+          180,
+          260,
+          41,
+          130,
+          75,
+          320
+        ],
+        [
+          8.89,
+          175,
+          225,
+          50,
+          130,
+          75,
+          320
+        ],
+        [
+          8.89,
+          160,
+          215,
+          60,
+          130,
+          79,
+          320
+        ]
+      ]
     }
   }
 }

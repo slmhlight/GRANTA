@@ -3,129 +3,64 @@
  *
  * **컴포넌트가 아니라 순수 함수**다. 이유가 둘 다 있다:
  *   · <Chapter> 는 라우트가 다르면 return null 인데 JSX children 은 부모가 미리 다 만든다 —
- *     /guide/ch1 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
+ *     /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고 14 개가 버려졌다. 함수로 넘기면
  *     그 챕터가 실제로 렌더될 때만 호출된다.
  *   · 그런데 자동링크(GlossaryText)는 **완성된 element 트리**를 걸어가며 문자열 잎을 링크로
  *     바꾼다. 컴포넌트(<Body/>)로 감싸면 walker 가 children 을 못 봐 링크가 전멸한다.
  *     호출하면 트리를 돌려주는 함수라야 둘 다 만족한다.
  * 훅을 쓰면 안 된다(컴포넌트가 아니라 호출되는 함수다). 내용은 원본 그대로 — 옮기기만 했다.
  */
-import { F, Note, ExtLink, Term, Chapter, ShapeCard } from '../components';
-import { SvgRect, SvgSquare, SvgCircle, SvgBox, SvgTube, SvgIBeam, SvgBendingStress } from '../svgs';
+import { X } from 'lucide-react';
+import { Note, H3 } from '../components';
 
 export default function ch3Body() {
   return (<>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <Term word="A">단면적 — 인장응력 <F>σ = F/A</F></Term>
-            <Term word="I">단면 2차모멘트 — 굽힘 변형·응력의 단면 인자, 중립축 기준</Term>
-            <Term word="Z = I/c">단면계수 — 굽힘응력 <F>σ_b = M / Z</F>, <F>c</F>는 중립축에서 가장 먼 거리</Term>
-            <Term word="J">비틀림 상수 (torsion constant) — 비틀림 강성 <F>θ = T·L / (G·J)</F>. <b>원형 단면에서만</b> 극관성모멘트 <F>J_p = I_x + I_y = π·d⁴/32</F> 와 같고, 그때만 <F>τ = T·r / J</F> 가 성립. 비원형 단면(정사각형 등)은 J ≠ J_p 이고 전단응력도 다른 식(Saint-Venant)으로 구함</Term>
+          <p className="leading-relaxed">처음 마주하는 부품 — "어디서 시작해야 하나?" 가장 흔한 막힘 지점. 도메인과 환경 조건 두 차원으로 30초에 첫 후보 family 를 좁힙니다.</p>
+
+          <H3>3.1 도메인 → Family 빠른 매핑</H3>
+          <div className="overflow-x-auto mt-1">
+            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[24%]">도메인 (요구)</th><th className="p-2 font-semibold">우선 검토 family</th><th className="p-2 font-semibold w-[16%]">참고 사례</th></tr></thead>
+              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
+                <tr><td className="p-2 font-medium">구조 + 경량 (E·σy / ρ)</td><td className="p-2">고강도 알루미늄 (Scalmalloy · AlSi10Mg · AA 7075) · 티타늄 (Ti-6Al-4V · CP grade) · 마그네슘 (AZ31)</td><td className="p-2">브래킷·항공·자동차</td></tr>
+                <tr><td className="p-2 font-medium">고온 (≥ 600 °C · creep)</td><td className="p-2">Ni 초합금 (Inconel 718/625/617 · Haynes 230) · Co 합금 (L605 · Stellite) · Ti 중온(≤540 °C)</td><td className="p-2">배기·터빈·재사용 로켓</td></tr>
+                <tr><td className="p-2 font-medium">내식 (해수·산·Cl⁻)</td><td className="p-2">Ni 합금 (Hastelloy C-22 · Inconel 625) · AISI 316L · Duplex (2205, UNS S32205) · Ti grade 2</td><td className="p-2">해양·반도체·화학</td></tr>
+                <tr><td className="p-2 font-medium">전기 전도 (σ_elec)</td><td className="p-2">Cu (OFHC · CuCrZr) · Al 1xxx · Ag-alloy · 청동</td><td className="p-2">버스바·접점·열교환</td></tr>
+                <tr><td className="p-2 font-medium">내마모 (HV·접촉)</td><td className="p-2">공구강 (D2 · H13 · M2) · WC-Co · Stellite · CoCrMo · 케이스 hardening 강</td><td className="p-2">금형·다이·베어링</td></tr>
+                <tr><td className="p-2 font-medium">생체적합</td><td className="p-2">Ti-6Al-4V ELI (Grade 23) · CoCrMo (F75) · AISI 316L · CP-Ti</td><td className="p-2">임플란트·스텐트</td></tr>
+                <tr><td className="p-2 font-medium">치수 안정 (저 CTE)</td><td className="p-2">Invar (Fe-Ni36) · Kovar · Pure W · Pyrex glass · CFRP</td><td className="p-2">정밀 광학·측정기</td></tr>
+                <tr><td className="p-2 font-medium">경량 방열 (k/ρ)</td><td className="p-2">Al (AA 6061 · AA 1100) · Cu · 흑연 복합재 · AlSiC</td><td className="p-2">히트싱크·열교환기</td></tr>
+                <tr><td className="p-2 font-medium">탄성에너지 (σy²/E)</td><td className="p-2">스프링강 (AISI 52100 · 9254) · 마레이징강 · CuBe · 글래스 섬유</td><td className="p-2">스프링·다이어프램·힌지</td></tr>
+                <tr><td className="p-2 font-medium">압력 / 폭발</td><td className="p-2">압력용기 강 (A516 · A335 · P91) · Inconel 625 (수소) · AISI 4130 (라이너) · AISI 316L (화학)</td><td className="p-2">탱크·실린더·보일러</td></tr>
+              </tbody>
+            </table>
           </div>
-
-          <Note tone="why" title="왜 I빔·박스·관이 효율적인가?">
-            <F>I</F>는 “재료를 중립축에서 얼마나 멀리 두었는가”에 매우 민감합니다 (거리의 제곱·세제곱으로 들어감). 그래서 같은 단면적이면 <b>속을 비우고 멀리</b> 배치한 박스·관·I빔이 굽힘에 압도적으로 유리합니다. 건물 보·자전거 프레임·골프 채가 그렇죠.
-          </Note>
-
-          {/* 핵심 도식: 굽힘 응력 분포 + 중립축 */}
-          <div className="rounded-lg border border-border bg-card p-3 my-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📊 핵심 그림 — 굽힘 응력 분포와 중립축</p>
-            <div className="h-[240px]"><SvgBendingStress /></div>
-            <p className="text-[12px] text-muted-foreground mt-2 leading-relaxed">
-              보가 굽혀지면 <span className="text-rose-500 font-bold">위는 압축</span>, <span className="text-sky-500 font-bold">아래는 인장</span>이 됩니다. 중간 어딘가는 응력이 0(<b>중립축</b>). 응력은 중립축에서 거리(<F>c</F>)에 비례해 선형 증가 → 같은 모멘트 <F>M</F>이어도 <F>I</F>가 크면 σ가 작아집니다.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-            <ShapeCard
-              svg={<SvgRect />}
-              name="직사각형"
-              dims="b × h (h 가 굽힘 방향)"
-              formulas={[
-                { label: 'A', expr: 'b · h' },
-                { label: 'I', expr: 'b · h³ / 12' },
-                { label: 'Z', expr: 'b · h² / 6' },
-              ]}
-              usedFor="목재 보·간단한 막대·기계 가공 부품의 기본 단면."
-            />
-            <ShapeCard
-              svg={<SvgSquare />}
-              name="정사각형"
-              dims="a × a"
-              formulas={[
-                { label: 'A', expr: 'a²' },
-                { label: 'I', expr: 'a⁴ / 12' },
-                { label: 'Z', expr: 'a³ / 6' },
-                { label: 'J_p', expr: 'I_x + I_y = a⁴ / 6 (극관성모멘트)' },
-                { label: 'J (비틀림)', expr: '≈ 0.141 · a⁴ (Saint-Venant 비틀림 상수 ≠ J_p)' },
-              ]}
-              usedFor="기계 부품의 일반 단면. 비틀림은 원형보다 약함 — τ = T·r/J 식은 원형에만 쓰고, 정사각형은 τ_max ≈ T/(0.208·a³) (Roark)."
-            />
-            <ShapeCard
-              svg={<SvgCircle />}
-              name="원형 (꽉찬)"
-              dims="지름 d"
-              formulas={[
-                { label: 'A', expr: 'π · d² / 4' },
-                { label: 'I', expr: 'π · d⁴ / 64' },
-                { label: 'Z', expr: 'π · d³ / 32' },
-                { label: 'J = J_p', expr: 'π · d⁴ / 32 (원형: 비틀림 상수 = 극관성모멘트)' },
-              ]}
-              usedFor="축·핀·볼트. 비틀림에 자연스럽고 가공 쉬움. τ = T·r/J 가 정확히 성립하는 유일한 꽉찬 단면."
-            />
-            <ShapeCard
-              svg={<SvgBox />}
-              name="박스 (중공 직사각)"
-              dims="B,H 외부 / b,h 내부"
-              formulas={[
-                { label: 'A', expr: 'B·H − b·h' },
-                { label: 'I', expr: '(B·H³ − b·h³) / 12' },
-                { label: 'Z', expr: '2 · I / H' },
-              ]}
-              usedFor="차체 프레임·로봇 팔. 굽힘/비틀림 둘 다 좋음."
-            />
-            <ShapeCard
-              svg={<SvgTube />}
-              name="원형 관 (튜브)"
-              dims="외경 D / 내경 d"
-              formulas={[
-                { label: 'A', expr: 'π(D² − d²) / 4' },
-                { label: 'I', expr: 'π(D⁴ − d⁴) / 64' },
-                { label: 'Z', expr: 'π(D⁴ − d⁴) / (32·D)' },
-                { label: 'J', expr: 'π(D⁴ − d⁴) / 32' },
-              ]}
-              usedFor="자전거 프레임·드론 암·송유관. 굽힘·비틀림에 압도적."
-            />
-            <ShapeCard
-              svg={<SvgIBeam />}
-              name="I-빔 (H-빔)"
-              dims="플랜지 b_f·t_f / 웹 h_w·t_w"
-              formulas={[
-                { label: 'A', expr: '2·b_f·t_f + h_w·t_w' },
-                { label: 'I', expr: '플랜지+웹 합산 (parallel-axis)' },
-                { label: 'Z', expr: 'I / (h/2)' },
-              ]}
-              usedFor="건축·교량 보. 한 방향 굽힘에 최적, 비틀림은 약함."
-            />
-          </div>
-
           <Note tone="tip">
-            <b>설계 흐름.</b> ① 부품의 '<b>주된 하중</b>'(인장? 굽힘? 비틀림?)을 정한다 → ② 그에 맞는 <b>단면 모양</b>을 고른다 → ③ Chapter 7의 처짐 식으로 필요 E·I 산출 → ④ 단면이 정해지면 <F>I</F> 가 나오므로 <b>필요 E</b> 가 결정 → ⑤ 강도는 <F>σ_b = M / Z ≤ σy / SF</F> 로 점검.
+            <b>실무 사용.</b> 표의 family 명 (예: "Inconel") 을 앱의 검색창에 입력 → fuzzy 매칭 → 후보 표시. 또는 좌측 필터 Family Tree 에서 카테고리·family 체크.
           </Note>
 
-          {/* R66 B — 단면 모멘트 I 의 유도 + 외부 링크 */}
-          <Note tone="why" title="2차 모멘트 I 의 적분 정의">
-            <p className="font-mono text-[13px]">I = ∫_A y² dA</p>
-            <p className="mt-1 text-[12px] leading-relaxed">중립축 (보통 도심) 에서 y 만큼 떨어진 미소 면적 dA 의 거리 제곱 곱셈 합. 거리 제곱 → <b>축에서 멀수록 휘는 데 저항 ↑</b>. 그래서 I-beam · 박스가 무게 대비 가장 효율적.</p>
-            <p className="mt-1 text-[12px]">사각형 (b×h): I = b·h³/12 · 원: I = π·d⁴/64 · 박스 (B×H 외, b×h 내): I = (B·H³ − b·h³)/12.</p>
-          </Note>
-          <Note tone="info" title="📚 더 학습 — 단면·굽힘">
-            <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Second_moment_of_area">Wikipedia: Second moment of area</ExtLink> — 모든 표준 단면의 I 공식</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Section_modulus">Wikipedia: Section modulus</ExtLink> — Z = I/c</li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Bending">Wikipedia: Bending</ExtLink> — Euler-Bernoulli beam theory</li>
-              <li><ExtLink href="https://www.engineeringtoolbox.com/area-moment-inertia-d_1328.html">Engineering Toolbox: Area Moment of Inertia</ExtLink></li>
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Fatigue_(material)">Wikipedia: Fatigue (material)</ExtLink> — S-N curve · Goodman diagram · Miner's rule overview</li>
-            </ul>
+          <H3>3.2 환경 조건별 적합·회피 합금</H3>
+          <div className="overflow-x-auto mt-1">
+            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold w-[18%]">환경</th><th className="p-2 font-semibold w-[18%]">조건</th><th className="p-2 font-semibold">적합 합금</th><th className="p-2 font-semibold">회피·주의</th></tr></thead>
+              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12px]">
+                <tr><td className="p-2 font-medium">해수 부식</td><td className="p-2">Cl⁻ · 산화 환경</td><td className="p-2">Hastelloy · AISI 316L · Cu-Ni 90/10 · Duplex 2205 · Ti</td><td className="p-2 text-rose-700">탄소강 · AISI 304 · Al (피팅·균열)</td></tr>
+                <tr><td className="p-2 font-medium">산성 (H₂SO₄·HCl)</td><td className="p-2">강산 · 고온</td><td className="p-2">Hastelloy C-22/B-3 · 904L · Ti-Pd · 탄탈럼</td><td className="p-2 text-rose-700">탄소강 · SS 일반 · Al · 청동</td></tr>
+                <tr><td className="p-2 font-medium">알칼리 (NaOH)</td><td className="p-2">강염기</td><td className="p-2">Ni 200 · Inconel 600 · Monel 400 · 탄소강 (저농도)</td><td className="p-2 text-rose-700">Al · Zn · AISI 304/316 (균열)</td></tr>
+                <tr><td className="p-2 font-medium">고온 (≥ 700 °C)</td><td className="p-2">대기·연소가스</td><td className="p-2">Inconel 617/625/X · Haynes 230 · MA956 · CMSX-4</td><td className="p-2 text-rose-700">탄소강 · AISI 4140 · Al · 일반 SS</td></tr>
+                <tr><td className="p-2 font-medium">저온 / 극저온</td><td className="p-2">LNG (-162 °C) · 우주 (-269 °C)</td><td className="p-2">Inconel 718 · AISI 316L · 9% Ni 강 · AA 5083 · Cu</td><td className="p-2 text-rose-700">탄소강 · AISI 4140 · BCC 구조 (DBTT)</td></tr>
+                <tr><td className="p-2 font-medium">방사선 (원자력·우주)</td><td className="p-2">중성자·γ·X-ray</td><td className="p-2">SS AISI 304L · Inconel 718 · Zircaloy-4 · MA956</td><td className="p-2 text-rose-700">Al · 구리 (swelling) · 폴리머</td></tr>
+                <tr><td className="p-2 font-medium">마모 / 부식 복합</td><td className="p-2">슬러리·미세입자</td><td className="p-2">Stellite · WC-Co · CoCrMo · Hardfaced steel · 알루미나 코팅</td><td className="p-2 text-rose-700">연강 · Al 일반 · 폴리머</td></tr>
+                <tr><td className="p-2 font-medium">수소 환경</td><td className="p-2">고압 H₂ · 700 bar</td><td className="p-2">AISI 316L · AISI 304L · Inconel 625 · AISI 4130 (라이너) · CFRP wrap</td><td className="p-2 text-rose-700">고강도 강 (AISI 4340 · maraging) · Ni-base 일부 (H-취화)</td></tr>
+                <tr><td className="p-2 font-medium">갈바닉 부식</td><td className="p-2">이종 금속 접촉</td><td className="p-2">같은 family 통일 · 절연 와셔 · 캐소드 가드</td><td className="p-2 text-rose-700">Al + steel 직접 접촉 · Cu + Zn 결합</td></tr>
+                <tr><td className="p-2 font-medium">미생물 부식 (MIC)</td><td className="p-2">정체 수·황화수소</td><td className="p-2">Cu · 6Mo SS (254 SMO) · Ti</td><td className="p-2 text-rose-700">탄소강 · AISI 304 · Al</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] text-muted-foreground mt-2">출처: ASM Handbook Vol. 13 (Corrosion); NACE MR0175 (Sulfide stress cracking); ASME B&PV Sec. VIII; NASA TM-2001-210803 (Cryogenic alloys).</p>
+
+          <Note tone="warn" title="환경 조건이 복잡하면">
+            여러 환경 (예: 해수 + 고온 + 마모) 이 동시에 발생하면 위 표의 교집합 + 표면 처리 (PVD · DLC · anodize) + 정기 검사 (NDT) 까지 함께 고려하세요. 단일 합금 만으로 모든 환경 대응 불가능.
           </Note>
   </>);
 }

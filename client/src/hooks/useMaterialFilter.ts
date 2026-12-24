@@ -190,8 +190,15 @@ export function applyBaseFilters(materials: Material[], filters: FilterState): M
   return result;
 }
 
+/** 이름으로 찾을 때는 손대지 않은 기본 인기도 범위를 걸지 않는다 — 'Scalmalloy' 가 0 건으로 나와 "없는 재료" 로 읽혔다. 사용자가 바꾼 범위는 그대로 쓴다. */
+export function effectiveFilters(f: FilterState): FilterState {
+  const [lo, hi] = DEFAULT_FILTERS.popularityRange!;
+  return f.search.trim() && f.popularityRange?.[0] === lo && f.popularityRange[1] === hi ? { ...f, popularityRange: null } : f;
+}
+
 export function useMaterialFilter(materials: Material[]) {
-  const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const [chosen, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const filters = useMemo(() => effectiveFilters(chosen), [chosen]);
   const [sortKey, setSortKey] = useState<keyof Material>('name');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
 
@@ -226,7 +233,7 @@ export function useMaterialFilter(materials: Material[]) {
     });
   }, []);
 
-  const filteredUnsorted = useMemo(() => {
+  const { filteredUnsorted, hiddenByPopularity } = useMemo(() => {
     let result = applyBaseFilters(materials, filters);
 
     /* 값 읽기는 공용 리더(propValue) — 평면값만 보면 **ranges 에만 값이 있는 503 (재료x물성)**
@@ -235,9 +242,12 @@ export function useMaterialFilter(materials: Material[]) {
        어긋났다. 판정과 표시는 같은 리더를 써야 한다. */
     for (const def of RANGE_FILTERS) {
       const range = filters[def.key];
-      if (range) result = result.filter(m => passesRange(m, def.prop, range));
+      if (range && def.key !== 'popularityRange') result = result.filter(m => passesRange(m, def.prop, range));
     }
-    return result;
+    /* 인기도는 기본으로 켜져 있어 사용자가 건 적이 없다 — 가린 수를 따로 세어 화면이 알린다. */
+    const pop = filters.popularityRange;
+    const shown = pop ? result.filter(m => passesRange(m, 'popularity', pop)) : result;
+    return { filteredUnsorted: shown, hiddenByPopularity: result.length - shown.length };
   }, [materials, filters]);
 
   /* R221d — low-confidence 숨김 토글 제거 (R221~c 데이터 정비로 low tier = 0). 정렬만 수행.
@@ -350,6 +360,7 @@ export function useMaterialFilter(materials: Material[]) {
     restoreFilters,
     mergeFilters,
     filtered,
+    hiddenByPopularity,
     sortKey,
     sortDir,
     toggleSort,

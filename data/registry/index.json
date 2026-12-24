@@ -1,5 +1,5 @@
 {
-  "count": 1086,
+  "count": 1087,
   "generated_from": "client/public/materials (1198)",
   "entries": [
     {
@@ -3748,10 +3748,10 @@
       "stable_id": "MET-1039",
       "name": "A2024-RAM2C (Al MMC ceramic) — As-built",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
         "alloy_base": "F-AB-a2024-ram2c-al-mmc-ceramic",
         "element_families": [
           "F-EL-aluminum-based"
@@ -3766,10 +3766,10 @@
       "stable_id": "MET-1040",
       "name": "A2024-RAM2C (Al MMC ceramic) — T6",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Cu Alloys (2xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
         "alloy_base": "F-AB-a2024-ram2c-al-mmc-ceramic",
         "element_families": [
           "F-EL-aluminum-based"
@@ -3820,10 +3820,10 @@
       "stable_id": "MET-0164",
       "name": "A319 (cast Al)",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
         "alloy_base": "F-AB-a319-cast-al",
         "element_families": [
           "F-EL-aluminum-based"
@@ -3838,10 +3838,10 @@
       "stable_id": "MET-0162",
       "name": "A6061-RAM2 (Al MMC ceramic) — As-built",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Mg-Si Alloys (6xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-mg-si-alloys-6xxx",
         "alloy_base": "F-AB-a6061-ram2-al-mmc-ceramic",
         "element_families": [
           "F-EL-aluminum-based"
@@ -3856,10 +3856,10 @@
       "stable_id": "MET-0163",
       "name": "A6061-RAM2 (Al MMC ceramic) — T6",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Mg-Si Alloys (6xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-mg-si-alloys-6xxx",
         "alloy_base": "F-AB-a6061-ram2-al-mmc-ceramic",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4000,10 +4000,10 @@
       "stable_id": "MET-0172",
       "name": "AA 6005A",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - Mg-Si Alloys (6xxx)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-mg-si-alloys-6xxx",
         "alloy_base": "F-AB-aa-6005a",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4018,10 +4018,10 @@
       "stable_id": "MET-1042",
       "name": "Aheadd CP1 (Al-Fe-Zr) — Aged",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4036,10 +4036,10 @@
       "stable_id": "MET-0173",
       "name": "Aheadd CP1 (Al-Fe-Zr) — As-built",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4054,10 +4054,10 @@
       "stable_id": "MET-0174",
       "name": "Aheadd CP1 (Al-Fe-Zr) — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4072,10 +4072,10 @@
       "stable_id": "MET-1043",
       "name": "Aheadd CP1 (Al-Fe-Zr) — Stress-relieved",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4126,10 +4126,10 @@
       "stable_id": "MET-0175",
       "name": "Al5x1 (Al-X) — As-built",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-al5x1-al-x",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4144,10 +4144,10 @@
       "stable_id": "MET-1090",
       "name": "Al5x1 (Al-X) — Heat-Treated",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-al5x1-al-x",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4162,10 +4162,10 @@
       "stable_id": "MET-0176",
       "name": "Scalmalloy — As-built",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-scalmalloy",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4178,12 +4178,12 @@
     },
     {
       "stable_id": "MET-0177",
-      "name": "Scalmalloy — Stress-relieved",
+      "name": "Scalmalloy — Aged (325°C/4h)",
       "category": "Metal",
-      "subcategory": "Aluminum - Pure/Other",
+      "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
       "family": {
         "category": "F-MET",
-        "subcategory": "F-MET-aluminum-pure-other",
+        "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
         "alloy_base": "F-AB-scalmalloy",
         "element_families": [
           "F-EL-aluminum-based"
@@ -4484,7 +4484,7 @@
     },
     {
       "stable_id": "MET-1050",
-      "name": "AlSi7Mg — HIP",
+      "name": "AlSi7Mg — HIP + T6",
       "category": "Metal",
       "subcategory": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
       "family": {
@@ -7994,7 +7994,7 @@
     },
     {
       "stable_id": "MET-0420",
-      "name": "CuCr1Zr — Aged",
+      "name": "CuCr1Zr — Aged 475–500°C",
       "category": "Metal",
       "subcategory": "Copper Alloy - High-Copper",
       "family": {
@@ -9452,7 +9452,7 @@
     },
     {
       "stable_id": "MET-1056",
-      "name": "CM247LC (IN247) — Heat-Treated",
+      "name": "CM247LC (IN247) — Heat-Treated (after HIP)",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -9470,7 +9470,7 @@
     },
     {
       "stable_id": "MET-1057",
-      "name": "CM247LC (IN247) — HIP",
+      "name": "CM247LC (IN247) — HIP + Heat-Treated",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -9830,7 +9830,7 @@
     },
     {
       "stable_id": "MET-0521",
-      "name": "Haynes 214 — HIP",
+      "name": "Haynes 214 — HIP + Heat-Treated",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -9920,7 +9920,7 @@
     },
     {
       "stable_id": "MET-1061",
-      "name": "Haynes 282 — HT HIP Age",
+      "name": "Haynes 282 — HIP + Solution + Age",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -10388,7 +10388,7 @@
     },
     {
       "stable_id": "MET-1063",
-      "name": "Inconel 718 — Aged",
+      "name": "Inconel 718 — Homogenized + Double Aged (ASTM F3055)",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -10406,7 +10406,7 @@
     },
     {
       "stable_id": "MET-1064",
-      "name": "Inconel 718 — Annealed",
+      "name": "Inconel 718 — Heat-Treated (BLT, cycle not published)",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -10439,6 +10439,24 @@
       "popularity": 5,
       "legacy_id": "R_0000_0",
       "origin": "reference(supplementary)"
+    },
+    {
+      "stable_id": "MET-1093",
+      "name": "Inconel 718 — Solution + Over-aged 815°C (API 6ACRA)",
+      "category": "Metal",
+      "subcategory": "Nickel Superalloy",
+      "family": {
+        "category": "F-MET",
+        "subcategory": "F-MET-nickel-superalloy",
+        "alloy_base": "F-AB-inconel-718",
+        "element_families": [
+          "F-EL-nickel-based"
+        ]
+      },
+      "tier": "curated",
+      "popularity": 3.5,
+      "legacy_id": "C_0154",
+      "origin": "curated(material_db)"
     },
     {
       "stable_id": "MET-0566",
@@ -10478,7 +10496,7 @@
     },
     {
       "stable_id": "MET-1065",
-      "name": "Inconel 718 — HIP",
+      "name": "Inconel 718 — HIP + Solution + Age (Velo3D)",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -10496,7 +10514,7 @@
     },
     {
       "stable_id": "MET-1066",
-      "name": "Inconel 718 — HT HIP Age",
+      "name": "Inconel 718 — HIP + Solution + Age (Colibrium · Nikon SLM)",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -10622,7 +10640,7 @@
     },
     {
       "stable_id": "MET-1068",
-      "name": "Inconel 738 (IN738) — HIP",
+      "name": "Inconel 738 (IN738) — HIP + Heat-Treated",
       "category": "Metal",
       "subcategory": "Nickel Superalloy",
       "family": {
@@ -16004,7 +16022,7 @@
     },
     {
       "stable_id": "MET-1085",
-      "name": "H13 — Annealed",
+      "name": "H13 — Hardened + Tempered (1020°C AC + 560°C)",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
@@ -16058,7 +16076,7 @@
     },
     {
       "stable_id": "MET-1086",
-      "name": "H13 — Tempered",
+      "name": "H13 — Austenitized + Tempered (1010°C + 552°C ×2)",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
@@ -16454,7 +16472,7 @@
     },
     {
       "stable_id": "MET-0966",
-      "name": "Tool Steel H13 — Q+T 540°C (HRC 50)",
+      "name": "Tool Steel H13 — Q+T 555°C (HRC 50)",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
@@ -16472,7 +16490,7 @@
     },
     {
       "stable_id": "MET-0967",
-      "name": "Tool Steel H13 — Q+T 540°C (HRC 53)",
+      "name": "Tool Steel H13 — Q+T 527°C (HRC 52)",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {
@@ -16490,7 +16508,7 @@
     },
     {
       "stable_id": "MET-0968",
-      "name": "Tool Steel H13 — Q+T 610°C (HRC 44)",
+      "name": "Tool Steel H13 — Q+T 605°C (HRC 44)",
       "category": "Metal",
       "subcategory": "Tool Steel",
       "family": {

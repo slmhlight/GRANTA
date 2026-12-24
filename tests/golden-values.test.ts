@@ -220,6 +220,7 @@ describe('golden-values 회귀 (D1) — 표준값 대조', () => {
 describe('golden 앵커 정밀도 — 한 앵커 = 한 합금 (검출력 상실 차단)', () => {
   const SAME_ALLOY: Record<string, string> = {
     'C17200': 'C17200 표기 변형(단독 vs Beryllium Copper 접두) — 동일 합금, yMax 는 시효 조건이 만족',
+    'H13': 'LPBF H13 과 단조 H13 Tool Steel 의 Hardened + Tempered — 동일 합금, 둘 다 앵커 범위 안',
     'Invar 36': 'Invar 36 표기 변형(Fe-36Ni vs FeNi36) — 동일 합금',
     'Silicon Carbide': 'SiC 소결법 변형(sintered · reaction-bonded) — 동일 재료, ρ/E 앵커는 공통',
     'Silicon Nitride': 'Si₃N₄ 소결법 변형(HIP · sintered) — 동일 재료',

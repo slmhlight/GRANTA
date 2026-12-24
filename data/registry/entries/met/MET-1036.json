@@ -99,20 +99,18 @@
       "provenance": "class:AA 2xxx Al-Cu"
     },
     "electrical_conductivity": {
-      "min": 16.5,
-      "max": 49.5,
-      "typical": 33,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Magnesium Alloy"
+      "min": 18.2,
+      "typical": 18.2,
+      "max": 18.2,
+      "confidence": "handbook",
+      "provenance": "교정: Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf · Luxfer MEL Technologies Elektron 21 (94.6 nΩ·m · 116 W/m·K)"
     },
     "max_service_temp": {
       "min": 200,
       "typical": 200,
       "max": 200,
       "confidence": "handbook",
-      "provenance": "교정: Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf"
+      "provenance": "교정: Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf · Luxfer MEL Technologies Elektron 21 (94.6 nΩ·m · 116 W/m·K)"
     },
     "thermal_expansion": {
       "min": 13,
@@ -254,7 +252,7 @@
     "Magnesium Alloy",
     "Magnesium-based"
   ],
-  "electrical_conductivity": 33,
+  "electrical_conductivity": 18.2,
   "max_service_temp": 200,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -291,8 +289,22 @@
       "had_scalar": true,
       "val_scalar": 120
     },
-    "_basis": "계열 폴백(Magnesium Alloy 120°C)은 일반 Mg 합금 기준이라 희토류 내열 합금인 Elektron 21 의 설계 사용온도를 낮게 표시했다. 제조사 datasheet 가 명시한 사용온도 상한으로 교정.",
-    "_src": "Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf",
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 16.5,
+        "max": 49.5,
+        "typical": 33,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Magnesium Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 33
+    },
+    "_basis": "계열 폴백(Magnesium Alloy 120°C)은 일반 Mg 합금 기준이라 희토류 내열 합금인 Elektron 21 의 설계 사용온도를 낮게 표시했다. 제조사 datasheet 가 명시한 사용온도 상한으로 교정. | 2026-12-24 전도도 교정: 마그네슘 일반값 33 %IACS 를 Elektron 21 값으로 교정.",
+    "_src": "Luxfer MEL Technologies — Elektron 21 Datasheet 455: 'fully heat treatable magnesium based casting alloy for use at temperatures up to 200˚C' · https://www.luxfermeltechnologies.com/wp-content/uploads/2026/05/DS-455-Elektron-21-0526.pdf · Luxfer MEL Technologies Elektron 21 (94.6 nΩ·m · 116 W/m·K)",
     "points": {
       "from": [
         [

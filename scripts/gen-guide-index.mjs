@@ -86,13 +86,17 @@ export function deriveTermChapters(terms) {
     if (!forms.length) continue;
     const hits = [];
     for (const b of bodies) {
-      const found = forms.some((f) => {
-        const s2 = String(f).trim();
-        if (s2.length < 2) return false;
+      const res = forms.map((f) => String(f).trim()).filter((s2) => s2.length >= 2).map((s2) => {
         const re = /^[A-Za-z]/.test(s2) ? new RegExp('\b' + esc(s2) + '\b', 'i') : new RegExp(esc(s2));
-        return re.test(b.body);
+        return re;
       });
-      if (found) hits.push({ ch: b.ch, chapterN: b.chapterN, chapterLabel: b.chapterLabel });
+      const at = res.map((re) => b.body.search(re)).filter((i) => i >= 0);
+      if (!at.length) continue;
+      /* 장이 길어 맨 위로 보내면 다시 찾아야 한다 — 제목에 그 용어가 있는 절, 없으면 처음 나오는 절로 보낸다. */
+      const heads = [...b.body.matchAll(/<H3>([^<>{}]{2,90})<\/H3>/g)];
+      const first = Math.min(...at);
+      const head = heads.find((h) => res.some((re) => re.test(h[1]))) ?? heads.filter((h) => h.index < first).pop();
+      hits.push({ ch: b.ch, chapterN: b.chapterN, chapterLabel: b.chapterLabel, ...(head ? { section: head[1].trim().replace(/\s+/g, ' ') } : {}) });
     }
     if (hits.length) out[slug] = hits;
   }
@@ -125,7 +129,7 @@ import type { GuideIndexEntry } from './index-entries';
 export const HEADING_ENTRIES: GuideIndexEntry[] = ${JSON.stringify(entries, null, 2)};
 
 /** W4-5 — 용어 slug → 그 용어를 다루는 가이드 챕터. Guide.tsx 본문에서 파생(손으로 적지 않는다). */
-export interface TermChapterRef { ch: string; chapterN: number; chapterLabel: string }
+export interface TermChapterRef { ch: string; chapterN: number; chapterLabel: string; section?: string }
 export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = ${JSON.stringify(termChapters, null, 2)};
 `;
 fs.writeFileSync(OUT, banner, 'utf8');

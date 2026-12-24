@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Mg alloys"
     },
     "electrical_conductivity": {
-      "min": 16.5,
-      "max": 49.5,
-      "typical": 33,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Magnesium Alloy"
+      "min": 22.4,
+      "typical": 22.4,
+      "max": 22.4,
+      "confidence": "handbook",
+      "provenance": "교정: OSTI 4349580 — Baker, Dow Chemical (1957): cast HK31A-T6 7.7 µΩ·cm (20 °C)"
     },
     "max_service_temp": {
       "min": 60,
@@ -216,15 +214,6 @@
       45,
       60,
       92
-    ],
-    [
-      1.79,
-      125,
-      200,
-      3,
-      45,
-      55,
-      92
     ]
   ],
   "machinability": "Excellent",
@@ -262,7 +251,7 @@
     "Magnesium Alloy",
     "Magnesium-based"
   ],
-  "electrical_conductivity": 33,
+  "electrical_conductivity": 22.4,
   "max_service_temp": 120,
   "thermal_expansion": 26,
   "poisson_ratio": 0.35,
@@ -283,5 +272,45 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 16.5,
+        "max": 49.5,
+        "typical": 33,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Magnesium Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 33
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 마그네슘 일반값 33 %IACS 를 HK31A-T6 값으로 교정.",
+    "_src": "OSTI 4349580 — Baker, Dow Chemical (1957): cast HK31A-T6 7.7 µΩ·cm (20 °C)",
+    "points": {
+      "from": [
+        [
+          1.79,
+          140,
+          215,
+          4,
+          45,
+          60,
+          92
+        ],
+        [
+          1.79,
+          125,
+          200,
+          3,
+          45,
+          55,
+          92
+        ]
+      ]
+    }
+  }
 }

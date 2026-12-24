@@ -8,6 +8,7 @@ import { Link } from 'wouter';
 import { Menu, X, BookMarked, Home as HomeIcon, Search, type LucideIcon } from 'lucide-react';
 import { searchGuide, searchTokens, type GuideIndexEntry } from './index-entries';
 import { GuideSearchHit } from './GuideSearchHit';
+import { scanSections, SectionLinks, type SectionItem } from './ChapterSubToc';
 
 export interface TocItem {
   id: string;
@@ -18,6 +19,7 @@ export interface TocItem {
 
 export function GuideSidebar({ toc, section, isRead, onSearchPick }: { toc: TocItem[]; section?: string; isRead: (id: string) => boolean; onSearchPick?: (e: GuideIndexEntry) => void }) {
   const [drawer, setDrawer] = useState(false);
+  const [sections, setSections] = useState<SectionItem[]>([]);
   /* H8 확장(2026-09-22) — 사이드바 내 검색: 챕터 목록 위에서 바로 찾는다(모바일 드로어에서 특히 —
      헤더 검색창이 좁아 결과를 읽기 어려웠다). 같은 인덱스(searchGuide)·같은 결과 컴포넌트. 상위 8. */
   const [q, setQ] = useState('');
@@ -105,7 +107,7 @@ export function GuideSidebar({ toc, section, isRead, onSearchPick }: { toc: TocI
       {/* 모바일 햄버거 */}
       <button
         type="button"
-        onClick={() => setDrawer(true)}
+        onClick={() => { setSections(section ? scanSections(section) : []); setDrawer(true); }}
         className="md:hidden fixed left-2 bottom-3 z-40 flex items-center gap-1.5 px-3 py-2 rounded-full bg-accent text-white shadow-lg text-xs font-semibold"
         aria-label="챕터 목차 열기"
       >
@@ -123,6 +125,12 @@ export function GuideSidebar({ toc, section, isRead, onSearchPick }: { toc: TocI
                 <X className="w-4 h-4" />
               </button>
             </div>
+            {sections.length > 1 && (
+              <div className="px-2 pb-2 mb-2 border-b border-border">
+                <p className="text-[11px] font-bold text-accent mb-1">이 장의 절</p>
+                <SectionLinks items={sections} onPick={() => setDrawer(false)} className="space-y-0.5 max-h-[45vh] overflow-y-auto" />
+              </div>
+            )}
             {renderNav(() => setDrawer(false))}
           </div>
         </div>

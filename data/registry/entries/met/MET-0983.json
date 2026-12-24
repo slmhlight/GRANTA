@@ -100,13 +100,11 @@
       "provenance": "class:AA 1xxx CP Al"
     },
     "electrical_conductivity": {
-      "min": 5.6,
-      "max": 10.4,
-      "typical": 8,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Wear-Resistant Steel"
+      "min": 2.5,
+      "typical": 2.5,
+      "max": 2.5,
+      "confidence": "handbook",
+      "provenance": "교정: West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
     },
     "max_service_temp": {
       "min": 315,
@@ -118,13 +116,11 @@
       "provenance": "2nd_family:Wear-Resistant Steel"
     },
     "thermal_expansion": {
-      "min": 8.4,
-      "max": 15.6,
-      "typical": 12,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Wear-Resistant Steel"
+      "min": 18.2,
+      "typical": 18.2,
+      "max": 18.2,
+      "confidence": "handbook",
+      "provenance": "교정: West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
     },
     "poisson_ratio": {
       "min": 0.26,
@@ -136,13 +132,11 @@
       "provenance": "2nd_family:Wear-Resistant Steel"
     },
     "specific_heat": {
-      "min": 332.5,
-      "max": 617.5,
-      "typical": 475,
-      "n": 0,
-      "estimated": true,
-      "confidence": "family",
-      "provenance": "2nd_family:Wear-Resistant Steel"
+      "min": 500,
+      "typical": 500,
+      "max": 500,
+      "confidence": "handbook",
+      "provenance": "교정: West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)"
     },
     "melting_point": {
       "min": 1043,
@@ -259,11 +253,11 @@
     "Iron-based"
   ],
   "fatigue_estimated": true,
-  "electrical_conductivity": 8,
+  "electrical_conductivity": 2.5,
   "max_service_temp": 450,
-  "thermal_expansion": 12,
+  "thermal_expansion": 18.2,
   "poisson_ratio": 0.29,
-  "specific_heat": 475,
+  "specific_heat": 500,
   "melting_point": 1490,
   "price_per_kg": 2,
   "price_per_cm3": 0.0157,
@@ -280,5 +274,64 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.6,
+        "max": 10.4,
+        "typical": 8,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Wear-Resistant Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 8
+    },
+    "thermal_expansion": {
+      "had_range": true,
+      "val_range": {
+        "min": 8.4,
+        "max": 15.6,
+        "typical": 12,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Wear-Resistant Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 12
+    },
+    "specific_heat": {
+      "had_range": true,
+      "val_range": {
+        "min": 332.5,
+        "max": 617.5,
+        "typical": 475,
+        "n": 0,
+        "estimated": true,
+        "confidence": "family",
+        "provenance": "2nd_family:Wear-Resistant Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 475
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 저합금강 일반값(8 %IACS · 열팽창 12)을 물려받았다. 고망간 오스테나이트강이라 전도도는 낮고 열팽창은 크다.",
+    "_src": "West Yorkshire Steel X120Mn12 data sheet (0.68 Ω·mm²/m · 13.0 W/m·K · CTE 18.2×10⁻⁶/K 20–100 °C · 비열 500 J/kg·K)",
+    "points": {
+      "from": [
+        [
+          7.85,
+          380,
+          860,
+          35,
+          200,
+          200,
+          13
+        ]
+      ]
+    }
+  }
 }

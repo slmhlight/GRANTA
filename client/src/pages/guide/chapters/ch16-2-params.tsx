@@ -1,5 +1,5 @@
 /*
- * Guide ch17 16.2 — LPBF 공정 파라미터 개발. 순수 함수(훅 금지) — ch17.tsx 가 호출한다.
+ * Guide ch16 16.2 — LPBF 공정 파라미터 개발. 순수 함수(훅 금지) — ch16.tsx 가 호출한다.
  * 표·식은 상태 없는 일반 함수(table·eq)로 만들어 호출한다(컴포넌트로 감싸면 자동링크 walker 가 자식을 못 본다).
  */
 import type { ReactNode } from 'react';
@@ -36,7 +36,7 @@ function eq(...lines: string[]) {
   );
 }
 
-export default function ch17ParamsBody() {
+export default function ch16ParamsBody() {
   return (<>
           <H3>16.2 LPBF 공정 파라미터 개발 — 고정된 파라미터 세트 만들기</H3>
           <p className={P}>LPBF 장비에는 레이저 출력, 주사 속도, 층 두께처럼 사람이 입력하는 조건이 수십 가지 있다. 이 조건 전체에 분말, 보호 가스, 빌드 플레이트 온도 같은 장비·재료 조건까지 묶은 한 벌을 <b>파라미터 세트</b>라 부른다. <b>파라미터 개발</b>은 새 합금이나 새 장비에서 빈틈과 균열 없이 목표 밀도로 녹아붙는 조건을 찾아, 다시 같은 결과가 나오도록 문서로 고정하는 일이다.</p>
@@ -146,7 +146,7 @@ export default function ch17ParamsBody() {
             ['P = 150 W, v = 1200 mm/s', '79 µm', '30 µm', '60 µm', '0.500', '68.4 µm', '해치 68 µm 이하(0.87배)'],
           ], ['w-[19%]', 'w-[8%]', 'w-[9%]', 'w-[11%]', 'w-[8%]', 'w-[17%]', ''])}
           <p className="text-[11px] text-muted-foreground mt-1">Tang 등의 D 는 덮개 높이를 포함한 풀 전체 깊이로 소개된다(2차 문헌의 요약). 여기서는 그 D 를 분말층 윗면에서 풀 바닥까지로 보고, 덮개 높이를 t 로 놓아 측정 깊이 + t 로 근사했다. 이 식은 융합 불량만 본다. 키홀·볼링·균열은 따로 판정해야 한다.</p>
-          <p className={P}>식의 쓰임은 분명하다. 해치 간격을 처음부터 DOE 에 맡기지 않고, 단일 트랙 폭·깊이로 <b>해치 간격의 상한</b>을 먼저 계산해 격자 범위를 좁힌다. 위 네 줄에서 상한은 풀 폭의 0.87~0.99배였다. 풀이 깊을수록 폭에 가깝고, 마지막 줄처럼 깊이가 얕은 조건일수록 폭보다 많이 줄어든다.</p>
+          <p className={P}>식의 쓰임은 분명하다. 해치 간격을 처음부터 DOE 에 맡기지 않고, 단일 트랙 폭·깊이로 <b>해치 간격의 상한</b>을 먼저 계산해 격자 범위를 좁힌다. 위 네 줄에서 상한은 풀 폭의 0.87~0.99배였다. 풀이 깊을수록 폭에 가깝고, 마지막 줄처럼 깊이가 얕은 조건일수록 폭보다 많이 줄어든다. 자기 장비의 값은 <Link href="/tools?calc=window" className="text-accent hover:underline">LPBF 공정 지표</Link> 도구에 넣어 에너지 밀도·겹침·해치 상한을 한 번에 본다.</p>
 
           <H3>16.2.6 따라 하기 — 파라미터 개발 12단계</H3>
           <p className={P}>아래 흐름도는 전체 길이를 보여 준다. 파랑 1~3 단계는 준비, 주황 4~10 단계는 조건을 찾고 다듬고 확인하는 구간, 초록 11~12 단계는 반복성 확인과 고정이다. <b>각 단계의 합격 기준은 결과를 보기 전에 숫자로 적어 둔다.</b> 결과를 본 뒤 기준을 옮기면 개발이 아니라 짜 맞추기가 된다.</p>
@@ -345,7 +345,7 @@ export default function ch17ParamsBody() {
           ], ['w-[35%]', ''])}
           <p className={P}><b>공급사 검증 세트 vs 자체 개발</b> — 일반적으로 이미 검증된 세트를 쓰는 편이 빠르고 위험이 낮다. 자체 개발을 해야 하는 경우는 신합금, 장비에 없는 층 두께, 공급사가 균열 문제를 못 푸는 합금, 인증 요구가 자사 증거를 요구하는 경우다.</p>
           <p className={P}><b>시간과 비용을 키우는 요인</b>(정성적) — 합금이 새롭거나 균열에 민감할수록, 요구 인증 등급이 높을수록(Class A 급은 기반 구축에 수년), 장비 대수가 많을수록(장비마다 인증), 목표 상태가 열처리 후 피로까지 포함할수록, 분말 lot 변경 가능성이 클수록 늘어난다. 시편 수와 시험은 1~11단계 반복 횟수에 비례한다.</p>
-          <p className={P}>분말 사양은 <Link href="/guide/ch9" className="text-accent hover:underline">Ch.10 AM 특화</Link>의 10.4, 시험 규격 일람은 <Link href="/guide/ch12" className="text-accent hover:underline">Ch.11 인증·가공·시제품 시험</Link>의 11.3 에 있다.</p>
+          <p className={P}>분말 사양은 <Link href="/guide/ch10" className="text-accent hover:underline">Ch.10 AM 특화</Link>의 10.4, 시험 규격 일람은 <Link href="/guide/ch11" className="text-accent hover:underline">Ch.11 인증·가공·시제품 시험</Link>의 11.3 에 있다.</p>
 
           <H3>16.2.10 점검표</H3>
           <Note tone="tip" title="점검표 ① — 파라미터 개발 완료 게이트">

@@ -189,7 +189,14 @@ export function HomeHeader({
               if (!filters.search) setSearchOpen(false);
               setTimeout(() => setRecentOpen(false), 200);
             }}
-            onKeyDown={(e) => { if (e.key === 'Enter') { pushRecent(filters.search); setRecentOpen(false); (e.target as HTMLInputElement).blur(); } }}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+              if (e.key === 'Enter') pushRecent(filters.search);
+              setRecentOpen(false);
+              /* 첫 결과로 초점을 옮긴다 — 예전에는 초점이 사라져 결과까지 Tab 을 70번 눌러야 했다. */
+              const first = document.querySelector<HTMLElement>('[data-result]');
+              if (first) { e.preventDefault(); first.focus({ preventScroll: true }); } else if (e.key === 'Enter') e.currentTarget.blur();
+            }}
           />
           {/* Sprint2 A7 — 최근 검색 dropdown (input focus + 검색 비었을 때만) */}
           {recentOpen && !filters.search && recentSearches.length > 0 && (
@@ -424,6 +431,7 @@ export function HomeHeader({
           size="sm"
           className="hidden md:flex h-7 px-2.5 text-[11px] bg-transparent border-sidebar-border text-sidebar-foreground hover:bg-[oklch(0.28_0.06_250)] gap-1.5"
           onClick={handleOpenCompare}
+          data-compare-toggle
         >
           <BarChart3 className="w-3.5 h-3.5" />
           Compare

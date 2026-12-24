@@ -67,11 +67,11 @@
       "confidence": "handbook"
     },
     "thermal_conductivity": {
-      "min": 110,
-      "max": 110,
-      "typical": 110,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 65.8,
+      "typical": 65.8,
+      "max": 65.8,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
     },
     "fatigue_strength": {
       "min": 193,
@@ -99,13 +99,11 @@
       "provenance": "class:ASM Vol.2 Cu alloys general"
     },
     "electrical_conductivity": {
-      "min": 12.75,
-      "max": 17.25,
-      "typical": 15,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Copper Alloy"
+      "min": 14,
+      "typical": 14,
+      "max": 14,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)"
     },
     "max_service_temp": {
       "min": 212.5,
@@ -216,7 +214,7 @@
       4,
       110,
       190,
-      110
+      65.8
     ]
   ],
   "machinability": "Good",
@@ -235,7 +233,7 @@
   "elongation": 4,
   "modulus": 110,
   "hardness": 190,
-  "thermal_conductivity": 110,
+  "thermal_conductivity": 65.8,
   "impact_strength": 80,
   "manufacturer": "Reference data",
   "process": "Wrought (cold-rolled strip)",
@@ -250,7 +248,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "electrical_conductivity": 15,
+  "electrical_conductivity": 14,
   "max_service_temp": 250,
   "thermal_expansion": 17.5,
   "poisson_ratio": 0.34,
@@ -297,6 +295,47 @@
       "from": [
         "Phosphor Bronze 6Sn",
         "PB-1"
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 12.75,
+        "max": 17.25,
+        "typical": 15,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Copper Alloy"
+      },
+      "had_scalar": true,
+      "val_scalar": 15
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 110,
+        "max": 110,
+        "typical": 110,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 110
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 열전도도 110 W/m·K 가 같은 재료의 전기전도도(14 %IACS)와 맞지 않았다. 38 Btu/ft·h·°F = 65.8 W/m·K.",
+    "_src": "Copper Development Association alloys.copper.org C51900 (14 %IACS · 38 Btu/ft·h·°F, 20 °C)",
+    "points": {
+      "from": [
+        [
+          8.86,
+          690,
+          720,
+          4,
+          110,
+          190,
+          110
+        ]
       ]
     }
   }

@@ -97,13 +97,11 @@
       "provenance": "class:MMPDS-2018 Titanium"
     },
     "electrical_conductivity": {
-      "min": 0.75,
-      "max": 2.25,
-      "typical": 1.5,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Titanium"
+      "min": 3.8,
+      "typical": 3.8,
+      "max": 3.8,
+      "confidence": "handbook",
+      "provenance": "교정: TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
     },
     "max_service_temp": {
       "min": 200,
@@ -217,33 +215,6 @@
       103,
       null,
       21.9
-    ],
-    [
-      4.51,
-      425,
-      525,
-      32,
-      103,
-      null,
-      21.9
-    ],
-    [
-      4.51,
-      425,
-      525,
-      32,
-      103,
-      null,
-      21.9
-    ],
-    [
-      4.51,
-      425,
-      525,
-      32,
-      103,
-      null,
-      21.9
     ]
   ],
   "machinability": "Poor",
@@ -258,9 +229,26 @@
     "poisson": 0.34,
     "vendor_count": 3,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          425,
+          525,
+          32
+        ],
+        "z": [
+          425,
+          525,
+          32
+        ],
+        "url": "https://www.xa-blt.com/en/powder/cp-ti-grade1/"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 70,
   "fatigue_strength": 221,
@@ -284,7 +272,7 @@
     "Titanium",
     "Titanium-based"
   ],
-  "electrical_conductivity": 1.5,
+  "electrical_conductivity": 3.8,
   "max_service_temp": 400,
   "thermal_expansion": 8.8,
   "poisson_ratio": 0.34,
@@ -324,6 +312,62 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 0.75,
+        "max": 2.25,
+        "typical": 1.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Titanium"
+      },
+      "had_scalar": true,
+      "val_scalar": 1.5
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
+    "_src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)",
+    "points": {
+      "from": [
+        [
+          4.51,
+          425,
+          525,
+          32,
+          103,
+          null,
+          21.9
+        ],
+        [
+          4.51,
+          425,
+          525,
+          32,
+          103,
+          null,
+          21.9
+        ],
+        [
+          4.51,
+          425,
+          525,
+          32,
+          103,
+          null,
+          21.9
+        ],
+        [
+          4.51,
+          425,
+          525,
+          32,
+          103,
+          null,
+          21.9
+        ]
       ]
     }
   }

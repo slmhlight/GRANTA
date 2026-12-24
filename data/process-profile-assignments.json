@@ -1,6 +1,6 @@
 {
  "_note": "생성물: pnpm build:profiles (scripts/build-process-profiles.mjs). 직접 수정 금지 — 교정은 data/process-profile-overrides.json (stable_id + src). 키 의미: mach=절삭성 프로파일(process-profiles.json), weld=용접성 모델(ce|schaeffler|none), ht=HT family(ht-alloy-specific.ts familyName), htc=조건 클래스, insight=선택 인사이트 그룹(selection-insights.json).",
- "entries": 1086,
+ "entries": 1087,
  "ht_families_parsed": 35,
  "assignments": {
   "CER-0001": {
@@ -1695,8 +1695,8 @@
    "htg": "h02-aa",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-0162": {
    "colorf": "Aluminum",
@@ -1823,8 +1823,8 @@
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-0174": {
    "colorf": "Aluminum",
@@ -1833,8 +1833,8 @@
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-0175": {
    "colorf": "Aluminum",
@@ -1855,19 +1855,19 @@
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-0177": {
    "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
-   "htc": "soft",
+   "htc": "aged",
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-0178": {
    "colorf": "Aluminum",
@@ -9375,8 +9375,8 @@
    "htg": "h02-aa",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-1042": {
    "colorf": "Aluminum",
@@ -9386,8 +9386,8 @@
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-1043": {
    "colorf": "Aluminum",
@@ -9397,8 +9397,8 @@
    "htg": "h24-al-advanced",
    "wg": "w21-alsi10mg",
    "insight": "aluminum",
-   "cg": "al-cast-am",
-   "corr": "al-cast-am"
+   "cg": "al-wrought",
+   "corr": "al-wrought"
   },
   "MET-1044": {
    "colorf": "Aluminum",
@@ -9459,7 +9459,7 @@
    "colorf": "Aluminum",
    "mach": "al-cast-am",
    "weld": "none",
-   "htc": "hip",
+   "htc": "aged",
    "ht": "AlSi cast / AM (AlSi10Mg, AlSi12, A357)",
    "htg": "h02-aa",
    "wg": "w21-alsi10mg",
@@ -9508,6 +9508,7 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
+   "htc": "hip",
    "htg": "h19-ni-cast-gp",
    "insight": "ni-superalloy",
    "cg": "ni-super",
@@ -9561,7 +9562,7 @@
    "colorf": "Nickel",
    "mach": "ni-super-solidsol",
    "weld": "none",
-   "htc": "hip",
+   "htc": "soft",
    "ht": "Haynes 282 (UNS N07208, γ' precipitation strengthened)",
    "htg": "h12-ni-solidsol",
    "wg": "w35-haynes",
@@ -9597,7 +9598,6 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
-   "htc": "soft",
    "ht": "Inconel 718 (UNS N07718)",
    "htg": "h04-inconel",
    "wg": "w27-inconel",
@@ -9609,7 +9609,7 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
-   "htc": "hip",
+   "htc": "soft",
    "ht": "Inconel 718 (UNS N07718)",
    "htg": "h04-inconel",
    "wg": "w27-inconel",
@@ -9621,7 +9621,7 @@
    "colorf": "Nickel",
    "mach": "ni-super",
    "weld": "none",
-   "htc": "hip",
+   "htc": "soft",
    "ht": "Inconel 718 (UNS N07718)",
    "htg": "h04-inconel",
    "wg": "w27-inconel",
@@ -9810,7 +9810,7 @@
    "colorf": "Steel",
    "mach": "tool-steel",
    "weld": "ce",
-   "htc": "soft",
+   "htc": "qt",
    "ht": "Tool steel H13 (AISI H13 / DIN 1.2344 / JIS SKD61)",
    "htg": "h29-tool-general",
    "wg": "w10-h1",
@@ -9886,6 +9886,18 @@
    "insight": "copper",
    "cg": "cu",
    "corr": "cu"
+  },
+  "MET-1093": {
+   "colorf": "Nickel",
+   "mach": "ni-super",
+   "weld": "none",
+   "htc": "aged",
+   "ht": "Inconel 718 (UNS N07718)",
+   "htg": "h04-inconel",
+   "wg": "w27-inconel",
+   "insight": "ni-superalloy",
+   "cg": "ni-super",
+   "corr": "ni-super"
   },
   "POL-0001": {
    "colorf": "Polymer",

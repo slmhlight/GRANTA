@@ -78,9 +78,12 @@ export const dedupeSources = (arr) => {
 
 export function dominantElement(composition) {
   let best = null, bestVal = -1;
+  /* 'balance' 는 나머지 전부라는 뜻이지 가장 많다는 뜻이 아니다 — Inconel 718 은 Ni 50~55 에 Fe 가 balance(약 18 %)다. */
+  const mid = (v) => { const n = String(v).match(/[\d.]+/g)?.map(Number); return n ? n.reduce((a, b) => a + b, 0) / n.length : 0; };
+  const balance = 100 - Object.values(composition || {}).reduce((s, v) => (v === 'balance' ? s : s + mid(v)), 0);
   for (const [el, v] of Object.entries(composition || {})) {
     let val;
-    if (v === 'balance') val = 100;
+    if (v === 'balance') val = balance;
     else {
       const mm = String(v).match(/[\d.]+/g);
       val = mm ? Math.max(...mm.map(Number)) : 0;

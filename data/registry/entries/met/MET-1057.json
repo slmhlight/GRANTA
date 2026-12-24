@@ -11,7 +11,7 @@
   "legacy_id": "C_0120",
   "origin": "curated(material_db)",
   "id": "C_0120",
-  "name": "CM247LC (IN247) — HIP",
+  "name": "CM247LC (IN247) — HIP + Heat-Treated",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -22,7 +22,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "HIP",
+  "heat_treatment": "HIP + Heat-Treated",
   "ranges": {
     "density": {
       "min": 8.54,
@@ -35,22 +35,22 @@
       "min": 920,
       "max": 940,
       "typical": 940,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
       "min": 1200,
       "max": 1250,
       "typical": 1250,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
       "min": 7,
       "max": 12,
-      "typical": 12,
-      "n": 2,
-      "confidence": "handbook"
+      "typical": 7,
+      "n": 5,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 213,
@@ -216,6 +216,24 @@
       213,
       null,
       10
+    ],
+    [
+      8.54,
+      940,
+      1250,
+      7,
+      213,
+      null,
+      10
+    ],
+    [
+      8.54,
+      920,
+      1200,
+      12,
+      213,
+      null,
+      10
     ]
   ],
   "machinability": "Poor",
@@ -230,14 +248,44 @@
     "poisson": 0.3,
     "vendor_count": 1,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "",
+        "post": "hip + heat-treated",
+        "xy": [
+          940,
+          1250,
+          7
+        ],
+        "z": [
+          920,
+          1200,
+          12
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-247"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 940,
+        "uts": 1250,
+        "el": 7
+      },
+      "z": {
+        "ys": 920,
+        "uts": 1200,
+        "el": 12
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
     "anisotropy_reduced": true
   },
   "density": 8.54,
   "yield_strength": 940,
   "uts": 1250,
-  "elongation": 12,
+  "elongation": 7,
   "modulus": 213,
   "hardness": null,
   "thermal_conductivity": 10,
@@ -282,5 +330,19 @@
   "svhc_concerns": [
     "Co 10% — REACH SVHC 후보 (소비자 접촉 제품 제한)"
   ],
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "fields": {
+      "name": {
+        "from": "CM247LC (IN247) — HIP",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "HIP",
+        "had": true
+      }
+    },
+    "_fbasis": "원자료 조건 \"HIP + heat-treated\". HIP 만 한 상태가 아니다.",
+    "_fsrc": "EOS NickelAlloy IN247 process data sheet"
+  }
 }

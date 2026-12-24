@@ -46,7 +46,7 @@ const MANUFACTURER_TOKENS = /\bHaynes\b|\bEOS\b|\bATI\b|Allegheny|\bPlansee\b|\b
  * 코퍼스 전수 확인: DSM/SPS 를 포함한 라벨 5종은 모두 이 제조사들이다(오탐 없음). */
 const INSTITUTION_TOKENS = /Aluminum Assoc|Copper Development|\bCDA\b|\bIMOA\b|WorldAutoSteel|\bAISC\b|\bAWS\b|\bNACE\b|\bAMPP\b|\bIACS\b|\bABS\b \(|\bDNV\b|Lloyd|\bKIST\b|\bFAA\b|\bDOT\/FAA|\bNIST\b|\bEPRI\b|\bTMS\b|Superalloys \d{4}/i;
 const AUTH = {
-  standard: { dom: /store\.astm\.org|asme\.org|sae\.org|jisc\.go\.jp|en-standard\.eu|api\.org|aisc\.org|everyspec\.com|dinmedia\.de|beuth\.de/i,
+  standard: { dom: /\bastm\.org|\biso\.org|\bcen\.eu|\bdla\.mil|asme\.org|sae\.org|jisc\.go\.jp|en-standard\.eu|api\.org|aisc\.org|everyspec\.com|dinmedia\.de|beuth\.de/i,
               lbl: /\bASTM\b|\bASME\b|\bSAE\b|\bJIS\b|\bEN ?\d|\bISO\b|\bMIL-|\bAMS \d|\bMMPDS\b|\bAPI \d|\bDIN\b|\bAAR\b|\bUNS\b|\bKS [A-Z] \d/i },
   /* H6 W2 리뷰 — `\bASM\b` 단독 토큰 추가. "ASM — Niobium C-103" 처럼 Handbook/Desk 를 안 붙인 인용이
      30건 other 로 남아 있었다(ASM 은 핸드북 발행처이므로 handbook 이 맞다).

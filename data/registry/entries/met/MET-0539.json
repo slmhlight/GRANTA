@@ -74,22 +74,22 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 517.5,
-      "max": 540,
-      "typical": 540,
+      "min": 460,
+      "max": 480,
+      "typical": 480,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "family:Fe-based σf≈0.45·UTS (Shigley/MMPDS family typical)"
+      "provenance": "family:Ni-based σf≈0.4·UTS (Shigley/MMPDS family typical)"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 60,
-      "typical": 35,
+      "min": 30,
+      "max": 100,
+      "typical": 60,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Iron-based generic"
+      "provenance": "class:Ni-based superalloy"
     },
     "fracture_toughness": {
       "min": 70,
@@ -251,8 +251,8 @@
   "modulus": 206,
   "hardness": 360,
   "thermal_conductivity": 12,
-  "fatigue_strength": 540,
-  "impact_strength": 35,
+  "fatigue_strength": 480,
+  "impact_strength": 60,
   "manufacturer": "PCC / Special Metals (Incoloy)",
   "process": "Wrought",
   "source": "Special Metals — Incoloy Alloy 901",
@@ -263,7 +263,7 @@
   "families": [
     "Metal",
     "Nickel Superalloy",
-    "Iron-based",
+    "Nickel-based",
     "Superalloy"
   ],
   "fatigue_estimated": true,

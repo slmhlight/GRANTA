@@ -44,7 +44,7 @@
       "min": 424,
       "max": 560,
       "typical": 454,
-      "n": 13,
+      "n": 15,
       "confidence": "measured"
     },
     "uts": {
@@ -312,8 +312,93 @@
     "poisson": 0.32,
     "vendor_count": 9,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600",
+        "t": 60,
+        "post": "heat-treated (Direct Aging 600°C/1h)",
+        "cycle": "600 °C·1 h, 진공",
+        "xy": null,
+        "z": [
+          440,
+          595,
+          31
+        ],
+        "lz": 430,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_CuNi30_2026-03_1_EN.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "600 °C·2 h, 공랭",
+        "xy": [
+          560,
+          700,
+          22
+        ],
+        "z": [
+          500,
+          610,
+          28
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CopperAlloy_CuNi30/Material_DataSheet_EOS_CopperAlloy_CuNi30_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-1",
+        "t": 60,
+        "post": "heat-treated",
+        "cycle": "600 °C·2 h, 공랭",
+        "xy": [
+          560,
+          700,
+          22
+        ],
+        "z": [
+          500,
+          610,
+          28
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CopperAlloy_CuNi30/Material_DataSheet_EOS_CopperAlloy_CuNi30_en.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (500W) basic",
+        "t": 50,
+        "post": "heat-treated",
+        "cycle": "600 °C·2 h, 질소 급랭",
+        "xy": [
+          454,
+          606,
+          27.1
+        ],
+        "z": [
+          431,
+          564,
+          29.1
+        ],
+        "lxy": 451,
+        "lz": 424,
+        "url": "https://velo3d.com/pdfs/cuni30-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 560,
+        "uts": 700,
+        "el": 22
+      },
+      "z": {
+        "ys": 500,
+        "uts": 610,
+        "el": 28
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
   "fatigue_strength": 159,

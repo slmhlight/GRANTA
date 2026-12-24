@@ -72,11 +72,11 @@
       "provenance": "HB 130 → HV 153 (ASTM E140-12b Table 9)"
     },
     "thermal_conductivity": {
-      "min": 105,
-      "max": 105,
-      "typical": 105,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 95.3,
+      "typical": 95.3,
+      "max": 95.3,
+      "confidence": "handbook",
+      "provenance": "교정: ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)"
     },
     "fatigue_strength": {
       "min": 87,
@@ -104,13 +104,11 @@
       "provenance": "class:FAA DOT/TC-18/21 Al-Li"
     },
     "electrical_conductivity": {
-      "min": 25.5,
-      "max": 34.5,
-      "typical": 30,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Aluminum - Lithium"
+      "min": 20,
+      "typical": 20,
+      "max": 20,
+      "confidence": "handbook",
+      "provenance": "교정: ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)"
     },
     "max_service_temp": {
       "min": 148.75,
@@ -227,7 +225,7 @@
       8,
       77,
       153,
-      105
+      95.3
     ]
   ],
   "machinability": "Good",
@@ -252,7 +250,7 @@
   "elongation": 8,
   "modulus": 77,
   "hardness": 153,
-  "thermal_conductivity": 105,
+  "thermal_conductivity": 95.3,
   "impact_strength": 10,
   "manufacturer": "Reference data",
   "process": "Wrought",
@@ -265,7 +263,7 @@
     "Aluminum - Lithium",
     "Aluminum-based"
   ],
-  "electrical_conductivity": 30,
+  "electrical_conductivity": 20,
   "max_service_temp": 175,
   "thermal_expansion": 22.5,
   "poisson_ratio": 0.33,
@@ -310,19 +308,34 @@
         }
       ]
     },
-    "hardness": {
+    "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 130,
-        "max": 130,
-        "typical": 130,
+        "min": 16.15,
+        "max": 21.85,
+        "typical": 19,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Aluminum - Lithium"
+      },
+      "had_scalar": true,
+      "val_scalar": 19
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 105,
+        "max": 105,
+        "typical": 105,
         "n": 1,
         "confidence": "handbook"
       },
       "had_scalar": true,
-      "val_scalar": 130
+      "val_scalar": 105
     },
-    "_hardness_scale": "Al HB500 130 → HV 153 (E140 T9)",
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 2xxx 계열 추정값 30 %IACS 와 열전도도 105 를 8090 값으로 교정.",
+    "_src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)",
     "points": {
       "from": [
         [
@@ -336,6 +349,18 @@
         ]
       ]
     },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 130,
+        "max": 130,
+        "typical": 130,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 130
+    },
+    "_hardness_scale": "Al HB500 130 → HV 153 (E140 T9)"
   }
 }

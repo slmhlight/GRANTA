@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ch.16 (id ch17) 16.4 측정과 검증 도표. 출력: client/src/assets/guide/ms-*.png
+Ch.16 16.4 측정과 검증 도표. 출력: client/src/assets/guide/ms-*.png
   ms-orientation  시편 방향 표기(ISO/ASTM 52921 직교 방향 표기)
   ms-archimedes   아르키메데스 밀도 측정 도식과 계산 예
   ms-ct-limit     CT 부품 크기-검출 한계, 단면 관찰의 한계

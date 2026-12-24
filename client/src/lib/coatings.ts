@@ -211,7 +211,7 @@ export const COATINGS: Coating[] = [
     fatigueGainPct: 0,
     corrosionUpgrade: '+2',
     costFactor: 1.5,
-    applications: '제트엔진 터빈 블레이드 산화 보호 (AMS 4782). TBC 바닥층 — 1100°C 이상 사용.',
+    applications: '제트엔진 터빈 블레이드 산화 보호. TBC 바닥층 — 1100°C 이상 사용.',
     limitations: '700°C 이하 사용 부품에 불필요. β-NiAl 층 brittle — 충격 부하 주의. 두꺼우면 fatigue 약화.',
   },
   // ── 표층 경화 (Surface Hardening) ────────────────────────────────────

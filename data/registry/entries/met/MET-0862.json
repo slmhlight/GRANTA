@@ -103,13 +103,11 @@
       "provenance": "class:MMPDS-2018 Titanium"
     },
     "electrical_conductivity": {
-      "min": 0.75,
-      "max": 2.25,
-      "typical": 1.5,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Titanium"
+      "min": 3.3,
+      "typical": 3.3,
+      "max": 3.3,
+      "confidence": "handbook",
+      "provenance": "교정: TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)"
     },
     "max_service_temp": {
       "min": 200,
@@ -223,69 +221,6 @@
       105,
       234,
       16.4
-    ],
-    [
-      4.51,
-      560,
-      665,
-      22,
-      105,
-      234,
-      16.4
-    ],
-    [
-      4.51,
-      615,
-      720,
-      23,
-      105,
-      234,
-      16.4
-    ],
-    [
-      4.51,
-      585,
-      745,
-      22,
-      105,
-      234,
-      16.4
-    ],
-    [
-      4.51,
-      560,
-      660,
-      22,
-      105,
-      null,
-      16.4
-    ],
-    [
-      4.51,
-      560,
-      660,
-      22,
-      105,
-      null,
-      16.4
-    ],
-    [
-      4.51,
-      560,
-      665,
-      22,
-      105,
-      234,
-      16.4
-    ],
-    [
-      4.51,
-      560,
-      665,
-      21.5,
-      105,
-      234,
-      16.4
     ]
   ],
   "machinability": "Poor",
@@ -300,8 +235,61 @@
     "poisson": 0.34,
     "vendor_count": 5,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          615,
+          720,
+          23
+        ],
+        "z": [
+          585,
+          745,
+          22
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_cpTi_400W_CMDS_20241112_RevA.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M290",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          560,
+          660,
+          22
+        ],
+        "z": [
+          560,
+          660,
+          22
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ticp-eos-m-290-30um"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          560,
+          665,
+          22
+        ],
+        "z": [
+          560,
+          665,
+          21.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_cpTi_400W_CMDS_20241112_RevA.pdf"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 70,
   "fatigue_strength": 291,
@@ -325,7 +313,7 @@
     "Titanium",
     "Titanium-based"
   ],
-  "electrical_conductivity": 1.5,
+  "electrical_conductivity": 3.3,
   "max_service_temp": 400,
   "thermal_expansion": 8.8,
   "poisson_ratio": 0.34,
@@ -365,6 +353,98 @@
           "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-titanium-ticp-grade-2",
           "verified": true
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 0.75,
+        "max": 2.25,
+        "typical": 1.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Titanium"
+      },
+      "had_scalar": true,
+      "val_scalar": 1.5
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 53 µΩ·cm 를 %IACS 로 환산.",
+    "_src": "TIMET TIMETAL 50A (ASTM Grade 2) data sheet (Electrical Resistivity 0.53 µΩ·m · Thermal Conductivity 21.79 W/m·K)",
+    "points": {
+      "from": [
+        [
+          4.51,
+          560,
+          665,
+          22,
+          105,
+          234,
+          16.4
+        ],
+        [
+          4.51,
+          560,
+          665,
+          22,
+          105,
+          234,
+          16.4
+        ],
+        [
+          4.51,
+          615,
+          720,
+          23,
+          105,
+          234,
+          16.4
+        ],
+        [
+          4.51,
+          585,
+          745,
+          22,
+          105,
+          234,
+          16.4
+        ],
+        [
+          4.51,
+          560,
+          660,
+          22,
+          105,
+          null,
+          16.4
+        ],
+        [
+          4.51,
+          560,
+          660,
+          22,
+          105,
+          null,
+          16.4
+        ],
+        [
+          4.51,
+          560,
+          665,
+          22,
+          105,
+          234,
+          16.4
+        ],
+        [
+          4.51,
+          560,
+          665,
+          21.5,
+          105,
+          234,
+          16.4
+        ]
       ]
     }
   }

@@ -94,8 +94,6 @@ const REVIEWED = {
 
 /* A6 — 역전(HARD 가 SOFT 보다 약하다) 검사의 검토완료 목록. I2 와 성격이 달라 따로 둔다. */
 const REVIEWED_A6 = {
-  'AlSi7Mg|AM': 'LPBF AlSi 계 — as-built(255/El 8) 의 미세 Si 셀 조직이 T6(252/El 10)보다 항복이 약간 높다. '
-    + 'T6 는 Si 를 조대화해 연성을 얻고 항복을 조금 내주는 것이 알려진 거동(값 정상)',
   'Aheadd CP1 (Al-Fe-Zr)|AM': 'Aheadd CP1 의 "Stress-relieved" 는 연화가 아니다 — 3D Systems MDS 가 stress relief 라 부르는 400°C/4h 가 '
     + 'Nikon SLM·EOS·Velo3D 의 표준 시효(Zr 석출경화 peak-age)와 같은 사이클이다(Constellium: 300~400°C 응력제거 범위로 물성 조절). '
     + '두 라벨 모두 강화 열처리라 290 vs 280 은 제조사 산포(값 정상)',

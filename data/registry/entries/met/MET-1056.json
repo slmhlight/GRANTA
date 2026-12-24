@@ -11,7 +11,7 @@
   "legacy_id": "C_0121",
   "origin": "curated(material_db)",
   "id": "C_0121",
-  "name": "CM247LC (IN247) — Heat-Treated",
+  "name": "CM247LC (IN247) — Heat-Treated (after HIP)",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -22,7 +22,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "Heat-Treated",
+  "heat_treatment": "Heat-Treated (after HIP)",
   "ranges": {
     "density": {
       "min": 8.54,
@@ -36,14 +36,14 @@
       "max": 940,
       "typical": 940,
       "n": 2,
-      "confidence": "handbook"
+      "confidence": "measured"
     },
     "uts": {
       "min": 1200,
       "max": 1250,
       "typical": 1250,
       "n": 2,
-      "confidence": "handbook"
+      "confidence": "measured"
     },
     "elongation": {
       "min": 7,
@@ -230,9 +230,26 @@
     "poisson": 0.3,
     "vendor_count": 1,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "EOS",
+        "on": "",
+        "post": "hip + heat-treated",
+        "xy": [
+          940,
+          1250,
+          7
+        ],
+        "z": [
+          920,
+          1200,
+          12
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-247"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "density": 8.54,
   "yield_strength": 940,
@@ -282,5 +299,19 @@
   "svhc_concerns": [
     "Co 10% — REACH SVHC 후보 (소비자 접촉 제품 제한)"
   ],
-  "confidence_tier": "medium"
+  "confidence_tier": "medium",
+  "_corrections": {
+    "fields": {
+      "name": {
+        "from": "CM247LC (IN247) — Heat-Treated",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "Heat-Treated",
+        "had": true
+      }
+    },
+    "_fbasis": "원자료 조건 \"HIP + heat-treated\".",
+    "_fsrc": "EOS NickelAlloy IN247 process data sheet"
+  }
 }

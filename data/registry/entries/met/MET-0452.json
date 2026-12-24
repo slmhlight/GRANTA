@@ -67,11 +67,11 @@
       "confidence": "handbook"
     },
     "thermal_conductivity": {
-      "min": 19,
-      "max": 19,
-      "typical": 19,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 29.9,
+      "typical": 29.9,
+      "max": 29.9,
+      "confidence": "handbook",
+      "provenance": "교정: ATI / Allegheny Ludlum GOES technical data sheet Table 1 (48 µΩ·cm at 20 °C · 0.0715 cal/cm·s·°C, 20–600 °C)"
     },
     "fatigue_strength": {
       "min": 153,
@@ -92,13 +92,11 @@
       "provenance": "class:Iron-based generic"
     },
     "electrical_conductivity": {
-      "min": 7.65,
-      "max": 10.35,
-      "typical": 9,
-      "n": 0,
-      "estimated": true,
-      "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless Steel"
+      "min": 3.6,
+      "typical": 3.6,
+      "max": 3.6,
+      "confidence": "handbook",
+      "provenance": "교정: ATI / Allegheny Ludlum GOES technical data sheet Table 1 (48 µΩ·cm at 20 °C · 0.0715 cal/cm·s·°C, 20–600 °C)"
     },
     "max_service_temp": {
       "min": 382.5,
@@ -207,7 +205,7 @@
       8,
       200,
       130,
-      19
+      29.9
     ]
   ],
   "machinability": "Good",
@@ -224,7 +222,7 @@
   "elongation": 8,
   "modulus": 200,
   "hardness": 130,
-  "thermal_conductivity": 19,
+  "thermal_conductivity": 29.9,
   "fatigue_strength": 153,
   "impact_strength": 35,
   "manufacturer": "Reference data",
@@ -239,7 +237,7 @@
     "Iron-based"
   ],
   "fatigue_estimated": true,
-  "electrical_conductivity": 9,
+  "electrical_conductivity": 3.6,
   "max_service_temp": 450,
   "thermal_expansion": 11.7,
   "poisson_ratio": 0.29,
@@ -267,6 +265,47 @@
           "url": "https://my.posco.com/s/exshowrmdownloadctrcatalog?type=p&language=en_US",
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 7.65,
+        "max": 10.35,
+        "typical": 9,
+        "n": 0,
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Stainless Steel"
+      },
+      "had_scalar": true,
+      "val_scalar": 9
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 19,
+        "max": 19,
+        "typical": 19,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 19
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 일반 강판의 9 %IACS 가 실려 있었다. Si 3 % 가 비저항을 크게 올린다. 열전도도도 같은 문서 값으로 교정(0.0715 cal/cm·s·°C).",
+    "_src": "ATI / Allegheny Ludlum GOES technical data sheet Table 1 (48 µΩ·cm at 20 °C · 0.0715 cal/cm·s·°C, 20–600 °C)",
+    "points": {
+      "from": [
+        [
+          7.65,
+          290,
+          340,
+          8,
+          200,
+          130,
+          19
+        ]
       ]
     }
   }

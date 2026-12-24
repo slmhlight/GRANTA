@@ -169,6 +169,7 @@ const DOCUMENTED_ABSENT = new Map([
   ['a276', 'ASTM 규격번호(스테인리스 봉) — 재료가 아니다. "판은 A240, 봉은 A276" 처럼 '
            + '앞 문장의 ASTM 을 승계하는 표기라 기관명 lookbehind 가 닿지 않는다'],
   ['a182', 'ASTM 규격번호(단조 부속) — 위와 같은 승계 표기'],
+  ['a262', 'ASTM 규격번호(입계 부식 시험) — "ASTM G48·A262" 처럼 앞의 ASTM 을 승계하는 표기'],
   ['scc100', '오탐 — 본문은 "SCC 100배↑"(내SCC 성능이 100배)이고, 숫자가 붙어 합금명처럼 잡혔다'],
   ['af1410', 'Carpenter 2차경화 초고강도강 — 같은 계열 대표로 AerMet 100 이 이미 등재돼 있다. '
              + '검증된 datasheet 확보 시 entry 추가(백로그) — 미검증 값은 수록하지 않는다'],
@@ -306,6 +307,7 @@ const DOCUMENTED_UNDEFINED = new Map([
   ['individualschart', 'Ch.16 16.4.8 — 값 하나씩 찍는 관리도로 정의와 함께 설명'],
   ['machiningallowance', 'Ch.16 16.4.3 — 표면 거칠기층을 깎아 낼 만큼 남기는 두께로 정의와 함께 설명'],
   ['vacancy', '확산 용어 #0 — 원자가 옮겨 갈 이웃의 빈자리로 그 자리에서 설명'],
+  ['mmpds', '허용 하한 용어 #4 전용 — 항공 재료 자료집 이름, A-basis·B-basis 와 함께 그 자리에서 설명'],
   ['materialpropertysuite', '공정 자격 용어 #1 — NASA 문서의 물성 묶음 명칭, 그 자리에서 설명'],
 ]);
 const DU_HITS = new Map();

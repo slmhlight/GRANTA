@@ -365,6 +365,16 @@
     background: oklch(0.65 0.03 250);
   }
 
+  /* 가이드의 넓은 표 — 옆으로 더 있으면 그쪽 끝에 그림자가 진다(끝까지 밀면 사라진다). */
+  .scroll-hint-self { --scroll-bg: var(--card); }
+  .scroll-hint .overflow-x-auto, .scroll-hint-self {
+    background:
+      linear-gradient(to right, var(--scroll-bg, var(--background)) 40%, transparent) left / 28px 100% no-repeat local,
+      linear-gradient(to left, var(--scroll-bg, var(--background)) 40%, transparent) right / 28px 100% no-repeat local,
+      linear-gradient(to right, oklch(0.3 0.05 250 / 0.32), transparent) left / 12px 100% no-repeat scroll,
+      linear-gradient(to left, oklch(0.3 0.05 250 / 0.32), transparent) right / 12px 100% no-repeat scroll;
+  }
+
   /* R190 — SVG text 가독성 helper. paint-order: stroke 로 text 의 외곽에 흰색 stroke 추가하여
    * 배경 도형 (rect/path) 위에 겹쳐도 가독성 보장. modern 브라우저 universal 지원. */
   .svg-text-bg {

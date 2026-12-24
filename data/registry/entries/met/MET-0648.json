@@ -99,13 +99,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 30,
-      "max": 30,
-      "typical": 30,
-      "n": 0,
-      "estimated": false,
+      "min": 10.6,
+      "typical": 10.6,
+      "max": 10.6,
       "confidence": "handbook",
-      "provenance": "alloy:molybdenum"
+      "provenance": "교정: OSTI 20516109 — Production and properties of Mo-41%Re for AMTEC cell construction (\"electrical resistivity and thermal conductivity … about the same as those of Nb-1Zr\") · NIST J. Res. 77A (1973) 45 (Nb-1Zr 16.2×10⁻⁸ Ω·m)"
     },
     "max_service_temp": {
       "min": 1400,
@@ -247,7 +245,7 @@
     "Refractory Metal"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 30,
+  "electrical_conductivity": 10.6,
   "max_service_temp": 1400,
   "thermal_expansion": 5,
   "poisson_ratio": 0.32,
@@ -285,6 +283,35 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 30,
+        "max": 30,
+        "typical": 30,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:molybdenum"
+      },
+      "had_scalar": true,
+      "val_scalar": 30
+    },
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 순수 몰리브덴의 30 %IACS 를 물려받았다. Mo-41Re 의 비저항은 Nb-1Zr 과 거의 같다고 측정돼 그 값을 쓴다.",
+    "_src": "OSTI 20516109 — Production and properties of Mo-41%Re for AMTEC cell construction (\"electrical resistivity and thermal conductivity … about the same as those of Nb-1Zr\") · NIST J. Res. 77A (1973) 45 (Nb-1Zr 16.2×10⁻⁸ Ω·m)",
+    "points": {
+      "from": [
+        [
+          13.5,
+          900,
+          1180,
+          20,
+          360,
+          320,
+          60
+        ]
       ]
     }
   }

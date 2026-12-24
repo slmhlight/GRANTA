@@ -65,11 +65,11 @@
     },
     "hardness": null,
     "thermal_conductivity": {
-      "min": 280,
-      "max": 280,
-      "typical": 280,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 340,
+      "typical": 340,
+      "max": 340,
+      "confidence": "handbook",
+      "provenance": "교정: Velo3D GRCop-42 datasheet · https://velo3d.com/pdfs/grcop-42-datasheet.pdf · 3D Systems Certified GRCop-42 (A) MDS"
     },
     "fatigue_strength": {
       "min": 128,
@@ -98,13 +98,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 78,
-      "max": 78,
-      "typical": 78,
-      "n": 0,
-      "estimated": false,
+      "min": 85,
+      "typical": 85,
+      "max": 85,
       "confidence": "handbook",
-      "provenance": "alloy:grcop42"
+      "provenance": "교정: Velo3D GRCop-42 datasheet · https://velo3d.com/pdfs/grcop-42-datasheet.pdf · 3D Systems Certified GRCop-42 (A) MDS"
     },
     "max_service_temp": {
       "min": 800,
@@ -219,7 +217,7 @@
       33.1,
       130,
       null,
-      280
+      340
     ],
     [
       8.76,
@@ -228,7 +226,7 @@
       33.1,
       130,
       null,
-      280
+      340
     ],
     [
       8.76,
@@ -237,7 +235,7 @@
       33,
       130,
       null,
-      280
+      340
     ],
     [
       8.76,
@@ -246,7 +244,7 @@
       33,
       130,
       null,
-      280
+      340
     ],
     [
       8.76,
@@ -255,7 +253,7 @@
       33.3,
       130,
       null,
-      280
+      340
     ]
   ],
   "machinability": "Good",
@@ -270,8 +268,55 @@
     "poisson": 0.34,
     "vendor_count": 2,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 60,
+        "post": "HIP",
+        "cycle": "HIP 954 °C·103 MPa·3 h",
+        "xy": [
+          195,
+          360,
+          33
+        ],
+        "z": [
+          195,
+          360,
+          33
+        ],
+        "url": "https://www.3dsystems.com/sites/default/files/2023-07/3d-systems-certified-grcop-42a-datasheet-usen-2023-07-14-a-web.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "HIP",
+        "cycle": "HIP 954 °C·103 MPa·3 h",
+        "xy": null,
+        "z": [
+          192,
+          389,
+          33.3
+        ],
+        "lz": 187,
+        "url": "https://velo3d.com/pdfs/grcop-42-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 195,
+        "uts": 360,
+        "el": 33.1
+      },
+      "z": {
+        "ys": 193.5,
+        "uts": 374.5,
+        "el": 33.1
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
     "anisotropy_reduced": true,
     "_r173_note_applied": true
   },
@@ -283,7 +328,7 @@
   "elongation": 33.1,
   "modulus": 130,
   "hardness": null,
-  "thermal_conductivity": 280,
+  "thermal_conductivity": 340,
   "impact_strength": 45,
   "manufacturer": "3D Systems, Velo3D",
   "process": "LPBF",
@@ -298,7 +343,7 @@
     "Copper-based"
   ],
   "fatigue_estimated": true,
-  "electrical_conductivity": 78,
+  "electrical_conductivity": 85,
   "max_service_temp": 800,
   "thermal_expansion": 16.5,
   "poisson_ratio": 0.34,
@@ -324,6 +369,83 @@
   "_corrections": {
     "subcategory": {
       "from": "Copper Alloy"
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 280,
+        "max": 280,
+        "typical": 280,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 280
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 78,
+        "max": 78,
+        "typical": 78,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:grcop42"
+      },
+      "had_scalar": true,
+      "val_scalar": 78
+    },
+    "_basis": "HIP 후 25 °C 열전도 323–351 W/m·K(Velo3D, 분말 3종), 전기전도 85 %IACS 초과(3D Systems).",
+    "_src": "Velo3D GRCop-42 datasheet · https://velo3d.com/pdfs/grcop-42-datasheet.pdf · 3D Systems Certified GRCop-42 (A) MDS",
+    "points": {
+      "from": [
+        [
+          8.76,
+          195,
+          360,
+          33.1,
+          130,
+          null,
+          280
+        ],
+        [
+          8.76,
+          193.5,
+          374.5,
+          33.1,
+          130,
+          null,
+          280
+        ],
+        [
+          8.76,
+          195,
+          360,
+          33,
+          130,
+          null,
+          280
+        ],
+        [
+          8.76,
+          195,
+          360,
+          33,
+          130,
+          null,
+          280
+        ],
+        [
+          8.76,
+          192,
+          389,
+          33.3,
+          130,
+          null,
+          280
+        ]
+      ]
     }
   }
 }

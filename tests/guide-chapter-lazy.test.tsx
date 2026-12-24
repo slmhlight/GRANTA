@@ -24,7 +24,7 @@ import { Router, Route } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Chapter } from '@/pages/guide/components';
+import { Chapter, useReadChapters } from '@/pages/guide/components';
 
 afterEach(cleanup);
 
@@ -84,6 +84,20 @@ describe('F1 — 챕터 본문은 지연 함수로 넘긴다', () => {
       '텍스트는 그대로 나온다 — 사라지는 것은 링크뿐이라 눈으로는 안 보인다').toBe(true);
     expect(container.querySelectorAll(TERM_LINK).length,
       '컴포넌트로 감싸도 링크가 생긴다면 walker 구현이 바뀐 것 — 이 게이트의 전제를 다시 확인할 것').toBe(0);
+  });
+});
+
+describe('읽음 표시 — 옛 장 주소로 저장된 값을 지금 주소로 옮긴다', () => {
+  it('한 번만 옮기고 옛 값은 지운다', () => {
+    const Probe = () => <p>{[...useReadChapters().read].sort().join(' ')}</p>;
+    localStorage.setItem('am_guide_read', JSON.stringify(['ch7', 'ch1', 'chGloss', 'ch13']));
+    render(<Probe />);
+    expect(screen.getByText('ch1 ch4 chGloss')).toBeTruthy();
+    expect(localStorage.getItem('am_guide_read')).toBeNull();
+    cleanup();
+    render(<Probe />);
+    expect(screen.getByText('ch1 ch4 chGloss')).toBeTruthy();
+    localStorage.clear();
   });
 });
 

@@ -124,8 +124,28 @@
     "poisson": null,
     "vendor_count": 2,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 60,
+        "post": "heat-treated 500C",
+        "cycle": "500 °C",
+        "xy": [
+          725,
+          790,
+          11
+        ],
+        "z": [
+          725,
+          790,
+          11
+        ],
+        "url": "https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 60,
   "fatigue_strength": 254,

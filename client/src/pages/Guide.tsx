@@ -7,7 +7,7 @@
  * 방법을 보여주기 위한 예시이며 특정 재료의 측정값이 아님.
  */
 import { Link, useParams, useLocation } from 'wouter';
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, GraduationCap, Ruler, Target, LineChart, ListChecks, AlertTriangle, BookText, Sigma, Lightbulb, BookOpen, Compass, Rocket, ChevronDown, Search, X, BookMarked } from 'lucide-react';
 import { searchGuide, searchTokens, type GuideIndexEntry } from './guide/index-entries';
 import { GuideSearchHit, KIND_BADGE } from './guide/GuideSearchHit';
@@ -38,22 +38,22 @@ import {
 /* F1 — 챕터 본문은 ./guide/chapters/*. **함수로 넘긴다**: <Chapter> 가 라우트 불일치 시
    null 이라 호출 자체가 안 되고(이전엔 15개 본문이 전부 구성됐다), 호출하면 완성된 트리를
    돌려주므로 GlossaryText 의 자동링크 walker 도 그대로 동작한다. 컴포넌트로 감싸면 후자가 깨진다. */
-import ch7Body from './guide/chapters/ch7';
-import ch6Body from './guide/chapters/ch6';
-import ch10Body from './guide/chapters/ch10';
 import ch1Body from './guide/chapters/ch1';
 import ch2Body from './guide/chapters/ch2';
 import ch3Body from './guide/chapters/ch3';
 import ch4Body from './guide/chapters/ch4';
 import ch5Body from './guide/chapters/ch5';
-import ch11Body from './guide/chapters/ch11';
-import ch9Body from './guide/chapters/ch9';
-import ch12Body from './guide/chapters/ch12';
-import ch14Body from './guide/chapters/ch14';
+import ch6Body from './guide/chapters/ch6';
+import ch7Body from './guide/chapters/ch7';
 import ch8Body from './guide/chapters/ch8';
+import ch9Body from './guide/chapters/ch9';
+import ch10Body from './guide/chapters/ch10';
+import ch11Body from './guide/chapters/ch11';
+import ch12Body from './guide/chapters/ch12';
+import ch13Body from './guide/chapters/ch13';
+import ch14Body from './guide/chapters/ch14';
 import ch15Body from './guide/chapters/ch15';
 import ch16Body from './guide/chapters/ch16';
-import ch17Body from './guide/chapters/ch17';
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 import { explorerHref } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
@@ -99,6 +99,12 @@ export default function Guide() {
   // R227/E14 — 가이드 본문 합금명 자동링크용 재료 맵(wiki-index). 로드 실패 시 null → 재료 링크 생략(용어는 유지).
   const wikiLookups = useWikiRefs();
   const materialMap = useMemo(() => (wikiLookups ? buildAutolinkMap(wikiLookups) : null), [wikiLookups]);
+  /* 장을 옮기면 위에서부터 — 라우터는 스크롤을 건드리지 않아 앞 장에서 내려간 자리가 남는다. 뒤로 가기(popstate)는 브라우저가 되돌린다. */
+  useEffect(() => {
+    const top = () => { if (!window.location.hash) window.scrollTo(0, 0); };
+    window.addEventListener('pushState', top);
+    return () => window.removeEventListener('pushState', top);
+  }, []);
   /* 랜딩의 기존 #chX 앵커(학습경로·CTA·흐름도 SVG 포함)를 위임 처리 → /guide/chX SPA 이동.
      앵커 개별 수정 없이 한 곳에서 라우팅(멀티페이지에서 챕터는 별도 페이지이므로). */
   const onLandingAnchorClick = (e: React.MouseEvent) => {
@@ -127,7 +133,7 @@ export default function Guide() {
     if (e.termSlug) { navigate(`/guide/term/${e.termSlug}`); return; }
     // H6 A-1 — 멀티페이지 라우팅에서 챕터는 별도 페이지: hash+getElementById 는 랜딩/타 챕터에
     // 대상 요소가 없어 무동작이었음 → 경로 네비게이션으로 교체.
-    navigate(`/guide/${e.ch}`);
+    navigate(`/guide/${e.ch}${e.section ? `#${encodeURIComponent(e.section)}` : ''}`);
   };
   return (
     <GuideMaterialMapContext.Provider value={materialMap}>
@@ -210,7 +216,7 @@ export default function Guide() {
 
       <div className="flex">
         <GuideSidebar toc={TOC} section={section} isRead={isChapterRead} onSearchPick={gotoEntry} />
-        <div className="mx-auto max-w-3xl px-5 py-10 flex-1 min-w-0">
+        <div className="mx-auto max-w-3xl px-5 py-10 flex-1 min-w-0 scroll-hint">
         {!section && (<div onClick={onLandingAnchorClick}>
         {/* Hero */}
         <div className="rounded-xl border border-accent/30 bg-gradient-to-br from-accent/10 to-emerald-500/5 p-6">
@@ -232,7 +238,7 @@ export default function Guide() {
           </div>
           {/* 시작 팁 — 단축키·검색 패턴·언어/단위. 한 줄로 자연스럽게. */}
           <p className="text-[11px] text-muted-foreground mt-3 leading-relaxed">
-            <b className="text-foreground/80">단축키</b>: <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">/</kbd> 검색 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 온보딩 다시 보기 ·
+            <b className="text-foreground/80">단축키</b>: <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">/</kbd> 검색 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">?</kbd> 온보딩 다시 보기 · <kbd className="px-1 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">c</kbd> 비교 열기(탐색기) ·
             <span className="ml-1"><b className="text-foreground/80">검색</b>은 약어·구분자 무시(<span className="font-mono">ti6al4v</span>·<span className="font-mono">316l</span>·<span className="font-mono">ss316</span>).</span>
             <span className="ml-1">우측 상단에서 <b>한/EN</b>·<b>SI/Imperial</b> 전환.</span>
           </p>
@@ -255,8 +261,8 @@ export default function Guide() {
                 "이 부품에 어떤 재료를 써야 하나" 부터 명확히. 16 사례 중 가까운 것 선택 → 자동 필터 적용.
               </p>
               <div className="text-[10px] space-y-0.5">
-                <a href="#ch7" className="block text-emerald-700 hover:underline">→ Ch.1 실전 사례 16선</a>
-                <a href="#ch10" className="block text-emerald-700 hover:underline">→ Ch.3 합금 family 매핑</a>
+                <a href="#ch1" className="block text-emerald-700 hover:underline">→ Ch.1 실전 사례 16선</a>
+                <a href="#ch3" className="block text-emerald-700 hover:underline">→ Ch.3 합금 family 매핑</a>
               </div>
             </div>
             {/* 중급 */}
@@ -269,9 +275,9 @@ export default function Guide() {
                 Ashby 선택법, 물성·열처리 사전, 응력·처짐 계산. "왜 그 재료" 의 근거 명확화.
               </p>
               <div className="text-[10px] space-y-0.5">
-                <a href="#ch6" className="block text-violet-700 hover:underline">→ Ch.2 Ashby 선택법</a>
-                <a href="#ch1" className="block text-violet-700 hover:underline">→ Ch.4 물성·열처리 사전</a>
-                <a href="#ch2" className="block text-violet-700 hover:underline">→ Ch.5 요구→숫자 변환</a>
+                <a href="#ch2" className="block text-violet-700 hover:underline">→ Ch.2 Ashby 선택법</a>
+                <a href="#ch4" className="block text-violet-700 hover:underline">→ Ch.4 물성·열처리 사전</a>
+                <a href="#ch5" className="block text-violet-700 hover:underline">→ Ch.5 요구→숫자 변환</a>
               </div>
             </div>
             {/* 고급 */}
@@ -284,9 +290,9 @@ export default function Guide() {
                 흔한 설계 실수, AM 특화, 인증·시제품 시험, family 기본론. 실무 적용 차원의 깊이.
               </p>
               <div className="text-[10px] space-y-0.5">
-                <a href="#ch11" className="block text-rose-700 hover:underline">→ Ch.9 흔한 실수 10선</a>
-                <a href="#ch12" className="block text-rose-700 hover:underline">→ Ch.11 인증·시제품</a>
-                <a href="#ch15" className="block text-rose-700 hover:underline">→ Ch.14 재료 family 기본론</a>
+                <a href="#ch9" className="block text-rose-700 hover:underline">→ Ch.9 흔한 실수 10선</a>
+                <a href="#ch11" className="block text-rose-700 hover:underline">→ Ch.11 인증·시제품</a>
+                <a href="#ch14" className="block text-rose-700 hover:underline">→ Ch.14 재료 family 기본론</a>
               </div>
             </div>
           </div>
@@ -294,6 +300,11 @@ export default function Guide() {
             💡 chapter 별 학습 목표 + 진행률은 본문 상단에 표시. 단축키 <kbd className="px-1 py-0.5 rounded bg-background border border-border font-mono text-[9px]">/</kbd> 으로 chapter 내부 검색 가능.
           </p>
         </div>
+
+        <Link href="/tools?calc=match" data-testid="guide-lpbf" className="mt-6 block rounded-lg border-2 border-accent bg-accent/10 p-4 hover:bg-accent/15">
+          <b className="text-sm text-accent">기존 금속 부품을 LPBF 로 바꾸려는 분 → 후보 찾기 도구</b>
+          <span className="block text-[12px] text-foreground/80 mt-1 leading-relaxed">지금 쓰는 금속과 필요한 최소값을 넣으면 견줄 LPBF 합금과 열처리 상태가 나옵니다. 판단 순서와 예제는 Ch.16 의 16.5, 열처리는 16.3 에 있습니다.</span>
+        </Link>
 
         {/* R61 #2 — 3-path CTA: 5분 시작 / Ashby 방법 / 전체 목차. 첫 사용자 의도 분기. */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
@@ -309,7 +320,7 @@ export default function Guide() {
             <p className="text-[11px] text-muted-foreground leading-relaxed">대표 사례 <b className="text-foreground/80">구조 브래킷</b>으로 한 클릭 적용 → 필터·차트·Index 가 자동으로 셋업됩니다.</p>
           </button>
           <a
-            href="#ch6"
+            href="#ch2"
             className="rounded-lg border border-border bg-card p-4 hover:border-accent hover:shadow-md transition-all block"
           >
             <div className="flex items-center gap-2 mb-1.5">
@@ -319,7 +330,7 @@ export default function Guide() {
             <p className="text-[11px] text-muted-foreground leading-relaxed">기능·제약·목적·자유변수 4요소로 문제를 정리, 성능지수 M 도출, 차트 활용까지.</p>
           </a>
           <a
-            href="#ch1"
+            href="#ch4"
             className="rounded-lg border border-border bg-card p-4 hover:border-accent hover:shadow-md transition-all block"
           >
             <div className="flex items-center gap-2 mb-1.5">
@@ -334,7 +345,7 @@ export default function Guide() {
         <div className="mt-6">
           <div className="flex items-baseline justify-between mb-2">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5"><Sigma className="w-3.5 h-3.5" /> 바로 시작 — 설계 사례 선택</p>
-            <a href="#ch7" className="text-[11px] text-accent hover:underline">사례 설명 자세히 →</a>
+            <a href="#ch1" className="text-[11px] text-accent hover:underline">사례 설명 자세히 →</a>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {visibleTiles.map((t) => (
@@ -373,13 +384,13 @@ export default function Guide() {
           <svg viewBox="0 0 760 200" className="w-full h-auto">
             {/* R188 — sub label 단축 (box 92px width 가독성 확보, AS9100·ISO 13485 → AS9100 / ISO 등). */}
             {[
-              { x: 8,   label: '① 요구 정의', sub: '기능·하중·환경', href: '#ch2', n: 5 },
-              { x: 118, label: '② Family 매핑', sub: '경량→Al/Ti', href: '#ch10', n: 3 },
-              { x: 228, label: '③ Ashby 좁히기', sub: '필터+Index M', href: '#ch6', n: 2 },
-              { x: 338, label: '④ Compare', sub: 'CSV·Radar', href: '#ch6', n: 2 },
-              { x: 448, label: '⑤ 검증', sub: '데이터시트', href: '#ch8', n: 13 },
-              { x: 558, label: '⑥ 시제품 시험', sub: '인장·피로', href: '#ch12', n: 11 },
-              { x: 668, label: '⑦ 인증·양산', sub: 'AS9100·ISO', href: '#ch12', n: 11 },
+              { x: 8,   label: '① 요구 정의', sub: '기능·하중·환경', href: '#ch5', n: 5 },
+              { x: 118, label: '② Family 매핑', sub: '경량→Al/Ti', href: '#ch3', n: 3 },
+              { x: 228, label: '③ Ashby 좁히기', sub: '필터+Index M', href: '#ch2', n: 2 },
+              { x: 338, label: '④ Compare', sub: 'CSV·Radar', href: '#ch2', n: 2 },
+              { x: 448, label: '⑤ 검증', sub: '데이터시트', href: '#ch13', n: 13 },
+              { x: 558, label: '⑥ 시제품 시험', sub: '인장·피로', href: '#ch11', n: 11 },
+              { x: 668, label: '⑦ 인증·양산', sub: 'AS9100·ISO', href: '#ch11', n: 11 },
             ].map((s, i) => (
               <g key={i}>
                 <a href={s.href}>
@@ -403,6 +414,7 @@ export default function Guide() {
             <text className="svg-text-bg-sm" x="380" y="20" textAnchor="middle" fontSize="10" fontWeight="bold" fill="oklch(0.3 0.04 250)">전체 7단계 — 박스 클릭으로 해당 챕터로</text>
             <text className="svg-text-bg-sm" x="380" y="38" textAnchor="middle" fontSize="9" fill="oklch(0.5 0.04 250)">앱은 ②~④ 단계 자동화. ①·⑤·⑥·⑦ 은 가이드 + 외부 검증.</text>
           </svg>
+          <p className="text-[11.5px] text-foreground/80 mt-2">기존 금속 부품을 LPBF 로 바꾸는 일이라면 ②~④ 대신 <Link href="/tools?calc=match" className="text-accent hover:underline">LPBF 대체 후보 비교</Link>로 후보를 뽑고, 열처리와 시험은 <Link href="/guide/ch16" className="text-accent hover:underline">Ch.16</Link> 순서를 따릅니다.</p>
         </div>
 
         {/* 학습 흐름 — R187: 진행률 indicator 추가 */}
@@ -436,11 +448,14 @@ export default function Guide() {
         </div>
         </div>)}
         {section && (<>
+        {!tocItem && (
+          <p className="mt-14 text-sm" role="alert">이 주소의 장은 없습니다. <Link href="/guide" className="text-accent hover:underline">가이드 홈의 목차</Link>에서 고르세요.</p>
+        )}
         {section !== 'chGloss' && <ChapterSubToc section={section} />}
-        {/* ── Chapter 7: 실전 사례 ─────────────────────────────────────── */}
+        {/* ── Chapter 1: 실전 사례 ─────────────────────────────────────── */}
         <Chapter
           n={1}
-          id="ch7"
+          id="ch1"
           title="실전 사례 16선 — 클릭 한 번으로 앱 시작"
           learn={[
             '구조·열·피로·내환경·원가·내마모·전기·생체·압력·동력전달 등 산업 전반 16 사례의 “요구→숫자→앱 단계→유력 재료군”',
@@ -448,13 +463,13 @@ export default function Guide() {
             '각 사례에 산업 적용 예시 + 외부 참고 링크 + 추천 alloy 가족 포함',
           ]}
         >
-          {() => ch7Body(openConfig)}
+          {() => ch1Body(openConfig)}
         </Chapter>
 
-        {/* ── Chapter 2 (구 6): Ashby 방법 ─────────────────────────────── */}
+        {/* ── Chapter 2: Ashby 방법 ─────────────────────────────── */}
         <Chapter
           n={2}
-          id="ch6"
+          id="ch2"
           title="Ashby 재료 선택법"
           learn={[
             '문제를 “기능 · 제약 · 목적 · 자유변수” 4가지로 정리',
@@ -462,13 +477,13 @@ export default function Guide() {
             'Ashby 차트의 한계선과 등지수선을 이 앱에서 그대로 다루기',
           ]}
         >
-          {() => ch6Body()}
+          {() => ch2Body()}
         </Chapter>
 
         {/* ── R65 신규 Chapter 3: 합금 family 매핑 + 환경 조건별 선택 (H + G) ── */}
         <Chapter
           n={3}
-          id="ch10"
+          id="ch3"
           title="합금 family 빠른 매핑 + 환경 조건별 선택"
           learn={[
             '도메인 (구조·고온·내식·전기·내마모·생체) → 우선 검토 family 30초 매핑',
@@ -476,13 +491,13 @@ export default function Guide() {
             '"어디서 시작할지" 모를 때 첫 후보군 4-5개로 좁히는 도구',
           ]}
         >
-          {() => ch10Body()}
+          {() => ch3Body()}
         </Chapter>
 
-        {/* ── Chapter 4 (구 3): 물성 사전 ─────────────────────────────── */}
+        {/* ── Chapter 4: 물성 사전 ─────────────────────────────── */}
         <Chapter
           n={4}
-          id="ch1"
+          id="ch4"
           title="물성 사전 — 재료가 말하는 언어"
           learn={[
             '각 물성이 “어떤 설계 요구”와 짝지어지는지 한 카드에서 본다',
@@ -491,13 +506,13 @@ export default function Guide() {
           ]}
           prereq={<>고등학교 물리의 힘·면적·압력 개념(P = F/A)을 알면 충분합니다.</>}
         >
-          {() => ch1Body()}
+          {() => ch4Body()}
         </Chapter>
 
-        {/* ── Chapter 5 (구 2): 요구를 숫자로 + R65 B 안전계수 사전 ───────── */}
+        {/* ── Chapter 5: 요구를 숫자로 + R65 B 안전계수 사전 ───────── */}
         <Chapter
           n={5}
-          id="ch2"
+          id="ch5"
           title="설계 요구를 숫자로 바꾸기 + 안전계수 사전"
           learn={[
             '응력 σ = F/A 한 줄에서 "필요 항복강도"를 산출한다',
@@ -506,13 +521,13 @@ export default function Guide() {
           ]}
           prereq={<>벡터·힘·기본 적분(약간) — 모르면 결과 식만 외우고 넘어가도 됩니다.</>}
         >
-          {() => ch2Body()}
+          {() => ch5Body()}
         </Chapter>
 
-        {/* ── Chapter 6 (구 3): 단면 모양 도감 ─────────────────────────── */}
+        {/* ── Chapter 6: 단면 모양 도감 ─────────────────────────── */}
         <Chapter
           n={6}
-          id="ch3"
+          id="ch6"
           title="단면 모양 도감 — A · I · Z · J"
           learn={[
             '6가지 단면(직사각·정사각·원·박스·관·I빔)의 단면적·2차모멘트·단면계수',
@@ -520,13 +535,13 @@ export default function Guide() {
             '굽힘응력 식 σ_b = M / Z 의 의미',
           ]}
         >
-          {() => ch3Body()}
+          {() => ch6Body()}
         </Chapter>
 
-        {/* ── Chapter 7 (구 4): 보 하중 도감 ───────────────────────────── */}
+        {/* ── Chapter 7: 보 하중 도감 ───────────────────────────── */}
         <Chapter
           n={7}
-          id="ch4"
+          id="ch7"
           title="보 하중·지지조건 도감"
           learn={[
             '6가지 표준 하중·지지조건의 최대 처짐 / 최대 모멘트 공식',
@@ -534,13 +549,13 @@ export default function Guide() {
             '단면(Chapter 6)과 결합하여 필요 E·I 와 필요 σy 를 산출하는 흐름',
           ]}
         >
-          {() => ch4Body()}
+          {() => ch7Body()}
         </Chapter>
 
-        {/* ── Chapter 8 (구 5): 응용 ───────────────────────────────────── */}
+        {/* ── Chapter 8: 응용 ───────────────────────────────────── */}
         <Chapter
           n={8}
-          id="ch5"
+          id="ch8"
           title="응용 — 비틀림 · 좌굴 · 복합 · 압력"
           learn={[
             '비틀림 응력 τ = T·c/J 와 비틀림각',
@@ -549,13 +564,13 @@ export default function Guide() {
             '얇은 압력 용기의 후프·축방향 응력',
           ]}
         >
-          {() => ch5Body()}
+          {() => ch8Body()}
         </Chapter>
 
         {/* ── R65 J — Chapter 9 (신규): 흔한 설계 실수 10선 ─────────────── */}
         <Chapter
           n={9}
-          id="ch11"
+          id="ch9"
           title="흔한 설계 실수 10선 — 실패에서 배우기"
           learn={[
             '강도·인성 trade-off 무시, 표면 거칠기 영향, 노치 효과 같은 빈번한 실수',
@@ -563,28 +578,28 @@ export default function Guide() {
             'AM 빌드 방향·용접성·표준 적합성 누락',
           ]}
         >
-          {() => ch11Body()}
+          {() => ch9Body()}
         </Chapter>
 
-        {/* ── Chapter 10 (구 8): AM 특화 주의사항 ─────────────────────────── */}
+        {/* ── Chapter 10: AM 특화 주의사항 ─────────────────────────── */}
         <Chapter
           n={10}
-          id="ch9"
+          id="ch10"
           title="AM (적층제조) 특화 주의사항"
           learn={[
-            '같은 합금이라도 빌드 방향 (XY vs Z) 으로 σy·연신·피로가 ~10–30% 차이',
+            '같은 합금이라도 빌드 방향(가로 XY · 세로 Z)에 따라 σy·연신·피로가 다르고, 약한 쪽은 합금마다 다르다',
             'HIP·Stress relief·Solution-aging 후처리 표준 워크플로우',
             '분말 spec (입도·O 함량), 표면거칠기, 잔류응력 — 제품 신뢰성에 직결',
             'AM 공정별 (LPBF · EBM · DED · Binder Jet) 강점·약점·표준 용도',
           ]}
         >
-          {() => ch9Body()}
+          {() => ch10Body()}
         </Chapter>
 
         {/* ── R65 F+K+E — Chapter 11 (신규): 인증·가공·시제품 시험 ───────── */}
         <Chapter
           n={11}
-          id="ch12"
+          id="ch11"
           title="인증·가공·시제품 시험 — 데이터에서 실물까지"
           learn={[
             '산업·인증 (AS9100·ISO 13485·ASME P-No.·NACE 등) 적용 가능 합금 매핑',
@@ -592,13 +607,13 @@ export default function Guide() {
             '후보 선정 후 시제품 시험·결함 분석·인증까지의 표준 흐름',
           ]}
         >
-          {() => ch12Body()}
+          {() => ch11Body()}
         </Chapter>
 
         {/* ── R65 I — Chapter 12 (신규): 산업 case study 5선 ──────────── */}
         <Chapter
           n={12}
-          id="ch14"
+          id="ch12"
           title="산업 case study 5선 — 추상에서 구체로"
           learn={[
             '실제 산업의 재료 선택 사례 — 어떤 요구가 어떤 합금으로 매핑됐는지',
@@ -606,13 +621,13 @@ export default function Guide() {
             '엔지니어링 의사결정의 trade-off 실제 예',
           ]}
         >
-          {() => ch14Body()}
+          {() => ch12Body()}
         </Chapter>
 
-        {/* ── Chapter 13 (구 9): 데이터 해석 + 참고 ─────────────────────────────── */}
+        {/* ── Chapter 13: 데이터 해석 + 참고 ─────────────────────────────── */}
         <Chapter
           n={13}
-          id="ch8"
+          id="ch13"
           title="데이터 해석·datasheet 읽기·출처·단위·FAQ"
           learn={[
             '값은 "대표값 + 범위"이며 조건에 따라 달라진다',
@@ -622,13 +637,13 @@ export default function Guide() {
             'SI ↔ Imperial 빠른 변환 + 첫 사용자 FAQ',
           ]}
         >
-          {() => ch8Body()}
+          {() => ch13Body()}
         </Chapter>
 
         {/* ── Chapter 14 (신규 R107): 재료 family 기본론 — data/general-knowledge/ 9 markdown 요약 ─ */}
         <Chapter
           n={14}
-          id="ch15"
+          id="ch14"
           title="재료 family 기본론 (Steel · Al · Ti · Ni · Cu + MMPDS basis + KS grades)"
           learn={[
             '강(Steel) — AISI/SAE 4-digit numbering, 4단계 열처리, Stainless 5 family',
@@ -640,12 +655,12 @@ export default function Guide() {
             '한국 KS 강종 — Hyundai Steel + POSCO 카탈로그 정리',
           ]}
         >
-          {() => ch15Body()}
+          {() => ch14Body()}
         </Chapter>
 
         <Chapter
           n={15}
-          id="ch16"
+          id="ch15"
           title="재료 개발 계보 — 대체 후보는 같은 가계도 안에 있다"
           learn={[
             '합금 하나하나가 앞 합금의 어떤 한계(녹·공식·용접·고온)를 풀려고 태어났는지',
@@ -653,20 +668,21 @@ export default function Guide() {
             'LPBF 로 그대로 찍히지 않는 합금은 왜 그렇고, 무엇으로 갈아타는지',
           ]}
         >
-          {() => ch16Body()}
+          {() => ch15Body()}
         </Chapter>
 
         <Chapter
           n={16}
-          id="ch17"
+          id="ch16"
           title="LPBF 로 옮기기 — 파라미터 개발 · 열처리 · 측정과 검증"
           learn={[
             '레이저 출력·속도·해치·층 두께가 기공·균열을 만드는 원리와, 새 재료·장비에서 공정 창을 찾아 고정하는 순서',
             'As-built 조직이 단조·주조품과 왜 다르고, 기존 열처리 사양을 LPBF 부품에 맞게 어떻게 바꾸는지',
             '시편 방향·위치·표면 상태를 정해 밀도·인장·피로·분말을 재고, 데이터시트와 같은 조건에서 비교하는 법',
+            '요구값으로 대체 후보를 좁히고, 남은 결함·응력비·빌드 시간을 어림하고, 다른 방법으로 적힌 숫자를 맞추는 법',
           ]}
         >
-          {() => ch17Body()}
+          {() => ch16Body()}
         </Chapter>
 
         <Chapter

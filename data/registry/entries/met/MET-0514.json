@@ -357,16 +357,133 @@
     "poisson": 0.32,
     "vendor_count": 17,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution-annealed",
+        "cycle": "1177 °C·1 h, 공랭",
+        "xy": [
+          385,
+          765,
+          46.5
+        ],
+        "z": [
+          385,
+          715,
+          50
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Nickel%20X_400W_CMDS_20241029_RevE.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution-annealed",
+        "cycle": "1177 °C·1 h, 공랭",
+        "xy": [
+          380,
+          765,
+          47.5
+        ],
+        "z": [
+          380,
+          730,
+          49
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_Nickel%20X_400W_CMDS_20241029_RevE.pdf"
+      },
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          315,
+          720,
+          15
+        ],
+        "z": [
+          315,
+          720,
+          15
+        ],
+        "url": "https://www.xa-blt.com/en/powder/hastelloyx/"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "solution-annealed",
+        "cycle": "1177 °C·2 h, 급속 공랭",
+        "xy": null,
+        "z": [
+          336,
+          644,
+          57.8
+        ],
+        "lz": 320,
+        "url": "https://velo3d.com/pdfs/hastelloy-x-datasheet.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "annealed",
+        "cycle": "1020 °C·30 min, 공랭",
+        "xy": [
+          456,
+          763,
+          38
+        ],
+        "z": [
+          438,
+          704,
+          47
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/049b6b4bd0e046a7bb0648b9ca2b7605.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line",
+        "t": 50,
+        "post": "solution-annealed",
+        "cycle": "1177 °C·1 h, 공랭",
+        "xy": [
+          395,
+          760,
+          47.5
+        ],
+        "z": [
+          380,
+          710,
+          54
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_Nickel%20X_400W_CMDS_20241029_RevA.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 385,
+        "uts": 763,
+        "el": 47
+      },
+      "z": {
+        "ys": 380,
+        "uts": 712.5,
+        "el": 49.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "Hastelloy X",
     "_r173_note_applied": true,
     "specs": [
       {
         "id": "AMS 5536",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       }
     ]
   },
@@ -465,5 +582,6 @@
       "hours": 1000
     }
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "industry_note": "UNS N06002 / EN 2.4665 / NiCr22Fe18Mo / Alloy X (Haynes) — solid-solution-strengthened Ni-Cr-Fe-Mo (Ni 47, Cr 20-23, Fe 17-20, Mo 8-10, Co 0.5-2.5, W 0.2-1.0). Excellent high-T oxidation up to 1200°C + workability + weldability (γ'-free solid solution → no SAC). σy 360-555 / UTS 690-820 / El 40-50%. AM LPBF 가스 터빈 combustor liner (F100, GE90, RR Trent 시리즈), 항공 afterburner, 산업 furnace muffle (1200°C continuous), AM LPBF 표준."
 }

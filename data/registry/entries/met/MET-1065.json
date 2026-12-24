@@ -11,7 +11,7 @@
   "legacy_id": "C_0112",
   "origin": "curated(material_db)",
   "id": "C_0112",
-  "name": "Inconel 718 — HIP",
+  "name": "Inconel 718 — HIP + Solution + Age (Velo3D)",
   "category": "Metal",
   "subcategory": "Nickel Superalloy",
   "tier": "curated",
@@ -56,7 +56,7 @@
   "processes": [
     "LPBF"
   ],
-  "heat_treatment": "HIP",
+  "heat_treatment": "HIP + Solution + Age",
   "ranges": {
     "density": {
       "min": 8.19,
@@ -66,25 +66,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1050.5,
-      "max": 1089,
-      "typical": 1089,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 930,
+      "max": 1103,
+      "typical": 1060,
+      "n": 23,
+      "confidence": "measured"
     },
     "uts": {
-      "min": 1290,
-      "max": 1341,
-      "typical": 1341,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 1191,
+      "max": 1350,
+      "typical": 1322,
+      "n": 23,
+      "confidence": "measured"
     },
     "elongation": {
-      "min": 21,
-      "max": 22.4,
-      "typical": 22.4,
-      "n": 2,
-      "confidence": "handbook"
+      "min": 11.3,
+      "max": 22.9,
+      "typical": 20.6,
+      "n": 27,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 200,
@@ -261,6 +261,69 @@
       200,
       null,
       11.4
+    ],
+    [
+      8.19,
+      1093,
+      1350,
+      21.3,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1103,
+      1343,
+      20.6,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1086,
+      1341,
+      20.6,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1060,
+      1307,
+      22.6,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1089,
+      1329,
+      18.8,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      1041,
+      1273,
+      22.9,
+      200,
+      null,
+      11.4
+    ],
+    [
+      8.19,
+      989,
+      1237,
+      22.1,
+      200,
+      null,
+      11.4
     ]
   ],
   "machinability": "Poor",
@@ -275,19 +338,101 @@
     "poisson": 0.29,
     "vendor_count": 67,
     "anisotropy": true,
-    "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "price_verified_date": "2026-04",
-    "price_verified_source": "Inconel 718",
-    "_r173_note_applied": true,
-    "specs": [
+    "datasheets": [
       {
-        "id": "AMS 5662",
-        "org": "AMS"
+        "by": "Velo3D",
+        "on": "Sapphire (240W)",
+        "t": 50,
+        "post": "HIP+SA",
+        "cycle": "HIP (ASTM F3055) + Solution treatment + Aging (AMS 2774)",
+        "xy": [
+          1093,
+          1350,
+          21.3
+        ],
+        "z": [
+          1103,
+          1343,
+          20.6
+        ],
+        "lxy": 1076,
+        "lz": 1081,
+        "url": "https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
       },
       {
-        "id": "ASTM B637",
+        "by": "Velo3D",
+        "on": "Sapphire (500W)",
+        "t": 50,
+        "post": "HIP+SA",
+        "cycle": "HIP (ASTM F3055) + Solution treatment + Aging (AMS 2774)",
+        "xy": [
+          1086,
+          1341,
+          20.6
+        ],
+        "z": [
+          1060,
+          1307,
+          22.6
+        ],
+        "lxy": 1058,
+        "lz": 1026,
+        "url": "https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 50,
+        "post": "HIP+SA",
+        "cycle": "HIP (ASTM F3055) + Solution treatment + Aging (AMS 2774)",
+        "xy": [
+          1089,
+          1329,
+          18.8
+        ],
+        "z": [
+          1041,
+          1273,
+          22.9
+        ],
+        "lxy": 1032,
+        "lz": 964,
+        "url": "https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (1kW)",
+        "t": 100,
+        "post": "HIP+SA",
+        "cycle": "HIP (ASTM F3055) + Solution treatment + Aging (AMS 2774)",
+        "xy": null,
+        "z": [
+          989,
+          1237,
+          22.1
+        ],
+        "lz": 930,
+        "url": "https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 1089,
+        "uts": 1341,
+        "el": 21
+      },
+      "z": {
+        "ys": 1050.5,
+        "uts": 1290,
+        "el": 22.4
+      }
+    },
+    "anisotropic": true,
+    "anisotropy_note": "HIP 를 거치면 빌드 방향(가로 XY · 세로 Z)에 따른 차이가 줄어드는 경향이 있다. 남은 차이는 방향별 값으로 확인한다.",
+    "anisotropy_reduced": true,
+    "specs": [
+      {
+        "id": "ASTM F3055",
         "org": "ASTM"
       }
     ]
@@ -295,9 +440,9 @@
   "fracture_toughness": 100,
   "fatigue_strength": 535,
   "density": 8.19,
-  "yield_strength": 1089,
-  "uts": 1341,
-  "elongation": 22.4,
+  "yield_strength": 1060,
+  "uts": 1322,
+  "elongation": 20.6,
   "modulus": 200,
   "hardness": null,
   "thermal_conductivity": 11.4,
@@ -318,7 +463,7 @@
   "families": [
     "Metal",
     "Nickel Superalloy",
-    "Iron-based",
+    "Nickel-based",
     "Superalloy"
   ],
   "fatigue_estimated": false,
@@ -435,6 +580,18 @@
         "GH4169",
         "NC19FeNb"
       ]
-    }
+    },
+    "fields": {
+      "name": {
+        "from": "Inconel 718 — HIP",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "HIP",
+        "had": true
+      }
+    },
+    "_fbasis": "원자료 조건은 HIP(ASTM F3055 Class D) 뒤 Solution + Aging(AMS 2774 S1750DP). HIP 만 한 상태가 아니다.",
+    "_fsrc": "Velo3D Inconel 718 datasheet · https://velo3d.com/pdfs/inconel-718-datasheet.pdf"
   }
 }

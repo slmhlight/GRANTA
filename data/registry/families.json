@@ -1,9 +1,9 @@
 {
-  "count": 829,
+  "count": 830,
   "kinds": {
     "alloy-base": 678,
     "category": 4,
-    "subcategory": 137,
+    "subcategory": 138,
     "element-family": 10
   },
   "families": [
@@ -3687,11 +3687,12 @@
       "label": "Inconel 718",
       "kind": "alloy-base",
       "parent": "F-MET-nickel-superalloy",
-      "member_count": 12,
+      "member_count": 13,
       "members": [
         "MET-1063",
         "MET-1064",
         "MET-0565",
+        "MET-1093",
         "MET-0566",
         "MET-0567",
         "MET-1065",
@@ -8120,7 +8121,7 @@
       "label": "Nickel-based",
       "kind": "element-family",
       "parent": null,
-      "member_count": 103,
+      "member_count": 104,
       "members": [
         "MET-0493",
         "MET-0494",
@@ -8180,6 +8181,7 @@
         "MET-1063",
         "MET-1064",
         "MET-0565",
+        "MET-1093",
         "MET-0566",
         "MET-0567",
         "MET-1065",
@@ -8350,7 +8352,7 @@
       "label": "Metal",
       "kind": "category",
       "parent": null,
-      "member_count": 878
+      "member_count": 879
     },
     {
       "id": "F-MET-advanced-high-strength-steel",
@@ -8381,11 +8383,18 @@
       "member_count": 2
     },
     {
+      "id": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
+      "label": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
+      "kind": "subcategory",
+      "parent": "F-MET",
+      "member_count": 8
+    },
+    {
       "id": "F-MET-aluminum-cu-alloys-2xxx",
       "label": "Aluminum - Cu Alloys (2xxx)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 24
+      "member_count": 26
     },
     {
       "id": "F-MET-aluminum-lithium",
@@ -8406,7 +8415,7 @@
       "label": "Aluminum - Mg-Si Alloys (6xxx)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 17
+      "member_count": 20
     },
     {
       "id": "F-MET-aluminum-mn-alloys-3xxx",
@@ -8420,14 +8429,14 @@
       "label": "Aluminum - Pure/Other",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 21
+      "member_count": 7
     },
     {
       "id": "F-MET-aluminum-si-alloys-cast-am-3xx-4xx",
       "label": "Aluminum - Si Alloys (cast/AM 3xx·4xx)",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 19
+      "member_count": 20
     },
     {
       "id": "F-MET-aluminum-zn-alloys-7xxx",
@@ -8609,7 +8618,7 @@
       "label": "Nickel Superalloy",
       "kind": "subcategory",
       "parent": "F-MET",
-      "member_count": 102
+      "member_count": 103
     },
     {
       "id": "F-MET-pipeline-steel",

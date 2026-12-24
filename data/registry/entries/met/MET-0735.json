@@ -57,9 +57,9 @@
     },
     "yield_strength": {
       "min": 245,
-      "max": 470,
+      "max": 500,
       "typical": 385,
-      "n": 36,
+      "n": 46,
       "confidence": "measured"
     },
     "uts": {
@@ -495,15 +495,251 @@
     "poisson": 0.27,
     "vendor_count": 43,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution_annealed 1",
+        "cycle": "1066 °C·1 h, Ar, 공랭",
+        "xy": [
+          370,
+          650,
+          49.5
+        ],
+        "z": [
+          360,
+          600,
+          61
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_316L_400W_CMDS_20241111_RevA.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5",
+        "t": 50,
+        "post": "solution_annealed 2",
+        "cycle": "1100 °C·4 h, 수랭",
+        "xy": [
+          250,
+          600,
+          59.5
+        ],
+        "z": [
+          245,
+          575,
+          66.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_316L_400W_CMDS_20241111_RevA.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Triple",
+        "t": 60,
+        "post": "annealed",
+        "xy": [
+          395,
+          665,
+          45
+        ],
+        "z": [
+          380,
+          625,
+          55
+        ],
+        "lxy": 365,
+        "lz": 350,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-316la-mds-letter-us-revc-web.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "annealed",
+        "xy": [
+          370,
+          610,
+          51
+        ],
+        "z": [
+          320,
+          540,
+          66
+        ],
+        "lxy": 340,
+        "lz": 300,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-316la-mds-letter-us-revc-web.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Dual",
+        "t": 30,
+        "post": "annealed",
+        "xy": [
+          405,
+          660,
+          48
+        ],
+        "z": [
+          390,
+          570,
+          62
+        ],
+        "lxy": 400,
+        "lz": 385,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-316la-mds-letter-us-revc-web.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Dual",
+        "t": 60,
+        "post": "annealed",
+        "xy": [
+          390,
+          640,
+          50
+        ],
+        "z": [
+          360,
+          590,
+          56
+        ],
+        "lxy": 360,
+        "lz": 340,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-316la-mds-letter-us-revc-web.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 200",
+        "post": "annealed",
+        "xy": [
+          440,
+          670,
+          44
+        ],
+        "z": [
+          410,
+          600,
+          42
+        ],
+        "lxy": 380,
+        "lz": 350,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-03/3d-systems-laserform-316L%28B%29-datasheet-usen-2023-03-07-a.pdf"
+      },
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          375,
+          610,
+          52
+        ],
+        "z": [
+          375,
+          610,
+          52
+        ],
+        "url": "https://www.xa-blt.com/en/powder/316l/"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "solution-annealed",
+        "cycle": "900 °C·2 h, Ar 급랭",
+        "xy": [
+          420,
+          667,
+          53
+        ],
+        "z": [
+          395,
+          629,
+          66
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/fd0ca04adfdb49ef9fd5167fe6054a08.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution-annealed",
+        "cycle": "900 °C·2 h, Ar 급랭",
+        "xy": [
+          418,
+          673,
+          55
+        ],
+        "z": [
+          396,
+          635,
+          65
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/fd0ca04adfdb49ef9fd5167fe6054a08.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "solution-annealed",
+        "cycle": "900 °C·2 h, Ar 급랭",
+        "xy": [
+          421,
+          674,
+          57
+        ],
+        "z": [
+          395,
+          636,
+          67
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/fd0ca04adfdb49ef9fd5167fe6054a08.pdf"
+      },
+      {
+        "by": "GE Additive",
+        "on": "M Line",
+        "t": 50,
+        "post": "solution-annealed",
+        "cycle": "1066 °C·1 h, 공랭",
+        "xy": [
+          385,
+          645,
+          48.5
+        ],
+        "z": [
+          375,
+          605,
+          57.5
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/MLINE_316L_400W_CMDS_20241114_RevB.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 392.5,
+        "uts": 655,
+        "el": 50.5
+      },
+      "z": {
+        "ys": 377.5,
+        "uts": 602.5,
+        "el": 61.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "Stainless Steel 316L",
     "_r173_note_applied": true,
     "specs": [
       {
-        "id": "ASTM F138",
+        "id": "ASTM F3184",
         "org": "ASTM"
+      },
+      {
+        "id": "ASTM F138",
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
@@ -581,5 +817,6 @@
   "svhc_concerns": [
     "Ni 14% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
   ],
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "industry_note": "UNS S31603 / SUS316L / 1.4404 — 316 의 저탄소(C ≤ 0.030%). 예민화 회피 + Mo → 의료 임플란트(ASTM F138), 반도체 고청정, FPSO 표준. AM LPBF 에서 가장 흔한 스테인리스. 규격 최소 σy 170 / UTS 485 MPa(ASTM A240)."
 }

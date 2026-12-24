@@ -36,10 +36,10 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 600,
+      "min": 565,
       "max": 660,
-      "typical": 660,
-      "n": 6,
+      "typical": 610,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
@@ -66,9 +66,9 @@
     },
     "thermal_conductivity": null,
     "fatigue_strength": {
-      "min": 231,
-      "max": 330,
-      "typical": 277,
+      "min": 214,
+      "max": 305,
+      "typical": 256,
       "n": 0,
       "confidence": "derived",
       "provenance": "family:σf≈0.42·σy (ASM Vol.1 Tool Steels)"
@@ -254,13 +254,46 @@
     "poisson": null,
     "vendor_count": 4,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          610,
+          1015,
+          15
+        ],
+        "z": [
+          660,
+          1015,
+          15
+        ],
+        "lxy": 565,
+        "lz": 600,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5148.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 610,
+        "uts": 1015,
+        "el": 15
+      },
+      "z": {
+        "ys": 660,
+        "uts": 1015,
+        "el": 15
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 25,
-  "fatigue_strength": 277,
+  "fatigue_strength": 256,
   "density": 7.72,
-  "yield_strength": 660,
+  "yield_strength": 610,
   "uts": 1015,
   "elongation": 15,
   "modulus": null,

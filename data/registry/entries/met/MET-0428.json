@@ -44,7 +44,7 @@
       "min": 295,
       "max": 440,
       "typical": 370,
-      "n": 16,
+      "n": 20,
       "confidence": "measured"
     },
     "uts": {
@@ -339,8 +339,111 @@
     "poisson": 0.32,
     "vendor_count": 9,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          440,
+          515,
+          28
+        ],
+        "z": [
+          440,
+          515,
+          28
+        ],
+        "url": "https://www.3dsystems.com/sites/default/files/2024-09/3d-systems-certified-cuni30-a-mds-a4-us-rev-b.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          365,
+          505,
+          32
+        ],
+        "z": [
+          310,
+          450,
+          39
+        ],
+        "lxy": 330,
+        "lz": 295,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS_CuNi30_2026-03_1_EN.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          420,
+          500,
+          30
+        ],
+        "z": [
+          370,
+          450,
+          35
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CopperAlloy_CuNi30/Material_DataSheet_EOS_CopperAlloy_CuNi30_en.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-1",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          410,
+          470,
+          30
+        ],
+        "z": [
+          370,
+          420,
+          34
+        ],
+        "url": "https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CopperAlloy_CuNi30/Material_DataSheet_EOS_CopperAlloy_CuNi30_en.pdf"
+      },
+      {
+        "by": "Velo3D",
+        "on": "Sapphire (500W) basic",
+        "t": 50,
+        "post": "as-built",
+        "xy": [
+          374,
+          477,
+          35
+        ],
+        "z": [
+          341,
+          438,
+          39.2
+        ],
+        "lxy": 365,
+        "lz": 332,
+        "url": "https://velo3d.com/pdfs/cuni30-datasheet.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 410,
+        "uts": 500,
+        "el": 30
+      },
+      "z": {
+        "ys": 370,
+        "uts": 450,
+        "el": 35
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
   "fatigue_strength": 130,

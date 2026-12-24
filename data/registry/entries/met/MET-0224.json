@@ -49,10 +49,10 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 140,
+      "min": 120,
       "max": 220,
       "typical": 180,
-      "n": 6,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
@@ -81,18 +81,18 @@
       "typical": 91,
       "max": 91,
       "confidence": "handbook",
-      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf · 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
       "scale": "HV",
       "source_scale": "HRB",
       "source_value": 39,
       "conversion": "ASTM E140-12b Table 9"
     },
     "thermal_conductivity": {
-      "min": 145,
-      "max": 145,
-      "typical": 145,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 185,
+      "typical": 185,
+      "max": 185,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf · 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
     },
     "fatigue_strength": {
       "min": 80,
@@ -120,13 +120,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 40,
-      "max": 40,
-      "typical": 40,
-      "n": 0,
-      "estimated": false,
+      "min": 45,
+      "typical": 45,
+      "max": 45,
       "confidence": "handbook",
-      "provenance": "alloy:alsi7mg"
+      "provenance": "교정: 3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf · 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
     },
     "max_service_temp": {
       "min": 175,
@@ -246,7 +244,7 @@
       17,
       73,
       91,
-      145
+      185
     ]
   ],
   "machinability": "Good",
@@ -261,9 +259,40 @@
     "poisson": 0.33,
     "vendor_count": 27,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "stress-relieved",
+        "xy": [
+          160,
+          280,
+          18
+        ],
+        "z": [
+          180,
+          290,
+          11
+        ],
+        "lxy": 120,
+        "lz": 140,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 160,
+        "uts": 280,
+        "el": 18
+      },
+      "z": {
+        "ys": 180,
+        "uts": 290,
+        "el": 11
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "_r173_note_applied": true
   },
   "fracture_toughness": 19,
@@ -274,7 +303,7 @@
   "elongation": 17,
   "modulus": 73,
   "hardness": 91,
-  "thermal_conductivity": 145,
+  "thermal_conductivity": 185,
   "impact_strength": 6,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
   "process": "LPBF",
@@ -308,7 +337,7 @@
     }
   ],
   "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
-  "electrical_conductivity": 40,
+  "electrical_conductivity": 45,
   "max_service_temp": 175,
   "thermal_expansion": 21.5,
   "poisson_ratio": 0.33,
@@ -330,15 +359,42 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "industry_note": "UNS A03560 / EN AC-42000 / AlSi7Mg / DIN AC-AlSi7Mg — 가장 흔한 cast aluminum (Si 6.5-7.5, Mg 0.25-0.45, Mn ≤ 0.35). 변종: A356 (sand cast, 0.20 Mg high), A356.2 (low Fe), B356 (low Cu). T6 (T7 (over-자동차 휠 (cast wheel), 엔진 블록 (V6), suspension control arm, mil aircraft structural cast. AlSi10Mg 와 거의 동등 (AM 의 AlSi10Mg ≈ casting 의 A356).",
   "_corrections": {
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 145,
+        "max": 145,
+        "typical": 145,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 145
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 40,
+        "max": 40,
+        "typical": 40,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:alsi7mg"
+      },
+      "had_scalar": true,
+      "val_scalar": 40
+    },
     "hardness": {
       "had_range": true,
       "val_range": null,
       "had_scalar": true,
       "val_scalar": null
     },
-    "_basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa).",
-    "_src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
+    "_basis": "경도 공백 — 원 행은 3D Systems ProX DMP 320 stress-relieved 하나다. MDS 표의 열 순서 NHT·SR·DA 중 SR 의 HRB 39 ± 10(같은 열 UTS 280/290 MPa). · 3D Systems SR — 열전도 180–190 W/m·K(전기저항에서 계산), 전기전도 25–27 MS/m.",
+    "_src": "3D Systems LaserForm AlSi7Mg0.6 (A) Material Datasheet 3DS-10116C — Hardness, Rockwell B (ASTM E18) SR 39 ± 10 · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf · 3D Systems LaserForm AlSi7Mg0.6 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-alsi7mg0.6a-mds-letter-us-revc-web.pdf",
     "points": {
       "from": [
         [

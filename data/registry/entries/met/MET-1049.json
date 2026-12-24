@@ -297,10 +297,26 @@
     "poisson": 0.33,
     "vendor_count": 27,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          160,
+          252,
+          11
+        ],
+        "z": [
+          160,
+          252,
+          11
+        ],
+        "url": "https://www.xa-blt.com/en/powder/alsi7mg/"
+      }
+    ],
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수.",
-    "anisotropy_reduced": true,
-    "_r173_note_applied": true
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 38,
   "fatigue_strength": 40,

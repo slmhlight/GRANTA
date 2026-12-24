@@ -56,8 +56,8 @@
     "yield_strength": {
       "min": 415,
       "max": 680,
-      "typical": 572,
-      "n": 47,
+      "typical": 580,
+      "n": 65,
       "confidence": "measured"
     },
     "uts": {
@@ -513,27 +513,308 @@
     "poisson": 0.31,
     "vendor_count": 46,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "annealed (ANN1, 870C)",
+        "cycle": "870 °C·1 h, 질소 급랭",
+        "xy": [
+          680,
+          1010,
+          34
+        ],
+        "z": [
+          650,
+          950,
+          38
+        ],
+        "lxy": 640,
+        "lz": 620,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PREC",
+        "t": 30,
+        "post": "annealed (ANN2, 1038C)",
+        "cycle": "1038 °C·1 h, 질소 급랭",
+        "xy": [
+          580,
+          960,
+          40
+        ],
+        "z": [
+          560,
+          890,
+          44
+        ],
+        "lxy": 480,
+        "lz": 500,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "annealed (ANN1, 870C)",
+        "cycle": "870 °C·1 h, 질소 급랭",
+        "xy": [
+          630,
+          985,
+          38
+        ],
+        "z": [
+          610,
+          900,
+          44
+        ],
+        "lxy": 590,
+        "lz": 570,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "annealed (ANN2, 1038C)",
+        "cycle": "1038 °C·1 h, 질소 급랭",
+        "xy": [
+          545,
+          910,
+          40
+        ],
+        "z": [
+          500,
+          860,
+          52
+        ],
+        "lxy": 440,
+        "lz": 415,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PREC",
+        "t": 30,
+        "post": "annealed (ANN1, 870C)",
+        "cycle": "870 °C·1 h, 질소 급랭",
+        "xy": [
+          680,
+          1010,
+          34
+        ],
+        "z": [
+          650,
+          950,
+          38
+        ],
+        "lxy": 640,
+        "lz": 620,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PREC",
+        "t": 30,
+        "post": "annealed (ANN2, 1038C)",
+        "cycle": "1038 °C·1 h, 질소 급랭",
+        "xy": [
+          580,
+          960,
+          40
+        ],
+        "z": [
+          560,
+          890,
+          44
+        ],
+        "lxy": 480,
+        "lz": 500,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PRIM",
+        "t": 60,
+        "post": "annealed (ANN1, 870C)",
+        "cycle": "870 °C·1 h, 질소 급랭",
+        "xy": [
+          630,
+          980,
+          35
+        ],
+        "z": [
+          600,
+          900,
+          41
+        ],
+        "lxy": 590,
+        "lz": 570,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PRIM",
+        "t": 60,
+        "post": "annealed (ANN2, 1038C)",
+        "cycle": "1038 °C·1 h, 질소 급랭",
+        "xy": [
+          540,
+          920,
+          40
+        ],
+        "z": [
+          500,
+          860,
+          48
+        ],
+        "lxy": 440,
+        "lz": 415,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2025/02/mds5127.pdf"
+      },
+      {
+        "by": "BLT",
+        "on": "BLT (any)",
+        "post": "annealed",
+        "xy": [
+          435,
+          870,
+          45
+        ],
+        "z": [
+          435,
+          870,
+          45
+        ],
+        "url": "https://www.xa-blt.com/en/powder/inconel-625/"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "annealed",
+        "cycle": "1048 °C·1 h, Ar 급랭",
+        "xy": null,
+        "z": [
+          507,
+          827,
+          69
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/97458d8bb2cd42c39c635638a7df894f.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 30,
+        "post": "annealed",
+        "cycle": "1048 °C·1 h, Ar 급랭",
+        "xy": [
+          554,
+          969,
+          51
+        ],
+        "z": [
+          572,
+          914,
+          58
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/97458d8bb2cd42c39c635638a7df894f.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "annealed",
+        "cycle": "1048 °C·1 h, Ar 급랭",
+        "xy": [
+          584,
+          971,
+          49
+        ],
+        "z": [
+          532,
+          866,
+          52
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/97458d8bb2cd42c39c635638a7df894f.pdf"
+      },
+      {
+        "by": "Renishaw",
+        "on": "RenAM 500 series",
+        "t": 60,
+        "post": "annealed",
+        "cycle": "1048 °C·1 h, Ar 급랭",
+        "xy": [
+          592,
+          981,
+          50
+        ],
+        "z": [
+          539,
+          897,
+          58
+        ],
+        "url": "https://www.renishaw.com/media/pdf/en/97458d8bb2cd42c39c635638a7df894f.pdf"
+      },
+      {
+        "by": "3D Systems",
+        "on": "ProX DMP 320",
+        "post": "solution-annealed",
+        "xy": [
+          640,
+          1030,
+          27
+        ],
+        "z": [
+          600,
+          980,
+          34
+        ],
+        "lxy": 620,
+        "lz": 580,
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-laserform-ni625a-mds-letter-us-revb-web.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 584,
+        "uts": 971,
+        "el": 40
+      },
+      "z": {
+        "ys": 552.5,
+        "uts": 893.5,
+        "el": 46.5
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "HIP 처리 후 빌드 방향(XY vs Z) 차이는 일반적으로 ~5% 미만으로 감소 — 데이터시트 확인 권장.",
-    "anisotropy_reduced": true,
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다.",
     "price_verified_date": "2026-04",
     "price_verified_source": "Inconel 625",
     "_r173_note_applied": true,
     "specs": [
       {
+        "id": "ASTM F3056",
+        "org": "ASTM"
+      },
+      {
         "id": "AMS 5599",
-        "org": "AMS"
+        "org": "AMS",
+        "wrought": true
       },
       {
         "id": "ASTM B443",
-        "org": "ASTM"
+        "org": "ASTM",
+        "wrought": true
       }
     ]
   },
   "fracture_toughness": 110,
   "fatigue_strength": 415,
   "density": 8.44,
-  "yield_strength": 572,
+  "yield_strength": 580,
   "uts": 914,
   "elongation": 40,
   "modulus": 207,
@@ -629,6 +910,7 @@
     }
   ],
   "confidence_tier": "high",
+  "industry_note": "UNS N06625 / EN 2.4856 / NiCr22Mo9Nb / Alloy 625 — Ni-base solid-solution-strengthened superalloy (Ni ≥58, Cr 20-23, Mo 8-10, Fe ≤5, Nb+Ta 3.15-4.15). Solution-strengthened (no aging required). 우수한 oxidation 저항 1100°C + chloride pitting/SCC 저항. AM LPBF 해수 환경 valve / piping (FPSO topside), aerospace afterburner liner, nuclear reactor 부품, AM LPBF 의 standard nickel superalloy.",
   "_corrections": {
     "aliases": {
       "from": [

@@ -2,7 +2,7 @@
   "stable_id": "MET-0173",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-aluminum-pure-other",
+    "subcategory": "F-MET-aluminum-am-alloys-al-mg-sc-al-fe-zr",
     "alloy_base": "F-AB-aheadd-cp1-al-fe-zr",
     "element_families": [
       "F-EL-aluminum-based"
@@ -13,7 +13,7 @@
   "id": "C_0050",
   "name": "Aheadd CP1 (Al-Fe-Zr) — As-built",
   "category": "Metal",
-  "subcategory": "Aluminum - Pure/Other",
+  "subcategory": "Aluminum - AM Alloys (Al-Mg-Sc·Al-Fe-Zr)",
   "tier": "curated",
   "manufacturers": [
     "Velo3D",
@@ -49,7 +49,7 @@
       "min": 110,
       "max": 170,
       "typical": 130,
-      "n": 31,
+      "n": 41,
       "confidence": "measured"
     },
     "uts": {
@@ -81,11 +81,11 @@
       "confidence": "measured"
     },
     "thermal_conductivity": {
-      "min": 130,
-      "max": 130,
-      "typical": 130,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 124,
+      "typical": 124,
+      "max": 124,
+      "confidence": "handbook",
+      "provenance": "교정: Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
     },
     "fatigue_strength": {
       "min": 39,
@@ -121,13 +121,11 @@
       "provenance": "class:Aluminum Association handbook"
     },
     "electrical_conductivity": {
-      "min": 20,
-      "max": 60,
-      "typical": 40,
-      "n": 0,
-      "estimated": true,
-      "confidence": "class",
-      "provenance": "1st_family:Aluminum"
+      "min": 29,
+      "typical": 29,
+      "max": 29,
+      "confidence": "handbook",
+      "provenance": "교정: Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
     },
     "max_service_temp": {
       "min": 85,
@@ -237,7 +235,7 @@
       24,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -246,7 +244,7 @@
       23,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -255,7 +253,7 @@
       24,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -264,7 +262,7 @@
       24,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -273,7 +271,7 @@
       22,
       71,
       68,
-      130
+      124
     ],
     [
       2.86,
@@ -282,7 +280,7 @@
       22,
       71,
       68,
-      130
+      124
     ],
     [
       2.86,
@@ -291,7 +289,7 @@
       24,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -300,7 +298,7 @@
       24,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -309,7 +307,7 @@
       24,
       71,
       56,
-      130
+      124
     ],
     [
       2.86,
@@ -318,7 +316,7 @@
       23,
       71,
       56,
-      130
+      124
     ],
     [
       2.86,
@@ -327,7 +325,7 @@
       24,
       71,
       57,
-      130
+      124
     ],
     [
       2.86,
@@ -336,7 +334,7 @@
       24,
       71,
       57,
-      130
+      124
     ],
     [
       2.86,
@@ -345,7 +343,7 @@
       23,
       71,
       60,
-      130
+      124
     ],
     [
       2.86,
@@ -354,7 +352,7 @@
       19,
       71,
       null,
-      130
+      124
     ],
     [
       2.86,
@@ -363,7 +361,7 @@
       18,
       71,
       null,
-      130
+      124
     ],
     [
       2.86,
@@ -372,7 +370,7 @@
       19,
       71,
       null,
-      130
+      124
     ],
     [
       2.86,
@@ -381,7 +379,7 @@
       19,
       71,
       null,
-      130
+      124
     ],
     [
       2.86,
@@ -390,7 +388,7 @@
       30,
       71,
       null,
-      130
+      124
     ],
     [
       2.86,
@@ -399,7 +397,7 @@
       30,
       71,
       null,
-      130
+      124
     ]
   ],
   "machinability": "Excellent",
@@ -414,8 +412,182 @@
     "poisson": 0.33,
     "vendor_count": 20,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 280 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          140,
+          190,
+          24
+        ],
+        "z": [
+          130,
+          190,
+          24
+        ],
+        "lxy": 135,
+        "lz": 120,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PREC",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          170,
+          215,
+          22
+        ],
+        "z": [
+          160,
+          210,
+          22
+        ],
+        "lxy": 160,
+        "lz": 150,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          150,
+          190,
+          24
+        ],
+        "z": [
+          125,
+          190,
+          24
+        ],
+        "lxy": 140,
+        "lz": 115,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": [
+          120,
+          185,
+          24
+        ],
+        "z": [
+          115,
+          180,
+          23
+        ],
+        "lxy": 110,
+        "lz": 110,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PRIM",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          135,
+          185,
+          24
+        ],
+        "z": [
+          120,
+          185,
+          24
+        ],
+        "lxy": 130,
+        "lz": 115,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "NXG XII 600 PROD",
+        "t": 90,
+        "post": "as-built",
+        "xy": null,
+        "z": [
+          120,
+          190,
+          23
+        ],
+        "lz": 110,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-8-1-EN.pdf"
+      },
+      {
+        "by": "EOS",
+        "on": "M 290",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          150,
+          200,
+          19
+        ],
+        "z": [
+          140,
+          200,
+          18
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-constellium-cp1-eos-m-290-60um"
+      },
+      {
+        "by": "EOS",
+        "on": "M 400-4",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          140,
+          200,
+          19
+        ],
+        "z": [
+          130,
+          200,
+          19
+        ],
+        "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-constellium-cp1-eos-m-400-4-60um"
+      },
+      {
+        "by": "3D Systems",
+        "on": "DMP Flex 350 Triple",
+        "t": 60,
+        "post": "as-built",
+        "xy": [
+          130,
+          190,
+          30
+        ],
+        "z": [
+          130,
+          190,
+          30
+        ],
+        "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-aheadd-cp1a-mds-letter-us-reva-web.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 140,
+        "uts": 190,
+        "el": 24
+      },
+      "z": {
+        "ys": 130,
+        "uts": 190,
+        "el": 23
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 30,
   "fatigue_strength": 49,
@@ -425,7 +597,7 @@
   "elongation": 23,
   "modulus": 71,
   "hardness": 60,
-  "thermal_conductivity": 130,
+  "thermal_conductivity": 124,
   "impact_strength": 9.5,
   "manufacturer": "Velo3D, Nikon SLM Solutions, EOS, 3D Systems",
   "process": "LPBF",
@@ -436,7 +608,7 @@
     "Aluminum",
     "Aluminum-based"
   ],
-  "electrical_conductivity": 40,
+  "electrical_conductivity": 29,
   "max_service_temp": 170,
   "thermal_expansion": 23,
   "poisson_ratio": 0.33,
@@ -459,6 +631,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
   "_corrections": {
+    "subcategory": {
+      "from": "Aluminum - Pure/Other"
+    },
     "sources": {
       "from": [
         {
@@ -476,6 +651,209 @@
           "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-aheadd-cp1a-mds-letter-us-reva-web.pdf",
           "verified": true
         }
+      ]
+    },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 130,
+        "max": 130,
+        "typical": 130,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 130
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 20,
+        "max": 60,
+        "typical": 40,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "1st_family:Aluminum"
+      },
+      "had_scalar": true,
+      "val_scalar": 40
+    },
+    "_basis": "As-built — 열전도 124 W/m·K(Constellium), 전기전도 29 %IACS(Nikon SLM)·28 %IACS(EOS).",
+    "_src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS",
+    "points": {
+      "from": [
+        [
+          2.86,
+          140,
+          190,
+          24,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          130,
+          190,
+          23,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          140,
+          190,
+          24,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          130,
+          190,
+          24,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          170,
+          215,
+          22,
+          71,
+          68,
+          130
+        ],
+        [
+          2.86,
+          160,
+          210,
+          22,
+          71,
+          68,
+          130
+        ],
+        [
+          2.86,
+          150,
+          190,
+          24,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          125,
+          190,
+          24,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          120,
+          185,
+          24,
+          71,
+          56,
+          130
+        ],
+        [
+          2.86,
+          115,
+          180,
+          23,
+          71,
+          56,
+          130
+        ],
+        [
+          2.86,
+          135,
+          185,
+          24,
+          71,
+          57,
+          130
+        ],
+        [
+          2.86,
+          120,
+          185,
+          24,
+          71,
+          57,
+          130
+        ],
+        [
+          2.86,
+          120,
+          190,
+          23,
+          71,
+          60,
+          130
+        ],
+        [
+          2.86,
+          150,
+          200,
+          19,
+          71,
+          null,
+          130
+        ],
+        [
+          2.86,
+          140,
+          200,
+          18,
+          71,
+          null,
+          130
+        ],
+        [
+          2.86,
+          140,
+          200,
+          19,
+          71,
+          null,
+          130
+        ],
+        [
+          2.86,
+          130,
+          200,
+          19,
+          71,
+          null,
+          130
+        ],
+        [
+          2.86,
+          130,
+          190,
+          30,
+          71,
+          null,
+          130
+        ],
+        [
+          2.86,
+          130,
+          190,
+          30,
+          71,
+          null,
+          130
+        ]
       ]
     }
   }

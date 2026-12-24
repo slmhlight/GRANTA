@@ -1,7 +1,7 @@
 {
  "_note": "AUD Q03 — 배포에서 제거된 entry 원장 (build-registry 자동 생성; 사유 서술은 data/corrections/remove.json reasons). stable_id 는 예약(재사용 없음). superseded_by 는 같은 base 의 살아남은 entry — superseded_how 가 \"duplicate\" 일 때만 동일 값 대체, 그 외는 참조.",
- "count": 209,
- "generated": "2026-12-15",
+ "count": 208,
+ "generated": "2026-12-24",
  "removed": [
   {
    "stable_id": "MET-0034",
@@ -2000,9 +2000,9 @@
    "reason": "AM 오염 — Haynes 282 Aged (LPBF): 729/1010 = EOS as-manufactured 값에 타 연신율, 어느 벤더에도 \"시효 단독\" 상태 없음",
    "removed_on": "2026-09-22",
    "ref": "docs/audits/ni-reverify-2027Q2.md · commit 28e0d8b (A3 Ni)",
-   "superseded_by": "MET-0529",
-   "superseded_by_legacy_id": "C_0045",
-   "superseded_by_name": "Haynes 282 — Heat-Treated",
+   "superseded_by": "MET-1061",
+   "superseded_by_legacy_id": "C_0115",
+   "superseded_by_name": "Haynes 282 — HT HIP Age",
    "superseded_how": "same-base representative (nearest σy) — 값이 다르므로 대체가 아니라 참조"
   },
   {
@@ -2070,28 +2070,6 @@
    "superseded_by_legacy_id": "C_0045",
    "superseded_by_name": "Haynes 282 — Heat-Treated",
    "superseded_how": "declared in remove.json reasons"
-  },
-  {
-   "stable_id": "MET-0533",
-   "legacy_id": "C_0046",
-   "name": "Haynes 282 — Solution Age",
-   "category": "Metal",
-   "subcategory": "Nickel Superalloy",
-   "heat_treatment": "Solution Age",
-   "process": "LPBF",
-   "values": {
-    "yield_strength": 743,
-    "uts": 1158,
-    "elongation": 34.5
-   },
-   "removal_kind": "id",
-   "reason": "AM 오염 — Haynes 282 Solution Age (LPBF): Heat-Treated 와 같은 조건, 단일 point 743/1158/34.5 출처 추적 불가(Velo3D 페이지에 수치 없음)",
-   "removed_on": "2026-09-22",
-   "ref": "docs/audits/ni-reverify-2027Q2.md · commit 28e0d8b (A3 Ni)",
-   "superseded_by": "MET-1061",
-   "superseded_by_legacy_id": "C_0115",
-   "superseded_by_name": "Haynes 282 — HT HIP Age",
-   "superseded_how": "same-base same σy/UTS (duplicate)"
   },
   {
    "stable_id": "MET-0536",

@@ -278,8 +278,8 @@ describe('Guide 검색 — 글로서리 자동 파생 (W6+)', () => {
     expect(term?.termSlug).toBe('martensite');
   });
 
-  it('챕터 검색은 여전히 동작 (Ashby → ch6, term 아님)', () => {
-    expect(searchGuide('ashby').some((e) => !e.termSlug && e.ch === 'ch6')).toBe(true);
+  it('챕터 검색은 여전히 동작 (Ashby → ch2, term 아님)', () => {
+    expect(searchGuide('ashby').some((e) => !e.termSlug && e.ch === 'ch2')).toBe(true);
   });
 
   it('결과는 최대 12개', () => {

@@ -37,22 +37,22 @@
       "min": 435,
       "max": 485,
       "typical": 485,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "uts": {
       "min": 545,
       "max": 620,
       "typical": 620,
-      "n": 2,
-      "confidence": "handbook"
+      "n": 4,
+      "confidence": "measured"
     },
     "elongation": {
       "min": 18,
       "max": 25,
-      "typical": 25,
-      "n": 2,
-      "confidence": "handbook"
+      "typical": 18,
+      "n": 5,
+      "confidence": "measured"
     },
     "modulus": {
       "min": 125,
@@ -65,15 +65,15 @@
       "min": 201,
       "max": 201,
       "typical": 201,
-      "n": 1,
+      "n": 2,
       "confidence": "handbook"
     },
     "thermal_conductivity": {
-      "min": 200,
-      "max": 200,
-      "typical": 200,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 266,
+      "typical": 266,
+      "max": 266,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium M2 Series 5 CuNi2SiCr 1 kW CMDS · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf"
     },
     "fatigue_strength": {
       "min": 200,
@@ -101,13 +101,11 @@
       "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
-      "min": 50,
-      "max": 50,
-      "typical": 50,
-      "n": 0,
-      "estimated": false,
+      "min": 40,
+      "typical": 40,
+      "max": 40,
       "confidence": "handbook",
-      "provenance": "alloy:cuni2sicr"
+      "provenance": "교정: Colibrium M2 Series 5 CuNi2SiCr 1 kW CMDS · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf"
     },
     "max_service_temp": {
       "min": 480,
@@ -215,10 +213,10 @@
       8.85,
       485,
       620,
-      25,
+      18,
       130,
       201,
-      200
+      266
     ]
   ],
   "machinability": "Good",
@@ -233,18 +231,50 @@
     "poisson": 0.34,
     "vendor_count": 2,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "GE Additive",
+        "on": "M2 Series 5 (1kW)",
+        "t": 50,
+        "post": "heat-treated (SOLN+AGE)",
+        "cycle": "950 °C·30 min 수랭 + 540 °C·1.25 h",
+        "xy": [
+          485,
+          620,
+          18
+        ],
+        "z": [
+          435,
+          545,
+          25
+        ],
+        "url": "https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 485,
+        "uts": 620,
+        "el": 18
+      },
+      "z": {
+        "ys": 435,
+        "uts": 545,
+        "el": 25
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 60,
   "fatigue_strength": 250,
   "density": 8.85,
   "yield_strength": 485,
   "uts": 620,
-  "elongation": 25,
+  "elongation": 18,
   "modulus": 130,
   "hardness": 201,
-  "thermal_conductivity": 200,
+  "thermal_conductivity": 266,
   "impact_strength": 45,
   "manufacturer": "GE Additive",
   "process": "LPBF",
@@ -256,7 +286,7 @@
     "Copper-based"
   ],
   "fatigue_estimated": false,
-  "electrical_conductivity": 50,
+  "electrical_conductivity": 40,
   "max_service_temp": 480,
   "thermal_expansion": 16.5,
   "poisson_ratio": 0.34,
@@ -304,8 +334,54 @@
         }
       ]
     },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 200,
+        "max": 200,
+        "typical": 200,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 200
+    },
+    "electrical_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 50,
+        "max": 50,
+        "typical": 50,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy:cuni2sicr"
+      },
+      "had_scalar": true,
+      "val_scalar": 50
+    },
+    "_basis": "Solution + Aging — 22 °C 열전도 세로 264·가로 269 W/m·K, 전기전도 40 %IACS(23 MS/m).",
+    "_src": "Colibrium M2 Series 5 CuNi2SiCr 1 kW CMDS · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_CuNi2SiCr_1kW_CMDS_20241108_RevA.pdf",
     "points": {
       "from": [
+        [
+          8.85,
+          485,
+          620,
+          18,
+          138,
+          201,
+          200
+        ],
+        [
+          8.85,
+          435,
+          545,
+          25,
+          138,
+          201,
+          200
+        ],
         [
           8.85,
           485,

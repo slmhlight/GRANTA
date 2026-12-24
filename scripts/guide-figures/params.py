@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ch.16 (id ch17) 16.2 LPBF 공정 파라미터 개발 도표 — client/src/assets/guide/pd-*.png
+Ch.16 16.2 LPBF 공정 파라미터 개발 도표 — client/src/assets/guide/pd-*.png
   pd-pool-geometry : 용융풀 두 모드(전도·키홀) + 해치·층 겹침 기하(Tang 등 2017 판정)
   pd-isolines      : P–v 평면의 등-VED 선(직선)과 등-정규화 엔탈피 선(포물선)
   pd-scan-regions  : 스캔 전략(스트라이프·회전·아일랜드)과 윤곽·코어·upskin·downskin 영역

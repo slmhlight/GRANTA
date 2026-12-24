@@ -167,11 +167,25 @@ export function GlossaryText({ children, excludeTermSlug }: { children: ReactNod
   return <>{processGlossary(children, ctx, 'g')}</>;
 }
 
-/** R187 — Chapter 진행률 indicator helpers (localStorage 'am_guide_read' = chapter id Set). */
-const GUIDE_READ_KEY = 'am_guide_read';
+/** R187 — Chapter 진행률 indicator helpers (localStorage 'am_guide_read_v2' = chapter id Set). */
+const GUIDE_READ_KEY = 'am_guide_read_v2';
+/* 장 주소를 장 번호에 맞추기 전(2026-12-24)의 id 로 저장된 읽음 표시 — 같은 id 가 지금은 다른 장이라 한 번 옮긴다. */
+const GUIDE_READ_KEY_V1 = 'am_guide_read';
+const V1_CHAPTER: Record<string, string> = {
+  ch7: 'ch1', ch6: 'ch2', ch10: 'ch3', ch1: 'ch4', ch2: 'ch5', ch3: 'ch6', ch4: 'ch7', ch5: 'ch8', ch11: 'ch9',
+  ch9: 'ch10', ch12: 'ch11', ch14: 'ch12', ch8: 'ch13', ch15: 'ch14', ch16: 'ch15', ch17: 'ch16', chGloss: 'chGloss',
+};
 function loadReadChapters(): Set<string> {
   if (typeof window === 'undefined') return new Set();
   try {
+    const old = window.localStorage.getItem(GUIDE_READ_KEY_V1);
+    if (old) {
+      if (!window.localStorage.getItem(GUIDE_READ_KEY)) {
+        const ids: unknown = JSON.parse(old);
+        window.localStorage.setItem(GUIDE_READ_KEY, JSON.stringify((Array.isArray(ids) ? ids : []).map((id) => V1_CHAPTER[id]).filter(Boolean)));
+      }
+      window.localStorage.removeItem(GUIDE_READ_KEY_V1);
+    }
     const raw = window.localStorage.getItem(GUIDE_READ_KEY);
     if (!raw) return new Set();
     const arr = JSON.parse(raw);
@@ -211,11 +225,11 @@ export function useReadChapters(): { read: Set<string>; toggle: (id: string) => 
 
 /** 챕터 인트로 — 번호 배지 + 제목 + "이 챕터에서 배우는 것" */
 /** R61 #11 — 모바일 (<sm) 에서는 chapter 가 collapsed 시작, 데스크탑은 항상 펼쳐짐.
- *  hash navigation (#ch6 등) 시 해당 챕터 자동 펼침.
+ *  hash navigation (#ch2 등) 시 해당 챕터 자동 펼침.
  *  R187 — 학습 진행률 tracking: 'Mark as read' 버튼 + ✓ badge. */
 /* children 이 **함수**로 올 수 있다 (F1).
    이 컴포넌트는 라우트가 다른 챕터면 아래에서 `return null` 하는데, JSX 로 받으면 본문 트리는
-   부모가 **이미 다 만들어서** 넘긴 뒤다 — /guide/ch1 한 페이지에 15 챕터 본문이 전부 구성되고
+   부모가 **이미 다 만들어서** 넘긴 뒤다 — /guide/ch4 한 페이지에 15 챕터 본문이 전부 구성되고
    14 개는 그대로 버려졌다. 함수로 받으면 early return 이후에만 호출하므로 그 낭비가 사라진다.
    **트리로 받아야 하는 이유도 같이 있다**: 아래 GlossaryText 가 완성된 element 트리를 걸어가며
    문자열 잎을 용어·합금 링크로 바꾼다. 그래서 본문은 컴포넌트(<Body/>)가 아니라 **호출하면
@@ -330,7 +344,7 @@ export function H3({ children }: { children: React.ReactNode }) {
   return <h3 className="text-lg font-bold text-foreground mt-8 mb-2 flex items-center gap-2">{children}</h3>;
 }
 
-/** 물성 카드 (Chapter 1 글로서리) — 작은 아이콘 슬롯 포함 */
+/** 물성 카드 (Chapter 4 물성 사전) — 작은 아이콘 슬롯 포함 */
 export function PropCard({ name, unit, icon, intuition, useFor, range }: { name: string; unit: string; icon?: React.ReactNode; intuition: string; useFor: string; range: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-4 hover:border-accent/40 transition-colors">
@@ -363,7 +377,7 @@ export function Step({ n, title, formula, result, note }: { n: number; title: Re
   );
 }
 
-/** 단면 형상 카드 (Chapter 3) */
+/** 단면 형상 카드 (Chapter 6) */
 export function ShapeCard({ svg, name, dims, formulas, usedFor }: { svg: React.ReactNode; name: string; dims: string; formulas: { label: string; expr: string }[]; usedFor: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-4">
@@ -387,7 +401,7 @@ export function ShapeCard({ svg, name, dims, formulas, usedFor }: { svg: React.R
   );
 }
 
-/** 보 하중 케이스 카드 (Chapter 4) */
+/** 보 하중 케이스 카드 (Chapter 7) */
 export function LoadCard({ svg, name, deflection, moment, common, hint }: { svg: React.ReactNode; name: string; deflection: string; moment: string; common: string; hint?: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-4">
@@ -411,7 +425,7 @@ export function LoadCard({ svg, name, deflection, moment, common, hint }: { svg:
   );
 }
 
-/** 사례별 카드 (Chapter 7) — 기존 SVG / 외부 링크 유지 */
+/** 사례별 카드 (Chapter 1) — 기존 SVG / 외부 링크 유지 */
 export function Scenario({ n, title, presetKey, diagram, examples, situation, needs, steps, families, onConfigure }: {
   n: number;
   title: React.ReactNode;

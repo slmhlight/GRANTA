@@ -2,7 +2,7 @@
   "stable_id": "MET-1039",
   "family": {
     "category": "F-MET",
-    "subcategory": "F-MET-aluminum-pure-other",
+    "subcategory": "F-MET-aluminum-cu-alloys-2xxx",
     "alloy_base": "F-AB-a2024-ram2c-al-mmc-ceramic",
     "element_families": [
       "F-EL-aluminum-based"
@@ -13,7 +13,7 @@
   "id": "C_0140",
   "name": "A2024-RAM2C (Al MMC ceramic) — As-built",
   "category": "Metal",
-  "subcategory": "Aluminum - Pure/Other",
+  "subcategory": "Aluminum - Cu Alloys (2xxx)",
   "tier": "curated",
   "manufacturers": [
     "Nikon SLM Solutions"
@@ -37,7 +37,7 @@
       "min": 260,
       "max": 305,
       "typical": 295,
-      "n": 6,
+      "n": 8,
       "confidence": "measured"
     },
     "uts": {
@@ -217,7 +217,7 @@
   },
   "sources": [
     {
-      "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys",
+      "label": "ASM Handbook Vol.2 — Aluminum & Aluminum Alloys (properties & selection)",
       "url": "https://dl.asminternational.org/handbooks/edited-volume/14/Properties-and-Selection-Nonferrous-Alloys-and",
       "verified": true
     },
@@ -287,8 +287,41 @@
     "poisson": 0.33,
     "vendor_count": 2,
     "anisotropy": true,
+    "datasheets": [
+      {
+        "by": "Nikon SLM Solutions",
+        "on": "SLM 500",
+        "t": 30,
+        "post": "as-built",
+        "xy": [
+          305,
+          355,
+          12
+        ],
+        "z": [
+          295,
+          375,
+          11
+        ],
+        "lxy": 265,
+        "lz": 260,
+        "url": "https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5146.pdf"
+      }
+    ],
+    "directions": {
+      "xy": {
+        "ys": 305,
+        "uts": 355,
+        "el": 12
+      },
+      "z": {
+        "ys": 295,
+        "uts": 375,
+        "el": 11
+      }
+    },
     "anisotropic": true,
-    "anisotropy_note": "AM 빌드 방향(XY vs Z)에 따라 σy·연신율·피로 ~10–30% 편차 — 데이터시트의 방향·후처리(HIP) 조건 확인 필수."
+    "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 25,
   "fatigue_strength": 152,
@@ -333,6 +366,9 @@
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
   "_corrections": {
+    "subcategory": {
+      "from": "Aluminum - Pure/Other"
+    },
     "sources": {
       "from": [
         {

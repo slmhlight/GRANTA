@@ -150,9 +150,9 @@ export default function GuideTermPage() {
                         {(TERM_CHAPTERS[slug] ?? []).map((c) => (
                           <Link
                             key={c.ch}
-                            href={`/guide/${c.ch}`}
+                            href={`/guide/${c.ch}${c.section ? `#${encodeURIComponent(c.section)}` : ''}`}
                             className="text-[11px] px-2 py-1 rounded border border-accent/30 bg-accent/5 text-accent hover:bg-accent/10"
-                            title={`Ch.${c.chapterN} ${c.chapterLabel} 에서 이 용어를 다룹니다`}
+                            title={c.section ?? `Ch.${c.chapterN} ${c.chapterLabel} 에서 이 용어를 다룹니다`}
                           >Ch.{c.chapterN} {c.chapterLabel}</Link>
                         ))}
                       </div>

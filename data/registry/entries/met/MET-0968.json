@@ -11,7 +11,7 @@
   "legacy_id": "R_0008_3",
   "origin": "reference(supplementary)",
   "id": "R_0008_3",
-  "name": "Tool Steel H13 — Q+T 610°C (HRC 44)",
+  "name": "Tool Steel H13 — Q+T 605°C (HRC 44)",
   "category": "Metal",
   "subcategory": "Tool Steel",
   "tier": "reference",
@@ -22,7 +22,7 @@
   "processes": [
     "Wrought"
   ],
-  "heat_treatment": "Q+T 610°C (HRC 44)",
+  "heat_treatment": "Q+T 605°C (HRC 44)",
   "ranges": {
     "density": {
       "min": 7.77,
@@ -32,25 +32,25 @@
       "confidence": "handbook"
     },
     "yield_strength": {
-      "min": 1100,
-      "max": 1100,
-      "typical": 1100,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1290,
+      "typical": 1290,
+      "max": 1290,
+      "confidence": "handbook",
+      "provenance": "교정: 위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html"
     },
     "uts": {
-      "min": 1380,
-      "max": 1380,
-      "typical": 1380,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 1495,
+      "typical": 1495,
+      "max": 1495,
+      "confidence": "handbook",
+      "provenance": "교정: 위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html"
     },
     "elongation": {
-      "min": 13,
-      "max": 13,
-      "typical": 13,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 15.4,
+      "typical": 15.4,
+      "max": 15.4,
+      "confidence": "handbook",
+      "provenance": "교정: 위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html"
     },
     "modulus": {
       "min": 216,
@@ -60,11 +60,15 @@
       "confidence": "handbook"
     },
     "hardness": {
-      "min": 470,
-      "max": 470,
-      "typical": 470,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 434,
+      "typical": 434,
+      "max": 434,
+      "confidence": "handbook",
+      "provenance": "교정: 위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 44,
+      "conversion": "ASTM E140-12b Table 1"
     },
     "thermal_conductivity": {
       "min": 27,
@@ -248,11 +252,11 @@
   "points": [
     [
       7.77,
-      1100,
-      1380,
-      13,
+      1290,
+      1495,
+      15.4,
       216,
-      470,
+      434,
       27
     ]
   ],
@@ -270,11 +274,11 @@
   "fracture_toughness": 39,
   "fatigue_strength": 484,
   "density": 7.77,
-  "yield_strength": 1100,
-  "uts": 1380,
-  "elongation": 13,
+  "yield_strength": 1290,
+  "uts": 1495,
+  "elongation": 15.4,
   "modulus": 216,
-  "hardness": 470,
+  "hardness": 434,
   "thermal_conductivity": 27,
   "impact_strength": 27,
   "manufacturer": "Reference data",
@@ -370,6 +374,81 @@
         "KS STD61",
         "AISI H13"
       ]
-    }
+    },
+    "yield_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 1100,
+        "max": 1100,
+        "typical": 1100,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 1100
+    },
+    "uts": {
+      "had_range": true,
+      "val_range": {
+        "min": 1380,
+        "max": 1380,
+        "typical": 1380,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 1380
+    },
+    "elongation": {
+      "had_range": true,
+      "val_range": {
+        "min": 13,
+        "max": 13,
+        "typical": 13,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 13
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": {
+        "min": 470,
+        "max": 470,
+        "typical": 470,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 470
+    },
+    "_basis": "HRC 44 이름에 470 HV(46.9 HRC)가 붙어 있었다. 같은 표의 605 °C 행으로 맞춘다.",
+    "_src": "위와 같은 봉재 표의 605 °C 행(44 HRC) · 재게시 https://www.gneesteels.com/info/aisi-h13-tool-steel-79909226.html",
+    "points": {
+      "from": [
+        [
+          7.77,
+          1100,
+          1380,
+          13,
+          216,
+          470,
+          27
+        ]
+      ]
+    },
+    "fields": {
+      "name": {
+        "from": "Tool Steel H13 — Q+T 610°C (HRC 44)",
+        "had": true
+      },
+      "heat_treatment": {
+        "from": "Q+T 610°C (HRC 44)",
+        "had": true
+      }
+    },
+    "_fbasis": "위 ranges 의 표 행에 맞춘 이름",
+    "_fsrc": "ranges.MET-0968 과 같음"
   }
 }

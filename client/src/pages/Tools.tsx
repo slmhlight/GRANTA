@@ -1,7 +1,7 @@
 /*
  * R67 Sprint B — Engineering Tools.
- * 9 계산기 — Kt / Galvanic / Buckling / CTE mismatch / Hardness / Pressure vessel / Larson-Miller / Mohr / Schaeffler.
- * 각 카드 = 입력 + 결과 + Guide 챕터 link. 수식은 lib/engineering-calcs.ts (R210 B7).
+ * 네 묶음: LPBF 대체 판단(tools/LpbfTools) · 시험·결함 판정(tools/TestTools) · 설계 계산(이 파일) · 환산(tools/ConvertTools + 경도).
+ * 각 카드 = 입력 + 결과 + Guide 챕터 link. 수식은 lib/engineering-calcs.ts (R210 B7) · lib/decision-calcs.ts.
  */
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link } from 'wouter';
@@ -14,20 +14,14 @@ import {
   mohrCircle, schaefflerEq, schaefflerRegion,
   validateKt, validateBuckling, validateHardness, validateVessel, validateLMP, validateSchaeffler, lmpResult, LMP_T_RANGE,
   KT_SHAPES, HARDNESS_SCALES, HARDNESS_INPUT_RANGE, VESSEL_SHAPES, SCHAEFFLER_LINES, SCHAEFFLER_EXAMPLES,
-  type KtShape, type HardnessScale, type VesselShape, type ValidationIssue,
+  type KtShape, type HardnessScale, type VesselShape,
 } from '@/lib/engineering-calcs';
-import { explorerHref } from '@/lib/explorer-return';   // AUD R15
+import { compareCount, compareHref, explorerHref, openCompareOnReturn } from '@/lib/explorer-return';   // AUD R15
 import { KoreanContentNotice } from '@/components/KoreanContentNotice';   // AUD F23 잔여 — 한국어 전용 문서 표시
-
-/* <select> 의 value 는 string 이다. 예전에는 `as any` 로 상태에 그대로 밀어 넣었는데,
-   그러면 목록에 없는 값이 들어와도 컴파일도 런타임도 아무 말을 안 한다. 허용 목록에서
-   찾아서 넣고, 못 찾으면 상태를 바꾸지 않는다. */
-function onPick<T extends string>(allowed: readonly T[], set: (v: T) => void) {
-  return (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const v = allowed.find((a) => a === e.target.value);
-    if (v !== undefined) set(v);
-  };
-}
+import { In, Issues, Lab, NumField, W, issueOf, onPick } from './tools/shared';
+import { BuildTime, LpbfMatch, LpbfWindow, PartCost } from './tools/LpbfTools';
+import { Archimedes, CriticalCrack, DefectFatigue, MeanStress, SampleStats } from './tools/TestTools';
+import { ConductivityConvert, ElongationConvert, UnitConvert } from './tools/ConvertTools';
 
 /* Record<유니온, string> 이라 선택지가 늘면 라벨을 빠뜨릴 수 없다. */
 const KT_SHAPE_LABEL: Record<KtShape, string> = {
@@ -35,39 +29,6 @@ const KT_SHAPE_LABEL: Record<KtShape, string> = {
 };
 const HARDNESS_LABEL: Record<HardnessScale, string> = { HV: 'Vickers HV', HRC: 'Rockwell HRC', HRB: 'Rockwell HRB', HB: 'Brinell HB (3000 kgf)' };
 const VESSEL_LABEL: Record<VesselShape, string> = { cyl: '원통 (후프 응력)', sph: '구형' };
-
-const W = 'rounded-lg border border-border bg-card p-4';
-const In = 'h-7 px-2 text-[12px] rounded border border-border bg-background focus:outline-none focus:border-accent';
-const Lab = 'text-[11px] font-semibold text-muted-foreground block mb-1';
-
-/* AUD F24 (2026-09-22) — 모든 입력은 <label htmlFor> 로 이름이 연결된다(스크린리더가 "spinbutton" 이 아니라
-   "구멍 d (mm)" 를 읽는다). 검증 메시지는 aria-describedby 로 같은 칸에 묶인다(감사 F13). */
-function NumField({ id, label, value, onChange, step, issue, className }: {
-  id: string; label: ReactNode; value: number; onChange: (v: number) => void; step?: number | string; issue?: ValidationIssue; className?: string;
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className={Lab}>{label}</label>
-      <input
-        id={id} type="number" step={step} className={In + ' w-full' + (issue ? ' border-rose-400' : '')} value={Number.isFinite(value) ? value : ''}
-        aria-invalid={issue ? true : undefined} aria-describedby={issue ? `${id}-err` : undefined}
-        onChange={(e) => onChange(e.target.value === '' ? Number.NaN : Number(e.target.value))}
-      />
-      {issue && <p id={`${id}-err`} className="text-[10.5px] text-rose-700 mt-0.5 leading-tight">{issue.msg}</p>}
-    </div>
-  );
-}
-/** 입력 오류가 하나라도 있으면 결과 대신 이 블록을 보여준다 — NaN·Infinity·모델 밖 수치를 결과처럼 내지 않는다. */
-function Issues({ issues }: { issues: ValidationIssue[] }) {
-  if (!issues.length) return null;
-  return (
-    <div role="alert" className="rounded border border-rose-200 bg-rose-50 p-2 text-[12px] text-rose-800">
-      <p className="font-semibold">입력을 확인하세요 — 결과를 계산하지 않았습니다.</p>
-      <ul className="list-disc pl-4 mt-0.5 space-y-0.5">{issues.map((i) => <li key={i.field + i.msg}>{i.msg}</li>)}</ul>
-    </div>
-  );
-}
-const issueOf = (issues: ValidationIssue[], field: string) => issues.find((i) => i.field === field);
 
 /* ───────── Tool illustrations (small SVG) ───────── */
 /* R141a — 가시성·직관성 ↑: 응력 흐름선 opacity 0.5 → 0.8, σ_max·σ_nom label 추가,
@@ -416,7 +377,7 @@ function KtCalc() {
   const color = band === 'safe' ? 'text-emerald-700' : band === 'caution' ? 'text-amber-700' : 'text-rose-700';
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> #3 응력 집중 계수 Kt</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 응력 집중 계수 Kt</p>
       <p className="text-[11px] text-muted-foreground mb-3">노치·구멍·필렛에 의한 국부 응력 증대. σ_max = K_t · σ_nom.</p>
       <KtIllust shape={shape} />
       <div className="grid grid-cols-2 gap-2 mb-3">
@@ -452,7 +413,7 @@ function KtCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">설계 응력 = σ × K<sub>t</sub>. 피로 고려 시 K<sub>f</sub> = 1 + q·(K<sub>t</sub>−1) (q: 강 0.9·Al 0.6·취성 0).</p>
-      <Link href="/guide/ch5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 노치·좌굴 →</Link>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 노치·좌굴 →</Link>
     </div>
   );
 }
@@ -493,7 +454,7 @@ function GalvanicCalc() {
       : `위험 — ${anode} 가 빠르게 부식. 직접 접촉 금지. 절연 / 캐소드 보호 / 같은 family 통일.`;
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> #4 갈바닉 부식 호환성</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> 갈바닉 부식 호환성</p>
       <p className="text-[11px] text-muted-foreground mb-3">접촉하는 두 금속의 전위차로 부식. 전위 가까울수록 안전, 0.30V 이상이면 위험.</p>
       <GalvanicIllust anode={anodeSide} />
       <div className="grid grid-cols-2 gap-2 mb-3">
@@ -506,7 +467,7 @@ function GalvanicCalc() {
       </div>
       {/* AUD F31 — 모델의 범위를 그대로 적는다: 면적비는 이 판정에 들어가지 않는다. */}
       <p className="text-[11px] text-muted-foreground mt-2">기준: 해수 (3.5% NaCl) at 25°C, vs Ag/AgCl. 산성·고온에서 더 위험. <b>이 판정은 전위차만 봅니다</b> — 면적비(작은 양극 + 큰 음극 = 가속)는 계산에 포함되지 않으니 접합부 설계에서 따로 확인하세요.</p>
-      <Link href="/guide/ch10" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.3 환경별 합금 →</Link>
+      <Link href="/guide/ch3" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.3 환경별 합금 →</Link>
     </div>
   );
 }
@@ -523,7 +484,7 @@ function BucklingCalc() {
   const res = issues.length ? null : buckling({ L, d, E, sy, K });
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> #5 좌굴 임계하중 (Euler / Johnson)</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 좌굴 임계하중 (Euler / Johnson)</p>
       <p className="text-[11px] text-muted-foreground mb-3">기둥의 좌굴 한계 — 가늘면 Euler, 짧으면 Johnson 공식.</p>
       <BucklingIllust K={K} />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
@@ -542,7 +503,7 @@ function BucklingCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">설계 안전계수 SF = P_cr / P_applied. 항공 SF ≥ 1.5, 일반 ≥ 2.</p>
-      <Link href="/guide/ch5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 좌굴 이론 →</Link>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 좌굴 이론 →</Link>
     </div>
   );
 }
@@ -560,7 +521,7 @@ function CTEMismatch() {
   const color = band === 'safe' ? 'text-emerald-700' : band === 'caution' ? 'text-amber-700' : 'text-rose-700';
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> #6 CTE mismatch 열응력</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> CTE mismatch 열응력</p>
       <p className="text-[11px] text-muted-foreground mb-3">두 재료의 열팽창 차이로 발생하는 응력. σ ≈ ΔCTE × ΔT × E.</p>
       <CTEIllust />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
@@ -576,7 +537,7 @@ function CTEMismatch() {
         </div>
       ) : <Issues issues={[{ field: 'E', msg: '모든 값을 입력하고 E 는 0 보다 커야 합니다.' }]} />}
       <p className="text-[11px] text-muted-foreground mt-2">참고: Al 23 · Steel 12 · Ti 9 · Invar 1.3 · CFRP ≈0 · 세라믹 5-8 (×10⁻⁶/K).</p>
-      <Link href="/guide/ch11" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.9 #9 CTE mismatch →</Link>
+      <Link href="/guide/ch9" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.9 #9 CTE mismatch →</Link>
     </div>
   );
 }
@@ -592,7 +553,7 @@ function HardnessConv() {
   const fmt = (v: number | null, digits = 0) => (v == null ? '— (표 범위 외)' : v.toFixed(digits));
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> #7 경도 변환 (HV/HRC/HRB/HB)</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 경도 변환 (HV/HRC/HRB/HB)</p>
       <p className="text-[11px] text-muted-foreground mb-3">ASTM E140-12b 표 1·2 (비오스테나이트 <b>강</b>) 의 선형 보간. 알루미늄·구리·오스테나이트강은 다른 표(E140 Table 4·9 등)를 써야 하며 이 환산을 적용하지 마세요.</p>
       <HardnessIllust />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
@@ -610,7 +571,7 @@ function HardnessConv() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-2">환산표는 근사입니다 (같은 표 안에서도 합금·가공 이력에 따라 오차). 인장강도 열은 E140 이 강에 한해 제시한 참고값 — 설계값은 datasheet 로.</p>
-      <Link href="/guide/ch1" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.4 물성 사전 →</Link>
+      <Link href="/guide/ch4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.4 물성 사전 →</Link>
     </div>
   );
 }
@@ -627,7 +588,7 @@ function PressureVessel() {
   const res = issues.length ? null : pressureVesselThickness({ p, r, sy, SF, shape });
   return (
     <div className={W}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> #9 압력 용기 두께</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 압력 용기 두께</p>
       <p className="text-[11px] text-muted-foreground mb-3">얇은 벽 가정 — 원통 σ = p·r/t (후프), 구형 σ = p·r/(2t). 두꺼운 벽 (t/r &gt; 0.1) 은 Lamé 식으로 다시 계산해 보여줍니다.</p>
       <PVIllust shape={shape} />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
@@ -656,7 +617,8 @@ function PressureVessel() {
       )}
       {/* AUD F30 — 코드 계수와 이 계산기의 SF 를 섞어 쓰지 않도록 기준을 한 문장으로 못박는다. */}
       <p className="text-[11px] text-muted-foreground mt-2">SF 는 <b>σy 기준</b>으로 입력합니다 (탄성식 교육용). ASME B&amp;PV Sec. VIII Div.1 은 이런 SF 가 아니라 허용응력 S (≈ min(UTS/3.5, σy/1.5), 판본·재료표 기준)로 두께를 정하므로 UTS 기준 3.5 를 여기 σy 칸에 넣지 마세요. 부식 여유 (corrosion allowance) 1-3 mm 는 별도 가산.</p>
-      <Link href="/guide/ch5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 압력용기 →</Link>
+      <p className="text-[11px] text-amber-700 mt-1"><b>LPBF 부품:</b> 코드의 허용응력은 등록된 단조·판·주조 규격 재료에만 있습니다. LPBF 시편의 높은 항복강도(예: 316L 495 MPa)를 넣으면 코드보다 얇은 벽이 나옵니다. 316L 이면 배관 코드 ASME B31.3 이 쓰는 허용응력 약 115 MPa 로 먼저 계산하고(이 칸에는 σy 345 · SF 3 을 넣으면 같은 값), LPBF 재료를 인정받는 절차는 코드 담당과 정하세요.</p>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 압력용기 →</Link>
     </div>
   );
 }
@@ -723,7 +685,7 @@ function LMPCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-1">전형: P91 σ=100 MPa LMP ≈ 22.5. Inconel 718 σ=400 MPa LMP ≈ 24. ECCC datasheets 참고. 적용 범위: {LMP_T_RANGE[0]}–{LMP_T_RANGE[1]}°C(금속 크리프 영역), 같은 응력 수준의 마스터 곡선 안에서만 유효.</p>
-      <Link href="/guide/ch9" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.10 LMP →</Link>
+      <Link href="/guide/ch10" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.10 LMP →</Link>
     </div>
   );
 }
@@ -782,7 +744,7 @@ function MohrCalc() {
         <div>면내 τ_max = R = <b>{tmax.toFixed(1)}</b> MPa · 절대 τ_max (σ₃=0 포함) = <b>{tauMaxAbs.toFixed(1)}</b> MPa</div>
         <div className="text-emerald-700 mt-1 pt-1 border-t border-border/30">von Mises σ_eq = √(σ₁² − σ₁σ₂ + σ₂²) ≈ <b>{Math.sqrt(s1*s1 - s1*s2 + s2*s2).toFixed(1)}</b> MPa · Tresca σ_eq = 2·절대 τ_max ≈ <b>{(2 * tauMaxAbs).toFixed(1)}</b> MPa</div>
       </div>
-      <Link href="/guide/ch5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 Mohr·복합응력 →</Link>
+      <Link href="/guide/ch8" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.8 Mohr·복합응력 →</Link>
     </div>
   );
 }
@@ -921,55 +883,84 @@ function SchaefflerCalc() {
         </div>
       )}
       <p className="text-[11px] text-muted-foreground mt-1">전형 조성의 이 모델 판정: {examples.map((e, i) => <span key={e.label}>{i > 0 && ' · '}{e.label} → <b>{e.r.phase}</b>{e.r.phase === 'A+F' && e.r.ferritePct != null ? ` ${e.r.ferritePct}%` : ''} ({e.r.crEq.toFixed(1)}/{e.r.niEq.toFixed(1)})</span>)}</p>
-      <Link href="/guide/ch12" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.11 가공성·용접성 →</Link>
+      <Link href="/guide/ch11" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide Ch.11 가공성·용접성 →</Link>
     </div>
   );
 }
 
-/* H5 W13 — 계산기 ↔ 글로서리 용어 양방향 매핑. key = ?calc= 딥링크 id. */
-const CALC_TERMS: Record<string, { slug: string; label: string }> = {
-  kt: { slug: 'stress-concentration', label: '응력집중 (Kt)' },
-  galvanic: { slug: 'galvanic', label: '갈바닉 부식' },
-  buckling: { slug: 'elastic-modulus', label: '탄성계수' },
-  cte: { slug: 'controlled-expansion-alloy', label: '저팽창 합금 (CTE)' },
-  hardness: { slug: 'hardness', label: '경도' },
-  pressure: { slug: 'tensile-stress', label: '인장응력 (후프)' },
-  lmp: { slug: 'creep', label: '크리프' },
-  mohr: { slug: 'tensile-stress', label: '인장·전단 응력' },
-  schaeffler: { slug: 'schaeffler-diagram', label: '쉐플러 다이어그램' },
-};
-const CALC_IDS = Object.keys(CALC_TERMS);
+/* 화면 묶음의 SSOT — 카드 순서·소개 문구·?calc= 딥링크 id·용어 역링크가 모두 여기서 나온다. */
+interface ToolDef { id: string; name: string; when: string; term: { slug: string; label: string }; card: () => ReactNode; wide?: boolean }
+const TOOL_GROUPS: Array<{ id: string; title: string; lead: string; tools: ToolDef[] }> = [
+  {
+    id: 'lpbf', title: 'LPBF 대체 판단', lead: '어떤 금속으로 바꿀지, 조건이 말이 되는지, 얼마나 걸리는지', tools: [
+      { id: 'match', name: 'LPBF 대체 후보 비교', when: '기존 금속의 요구값을 넘는 LPBF 합금·열처리 상태를 찾을 때', term: { slug: 'lpbf-substitution', label: 'LPBF 소재 대체 판단' }, card: () => <LpbfMatch />, wide: true },
+      { id: 'window', name: 'LPBF 공정 지표', when: '출력·속도·해치·층 두께로 에너지 밀도와 겹침을 볼 때', term: { slug: 'energy-density', label: '에너지 밀도' }, card: () => <LpbfWindow /> },
+      { id: 'buildtime', name: '빌드 시간 어림', when: '부피와 높이 중 무엇이 시간을 정하는지 볼 때', term: { slug: 'lpbf', label: 'LPBF' }, card: () => <BuildTime /> },
+      { id: 'partcost', name: 'LPBF 부품 비용 어림', when: '분말·장비 시간·후처리 가운데 무엇이 비용을 정하는지 볼 때', term: { slug: 'lpbf-substitution', label: 'LPBF 소재 대체 판단' }, card: () => <PartCost /> },
+    ],
+  },
+  {
+    id: 'test', title: '시험·결함 판정', lead: '재 값으로 합격을 말할 수 있는지, 남은 결함이 위험한지', tools: [
+      { id: 'stats', name: '시편 통계와 합격 판정', when: '인장 시편 몇 개로 어디까지 말할 수 있는지 볼 때', term: { slug: 'witness-coupon', label: '증인 시편' }, card: () => <SampleStats /> },
+      { id: 'archimedes', name: '아르키메데스 밀도', when: '공기·물속 질량으로 상대밀도를 구할 때', term: { slug: 'relative-density', label: '상대밀도' }, card: () => <Archimedes /> },
+      { id: 'defect', name: '결함 크기 → 피로한도', when: '가장 큰 기공이 피로를 얼마나 깎는지 볼 때', term: { slug: 'fatigue-limit', label: '피로한도' }, card: () => <DefectFatigue /> },
+      { id: 'meanstress', name: '평균응력 보정', when: '응력비 R 이 다른 피로 값을 견줄 때', term: { slug: 'fatigue', label: '피로' }, card: () => <MeanStress /> },
+      { id: 'crack', name: '임계 균열 크기', when: '갑자기 깨지는 균열 크기와 CT 검출 한계를 견줄 때', term: { slug: 'fracture-toughness', label: '파괴인성' }, card: () => <CriticalCrack /> },
+    ],
+  },
+  {
+    id: 'design', title: '설계 계산', lead: '모양·하중·온도·접합이 정해졌을 때의 기본 계산', tools: [
+      { id: 'kt', name: '응력 집중 Kt', when: '구멍·필렛에서 응력이 몇 배로 몰리는지', term: { slug: 'stress-concentration', label: '응력집중 (Kt)' }, card: () => <KtCalc /> },
+      { id: 'mohr', name: 'Mohr 원', when: '2차원 응력의 주응력·최대 전단, von Mises·Tresca', term: { slug: 'tensile-stress', label: '인장·전단 응력' }, card: () => <MohrCalc /> },
+      { id: 'buckling', name: '좌굴 (Euler / Johnson)', when: '가늘고 긴 압축 부재가 휘어 무너지는 하중', term: { slug: 'elastic-modulus', label: '탄성계수' }, card: () => <BucklingCalc /> },
+      { id: 'pressure', name: '압력 용기 두께', when: '내압을 견디는 최소 두께. ASME 허용응력 방식과는 다른 교육용 탄성식', term: { slug: 'tensile-stress', label: '인장응력 (후프)' }, card: () => <PressureVessel /> },
+      { id: 'lmp', name: 'Larson-Miller', when: '한 온도의 크리프 수명을 다른 온도로 옮길 때', term: { slug: 'creep', label: '크리프' }, card: () => <LMPCalc /> },
+      { id: 'cte', name: 'CTE mismatch 열응력', when: '열팽창이 다른 두 재료를 붙였을 때의 응력', term: { slug: 'controlled-expansion-alloy', label: '저팽창 합금 (CTE)' }, card: () => <CTEMismatch /> },
+      { id: 'galvanic', name: '갈바닉 부식', when: '다른 금속을 맞댄 때 어느 쪽이 녹는지 (면적비 효과는 없음)', term: { slug: 'galvanic', label: '갈바닉 부식' }, card: () => <GalvanicCalc /> },
+      { id: 'schaeffler', name: 'Schaeffler 도표', when: '스테인리스 용접 금속이 어떤 상으로 굳는지', term: { slug: 'schaeffler-diagram', label: '쉐플러 다이어그램' }, card: () => <SchaefflerCalc /> },
+    ],
+  },
+  {
+    id: 'convert', title: '환산', lead: '다른 단위·시험 방법으로 적힌 숫자를 같은 자리에 놓기', tools: [
+      { id: 'unit', name: '재료 데이터 단위', when: 'ksi·°F·ft·lbf 같은 단위를 SI 로 옮길 때', term: { slug: 'tensile-strength', label: '인장강도' }, card: () => <UnitConvert /> },
+      { id: 'hardness', name: '경도 변환', when: 'HV·HRC·HRB·HB 를 옮길 때 (비오스테나이트 강 전용, ASTM E140)', term: { slug: 'hardness', label: '경도' }, card: () => <HardnessConv /> },
+      { id: 'elongation', name: '연신율 게이지 길이', when: 'A5 와 50 mm 연신율처럼 게이지가 다른 값을 견줄 때', term: { slug: 'elongation', label: '연신율' }, card: () => <ElongationConvert /> },
+      { id: 'conductivity', name: '전기·열전도도', when: '%IACS 를 MS/m 로 옮기거나 Al·Cu 의 열전도도를 어림할 때', term: { slug: 'electrical-conductivity', label: '전기전도도' }, card: () => <ConductivityConvert /> },
+    ],
+  },
+];
+const TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
+export const TOOL_IDS = TOOLS.map((t) => t.id);
+export const TOOL_TERM_SLUGS = TOOLS.map((t) => t.term.slug);
 
 /* 계산기 래퍼 — ?calc= 딥링크 앵커(scroll-mt)·하이라이트 링 + 용어 페이지 역링크. */
-function CalcCard({ id, highlight, children }: { id: string; highlight: boolean; children: ReactNode }) {
-  const t = CALC_TERMS[id];
+function CalcCard({ tool, highlight }: { tool: ToolDef; highlight: boolean }) {
   return (
-    <div id={`calc-${id}`} className={`scroll-mt-24 rounded-lg transition-shadow ${highlight ? 'ring-2 ring-accent ring-offset-2 ring-offset-background' : ''}`}>
-      {children}
-      {t && (
-        <Link
-          href={`/guide/term/${t.slug}`}
-          className="mt-1 ml-1 inline-flex items-center gap-1 text-[10.5px] text-accent/80 hover:text-accent hover:underline"
-        >
-          <GraduationCap className="w-3 h-3" /> 용어 설명: {t.label}
-        </Link>
-      )}
+    <div id={`calc-${tool.id}`} className={`scroll-mt-24 min-w-0 rounded-lg transition-shadow ${tool.wide ? 'md:col-span-2' : ''} ${highlight ? 'ring-2 ring-accent ring-offset-2 ring-offset-background' : ''}`}>
+      {tool.card()}
+      <Link
+        href={`/guide/term/${tool.term.slug}`}
+        className="mt-1 ml-1 inline-flex items-center gap-1 text-[10.5px] text-accent/80 hover:text-accent hover:underline"
+      >
+        <GraduationCap className="w-3 h-3" /> 용어 설명: {tool.term.label}
+      </Link>
     </div>
   );
 }
 
 export default function Tools() {
-  usePageMeta('Engineering Tools', '9 개 기계공학 계산기 — 응력집중 Kt · 갈바닉 · 좌굴 · CTE · ASTM E140 경도 환산 · 압력용기 · Larson-Miller · Mohr · Schaeffler');   // AUD R13
+  usePageMeta('Engineering Tools', `${TOOLS.length} 개 도구 — LPBF 대체 후보 비교·공정 지표·빌드 시간 · 시편 통계·결함 피로·임계 균열 · 응력집중·좌굴·압력용기·Larson-Miller · 단위·경도·연신율·전도도 환산`);   // AUD R13
   // H5 W13 — ?calc=<id> 딥링크: 해당 계산기로 스크롤 + 잠깐 하이라이트.
   const [highlight, setHighlight] = useState<string | null>(null);
+  const [compared] = useState(compareCount);
   useEffect(() => {
-    const calc = new URLSearchParams(window.location.search).get('calc');
-    if (!calc || !CALC_IDS.includes(calc)) return;
+    const calc = new URLSearchParams(window.location.search).get('calc') ?? window.location.hash.match(/^#calc-([\w-]+)$/)?.[1];   // 목차가 만든 #calc- 주소를 복사해 열어도 같은 자리로 간다
+    if (!calc || !TOOL_IDS.includes(calc)) return;
     setHighlight(calc);
-    // 계산기 9종(SVG 포함) 레이아웃이 안정된 뒤 스크롤 — rAF 는 이르게 발화해 위치가 어긋남.
+    // 카드(SVG 포함) 레이아웃이 안정된 뒤 스크롤 — rAF 는 이르게 발화해 위치가 어긋남.
     // behavior:'smooth' 는 prefers-reduced-motion·일부 환경에서 무시되므로 기본(auto)로 확실히 이동.
     const scroll = setTimeout(
-      () => document.getElementById(`calc-${calc}`)?.scrollIntoView({ block: 'center' }),
+      () => document.getElementById(`calc-${calc}`)?.scrollIntoView({ block: 'start' }),
       180,
     );
     const timer = setTimeout(() => setHighlight(null), 3000);
@@ -985,7 +976,8 @@ export default function Tools() {
         <span className="flex items-center gap-2 text-sm font-semibold text-white">
           <Calculator className="w-4 h-4 text-accent" /> Engineering Tools
         </span>
-        <Link href="/guide" className="ml-auto text-[11px] text-sidebar-foreground/70 hover:text-white flex items-center gap-1">
+        {compared > 0 && <Link href={compareHref()} onClick={openCompareOnReturn} className="ml-auto text-[11px] px-2 py-0.5 rounded border border-sidebar-border text-sidebar-foreground/80 hover:text-white" data-testid="tools-compare">담은 재료 {compared} 비교</Link>}
+        <Link href="/guide" className={`${compared > 0 ? '' : 'ml-auto '}text-[11px] text-sidebar-foreground/70 hover:text-white flex items-center gap-1`}>
           <BookOpen className="w-3.5 h-3.5" /> Guide
         </Link>
       </header>
@@ -993,42 +985,37 @@ export default function Tools() {
 
       <div className="mx-auto max-w-5xl px-5 py-8">
         <div className="rounded-lg border border-accent/30 bg-accent/5 p-4 mb-6">
-          <p className="text-[11px] tracking-[0.25em] uppercase text-accent font-bold">기계공학 빠른 계산</p>
+          <p className="text-[11px] tracking-[0.25em] uppercase text-accent font-bold">판단 · 계산 · 환산</p>
           <h1 className="text-2xl font-bold tracking-tight mt-1">Engineering Tools</h1>
-          <p className="text-[13px] text-foreground/80 mt-1">9 개 계산기 — 응력집중 · 갈바닉 부식 · 좌굴 · CTE mismatch · 경도 변환 · 압력용기 · Larson-Miller (creep) · Mohr 원 · Schaeffler diagram (스테인리스 용접).</p>
+          <p className="text-[13px] text-foreground/80 mt-1">기존 금속을 LPBF 로 바꿀 때 필요한 판단과 시험 해석, 기본 설계 계산, 데이터시트 숫자 환산을 모은 도구 {TOOLS.length}개입니다.</p>
           <p className="text-[11px] text-foreground/60 mt-2">
-            사용법: 각 카드의 입력값 변경 → 결과 자동 갱신. 결과 색상: <span className="text-emerald-700">초록=안전</span> · <span className="text-amber-700">노랑=주의</span> · <span className="text-rose-700">빨강=위험</span>.
-            상세 이론은 <Link href="/guide" className="text-accent hover:underline">Guide</Link> 참조.
+            입력값을 바꾸면 결과가 바로 바뀝니다. 결과 색: <span className="text-emerald-700">초록=충족</span> · <span className="text-amber-700">노랑=주의</span> · <span className="text-rose-700">빨강=미달·위험</span>.
+            LPBF 판단 순서는 <Link href="/guide/ch16#16.5" className="text-accent hover:underline">Guide Ch.16</Link> 의 16.5 에 예제와 함께 있습니다.
           </p>
         </div>
 
-        {/* R110 — 각 계산기 소개 + Guide 챕터 매핑 */}
-        <div className="rounded-lg border border-border/60 bg-muted/30 p-4 mb-6 text-[12px] text-foreground/80 leading-relaxed">
-          <p className="font-semibold mb-1.5">📚 계산기 9 개의 적용 영역</p>
-          <ul className="list-disc pl-5 space-y-0.5">
-            <li><b>Kt (응력 집중)</b> — hole/fillet/notch/groove 형상의 stress amplification. 피로 설계 핵심. <span className="text-muted-foreground">→ Guide <Link href="/guide/ch4" className="text-accent">Ch.7 보 하중</Link></span></li>
-            <li><b>Galvanic</b> — 이종금속 부식. anode-cathode 전위차 (해수 계열 기준). 면적비 효과는 이 계산기에 없음. <span className="text-muted-foreground">→ Guide <Link href="/guide/ch10" className="text-accent">Ch.3 family + 환경</Link></span></li>
-            <li><b>Buckling (Euler)</b> — 압축 부재 임계하중 P_cr = π²EI/(KL)². 가늘고 긴 column. <span className="text-muted-foreground">→ Guide <Link href="/guide/ch5" className="text-accent">Ch.8 비틀림·좌굴</Link></span></li>
-            <li><b>CTE mismatch</b> — 이종재료 접합부 열응력. 반도체 패키지·복합재. ΔL = α × L × ΔT.</li>
-            <li><b>Hardness convert</b> — HV ↔ HRC ↔ HRB ↔ HB. ASTM E140-12b 표 1·2 (비오스테나이트 강) 보간, 표 밖은 환산 안 함. 인장강도는 같은 표의 강 전용 근사열.</li>
-            <li><b>Pressure vessel</b> — Thin-wall σ_hoop = pD/(2t), σ_axial = pD/(4t); t/r &gt; 0.1 이면 Lamé 두꺼운 벽 해. 코드(ASME VIII Div.1) 허용응력 방식과는 별개의 교육용 탄성식.</li>
-            <li><b>Larson-Miller (LMP)</b> — Creep rupture time-temp 등가. LMP = T(C + log t). C = 20 일반.</li>
-            <li><b>Mohr 원</b> — 2D 응력 상태 회전. principal stress + 면내/절대 max shear. von Mises · Tresca(=2·절대 τ_max) 평가.</li>
-            <li><b>Schaeffler</b> — 스테인리스 용접 weld metal phase 예측 (Cr_eq vs Ni_eq). 직선 근사 경계 — 304(18Cr-8Ni) 는 0 % ferrite 선 바로 아래(δ-ferrite 수 %), 310 은 γ, 2205 는 A+F. <span className="text-muted-foreground">→ Detail panel 의 용접성 표시도 동일 경계식</span></li>
-          </ul>
-        </div>
+        <nav aria-label="도구 목록" className="rounded-lg border border-border/60 bg-muted/30 p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-[12px] leading-relaxed">
+          {TOOL_GROUPS.map((g) => (
+            <div key={g.id}>
+              <p className="font-semibold text-foreground mb-1">{g.title}</p>
+              <ul className="space-y-0.5">
+                {g.tools.map((t) => (
+                  <li key={t.id}><a href={`#calc-${t.id}`} className="text-accent font-medium hover:underline">{t.name}</a> <span className="text-muted-foreground">— {t.when}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <CalcCard id="kt" highlight={highlight === 'kt'}><KtCalc /></CalcCard>
-          <CalcCard id="galvanic" highlight={highlight === 'galvanic'}><GalvanicCalc /></CalcCard>
-          <CalcCard id="buckling" highlight={highlight === 'buckling'}><BucklingCalc /></CalcCard>
-          <CalcCard id="cte" highlight={highlight === 'cte'}><CTEMismatch /></CalcCard>
-          <CalcCard id="hardness" highlight={highlight === 'hardness'}><HardnessConv /></CalcCard>
-          <CalcCard id="pressure" highlight={highlight === 'pressure'}><PressureVessel /></CalcCard>
-          <CalcCard id="lmp" highlight={highlight === 'lmp'}><LMPCalc /></CalcCard>
-          <CalcCard id="mohr" highlight={highlight === 'mohr'}><MohrCalc /></CalcCard>
-          <CalcCard id="schaeffler" highlight={highlight === 'schaeffler'}><SchaefflerCalc /></CalcCard>
-        </div>
+        {TOOL_GROUPS.map((g) => (
+          <section key={g.id} aria-labelledby={`grp-${g.id}`} className="mb-8">
+            <h2 id={`grp-${g.id}`} className="text-base font-bold tracking-tight">{g.title}</h2>
+            <p className="text-[12px] text-muted-foreground mb-3">{g.lead}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              {g.tools.map((t) => <CalcCard key={t.id} tool={t} highlight={highlight === t.id} />)}
+            </div>
+          </section>
+        ))}
 
         <div className="mt-8 pt-4 border-t border-border space-y-3 text-[12px] text-muted-foreground">
           <div>
@@ -1043,6 +1030,10 @@ export default function Tools() {
           <div>
             <p className="font-semibold text-foreground/80 mb-1">📖 출처</p>
             <ul className="list-disc pl-5 space-y-0.5">
+              <li><b>LPBF 공정 지표</b>: Tang·Pistorius·Beuth, <i>Addit. Manuf.</i> 14 (2017) 39 (겹침 판정식) · EOS NickelAlloy IN718 데이터시트 (빌드레이트)</li>
+              <li><b>시편 통계</b>: NIST/SEMATECH e-Handbook 7.2.6.3 (정규분포 허용한계) — 계수는 비중심 t 분포로 계산 · <b>밀도</b>: ASTM B311-22</li>
+              <li><b>결함 피로·균열</b>: Murakami <i>Metal Fatigue: Effects of Small Defects and Nonmetallic Inclusions</i> · du Plessis 외 2018 (CT 검출 한계) · <b>평균응력</b>: Shigley</li>
+              <li><b>연신율 환산</b>: ISO 2566-1:2021 · ISO 2566-2:2021 · <b>전도도</b>: 100 %IACS = 58.0 MS/m (20 °C), Wiedemann–Franz 법칙</li>
               <li><b>응력 집중·피로</b>: Peterson "Stress Concentration Factors" (4th ed., 2008) · Shigley "Mechanical Engineering Design"</li>
               <li><b>좌굴·보 처짐</b>: Roark "Formulas for Stress and Strain" (8th ed., 2011) · Timoshenko "Theory of Elastic Stability"</li>
               <li><b>경도 변환</b>: ASTM E140-12b (Standard Hardness Conversion Tables for Metals)</li>

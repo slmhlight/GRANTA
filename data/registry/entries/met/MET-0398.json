@@ -282,7 +282,8 @@
   ],
   "families": [
     "Metal",
-    "Copper Alloy"
+    "Copper Alloy",
+    "Copper-based"
   ],
   "fatigue_estimated": true,
   "electrical_conductivity": 27,
