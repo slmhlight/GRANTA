@@ -22,6 +22,8 @@ import { resolveCorrosionPlan, VERDICT_LABEL, RISK_LABEL, prenBand } from '@/lib
 /* R157b — MaterialDetail 의 sub-components 분리. */
 import { SourcesList } from '@/components/material-detail/SourcesList';
 import { RangeRow, fmt } from '@/components/material-detail/RangeRow';
+import { LiteratureValues, NonLpbfNote } from '@/components/material-detail/LiteratureValues';
+import { nonLpbfCurve, summarizeLiterature } from '@/lib/am-literature';
 import { MeasurementNotes } from '@/components/material-detail/MeasurementNotes';
 import { CompositionDisplay } from '@/components/material-detail/CompositionDisplay';
 import { Field } from '@/components/material-detail/Field';
@@ -373,9 +375,11 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   <div>
                     <h3 className="text-xs font-semibold text-foreground/70 mb-2 flex items-center gap-1">{icon}{title}</h3>
                     <div className="space-y-1">
-                      {present.map((prop) => (
-                        <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} />
-                      ))}
+                      {present.map((prop) => {
+                        const lit = material.literature?.find((r) => r.property === prop.key && r.temp_C == null);
+                        const s = lit && summarizeLiterature(lit, propValue(material, prop.key as string));
+                        return <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} literature={s && { range: s.range, above: s.verdict === 'above' || s.aboveAsBuilt }} />;
+                      })}
                     </div>
                     <MeasurementNotes props={present} />
                     {empty.length > 0 && (
@@ -404,8 +408,10 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="direction-pointer">강도와 연신은 <b>가로(XY)와 세로(Z)를 섞은</b> 값입니다. 시편 값과 견줄 때는 {t('detail.process')} 탭의 ‘방향별 값’에서 같은 방향을 보세요{meta.directions.xy?.ys != null && meta.directions.z?.ys != null && <> (항복: XY {Math.round(meta.directions.xy.ys)} · Z {Math.round(meta.directions.z.ys)} MPa)</>}.</p>
                   )}
                   {material.category === 'Metal' && propValue(material, 'fatigue_strength') != null && (
-                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="fatigue-note">{!['measured', 'handbook'].includes(propRange(material, 'fatigue_strength')?.confidence ?? 'measured') && <b className="text-amber-800">{t('detail.fatigueDerived')} </b>}{material.process === 'LPBF' && /^realprops:/.test(propRange(material, 'fatigue_strength')?.provenance ?? '') && propRange(material, 'fatigue_strength')?.confidence === 'handbook' && <b className="text-amber-800">{t('detail.fatigueWrought')} </b>}{t('detail.fatigueNote')}</p>
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="fatigue-note">{material.process !== 'LPBF' && !['measured', 'handbook'].includes(propRange(material, 'fatigue_strength')?.confidence ?? 'measured') && <b className="text-amber-800">{t('detail.fatigueDerived')} </b>}{t('detail.fatigueNote')}</p>
                   )}
+                  <NonLpbfNote material={material} />
+                  <LiteratureValues material={material} elevated={false} />
                   {renderSection(<Layers className="w-3 h-3" />, t('detail.section.physical'), physProps)}
                 </>
               );
@@ -459,6 +465,8 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 {material.elevated_temp_src && (
                   <p className="text-[10px] text-muted-foreground mt-1">출처: {material.elevated_temp_src}</p>
                 )}
+                {nonLpbfCurve(material) && <p className="text-[10.5px] text-amber-800 mt-1" data-testid="non-lpbf-curve"><b>{lang === 'en' ? 'This curve' : '이 곡선'}</b>: {t(`detail.origin.${nonLpbfCurve(material)}`)}</p>}
+                <div className="mt-1.5"><LiteratureValues material={material} elevated /></div>
                 {/* AUD Q01 (2026-09-22) — 곡선은 합금(계열) 대표 곡선이라 이 entry 의 조건(열처리·방향·제품형태)과 다를 수 있다.
                     상온(≤30°C) 곡선값이 이 entry 의 상온 대표값과 10% 넘게 다르면 그 사실을 숫자로 밝힌다 — 곡선을 이 조건의 실측으로 읽지 않도록. */}
                 {(() => {

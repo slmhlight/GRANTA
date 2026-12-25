@@ -101,6 +101,7 @@ describe('no-internal-leak — 콘텐츠 SSOT', () => {
     'data/glossary-articles.json',
     'data/elevated-temp-curves.json',
     'data/alloy-lineage.json',
+    'data/am-literature.json',
   ];
 
   it('내부 마커·방어/메타 문구 없음 (전 문자열 필드)', () => {

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sourceAuthority } from './lib/source-labels.mjs';
 import { toHV } from './lib/hardness-convert.mjs';   // AUD F03 — 경도 스케일 환산(E140)   // R226f/축1a — weak-provenance(aggregator/other-only) 판정
+import { htConditionMultiplier } from './pipeline/enrich/ht-condition.mjs';
 import { loadCorrections } from './lib/corrections.mjs';   // H6 D5 — 도메인 분할 로더 (data/corrections/*.json)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -381,9 +382,22 @@ try {
          (Ta MET-0662 'Wrought' vs ['LPBF'] · PA11 POL-0065 'SLS' vs ['Injection Molding'] — 2026-09-20 F1 에서 적발). */
       if (fx.process != null) { ch.fields.processes = { from: ('processes' in r) ? r.processes : null, had: ('processes' in r) }; r.processes = String(fx.process).split(' / '); }
       // 화이트리스트 밖 키는 silent skip 금지 — 오타·미지원 필드를 빌드에서 즉시 노출
-      const unknown = Object.keys(fx).filter(k => !FIELD_CORR_KEYS.includes(k) && !['basis', 'src'].includes(k));
+      const unknown = Object.keys(fx).filter(k => !FIELD_CORR_KEYS.includes(k) && !['basis', 'src', 'ht_rescale'].includes(k));
       if (unknown.length) { console.error(`❌ fields 교정 미지원 키 (${r.stable_id}): ${unknown.join(', ')} — FIELD_CORR_KEYS 확장 필요`); process.exit(1); }
       ch._fbasis = fx.basis; ch._fsrc = fx.src;
+      /* 충격·KIC 의 열처리 계수는 상류가 교정 전 이름으로 곱한다. 이름이 다른 열처리로 바뀐 재료는 그 계수를 걷어내고 기준값으로 되돌린다. */
+      if (fx.ht_rescale) {
+        const mult = htConditionMultiplier(r);
+        for (const [p, f] of [['impact_strength', mult.i], ['fracture_toughness', mult.k]]) {
+          const old = r.ranges?.[p];
+          if (!String(old?.model || '').startsWith('ht-multiplier')) continue;
+          if (f !== 1) { console.error(`❌ ht_rescale (${r.stable_id} ${p}): 새 이름의 계수가 ${f} — 기준 상태(1)로 되돌리는 교정만 지원`); process.exit(1); }
+          const { base_value, base_range, base_n, factor: _f, condition: _c, model: _m, estimated: _e, ...rest } = old;
+          ch[p] = { had_range: true, val_range: old, had_scalar: (p in r), val_scalar: r[p] };
+          r.ranges = { ...r.ranges, [p]: { ...rest, min: base_range?.[0] ?? base_value, max: base_range?.[1] ?? base_value, typical: base_value, n: base_n ?? 0, confidence: 'handbook', provenance: old.provenance.split(' × HT:')[0] } };
+          r[p] = base_value;
+        }
+      }
     }
     // 제거 후 잔존한 mill-annealed(astm default) = 단일조건 alloy → placeholder 라벨을 "Annealed" 로 정직화 (합금 보존).
     if (/mill-annealed \(astm default\)/i.test(r.heat_treatment || '')) {

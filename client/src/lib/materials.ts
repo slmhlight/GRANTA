@@ -3,6 +3,8 @@
  * Scientific Precision Design System
  */
 
+import type { LiteratureRecord } from './am-literature';
+
 export interface Material {
   id: string;
   name: string;
@@ -100,6 +102,10 @@ export interface Material {
   elevated_temp?: Array<{ temp: number; ys?: number | null; uts?: number | null; E?: number | null }>;
   /** H6 G3-1 — 고온 데이터(곡선·크리프) 출처. 인라인 배치(R20~C3)·REAL_PROPS·by_id(Granta) 전파. */
   elevated_temp_src?: string;
+  /** 고온 곡선이 LPBF 시편을 시험한 값일 때만 true. */
+  elevated_temp_lpbf?: boolean;
+  /** LPBF 논문 실측 — 대표값과 섞지 않고 나란히 보인다 (data/am-literature.json). */
+  literature?: LiteratureRecord[];
   /** R20: Creep rupture data — Larson-Miller / stress-time-temperature 표면용. 100h, 1000h, 10000h, 100000h 표준. */
   creep_rupture?: Array<{ temp: number; stress: number; hours: number }>;
   heat_treatment?: string | null;

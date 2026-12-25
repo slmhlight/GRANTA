@@ -32,6 +32,17 @@ const PROFILE_ASSIGN = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'proce
 // R226l/B1 — 고온 곡선 by_id (stable_id 키 — 이름 매칭 없음). 인라인 elevated_temp 보유 entry 는 불변(인라인 우선).
 const ET_BY_ID = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'elevated-temp-curves.json'), 'utf8')).by_id || {}; } catch { return {}; } })();
 let etAttached = 0, etReplaced = 0;
+/* LPBF 논문 실측(data/am-literature.json) — 대표값과 섞지 않고 literature 칸에 따로 싣는다. ranges 에 넣으면 시험 조건이 사라지고 points 산포가 지워진다. */
+const LITERATURE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'am-literature.json'), 'utf8'));
+const LIT_BY_SID = new Map();
+for (const { stable_ids, rows, ...rec } of LITERATURE.records) {
+  const out = { ...rec, rows: rows.map(({ study, ...row }) => {
+    const s = LITERATURE.studies[study];
+    if (!s) { console.error(`❌ am-literature: 문헌 키 미정의 ${study}`); process.exit(1); }
+    return { ...row, study: s.label, doi: s.doi };
+  }) };
+  for (const sid of stable_ids) LIT_BY_SID.set(sid, [...(LIT_BY_SID.get(sid) || []), out]);
+}
 const PROFILES_CONTENT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'process-profiles.json'), 'utf8'));
 const INSIGHTS_CONTENT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'selection-insights.json'), 'utf8'));
 const CREC_GROUPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'coating-recommendations.json'), 'utf8')).groups;   // R226s/E10
@@ -92,9 +103,11 @@ for (const cc of fs.readdirSync(REG)) {
       const hadInline = !!(entry.elevated_temp && entry.elevated_temp.length);
       entry.elevated_temp = et.elevated_temp;
       if (et.src) entry.elevated_temp_src = et.src;
+      if (et.lpbf) entry.elevated_temp_lpbf = true;
       etAttached++;
       if (hadInline) etReplaced++;
     }
+    if (LIT_BY_SID.has(rec.stable_id)) entry.literature = LIT_BY_SID.get(rec.stable_id);
     // R226t/E13 — 스토리 부착 (stable_id; 레지스트리 baked story 는 은퇴 — SSOT 가 항상 우선)
     const st = STORY_BY_SID.get(rec.stable_id);
     if (st) {
@@ -113,6 +126,7 @@ for (const cc of fs.readdirSync(REG)) {
 for (const sid of Object.keys(PROFILE_ASSIGN)) if (!seenSids.has(sid)) profileGateErrors.push(`stale 할당 (레지스트리에 없는 ID): ${sid}`);
 for (const sid of Object.keys(ET_BY_ID)) if (!seenSids.has(sid)) profileGateErrors.push(`stale 곡선 by_id (레지스트리에 없는 ID): ${sid}`);
 for (const sid of STORY_BY_SID.keys()) if (!seenSids.has(sid)) profileGateErrors.push(`stale 스토리 stable_id (레지스트리에 없는 ID): ${sid}`);   // R226t
+for (const sid of LIT_BY_SID.keys()) if (!seenSids.has(sid)) profileGateErrors.push(`stale 논문 실측 stable_id (레지스트리에 없는 ID): ${sid}`);
 if (etAttached) console.log(`  고온곡선 by_id 부착: ${etAttached} (인라인 override ${etReplaced})`);
 if (storyAttached) console.log(`  스토리 by_id 부착: ${storyAttached} (SSOT data/alloy-stories.json)`);
 if (profileGateErrors.length) {
@@ -323,6 +337,7 @@ for (const m of all) {
   if (Math.max(c, rtSy) / Math.min(c, rtSy) <= 1.4) continue;
   delete m.elevated_temp;
   delete m.elevated_temp_src;
+  delete m.elevated_temp_lpbf;
   elevDropped++;
   console.log(`  고온곡선 분리: ${m.stable_id || m.id} ${String(m.name).slice(0, 44)} — 곡선 RT σy ${c} vs 표 ${rtSy}`);
 }

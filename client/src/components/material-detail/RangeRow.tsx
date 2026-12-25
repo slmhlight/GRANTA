@@ -44,6 +44,7 @@ export function RangeRow({
   fallback,
   unit,
   propKey,
+  literature,
 }: {
   label: string;
   range?: PropertyRange | null;
@@ -51,6 +52,8 @@ export function RangeRow({
   unit: string;
   /** W4-5 — 물성 키. 글로서리 용어가 있는 물성이면 라벨이 그 문서로 가는 링크가 된다. */
   propKey?: string;
+  /** LPBF 논문 실측 범위 — 대표값 밑에 병기한다. */
+  literature?: { range: [number, number]; above: boolean } | null;
 }) {
   // R40b — price 표시 시 lang/unitSystem 에 따라 USD/KRW + kg/lb 자동 변환.
   const { lang } = useLang();
@@ -251,6 +254,11 @@ Real material is usually higher. Do not compare it directly with typical rows �
             {isPrice && sys ? formatPrice(range.min, lang, sys, priceUnit) : fmt(disp(range.min))}
             –
             {isPrice && sys ? formatPrice(range.max, lang, sys, priceUnit) : fmt(disp(range.max))}
+          </div>
+        )}
+        {literature && (
+          <div className={`text-[10px] leading-tight ${literature.above ? 'text-amber-800 font-medium' : 'text-sky-800'}`} data-testid="range-literature">
+            {en ? 'papers' : '논문'} <span className="font-mono">{fmt(disp(literature.range[0]))}–{fmt(disp(literature.range[1]))}</span>
           </div>
         )}
       </div>

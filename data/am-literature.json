@@ -1,0 +1,643 @@
+{
+ "_note": "LPBF 논문 실측값. build-from-registry 가 stable_id 로 재료에 붙인다. 대표값(typical)은 바꾸지 않고 나란히 보인다. group: main=비교 범위에 넣는 값, as-built=가공하지 않은 표면, polished=표면 연마, other=조건이 달라 범위에서 뺀 값(excluded 에 이유). 원문에 없는 조건은 칸을 두지 않는다.",
+ "studies": {
+  "li-2024": {
+   "label": "Li et al. 2024, Materials 17, 3735",
+   "doi": "10.3390/ma17153735"
+  },
+  "song-2021": {
+   "label": "Song et al. 2021, Materials 14, 1001",
+   "doi": "10.3390/ma14041001"
+  },
+  "shaikh-2026": {
+   "label": "Shaikh et al. 2026, Adv. Eng. Mater.",
+   "doi": "10.1002/adem.202502048"
+  },
+  "swaminathan-2026": {
+   "label": "Swaminathan & Andersson 2026, Metall. Mater. Trans. A",
+   "doi": "10.1007/s11661-026-08179-y"
+  },
+  "grzelak-2022": {
+   "label": "Grzelak et al. 2022, Materials 15, 4938",
+   "doi": "10.3390/ma15144938"
+  },
+  "kedziora-2022": {
+   "label": "Kedziora et al. 2022, Materials 15, 6278",
+   "doi": "10.3390/ma15186278"
+  },
+  "hermanova-2022": {
+   "label": "Hermanová et al. 2022, Metals 12, 1283",
+   "doi": "10.3390/met12081283"
+  },
+  "pitrmuc-2022": {
+   "label": "Pitrmuc et al. 2022, Materials 15, 551",
+   "doi": "10.3390/ma15020551"
+  },
+  "de-sonis-2023": {
+   "label": "de Sonis et al. 2023, Mater. Sci. Eng. A",
+   "doi": "10.1016/j.msea.2023.145179"
+  },
+  "andreacola-2023": {
+   "label": "Andreacola et al. 2023, Heliyon",
+   "doi": "10.1016/j.heliyon.2023.e17698"
+  },
+  "kovacs-2023": {
+   "label": "Kovacs et al. 2023, Aerospace 10, 619",
+   "doi": "10.3390/aerospace10070619"
+  },
+  "melo-2025": {
+   "label": "de Oliveira Melo et al. 2025, Mater. Sci. Eng. A",
+   "doi": "10.1016/j.msea.2025.149219"
+  },
+  "aghayar-2026": {
+   "label": "Aghayar et al. 2026, Int. J. Fatigue",
+   "doi": "10.1016/j.ijfatigue.2025.109365"
+  },
+  "trombley-2025": {
+   "label": "Trombley et al. 2025, Scientific Reports",
+   "doi": "10.1038/s41598-025-97031-1"
+  },
+  "rautio-2022": {
+   "label": "Rautio et al. 2022, Materials 15, 3517",
+   "doi": "10.3390/ma15103517"
+  },
+  "cutolo-2022": {
+   "label": "Cutolo et al. 2022, Mater. Sci. Eng. A",
+   "doi": "10.1016/j.msea.2022.142747"
+  },
+  "hrabe-2025": {
+   "label": "Hrabe et al. 2025, NIST AMB2025-03 데이터셋",
+   "doi": "10.18434/mds2-3734"
+  }
+ },
+ "records": [
+  {
+   "stable_ids": [
+    "MET-0567",
+    "MET-1067"
+   ],
+   "property": "yield_strength",
+   "temp_C": 650,
+   "unit": "MPa",
+   "note": "같은 열처리에서도 연구마다 차이가 큽니다. Li 2024 의 Table 4 에 실린 다른 LPBF 연구 값은 860 MPa(Trosch 외 2016)로 두 연구보다 낮습니다.",
+   "rows": [
+    {
+     "study": "li-2024",
+     "value": 1025,
+     "group": "main",
+     "location": "Table 4",
+     "heat_treatment": "Solution 980 °C/1 h + Aging 720 °C/8 h + 620 °C/8 h",
+     "n": 3,
+     "machine": "EOS M290",
+     "standard": "GB/T 228.2-2015"
+    },
+    {
+     "study": "song-2021",
+     "value": 983,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 980 °C/1 h + Aging 720 °C/8 h + 620 °C/8 h (AMS 5663)",
+     "n": 3,
+     "machine": "EOS M290"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0567",
+    "MET-1067"
+   ],
+   "property": "uts",
+   "temp_C": 650,
+   "unit": "MPa",
+   "note": "Li 2024 의 Table 4 에 실린 다른 LPBF 연구 값은 992 MPa(Trosch 외 2016)와 1100 MPa(Strößner 외 2015)로 두 연구보다 낮습니다.",
+   "rows": [
+    {
+     "study": "li-2024",
+     "value": 1124,
+     "group": "main",
+     "location": "Table 4",
+     "heat_treatment": "Solution 980 °C/1 h + Aging 720 °C/8 h + 620 °C/8 h",
+     "n": 3,
+     "machine": "EOS M290",
+     "standard": "GB/T 228.2-2015"
+    },
+    {
+     "study": "song-2021",
+     "value": 1196,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 980 °C/1 h + Aging 720 °C/8 h + 620 °C/8 h (AMS 5663)",
+     "n": 3,
+     "machine": "EOS M290"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0529"
+   ],
+   "property": "yield_strength",
+   "temp_C": 760,
+   "unit": "MPa",
+   "note": "세로(적층 방향)가 가로보다 낮습니다.",
+   "rows": [
+    {
+     "study": "shaikh-2026",
+     "value": 597,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 1250 °C/2 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "세로(Z)",
+     "machine": "EOS M290",
+     "standard": "ISO 6892-2"
+    },
+    {
+     "study": "shaikh-2026",
+     "value": 620,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 1250 °C/2 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "가로(XY)",
+     "machine": "EOS M290",
+     "standard": "ISO 6892-2"
+    },
+    {
+     "study": "shaikh-2026",
+     "value": 592,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 1250 °C/2 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "세로(Z)",
+     "machine": "EOS M290",
+     "standard": "ISO 6892-2"
+    },
+    {
+     "study": "shaikh-2026",
+     "value": 616,
+     "group": "main",
+     "location": "Table 3",
+     "heat_treatment": "Solution 1250 °C/2 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "가로(XY)",
+     "machine": "EOS M290",
+     "standard": "ISO 6892-2"
+    },
+    {
+     "study": "swaminathan-2026",
+     "value": 580,
+     "group": "main",
+     "location": "III-D절",
+     "heat_treatment": "Solution 1250 °C/1 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "세로(Z)",
+     "n": 2,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E21"
+    },
+    {
+     "study": "swaminathan-2026",
+     "value": 581,
+     "group": "main",
+     "location": "III-D절",
+     "heat_treatment": "Solution 1250 °C/1 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "세로(Z)",
+     "n": 2,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E21"
+    },
+    {
+     "study": "swaminathan-2026",
+     "value": 603,
+     "group": "main",
+     "location": "III-D절",
+     "heat_treatment": "Solution 1250 °C/1 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "가로(XY)",
+     "n": 2,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E21"
+    },
+    {
+     "study": "swaminathan-2026",
+     "value": 609,
+     "group": "main",
+     "location": "III-D절",
+     "heat_treatment": "Solution 1250 °C/1 h + Aging 1010 °C/2 h + 788 °C/8 h",
+     "orientation": "가로(XY)",
+     "n": 2,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E21"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0736"
+   ],
+   "property": "impact_strength",
+   "unit": "J",
+   "note": "같은 As-built 라도 연구 사이에 세 배 넘게 벌어집니다. 한 값으로 줄이지 말고 부품과 같은 장비 · 방향의 시편으로 확인하세요.",
+   "rows": [
+    {
+     "study": "hermanova-2022",
+     "value": 82,
+     "group": "main",
+     "location": "Table 2",
+     "heat_treatment": "As-built",
+     "orientation": "빌드판에 평행(L)",
+     "n": 3,
+     "machine": "Renishaw AM400",
+     "standard": "ISO 148-1"
+    },
+    {
+     "study": "hermanova-2022",
+     "value": 67,
+     "group": "main",
+     "location": "Table 2",
+     "heat_treatment": "As-built",
+     "orientation": "빌드판에 수직(T)",
+     "n": 3,
+     "machine": "Renishaw AM400",
+     "standard": "ISO 148-1"
+    },
+    {
+     "study": "grzelak-2022",
+     "value": 148.4,
+     "group": "main",
+     "location": "3.7절",
+     "heat_treatment": "As-built",
+     "orientation": "수평",
+     "n": 5,
+     "machine": "SLM Solutions SLM 125HL",
+     "standard": "ISO 148-1"
+    },
+    {
+     "study": "kedziora-2022",
+     "value": 223.3,
+     "group": "main",
+     "location": "Table 9",
+     "heat_treatment": "As-built",
+     "orientation": "세로(Z)",
+     "n": 10,
+     "machine": "Renishaw AM 400",
+     "standard": "ISO 148-1"
+    },
+    {
+     "study": "grzelak-2022",
+     "value": 121.0,
+     "group": "other",
+     "location": "3.7절",
+     "heat_treatment": "As-built",
+     "orientation": "수평",
+     "n": 5,
+     "machine": "SLM Solutions SLM 125HL",
+     "standard": "ISO 148-1",
+     "excluded": "초음파 분무 분말"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0737"
+   ],
+   "property": "impact_strength",
+   "unit": "J",
+   "note": "가장 낮은 101.6 J 는 대표값이 아니라 가장 불리한 방향의 값입니다. 세운 시편에서 노치 면이 적층면과 나란해 층 사이가 갈라집니다. J/cm² 로 보고한 값에는 노치부 단면적 0.8 cm² 를 곱했습니다.",
+   "rows": [
+    {
+     "study": "pitrmuc-2022",
+     "value": 101.6,
+     "group": "main",
+     "location": "3.2절",
+     "heat_treatment": "Stress relief 550 °C/6 h, 로 안에서 냉각",
+     "surface": "연삭",
+     "orientation": "세로, 노치 면이 적층면과 나란함",
+     "machine": "Concept Laser M2",
+     "standard": "ISO 148-1",
+     "as_printed": "127 J/cm²"
+    },
+    {
+     "study": "de-sonis-2023",
+     "value": 136.0,
+     "group": "main",
+     "location": "3.2.1절",
+     "heat_treatment": "Stress relief 600 °C/1 h, 공랭",
+     "surface": "기계가공",
+     "n": 3,
+     "machine": "SLM Solutions SLM 280HL",
+     "as_printed": "170 J/cm²"
+    },
+    {
+     "study": "de-sonis-2023",
+     "value": 200.0,
+     "group": "main",
+     "location": "3.2.1절",
+     "heat_treatment": "Stress relief 600 °C/1 h, 공랭",
+     "surface": "기계가공",
+     "n": 3,
+     "machine": "SLM Solutions SLM 280HL",
+     "as_printed": "250 J/cm²"
+    },
+    {
+     "study": "kedziora-2022",
+     "value": 202.4,
+     "group": "main",
+     "location": "Table 9",
+     "heat_treatment": "Stress relief 700 °C/2 h",
+     "orientation": "세로(Z)",
+     "n": 10,
+     "machine": "EOS M290",
+     "standard": "ISO 148-1"
+    },
+    {
+     "study": "pitrmuc-2022",
+     "value": 150.4,
+     "group": "other",
+     "location": "3.2절",
+     "heat_treatment": "Stress relief 550 °C/6 h, 로 안에서 냉각",
+     "surface": "연삭",
+     "machine": "Concept Laser M2",
+     "standard": "ISO 148-1",
+     "as_printed": "188 J/cm²",
+     "excluded": "레이저 초점을 기본 설정에서 바꾼 시편"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0839"
+   ],
+   "property": "impact_strength",
+   "unit": "J",
+   "note": "δ-페라이트가 약 70 % 인 조직에서는 174 J 가 나온 보고도 있습니다. As-built 17-4PH 의 충격값은 조직에 크게 좌우되므로 상 분율을 함께 확인하세요.",
+   "rows": [
+    {
+     "study": "andreacola-2023",
+     "value": 21.67,
+     "group": "main",
+     "location": "Table 7",
+     "heat_treatment": "As-built",
+     "n": 3,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E23"
+    },
+    {
+     "study": "andreacola-2023",
+     "value": 24.03,
+     "group": "main",
+     "location": "Table 7",
+     "heat_treatment": "As-built",
+     "n": 3,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E23"
+    },
+    {
+     "study": "andreacola-2023",
+     "value": 25.62,
+     "group": "main",
+     "location": "Table 7",
+     "heat_treatment": "As-built",
+     "n": 3,
+     "machine": "SLM Solutions SLM 280",
+     "standard": "ASTM E23"
+    },
+    {
+     "study": "kovacs-2023",
+     "value": 22,
+     "group": "main",
+     "location": "3절",
+     "heat_treatment": "As-built",
+     "orientation": "수평",
+     "n": 3,
+     "standard": "ASTM E23"
+    },
+    {
+     "study": "melo-2025",
+     "value": 174,
+     "group": "other",
+     "location": "3절",
+     "heat_treatment": "As-built",
+     "orientation": "하중이 적층 방향에 수직",
+     "n": 2,
+     "machine": "EOS M290",
+     "standard": "ISO 148-1",
+     "excluded": "δ-페라이트 약 70 % 조직"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0736"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "하중 방식과 반복수가 달라 평균 내지 않습니다. 초음파 축 하중 10⁸ 회의 값이 회전굽힘 5×10⁶ 회의 값보다 낮습니다.",
+   "rows": [
+    {
+     "study": "trombley-2025",
+     "value": 179.0,
+     "group": "main",
+     "location": "Table 8",
+     "heat_treatment": "As-built",
+     "surface": "약 150 µm 깎아 냄",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 100000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "Concept Laser M2"
+    },
+    {
+     "study": "trombley-2025",
+     "value": 170.0,
+     "group": "main",
+     "location": "Table 8",
+     "heat_treatment": "As-built",
+     "surface": "약 75 µm 깎아 냄",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 100000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "Concept Laser M2"
+    },
+    {
+     "study": "aghayar-2026",
+     "value": 240,
+     "group": "main",
+     "location": "3.4.1절",
+     "heat_treatment": "As-built",
+     "surface": "연마",
+     "R": -1,
+     "cycles": 5000000,
+     "loading": "회전굽힘",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "trombley-2025",
+     "value": 89.5,
+     "group": "as-built",
+     "location": "Table 7",
+     "heat_treatment": "As-built",
+     "surface": "As-built, 지름 5.0 mm",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 100000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "Concept Laser M2"
+    },
+    {
+     "study": "trombley-2025",
+     "value": 123.0,
+     "group": "as-built",
+     "location": "Table 7",
+     "heat_treatment": "As-built",
+     "surface": "As-built, 지름 1.5 mm",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 100000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "Concept Laser M2"
+    },
+    {
+     "study": "rautio-2022",
+     "value": 200,
+     "group": "as-built",
+     "location": "3.4절",
+     "heat_treatment": "As-built 와 Stress relief 600 °C/2 h 가 같은 값",
+     "surface": "As-built",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "평면 굽힘",
+     "machine": "SLM Solutions SLM 280 HL"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-1081",
+    "MET-1083"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "가공한 표면에서만 맞는 값입니다. 표면을 As-built 로 두는 부품에는 As-built 표면 값을 쓰세요.",
+   "rows": [
+    {
+     "study": "cutolo-2022",
+     "value": 530,
+     "group": "main",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "기계가공(선삭)",
+     "orientation": "빌드판과 90°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 450,
+     "group": "main",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "기계가공(선삭)",
+     "orientation": "빌드판과 50°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 575,
+     "group": "main",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "기계가공(선삭)",
+     "orientation": "빌드판과 0°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "hrabe-2025",
+     "value": 537,
+     "group": "main",
+     "location": "data 시트 800VAC Test 10 · 11",
+     "heat_treatment": "진공 800 °C/2 h, HIP 없음",
+     "surface": "기계가공 + 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "4점 회전굽힘",
+     "n": 2,
+     "machine": "3D Systems DMP Flex 350",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 225.5,
+     "group": "as-built",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "As-built",
+     "orientation": "빌드판과 90°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 203,
+     "group": "as-built",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "As-built",
+     "orientation": "빌드판과 50°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 166.5,
+     "group": "as-built",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "As-built",
+     "orientation": "빌드판과 0°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 330,
+     "group": "polished",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "전해 플라즈마 연마",
+     "orientation": "빌드판과 90°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    },
+    {
+     "study": "cutolo-2022",
+     "value": 200,
+     "group": "polished",
+     "location": "Table 4",
+     "heat_treatment": "Stress relief 850 °C/2 h, 공랭",
+     "surface": "전해 플라즈마 연마",
+     "orientation": "빌드판과 0°",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "machine": "3D Systems ProX DMP 320"
+    }
+   ]
+  }
+ ]
+}

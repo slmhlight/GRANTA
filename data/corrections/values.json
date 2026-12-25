@@ -3435,6 +3435,7 @@
   "MET-1085": {
    "name": "H13 — Hardened + Tempered (1020°C AC + 560°C)",
    "heat_treatment": "Hardened + Tempered",
+   "ht_rescale": true,
    "basis": "Renishaw 표의 \"Annealed\" 는 1020 °C·30 분 뒤 공랭하고 560 °C·2 h Tempering 한 상태다. 공랭 경화강인 H13 에서는 Quenching + Tempering 과 같다.",
    "src": "Renishaw H13 RenAM 500 material data sheet · https://www.renishaw.com/media/pdf/en/2911ca109f9344c38db9bf1c5533633b.pdf"
   },

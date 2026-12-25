@@ -2,6 +2,13 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-25 — LPBF 논문 실측값 병기, H13 충격 · 파괴인성 교정
+
+- **논문 실측 병기**: LPBF 재료 8개의 물성 11칸에 논문 · 데이터셋 17건의 값을 시험 조건, DOI 와 함께 싣는다. 대표값은 바꾸지 않는다. 대표값이 논문 실측이나 As-built 표면 값보다 높으면 경고한다. 원본은 `data/am-literature.json`, 붙이는 곳은 `build-from-registry.mjs`.
+- **H13 `MET-1085`**: 이름은 Hardened + Tempered 인데 풀림재 계수가 남아 있었다. 충격 72 → 18 J, 파괴인성 66 → 30 MPa√m. 이름 교정에 `ht_rescale` 을 적으면 옛 계수를 걷어낸다.
+- **LPBF 실측 아님 표시**: LPBF 금속의 피로 · 충격 · 파괴인성과 고온 곡선에 값의 성격(핸드북, 추정, 가공재 자료)을 적는다. LPBF 시편을 시험한 GRX-810 곡선은 뺀다.
+- `tests/am-literature.test.tsx` 가 연구 2건 이상, 피로 조건 기재, 표시 누락, 이름을 고친 LPBF 재료의 옛 계수를 잡는다.
+
 ## 2026-12-24 (9) — 빠진 링크 보완, 물성 용어 5개 추가
 
 - **장·절 링크**: 본문에 글자로만 있던 장·절 번호가 링크가 된다. 절 번호는 `15.4절` 로 적은 것만 잇는다. 맨 숫자는 물성값과 구별되지 않는다.

@@ -1389,6 +1389,7 @@
    "src": "Ansys Granta MI — Stainless steel, austenitic, 316FR, annealed (Materials Data for Simulation datasheet)"
   },
   "MET-0502": {
+   "lpbf": true,
    "elevated_temp": [
     {
      "temp": 21.1,
@@ -1419,6 +1420,7 @@
    "src": "Smith T.M. et al., 'A 3D printable alloy designed for extreme environments', Nature 617 (2023) 513–518 — Extended Data Table 1 (Overview of tensile results for As-built and HIP GRX-810) — As-built column (nature.com/articles/s41586-023-05893-0)"
   },
   "MET-0503": {
+   "lpbf": true,
    "elevated_temp": [
     {
      "temp": 21.1,
