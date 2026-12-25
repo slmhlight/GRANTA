@@ -71,9 +71,10 @@ describe('AUD-T N02 — 파생 가격은 최종 raw 로 다시 계산된다', ()
     const bad = ALL.filter((m) => (deliveredMismatch(m) || 0) > 0).map((m) => `${m.id} ${m.name}: raw ${rg(m, 'price_per_kg')?.typical} → delivered ${m.delivered_price_per_kg}`);
     expect(bad, bad.slice(0, 10).join('\n')).toEqual([]);
   });
-  it('보고서 사례 — 316L AM(C_0000) 15.5 · PEEK(G_0172) 90 — 시장가 덮어쓰기 뒤에도 곱셈식이 재현된다', () => {
+  it('LPBF 는 분말가 × 열처리 배수, PEEK(G_0172) 는 곱셈식이다', () => {
     const c = ALL.find((m) => m.id === 'C_0000')!;
-    expect(c.delivered_price_per_kg).toBeCloseTo(6.2 * 1 * 2.5 * 1, 2);
+    expect(c.delivered_price_per_kg).toBeCloseTo(50 * (c.price_condition_factor ?? 1), 2);
+    expect(rg(c, 'delivered_price_per_kg')?.provenance).toMatch(/분말 공개 판매가/);
     const p = ALL.find((m) => m.id === 'G_0172')!;
     expect(p.delivered_price_per_kg).toBeCloseTo(90, 2);
   });
@@ -86,7 +87,7 @@ describe('AUD-T N02 — 파생 가격은 최종 raw 로 다시 계산된다', ()
       const d = m.delivered_price_per_kg;
       if (typeof d !== 'number') { bad.push(`${m.name}: delivered 없음`); continue; }
       const prov = rg(m, 'delivered_price_per_kg')?.provenance || '';
-      if (!/raw .* × condition .* × form .* × grade|견적 고정값/.test(prov)) bad.push(`${m.name}: provenance 없음`);
+      if (!/raw .* × condition .* × form .* × grade|고정 단가/.test(prov)) bad.push(`${m.name}: provenance 없음`);
       const idx = m.machining_cost_factor;
       if (typeof idx === 'number') {
         if (typeof m.total_cost_estimate !== 'number' || Math.abs(m.total_cost_estimate - +(d * (1 + idx)).toFixed(2)) > 0.02) bad.push(`${m.name}: 총원가 ${m.total_cost_estimate} ≠ ${d}×(1+${idx})`);

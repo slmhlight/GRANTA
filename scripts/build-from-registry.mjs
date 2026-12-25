@@ -562,6 +562,35 @@ for (const group of byAlloy.values()) {
 }
 console.log(`  상태 구분 없는 합금 대표값 표시(1i-2): ${sharedState}`);
 
+/* 1i-3) 금속 단가표(data/metal-prices.json) — 시세는 물성 교정과 갱신 주기가 달라 레지스트리에 굽지 않고 산출 단계에서 stable_id 로 덮는다. */
+{
+  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'metal-prices.json'), 'utf8'));
+  const { date } = doc._meta;
+  const bySid = new Map(all.map((m) => [m.stable_id, m]));
+  const seen = { raw: new Set(), powder: new Set() };
+  const each = (kind, fn) => {
+    for (const g of doc[kind]) for (const sid of g.stableIds) {
+      const m = bySid.get(sid);
+      if (!m || seen[kind].has(sid)) { console.error(`❌ metal-prices ${kind}: ${sid} ${m ? '중복' : '없는 ID'} (${g.label})`); process.exit(1); }
+      seen[kind].add(sid);
+      fn(m, g);
+    }
+  };
+  each('raw', (m, g) => {
+    m.ranges = { ...m.ranges, price_per_kg: { min: g.price, max: g.price, typical: g.price, n: 0, estimated: true, confidence: 'derived', provenance: `${date} 어림 — ${g.label}, 미국·유럽 대량 구매 기준` } };
+    const { price_verified_date: _d, price_verified_source: _s, ...meta } = m.meta || {};
+    m.meta = { ...meta, price_date: date };
+  });
+  each('powder', (m, g) => {
+    const cond = m.price_condition_factor || 1;
+    m.meta = { ...m.meta, delivered_price_override: {
+      value: g.price * cond, ...(g.min ? { min: g.min * cond, max: g.max * cond } : {}), date, form: '10 kg 포장',
+      reason: `${g.src ? '분말 공개 판매가' : '비슷한 분말에서 어림'} ${g.price}${cond === 1 ? '' : ` × 열처리 ${cond}`} USD/kg${g.src ? ` · ${g.src}` : ''}`,
+    } };
+  });
+  console.log(`  금속 단가표(1i-3): 원소재 ${seen.raw.size} · 분말 ${seen.powder.size} (${date})`);
+}
+
 /* 1j) AUD N02 (2026-09-22) — 파생 가격 재계산 (규칙 SSOT: lib/derived-prices.mjs).
  *
  * delivered = raw × condition × form × grade · 총원가 = delivered × (1 + machining index) · cm³ = raw × ρ/1000 은 전부 raw 의

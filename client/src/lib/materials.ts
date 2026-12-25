@@ -182,6 +182,8 @@ export interface Material {
     price_verified_date?: string;
     /** R146 — Source identifier (e.g., "Inconel 718"). */
     price_verified_source?: string;
+    /** 금속 단가표(data/metal-prices.json)의 기준 월 (YYYY-MM) — 어림값이라 verified 와 구분한다. */
+    price_date?: string;
     /* F2 (2026-09-20) — 상세 패널이 읽는 키를 선언한다. 예전엔 meta 를 `Record<string, any>` 로 읽어
        키 오타·데이터에 없는 키가 컴파일을 통과했다(실제로 `heat_treatments` 는 어떤 재료에도 없는데
        렌더 블록이 남아 있었다). 타입은 산출물 실측(materials.json 의 meta 키·값 타입)과 같다. */
@@ -302,7 +304,7 @@ export const PHYSICAL_PROPERTIES: PropertyMeta[] = [
 export const COST_PROPERTIES: PropertyMeta[] = [
   { key: 'price_per_kg', label: 'Raw price (per kg)', unit: 'USD/kg', description: 'Raw material spot price (LME / vendor list, family base). condition/form 차별화 X.', group: 'cost' },
   /* R116 — delivered price = raw × condition × form × grade. 사용자 비교 기준 (HT/process 적용 후 단가). */
-  { key: 'delivered_price_per_kg', label: 'Delivered price (HT+form)', unit: 'USD/kg', description: 'R116: raw × condition × form × grade premium. As-supplied < Q+T < STA < HIP. Wrought < Cold-drawn < AM powder.', group: 'cost' },
+  { key: 'delivered_price_per_kg', label: 'Delivered price (HT+form)', unit: 'USD/kg', description: 'raw × condition × form × grade premium. As-supplied < Q+T < STA < HIP. Wrought < Cold-drawn. LPBF 는 분말 판매가 × condition.', group: 'cost' },
   { key: 'price_per_cm3', label: 'Price (per cm³)', unit: 'USD/cm³', description: 'Approximate price per unit volume (raw 기준)', group: 'cost' },
   /* R111/R116 — factor 들은 의미 카드 (제조성 섹션) 로 옮김. 여기 cost 영역엔 숫자만 표시 (참고용). */
   { key: 'price_condition_factor', label: 'Condition × (HT/temper)', unit: '×', description: 'R116: heat treatment / temper 가격 증가. As-supplied 1.0 / Annealed 1.02 / Q+T 1.18 / STA 1.25 / HIP 1.60 / Coating 1.50', group: 'cost' },

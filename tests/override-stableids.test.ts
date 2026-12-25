@@ -60,6 +60,16 @@ describe('R226p — override name-regex → stable_id', () => {
     expect(stale).toEqual([]);
   });
 
+  it('data/metal-prices.json — 모든 ID 실재 · 같은 표 안에서 중복 없음 · 단가는 양수', () => {
+    const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'metal-prices.json'), 'utf8'));
+    for (const kind of ['raw', 'powder']) {
+      const ids = doc[kind].flatMap((g: any) => g.stableIds);
+      expect(ids.filter((s: string) => !regIds.has(s))).toEqual([]);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(doc[kind].filter((g: any) => !(g.price > 0)).map((g: any) => g.label)).toEqual([]);
+    }
+  });
+
   it('data/cost-verified-q2-2026.json — stableIds 매칭 (활성 match_substring 없음)', () => {
     const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cost-verified-q2-2026.json'), 'utf8'));
     const stale: string[] = [];

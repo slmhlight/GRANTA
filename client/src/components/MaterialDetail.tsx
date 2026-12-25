@@ -432,6 +432,8 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <span className="text-[10px] font-normal px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200" title={`Source: ${material.meta?.price_verified_source}`}>
                       ✓ verified {material.meta.price_verified_date as string}
                     </span>
+                  ) : material.meta?.price_date ? (
+                    <span className="text-[10px] font-normal text-muted-foreground" data-testid="price-date">{L(`${material.meta.price_date} 어림`, `rough, ${material.meta.price_date}`)}</span>
                   ) : (
                     <span className="text-[10px] font-normal text-muted-foreground/60">{t('detail.section.costEstimate')}</span>
                   )}
@@ -443,7 +445,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 </div>
                 {material.process === 'LPBF' && (
                   <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800">
-                    {L(<>봉·판 같은 <b>원소재 시세</b>를 바탕으로 어림한 값입니다. LPBF 용 분말은 대개 이보다 비싸고 장비 시간도 빠져 있으니 견적에 쓰지 마세요.</>, <>A rough figure based on <b>bar and plate prices</b>. LPBF powder usually costs more and machine time is not included, so do not quote from it.</>)} <Link href="/tools?calc=partcost" className="text-accent hover:underline whitespace-nowrap">{L('LPBF 부품 비용 어림 →', 'Estimate an LPBF part cost →')}</Link>
+                    {L(<>원소재 단가는 <b>봉·판 시세</b>, 납품 단가는 <b>분말 판매가</b>로 어림한 값입니다. 공개 가격이 없는 분말은 비슷한 분말에서 어림했습니다. 장비 시간이 빠져 있으니 견적에 쓰지 마세요.</>, <>Rough figures: the raw price follows <b>bar and plate prices</b>, the delivered price follows <b>powder list prices</b>, or a similar powder where none is published. Machine time is not included, so do not quote from them.</>)} <Link href="/tools?calc=partcost" className="text-accent hover:underline whitespace-nowrap">{L('LPBF 부품 비용 어림 →', 'Estimate an LPBF part cost →')}</Link>
                   </p>
                 )}
               </div>

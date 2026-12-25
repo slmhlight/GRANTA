@@ -10,8 +10,8 @@
  * 그 결과 95 entry 에서 "raw × 계수" 툴팁과 저장된 납품가가 달랐다(316L AM: 6.2×2.5=15.5 vs 14.5 · PEEK: 90 vs 400).
  * 파생값은 **입력이 바뀌면 다시 계산**한다 — 여기서 같은 식을 최종 입력에 다시 적용할 뿐 새 규칙을 만들지 않는다.
  *
- * 명시적 견적 override(meta.delivered_price_override = { value, reason, date, form })가 있으면 곱셈식을 쓰지 않고 그 값을 싣는다
- * (툴팁도 '견적 고정값' 으로 — 곱셈식 설명 금지). 현재 override 는 0 건이며, 스키마만 열어 둔다.
+ * 명시적 단가 override(meta.delivered_price_override = { value, min?, max?, reason, date, form })가 있으면 곱셈식을 쓰지 않고 그 값을 싣는다
+ * (툴팁도 '고정 단가' 로 — 곱셈식 설명 금지). LPBF 분말가(data/metal-prices.json 의 powder)가 이 자리로 들어온다.
  */
 
 const TOL = 0.02;   // USD/kg — 센트 반올림 차이는 무시
@@ -37,7 +37,7 @@ export function rederivePrices(m) {
   let delivered, prov;
   if (ov && typeof ov.value === 'number' && ov.value > 0 && ov.reason) {
     delivered = +ov.value.toFixed(2);
-    prov = `견적 고정값 (${ov.reason}${ov.date ? ` · ${ov.date}` : ''}${ov.form ? ` · ${ov.form}` : ''}) — 곱셈식 미적용`;
+    prov = `고정 단가 (${ov.reason}${ov.date ? ` · ${ov.date}` : ''}${ov.form ? ` · ${ov.form}` : ''}) — 곱셈식 미적용`;
   } else {
     delivered = +(pk * cond * form * grade).toFixed(2);
     prov = `raw ${pk} × condition ${cond} × form ${form} × grade ${grade} = ${delivered} USD/kg`;
@@ -47,7 +47,7 @@ export function rederivePrices(m) {
   if (curD == null || Math.abs(curD - delivered) > TOL || curProv !== prov) {
     m.delivered_price_per_kg = delivered;
     m.ranges = m.ranges || {};
-    m.ranges.delivered_price_per_kg = { min: delivered, max: delivered, typical: delivered, n: 0, estimated: true, confidence: 'derived', provenance: prov };
+    m.ranges.delivered_price_per_kg = { min: +(ov?.min ?? delivered).toFixed(2), max: +(ov?.max ?? delivered).toFixed(2), typical: delivered, n: 0, estimated: true, confidence: 'derived', provenance: prov };
     changed.push('delivered_price_per_kg');
   }
 

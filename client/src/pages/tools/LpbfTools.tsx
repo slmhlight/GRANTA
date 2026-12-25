@@ -391,7 +391,7 @@ export function PartCost() {
     <ToolCard
       title="LPBF 부품 비용 어림"
       intro={<>한 판에 드는 분말·장비 시간·준비 비용을 부품 수로 나누고 부품마다 드는 후처리를 더합니다. 처음 값은 위 도구와 같은 Inconel 718 100 cm³ 부품이고, <b>단가는 모두 연습용 가정</b>입니다. 업체 견적의 숫자로 바꿔 넣으세요.</>}
-      note={<>LPBF 용 분말은 봉재보다 훨씬 비쌉니다. 10 kg 소량 공개 가격으로 316L 은 kg당 약 $35~68, Inconel 718 은 $83~100, Ti-6Al-4V 는 약 $127, AlSi10Mg 는 약 $38 입니다(2026-12, additiveplus.com · aometal.com). 합금 버튼은 이 가격을 1달러 1,400원으로 셈해 넣습니다. 재료 상세의 단가는 원소재(봉·판) 기준이라 여기에 그대로 넣으면 안 됩니다. 이윤·개발비·불량률은 들어 있지 않습니다.</>}
+      note={<>LPBF 용 분말은 봉재보다 훨씬 비쌉니다. 10 kg 소량 공개 가격으로 316L 은 kg당 약 $35~68, Inconel 718 은 $83~100, Ti-6Al-4V 는 약 $127, AlSi10Mg 는 약 $38 입니다(2026-12, additiveplus.com · aometal.com). 합금 버튼은 이 가격을 1달러 1,400원으로 셈해 넣습니다. 재료 상세의 원소재 단가는 봉·판 기준이라 여기에 그대로 넣으면 안 됩니다. 이윤·개발비·불량률은 들어 있지 않습니다.</>}
       guideLabel="Guide 12.5 빌드 시간과 비용"
     >
       <div className="flex flex-wrap items-center gap-1 mb-2 text-[11px]" role="group" aria-label="합금의 밀도와 분말 단가 넣기">
