@@ -63,7 +63,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 274,
+      "typical": 282,
+      "max": 290,
+      "confidence": "handbook",
+      "provenance": "교정: Sandvik Osprey 2507, LPBF 열처리 — 282 ± 8 HV (ISO 6507-1) · 인장 923–956 MPa · 고용화 1040–1110 °C · https://www.metalpowder.sandvik/siteassets/metal-powder/datasheets/new-datasheets-am/osprey-2507.pdf",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 14.6,
       "max": 14.6,
@@ -227,7 +234,7 @@
       870,
       33,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -236,7 +243,7 @@
       860,
       34,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -245,7 +252,7 @@
       870,
       34,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -254,7 +261,7 @@
       860,
       34,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -263,7 +270,7 @@
       870,
       33,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -272,7 +279,7 @@
       860,
       35,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -281,7 +288,7 @@
       920,
       36,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -290,7 +297,7 @@
       877,
       49,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -299,7 +306,7 @@
       860,
       33,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -308,7 +315,7 @@
       850,
       34,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -317,7 +324,7 @@
       860,
       33,
       200,
-      null,
+      282,
       14.6
     ],
     [
@@ -326,7 +333,7 @@
       860,
       34,
       200,
-      null,
+      282,
       14.6
     ]
   ],
@@ -455,7 +462,7 @@
   "uts": 860,
   "elongation": 34,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 282,
   "thermal_conductivity": 14.6,
   "fatigue_strength": 387,
   "impact_strength": 35,
@@ -515,6 +522,126 @@
           "url": "https://www.alleima.com/en/technical-center/material-datasheets/tube-and-pipe-seamless/saf-2507/",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Sandvik Osprey 2507, LPBF 열처리 — 282 ± 8 HV (ISO 6507-1) · 인장 923–956 MPa · 고용화 1040–1110 °C · https://www.metalpowder.sandvik/siteassets/metal-powder/datasheets/new-datasheets-am/osprey-2507.pdf",
+    "points": {
+      "from": [
+        [
+          7.8,
+          570,
+          870,
+          33,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          570,
+          860,
+          34,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          580,
+          870,
+          34,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          560,
+          860,
+          34,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          570,
+          870,
+          33,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          560,
+          860,
+          35,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          622,
+          920,
+          36,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          601,
+          877,
+          49,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          570,
+          860,
+          33,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          570,
+          850,
+          34,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          560,
+          860,
+          33,
+          200,
+          null,
+          14.6
+        ],
+        [
+          7.8,
+          570,
+          860,
+          34,
+          200,
+          null,
+          14.6
+        ]
       ]
     }
   }

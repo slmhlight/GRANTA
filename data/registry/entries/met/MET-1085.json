@@ -70,7 +70,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 566,
+      "typical": 566,
+      "max": 566,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium Additive M2 Series 5 H13, 1010 °C + 552 °C ×2 — 566 HV10 · 인장 1820–1870 MPa · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 28.6,
       "max": 28.6,
@@ -222,7 +229,7 @@
       1773,
       14.5,
       200,
-      null,
+      566,
       28.6
     ],
     [
@@ -231,7 +238,7 @@
       1764,
       12.5,
       200,
-      null,
+      566,
       28.6
     ],
     [
@@ -240,7 +247,7 @@
       1773,
       14.5,
       200,
-      null,
+      566,
       28.6
     ],
     [
@@ -249,7 +256,7 @@
       1764,
       12.5,
       200,
-      null,
+      566,
       28.6
     ]
   ],
@@ -307,7 +314,7 @@
   "uts": 1773,
   "elongation": 14.5,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 566,
   "thermal_conductivity": 28.6,
   "impact_strength": 18,
   "manufacturer": "EOS, GE Additive, Nikon SLM Solutions, Renishaw",
@@ -426,6 +433,54 @@
         "JIS SKD61",
         "KS STD61",
         "AISI H13"
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Colibrium Additive M2 Series 5 H13, 1010 °C + 552 °C ×2 — 566 HV10 · 인장 1820–1870 MPa · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf",
+    "points": {
+      "from": [
+        [
+          7.8,
+          1506,
+          1773,
+          14.5,
+          200,
+          null,
+          28.6
+        ],
+        [
+          7.8,
+          1489,
+          1764,
+          12.5,
+          200,
+          null,
+          28.6
+        ],
+        [
+          7.8,
+          1506,
+          1773,
+          14.5,
+          200,
+          null,
+          28.6
+        ],
+        [
+          7.8,
+          1489,
+          1764,
+          12.5,
+          200,
+          null,
+          28.6
+        ]
       ]
     },
     "fields": {

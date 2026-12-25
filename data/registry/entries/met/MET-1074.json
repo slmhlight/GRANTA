@@ -62,7 +62,14 @@
       "confidence": "handbook",
       "provenance": "교정: EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity·Thermal Conductivity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 419,
+      "typical": 426,
+      "max": 433,
+      "confidence": "handbook",
+      "provenance": "교정: Oerlikon MetcoAdd 15-5PH-A, LPBF, 1038 °C·1 h + 900 °F·1 h — 426 ± 7 HV (ASTM E384) · 인장 1334–1354 MPa · https://www.oerlikon.com/ecoma/files/DSM-0302_AM_15-5PH_SS.pdf",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 17.9,
       "typical": 17.9,
@@ -213,7 +220,7 @@
       1450,
       8,
       198,
-      null,
+      426,
       17.9
     ]
   ],
@@ -327,7 +334,7 @@
   "uts": 1450,
   "elongation": 8,
   "modulus": 198,
-  "hardness": null,
+  "hardness": 426,
   "thermal_conductivity": 17.9,
   "impact_strength": 40,
   "manufacturer": "EOS",
@@ -429,6 +436,12 @@
       "val_scalar": null
     },
     "thermal_conductivity": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "hardness": {
       "had_range": true,
       "val_range": null,
       "had_scalar": true,

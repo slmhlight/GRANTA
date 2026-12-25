@@ -278,13 +278,19 @@ try {
       const hs = rg.hardness_src;
       if (hs.keep) {
         rg = { ...rg, hardness: hs.value };
-        hardnessMeta = { scale: hs.scale, source_scale: hs.scale, source_value: hs.value, conversion: null, scale_note: 'ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기' };
+        hardnessMeta = { ...(hs.range ? { min: hs.range[0], max: hs.range[1] } : {}), scale: hs.scale, source_scale: hs.scale, source_value: hs.value, conversion: null, scale_note: 'ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기' };
+      } else if (hs.scale === 'HV') {
+        rg = { ...rg, hardness: hs.value };
+        hardnessMeta = hs.range ? { min: hs.range[0], max: hs.range[1] } : {};
       } else {
         const conv = toHV(hs.family, hs.scale, hs.value);
-        if (!conv) { console.error(`❌ hardness_src 환산 불가 (${r.stable_id}): ${JSON.stringify(hs)} — 표 밖이면 keep:true 로 원 스케일 표기`); process.exit(1); }
+        const ends = (hs.range || []).map(v => toHV(hs.family, hs.scale, v)?.hv);
+        if (!conv || ends.some(v => v == null)) { console.error(`❌ hardness_src 환산 불가 (${r.stable_id}): ${JSON.stringify(hs)} — 표 밖이면 keep:true 로 원 스케일 표기`); process.exit(1); }
         rg = { ...rg, hardness: conv.hv };
-        hardnessMeta = { scale: 'HV', source_scale: hs.scale, source_value: hs.value, conversion: conv.table };
+        hardnessMeta = { ...(ends.length ? { min: ends[0], max: ends[1] } : {}), scale: 'HV', source_scale: hs.scale, source_value: hs.value, conversion: conv.table };
       }
+      if (hs.src) hardnessMeta.provenance = `교정: ${hs.src}`;
+      if (hs.kind) hardnessMeta.source_kind = hs.kind;
     }
     if (rg) {
       r.ranges = r.ranges ? { ...r.ranges } : {};
@@ -309,12 +315,13 @@ try {
       // points[] = CSV 합성 조건값 → 교정 ranges 로부터 재생성 (레지스트리 자체를 self-consistent 로). 원본은 _corrections.points 보존.
       const PT_COLS = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];
       const ptTouched = PT_COLS.filter(p => p in ch);
-      if (r.points && ptTouched.length === 1 && ptTouched[0] === 'thermal_conductivity') {
-        // 열전도도만 고치면 강도·연신의 산포는 원자료 그대로다 — 그 열만 바꿔 분포를 남긴다.
+      const emptyHardness = 'hardness' in ch && !ch.hardness.val_range;
+      if (r.points && ptTouched.length && ptTouched.every(p => p === 'thermal_conductivity' || (p === 'hardness' && emptyHardness))) {
+        // 열전도도를 고치거나 빈 경도를 채우면 강도·연신의 산포는 원자료 그대로다 — 그 열만 바꿔 분포를 남긴다.
         ch.points = { from: r.points };
         ch._rawPoints = true;   // 나머지 열은 원자료라 4d 정합 검사를 받아야 한다
-        const tc = typeof rg.thermal_conductivity === 'number' ? rg.thermal_conductivity : null;
-        r.points = r.points.map(pt => [...pt.slice(0, 6), tc]);
+        const num = (p, old) => (p in ch ? (typeof rg[p] === 'number' ? rg[p] : null) : old);
+        r.points = r.points.map(pt => [...pt.slice(0, 5), num('hardness', pt[5]), num('thermal_conductivity', pt[6])]);
       } else if (r.points) {
         ch.points = { from: r.points };
         const PO = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];

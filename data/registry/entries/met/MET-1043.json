@@ -73,7 +73,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 98,
+      "typical": 100.5,
+      "max": 103,
+      "confidence": "handbook",
+      "provenance": "교정: Nikon SLM Aheadd CP1, 400 °C·4 h — 98 · 103 HV5 · 인장 290–315 MPa · https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-6-1-EN.pdf",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 187,
       "typical": 187,
@@ -220,7 +227,7 @@
       330,
       20,
       71,
-      null,
+      100.5,
       187
     ],
     [
@@ -229,7 +236,7 @@
       330,
       20,
       71,
-      null,
+      100.5,
       187
     ],
     [
@@ -238,7 +245,7 @@
       330,
       20,
       71,
-      null,
+      100.5,
       187
     ],
     [
@@ -247,7 +254,7 @@
       330,
       20,
       71,
-      null,
+      100.5,
       187
     ]
   ],
@@ -293,7 +300,7 @@
   "uts": 330,
   "elongation": 20,
   "modulus": 71,
-  "hardness": null,
+  "hardness": 100.5,
   "thermal_conductivity": 187,
   "impact_strength": 10,
   "manufacturer": "Velo3D, Nikon SLM Solutions, EOS, 3D Systems",
@@ -375,6 +382,12 @@
       },
       "had_scalar": true,
       "val_scalar": 40
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
     },
     "_basis": "열처리 후 — 열전도 187 W/m·K(Constellium 400 °C·4 h), 전기전도 28 MS/m(3D Systems SR).",
     "_src": "Constellium Aheadd CP1 product sheet · 3D Systems Aheadd CP1 (A) MDS · https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-aheadd-cp1a-mds-letter-us-reva-web.pdf",

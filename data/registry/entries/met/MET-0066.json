@@ -62,7 +62,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 345,
+      "typical": 412,
+      "max": 423,
+      "confidence": "handbook",
+      "provenance": "교정: EOS CaseHardeningSteel 20MnCr5 Core MDS 의 봉 중심 경도 그래프 — 지름 5 mm 42 HRC · 2 mm 43 HRC · 20 mm 38.5 HRC · 50 mm 이상 35 HRC · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CaseHardeningSteel_20MnCr5/Material_DataSheet_EOS_CaseHardeningSteel_20MnCr5_Core_en.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 42,
+      "conversion": "ASTM E140-12b Table 1"
+    },
     "thermal_conductivity": {
       "min": 42,
       "max": 42,
@@ -203,7 +213,7 @@
       1495,
       8.5,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -212,7 +222,7 @@
       1500,
       8.5,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -221,7 +231,7 @@
       1490,
       9,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -230,7 +240,7 @@
       1490,
       9,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -239,7 +249,7 @@
       1510,
       9,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -248,7 +258,7 @@
       1510,
       9,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -257,7 +267,7 @@
       1490,
       8,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -266,7 +276,7 @@
       1490,
       8,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -275,7 +285,7 @@
       1500,
       8,
       210,
-      null,
+      412,
       42
     ],
     [
@@ -284,7 +294,7 @@
       1510,
       8,
       210,
-      null,
+      412,
       42
     ]
   ],
@@ -399,7 +409,7 @@
   "uts": 1500,
   "elongation": 8.5,
   "modulus": 210,
-  "hardness": null,
+  "hardness": 412,
   "thermal_conductivity": 42,
   "fatigue_strength": 675,
   "impact_strength": 35,
@@ -438,5 +448,109 @@
   "tolerance_class": "IT13-14",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "high"
+  "confidence_tier": "high",
+  "_corrections": {
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "경도 공백 — 제조사 시트는 봉 지름에 따른 중심 경도를 그래프로 준다. 대표값은 인장 시편 굵기에 가까운 지름 5 mm, 범위는 2–60 mm.",
+    "_src": "EOS CaseHardeningSteel 20MnCr5 Core MDS · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CaseHardeningSteel_20MnCr5/Material_DataSheet_EOS_CaseHardeningSteel_20MnCr5_Core_en.pdf",
+    "points": {
+      "from": [
+        [
+          7.85,
+          1285,
+          1495,
+          8.5,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1295,
+          1500,
+          8.5,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1270,
+          1490,
+          9,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1280,
+          1490,
+          9,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1320,
+          1510,
+          9,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1310,
+          1510,
+          9,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1270,
+          1490,
+          8,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1270,
+          1490,
+          8,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1300,
+          1500,
+          8,
+          210,
+          null,
+          42
+        ],
+        [
+          7.85,
+          1310,
+          1510,
+          8,
+          210,
+          null,
+          42
+        ]
+      ]
+    }
+  }
 }

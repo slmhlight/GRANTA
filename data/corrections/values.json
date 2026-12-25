@@ -8,12 +8,99 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-0335": {
+   "hardness_src": { "scale": "HRC", "value": 34, "keep": true, "src": "EOS CobaltChrome MP1 (M 290, 40 µm) Heat Treated — 34 HRC, 시편 15개 · https://www.eos.info/metal-solutions/data-sheets/cobaltchrome/pds-eos-cobaltchrome-mp1-eos-m-290-40um" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "EOS CobaltChrome MP1 (M 290, 40 µm) Heat Treated — 34 HRC, 시편 15개 · https://www.eos.info/metal-solutions/data-sheets/cobaltchrome/pds-eos-cobaltchrome-mp1-eos-m-290-40um"
+  },
+  "MET-1051": {
+   "hardness_src": { "scale": "HRC", "value": 39, "range": [32, 46], "keep": true, "src": "3D Systems LaserForm CoCr (B) After Stress Release — 39 ± 7 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2022-07/3d-systems-laserform-cocr%28b%29-datasheet-usen-2022-07-22-a-print.pdf" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "3D Systems LaserForm CoCr (B) After Stress Release — 39 ± 7 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2022-07/3d-systems-laserform-cocr%28b%29-datasheet-usen-2022-07-22-a-print.pdf"
+  },
+  "MET-1093": {
+   "hardness_src": { "scale": "HRC", "value": 37, "family": "nickel", "src": "EOS NickelAlloy IN718 API (M 290, 40 µm) Heat Treated — 37 HRC (EN ISO 6508) · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-api-eos-m-290-40um" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "EOS NickelAlloy IN718 API (M 290, 40 µm) Heat Treated — 37 HRC (EN ISO 6508) · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-api-eos-m-290-40um"
+  },
+  "MET-1068": {
+   "hardness_src": { "scale": "HV", "value": 411, "range": [405, 417], "src": "EOS NickelAlloy IN738 (M 290 · M 400-4, 40 µm) Heat Treated — 417 · 405 HV10 · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-290-40um" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "EOS NickelAlloy IN738 (M 290 · M 400-4, 40 µm) Heat Treated — 417 · 405 HV10 · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-290-40um"
+  },
+  "MET-1089": {
+   "hardness_src": { "scale": "HRC", "value": 52, "range": [51, 53], "family": "steel", "src": "3D Systems Certified M789 (A) Solution + Aged — 52 ± 1 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2021-08/3d-systems-certified-m789%28a%29-datasheet-usen-2021-08-27-a-print.pdf" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "3D Systems Certified M789 (A) Solution + Aged — 52 ± 1 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2021-08/3d-systems-certified-m789%28a%29-datasheet-usen-2021-08-27-a-print.pdf"
+  },
+  "MET-0923": {
+   "hardness_src": { "scale": "HRC", "value": 36, "range": [34, 38], "keep": true, "src": "3D Systems LaserForm Ti Gr5 (A) After HIP — 36 ± 2 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr5%28a%29-datasheet-usen-2020-07-24-a-print.pdf" },
+   "basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+   "src": "3D Systems LaserForm Ti Gr5 (A) After HIP — 36 ± 2 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr5%28a%29-datasheet-usen-2020-07-24-a-print.pdf"
+  },
+  "MET-0016": {
+   "hardness_src": { "scale": "HRC", "value": 35, "family": "steel", "kind": "other_maker", "src": "Höganäs forAM 4140 (42CrMo4 대응), LPBF, Quenching + 550 °C Tempering — 35 HRC · 인장 1190–1210 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-4140-20-53-ga_3310hog.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Höganäs forAM 4140 (42CrMo4 대응), LPBF, Quenching + 550 °C Tempering — 35 HRC · 인장 1190–1210 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-4140-20-53-ga_3310hog.pdf"
+  },
+  "MET-0920": {
+   "hardness_src": { "scale": "HRC", "value": 38, "keep": true, "kind": "other_maker", "src": "Höganäs forAM Ti6Al4V G5, LPBF 60 µm, 800 °C·2 h 진공 — 38 HRC · 인장 1070 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g5-15-53-eg_3316hog.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Höganäs forAM Ti6Al4V G5, LPBF 60 µm, 800 °C·2 h 진공 — 38 HRC · 인장 1070 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g5-15-53-eg_3316hog.pdf"
+  },
+  "MET-1081": {
+   "hardness_src": { "scale": "HRC", "value": 35, "keep": true, "kind": "other_maker", "src": "Höganäs forAM Ti6Al4V G23, LPBF, 800 °C·2 h 진공 — 35 HRC · 인장 1040 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g23p-15-53-eg_3326hog.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Höganäs forAM Ti6Al4V G23, LPBF, 800 °C·2 h 진공 — 35 HRC · 인장 1040 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g23p-15-53-eg_3326hog.pdf"
+  },
+  "MET-1065": {
+   "hardness_src": { "scale": "HV", "value": 431.5, "range": [420, 443], "kind": "other_maker", "src": "Colibrium Additive X Line 2000R Nickel 718, HIP 1160 °C + 980 °C·1 h + 720/620 °C Aging — 443 HV10 · Nikon SLM IN718 HIP + Solution + Age — 420 HV · https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Colibrium Additive X Line 2000R Nickel 718, HIP 1160 °C + 980 °C·1 h + 720/620 °C Aging — 443 HV10 · Nikon SLM IN718 HIP + Solution + Age — 420 HV · https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf"
+  },
+  "MET-1085": {
+   "hardness_src": { "scale": "HV", "value": 566, "kind": "other_maker", "src": "Colibrium Additive M2 Series 5 H13, 1010 °C + 552 °C ×2 — 566 HV10 · 인장 1820–1870 MPa · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Colibrium Additive M2 Series 5 H13, 1010 °C + 552 °C ×2 — 566 HV10 · 인장 1820–1870 MPa · https://www.colibriumadditive.com/sites/default/files/M2SERIES5_H13_400W_CMDS_20241111_RevA.pdf"
+  },
+  "MET-0765": {
+   "hardness_src": { "scale": "HV", "value": 282, "range": [274, 290], "kind": "other_maker", "src": "Sandvik Osprey 2507, LPBF 열처리 — 282 ± 8 HV (ISO 6507-1) · 인장 923–956 MPa · 고용화 1040–1110 °C · https://www.metalpowder.sandvik/siteassets/metal-powder/datasheets/new-datasheets-am/osprey-2507.pdf" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Sandvik Osprey 2507, LPBF 열처리 — 282 ± 8 HV (ISO 6507-1) · 인장 923–956 MPa · 고용화 1040–1110 °C · https://www.metalpowder.sandvik/siteassets/metal-powder/datasheets/new-datasheets-am/osprey-2507.pdf"
+  },
+  "MET-1059": {
+   "hardness_src": { "scale": "HV", "value": 231, "range": [190, 253], "kind": "other_maker", "src": "Oerlikon MetcoAdd 6022A, HIP 1155 °C·140 MPa·3 h — 190 ± 9 HV10 · https://oerlikon.widen.net/content/gq83xghucw/pdf/DSM-0289_AM_NiCrMo_Superalloy.pdf · Yan, Oregon State Univ. 학위논문, HIP 1163 °C·120 MPa·3 h — 231 · 253 HV0.5 · https://ir.library.oregonstate.edu/downloads/jm214w783 · 세 값의 중앙값" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+   "src": "Oerlikon MetcoAdd 6022A, HIP 1155 °C·140 MPa·3 h — 190 ± 9 HV10 · https://oerlikon.widen.net/content/gq83xghucw/pdf/DSM-0289_AM_NiCrMo_Superalloy.pdf · Yan, Oregon State Univ. 학위논문, HIP 1163 °C·120 MPa·3 h — 231 · 253 HV0.5 · https://ir.library.oregonstate.edu/downloads/jm214w783 · 세 값의 중앙값"
+  },
+  "MET-1060": {
+   "hardness_src": { "scale": "HV", "value": 170, "range": [164, 172], "kind": "literature", "src": "LPBF Hastelloy X, HIP 1160 °C·100 MPa·4 h — 170 · 172 HV2 (https://doi.org/10.3390/app15179844) · HIP 1160 °C·103 MPa·4 h — 84 HRB, ASTM E140 Table 3 으로 164 HV (https://pmc.ncbi.nlm.nih.gov/articles/PMC6385161/)" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 같은 열처리를 한 LPBF 논문 값을 쓴다.",
+   "src": "LPBF Hastelloy X, HIP 1160 °C·100 MPa·4 h — 170 · 172 HV2 (https://doi.org/10.3390/app15179844) · HIP 1160 °C·103 MPa·4 h — 84 HRB, ASTM E140 Table 3 으로 164 HV (https://pmc.ncbi.nlm.nih.gov/articles/PMC6385161/)"
+  },
+  "MET-1063": {
+   "hardness_src": { "scale": "HV", "value": 477, "range": [446, 525], "kind": "literature", "src": "LPBF IN718, 1065 °C + 720/620 °C 2단 Aging — 477 ± 7 HV (https://www.jmst.org/article/2019/1005-0302/1005-0302-35-6-1153.shtml) · 1080 °C·1–7 h + 980 °C + 720/620 °C — 454–525 HV0.5 (https://doi.org/10.3390/met11010144) · 1080 °C·1.5 h + 980 °C·1 h + 720/620 °C — 446 · 487 HV (https://doi.org/10.3390/ma17030622) · 세 연구의 중앙값" },
+   "basis": "이 상태의 데이터시트에 경도가 없어, 같은 열처리를 한 LPBF 논문 값을 쓴다.",
+   "src": "LPBF IN718, 1065 °C + 720/620 °C 2단 Aging — 477 ± 7 HV (https://www.jmst.org/article/2019/1005-0302/1005-0302-35-6-1153.shtml) · 1080 °C·1–7 h + 980 °C + 720/620 °C — 454–525 HV0.5 (https://doi.org/10.3390/met11010144) · 1080 °C·1.5 h + 980 °C·1 h + 720/620 °C — 446 · 487 HV (https://doi.org/10.3390/ma17030622) · 세 연구의 중앙값"
+  },
+  "MET-0336": {
+   "hardness_src": { "scale": "HV", "value": 350, "kind": "literature", "src": "LPBF CoCrMo, HIP 1200 °C·102 MPa·4 h — 약 350 HV1(그래프에서 읽음, 인장 약 970 MPa, As-built 약 375 HV1) · https://doi.org/10.1002/adem.202100928 · 비교: Carpenter CCM-MC HIP + Annealed 31 HRC (인장 1117 MPa) · https://additiveplus.com/cobalt-chrome-powder-for-3d-printing-f75-vs-f3213/" },
+   "basis": "묶인 시트(3D Systems CoCrF75)는 인장이 거의 같은 Anneal(1030 MPa)과 HIP(1020 MPa)의 경도를 25 · 39 HRC 로 적어 서로 맞지 않는다. 같은 HIP 를 한 LPBF 논문 값을 쓴다.",
+   "src": "LPBF CoCrMo, HIP 1200 °C·102 MPa·4 h — 약 350 HV1(그래프에서 읽음, 인장 약 970 MPa, As-built 약 375 HV1) · https://doi.org/10.1002/adem.202100928 · 비교: Carpenter CCM-MC HIP + Annealed 31 HRC (인장 1117 MPa) · https://additiveplus.com/cobalt-chrome-powder-for-3d-printing-f75-vs-f3213/"
+  },
+  "MET-0066": {
+   "hardness_src": { "scale": "HRC", "value": 42, "range": [35, 43], "family": "steel", "src": "EOS CaseHardeningSteel 20MnCr5 Core MDS 의 봉 중심 경도 그래프 — 지름 5 mm 42 HRC · 2 mm 43 HRC · 20 mm 38.5 HRC · 50 mm 이상 35 HRC · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CaseHardeningSteel_20MnCr5/Material_DataSheet_EOS_CaseHardeningSteel_20MnCr5_Core_en.pdf" },
+   "basis": "경도 공백 — 제조사 시트는 봉 지름에 따른 중심 경도를 그래프로 준다. 대표값은 인장 시편 굵기에 가까운 지름 5 mm, 범위는 2–60 mm.",
+   "src": "EOS CaseHardeningSteel 20MnCr5 Core MDS · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_CaseHardeningSteel_20MnCr5/Material_DataSheet_EOS_CaseHardeningSteel_20MnCr5_Core_en.pdf"
+  },
   "MET-1044": {
+   "hardness_src": { "scale": "HB", "value": 113.5, "range": [112, 115], "family": "aluminum", "src": "EOS Aluminium Al2139 AM (M 290 · M 400-4) As Manufactured — 112 · 115 HBW 2.5/62.5 (EN ISO 6506-1) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um" },
    "density": 2.84,
    "basis": "제조사 시트의 부품 밀도 ≥ 2.84 g/cm³ (ISO 3369).",
    "src": "EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am"
   },
   "MET-1045": {
+   "hardness_src": { "scale": "HB", "value": 165, "range": [162, 168], "family": "aluminum", "keep": true, "src": "EOS Aluminium Al2139 AM (M 290 · M 400-4) Heat Treated — 162 · 168 HBW 2.5/62.5 (EN ISO 6506-1) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um" },
    "density": 2.84,
    "basis": "제조사 시트의 부품 밀도 ≥ 2.84 g/cm³ (ISO 3369).",
    "src": "EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am"
@@ -24,6 +111,7 @@
    "src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
   },
   "MET-1041": {
+   "hardness_src": { "scale": "HV", "value": 151, "range": [144, 152], "kind": "literature", "src": "LPBF A20X(A205) 용체화 + 190 °C Aging — 505 °C·2 h + 530 °C·4 h + 190 °C·5 h 151 ± 1 HV0.5 (Colorado School of Mines 학위논문, https://repository.mines.edu/server/api/core/bitstreams/9fa2fd1c-823a-4e6d-aca6-cdf9ccba2760/content) · 190 °C·6 h 약 152 HV (https://www.sciencedirect.com/science/article/pii/S0264127522011893) · 190 °C·4 h 약 144 HV (https://www.sciencedirect.com/science/article/pii/S2352492824009590) · 세 값의 중앙값 · 분말 제조사 ECKART 의 T7 최소값은 140 HV" },
    "max_service_temp": 190,
    "basis": "제조사가 밝힌 고온 사용 한계 190 °C.",
    "src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
@@ -205,6 +293,7 @@
    "src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 'Physical and Chemical Properties' · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf"
   },
   "MET-0163": {
+   "hardness_src": { "scale": "HRB", "value": 60, "range": [58, 62], "family": "aluminum", "kind": "other_maker", "src": "Elementum 3D A6061-RAM2 T6, EOS M 290 — 60 ± 2 HRB (ASTM E18) · 인장 331 MPa · https://www.elementum3d.com/wp-content/uploads/2025/12/A6061-RAM2-2-pg-Web-Event-Data-Sheets-2025-12-18.pdf" },
    "density": 2.74,
    "modulus": 76,
    "thermal_conductivity": 144,
@@ -229,6 +318,7 @@
    "src": "Dentaurum remanium star CL Gebrauchsanweisung 989-803-35 (2026-04) · https://www.dentaurum.com/files/989-803-35_2026-04.pdf"
   },
   "MET-1074": {
+   "hardness_src": { "scale": "HV", "value": 426, "range": [419, 433], "kind": "other_maker", "src": "Oerlikon MetcoAdd 15-5PH-A, LPBF, 1038 °C·1 h + 900 °F·1 h — 426 ± 7 HV (ASTM E384) · 인장 1334–1354 MPa · https://www.oerlikon.com/ecoma/files/DSM-0302_AM_15-5PH_SS.pdf" },
    "density": 7.8,
    "modulus": 198,
    "thermal_conductivity": 17.9,
@@ -255,9 +345,9 @@
    "src": "ATI Vanadium technical data sheet (https://www.atimaterials.com/Products/Documents/datasheets/niobium-hafnium-tantalum-vanadium/vanadium/vanadium_v1.pdf) · MatWeb 'Vanadium, V; Vacuum Annealed Sheet'"
   },
   "MET-0764": {
-   "hardness": null,
-   "basis": "LPBF Superduplex as-built 의 HV 190 은 같은 행의 UTS 1238 MPa 와 양립하지 않는다(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖; UTS 1238 이면 HV ~375 대). LPBF 2507 as-built 문헌 경도도 HV 374~417 이다. 원 행(Renishaw RenAM 500 as-built)의 경도는 다른 값으로 바꿀 근거가 없어 비운다 — 인장 값은 유지.",
-   "src": "NSLMDB Superduplex Stainless vendors 'Renishaw [RenAM 500 series] @ as-built' · 대조: Springer SN Appl. Sci. 2026 (LPBF 2507 as-built ~374-381 HV) · ISO 18265"
+   "hardness_src": { "scale": "HV", "value": 408, "range": [369, 450], "kind": "literature", "src": "LPBF 2507 As-built 다섯 연구의 중앙값 — 369 ± 2 HV0.3 (https://www.mdpi.com/2073-8994/18/1/198) · 374 · 381 HV (https://link.springer.com/article/10.1007/s42452-026-08743-6) · 408 · 448 · 450 HV (리뷰의 표, https://www.mdpi.com/2075-4701/13/5/949)" },
+   "basis": "묶인 시트(Renishaw RenAM 500)의 190 HV 는 같은 행의 UTS 1238 MPa 와 양립하지 않아(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖) 같은 상태의 LPBF 논문 값을 쓴다. 인장 값은 유지.",
+   "src": "LPBF 2507 As-built 다섯 연구의 중앙값 — 369 ± 2 HV0.3 (https://www.mdpi.com/2073-8994/18/1/198) · 374 · 381 HV (https://link.springer.com/article/10.1007/s42452-026-08743-6) · 408 · 448 · 450 HV (리뷰의 표, https://www.mdpi.com/2075-4701/13/5/949) · ISO 18265"
   },
   "MET-1036": {
    "max_service_temp": 200,
@@ -2467,11 +2557,13 @@
    "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
   },
   "MET-0864": {
+   "hardness_src": { "scale": "HRB", "value": 80, "range": [75, 85], "keep": true, "src": "3D Systems LaserForm Ti Gr1 (A) After HIP — 80 ± 5 HRB (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf" },
    "electrical_conductivity": 3.8,
    "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
    "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
   },
   "MET-1078": {
+   "hardness_src": { "scale": "HRB", "value": 85, "range": [80, 90], "keep": true, "src": "3D Systems LaserForm Ti Gr1 (A) After Stress Relief — 85 ± 5 HRB (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf" },
    "electrical_conductivity": 3.8,
    "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
    "src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)"
@@ -2592,6 +2684,7 @@
    "src": "Special Metals Nickel 200/201 bulletin (융점 1435–1446 °C · 비열 456 J/kg·°C · 상용 315 °C 이하) · Alloy Wire Nickel 200 (9.6 µΩ·cm · 70.2 W/m·°C)"
   },
   "MET-0498": {
+   "hardness_src": { "scale": "HV", "value": 158, "range": [140, 176], "kind": "literature", "src": "LPBF 순니켈 As-built 연구 3건 — 154–163 HV0.5 (https://doi.org/10.1051/matecconf/202440605002) · 140–160 HV0.5 (https://doi.org/10.1108/RPJ-01-2016-0006) · 148–176 HV (Yue 등). 대표값은 첫 연구의 가운데" },
    "electrical_conductivity": 20.3,
    "thermal_conductivity": 79.3,
    "melting_point": 1446,
@@ -2759,6 +2852,7 @@
    "src": "EOS Aluminium AlF357 M 290 30 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alf357-eos-m-290-30um"
   },
   "MET-0223": {
+   "hardness_src": { "scale": "HV", "value": 116, "range": [107, 132], "kind": "literature", "src": "LPBF AlSi7Mg T6 논문 3건의 중앙값 — 530 °C·6 h + 160 °C·6 h 107–113 HV (SFF Symposium 2023) · Stress relief + T6 116 HV0.1 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7177632/) · 540 °C·15 min + 170 °C·6 h 132 HV (https://pmc.ncbi.nlm.nih.gov/articles/PMC8539949/)" },
    "thermal_conductivity": 150,
    "electrical_conductivity": 38,
    "basis": "EOS AlF357 T6 — 열전도 150 W/m·K, 전기전도 35–40 %IACS.",
@@ -2796,6 +2890,7 @@
    "src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
   },
   "MET-0174": {
+   "hardness_src": { "scale": "HB", "value": 97, "range": [95, 99], "family": "aluminum", "src": "EOS Aluminium Constellium CP1 (M 290 · M 400-4, 60 µm) Heat Treated — 95 · 99 HBW 2.5/62.5 (EN ISO 6506) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-constellium-cp1-eos-m-290-60um" },
    "thermal_conductivity": 187,
    "electrical_conductivity": 46,
    "basis": "400 °C·4 h — 열전도 187 W/m·K(Constellium), 전기전도 46 %IACS(EOS).",
@@ -2808,6 +2903,7 @@
    "src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · Nikon SLM Aheadd CP1 MDS"
   },
   "MET-1043": {
+   "hardness_src": { "scale": "HV", "value": 100.5, "range": [98, 103], "kind": "other_maker", "src": "Nikon SLM Aheadd CP1, 400 °C·4 h — 98 · 103 HV5 · 인장 290–315 MPa · https://nikon-slm-solutions.com/wp-content/uploads/2024/07/MDS-Aheadd-CP1-2026-6-1-EN.pdf" },
    "thermal_conductivity": 187,
    "electrical_conductivity": 48,
    "basis": "열처리 후 — 열전도 187 W/m·K(Constellium 400 °C·4 h), 전기전도 28 MS/m(3D Systems SR).",

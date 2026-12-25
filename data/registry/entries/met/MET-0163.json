@@ -62,7 +62,18 @@
       "confidence": "handbook",
       "provenance": "교정: Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf · 3D Systems Certified A6061-RAM2 (A) MDS · https://www.3dsystems.com/sites/default/files/2024-07/3d-systems-certified-a6061-ram2-a-mds-letter-us-web.pdf"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 114,
+      "typical": 117,
+      "max": 119,
+      "confidence": "handbook",
+      "provenance": "교정: Elementum 3D A6061-RAM2 T6, EOS M 290 — 60 ± 2 HRB (ASTM E18) · 인장 331 MPa · https://www.elementum3d.com/wp-content/uploads/2025/12/A6061-RAM2-2-pg-Web-Event-Data-Sheets-2025-12-18.pdf",
+      "scale": "HV",
+      "source_scale": "HRB",
+      "source_value": 60,
+      "conversion": "ASTM E140-12b Table 9",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 144,
       "typical": 144,
@@ -198,7 +209,7 @@
       338.5,
       15,
       76,
-      null,
+      117,
       144
     ]
   ],
@@ -260,7 +271,7 @@
   "uts": 338.5,
   "elongation": 15,
   "modulus": 76,
-  "hardness": null,
+  "hardness": 117,
   "thermal_conductivity": 144,
   "impact_strength": 13,
   "manufacturer": "3D Systems",
@@ -383,6 +394,12 @@
       },
       "had_scalar": true,
       "val_scalar": 43
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
     },
     "_basis": "MET-0162 와 같은 합금(T6) — 밀도·탄성계수는 조성 성질이라 열처리와 무관. · 열전도 144 W/m·K(Elementum 3D 시험값), 전기전도 20 MS/m(ASTM B193).",
     "_src": "Elementum 3D A6061-RAM2 Materials Data Sheet Rev 2022-07-26 · https://mma.prnewswire.com/media/2339000/A6061_RAM2_Data_Sheet.pdf · 3D Systems Certified A6061-RAM2 (A) MDS · https://www.3dsystems.com/sites/default/files/2024-07/3d-systems-certified-a6061-ram2-a-mds-letter-us-web.pdf",

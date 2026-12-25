@@ -93,7 +93,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 420,
+      "typical": 431.5,
+      "max": 443,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium Additive X Line 2000R Nickel 718, HIP 1160 °C + 980 °C·1 h + 720/620 °C Aging — 443 HV10 · Nikon SLM IN718 HIP + Solution + Age — 420 HV · https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 11.4,
       "max": 11.4,
@@ -250,7 +257,7 @@
       1341,
       21,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -259,7 +266,7 @@
       1290,
       22.4,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -268,7 +275,7 @@
       1350,
       21.3,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -277,7 +284,7 @@
       1343,
       20.6,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -286,7 +293,7 @@
       1341,
       20.6,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -295,7 +302,7 @@
       1307,
       22.6,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -304,7 +311,7 @@
       1329,
       18.8,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -313,7 +320,7 @@
       1273,
       22.9,
       200,
-      null,
+      431.5,
       11.4
     ],
     [
@@ -322,7 +329,7 @@
       1237,
       22.1,
       200,
-      null,
+      431.5,
       11.4
     ]
   ],
@@ -444,7 +451,7 @@
   "uts": 1322,
   "elongation": 20.6,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 431.5,
   "thermal_conductivity": 11.4,
   "impact_strength": 40,
   "manufacturer": "GE Additive, EOS, 3D Systems, BLT, Velo3D, Nikon SLM Solutions, Renishaw",
@@ -579,6 +586,99 @@
         "AMS 5662",
         "GH4169",
         "NC19FeNb"
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Colibrium Additive X Line 2000R Nickel 718, HIP 1160 °C + 980 °C·1 h + 720/620 °C Aging — 443 HV10 · Nikon SLM IN718 HIP + Solution + Age — 420 HV · https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf",
+    "points": {
+      "from": [
+        [
+          8.19,
+          1089,
+          1341,
+          21,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1050.5,
+          1290,
+          22.4,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1093,
+          1350,
+          21.3,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1103,
+          1343,
+          20.6,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1086,
+          1341,
+          20.6,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1060,
+          1307,
+          22.6,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1089,
+          1329,
+          18.8,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1041,
+          1273,
+          22.9,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          989,
+          1237,
+          22.1,
+          200,
+          null,
+          11.4
+        ]
       ]
     },
     "fields": {

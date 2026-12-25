@@ -62,7 +62,13 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 405,
+      "typical": 411,
+      "max": 417,
+      "confidence": "handbook",
+      "provenance": "교정: EOS NickelAlloy IN738 (M 290 · M 400-4, 40 µm) Heat Treated — 417 · 405 HV10 · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-290-40um"
+    },
     "thermal_conductivity": {
       "min": 11,
       "max": 11,
@@ -247,7 +253,7 @@
       1272.5,
       6.2,
       200,
-      null,
+      411,
       11
     ],
     [
@@ -256,7 +262,7 @@
       1319.5,
       10,
       200,
-      null,
+      411,
       11
     ],
     [
@@ -265,7 +271,7 @@
       1275,
       5.4,
       200,
-      null,
+      411,
       11
     ],
     [
@@ -274,7 +280,7 @@
       1295,
       9.2,
       200,
-      null,
+      411,
       11
     ],
     [
@@ -283,7 +289,7 @@
       1270,
       6.9,
       200,
-      null,
+      411,
       11
     ],
     [
@@ -292,7 +298,7 @@
       1344,
       10.8,
       200,
-      null,
+      411,
       11
     ]
   ],
@@ -376,7 +382,7 @@
   "uts": 1295,
   "elongation": 6.9,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 411,
   "thermal_conductivity": 11,
   "impact_strength": 16,
   "manufacturer": "EOS",
@@ -480,6 +486,72 @@
           "url": "https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-nickelalloy-in738",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "EOS NickelAlloy IN738 (M 290 · M 400-4, 40 µm) Heat Treated — 417 · 405 HV10 · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in738-eos-m-290-40um",
+    "points": {
+      "from": [
+        [
+          8.11,
+          984.5,
+          1272.5,
+          6.2,
+          200,
+          null,
+          11
+        ],
+        [
+          8.11,
+          926,
+          1319.5,
+          10,
+          200,
+          null,
+          11
+        ],
+        [
+          8.11,
+          1005,
+          1275,
+          5.4,
+          200,
+          null,
+          11
+        ],
+        [
+          8.11,
+          935,
+          1295,
+          9.2,
+          200,
+          null,
+          11
+        ],
+        [
+          8.11,
+          964,
+          1270,
+          6.9,
+          200,
+          null,
+          11
+        ],
+        [
+          8.11,
+          917,
+          1344,
+          10.8,
+          200,
+          null,
+          11
+        ]
       ]
     },
     "fields": {

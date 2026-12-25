@@ -56,7 +56,18 @@
       "confidence": "measured"
     },
     "modulus": null,
-    "hardness": null,
+    "hardness": {
+      "min": 162,
+      "typical": 165,
+      "max": 168,
+      "confidence": "handbook",
+      "provenance": "교정: EOS Aluminium Al2139 AM (M 290 · M 400-4) Heat Treated — 162 · 168 HBW 2.5/62.5 (EN ISO 6506-1) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-290-60um",
+      "scale": "HB",
+      "source_scale": "HB",
+      "source_value": 165,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기"
+    },
     "thermal_conductivity": null,
     "fatigue_strength": {
       "min": 138,
@@ -197,7 +208,7 @@
       540,
       6,
       null,
-      null,
+      165,
       null
     ]
   ],
@@ -271,7 +282,7 @@
   "uts": 540,
   "elongation": 6,
   "modulus": null,
-  "hardness": null,
+  "hardness": 165,
   "thermal_conductivity": null,
   "impact_strength": 10,
   "manufacturer": "EOS",
@@ -328,6 +339,12 @@
       ]
     },
     "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "hardness": {
       "had_range": true,
       "val_range": null,
       "had_scalar": true,

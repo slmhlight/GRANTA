@@ -73,7 +73,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 111,
+      "typical": 113,
+      "max": 116,
+      "confidence": "handbook",
+      "provenance": "교정: EOS Aluminium Constellium CP1 (M 290 · M 400-4, 60 µm) Heat Treated — 95 · 99 HBW 2.5/62.5 (EN ISO 6506) · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-constellium-cp1-eos-m-290-60um",
+      "scale": "HV",
+      "source_scale": "HB",
+      "source_value": 97,
+      "conversion": "ASTM E140-12b Table 9"
+    },
     "thermal_conductivity": {
       "min": 187,
       "typical": 187,
@@ -220,7 +230,7 @@
       332.5,
       12.5,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -229,7 +239,7 @@
       335,
       10.5,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -238,7 +248,7 @@
       335,
       17.6,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -247,7 +257,7 @@
       306,
       14.1,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -256,7 +266,7 @@
       340,
       12,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -265,7 +275,7 @@
       340,
       10,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -274,7 +284,7 @@
       325,
       13,
       71,
-      null,
+      113,
       187
     ],
     [
@@ -283,7 +293,7 @@
       330,
       11,
       71,
-      null,
+      113,
       187
     ]
   ],
@@ -387,7 +397,7 @@
   "uts": 332.5,
   "elongation": 13,
   "modulus": 71,
-  "hardness": null,
+  "hardness": 113,
   "thermal_conductivity": 187,
   "impact_strength": 10,
   "manufacturer": "Velo3D, Nikon SLM Solutions, EOS, 3D Systems",
@@ -469,6 +479,12 @@
       },
       "had_scalar": true,
       "val_scalar": 40
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
     },
     "_basis": "400 °C·4 h — 열전도 187 W/m·K(Constellium), 전기전도 46 %IACS(EOS).",
     "_src": "Constellium Aheadd CP1 product sheet · https://emetal3d.com.au/wp-content/uploads/2024/12/AHEADD_CP1_20-63_Product_Sheet_EN_261023_csuad5.pdf · EOS Aluminium Constellium CP1",

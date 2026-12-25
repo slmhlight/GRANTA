@@ -63,7 +63,18 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 75,
+      "typical": 80,
+      "max": 85,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm Ti Gr1 (A) After HIP — 80 ± 5 HRB (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr1%28a%29-datasheet-usen-2020-06-02-a-print.pdf",
+      "scale": "HRB",
+      "source_scale": "HRB",
+      "source_value": 80,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기"
+    },
     "thermal_conductivity": {
       "min": 21.9,
       "max": 21.9,
@@ -213,7 +224,34 @@
       460,
       36,
       103,
-      null,
+      80,
+      21.9
+    ],
+    [
+      4.51,
+      340,
+      460,
+      36,
+      103,
+      80,
+      21.9
+    ],
+    [
+      4.51,
+      340,
+      460,
+      36,
+      103,
+      80,
+      21.9
+    ],
+    [
+      4.51,
+      340,
+      460,
+      36,
+      103,
+      80,
       21.9
     ]
   ],
@@ -260,7 +298,7 @@
   "uts": 460,
   "elongation": 36,
   "modulus": 103,
-  "hardness": null,
+  "hardness": 80,
   "thermal_conductivity": 21.9,
   "impact_strength": 22,
   "manufacturer": "BLT, 3D Systems",
@@ -330,6 +368,12 @@
       },
       "had_scalar": true,
       "val_scalar": 1.5
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
     },
     "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. %IACS 1.5 는 티타늄 합금 일반값으로 CP Ti 의 절반 이하였다. 비저항 45 µΩ·cm 를 %IACS 로 환산.",
     "_src": "TIMET TIMETAL 35A (ASTM Grade 1) data sheet (Electrical Resistivity 0.45 µΩ·m · Thermal Conductivity 21.97 W/m·K)",

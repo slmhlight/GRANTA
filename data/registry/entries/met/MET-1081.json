@@ -91,7 +91,19 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 35,
+      "typical": 35,
+      "max": 35,
+      "confidence": "handbook",
+      "provenance": "교정: Höganäs forAM Ti6Al4V G23, LPBF, 800 °C·2 h 진공 — 35 HRC · 인장 1040 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g23p-15-53-eg_3326hog.pdf",
+      "scale": "HRC",
+      "source_scale": "HRC",
+      "source_value": 35,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 6.7,
       "max": 6.7,
@@ -249,7 +261,7 @@
       1090,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -258,7 +270,7 @@
       1090,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -267,7 +279,7 @@
       1050,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -276,7 +288,7 @@
       1050,
       15,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -285,7 +297,7 @@
       1100,
       15,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -294,7 +306,7 @@
       1110,
       15,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -303,7 +315,7 @@
       1090,
       15,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -312,7 +324,7 @@
       1090,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -321,7 +333,7 @@
       1100,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -330,7 +342,7 @@
       1150,
       12,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -339,7 +351,7 @@
       1055,
       13,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -348,7 +360,7 @@
       1075,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -357,7 +369,7 @@
       1270,
       8.7,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -366,7 +378,7 @@
       1270,
       8.7,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -375,7 +387,7 @@
       1040,
       14,
       114,
-      null,
+      35,
       6.7
     ],
     [
@@ -384,7 +396,7 @@
       1040,
       14,
       114,
-      null,
+      35,
       6.7
     ]
   ],
@@ -556,7 +568,7 @@
   "uts": 1090,
   "elongation": 14,
   "modulus": 114,
-  "hardness": null,
+  "hardness": 35,
   "thermal_conductivity": 6.7,
   "impact_strength": 20,
   "manufacturer": "3D Systems, GE Additive, EOS, Nikon SLM Solutions, BLT, Velo3D, Renishaw",
@@ -665,6 +677,162 @@
           "url": "https://www.eos.info/metal-solutions/metal-materials/titanium",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Höganäs forAM Ti6Al4V G23, LPBF, 800 °C·2 h 진공 — 35 HRC · 인장 1040 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g23p-15-53-eg_3326hog.pdf",
+    "points": {
+      "from": [
+        [
+          4.43,
+          990,
+          1090,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1010,
+          1090,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          940,
+          1050,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          980,
+          1050,
+          15,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1000,
+          1100,
+          15,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1020,
+          1110,
+          15,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          990,
+          1090,
+          15,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1010,
+          1090,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          990,
+          1100,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1070,
+          1150,
+          12,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          945,
+          1055,
+          13,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          965,
+          1075,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1100,
+          1270,
+          8.7,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          1100,
+          1270,
+          8.7,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          930,
+          1040,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          930,
+          1040,
+          14,
+          114,
+          null,
+          6.7
+        ]
       ]
     }
   }

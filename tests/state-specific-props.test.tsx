@@ -8,6 +8,7 @@ import { propValue } from '@/lib/materials';
 import { fatigueListMark, fatigueCaution, rangeText } from '@/lib/am-literature';
 import { DEFAULT_FILTERS, fatigueFloor } from '@/lib/filter-state';
 import { FatigueListNotice, FatigueMark } from '@/components/FatigueMark';
+import { RangeRow } from '@/components/material-detail/RangeRow';
 import { SPEC_MINIMUMS } from '@/lib/spec-minimums';
 import { validateRequirements } from '@/lib/decision-calcs';
 import { htConditionMultiplier } from '../scripts/pipeline/enrich/ht-condition.mjs';
@@ -60,6 +61,36 @@ describe('상태별 값', () => {
 
   it('Aging 하지 않은 마레이징강은 Aging 재의 값을 물려받지 않는다', () => {
     for (const p of ['fatigue_strength', 'impact_strength'] as const) expect(propValue(by('MET-0953'), p)).not.toBe(propValue(by('MET-0952'), p));
+  });
+});
+
+describe('LPBF 경도', () => {
+  const lpbf = ALL.filter((m) => m.process === 'LPBF' && m.category === 'Metal' && m.ranges?.hardness);
+  const scale = (m: Material) => (m.ranges!.hardness as { scale?: string }).scale ?? 'HV';
+
+  it('자기 데이터시트가 아닌 값에는 출처 종류와 주소가 있다', () => {
+    const outside = lpbf.filter((m) => m.ranges!.hardness!.source_kind);
+    expect(outside.length).toBeGreaterThanOrEqual(14);
+    for (const m of outside) expect(m.ranges!.hardness!.provenance, m.name).toMatch(/https:\/\//);
+    render(<RangeRow label="Hardness" unit="HV" propKey="hardness" range={by('MET-1041').ranges!.hardness} />);
+    expect(screen.getByTestId('source-kind').getAttribute('title')).toContain('Colorado School of Mines');
+  });
+
+  it('환산표가 없는 티타늄 · 코발트는 원래 척도로 둔다', () => {
+    for (const sid of ['MET-0335', 'MET-1051', 'MET-0923', 'MET-0920', 'MET-1081']) expect(scale(by(sid)), sid).toBe('HRC');
+    for (const sid of ['MET-0864', 'MET-1078']) expect(scale(by(sid)), sid).toBe('HRB');
+  });
+
+  it('인장강도와 HV 의 비가 금속에서 나올 수 있는 범위다', () => {
+    const bad = lpbf.filter((m) => scale(m) === 'HV' && propValue(m, 'uts'))
+      .filter((m) => { const r = propValue(m, 'uts')! / propValue(m, 'hardness')!; return r < 2 || r > 5; });
+    expect(bad.map((m) => m.name)).toEqual([]);
+  });
+
+  it('빈 경도를 채워도 강도의 산포가 남는다', () => {
+    const pts = (by('MET-1065') as unknown as { points: (number | null)[][] }).points;
+    expect(new Set(pts.map((r) => r[2])).size).toBeGreaterThan(1);
+    expect(pts.every((r) => r[5] === 431.5)).toBe(true);
   });
 });
 

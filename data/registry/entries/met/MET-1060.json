@@ -75,7 +75,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 164,
+      "typical": 170,
+      "max": 172,
+      "confidence": "handbook",
+      "provenance": "교정: LPBF Hastelloy X, HIP 1160 °C·100 MPa·4 h — 170 · 172 HV2 (https://doi.org/10.3390/app15179844) · HIP 1160 °C·103 MPa·4 h — 84 HRB, ASTM E140 Table 3 으로 164 HV (https://pmc.ncbi.nlm.nih.gov/articles/PMC6385161/)",
+      "source_kind": "literature"
+    },
     "thermal_conductivity": {
       "min": 9.1,
       "max": 9.1,
@@ -227,7 +234,7 @@
       709,
       48.5,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -236,7 +243,7 @@
       694,
       52.4,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -245,7 +252,7 @@
       658,
       57.7,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -254,7 +261,7 @@
       709,
       48.5,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -263,7 +270,7 @@
       694,
       52.4,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -272,7 +279,7 @@
       709,
       48.5,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -281,7 +288,7 @@
       694,
       52.4,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -290,7 +297,7 @@
       709,
       48.5,
       205,
-      null,
+      170,
       9.1
     ],
     [
@@ -299,7 +306,7 @@
       694,
       52.4,
       205,
-      null,
+      170,
       9.1
     ]
   ],
@@ -412,7 +419,7 @@
   "uts": 697,
   "elongation": 51,
   "modulus": 205,
-  "hardness": null,
+  "hardness": 170,
   "thermal_conductivity": 9.1,
   "impact_strength": 110,
   "manufacturer": "GE Additive, EOS, BLT, Velo3D, 3D Systems, Renishaw",
@@ -519,6 +526,99 @@
           "url": "https://www.3dsystems.com/sites/default/files/2023-12/3d-systems-certifiedhxa-mds-letter-us-revb-web.pdf",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 같은 열처리를 한 LPBF 논문 값을 쓴다.",
+    "_src": "LPBF Hastelloy X, HIP 1160 °C·100 MPa·4 h — 170 · 172 HV2 (https://doi.org/10.3390/app15179844) · HIP 1160 °C·103 MPa·4 h — 84 HRB, ASTM E140 Table 3 으로 164 HV (https://pmc.ncbi.nlm.nih.gov/articles/PMC6385161/)",
+    "points": {
+      "from": [
+        [
+          8.22,
+          299,
+          709,
+          48.5,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          286,
+          694,
+          52.4,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          323,
+          658,
+          57.7,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          299,
+          709,
+          48.5,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          286,
+          694,
+          52.4,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          299,
+          709,
+          48.5,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          286,
+          694,
+          52.4,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          299,
+          709,
+          48.5,
+          205,
+          null,
+          9.1
+        ],
+        [
+          8.22,
+          286,
+          694,
+          52.4,
+          205,
+          null,
+          9.1
+        ]
       ]
     }
   }

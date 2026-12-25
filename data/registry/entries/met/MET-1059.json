@@ -63,7 +63,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 190,
+      "typical": 231,
+      "max": 253,
+      "confidence": "handbook",
+      "provenance": "교정: Oerlikon MetcoAdd 6022A, HIP 1155 °C·140 MPa·3 h — 190 ± 9 HV10 · https://oerlikon.widen.net/content/gq83xghucw/pdf/DSM-0289_AM_NiCrMo_Superalloy.pdf · Yan, Oregon State Univ. 학위논문, HIP 1163 °C·120 MPa·3 h — 231 · 253 HV0.5 · https://ir.library.oregonstate.edu/downloads/jm214w783 · 세 값의 중앙값",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 10.1,
       "max": 10.1,
@@ -218,7 +225,7 @@
       716,
       49.9,
       206,
-      null,
+      231,
       10.1
     ],
     [
@@ -227,7 +234,7 @@
       722,
       43.3,
       206,
-      null,
+      231,
       10.1
     ],
     [
@@ -236,7 +243,7 @@
       710,
       56.5,
       206,
-      null,
+      231,
       10.1
     ]
   ],
@@ -295,7 +302,7 @@
   "uts": 716,
   "elongation": 49.9,
   "modulus": 206,
-  "hardness": null,
+  "hardness": 231,
   "thermal_conductivity": 10.1,
   "impact_strength": 60,
   "manufacturer": "Velo3D, EOS",
@@ -356,6 +363,45 @@
           "url": "https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-c22-eos-m-290-40-80um",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Oerlikon MetcoAdd 6022A, HIP 1155 °C·140 MPa·3 h — 190 ± 9 HV10 · https://oerlikon.widen.net/content/gq83xghucw/pdf/DSM-0289_AM_NiCrMo_Superalloy.pdf · Yan, Oregon State Univ. 학위논문, HIP 1163 °C·120 MPa·3 h — 231 · 253 HV0.5 · https://ir.library.oregonstate.edu/downloads/jm214w783 · 세 값의 중앙값",
+    "points": {
+      "from": [
+        [
+          8.69,
+          404.5,
+          716,
+          49.9,
+          206,
+          null,
+          10.1
+        ],
+        [
+          8.69,
+          386,
+          722,
+          43.3,
+          206,
+          null,
+          10.1
+        ],
+        [
+          8.69,
+          423,
+          710,
+          56.5,
+          206,
+          null,
+          10.1
+        ]
       ]
     }
   }

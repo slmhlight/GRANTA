@@ -57,7 +57,17 @@
       "confidence": "measured"
     },
     "modulus": null,
-    "hardness": null,
+    "hardness": {
+      "min": 528,
+      "typical": 544,
+      "max": 560,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems Certified M789 (A) Solution + Aged — 52 ± 1 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2021-08/3d-systems-certified-m789%28a%29-datasheet-usen-2021-08-27-a-print.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 52,
+      "conversion": "ASTM E140-12b Table 1"
+    },
     "thermal_conductivity": null,
     "fatigue_strength": {
       "min": 606,
@@ -205,7 +215,7 @@
       1880,
       11,
       null,
-      null,
+      544,
       null
     ],
     [
@@ -214,7 +224,7 @@
       1835,
       9.5,
       null,
-      null,
+      544,
       null
     ],
     [
@@ -223,7 +233,7 @@
       1880,
       12,
       null,
-      null,
+      544,
       null
     ],
     [
@@ -232,7 +242,7 @@
       1830,
       9,
       null,
-      null,
+      544,
       null
     ],
     [
@@ -241,7 +251,7 @@
       1880,
       10,
       null,
-      null,
+      544,
       null
     ],
     [
@@ -250,7 +260,7 @@
       1840,
       10,
       null,
-      null,
+      544,
       null
     ]
   ],
@@ -330,7 +340,7 @@
   "uts": 1855,
   "elongation": 10,
   "modulus": null,
-  "hardness": null,
+  "hardness": 544,
   "thermal_conductivity": null,
   "impact_strength": 12,
   "manufacturer": "3D Systems, Nikon SLM Solutions",
@@ -385,6 +395,72 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "3D Systems Certified M789 (A) Solution + Aged — 52 ± 1 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2021-08/3d-systems-certified-m789%28a%29-datasheet-usen-2021-08-27-a-print.pdf",
+    "points": {
+      "from": [
+        [
+          7.715,
+          1735,
+          1880,
+          11,
+          null,
+          null,
+          null
+        ],
+        [
+          7.715,
+          1700,
+          1835,
+          9.5,
+          null,
+          null,
+          null
+        ],
+        [
+          7.715,
+          1730,
+          1880,
+          12,
+          null,
+          null,
+          null
+        ],
+        [
+          7.715,
+          1690,
+          1830,
+          9,
+          null,
+          null,
+          null
+        ],
+        [
+          7.715,
+          1740,
+          1880,
+          10,
+          null,
+          null,
+          null
+        ],
+        [
+          7.715,
+          1710,
+          1840,
+          10,
+          null,
+          null,
+          null
+        ]
       ]
     }
   }

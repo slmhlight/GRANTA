@@ -72,7 +72,18 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 32,
+      "typical": 39,
+      "max": 46,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm CoCr (B) After Stress Release — 39 ± 7 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2022-07/3d-systems-laserform-cocr%28b%29-datasheet-usen-2022-07-22-a-print.pdf",
+      "scale": "HRC",
+      "source_scale": "HRC",
+      "source_value": 39,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기"
+    },
     "thermal_conductivity": {
       "min": 13,
       "max": 13,
@@ -219,7 +230,7 @@
       1180,
       12,
       230,
-      null,
+      39,
       13
     ],
     [
@@ -228,7 +239,7 @@
       1080,
       16,
       230,
-      null,
+      39,
       13
     ],
     [
@@ -237,7 +248,7 @@
       1180,
       12,
       230,
-      null,
+      39,
       13
     ],
     [
@@ -246,7 +257,7 @@
       1080,
       16,
       230,
-      null,
+      39,
       13
     ]
   ],
@@ -315,7 +326,7 @@
   "uts": 1150,
   "elongation": 12,
   "modulus": 230,
-  "hardness": null,
+  "hardness": 39,
   "thermal_conductivity": 13,
   "impact_strength": 50,
   "manufacturer": "3D Systems, GE Additive, EOS, Renishaw",
@@ -360,6 +371,54 @@
     "industry_note": {
       "from": null,
       "had": false
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "3D Systems LaserForm CoCr (B) After Stress Release — 39 ± 7 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2022-07/3d-systems-laserform-cocr%28b%29-datasheet-usen-2022-07-22-a-print.pdf",
+    "points": {
+      "from": [
+        [
+          8.3,
+          930,
+          1180,
+          12,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          750,
+          1080,
+          16,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          930,
+          1180,
+          12,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          750,
+          1080,
+          16,
+          230,
+          null,
+          13
+        ]
+      ]
     }
   }
 }

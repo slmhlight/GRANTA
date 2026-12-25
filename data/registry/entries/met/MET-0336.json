@@ -72,7 +72,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 350,
+      "typical": 350,
+      "max": 350,
+      "confidence": "handbook",
+      "provenance": "교정: LPBF CoCrMo, HIP 1200 °C·102 MPa·4 h — 약 350 HV1(그래프에서 읽음, 인장 약 970 MPa, As-built 약 375 HV1) · https://doi.org/10.1002/adem.202100928 · 비교: Carpenter CCM-MC HIP + Annealed 31 HRC (인장 1117 MPa) · https://additiveplus.com/cobalt-chrome-powder-for-3d-printing-f75-vs-f3213/",
+      "source_kind": "literature"
+    },
     "thermal_conductivity": {
       "min": 13,
       "max": 13,
@@ -243,7 +250,7 @@
       1020,
       29,
       230,
-      null,
+      350,
       13
     ],
     [
@@ -252,7 +259,7 @@
       950,
       23,
       230,
-      null,
+      350,
       13
     ],
     [
@@ -261,7 +268,7 @@
       1020,
       29,
       230,
-      null,
+      350,
       13
     ],
     [
@@ -270,7 +277,7 @@
       950,
       23,
       230,
-      null,
+      350,
       13
     ],
     [
@@ -279,7 +286,7 @@
       1320,
       45,
       230,
-      null,
+      350,
       13
     ],
     [
@@ -288,7 +295,7 @@
       1300,
       46,
       230,
-      null,
+      350,
       13
     ]
   ],
@@ -378,7 +385,7 @@
   "uts": 1020,
   "elongation": 29,
   "modulus": 230,
-  "hardness": null,
+  "hardness": 350,
   "thermal_conductivity": 13,
   "impact_strength": 53,
   "manufacturer": "3D Systems, GE Additive, EOS, Renishaw",
@@ -450,6 +457,72 @@
     "industry_note": {
       "from": null,
       "had": false
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 시트(3D Systems CoCrF75)는 인장이 거의 같은 Anneal(1030 MPa)과 HIP(1020 MPa)의 경도를 25 · 39 HRC 로 적어 서로 맞지 않는다. 같은 HIP 를 한 LPBF 논문 값을 쓴다.",
+    "_src": "LPBF CoCrMo, HIP 1200 °C·102 MPa·4 h — 약 350 HV1(그래프에서 읽음, 인장 약 970 MPa, As-built 약 375 HV1) · https://doi.org/10.1002/adem.202100928 · 비교: Carpenter CCM-MC HIP + Annealed 31 HRC (인장 1117 MPa) · https://additiveplus.com/cobalt-chrome-powder-for-3d-printing-f75-vs-f3213/",
+    "points": {
+      "from": [
+        [
+          8.3,
+          510,
+          1020,
+          29,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          475,
+          950,
+          23,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          510,
+          1020,
+          29,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          475,
+          950,
+          23,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          695,
+          1320,
+          45,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          685,
+          1300,
+          46,
+          230,
+          null,
+          13
+        ]
+      ]
     }
   }
 }

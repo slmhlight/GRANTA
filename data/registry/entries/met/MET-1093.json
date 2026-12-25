@@ -93,7 +93,17 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 353,
+      "typical": 353,
+      "max": 353,
+      "confidence": "handbook",
+      "provenance": "교정: EOS NickelAlloy IN718 API (M 290, 40 µm) Heat Treated — 37 HRC (EN ISO 6508) · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-api-eos-m-290-40um",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 37,
+      "conversion": "ASTM E140-12b Table 3"
+    },
     "thermal_conductivity": {
       "min": 11.4,
       "max": 11.4,
@@ -250,7 +260,7 @@
       1267,
       26,
       200,
-      null,
+      353,
       11.4
     ],
     [
@@ -259,7 +269,7 @@
       1236,
       28,
       200,
-      null,
+      353,
       11.4
     ],
     [
@@ -268,7 +278,7 @@
       1267,
       26,
       200,
-      null,
+      353,
       11.4
     ],
     [
@@ -277,7 +287,7 @@
       1236,
       28,
       200,
-      null,
+      353,
       11.4
     ]
   ],
@@ -342,7 +352,7 @@
   "uts": 1267,
   "elongation": 26,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 353,
   "thermal_conductivity": 11.4,
   "impact_strength": 40,
   "manufacturer": "GE Additive, EOS, 3D Systems, BLT, Velo3D, Nikon SLM Solutions, Renishaw",
@@ -477,6 +487,54 @@
         "AMS 5662",
         "GH4169",
         "NC19FeNb"
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "EOS NickelAlloy IN718 API (M 290, 40 µm) Heat Treated — 37 HRC (EN ISO 6508) · https://www.eos.info/metal-solutions/data-sheets/nickel-alloys/pds-eos-nickelalloy-in718-api-eos-m-290-40um",
+    "points": {
+      "from": [
+        [
+          8.19,
+          882,
+          1267,
+          26,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          865,
+          1236,
+          28,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          882,
+          1267,
+          26,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          865,
+          1236,
+          28,
+          200,
+          null,
+          11.4
+        ]
       ]
     },
     "fields": {

@@ -72,7 +72,18 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 34,
+      "typical": 34,
+      "max": 34,
+      "confidence": "handbook",
+      "provenance": "교정: EOS CobaltChrome MP1 (M 290, 40 µm) Heat Treated — 34 HRC, 시편 15개 · https://www.eos.info/metal-solutions/data-sheets/cobaltchrome/pds-eos-cobaltchrome-mp1-eos-m-290-40um",
+      "scale": "HRC",
+      "source_scale": "HRC",
+      "source_value": 34,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기"
+    },
     "thermal_conductivity": {
       "min": 13,
       "max": 13,
@@ -219,7 +230,7 @@
       1190,
       28,
       230,
-      null,
+      34,
       13
     ],
     [
@@ -228,7 +239,7 @@
       1190,
       32,
       230,
-      null,
+      34,
       13
     ],
     [
@@ -237,7 +248,7 @@
       1130,
       28,
       230,
-      null,
+      34,
       13
     ],
     [
@@ -246,7 +257,7 @@
       1140,
       32,
       230,
-      null,
+      34,
       13
     ],
     [
@@ -255,7 +266,7 @@
       1190,
       28,
       230,
-      null,
+      34,
       13
     ],
     [
@@ -264,7 +275,7 @@
       1190,
       30,
       230,
-      null,
+      34,
       13
     ]
   ],
@@ -353,7 +364,7 @@
   "uts": 1190,
   "elongation": 28,
   "modulus": 230,
-  "hardness": null,
+  "hardness": 34,
   "thermal_conductivity": 13,
   "impact_strength": 50,
   "manufacturer": "3D Systems, GE Additive, EOS, Renishaw",
@@ -425,6 +436,72 @@
     "industry_note": {
       "from": null,
       "had": false
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "EOS CobaltChrome MP1 (M 290, 40 µm) Heat Treated — 34 HRC, 시편 15개 · https://www.eos.info/metal-solutions/data-sheets/cobaltchrome/pds-eos-cobaltchrome-mp1-eos-m-290-40um",
+    "points": {
+      "from": [
+        [
+          8.3,
+          670,
+          1190,
+          28,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          660,
+          1190,
+          32,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          640,
+          1130,
+          28,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          630,
+          1140,
+          32,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          670,
+          1190,
+          28,
+          230,
+          null,
+          13
+        ],
+        [
+          8.3,
+          660,
+          1190,
+          30,
+          230,
+          null,
+          13
+        ]
+      ]
     }
   }
 }

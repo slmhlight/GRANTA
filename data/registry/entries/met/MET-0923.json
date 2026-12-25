@@ -72,7 +72,18 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 34,
+      "typical": 36,
+      "max": 38,
+      "confidence": "handbook",
+      "provenance": "교정: 3D Systems LaserForm Ti Gr5 (A) After HIP — 36 ± 2 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr5%28a%29-datasheet-usen-2020-07-24-a-print.pdf",
+      "scale": "HRC",
+      "source_scale": "HRC",
+      "source_value": 36,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기"
+    },
     "thermal_conductivity": {
       "min": 6.7,
       "max": 6.7,
@@ -251,7 +262,7 @@
       1000,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -260,7 +271,7 @@
       1015,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -269,7 +280,7 @@
       1010,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -278,7 +289,7 @@
       1020,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -287,7 +298,7 @@
       1000,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -296,7 +307,7 @@
       1010,
       16,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -305,7 +316,7 @@
       1000,
       15,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -314,7 +325,7 @@
       1020,
       14,
       114,
-      null,
+      36,
       6.7
     ],
     [
@@ -323,7 +334,7 @@
       1001,
       18.8,
       114,
-      null,
+      36,
       6.7
     ]
   ],
@@ -440,7 +451,7 @@
   "uts": 1001,
   "elongation": 16,
   "modulus": 114,
-  "hardness": null,
+  "hardness": 36,
   "thermal_conductivity": 6.7,
   "impact_strength": 22,
   "manufacturer": "EOS, GE Additive, 3D Systems, Velo3D",
@@ -554,6 +565,99 @@
           "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "묶인 데이터시트에 실려 있으나 원자료에서 빠져 있던 경도.",
+    "_src": "3D Systems LaserForm Ti Gr5 (A) After HIP — 36 ± 2 HRC (ASTM E18) · https://www.3dsystems.com/sites/default/files/2020-08/3d-systems-laserform-ti-gr5%28a%29-datasheet-usen-2020-07-24-a-print.pdf",
+    "points": {
+      "from": [
+        [
+          4.43,
+          900,
+          1000,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          915,
+          1015,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          900,
+          1010,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          920,
+          1020,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          890,
+          1000,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          910,
+          1010,
+          16,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          910,
+          1000,
+          15,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          930,
+          1020,
+          14,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          833,
+          1001,
+          18.8,
+          114,
+          null,
+          6.7
+        ]
       ]
     }
   }

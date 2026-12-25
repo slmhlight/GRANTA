@@ -61,7 +61,18 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 345,
+      "typical": 345,
+      "max": 345,
+      "confidence": "handbook",
+      "provenance": "교정: Höganäs forAM 4140 (42CrMo4 대응), LPBF, Quenching + 550 °C Tempering — 35 HRC · 인장 1190–1210 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-4140-20-53-ga_3310hog.pdf",
+      "scale": "HV",
+      "source_scale": "HRC",
+      "source_value": 35,
+      "conversion": "ASTM E140-12b Table 1",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 42.7,
       "max": 42.7,
@@ -224,7 +235,7 @@
       1235,
       11.5,
       210,
-      null,
+      345,
       42.7
     ],
     [
@@ -233,7 +244,7 @@
       1237.5,
       11.5,
       210,
-      null,
+      345,
       42.7
     ],
     [
@@ -242,7 +253,7 @@
       1230,
       11,
       210,
-      null,
+      345,
       42.7
     ],
     [
@@ -251,7 +262,7 @@
       1230,
       11,
       210,
-      null,
+      345,
       42.7
     ],
     [
@@ -260,7 +271,7 @@
       1240,
       12,
       210,
-      null,
+      345,
       42.7
     ],
     [
@@ -269,7 +280,7 @@
       1245,
       12,
       210,
-      null,
+      345,
       42.7
     ]
   ],
@@ -358,7 +369,7 @@
   "uts": 1237.5,
   "elongation": 11.5,
   "modulus": 210,
-  "hardness": null,
+  "hardness": 345,
   "thermal_conductivity": 42.7,
   "impact_strength": 55,
   "manufacturer": "EOS",
@@ -398,5 +409,73 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
-  "industry_note": "UNS G41400 / DIN 1.7225 (42CrMo4) / JIS SCM440 / KS SCM440 — Cr-Mo low-alloy steel (C 0.38-0.43, Cr 0.8-1.1, Mo 0.15-0.25). Crank shafts, gears, axles, ASTM A193 B7 bolts. AM LPBF 의 표준 high-strength steel."
+  "industry_note": "UNS G41400 / DIN 1.7225 (42CrMo4) / JIS SCM440 / KS SCM440 — Cr-Mo low-alloy steel (C 0.38-0.43, Cr 0.8-1.1, Mo 0.15-0.25). Crank shafts, gears, axles, ASTM A193 B7 bolts. AM LPBF 의 표준 high-strength steel.",
+  "_corrections": {
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Höganäs forAM 4140 (42CrMo4 대응), LPBF, Quenching + 550 °C Tempering — 35 HRC · 인장 1190–1210 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-4140-20-53-ga_3310hog.pdf",
+    "points": {
+      "from": [
+        [
+          7.85,
+          1175,
+          1235,
+          11.5,
+          210,
+          null,
+          42.7
+        ],
+        [
+          7.85,
+          1177.5,
+          1237.5,
+          11.5,
+          210,
+          null,
+          42.7
+        ],
+        [
+          7.85,
+          1170,
+          1230,
+          11,
+          210,
+          null,
+          42.7
+        ],
+        [
+          7.85,
+          1170,
+          1230,
+          11,
+          210,
+          null,
+          42.7
+        ],
+        [
+          7.85,
+          1180,
+          1240,
+          12,
+          210,
+          null,
+          42.7
+        ],
+        [
+          7.85,
+          1185,
+          1245,
+          12,
+          210,
+          null,
+          42.7
+        ]
+      ]
+    }
+  }
 }

@@ -72,7 +72,19 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 38,
+      "typical": 38,
+      "max": 38,
+      "confidence": "handbook",
+      "provenance": "교정: Höganäs forAM Ti6Al4V G5, LPBF 60 µm, 800 °C·2 h 진공 — 38 HRC · 인장 1070 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g5-15-53-eg_3316hog.pdf",
+      "scale": "HRC",
+      "source_scale": "HRC",
+      "source_value": 38,
+      "conversion": null,
+      "scale_note": "ASTM E140 표 밖(또는 해당 표 없음) — 환산하지 않고 원 스케일 그대로 표기",
+      "source_kind": "other_maker"
+    },
     "thermal_conductivity": {
       "min": 6.7,
       "max": 6.7,
@@ -227,7 +239,7 @@
       1045,
       19.9,
       114,
-      null,
+      38,
       6.7
     ],
     [
@@ -236,7 +248,7 @@
       1045,
       19.9,
       114,
-      null,
+      38,
       6.7
     ]
   ],
@@ -287,7 +299,7 @@
   "uts": 1045,
   "elongation": 19.9,
   "modulus": 114,
-  "hardness": null,
+  "hardness": 38,
   "thermal_conductivity": 6.7,
   "impact_strength": 20,
   "manufacturer": "EOS, GE Additive, 3D Systems, Velo3D",
@@ -401,6 +413,36 @@
           "url": "https://www.farsoon-gl.com/jhwcl/fs-ti6al4v/",
           "verified": true
         }
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값을 쓴다.",
+    "_src": "Höganäs forAM Ti6Al4V G5, LPBF 60 µm, 800 °C·2 h 진공 — 38 HRC · 인장 1070 MPa · https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-ti6al4v-g5-15-53-eg_3316hog.pdf",
+    "points": {
+      "from": [
+        [
+          4.43,
+          891,
+          1045,
+          19.9,
+          114,
+          null,
+          6.7
+        ],
+        [
+          4.43,
+          891,
+          1045,
+          19.9,
+          114,
+          null,
+          6.7
+        ]
       ]
     }
   }

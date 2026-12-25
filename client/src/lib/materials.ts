@@ -241,6 +241,8 @@ export interface PropertyRange {
   basis_verified?: string;
   /** 같은 합금의 강도가 다른 열처리 상태들이 함께 쓰는 값 — 이 상태를 시험한 근거가 없다. */
   shared_state?: boolean;
+  /** 이 재료에 묶인 데이터시트가 아닌 곳에서 온 값 */
+  source_kind?: 'other_maker' | 'literature';
   /** 이 상태에 맞춰 고쳤지만 가공재를 시험한 값. */
   wrought_ref?: boolean;
   /** E4 — basis 의 근거 규격 (예: "ASTM A240/A240M", "EN 10025-2"). min-spec 표의 std. */

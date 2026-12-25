@@ -229,6 +229,17 @@ ${en ? 'Basis' : '근거'}: ${prov}` : ''}`}
             {en ? 'all states' : '상태 공통'}
           </span>
         )}
+        {range?.source_kind && (
+          <span
+            className="ml-1 text-[10px] px-1 py-px rounded bg-slate-100 text-slate-700 border border-slate-300 font-medium"
+            data-testid="source-kind"
+            title={`${range.source_kind === 'other_maker'
+              ? (en ? "This material's data sheets do not give this property. Value from another maker's LPBF specimens with a matching heat treatment." : '이 재료의 데이터시트에는 없는 물성입니다. 열처리 조건이 맞는 다른 제조사의 LPBF 시편 값입니다.')
+              : (en ? "Not from this material's data sheets. Value from published LPBF studies with a matching condition." : '이 재료의 데이터시트 값이 아니라, 상태가 같은 LPBF 논문 값입니다.')}${prov ? `\n${en ? 'Source' : '출처'}: ${prov}` : ''}`}
+          >
+            {range.source_kind === 'other_maker' ? (en ? 'other maker' : '다른 제조사') : (en ? 'papers' : '논문')}
+          </span>
+        )}
         {/* E4 — 이 값 자체가 규격 하한임을 명시 (평균값 행과 섞이지 않도록) */}
         {isSpecFloor && (
           <span

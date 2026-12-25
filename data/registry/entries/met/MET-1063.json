@@ -93,7 +93,14 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "hardness": null,
+    "hardness": {
+      "min": 446,
+      "typical": 477,
+      "max": 525,
+      "confidence": "handbook",
+      "provenance": "교정: LPBF IN718, 1065 °C + 720/620 °C 2단 Aging — 477 ± 7 HV (https://www.jmst.org/article/2019/1005-0302/1005-0302-35-6-1153.shtml) · 1080 °C·1–7 h + 980 °C + 720/620 °C — 454–525 HV0.5 (https://doi.org/10.3390/met11010144) · 1080 °C·1.5 h + 980 °C·1 h + 720/620 °C — 446 · 487 HV (https://doi.org/10.3390/ma17030622) · 세 연구의 중앙값",
+      "source_kind": "literature"
+    },
     "thermal_conductivity": {
       "min": 11.4,
       "max": 11.4,
@@ -250,7 +257,7 @@
       1520,
       16,
       200,
-      null,
+      477,
       11.4
     ],
     [
@@ -259,7 +266,7 @@
       1440,
       18,
       200,
-      null,
+      477,
       11.4
     ],
     [
@@ -268,7 +275,7 @@
       1520,
       16,
       200,
-      null,
+      477,
       11.4
     ],
     [
@@ -277,7 +284,7 @@
       1440,
       18,
       200,
-      null,
+      477,
       11.4
     ]
   ],
@@ -343,7 +350,7 @@
   "uts": 1480,
   "elongation": 16,
   "modulus": 200,
-  "hardness": null,
+  "hardness": 477,
   "thermal_conductivity": 11.4,
   "impact_strength": 40,
   "manufacturer": "GE Additive, EOS, 3D Systems, BLT, Velo3D, Nikon SLM Solutions, Renishaw",
@@ -478,6 +485,54 @@
         "AMS 5662",
         "GH4169",
         "NC19FeNb"
+      ]
+    },
+    "hardness": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "이 상태의 데이터시트에 경도가 없어, 같은 열처리를 한 LPBF 논문 값을 쓴다.",
+    "_src": "LPBF IN718, 1065 °C + 720/620 °C 2단 Aging — 477 ± 7 HV (https://www.jmst.org/article/2019/1005-0302/1005-0302-35-6-1153.shtml) · 1080 °C·1–7 h + 980 °C + 720/620 °C — 454–525 HV0.5 (https://doi.org/10.3390/met11010144) · 1080 °C·1.5 h + 980 °C·1 h + 720/620 °C — 446 · 487 HV (https://doi.org/10.3390/ma17030622) · 세 연구의 중앙값",
+    "points": {
+      "from": [
+        [
+          8.19,
+          1350,
+          1520,
+          16,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1280,
+          1440,
+          18,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1350,
+          1520,
+          16,
+          200,
+          null,
+          11.4
+        ],
+        [
+          8.19,
+          1280,
+          1440,
+          18,
+          200,
+          null,
+          11.4
+        ]
       ]
     },
     "fields": {

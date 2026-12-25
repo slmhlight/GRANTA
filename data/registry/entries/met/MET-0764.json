@@ -63,6 +63,14 @@
       "n": 1,
       "confidence": "handbook"
     },
+    "hardness": {
+      "min": 369,
+      "typical": 408,
+      "max": 450,
+      "confidence": "handbook",
+      "provenance": "교정: LPBF 2507 As-built 다섯 연구의 중앙값 — 369 ± 2 HV0.3 (https://www.mdpi.com/2073-8994/18/1/198) · 374 · 381 HV (https://link.springer.com/article/10.1007/s42452-026-08743-6) · 408 · 448 · 450 HV (리뷰의 표, https://www.mdpi.com/2075-4701/13/5/949)",
+      "source_kind": "literature"
+    },
     "thermal_conductivity": {
       "min": 14.6,
       "max": 14.6,
@@ -226,7 +234,7 @@
       1206,
       17,
       200,
-      null,
+      408,
       14.6
     ]
   ],
@@ -316,6 +324,7 @@
   "uts": 1206,
   "elongation": 17,
   "modulus": 200,
+  "hardness": 408,
   "thermal_conductivity": 14.6,
   "fatigue_strength": 542.7,
   "impact_strength": 35,
@@ -387,12 +396,10 @@
         "confidence": "handbook"
       },
       "had_scalar": true,
-      "val_scalar": 190,
-      "range_pos": 5,
-      "scalar_pos": 27
+      "val_scalar": 190
     },
-    "_basis": "LPBF Superduplex as-built 의 HV 190 은 같은 행의 UTS 1238 MPa 와 양립하지 않는다(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖; UTS 1238 이면 HV ~375 대). LPBF 2507 as-built 문헌 경도도 HV 374~417 이다. 원 행(Renishaw RenAM 500 as-built)의 경도는 다른 값으로 바꿀 근거가 없어 비운다 — 인장 값은 유지.",
-    "_src": "NSLMDB Superduplex Stainless vendors 'Renishaw [RenAM 500 series] @ as-built' · 대조: Springer SN Appl. Sci. 2026 (LPBF 2507 as-built ~374-381 HV) · ISO 18265",
+    "_basis": "묶인 시트(Renishaw RenAM 500)의 190 HV 는 같은 행의 UTS 1238 MPa 와 양립하지 않아(UTS/HV 6.3 — ISO 18265 강재 상관 2~5 밖) 같은 상태의 LPBF 논문 값을 쓴다. 인장 값은 유지.",
+    "_src": "LPBF 2507 As-built 다섯 연구의 중앙값 — 369 ± 2 HV0.3 (https://www.mdpi.com/2073-8994/18/1/198) · 374 · 381 HV (https://link.springer.com/article/10.1007/s42452-026-08743-6) · 408 · 448 · 450 HV (리뷰의 표, https://www.mdpi.com/2075-4701/13/5/949) · ISO 18265",
     "points": {
       "from": [
         [
