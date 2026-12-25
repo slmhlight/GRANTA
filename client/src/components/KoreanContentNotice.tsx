@@ -19,3 +19,14 @@ export function KoreanContentNotice({ what = 'page' }: { what?: string }) {
     </div>
   );
 }
+
+/** 상세 패널 안의 한국어 해설 앞에 붙는 한 줄. */
+export function KoreanNotesNotice() {
+  const { lang } = useLang();
+  if (lang !== 'en') return null;
+  return (
+    <p lang="en" data-testid="korean-notes-notice" className="text-[10.5px] leading-relaxed text-muted-foreground">
+      Headings, ratings and numbers are in English. The longer notes and development stories are written in Korean.
+    </p>
+  );
+}

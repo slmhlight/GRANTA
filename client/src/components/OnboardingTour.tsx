@@ -10,7 +10,7 @@ import { Link } from 'wouter';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal, MousePointerClick, GitCompareArrows, Rocket, Sparkles, ChevronLeft, ChevronRight, GraduationCap , type LucideIcon } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang, useL } from '@/lib/i18n';
 import { SCENARIO_PRESETS, type ScenarioKey } from '@/lib/scenario-presets';
 import { TOC } from '@/pages/guide/toc';
 import BM from '../../public/build-meta.json';   // AUD F27 — 재료 수는 build-meta(SSOT)에서, 하드코딩 금지
@@ -30,6 +30,7 @@ interface Props {
 
 /* ───────── R61 #8 — Step illustrations (inline SVG, no extra bundle weight) ───────── */
 function IllustWelcome() {
+  const L = useL();
   return (
     <svg viewBox="0 0 200 64" className="w-full h-16">
       <g transform="translate(10 12)">
@@ -46,7 +47,7 @@ function IllustWelcome() {
       <g transform="translate(138 12)">
         <rect width="52" height="40" rx="6" fill="oklch(0.6 0.12 110 / 0.15)" stroke="oklch(0.6 0.12 110)" />
         <text x="26" y="22" textAnchor="middle" fontSize="14" fontWeight="bold" fill="oklch(0.45 0.12 110)">{N_SCENARIOS}</text>
-        <text x="26" y="34" textAnchor="middle" fontSize="7" fill="oklch(0.45 0.12 110)">사례</text>
+        <text x="26" y="34" textAnchor="middle" fontSize="7" fill="oklch(0.45 0.12 110)">{L('사례', 'Cases')}</text>
       </g>
     </svg>
   );
@@ -79,6 +80,7 @@ function IllustFilter() {
   );
 }
 function IllustDetail() {
+  const L = useL();
   return (
     <svg viewBox="0 0 200 60" className="w-full h-16">
       <rect x="100" y="2" width="98" height="56" rx="4" fill="oklch(0.97 0.005 250)" stroke="oklch(0.85 0.012 250)" />
@@ -92,7 +94,7 @@ function IllustDetail() {
       {/* Click pointer */}
       <circle cx="40" cy="30" r="14" fill="none" stroke="oklch(0.55 0.08 220)" strokeWidth="1.5" strokeDasharray="2 2" />
       <path d="M40 30 L48 22 M40 30 L46 38" stroke="oklch(0.55 0.08 220)" strokeWidth="1.5" />
-      <text x="20" y="55" fontSize="8" fill="oklch(0.45 0.04 250)">클릭 →</text>
+      <text x="20" y="55" fontSize="8" fill="oklch(0.45 0.04 250)">{L('클릭 →', 'Click →')}</text>
     </svg>
   );
 }
@@ -208,7 +210,7 @@ export default function OnboardingTour({ open, onClose, onQuickStart }: Props) {
             {cur.title}
           </DialogTitle>
           {/* AUD R16 — 단계 설명을 DialogDescription 으로 연결(스크린리더가 제목 다음에 읽는다). */}
-          <DialogDescription className="sr-only">{`온보딩 ${step + 1}/${STEPS.length} — ${cur.title}`}</DialogDescription>
+          <DialogDescription className="sr-only">{`${lang === 'en' ? 'Tour' : '온보딩'} ${step + 1}/${STEPS.length} — ${cur.title}`}</DialogDescription>
         </DialogHeader>
         {/* R61 #8 — Step illustration */}
         <div className="rounded-md border border-border bg-muted/30 p-2">

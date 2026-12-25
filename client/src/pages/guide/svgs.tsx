@@ -3,6 +3,11 @@
  * Guide.tsx 가 너무 커서 분리. 시각 자료 위주이므로 한 파일에 묶음 (전부 export, named import 로 사용).
  */
 
+import { useL } from '@/lib/i18n';
+
+/** 사례 카드 그림은 탐색기의 영어 화면에도 나온다. */
+const Txt = ({ ko, en }: { ko: string; en: string }) => <>{useL()(ko, en)}</>;
+
 const stroke = 'stroke-foreground/70';
 const accent = 'stroke-accent';
 const force = 'stroke-rose-500';
@@ -30,7 +35,7 @@ export const SvgShaft = () => (
     <g className={stroke} strokeWidth="1.5" fill="none"><rect x="22" y="32" width="10" height="30" /><rect x="88" y="32" width="10" height="30" /></g>
     <path d="M 60 30 a 14 14 0 1 1 -10 6" className={accent} strokeWidth="1.5" fill="none" />
     <polygon points="48,32 52,38 56,32" className="fill-accent" />
-    <text x="14" y="80" fontSize="9" className="fill-rose-500 svg-text-bg-sm">±σ 반복</text>
+    <text x="14" y="80" fontSize="9" className="fill-rose-500 svg-text-bg-sm"><Txt ko="±σ 반복" en="cyclic ±σ" /></text>
   </svg>
 );
 export const SvgPrecision = () => (
@@ -168,7 +173,7 @@ export const SvgFastener = () => (
     {/* 너트 */}
     <polygon points="68,52 80,46 92,52 92,62 80,68 68,62" className={`fill-foreground/10 ${stroke}`} strokeWidth="1.5" />
     <circle cx="80" cy="57" r="5" className="fill-background" stroke="none" />
-    <text x="14" y="84" fontSize="9" className="fill-foreground/70 svg-text-bg-sm">UTS · σy · 등급</text>
+    <text x="14" y="84" fontSize="9" className="fill-foreground/70 svg-text-bg-sm"><Txt ko="UTS · σy · 등급" en="UTS · σy · grade" /></text>
   </svg>
 );
 export const SvgDieMold = () => (
@@ -179,7 +184,7 @@ export const SvgDieMold = () => (
     <rect x="14" y="60" width="92" height="22" className={`fill-foreground/15 ${stroke}`} strokeWidth="1.5" />
     {/* 분할선 */}
     <line x1="14" y1="50" x2="106" y2="50" strokeDasharray="3 2" className="stroke-accent/60" strokeWidth="1" />
-    <text x="60" y="14" textAnchor="middle" fontSize="8" className="fill-foreground/70 svg-text-bg-sm">HV ≥ 600 · 인성</text>
+    <text x="60" y="14" textAnchor="middle" fontSize="8" className="fill-foreground/70 svg-text-bg-sm"><Txt ko="HV ≥ 600 · 인성" en="HV ≥ 600 · toughness" /></text>
   </svg>
 );
 

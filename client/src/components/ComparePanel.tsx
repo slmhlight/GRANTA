@@ -5,7 +5,7 @@
  */
 
 import { useState, useMemo, useRef } from 'react';
-import { useT, useLang } from '@/lib/i18n';
+import { useT, useLang, useL } from '@/lib/i18n';
 import { X, SlidersHorizontal, ArrowUp, ArrowDown, Download, FileImage, Hexagon, Table as TableIcon, ChevronDown, ChevronUp, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuCheckboxItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
@@ -36,11 +36,11 @@ interface ComparePanelProps {
 const DEFAULT_COLS = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'price_per_kg', 'total_cost_estimate', 'popularity'];
 /* R209 C-1 — (lang === 'en' ? 'lower is better' : '작을수록 우수') 물성 (AshbyChartPlotly PROP_DIR 과 동일). 인-셀 막대를 역전. */
 type WeightKey = 'strength' | 'stiffness' | 'light' | 'cheap';
-const WEIGHT_FACTORS: { key: WeightKey; label: string }[] = [
-  { key: 'strength', label: '강도 σy' },
-  { key: 'stiffness', label: '강성 E' },
-  { key: 'light', label: '경량 1/ρ' },
-  { key: 'cheap', label: '저가 1/$' },
+const WEIGHT_FACTORS: { key: WeightKey; label: string; en: string }[] = [
+  { key: 'strength', label: '강도 σy', en: 'Strength σy' },
+  { key: 'stiffness', label: '강성 E', en: 'Stiffness E' },
+  { key: 'light', label: '경량 1/ρ', en: 'Light 1/ρ' },
+  { key: 'cheap', label: '저가 1/$', en: 'Low price 1/$' },
 ];
 const LOWER_IS_BETTER = new Set(['density', 'price_per_kg', 'price_per_cm3', 'delivered_price_per_kg', 'total_cost_estimate', 'machining_cost_factor', 'ht_cost_factor']);
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 2 : 1));
@@ -78,6 +78,7 @@ export function compareCsv(materials: Material[], props: { key: string | number 
 }
 
 export function ComparePanel({ materials, detailsReady = true, onRemove, onClose, onClear, onSelect }: ComparePanelProps) {
+  const L = useL();
   const t = useT();
   const { lang } = useLang();
   const sysUnits = useUnitSystem();
@@ -233,7 +234,7 @@ export function ComparePanel({ materials, detailsReady = true, onRemove, onClose
       });
       canvas.toBlob((blob) => {
         if (!blob) {
-          alert('PNG 생성 실패. 브라우저 호환 문제일 수 있습니다.');
+          alert(L('PNG 생성 실패. 브라우저 호환 문제일 수 있습니다.', 'Could not create the PNG. This browser may not support it.'));
           return;
         }
         const url = URL.createObjectURL(blob);
@@ -245,7 +246,7 @@ export function ComparePanel({ materials, detailsReady = true, onRemove, onClose
       }, 'image/png');
     } catch (err) {
       console.error('PNG export failed:', err);
-      alert(`PNG 생성 실패: ${err instanceof Error ? err.message : (lang === 'en' ? 'Unknown error' : '알 수 없는 오류')}`);
+      alert(L(`PNG 생성 실패: ${err instanceof Error ? err.message : (lang === 'en' ? 'Unknown error' : '알 수 없는 오류')}`, `PNG export failed: ${err instanceof Error ? err.message : 'Unknown error'}`));
     } finally {
       setExporting(false);
     }
@@ -256,7 +257,7 @@ export function ComparePanel({ materials, detailsReady = true, onRemove, onClose
   const exportPDF = () => {
     const panel = document.querySelector('[data-compare-panel]');
     if (!panel) {
-      alert('Compare 패널을 찾을 수 없습니다.');
+      alert(L('Compare 패널을 찾을 수 없습니다.', 'Could not find the Compare panel.'));
       return;
     }
     const win = window.open('', '_blank', 'width=1024,height=800');
@@ -352,17 +353,17 @@ ${panel.outerHTML}
           {materials.length > 10 && (
             <span
               className="text-[10px] text-amber-600 font-medium border border-amber-300 bg-amber-50 px-1.5 py-0.5 rounded-full"
-              title={`${materials.length}개 비교 — Radar 차트 가독성이 떨어집니다 (권장 ≤ 10개). 줄이면 차트가 더 명확해집니다.`}
+              title={L(`${materials.length}개 비교 — Radar 차트 가독성이 떨어집니다 (권장 ≤ 10개). 줄이면 차트가 더 명확해집니다.`, `Comparing ${materials.length} — the radar chart gets hard to read (10 or fewer recommended).`)}
             >
-              ⚠ 많음 (권장 ≤ 10)
+              {L('⚠ 많음 (권장 ≤ 10)', '⚠ Many (≤ 10 recommended)')}
             </span>
           )}
           {materials.length >= 2 && materials.length <= 10 && viewMode === 'table' && (
             <span
               className="text-[10px] text-emerald-600 font-medium hidden md:inline"
-              title="Radar / Goodman 차트로 시각 비교 가능"
+              title={L('Radar / Goodman 차트로 시각 비교 가능', 'Radar and Goodman charts are available')}
             >
-              💡 차트 모드 시도
+              {L('💡 차트 모드 시도', '💡 Charts')}
             </span>
           )}
         </span>
@@ -370,7 +371,7 @@ ${panel.outerHTML}
         <div className="flex flex-wrap items-center gap-1 flex-1 min-w-0 justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" title="컬럼 선택"><SlidersHorizontal className="w-3 h-3" /> <span className="hidden md:inline">Columns</span></Button>
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" title={L('컬럼 선택', 'Choose columns')}><SlidersHorizontal className="w-3 h-3" /> <span className="hidden md:inline">Columns</span></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="max-h-80 overflow-auto">
               <DropdownMenuLabel className="text-xs">Properties (columns)</DropdownMenuLabel>
@@ -394,7 +395,7 @@ ${panel.outerHTML}
               className="h-7 text-xs gap-1 px-2 flex-shrink-0"
               onClick={() => setViewMode(v => v === 'radar' ? 'table' : 'radar')}
               disabled={radarDisabled}
-              title={radarDisabled ? `Radar 비활성 — ${materials.length} > ${RADAR_MAX} 개 (overlay 너무 복잡)` : viewMode === 'radar' ? 'Table 로 전환' : 'Radar 오버레이로 전환'}
+              title={radarDisabled ? L(`Radar 비활성 — ${materials.length} > ${RADAR_MAX} 개 (overlay 너무 복잡)`, `Radar is off — ${materials.length} > ${RADAR_MAX} (overlay too crowded)`) : viewMode === 'radar' ? L('Table 로 전환', 'Switch to table') : L('Radar 오버레이로 전환', 'Switch to radar overlay')}
             >
               {viewMode === 'radar' ? <TableIcon className="w-3 h-3" /> : <Hexagon className="w-3 h-3" />}
               <span className="hidden md:inline">{viewMode === 'radar' ? 'Table' : 'Radar'}</span>
@@ -407,7 +408,7 @@ ${panel.outerHTML}
               size="sm"
               className="h-7 text-xs gap-1 px-2 flex-shrink-0"
               onClick={() => setViewMode(v => v === 'goodman' ? 'table' : 'goodman')}
-              title={viewMode === 'goodman' ? 'Table 로 전환' : 'Goodman diagram (피로 평균응력)'}
+              title={viewMode === 'goodman' ? L('Table 로 전환', 'Switch to table') : L('Goodman diagram (피로 평균응력)', 'Goodman diagram (mean stress in fatigue)')}
             >
               <span className="font-bold">⊙</span>
               <span className="hidden md:inline">Goodman</span>
@@ -419,13 +420,13 @@ ${panel.outerHTML}
               <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={copyLink} title={lang === 'en' ? 'Copy a link that opens this comparison' : '이 비교를 그대로 여는 링크 복사'} aria-label={lang === 'en' ? 'Copy comparison link' : '비교 링크 복사'}>
                 <Link2 className="w-3 h-3" /> <span className="hidden md:inline">{linkCopied ? (lang === 'en' ? 'Copied' : '복사됨') : (lang === 'en' ? 'Link' : '링크')}</span>
               </Button>
-              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportCSV} disabled={!detailsReady} title={detailsReady ? 'CSV 로 내보내기' : '범위와 출처를 받는 중입니다'}>
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportCSV} disabled={!detailsReady} title={detailsReady ? L('CSV 로 내보내기', 'Export as CSV') : L('범위와 출처를 받는 중입니다', 'Loading ranges and sources')}>
                 <Download className="w-3 h-3" /> <span className="hidden md:inline">CSV</span>
               </Button>
-              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportPNG} disabled={exporting} title="PNG 이미지로 내보내기">
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportPNG} disabled={exporting} title={L('PNG 이미지로 내보내기', 'Export as PNG')}>
                 <FileImage className="w-3 h-3" /> <span className="hidden md:inline">{exporting ? '...' : 'PNG'}</span>
               </Button>
-              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportPDF} title="PDF 로 출력 (인쇄 → PDF로 저장)">
+              <Button variant="outline" size="sm" className="h-7 text-xs gap-1 px-2 flex-shrink-0" onClick={exportPDF} title={L('PDF 로 출력 (인쇄 → PDF로 저장)', 'Export as PDF (Print → Save as PDF)')}>
                 📄 <span className="hidden md:inline">PDF</span>
               </Button>
             </>
@@ -435,8 +436,8 @@ ${panel.outerHTML}
               variant="ghost"
               size="sm"
               className="h-7 px-2 text-[11px] text-muted-foreground hover:text-destructive flex-shrink-0"
-              onClick={() => { if (confirm(`Compare 목록 ${materials.length}개 모두 비우시겠습니까?`)) onClear(); }}
-              title="모든 재료를 Compare 에서 제거"
+              onClick={() => { if (confirm(L(`Compare 목록 ${materials.length}개 모두 비우시겠습니까?`, `Remove all ${materials.length} materials from Compare?`))) onClear(); }}
+              title={L('모든 재료를 Compare 에서 제거', 'Remove every material from Compare')}
             >🗑 <span className="hidden md:inline">{t('compare.clearAll')}</span></Button>
           )}
         </div>
@@ -446,13 +447,13 @@ ${panel.outerHTML}
           size="sm"
           className="h-8 w-8 p-0 flex-shrink-0 ml-1 hover:bg-destructive/10 hover:text-destructive border border-transparent hover:border-destructive/30"
           onClick={onClose}
-          title="Compare 닫기"
-          aria-label="Compare 닫기"
+          title={L('Compare 닫기', 'Close Compare')}
+          aria-label={L('Compare 닫기', 'Close Compare')}
         ><X className="w-4 h-4" /></Button>
       </div>
 
       <p className="text-[10px] text-muted-foreground px-4 py-1.5 border-b border-border/50">{t('compare.hint')}</p>
-      {hasLpbf && <p className="text-[10.5px] text-amber-800 bg-amber-50/60 px-4 py-1.5 border-b border-border/50">LPBF 재료의 단가는 봉·판 시세나 추정으로 어림한 값이고 재료마다 근거가 달라 순위를 매기지 않습니다. 부품 비용은 <a href={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/tools?calc=partcost`} className="text-accent underline">LPBF 부품 비용 어림</a>으로 견주세요.</p>}
+      {hasLpbf && <p className="text-[10.5px] text-amber-800 bg-amber-50/60 px-4 py-1.5 border-b border-border/50">{L('LPBF 재료의 단가는 봉·판 시세나 추정으로 어림한 값이고 재료마다 근거가 달라 순위를 매기지 않습니다. 부품 비용은 ', 'LPBF material prices are rough figures from bar and plate prices or estimates, and their basis differs, so they are not ranked. Compare part costs with the ')}<a href={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/tools?calc=partcost`} className="text-accent underline">{L('LPBF 부품 비용 어림', 'LPBF part cost estimate')}</a>{L('으로 견주세요.', '.')}</p>}
       {/* R113 — 가중치 score: 기본 비활성 + collapse. 버튼으로 활성화 + 체크박스로 항목별 활성화. */}
       {sortedMaterials.length >= 2 && (
         <div className="border-b border-border/50 bg-sky-50/30">
@@ -462,8 +463,8 @@ ${panel.outerHTML}
             className="w-full px-4 py-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-sky-700 hover:bg-sky-100/40"
           >
             <span>
-              ⚖ 가중치 종합 score
-              {weightActive ? <span className="ml-1 text-amber-700">· ON · 합 {wSum}%</span> : <span className="ml-1 text-foreground/40">· OFF (기본)</span>}
+              {L('⚖ 가중치 종합 score', '⚖ Weighted score')}
+              {weightActive ? <span className="ml-1 text-amber-700">{L('· ON · 합 ', '· ON · total ')}{wSum}%</span> : <span className="ml-1 text-foreground/40">{L('· OFF (기본)', '· OFF (default)')}</span>}
             </span>
             {weightOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
@@ -497,7 +498,7 @@ ${panel.outerHTML}
                           onChange={(e) => setEnabledFactors(f => ({ ...f, [s.key]: e.target.checked }))}
                           className="accent-sky-600 disabled:opacity-30"
                         />
-                        <span className="truncate flex-1">{s.label}</span>
+                        <span className="truncate flex-1">{L(s.label, s.en)}</span>
                         <span className="font-mono flex-shrink-0">{en ? weights[s.key] : 0}%</span>
                       </label>
                       <input
@@ -543,12 +544,12 @@ ${panel.outerHTML}
           {bestPickOpen && (
             <div className="px-4 pb-2 flex flex-wrap gap-1.5 text-[11px]">
               {[
-                { l: '최대 강도 σy', m: bestPicks.strength, c: 'rose' },
-                { l: '최대 강성 E', m: bestPicks.stiffness, c: 'sky' },
-                { l: '비강도 σy/ρ', m: bestPicks.specStrength, c: 'rose' },
-                { l: '비강성 E/ρ', m: bestPicks.specStiffness, c: 'sky' },
-                { l: '최저 가격', m: hasLpbf ? null : bestPicks.cheap, c: 'emerald' },
-                { l: '최대 경도', m: bestPicks.hard, c: 'violet' },
+                { l: L('최대 강도 σy', 'Highest strength σy'), m: bestPicks.strength, c: 'rose' },
+                { l: L('최대 강성 E', 'Highest stiffness E'), m: bestPicks.stiffness, c: 'sky' },
+                { l: L('비강도 σy/ρ', 'Specific strength σy/ρ'), m: bestPicks.specStrength, c: 'rose' },
+                { l: L('비강성 E/ρ', 'Specific stiffness E/ρ'), m: bestPicks.specStiffness, c: 'sky' },
+                { l: L('최저 가격', 'Lowest price'), m: hasLpbf ? null : bestPicks.cheap, c: 'emerald' },
+                { l: L('최대 경도', 'Highest hardness'), m: bestPicks.hard, c: 'violet' },
               ].filter(b => b.m).map((b, i) => (
                 <span key={i} className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 border min-w-0 ${
                   b.c === 'rose' ? 'bg-rose-50 text-rose-700 border-rose-200'
@@ -607,8 +608,8 @@ ${panel.outerHTML}
               className="w-full px-4 py-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-violet-700 hover:bg-violet-100/40"
             >
               <span className="flex items-center gap-2">
-                <span>⚙ 공정 평가</span>
-                <span className="text-foreground/50 normal-case font-normal text-[9px]">절삭 · HT · 용접 (🟢 우수 · 🟡 주의 · 🔴 위험 · ⚪ N/A)</span>
+                <span>{L('⚙ 공정 평가', '⚙ Process rating')}</span>
+                <span className="text-foreground/50 normal-case font-normal text-[9px]">{L('절삭 · HT · 용접 (🟢 우수 · 🟡 주의 · 🔴 위험 · ⚪ N/A)', 'Machining · HT · welding (🟢 good · 🟡 caution · 🔴 risk · ⚪ N/A)')}</span>
               </span>
               {processEvalOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
@@ -618,9 +619,9 @@ ${panel.outerHTML}
                   <div key={d.m.id} className="flex items-center gap-2">
                     <span className="flex-1 truncate text-foreground/80">{d.m.name}</span>
                     <span className="flex items-center gap-1 flex-shrink-0">
-                      <span title={`절삭 ${d.machBand || 'N/A'}`} className={`inline-block w-2.5 h-2.5 rounded-full ${dotColor(d.machBand)}`} />
+                      <span title={L(`절삭 ${d.machBand || 'N/A'}`, `Machining ${d.machBand || 'N/A'}`)} className={`inline-block w-2.5 h-2.5 rounded-full ${dotColor(d.machBand)}`} />
                       <span title={`HT ${d.htBand || 'N/A'}`} className={`inline-block w-2.5 h-2.5 rounded-full ${dotColor(d.htBand)}`} />
-                      <span title={`용접 ${d.weldBand || 'N/A'}`} className={`inline-block w-2.5 h-2.5 rounded-full ${dotColor(d.weldBand)}`} />
+                      <span title={L(`용접 ${d.weldBand || 'N/A'}`, `Welding ${d.weldBand || 'N/A'}`)} className={`inline-block w-2.5 h-2.5 rounded-full ${dotColor(d.weldBand)}`} />
                     </span>
                   </div>
                 ))}
@@ -675,7 +676,7 @@ ${panel.outerHTML}
               onClick={() => setFocusedId(null)}
               className="text-[11px] text-accent hover:underline"
             >
-              focus 해제 (모두 표시)
+              {L('focus 해제 (모두 표시)', 'Clear focus (show all)')}
             </button>
           )}
         </div>
@@ -701,7 +702,7 @@ ${panel.outerHTML}
                   onClick={() => onSort(p.key as string)}
                   title={`Sort by ${p.label}`}
                 >
-                  <span className="block whitespace-normal leading-tight">{p.label}{LOWER_IS_BETTER.has(p.key as string) && <span className="text-emerald-600 ml-0.5" title="작을수록 우수 — 막대 역전">↓</span>}<SortIcon k={p.key as string} /></span>
+                  <span className="block whitespace-normal leading-tight">{p.label}{LOWER_IS_BETTER.has(p.key as string) && <span className="text-emerald-600 ml-0.5" title={L('작을수록 우수 — 막대 역전', 'Lower is better — bar inverted')}>↓</span>}<SortIcon k={p.key as string} /></span>
                   <span className="block text-[10px] font-normal text-muted-foreground mt-0.5 whitespace-normal leading-tight">{/USD\//.test(p.unit || '') ? (lang === 'ko' ? `₩${(sysUnits === 'imperial' ? (p.unit || '').replace('/kg', '/lb').replace('/cm³', '/in³') : (p.unit || '')).replace(/^USD/, '')}` : dispU(p.key as string, p.unit)) : dispU(p.key as string, p.unit)}</span>
                 </th>
               ))}
@@ -709,7 +710,7 @@ ${panel.outerHTML}
                 <th className="px-3 py-2 bg-card">
                   {/* R63 F — empty state 강화: "어디서 추가하나요" 명시. 첫 사용자 미발견 회귀 방지. */}
                   <span className="flex items-center gap-1.5 text-xs text-amber-700 font-normal not-italic">
-                    <SlidersHorizontal className="w-3.5 h-3.5 animate-pulse" /> 좌측 상단 <b>Columns</b> 에서 비교할 물성 선택 →
+                    <SlidersHorizontal className="w-3.5 h-3.5 animate-pulse" />{L(<> 좌측 상단 <b>Columns</b> 에서 비교할 물성 선택 →</>, <> Choose properties to compare under <b>Columns</b> at the top →</>)}
                   </span>
                 </th>
               )}
@@ -768,7 +769,7 @@ ${panel.outerHTML}
                         ) : (
                           <>
                             <div className="flex items-center justify-end gap-1">
-                              {dotColor && <span className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: dotColor }} title={`신뢰도: ${conf}`} />}
+                              {dotColor && <span className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: dotColor }} title={L(`신뢰도: ${conf}`, `Confidence: ${conf}`)} />}
                               <span className="text-right font-mono font-medium text-foreground">{typStr}</span>
                             </div>
                             <div
@@ -813,9 +814,9 @@ ${panel.outerHTML}
       {viewMode === 'radar' && radarDisabled && (
         <div className="flex-1 flex items-center justify-center text-center p-4">
           <div className="text-xs text-muted-foreground">
-            <p className="mb-1">Radar 오버레이는 <b>최대 {RADAR_MAX}개</b> 까지 지원</p>
-            <p>현재 Compare 에 {materials.length}개 alloy 가 있습니다.</p>
-            <p>몇 개 제거 후 다시 시도해 주세요.</p>
+            <p className="mb-1">{L(<>Radar 오버레이는 <b>최대 {RADAR_MAX}개</b> 까지 지원</>, <>The radar overlay supports <b>up to {RADAR_MAX}</b> materials</>)}</p>
+            <p>{L(<>현재 Compare 에 {materials.length}개 alloy 가 있습니다.</>, <>Compare now has {materials.length} alloys.</>)}</p>
+            <p>{L('몇 개 제거 후 다시 시도해 주세요.', 'Remove some and try again.')}</p>
           </div>
         </div>
       )}

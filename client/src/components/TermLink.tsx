@@ -8,8 +8,10 @@ import { Link } from 'wouter';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { GLOSSARY } from '@/lib/glossary';
 import { linkifyTerms } from '@/lib/glossary-link';
+import { useL } from '@/lib/i18n';
 
 export function TermLink({ slug, short, children }: { slug: string; short: string; children: React.ReactNode }) {
+  const L = useL();
   const t = GLOSSARY.terms[slug];
   const catLabel = t ? GLOSSARY.categories[t.category] : '';
   return (
@@ -31,7 +33,7 @@ export function TermLink({ slug, short, children }: { slug: string; short: strin
           href={`/guide/term/${slug}`}
           className="inline-flex items-center gap-1 mt-2.5 text-[12px] text-accent hover:underline font-medium"
         >
-          전체 페이지 →
+          {L('전체 페이지 →', 'Full page (Korean) →')}
         </Link>
       </PopoverContent>
     </Popover>

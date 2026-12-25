@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { MaterialDetail } from '@/components/MaterialDetail';
 import type { Material } from '@/lib/materials';
+import { useL } from '@/lib/i18n';
 
 const WIDTH = 430;
 
@@ -53,6 +54,7 @@ export function MaterialDetailPopup({
   openSectionsCsv?: string | null;
   onOpenSectionsChange?: (csv: string) => void;
 }) {
+  const L = useL();
   const [pos, setPos] = useState<{ x: number; y: number } | null>(initialPos ?? null);
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
@@ -107,7 +109,7 @@ export function MaterialDetailPopup({
     /* R101 — 모바일 Detail 영역: 상단 헤더 (h-12) 아래 ~ 하단 nav (50px) 위 로 한정.
        이전 `fixed inset-0` 은 헤더·하단 nav 까지 가려 다른 view 로 이동 불가. (Compare 와 동일한 패턴) */
     return (
-      <div ref={shellRef} tabIndex={-1} role="dialog" aria-label={`${material.name} 상세`} className="fixed top-12 left-0 right-0 bottom-[50px] z-40 bg-background overflow-auto outline-none">
+      <div ref={shellRef} tabIndex={-1} role="dialog" aria-label={L(`${material.name} 상세`, `${material.name} details`)} className="fixed top-12 left-0 right-0 bottom-[50px] z-40 bg-background overflow-auto outline-none">
         <MaterialDetail material={material} compareList={compareList} onToggleCompare={onToggleCompare} onClose={onClose} onBack={onBack} allMaterials={allMaterials} favorites={favorites} onToggleFavorite={onToggleFavorite} onSelectMaterial={onSelectMaterial} tab={tab} onTabChange={onTabChange} openSectionsCsv={openSectionsCsv} onOpenSectionsChange={onOpenSectionsChange} />
       </div>
     );
@@ -122,7 +124,7 @@ export function MaterialDetailPopup({
       ref={shellRef}
       tabIndex={-1}
       role="dialog"
-      aria-label={`${material.name} 상세`}
+      aria-label={L(`${material.name} 상세`, `${material.name} details`)}
       data-detail-popup
       className="fixed z-50 max-h-[84vh] rounded-lg border border-border shadow-2xl bg-background overflow-hidden flex flex-col ring-1 ring-black/5 outline-none"
       style={style}

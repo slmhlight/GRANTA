@@ -6,6 +6,7 @@
  */
 import { ChevronDown } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useL, useLabel } from '@/lib/i18n';
 
 export interface Spec {
   id: string;
@@ -48,6 +49,8 @@ const ORG_INFO: Record<string, { name: string; refUrl?: (id: string) => string }
 };
 
 function SpecBadge({ spec, color }: { spec: Spec; color: { color: string; bg: string } }) {
+  const L = useL();
+  const lb = useLabel();
   const orgInfo = ORG_INFO[spec.org] || ORG_INFO.OTHER;
   const refUrl = spec.url || (orgInfo.refUrl ? orgInfo.refUrl(spec.id) : undefined);
   return (
@@ -69,7 +72,7 @@ function SpecBadge({ spec, color }: { spec: Spec; color: { color: string; bg: st
             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{spec.org}</span>
           </div>
           {orgInfo.name && (
-            <p className="text-[10px] text-muted-foreground">{orgInfo.name}</p>
+            <p className="text-[10px] text-muted-foreground">{lb(orgInfo.name)}</p>
           )}
           {spec.description && (
             <p className="text-foreground/90 leading-relaxed">{spec.description}</p>
@@ -81,7 +84,7 @@ function SpecBadge({ spec, color }: { spec: Spec; color: { color: string; bg: st
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-accent hover:underline text-[11px] mt-1"
             >
-              표준 문서 보기 →
+              {L('표준 문서 보기 →', 'Open the standard →')}
             </a>
           )}
         </div>
@@ -91,6 +94,7 @@ function SpecBadge({ spec, color }: { spec: Spec; color: { color: string; bg: st
 }
 
 export function SpecBadgeList({ specs, colorMap, maxInline = 8 }: SpecBadgeListProps) {
+  const L = useL();
   if (!specs || specs.length === 0) return null;
   const own = specs.filter((s) => !s.wrought), ref = specs.filter((s) => s.wrought);
   const inline = own.slice(0, maxInline);
@@ -106,14 +110,14 @@ export function SpecBadgeList({ specs, colorMap, maxInline = 8 }: SpecBadgeListP
             <button
               type="button"
               className="inline-flex items-center gap-0.5 text-[9.5px] px-1.5 py-0.5 rounded font-medium text-muted-foreground hover:text-foreground border border-border hover:border-accent transition-colors"
-              title="모든 spec 보기"
+              title={L('모든 spec 보기', 'Show all specs')}
             >
               +{overflow.length} <ChevronDown className="w-2.5 h-2.5" />
             </button>
           </PopoverTrigger>
           <PopoverContent side="top" align="end" className="w-80 max-h-72 overflow-auto p-3">
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-2">
-              추가 표준 spec ({overflow.length})
+              {L('추가 표준 spec (', 'More specs (')}{overflow.length})
             </p>
             <div className="flex flex-wrap gap-1">
               {overflow.map((s) => (
@@ -124,8 +128,8 @@ export function SpecBadgeList({ specs, colorMap, maxInline = 8 }: SpecBadgeListP
         </Popover>
       )}
       {ref.length > 0 && (
-        <span className="flex flex-wrap items-center gap-1 text-[9.5px] text-muted-foreground" title="같은 합금의 단조·압연·주조 재료 규격입니다. LPBF 부품의 구매 사양에 옮겨 적지 마세요.">
-          가공재 규격(비교용):
+        <span className="flex flex-wrap items-center gap-1 text-[9.5px] text-muted-foreground" title={L('같은 합금의 단조·압연·주조 재료 규격입니다. LPBF 부품의 구매 사양에 옮겨 적지 마세요.', 'Specifications for wrought or cast forms of the same alloy. Do not copy them into the purchase specification of an LPBF part.')}>
+          {L('가공재 규격(비교용):', 'Wrought specs (for comparison):')}
           {ref.map((s) => <SpecBadge key={s.id} spec={s} color={FALLBACK} />)}
         </span>
       )}

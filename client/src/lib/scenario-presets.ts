@@ -9,6 +9,7 @@
  */
 import type { FilterState } from '@/hooks/useMaterialFilter';
 import { DEFAULT_FILTERS, type FilterRangeKey, type FilterListKey } from '@/lib/filter-state';
+import { labelEn } from './label-en';
 
 export type ScenarioPreset = {
   label: string;
@@ -57,20 +58,22 @@ export const AXIS_VERDICT_KEY: Record<AxisVerdict, string> = { strong: 'scenario
 export const AXIS_VERDICT_LABEL_KO: Record<AxisVerdict, string> = { strong: '강축 (I 큼)', weak: '약축 (I 작음)', equal: '동등 (I 같음)' };
 export const AXIS_DIRECTION_LABEL_KO: Record<SectionAxis, string> = { strong: 'h/H 방향 하중', weak: 'b/B 방향 하중' };
 /** 결과 요약의 '하중 방향' 한 줄 — 방향 이름 + 현재 치수로 판정한 강·약축. 대칭 단면은 축 구분이 없다고 말한다. */
-export function axisSummaryValue(section: CrossSection | undefined, dims: Record<string, number>, axis: SectionAxis): string {
+export function axisSummaryValue(section: CrossSection | undefined, dims: Record<string, number>, axis: SectionAxis, tr: (s: string) => string = (s) => s): string {
   const av = axisVerdict(section, dims, axis);
-  if (!av) return '대칭 단면 (축 구분 없음)';
-  return `${AXIS_DIRECTION_LABEL_KO[axis]} · ${AXIS_VERDICT_LABEL_KO[av.verdict]}`;
+  if (!av) return tr('대칭 단면 (축 구분 없음)');
+  return `${tr(AXIS_DIRECTION_LABEL_KO[axis])} · ${tr(AXIS_VERDICT_LABEL_KO[av.verdict])}`;
 }
 
 /** 사례 계산 결과 — 필터 오버라이드 + 산출 요약 + (NB14) 필드별 인라인 검증 메시지.
  *  fieldErrors 는 field.id → 한 줄 경고. ScenarioDialog 가 해당 입력 옆에 빨간 메시지로 표시. */
 export type ScenarioResult = {
   filters: Partial<FilterState>;
-  summary: { label: string; value: string }[];
+  /** 숫자가 섞여 이름표 사전(label-en)으로 옮길 수 없는 줄은 영어를 함께 적는다. */
+  summary: { label: string; value: string; labelEn?: string; valueEn?: string }[];
   fieldErrors?: Record<string, string>;
   /** 산출 결과를 읽을 때의 주의 한 문단. */
   note?: string;
+  noteEn?: string;
 };
 
 export type ScenarioConfigurator = {
@@ -333,7 +336,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           filters,
           summary: [
             { label: '하중 패턴', value: label },
-            { label: '하중 방향', value: axisSummaryValue(section, dims, axis) },   // AUD F17 잔여 — 버튼과 같은 판정 함수
+            { label: '하중 방향', value: axisSummaryValue(section, dims, axis), valueEn: axisSummaryValue(section, dims, axis, labelEn) },   // AUD F17 잔여 — 버튼과 같은 판정 함수
             { label: '단면 I', value: `${round0(I)} mm⁴` },
             { label: '단면 Z', value: `${round0(Z)} mm³` },
             { label: '최대 모멘트', value: `${round0(Mmax)} N·mm` },
@@ -343,6 +346,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
             ...(procs.length > 0 ? [{ label: '공정 제약', value: procs.join(' / ') }] : []),
           ],
           note: `${needE_GPa > 210 ? '필요 E 가 강(약 210 GPa)보다 큽니다. 재료로 풀 문제가 아니라 단면이 작다는 뜻이니, 하중 방향의 높이 h 를 키우거나 하중을 강축으로 받게 돌리세요. ' : ''}필요 E 는 지금 단면을 그대로 둔다는 조건의 값입니다. 알루미늄처럼 E 가 낮은 재료는 이 필터에서 빠지지만, h 를 조금 키우면(강성은 h³ 에 비례) 강보다 가볍게 같은 처짐을 맞출 수 있습니다. 단면을 바꿀 수 있는 부품이면 치수를 바꿔 다시 계산해 보세요.`,
+          noteEn: `${needE_GPa > 210 ? 'The required E is higher than that of steel (about 210 GPa). The section is too small, so a different material will not solve it: increase the height h along the load, or turn the part so the strong axis carries it. ' : ''}The required E assumes the section stays as it is. Low-E materials such as aluminum drop out of this filter, but a slightly larger h (stiffness scales with h³) gives the same deflection at a lower weight than steel. If you can change the section, change the dimensions and calculate again.`,
         };
       },
     },
@@ -389,11 +393,11 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
         return {
           filters: { maxServiceTempRange: [Top + margin, HI], yieldStrengthRange: [sy, HI] },
           summary: [
-            { label: '환경 + 시간 마진', value: `+${margin} °C${duration === 'continuous' ? ' (크리프 +30)' : ''}` },
+            { label: '환경 + 시간 마진', value: `+${margin} °C${duration === 'continuous' ? ' (크리프 +30)' : ''}`, valueEn: `+${margin} °C${duration === 'continuous' ? ' (creep +30)' : ''}` },
             { label: '최대사용온도 (필터)', value: `≥ ${Top + margin} °C` },
             { label: '환경 메모', value: envNote },
             { label: '하중 메모', value: durNote },
-            { label: '필요 σy', value: `≥ ${sy} MPa  ⚠ DB 는 상온 기준, T_op 의 σy 는 상세 팝업 곡선 확인` },
+            { label: '필요 σy', value: `≥ ${sy} MPa  ⚠ DB 는 상온 기준, T_op 의 σy 는 상세 팝업 곡선 확인`, valueEn: `≥ ${sy} MPa  ⚠ the database is at room temperature; check σy at T_op on the curve in the detail panel` },
           ],
         };
       },
@@ -455,7 +459,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
         return {
           filters: { fatigueStrengthRange: [round0(need), HI] },
           summary: [
-            { label: '응력진폭 σ_a', value: `${round0(sa)} MPa` + (mode === 'torque' ? ' (T·D 환산)' : mode === 'bending' ? ' (M·D 환산)' : '') },
+            { label: '응력진폭 σ_a', value: `${round0(sa)} MPa` + (mode === 'torque' ? ' (T·D 환산)' : mode === 'bending' ? ' (M·D 환산)' : ''), valueEn: `${round0(sa)} MPa` + (mode === 'torque' ? ' (from T and D)' : mode === 'bending' ? ' (from M and D)' : '') },
             { label: '표면 감쇠', value: `×${surfaceFactor}` },
             { label: 'R-비 감쇠', value: `×${rFactor}` },
             { label: 'SF', value: `${SF}` },
@@ -511,7 +515,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
         return {
           filters: { thermalExpansionRange: [0, Math.max(0.1, round1(cteMax))], ...(E > 0 ? { modulusRange: [E, HI] } : {}) },
           summary: [
-            { label: 'ΔT', value: `${dT} °C` + (mode === 'range' ? ' (범위 절댓값)' : '') },
+            { label: 'ΔT', value: `${dT} °C` + (mode === 'range' ? ' (범위 절댓값)' : ''), valueEn: `${dT} °C` + (mode === 'range' ? ' (absolute value of the range)' : '') },
             { label: '허용 ΔL/L', value: `${(dL_um / L).toFixed(2)} ppm` },
             { label: '필요 CTE', value: `≤ ${round1(cteMax)} ×10⁻⁶/K` },
             ...(E > 0 ? [{ label: '필요 E', value: `≥ ${E} GPa` }] : []),
@@ -561,7 +565,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           summary: [
             { label: '내식성 (필터)', value: corr.join(' · ') },
             { label: '환경 메모', value: hints[env] },
-            { label: `환경 임계 온도 (${env})`, value: `${tCrit} °C — ${T > tCrit ? '초과 (가혹)' : '이하 (정상 범위)'}` },
+            { label: `환경 임계 온도 (${env})`, labelEn: `Critical temperature (${env})`, value: `${tCrit} °C — ${T > tCrit ? '초과 (가혹)' : '이하 (정상 범위)'}`, valueEn: `${tCrit} °C — ${T > tCrit ? 'exceeded (severe)' : 'below (normal range)'}` },
             { label: '필요 σy', value: `≥ ${sy} MPa` },
           ],
         };
@@ -703,7 +707,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           summary: [
             { label: '냉각 모드 보정', value: `×${convFactor}` },
             { label: '필요 k', value: `≥ ${round0(k)} W/m·K` },
-            ...(dMax !== null ? [{ label: '경량 조건', value: `밀도 ≤ ${dMax} g/cm³` }] : []),
+            ...(dMax !== null ? [{ label: '경량 조건', value: `밀도 ≤ ${dMax} g/cm³`, valueEn: `density ≤ ${dMax} g/cm³` }] : []),
           ],
         };
       },
@@ -814,7 +818,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           filters,
           summary: [
             { label: '필요 σy', value: `≥ ${sy} MPa` },
-            { label: 'Modulus 권장', value: `${ePrefRange[0]}–${ePrefRange[1] === HI ? '∞' : ePrefRange[1]} GPa  (피질골 ≈ 18, 과강성 회피)` },
+            { label: 'Modulus 권장', value: `${ePrefRange[0]}–${ePrefRange[1] === HI ? '∞' : ePrefRange[1]} GPa  (피질골 ≈ 18, 과강성 회피)`, valueEn: `${ePrefRange[0]}–${ePrefRange[1] === HI ? '∞' : ePrefRange[1]} GPa  (cortical bone ≈ 18, avoid excess stiffness)` },
             { label: '부식', value: 'Excellent (생체 환경 면역 필수)' },
             ...(load === 'cyclic' ? [{ label: '필요 피로한도 (추정)', value: `≥ ${Math.round(sy * 0.4)} MPa` }] : []),
             { label: '부위 메모', value: siteNote[site] },
@@ -858,7 +862,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           summary: [
             { label: '운전 온도', value: `${Tlow} °C` },
             { label: '필요 σy', value: `≥ ${sy} MPa` },
-            { label: '필요 연신율', value: `≥ ${el}% (FCC 구조 보존 지표)` },
+            { label: '필요 연신율', value: `≥ ${el}% (FCC 구조 보존 지표)`, valueEn: `≥ ${el}% (indicator of FCC toughness)` },
             { label: '추천 군', value: 'Austenitic SS · Al · Ni · 일부 Cu — BCC 강은 DBTT 위험으로 제외' },
             { label: '검증', value: 'Charpy 시험 (−196°C, ≥27J/kV) — 저온 인성 직접 확인 필수' },
             { label: '주의', value: 'Ti 는 저온 강도↑·인성↓ — α 상 다량 시 위험. β·근접 합금 확인.' },
@@ -886,7 +890,7 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           { value: 'gas', label: '압축 가스 (LPG·CO₂) — 부식 무시' },
           { value: 'cryogen', label: '극저온 액체 (LNG·LOX·LH₂)' },
         ], group: '환경' },
-        { id: 'SF', label: '안전계수 SF (σy 기준)', type: 'number', default: 3.5, min: 1.5, step: 0.5, help: 'σy 기준 교육용 마진(기본 3.5). ASME VIII Div.1 은 SF 가 아니라 허용응력 S ≈ min(UTS/3.5, σy/1.5) 로 두께를 정한다 — 코드 계산은 아래 참고 행·Tools 와 같은 전제 (AUD F30)', group: '설계 마진' },
+        { id: 'SF', label: '안전계수 SF (σy 기준)', type: 'number', default: 3.5, min: 1.5, step: 0.5, help: 'σy 기준 교육용 마진(기본 3.5). ASME VIII Div.1 은 SF 가 아니라 허용응력 S ≈ min(UTS/3.5, σy/1.5) 로 두께를 정한다 — 코드 계산은 아래 참고 행·Tools 와 같은 전제', group: '설계 마진' },
         { id: 't_assumed', label: '가정 두께 t (산출 검증용)', unit: 'mm', type: 'number', default: 6, min: 0.1, step: 0.5, group: '기하' },
       ],
       compute: (v) => {
@@ -910,9 +914,9 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
           filters,
           summary: [
             { label: 'Hoop 응력', value: `σ_h = P·D/(2t) = ${round1(sigmaHoop)} MPa` },
-            { label: '필요 σy', value: `≥ ${round0(needSy)} MPa  (σy 기준 SF=${SF}, 교육용)` },
-            { label: '코드식 참고 (ASME VIII Div.1)', value: `허용응력 S ≈ min(UTS/3.5, σy/1.5) ≥ σ_h → σy ≥ ${round0(1.5 * sigmaHoop)} · UTS ≥ ${round0(3.5 * sigmaHoop)} MPa (E=1 가정 — 실 설계는 코드 표·판본으로)` },
-            { label: 'D/t', value: `${round1(D / t)}  ${D / t < 20 ? '⚠ 후판 — Lamé 식 필요' : '(박판 가정 OK)'}` },
+            { label: '필요 σy', value: `≥ ${round0(needSy)} MPa  (σy 기준 SF=${SF}, 교육용)`, valueEn: `≥ ${round0(needSy)} MPa  (SF=${SF} on σy, for teaching)` },
+            { label: '코드식 참고 (ASME VIII Div.1)', value: `허용응력 S ≈ min(UTS/3.5, σy/1.5) ≥ σ_h → σy ≥ ${round0(1.5 * sigmaHoop)} · UTS ≥ ${round0(3.5 * sigmaHoop)} MPa (E=1 가정 — 실 설계는 코드 표·판본으로)`, valueEn: `Allowable stress S ≈ min(UTS/3.5, σy/1.5) ≥ σ_h → σy ≥ ${round0(1.5 * sigmaHoop)} · UTS ≥ ${round0(3.5 * sigmaHoop)} MPa (assumes E=1 — use the code tables for real design)` },
+            { label: 'D/t', value: `${round1(D / t)}  ${D / t < 20 ? '⚠ 후판 — Lamé 식 필요' : '(박판 가정 OK)'}`, valueEn: `${round1(D / t)}  ${D / t < 20 ? '⚠ thick wall — use the Lamé formula' : '(thin-wall assumption OK)'}` },
             { label: '내부식 등급', value: corr.length ? corr.join(' · ') : '제약 없음' },
             { label: '최대사용온도 (필터)', value: `≥ ${tMax + 20} °C` },
             ...(env === 'cryogen' ? [{ label: '극저온 군', value: 'Austenitic SS · Al · Ni (BCC 강 제외)' }] : []),
@@ -1174,9 +1178,9 @@ export const SCENARIO_PRESETS: Record<string, ScenarioPreset> = {
             categories: ['Metal'],
           },
           summary: [
-            { label: '소모전력 (개략)', value: `~${round0(I * I / (A * sigmaE_MS * 1000))} W (1m 당)` },
+            { label: '소모전력 (개략)', value: `~${round0(I * I / (A * sigmaE_MS * 1000))} W (1m 당)`, valueEn: `~${round0(I * I / (A * sigmaE_MS * 1000))} W (per m)` },
             { label: '필요 전도도', value: `≥ ${round1(iacsPct)} %IACS  (=${round1(sigmaE_MS)} MS/m)` },
-            { label: '필요 σy', value: `≥ ${sy} MPa (변형 방지)` },
+            { label: '필요 σy', value: `≥ ${sy} MPa (변형 방지)`, valueEn: `≥ ${sy} MPa (avoids deformation)` },
             { label: '응용 권장', value: rec[String(v.app)] },
             { label: '검증', value: 'IEEE/IEC 도체 표준 (도체 단면·온도 상승) 으로 최종 검증' },
           ],

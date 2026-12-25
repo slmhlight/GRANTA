@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
 import { GitBranch } from 'lucide-react';
+import { useL } from '@/lib/i18n';
 
 export interface LineageIndexEntry { family: string; family_label: string; anchor: string; label: string }
 type LineageIndex = Record<string, LineageIndexEntry>;
@@ -24,6 +25,7 @@ export function lineageEntryHref(e: LineageIndexEntry): string {
 }
 
 export function LineageLink({ storyKey, color }: { storyKey: string | null | undefined; color?: string }) {
+  const L = useL();
   const [entry, setEntry] = useState<LineageIndexEntry | null>(null);
   useEffect(() => {
     let live = true;
@@ -40,7 +42,7 @@ export function LineageLink({ storyKey, color }: { storyKey: string | null | und
       data-testid="material-lineage-link"
     >
       <GitBranch className="w-3 h-3" />
-      재료 개발 계보에서 보기 — {entry.family_label} · {entry.label}
+      {L('재료 개발 계보에서 보기 — ', 'See it in the alloy lineage (Korean) — ')}{entry.family_label} · {entry.label}
     </Link>
   );
 }

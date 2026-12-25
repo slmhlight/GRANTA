@@ -9,6 +9,7 @@ import { Link2 } from 'lucide-react';
 import { useMemo } from 'react';
 import type { Material } from '@/lib/materials';
 import { narrativeRefs, type WikiLookups } from '@/lib/wiki-refs';
+import { useL } from '@/lib/i18n';
 
 interface Props {
   material: Material;
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function WikiBacklinksCard({ material, allMaterials, lookups, onSelectMaterial, max = 10 }: Props) {
+  const L = useL();
   const byId = useMemo(() => {
     const m = new Map<string, Material>();
     for (const x of allMaterials) m.set(x.id, x);
@@ -39,8 +41,8 @@ export function WikiBacklinksCard({ material, allMaterials, lookups, onSelectMat
     <div className="rounded-lg border border-violet-200 bg-violet-50/40 p-3">
       <div className="flex items-center gap-1.5 text-[12px] font-bold text-violet-900 mb-1.5">
         <Link2 className="w-3.5 h-3.5" />
-        <span>함께 언급되는 재료</span>
-        <span className="text-[10px] font-normal text-violet-700/70">· 개발 스토리 상호참조</span>
+        <span>{L('함께 언급되는 재료', 'Materials mentioned together')}</span>
+        <span className="text-[10px] font-normal text-violet-700/70">{L('· 개발 스토리 상호참조', '· cross-references in the development stories')}</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {items.map(({ dir, ent, mat }) => (
@@ -48,7 +50,7 @@ export function WikiBacklinksCard({ material, allMaterials, lookups, onSelectMat
             key={ent.id}
             onClick={() => mat && onSelectMaterial?.(mat.id)}
             className="group inline-flex items-center gap-1 px-2 py-1 rounded border border-violet-300 bg-white/70 hover:bg-violet-100 transition-colors text-[11px]"
-            title={dir === 'in' ? '이 재료를 언급하는 스토리' : '이 재료의 스토리가 언급'}
+            title={dir === 'in' ? L('이 재료를 언급하는 스토리', 'A story that mentions this material') : L('이 재료의 스토리가 언급', 'Mentioned in this material\'s story')}
           >
             <span className="text-[9px] text-violet-500" aria-hidden>{dir === 'in' ? '↑' : '↓'}</span>
             <span className="font-medium text-violet-900 group-hover:underline">{mat!.name.replace(/\s*[—(].*$/, '').trim()}</span>
@@ -56,7 +58,7 @@ export function WikiBacklinksCard({ material, allMaterials, lookups, onSelectMat
         ))}
       </div>
       <p className="text-[9.5px] text-violet-700/60 mt-1.5 leading-snug">
-        ↑ 이 재료를 언급하는 재료 · ↓ 이 재료가 언급하는 재료 (물성 유사도가 아닌 서술상 관계)
+        {L('↑ 이 재료를 언급하는 재료 · ↓ 이 재료가 언급하는 재료 (물성 유사도가 아닌 서술상 관계)', '↑ mentions this material · ↓ mentioned by this material (a link in the text, not similar properties)')}
       </p>
     </div>
   );

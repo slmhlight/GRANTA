@@ -3,7 +3,7 @@
  * 전체 reset 은 header Reset 버튼. 수치 범위 칩의 라벨·단위·순서는 RANGE_FILTERS(사이드바 슬라이더와 같은 표).
  */
 import { X as XIcon } from 'lucide-react';
-import { useLang } from '@/lib/i18n';
+import { useLang, useL, useLabel } from '@/lib/i18n';
 import { priceUnitLabel, loadUnitSystem } from '@/lib/unit-convert';
 import type { FilterState } from '@/hooks/useMaterialFilter';
 import { AUTHORITY_META, type Authority } from '@/lib/source-authority';
@@ -15,17 +15,19 @@ interface ActiveFilterChipsProps {
 }
 
 export function ActiveFilterChips({ filters, updateFilter }: ActiveFilterChipsProps) {
+  const L = useL();
+  const lb = useLabel();
   // R40b — Price chip 단위 lang 인식 ($/kg vs ₩/kg).
   const { lang } = useLang();
   const priceLabel = priceUnitLabel(lang, loadUnitSystem(), 'kg');
   const chips: { label: string; onRemove: () => void; key: string }[] = [];
   if (filters.search?.trim()) chips.push({ key: 'search', label: `🔍 "${filters.search}"`, onRemove: () => updateFilter('search', '') });
   if (filters.categories.length) chips.push({ key: 'categories', label: `Cat: ${filters.categories.join(' / ')}`, onRemove: () => updateFilter('categories', []) });
-  if (filters.subcategories.length) chips.push({ key: 'subs', label: `Family: ${filters.subcategories.length}개`, onRemove: () => updateFilter('subcategories', []) });
+  if (filters.subcategories.length) chips.push({ key: 'subs', label: L(`Family: ${filters.subcategories.length}개`, `Family: ${filters.subcategories.length}`), onRemove: () => updateFilter('subcategories', []) });
   if (filters.processes.length) chips.push({ key: 'processes', label: `Proc: ${filters.processes.join(' / ')}`, onRemove: () => updateFilter('processes', []) });
   // R38e — heat_treatment (added later in this round)
   const ht = filters.heatTreatments;
-  if (ht && ht.length) chips.push({ key: 'ht', label: `HT: ${ht.length}개`, onRemove: () => updateFilter('heatTreatments', []) });
+  if (ht && ht.length) chips.push({ key: 'ht', label: L(`HT: ${ht.length}개`, `HT: ${ht.length}`), onRemove: () => updateFilter('heatTreatments', []) });
   for (const def of RANGE_FILTERS) {
     const v = filters[def.key];
     if (v) {
@@ -36,14 +38,14 @@ export function ActiveFilterChips({ filters, updateFilter }: ActiveFilterChipsPr
   }
   if (Object.values(filters.compositionRanges || {}).some(r => r !== null)) {
     const n = Object.values(filters.compositionRanges).filter(r => r !== null).length;
-    chips.push({ key: 'compRanges', label: `Comp: ${n}원소`, onRemove: () => updateFilter('compositionRanges', {}) });
+    chips.push({ key: 'compRanges', label: L(`Comp: ${n}원소`, `Comp: ${n} elements`), onRemove: () => updateFilter('compositionRanges', {}) });
   }
   if (filters.corrosion.length) chips.push({ key: 'corrosion', label: `Corr: ${filters.corrosion.join('/')}`, onRemove: () => updateFilter('corrosion', []) });
   if (filters.corrosionEnvMin && Object.keys(filters.corrosionEnvMin).length) {
-    const lbl = Object.entries(filters.corrosionEnvMin).map(([e, v]) => `${e.split('(')[0]}${v === 'excellent' ? '=탁월' : '≥양호'}`).join(' · ');
+    const lbl = Object.entries(filters.corrosionEnvMin).map(([e, v]) => `${lb(e.split('(')[0])}${v === 'excellent' ? L('=탁월', ' = excellent') : L('≥양호', ' ≥ good')}`).join(' · ');
     chips.push({ key: 'corrEnv', label: `${lang === 'en' ? 'Corrosion env' : '내식 환경'}: ${lbl}`, onRemove: () => updateFilter('corrosionEnvMin', {}) });
   }
-  if (filters.hasElevatedData) chips.push({ key: 'elevData', label: '고온 데이터 보유', onRemove: () => updateFilter('hasElevatedData', false) });
+  if (filters.hasElevatedData) chips.push({ key: 'elevData', label: L('고온 데이터 보유', 'Has high-temperature data'), onRemove: () => updateFilter('hasElevatedData', false) });
   if (filters.machinability.length) chips.push({ key: 'mach', label: `Mach: ${filters.machinability.join('/')}`, onRemove: () => updateFilter('machinability', []) });
   if (filters.weldability.length) chips.push({ key: 'weld', label: `Weld: ${filters.weldability.join('/')}`, onRemove: () => updateFilter('weldability', []) });
   if (filters.authorities?.length) chips.push({ key: 'auth', label: `${lang === 'en' ? 'Source' : '출처'}: ${filters.authorities.map(a => (lang === 'en' ? AUTHORITY_META[a as Authority]?.sEn : AUTHORITY_META[a as Authority]?.s) ?? a).join('/')}`, onRemove: () => updateFilter('authorities', []) });
@@ -61,7 +63,7 @@ export function ActiveFilterChips({ filters, updateFilter }: ActiveFilterChipsPr
             key={c.key}
             type="button"
             onClick={c.onRemove}
-            title="클릭하여 제거"
+            title={L('클릭하여 제거', 'Click to remove')}
             className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] rounded-full bg-accent/15 text-accent border border-accent/40 hover:bg-rose-500/15 hover:text-rose-700 hover:border-rose-400 transition-colors max-w-[170px]"
           >
             <span className="truncate">{c.label}</span>

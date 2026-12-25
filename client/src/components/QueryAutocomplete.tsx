@@ -12,6 +12,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { suggest, applySuggestion, type Suggestion, type PropertyStats } from '@/lib/query-autocomplete';
+import { useL, useLabel } from '@/lib/i18n';
 
 interface QueryAutocompleteProps {
   /** 부모 input 의 ref — dropdown 위치 계산에 사용. */
@@ -29,6 +30,8 @@ interface QueryAutocompleteProps {
 }
 
 export function QueryAutocomplete({ inputRef, value, onApply, stats, isComposing, forceClose }: QueryAutocompleteProps) {
+  const L = useL();
+  const lb = useLabel();
   const [open, setOpen] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const [position, setPosition] = useState<{ top: number; left: number; width: number; placement: 'above' | 'below' } | null>(null);
@@ -142,14 +145,14 @@ export function QueryAutocomplete({ inputRef, value, onApply, stats, isComposing
     >
       {/* 모바일에서 닫기 버튼 — touch-only 환경 대비. */}
       <div className="md:hidden flex items-center justify-between px-3 py-1.5 border-b border-border/40 text-[10px] uppercase tracking-wider text-muted-foreground">
-        <span>추천</span>
+        <span>{L('추천', 'Suggestions')}</span>
         <button
           type="button"
           onClick={() => setOpen(false)}
           className="text-muted-foreground hover:text-foreground text-xs"
-          aria-label="자동완성 닫기"
+          aria-label={L('자동완성 닫기', 'Close suggestions')}
         >
-          닫기
+          {L('닫기', 'Close')}
         </button>
       </div>
       <ul role="listbox" className="py-1">
@@ -175,10 +178,10 @@ export function QueryAutocomplete({ inputRef, value, onApply, stats, isComposing
                 }`}>
                   {s.kind === 'property' ? 'P' : s.kind === 'operator' ? 'OP' : s.kind === 'value-hint' ? 'V' : 'PF'}
                 </span>
-                {s.label}
+                {lb(s.label)}
               </p>
               {s.detail && (
-                <p className="text-[10px] text-muted-foreground truncate">{s.detail}</p>
+                <p className="text-[10px] text-muted-foreground truncate">{lb(s.detail)}</p>
               )}
             </div>
             {idx === activeIdx && (

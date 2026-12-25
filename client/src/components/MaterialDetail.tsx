@@ -36,11 +36,13 @@ import { WikiBacklinksCard } from '@/components/material-detail/WikiBacklinksCar
 import { StoryLinkedText } from '@/components/material-detail/StoryLinkedText';
 import { LineageLink } from '@/components/material-detail/LineageLink';
 import { TermText } from '@/components/TermLink';
+import { cycleEn, noteEn, svhcEn } from '@/lib/material-notes-en';
+import { KoreanNotesNotice } from '@/components/KoreanContentNotice';
 import { useWikiRefs } from '@/hooks/useWikiRefs';
 import { buildAutolinkMap } from '@/lib/wiki-link';
 /* R177 — Recommendation text renderer (ASCII table → real <table>). */
 import { RecText, joinRecs } from '@/components/material-detail/RecText';
-import { useT, useLang } from '@/lib/i18n';
+import { useT, useLang, useL, useLabel } from '@/lib/i18n';
 import { familyColor, CONFIDENCE, CONFIDENCE_ORDER } from '@/lib/material-colors';
 import { formatPrice, loadUnitSystem } from '@/lib/unit-convert';
 import { useUnitSystem, displayNumber, displayUnit } from '@/lib/unit-context';   // AUD F01 잔여 — 온도 곡선 표
@@ -84,6 +86,8 @@ interface MaterialDetailProps {
 const DEFAULT_OPEN_SECTIONS = ['ins', 'poly'];
 
 // R157b — fmt → components/material-detail/RangeRow.tsx (export 됨, RangeRow 와 함께 사용).
+
+const signedPct = (factor: number) => { const p = Math.round((factor - 1) * 100); return `${p > 0 ? '+' : ''}${p}%`; };
 
 const TIER_BADGE: Record<string, { label: string; cls: string; warn?: boolean; tip?: string }> = {
   curated:   { label: 'Curated · multi-vendor', cls: 'bg-accent/15 text-accent border-accent/30' },
@@ -131,6 +135,9 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
   const t = useT();
   /* AUD F01 잔여 (2026-09-22) — 온도 곡선 표(°C·MPa·GPa)도 단위계를 따른다. 값 SSOT 는 SI, 표시만 변환. */
   const { lang } = useLang();   // AUD-3 F23 잔여 — 상세의 남은 한국어(경고·레이더 설명·범례)
+  const L = useL();
+  const lb = useLabel();
+  const nt = (s: string) => L(s, noteEn(s));
   const sysUnits = useUnitSystem();
   const tempCol = (v: number | null | undefined, key: string) => { const d = displayNumber(key, v, sysUnits); return d == null ? '—' : (sysUnits === 'imperial' ? +d.toFixed(key === 'temp' ? 0 : 1) : d); };
   // R227/E14 — 접힘 섹션 펼침 상태. null/undefined=기본값, 문자열=복원값(라우트 왕복에도 URL 로 보존).
@@ -205,8 +212,8 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               type="button"
               onClick={(e) => { e.stopPropagation(); onBack(); }}
               className="flex-shrink-0 -ml-1 mt-0.5 p-1 rounded hover:bg-violet-100 text-violet-700 transition-colors"
-              title="이전 재료로 돌아가기"
-              aria-label="뒤로"
+              title={L('이전 재료로 돌아가기', 'Back to the previous material')}
+              aria-label={L('뒤로', 'Back')}
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -218,7 +225,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
             {tier && (
               <span
                 className={`inline-flex items-center gap-1 mt-1.5 text-[10px] px-1.5 py-0.5 rounded border font-medium ${tier.cls}`}
-                title={tier.tip}
+                title={tier.tip && lb(tier.tip)}
               >
                 {tier.warn && <AlertTriangle className="w-3 h-3" />}
                 {tier.label}
@@ -237,7 +244,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               type="button"
               onClick={(e) => { e.stopPropagation(); onPin(material); }}
               className="ml-1 p-1 hover:bg-muted rounded transition-colors"
-              title="이 detail 을 별도 popup 으로 핀 (여러 재료 동시 비교 가능)"
+              title={L('이 detail 을 별도 popup 으로 핀 (여러 재료 동시 비교 가능)', 'Pin this panel as a separate popup (keep several materials open)')}
               aria-label="Pin detail panel"
             >
               <Pin className="w-4 h-4 text-muted-foreground hover:text-sky-600" />
@@ -245,7 +252,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
           )}
           {/* Pinned indicator (already in stack) */}
           {isPinned && (
-            <span className="ml-1 p-1" title="핀 상태 (별도 popup)">
+            <span className="ml-1 p-1" title={L('핀 상태 (별도 popup)', 'Pinned (separate popup)')}>
               <Pin className="w-4 h-4 text-sky-600 fill-sky-100" />
             </span>
           )}
@@ -255,13 +262,13 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               type="button"
               onClick={() => onToggleFavorite(material.id)}
               className="ml-1 p-1 hover:bg-muted rounded transition-colors"
-              title={favorites?.has(material.id) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+              title={favorites?.has(material.id) ? L('즐겨찾기 해제', 'Remove from favorites') : L('즐겨찾기 추가', 'Add to favorites')}
               aria-label="Toggle favorite"
             >
               <Star className={`w-4 h-4 ${favorites?.has(material.id) ? 'fill-amber-400 text-amber-500' : 'text-muted-foreground'}`} />
             </button>
           )}
-          <button onClick={onClose} className="p-1 hover:bg-muted rounded transition-colors" aria-label="상세 패널 닫기" title="닫기 (Esc)">
+          <button onClick={onClose} className="p-1 hover:bg-muted rounded transition-colors" aria-label={L('상세 패널 닫기', 'Close detail panel')} title={L('닫기 (Esc)', 'Close (Esc)')}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -301,7 +308,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   {lang === 'en' ? (
                     <><b>Generic reference</b> — some properties are auto-aggregated (CSV-derived). <b>Verify against a vendor datasheet or handbook before design use.</b> The confidence dot next to each value (legend below) shows the source grade.</>
                   ) : (
-                    <><b>Generic reference</b> — 일부 물성은 자동 집계(CSV-derived) 값입니다. <b>설계 적용 전 vendor datasheet / 핸드북으로 검증</b>하세요. 각 값 옆 신뢰도 점(아래 범례)으로 출처 등급 확인 가능.</>
+                    <><b>Generic reference</b> — 일부 물성은 자동 집계(CSV-derived) 값입니다. <b>설계 적용 전 vendor datasheet / 핸드북으로 검증</b>하세요. 각 값 옆 신뢰도 점(아래 범례)으로 {L('출처', 'Source')} 등급 확인 가능.</>
                   )}
                 </p>
               </div>
@@ -401,11 +408,11 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               return (
                 <>
                   {material.process === 'LPBF' && meta.limitations && (
-                    <p className="rounded border border-amber-400/40 bg-amber-50/60 p-2 text-[11px] leading-relaxed" data-testid="lpbf-caution"><b className="text-amber-700">⚠ 사용 한계 · 주의:</b> {meta.limitations}</p>
+                    <p className="rounded border border-amber-400/40 bg-amber-50/60 p-2 text-[11px] leading-relaxed" data-testid="lpbf-caution"><b className="text-amber-700">{L('⚠ 사용 한계 · 주의:', '⚠ Limits and cautions:')}</b> {nt(meta.limitations)}</p>
                   )}
                   {renderSection(<FlaskConical className="w-3 h-3" />, t('detail.section.mechanical'), mechProps)}
                   {meta.directions && (
-                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="direction-pointer">강도와 연신은 <b>가로(XY)와 세로(Z)를 섞은</b> 값입니다. 시편 값과 견줄 때는 {t('detail.process')} 탭의 ‘방향별 값’에서 같은 방향을 보세요{meta.directions.xy?.ys != null && meta.directions.z?.ys != null && <> (항복: XY {Math.round(meta.directions.xy.ys)} · Z {Math.round(meta.directions.z.ys)} MPa)</>}.</p>
+                    <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="direction-pointer">{L(<>강도와 연신은 <b>가로(XY)와 세로(Z)를 섞은</b> 값입니다. 시편 값과 견줄 때는 {t('detail.process')} 탭의 ‘방향별 값’에서 같은 방향을 보세요</>, <>Strength and elongation here <b>mix horizontal (XY) and vertical (Z)</b> results. To compare with a coupon, use the same direction under ‘Values by direction’ in the {t('detail.process')} tab</>)}{meta.directions.xy?.ys != null && meta.directions.z?.ys != null && <> {L('(항복: XY', '(yield: XY')} {Math.round(meta.directions.xy.ys)} · Z {Math.round(meta.directions.z.ys)} MPa)</>}.</p>
                   )}
                   {material.category === 'Metal' && propValue(material, 'fatigue_strength') != null && (
                     <p className="text-[10.5px] leading-relaxed text-muted-foreground" data-testid="fatigue-note">{material.process !== 'LPBF' && !['measured', 'handbook'].includes(propRange(material, 'fatigue_strength')?.confidence ?? 'measured') && <b className="text-amber-800">{t('detail.fatigueDerived')} </b>}{t('detail.fatigueNote')}</p>
@@ -436,7 +443,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 </div>
                 {material.process === 'LPBF' && (
                   <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800">
-                    봉·판 같은 <b>원소재 시세</b>를 바탕으로 어림한 값입니다. LPBF 용 분말은 대개 이보다 비싸고 장비 시간도 빠져 있으니 견적에 쓰지 마세요. <Link href="/tools?calc=partcost" className="text-accent hover:underline whitespace-nowrap">LPBF 부품 비용 어림 →</Link>
+                    {L(<>봉·판 같은 <b>원소재 시세</b>를 바탕으로 어림한 값입니다. LPBF 용 분말은 대개 이보다 비싸고 장비 시간도 빠져 있으니 견적에 쓰지 마세요.</>, <>A rough figure based on <b>bar and plate prices</b>. LPBF powder usually costs more and machine time is not included, so do not quote from it.</>)} <Link href="/tools?calc=partcost" className="text-accent hover:underline whitespace-nowrap">{L('LPBF 부품 비용 어림 →', 'Estimate an LPBF part cost →')}</Link>
                   </p>
                 )}
               </div>
@@ -463,7 +470,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 </table>
                 {/* H6 G3-1 — 곡선 출처 명시 (원칙 3). "개별 인용 미기재" 는 재검증 대기의 정직한 표기. */}
                 {material.elevated_temp_src && (
-                  <p className="text-[10px] text-muted-foreground mt-1">출처: {material.elevated_temp_src}</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">{L(<>출처: {nt(material.elevated_temp_src)}</>, <>Source: {noteEn(material.elevated_temp_src)}</>)}</p>
                 )}
                 {nonLpbfCurve(material) && <p className="text-[10.5px] text-amber-800 mt-1" data-testid="non-lpbf-curve"><b>{lang === 'en' ? 'This curve' : '이 곡선'}</b>: {t(`detail.origin.${nonLpbfCurve(material)}`)}</p>}
                 <div className="mt-1.5"><LiteratureValues material={material} elevated /></div>
@@ -498,7 +505,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   <CreepRuptureChart points={material.creep_rupture} height={200} />
                 </SuspenseRD>
                 <p className="text-[10px] text-muted-foreground mt-1">{t(/Nickel|Cobalt/.test(material.subcategory) && material.process !== 'LPBF' ? 'detail.creep.source' : 'detail.creep.sourceGeneric')} <Link href="/tools?calc=lmp" className="text-accent hover:underline whitespace-nowrap">{lang === 'en' ? 'Larson-Miller calculator →' : 'Larson-Miller 로 옮기기 →'}</Link></p>
-                {material.process === 'LPBF' && <p className="text-[11px] text-amber-800 mt-1" data-testid="creep-lpbf"><b>LPBF 에 그대로 쓰지 마세요.</b> 같은 온도와 응력에서도 LPBF 재료는 열처리에 따라 훨씬 일찍 파단할 수 있습니다. <Link href="/guide/ch17#17.6" className="text-accent hover:underline">17.6 고온 시험의 Inconel 718 예 →</Link></p>}
+                {material.process === 'LPBF' && <p className="text-[11px] text-amber-800 mt-1" data-testid="creep-lpbf"><b>{L('LPBF 에 그대로 쓰지 마세요.', 'Do not apply this to LPBF directly.')}</b>{L(' 같은 온도와 응력에서도 LPBF 재료는 열처리에 따라 훨씬 일찍 파단할 수 있습니다. ', ' At the same temperature and stress, LPBF material can rupture much earlier depending on its heat treatment. ')}<Link href="/guide/ch17#17.6" className="text-accent hover:underline">{L('17.6 고온 시험의 Inconel 718 예 →', '17.6 Inconel 718 example of high-temperature tests (Korean) →')}</Link></p>}
               </div>
             )}
             <div>
@@ -528,9 +535,10 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               return (
                 <details className="rounded-lg border-2 border-indigo-200 bg-indigo-50/40 p-3" open={isSecOpen('ins')} onToggle={(e) => toggleSec('ins', e.currentTarget.open)}>
                   <summary className="text-[12px] font-bold flex items-center justify-between cursor-pointer select-none list-none text-indigo-900">
-                    <span className="flex items-center gap-1.5"><Lightbulb className="w-3.5 h-3.5" />선택 인사이트 · {ins.title}</span>
-                    <span className="text-[10px] font-normal opacity-60">{ins.picks.length} 시나리오</span>
+                    <span className="flex items-center gap-1.5"><Lightbulb className="w-3.5 h-3.5" />{L('선택 인사이트 · ', 'Selection insight · ')}{lb(ins.title)}</span>
+                    <span className="text-[10px] font-normal opacity-60">{ins.picks.length}{L(' 시나리오', ' cases')}</span>
                   </summary>
+                  <div className="mt-2"><KoreanNotesNotice /></div>
                   <p className="text-[11px] mt-2 text-foreground/75 leading-relaxed"><TermText text={ins.intro} /></p>
                   <div className="mt-2 space-y-1.5">
                     {ins.picks.map((p, i) => {
@@ -540,7 +548,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                           <div className="flex items-baseline gap-1 flex-wrap">
                             <span className="text-foreground/60">{p.when}</span>
                             <span className={`font-bold ${hit ? 'text-indigo-800' : 'text-foreground'}`}>→ {p.use}</span>
-                            {hit && <span className="text-[9px] font-bold text-indigo-700 border border-indigo-400 rounded px-1">현재 재료</span>}
+                            {hit && <span className="text-[9px] font-bold text-indigo-700 border border-indigo-400 rounded px-1">{L('현재 재료', 'this material')}</span>}
                           </div>
                           <div className="text-foreground/70 mt-0.5">{p.why}</div>
                         </div>
@@ -548,7 +556,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     })}
                   </div>
                   <p className="text-[10px] mt-2 pt-1.5 border-t border-indigo-200 text-foreground/55">
-                    <b>출처</b>: {ins.sources.join(' · ')} — 일반 관행 요약이며 개별 설계 검증을 대체하지 않음.
+                    <b>{L('출처', 'Source')}</b>: {ins.sources.join(' · ')}{L(' — 일반 관행 요약이며 개별 설계 검증을 대체하지 않음.', ' — a summary of common practice; it does not replace design verification.')}
                   </p>
                 </details>
               );
@@ -557,6 +565,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
 
           {/* Process */}
           <TabsContent value="process" className="p-4 space-y-3">
+            <KoreanNotesNotice />
             {/* R112 — 공정 평가 3 종합 카드 (Machinability / Heat Treatment / Weldability). 각각 단일 카드로 통합 + 경고 색상. */}
             {(() => {
               // R226j/C6 — 절삭성은 m.profiles (stable_id 기반 빌드 스탬프) 조회 — 런타임 name-regex 없음.
@@ -610,35 +619,35 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       pop≤2.0 이면 카드 자체 생략. 대상: AHSS 판재(TWIP/DP — 절삭 아닌 성형 재료)·전기강판·Nitinol 등. */}
                   {material.category === 'Metal' && !mach && !machCost && (material.popularity ?? 0) > 2.0 && (
                     <div className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-[11px] text-foreground/70 leading-relaxed">
-                      <span className="font-semibold flex items-center gap-1.5 text-foreground/80"><Wrench className="w-3.5 h-3.5" />Machinability · 절삭성</span>
-                      <p className="mt-1">절삭성 등급 <b>데이터 미확보</b> — 등급이 없다는 뜻이며 "가공이 쉽다"는 뜻이 아닙니다. 판재 성형 전용 강재(AHSS 등)·전기강판처럼 절삭 등급이 통용되지 않는 재료이거나, 신뢰할 수 있는 출처를 아직 확보하지 못한 경우입니다.</p>
+                      <span className="font-semibold flex items-center gap-1.5 text-foreground/80"><Wrench className="w-3.5 h-3.5" />{L('Machinability · 절삭성', 'Machinability')}</span>
+                      <p className="mt-1">{L(<>절삭성 등급 <b>데이터 미확보</b> — 등급이 없다는 뜻이며 "가공이 쉽다"는 뜻이 아닙니다. 판재 성형 전용 강재(AHSS 등)·전기강판처럼 절삭 등급이 통용되지 않는 재료이거나, 신뢰할 수 있는 출처를 아직 확보하지 못한 경우입니다.</>, <><b>No machinability rating on file</b>. This does not mean the material is easy to machine. Either ratings are not used for it (forming-only sheet such as AHSS, electrical steel) or no reliable source has been found yet.</>)}</p>
                     </div>
                   )}
                   {(mach || machCost || polyMach) && (
                     <details className={`rounded-lg border-2 p-3 ${bandColor((polyMach?.band || machCost?.band || mach?.band) as string)}`} open={isSecOpen('mach')} onToggle={(e) => toggleSec('mach', e.currentTarget.open)}>
                       <summary className="text-[12px] font-bold flex items-center justify-between cursor-pointer select-none list-none">
-                        <span className="flex items-center gap-1.5"><Wrench className="w-3.5 h-3.5" />Machinability · 절삭성</span>
+                        <span className="flex items-center gap-1.5"><Wrench className="w-3.5 h-3.5" />{L('Machinability · 절삭성', 'Machinability')}</span>
                         <span className="text-[10px] font-normal opacity-70">
-                          {mach && `${mach.rating}%`}{machCost && ` · ×${machCost.factor.toFixed(2)}`}{(mach || machCost) && ' · '}<b>{(polyMach?.label || machCost?.label || mach?.label)}</b>
+                          {mach && `${mach.rating}%`}{machCost && ` · ×${machCost.factor.toFixed(2)}`}{(mach || machCost) && ' · '}<b>{lb(polyMach?.label || machCost?.label || mach?.label || '')}</b>
                         </span>
                       </summary>
                       <div className="space-y-1.5 text-[12px] mt-2 pt-2 border-t border-current/15">
                         {mach && (
                           <div className="flex items-baseline justify-between gap-2">
-                            <b>절삭성 rating</b>
-                            <span className="font-mono">{mach.rating}% · <b>{mach.label}</b>{mach.conditionAdjusted && <span className="text-[10px] font-normal opacity-70"> (연질 {mach.baseRating}%)</span>}</span>
+                            <b>{L('절삭성 rating', 'Machinability rating')}</b>
+                            <span className="font-mono">{mach.rating}% · <b>{lb(mach.label)}</b>{mach.conditionAdjusted && <span className="text-[10px] font-normal opacity-70">{L(' (연질 ', ' (soft condition ')}{mach.baseRating}%)</span>}</span>
                           </div>
                         )}
                         {/* R226r — 열처리 조건 보정 설명: 같은 합금이라도 어닐 vs 경화(Q&T/시효/냉간)로 가공성 상이 */}
                         {mach?.conditionAdjusted && (
                           <p className="text-[10px] leading-relaxed text-foreground/70">
-                            ⓘ 이 열처리 조건에서 경도↑ → 절삭성 {mach.baseRating}%→{mach.rating}% 보정 (가공비도 상향). 어닐/용체화 상태로 가공 후 열처리·연삭이 통상 순서.
+                            {L(<>ⓘ 이 열처리 조건에서 경도↑ → 절삭성 {mach.baseRating}%→{mach.rating}% 보정 (가공비도 상향). 어닐/용체화 상태로 가공 후 열처리·연삭이 통상 순서.</>, <>ⓘ This heat treatment raises hardness, so the rating is adjusted {mach.baseRating}%→{mach.rating}% (machining cost goes up too). Normal practice is to machine in the annealed or solution-treated state, then heat-treat and grind.</>)}
                           </p>
                         )}
                         {machCost && (
                           <div className="flex items-baseline justify-between gap-2">
-                            <b>가공비 가중치</b>
-                            <span className="font-mono">×{machCost.factor.toFixed(2)} · {machCost.detail} · <b>{machCost.label}</b></span>
+                            <b>{L('가공비 가중치', 'Machining cost factor')}</b>
+                            <span className="font-mono">×{machCost.factor.toFixed(2)} · {L(machCost.detail, signedPct(machCost.factor))} · <b>{lb(machCost.label)}</b></span>
                           </div>
                         )}
                         {mach && <p className="text-[11px] leading-relaxed mt-1 text-foreground/80"><TermText text={mach.note} /></p>}
@@ -646,27 +655,27 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                         {/* R226i — 폴리머 전용 정성 절삭성 (금속 rating/가공비 대신) */}
                         {polyMach && (
                           <div className="flex items-baseline justify-between gap-2">
-                            <b>절삭성 (정성)</b>
-                            <span className="font-mono"><b>{polyMach.label}</b></span>
+                            <b>{L('절삭성 (정성)', 'Machinability (qualitative)')}</b>
+                            <span className="font-mono"><b>{lb(polyMach.label)}</b></span>
                           </div>
                         )}
                         {polyMach && <p className="text-[11px] leading-relaxed mt-1 text-foreground/80"><TermText text={polyMach.note} /></p>}
                         {/* R226j — 조건(variation)별 가공 노트: 같은 합금이라도 HT 조건 entry(고유 ID)마다 다른 안내 */}
                         {condNote && (
                           <p className="text-[11px] leading-relaxed mt-1 pt-1.5 border-t border-current/10">
-                            <b>이 조건{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</b> {condNote}
+                            <b>{L(<>이 조건{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</>, <>This condition{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</>)}</b> {condNote}
                           </p>
                         )}
                         {/* R226j/C6 — 가공 주의사항/권장 방법: m.profiles.mach → machining-guidance.json (구 R175/R176/R177 인라인 name-regex 21블록 이관) */}
                         {machGuidance && (
                           <div className="mt-2 pt-2 border-t border-current/15">
-                            <p className="text-[11px] font-semibold leading-relaxed mb-1">⚠ 가공 주의사항 / 권장 방법:</p>
+                            <p className="text-[11px] font-semibold leading-relaxed mb-1">{L('⚠ 가공 주의사항 / 권장 방법:', '⚠ Machining cautions / recommended practice:')}</p>
                             <RecText className="text-[11px] leading-relaxed">{machGuidance}</RecText>
                           </div>
                         )}
                         {/* R226j — 출처는 콘텐츠 SSOT(process-profiles.json)에서 카테고리별 도출 */}
                         <p className="text-[10px] mt-2 pt-1.5 border-t border-current/10 text-foreground/60">
-                          <b>출처 / 기준</b>: {machinabilitySources(material).join(' · ')}{material.category !== 'Polymer' && machCost ? ' · raw 단가 × cost factor = 가공 후 추정 단가 (vendor 견적과 ±20-30% 차이)' : ''}.
+                          <b>{L('출처 / 기준', 'Source / basis')}</b>: {machinabilitySources(material).join(' · ')}{material.category !== 'Polymer' && machCost ? L(' · raw 단가 × cost factor = 가공 후 추정 단가 (vendor 견적과 ±20-30% 차이)', ' · raw price × cost factor = estimated machined price (within about ±20–30% of vendor quotes)') : ''}.
                         </p>
                       </div>
                     </details>
@@ -687,23 +696,23 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                           </summary>
                           <div className="space-y-2 text-[12px] mt-2 pt-2 border-t border-sky-300/40">
                             {isLpbf && <LpbfHeatTreatment material={material} />}
-                            {isLpbf && <p className="text-[10.5px] text-foreground/70 pt-1.5 border-t border-sky-300/40">아래는 같은 이름의 열처리를 설명하는 <b>합금 계열의 일반 자료</b>입니다. 단조·주조재의 조건과 숫자가 섞여 있으니 이 재료의 값으로 쓰지 마세요.</p>}
+                            {isLpbf && <p className="text-[10.5px] text-foreground/70 pt-1.5 border-t border-sky-300/40">{L(<>아래는 같은 이름의 열처리를 설명하는 <b>합금 계열의 일반 자료</b>입니다. 단조·주조재의 조건과 숫자가 섞여 있으니 이 재료의 값으로 쓰지 마세요.</>, <>The text below is <b>general information on the alloy family</b> for a heat treatment of the same name. It mixes in wrought and cast conditions, so do not use its numbers for this material.</>)}</p>}
                             <div className="font-semibold text-sky-900">{description.title}</div>
                             <div>
-                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">공정 / Process</div>
+                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">{L('공정 / Process', 'Process')}</div>
                               <div className="text-[11px] font-mono leading-relaxed text-foreground/90 bg-white/60 rounded px-2 py-1">{description.process}</div>
                             </div>
                             <div>
-                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">결과 물성 / Resulting</div>
+                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">{L('결과 물성 / Resulting', 'Resulting properties')}</div>
                               <div className="text-[11px] font-mono leading-relaxed text-foreground/90 bg-white/60 rounded px-2 py-1">{description.resulting}</div>
                             </div>
                             <div>
-                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">적용 / Use case</div>
+                              <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">{L('적용 / Use case', 'Use case')}</div>
                               <div className="text-[11px] leading-relaxed text-foreground/80">{description.useCase}</div>
                             </div>
                             {description.caveat && (
                               <div className="rounded border border-amber-300 bg-amber-50 px-2 py-1.5">
-                                <div className="text-[10px] uppercase tracking-wide text-amber-700 mb-0.5">⚠ 주의 / Caveat</div>
+                                <div className="text-[10px] uppercase tracking-wide text-amber-700 mb-0.5">{L('⚠ 주의 / Caveat', '⚠ Caveat')}</div>
                                 <div className="text-[11px] leading-relaxed text-amber-900">{description.caveat}</div>
                               </div>
                             )}
@@ -712,13 +721,13 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                                 후처리 절차(SR→HIP→STA 순서·분위기)를 못 받았다. 조건 설명 아래에 같은 텍스트를 붙인다. */}
                             {htGuidanceTexts.length > 0 && (
                               <div className="rounded border border-sky-300/60 bg-white/60 px-2 py-1.5">
-                                <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">후처리 · 열처리 주의사항 / Post-process guidance</div>
+                                <div className="text-[10px] uppercase tracking-wide text-sky-700/70 mb-0.5">{L('후처리 · 열처리 주의사항 / Post-process guidance', 'Post-process and heat-treatment guidance')}</div>
                                 <RecText className="text-[11px] leading-relaxed">{htGuidanceTexts.join('\n\n')}</RecText>
                               </div>
                             )}
                             <p className="text-[10px] mt-2 pt-1.5 border-t border-sky-300/40 text-foreground/60">
-                              <b>출처</b>: {description.source}
-                              {htCost && ` · HT 가공비 가중치: ×${htCost.factor.toFixed(2)} (${htCost.label})`}
+                              <b>{L('출처', 'Source')}</b>: {description.source}
+                              {htCost && L(` · HT 가공비 가중치: ×${htCost.factor.toFixed(2)} (${htCost.label})`, ` · HT cost factor: ×${htCost.factor.toFixed(2)} (${lb(htCost.label)})`)}
                             </p>
                           </div>
                         </details>
@@ -731,41 +740,41 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     return (
                       <details className={`rounded-lg border-2 p-3 ${htCost ? bandColor(htCost.band) : 'border-border bg-muted/30'}`} open={isSecOpen('ht')} onToggle={(e) => toggleSec('ht', e.currentTarget.open)}>
                         <summary className="text-[12px] font-bold flex items-center justify-between cursor-pointer select-none list-none">
-                          <span className="flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Heat Treatment · 열처리</span>
-                          <span className="text-[10px] font-normal opacity-70">{htCost ? <>×{htCost.factor.toFixed(2)} · <b>{htCost.label}</b></> : <b>주의사항</b>}</span>
+                          <span className="flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />{L('Heat Treatment · 열처리', 'Heat Treatment')}</span>
+                          <span className="text-[10px] font-normal opacity-70">{htCost ? <>×{htCost.factor.toFixed(2)} · <b>{lb(htCost.label)}</b></> : <b>{L('주의사항', 'Cautions')}</b>}</span>
                         </summary>
                         <div className="space-y-1.5 text-[12px] mt-2 pt-2 border-t border-current/15">
                           {htCost && (
                             <div className="flex items-baseline justify-between gap-2">
-                              <b>HT 가중치</b>
-                              <span className="font-mono">×{htCost.factor.toFixed(2)} · {htCost.detail} · <b>{htCost.label}</b></span>
+                              <b>{L('HT 가중치', 'HT cost factor')}</b>
+                              <span className="font-mono">×{htCost.factor.toFixed(2)} · {L(htCost.detail, signedPct(htCost.factor))} · <b>{lb(htCost.label)}</b></span>
                             </div>
                           )}
                           {(() => {
                             const f = htCost?.factor;
-                            const atmosphere = f == null ? null : f >= 1.5 ? 'Vacuum / Inert gas (Ar/N₂)' : f >= 1.2 ? 'Inert gas 또는 controlled air' : 'Air / open furnace';
-                            const steps = f == null ? null : f >= 1.5 ? '3-5 step (solution → quench → multi-stage aging + HIP/coating)' : f >= 1.2 ? '2 step (Q+T 또는 solution+aging)' : f >= 1.05 ? '1 step (stress relief 또는 anneal)' : 'None';
+                            const atmosphere = f == null ? null : f >= 1.5 ? 'Vacuum / Inert gas (Ar/N₂)' : f >= 1.2 ? L('Inert gas 또는 controlled air', 'Inert gas or controlled air') : 'Air / open furnace';
+                            const steps = f == null ? null : f >= 1.5 ? '3-5 step (solution → quench → multi-stage aging + HIP/coating)' : f >= 1.2 ? L('2 step (Q+T 또는 solution+aging)', '2 steps (Q+T or solution + aging)') : f >= 1.05 ? L('1 step (stress relief 또는 anneal)', '1 step (stress relief or anneal)') : 'None';
                             const hours = f == null ? null : f >= 1.5 ? '8-24h' : f >= 1.2 ? '4-8h' : f >= 1.05 ? '1-3h' : '0h';
-                            const ksRef = f != null && f >= 1.2 ? 'KS D 0040 (열처리 일반) · KS D 3866 (구조용 강)' : null;
+                            const ksRef = f != null && f >= 1.2 ? L('KS D 0040 (열처리 일반) · KS D 3866 (구조용 강)', 'KS D 0040 (heat treatment, general) · KS D 3866 (structural steel)') : null;
                             return (
                               <>
                                 {htCost && (
                                   <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] mt-1">
-                                    <div><span className="text-foreground/60">분위기:</span> <b>{atmosphere}</b></div>
-                                    <div><span className="text-foreground/60">총 시간:</span> <b>{hours}</b></div>
-                                    <div className="col-span-2"><span className="text-foreground/60">단계:</span> <b>{steps}</b></div>
+                                    <div><span className="text-foreground/60">{L('분위기:', 'Atmosphere:')}</span> <b>{atmosphere}</b></div>
+                                    <div><span className="text-foreground/60">{L('총 시간:', 'Total time:')}</span> <b>{hours}</b></div>
+                                    <div className="col-span-2"><span className="text-foreground/60">{L('단계:', 'Steps:')}</span> <b>{steps}</b></div>
                                   </div>
                                 )}
                                 {htCost && <p className="text-[11px] leading-relaxed mt-1 text-foreground/80">{htCost.note}</p>}
                                 {/* R226k — HT 주의사항: m.profiles.htg / htc → ht-guidance.json (구 인라인 12블록 이관) */}
                                 {htGuidanceTexts.length > 0 && (
                                   <div className={htCost ? 'mt-2 pt-2 border-t border-current/15' : ''}>
-                                    <p className="text-[11px] font-semibold leading-relaxed mb-1">⚠ 열처리 주의사항:</p>
+                                    <p className="text-[11px] font-semibold leading-relaxed mb-1">{L('⚠ 열처리 주의사항:', '⚠ Heat-treatment cautions:')}</p>
                                     <RecText className="text-[11px] leading-relaxed">{htGuidanceTexts.join('\n\n')}</RecText>
                                   </div>
                                 )}
                                 <p className="text-[10px] mt-2 pt-1.5 border-t border-current/10 text-foreground/60">
-                                  <b>출처 / 기준</b>: ASM Handbook Vol.4 Heat Treating{ksRef && ` · ${ksRef}`} · AMS spec (alloy 별){htCost ? ' · 분위기/단계/시간은 factor 기반 휴리스틱 (vendor 견적 별도 필요)' : ''}.
+                                  <b>{L('출처 / 기준', 'Source / basis')}</b>: ASM Handbook Vol.4 Heat Treating{ksRef && ` · ${ksRef}`}{L(' · AMS spec (alloy 별)', ' · AMS spec (by alloy)')}{htCost ? L(' · 분위기/단계/시간은 factor 기반 휴리스틱 (vendor 견적 별도 필요)', ' · atmosphere, steps and time are estimated from the cost factor (get a vendor quote)') : ''}.
                                 </p>
                               </>
                             );
@@ -783,37 +792,37 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     <details className={`rounded-lg border-2 p-3 ${bandColor(weldWorst || (material.weldability === 'Poor' ? 'high' : material.weldability === 'Fair' ? 'med' : 'low'))}`} open={isSecOpen('weld')} onToggle={(e) => toggleSec('weld', e.currentTarget.open)}>
                       <summary className="text-[12px] font-bold flex items-center justify-between cursor-pointer select-none list-none">
                         <span className="flex items-center gap-1.5">
-                          <FlaskConical className="w-3.5 h-3.5" />Weldability · 용접성 종합
+                          <FlaskConical className="w-3.5 h-3.5" />{L('Weldability · 용접성 종합', 'Weldability')}
                           {weldWorst === 'high' && <span className="text-rose-700">⚠</span>}
                           {!weldWorst && material.weldability === 'Poor' && <span className="text-rose-700">⚠</span>}
                         </span>
                         <span className="text-[10px] font-normal opacity-70">
-                          {weldWorst === 'high' ? '⚠ 위험' : weldWorst === 'med' ? '주의' : weldWorst === 'low' ? '✓ 우수' : material.weldability && `${material.weldability}`}
+                          {weldWorst === 'high' ? L('⚠ 위험', '⚠ High risk') : weldWorst === 'med' ? L('주의', 'Caution') : weldWorst === 'low' ? L('✓ 우수', '✓ Good') : material.weldability && `${material.weldability}`}
                           {(ce_iiw || cet || pcm || sch) ? ' · CE+CET+Pcm+Schaeffler' : ' · qualitative (handbook)'}
                         </span>
                       </summary>
                       <div className="space-y-1 text-[12px] mt-2 pt-2 border-t border-current/15">
                         {ce_iiw && (
                           <div className="flex items-baseline justify-between gap-2 py-0.5 border-b border-current/10">
-                            <b>CE_IIW (일반)</b>
-                            <span className="font-mono">{ce_iiw.ce.toFixed(2)} · <b>{ce_iiw.label}</b></span>
+                            <b>{L('CE_IIW (일반)', 'CE_IIW (general)')}</b>
+                            <span className="font-mono">{ce_iiw.ce.toFixed(2)} · <b>{lb(ce_iiw.label)}</b></span>
                           </div>
                         )}
                         {cet && (
                           <div className="flex items-baseline justify-between gap-2 py-0.5 border-b border-current/10">
                             <b>CET (HSLA)</b>
-                            <span className="font-mono">{cet.cet.toFixed(2)} · <b>{cet.label}</b></span>
+                            <span className="font-mono">{cet.cet.toFixed(2)} · <b>{lb(cet.label)}</b></span>
                           </div>
                         )}
                         {pcm && (
                           <div className="flex items-baseline justify-between gap-2 py-0.5 border-b border-current/10">
-                            <b>Pcm (저합금)</b>
-                            <span className="font-mono">{pcm.pcm.toFixed(3)} · <b>{pcm.label}</b></span>
+                            <b>{L('Pcm (저합금)', 'Pcm (low-alloy)')}</b>
+                            <span className="font-mono">{pcm.pcm.toFixed(3)} · <b>{lb(pcm.label)}</b></span>
                           </div>
                         )}
                         {sch && (
                           <div className="flex items-baseline justify-between gap-2 py-0.5 border-b border-current/10">
-                            <b>Schaeffler (스테인리스)</b>
+                            <b>{L('Schaeffler (스테인리스)', 'Schaeffler (stainless)')}</b>
                             <span className="font-mono">Cr<sub>eq</sub>{sch.cr_eq.toFixed(1)} · Ni<sub>eq</sub>{sch.ni_eq.toFixed(1)} · <b>{sch.phase}</b></span>
                           </div>
                         )}
@@ -828,17 +837,17 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                         {weldCondNote && (
                           <div className="mt-2 pt-2 border-t border-current/15">
                             <p className="text-[11px] leading-relaxed text-foreground/80">
-                              <b>이 조건{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</b> {weldCondNote}
+                              <b>{L(<>이 조건{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</>, <>This condition{material.heat_treatment ? ` (${material.heat_treatment})` : ''}:</>)}</b> {weldCondNote}
                             </p>
                           </div>
                         )}
-                        {ce_iiw && <p className="text-[10.5px] leading-relaxed text-foreground/70 pt-1">탄소당량은 조성으로만 셈한 균열 위험입니다. 조성이 상한(≤)으로 적힌 강은 그 상한으로 계산해 실제보다 높게 나옵니다. 성적서의 분석값으로 다시 셈하세요.</p>}
+                        {ce_iiw && <p className="text-[10.5px] leading-relaxed text-foreground/70 pt-1">{L('탄소당량은 조성으로만 셈한 균열 위험입니다. 조성이 상한(≤)으로 적힌 강은 그 상한으로 계산해 실제보다 높게 나옵니다. 성적서의 분석값으로 다시 셈하세요.', 'Carbon equivalent estimates cracking risk from composition alone. Where the composition is a maximum (≤), that maximum is used and the result is on the high side. Recalculate with the analysis on your mill certificate.')}</p>}
                         <div className="mt-2 pt-2 border-t-2 border-current/30">
-                          <p className="text-[11px] font-semibold leading-relaxed mb-1">권고 절차:</p>
+                          <p className="text-[11px] font-semibold leading-relaxed mb-1">{L('권고 절차:', 'Recommended procedure:')}</p>
                           <RecText className="text-[11px] leading-relaxed">
-                            {weldWorst === 'high' && '⚠ 균열 위험이 높습니다. Pre-heat 200°C+ · low-H 용접봉 · interpass temp 통제 · PWHT 필수.'}
-                            {weldWorst === 'med' && '주의 필요. Pre-heat 100-200°C · 두꺼운 plate 에서 low-H 권장.'}
-                            {weldWorst === 'low' && '✓ 일반 절차 가능. 표준 용접봉 + 일반 procedure.'}
+                            {weldWorst === 'high' && L('⚠ 균열 위험이 높습니다. Pre-heat 200°C+ · low-H 용접봉 · interpass temp 통제 · PWHT 필수.', '⚠ High cracking risk. Preheat 200 °C or more, low-hydrogen electrodes, interpass temperature control and PWHT are required.')}
+                            {weldWorst === 'med' && L('주의 필요. Pre-heat 100-200°C · 두꺼운 plate 에서 low-H 권장.', 'Take care. Preheat 100–200 °C; low-hydrogen electrodes recommended for thick plate.')}
+                            {weldWorst === 'low' && L('✓ 일반 절차 가능. 표준 용접봉 + 일반 procedure.', '✓ Normal procedures work with standard electrodes.')}
                           </RecText>
                           {/* R226k — 합금별 용접 권고: m.profiles.wg → welding-guidance.json (구 인라인 71블록 이관; nonferrous 는 CE 지표 없을 때만).
                               W20 — 텍스트는 계열 공통 + 이 재료 grade 전용(by_grade) 이 이미 합쳐져 형제 grade 는 표시되지 않음. */}
@@ -849,7 +858,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                           )}
                           {sch && <p className="text-[11px] leading-relaxed text-foreground/80 mt-1"><TermText text={sch.note} /></p>}
                           <p className="text-[10px] mt-2 pt-1.5 border-t border-current/10 text-foreground/60">
-                            <b>출처 / 기준</b>: {(ce_iiw || cet || pcm || sch) ? 'IIW Doc IX-535-67 (CE_IIW) · IIW IX-1086-87 (CET, Thyssen) · JIS (Pcm, Ito-Bessyo 1969) · AWS A3.0 / Schaeffler 1949 · ASM Vol.6 Welding' : 'ASM Vol.6 Welding · AWS D1.2 (Al) / D1.6 (stainless) / D17.1 (aerospace) · Handbook qualitative rating'}
+                            <b>{L('출처 / 기준', 'Source / basis')}</b>: {(ce_iiw || cet || pcm || sch) ? 'IIW Doc IX-535-67 (CE_IIW) · IIW IX-1086-87 (CET, Thyssen) · JIS (Pcm, Ito-Bessyo 1969) · AWS A3.0 / Schaeffler 1949 · ASM Vol.6 Welding' : 'ASM Vol.6 Welding · AWS D1.2 (Al) / D1.6 (stainless) / D17.1 (aerospace) · Handbook qualitative rating'}
                           </p>
                         </div>
                       </div>
@@ -873,20 +882,20 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               return (
                 <details className="rounded-lg border-2 border-cyan-300 bg-cyan-50/40 p-3" open={isSecOpen('corr')} onToggle={(e) => toggleSec('corr', e.currentTarget.open)}>
                   <summary className="text-[12px] font-bold flex items-center justify-between cursor-pointer select-none list-none text-cyan-900">
-                    <span className="flex items-center gap-1.5"><FlaskConical className="w-3.5 h-3.5" />{isPolymerChem ? 'Chemical Resistance · 내약품성' : `Corrosion · 내식성 — ${cp.group.title}`}</span>
+                    <span className="flex items-center gap-1.5"><FlaskConical className="w-3.5 h-3.5" />{isPolymerChem ? L('Chemical Resistance · 내약품성', 'Chemical Resistance') : L(`Corrosion · 내식성 — ${cp.group.title}`, `Corrosion — ${lb(cp.group.title)}`)}</span>
                     <span className="text-[10px] font-normal opacity-70">
                       {cp.rating ?? ''}{cp.pren ? ` · PREN ≈ ${cp.pren.value}` : ''} ▸
                     </span>
                   </summary>
                   <div className="mt-2 pt-2 border-t border-cyan-600/15">
                     <p className="text-[11px] font-semibold text-cyan-800 mb-1 flex items-center gap-2 flex-wrap">
-                      {cp.rating && <span className="text-[9px] px-1 rounded bg-cyan-600/15 text-cyan-800 border border-cyan-600/30">종합 {cp.rating}</span>}
+                      {cp.rating && <span className="text-[9px] px-1 rounded bg-cyan-600/15 text-cyan-800 border border-cyan-600/30">{L('종합 ', 'Overall ')}{cp.rating}</span>}
                       {cp.pren && (
                         <span
                           className="text-[9px] px-1 rounded bg-cyan-600/15 text-cyan-800 border border-cyan-600/30"
-                          title={`PREN = Cr + 3.3·Mo + 16·N — 염화물 공식(pitting) 저항 지표.${cp.pren.nMissing ? ' N 조성 미기재 → 0 가정(하한값).' : ''}`}
+                          title={L(`PREN = Cr + 3.3·Mo + 16·N — 염화물 공식(pitting) 저항 지표.${cp.pren.nMissing ? ' N 조성 미기재 → 0 가정(하한값).' : ''}`, `PREN = Cr + 3.3·Mo + 16·N — index of resistance to chloride pitting.${cp.pren.nMissing ? ' N is not listed, so 0 is assumed (lower bound).' : ''}`)}
                         >
-                          PREN ≈ {cp.pren.value}{cp.pren.nMissing ? ' (N=0 하한)' : ''} · {prenBand(cp.pren.value)}
+                          PREN ≈ {cp.pren.value}{cp.pren.nMissing ? L(' (N=0 하한)', ' (N=0, lower bound)') : ''} · {lb(prenBand(cp.pren.value))}
                         </span>
                       )}
                     </p>
@@ -894,7 +903,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     {cp.alloyNote && (
                       <p className="text-[10.5px] leading-snug mb-1.5 rounded bg-cyan-600/10 border border-cyan-600/25 px-1.5 py-1">
                         <span className="text-foreground/85">{cp.alloyNote.t}</span>{' '}
-                        <span className="text-[9px] text-foreground/45 whitespace-nowrap">— 출처: {cp.alloyNote.src}</span>
+                        <span className="text-[9px] text-foreground/45 whitespace-nowrap">{L('— 출처: ', '— Source: ')}{cp.alloyNote.src}</span>
                       </p>
                     )}
                     <p className="text-[10px] text-foreground/75 mb-1.5 leading-relaxed">{cp.group.intro}</p>
@@ -905,11 +914,11 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                         const v = VERDICT_LABEL[md.verdict];
                         return (
                           <p key={i} className="text-[10.5px] leading-snug">
-                            <span className="text-foreground/80">{md.env}</span>
-                            {' — '}<b className={v.cls}>{v.label}</b>
+                            <span className="text-foreground/80">{lb(md.env)}</span>
+                            {' — '}<b className={v.cls}>{lb(v.label)}</b>
                             {md.adj && (
-                              <span className="text-[9px] text-cyan-800 bg-cyan-600/10 rounded px-1 ml-1 whitespace-nowrap" title={`그룹 기본 ${VERDICT_LABEL[md.adj.from].label} → ${v.label} · ${md.adj.why} (${md.adj.src})`}>
-                                합금 보정: {VERDICT_LABEL[md.adj.from].label}→{v.label}
+                              <span className="text-[9px] text-cyan-800 bg-cyan-600/10 rounded px-1 ml-1 whitespace-nowrap" title={L(`그룹 기본 ${VERDICT_LABEL[md.adj.from].label} → ${v.label} · ${md.adj.why} (${md.adj.src})`, `Group default ${lb(VERDICT_LABEL[md.adj.from].label)} → ${lb(v.label)} · ${md.adj.why} (${md.adj.src})`)}>
+                                {L('합금 보정: ', 'Alloy-adjusted: ')}{lb(VERDICT_LABEL[md.adj.from].label)}→{lb(v.label)}
                               </span>
                             )}
                             {/* 보정 시 그룹 원주석은 숨김(타 합금 언급으로 모순 가능) — 보정 사유·출처만 표기 */}
@@ -926,7 +935,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                           return (
                             <p key={i} className="text-[10.5px] leading-snug">
                               <span className={mo.risk === 'high' ? 'text-rose-700' : 'text-foreground/80'}>{mo.risk === 'high' ? '⚠ ' : ''}{mo.mode}</span>
-                              {' — 위험도 '}<b className={r.cls}>{r.label}</b>
+                              {L(' — 위험도 ', ' — risk ')}<b className={r.cls}>{lb(r.label)}</b>
                               {mo.note && <span className="text-muted-foreground"> · {mo.note}</span>}
                             </p>
                           );
@@ -936,8 +945,8 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     {cp.group.caution && <p className="text-[10px] text-amber-700 mt-1.5">⚠ {cp.group.caution}</p>}
                     {cp.conditionNotes.map((n, i) => <p key={i} className="text-[10px] text-amber-700 mt-1">⚠ {n}</p>)}
                     {/* E15n' — 폴리머엔 비표시: 도금·아노다이즈는 금속 표면 대책 (역할 분리 포인터는 금속 전용) */}
-                    {!isPolymerChem && <p className="text-[10px] text-foreground/60 mt-1.5">표면 대책(도금·아노다이즈 등)은 아래 <b>권장 후공정</b> 카드 참조.</p>}
-                    <p className="text-[9px] text-muted-foreground mt-1.5 pt-1 border-t border-cyan-600/15"><b>출처</b>: {cp.group.sources.join(' · ')} — 일반 관행 요약, 설계 검증 대체 불가.</p>
+                    {!isPolymerChem && <p className="text-[10px] text-foreground/60 mt-1.5">{L(<>표면 대책(도금·아노다이즈 등)은 아래 <b>권장 후공정</b> 카드 참조.</>, <>For surface protection (plating, anodizing, …) see the <b>recommended post-processing</b> card below.</>)}</p>}
+                    <p className="text-[9px] text-muted-foreground mt-1.5 pt-1 border-t border-cyan-600/15"><b>{L('출처', 'Source')}</b>: {cp.group.sources.join(' · ')}{L(' — 일반 관행 요약, 설계 검증 대체 불가.', ' — a summary of common practice, not design verification.')}</p>
                   </div>
                 </details>
               );
@@ -967,19 +976,19 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                   <div className="space-y-1.5 text-[12px] mt-2 pt-2 border-t border-violet-300/50">
                     {flame && (
                       <div className="flex items-baseline justify-between gap-2 p-1.5 rounded border">
-                        <b className="text-foreground/80">난연성 UL94</b>
+                        <b className="text-foreground/80">{L('난연성 UL94', 'Flammability UL94')}</b>
                         <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono border ${flameColor}`}>{flame}</span>
                       </div>
                     )}
                     {uv && (
                       <div className="flex items-baseline justify-between gap-2">
-                        <b className="text-foreground/80">UV 내성</b>
+                        <b className="text-foreground/80">{L('UV 내성', 'UV resistance')}</b>
                         <span className={`text-[11px] font-mono ${uvColor}`}>{uv}</span>
                       </div>
                     )}
                     {moisture != null && (
                       <div className="flex items-baseline justify-between gap-2">
-                        <b className="text-foreground/80">수분 흡수 (24h, dry as molded)</b>
+                        <b className="text-foreground/80">{L('수분 흡수 (24h, dry as molded)', 'Moisture absorption (24 h, dry as molded)')}</b>
                         <span className={`text-[11px] font-mono ${moistColor}`}>{moisture}%</span>
                       </div>
                     )}
@@ -996,7 +1005,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       </div>
                     )}
                     <p className="text-[10px] mt-2 pt-1.5 border-t border-violet-300/30 text-foreground/60">
-                      <b>출처 / 기준</b>: UL94 (Flame), ISO 4892 (UV), ISO 62 (Moisture 24h DAM), ISO 11357 (Tg DSC), ISO 75-A (HDT 1.82 MPa). polymers-data 19종 vendor handbook + 94종 family typical.
+                      <b>{L('출처 / 기준', 'Source / basis')}</b>: UL94 (Flame), ISO 4892 (UV), ISO 62 (Moisture 24h DAM), ISO 11357 (Tg DSC), ISO 75-A (HDT 1.82 MPa). {L('polymers-data 19종 vendor handbook + 94종 family typical.', '19 polymers from vendor handbooks, 94 from family typical values.')}
                     </p>
                   </div>
                 </details>
@@ -1010,7 +1019,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <summary className="flex items-center gap-2 text-xs font-semibold cursor-pointer select-none" style={{ color: famColor }}>
                   <BookText className="w-3.5 h-3.5" />
                   {t('detail.history') || 'History · 개발 스토리'}
-                  <span className="ml-auto text-[10px] font-normal opacity-60">▸ 클릭하여 펼침</span>
+                  <span className="ml-auto text-[10px] font-normal opacity-60">{L('▸ 클릭하여 펼침', '▸ click to expand')}</span>
                 </summary>
                 {material.industry_note && (() => {
                   /* R217 — industry_note 가독성: '<규격 designations> — <설명>' 구조를 분리.
@@ -1038,7 +1047,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 {/* R226t/E13 — v2 구조화 스토리 (sections+timeline) 우선, 없으면 legacy blob 문단 */}
                 {material.story_v2?.sections ? (() => {
                   const SEC_LABEL: Record<string, string> = {
-                    hook: '', origin: '개발 배경', breakthrough: '기술적 돌파', adoption: '최초 적용·확산', today: '오늘날', fun_fact: '여담',
+                    hook: '', origin: L('개발 배경', 'Origin'), breakthrough: L('기술적 돌파', 'Breakthrough'), adoption: L('최초 적용·확산', 'First use and spread'), today: L('오늘날', 'Today'), fun_fact: L('여담', 'Side note'),
                   };
                   const ORDER = ['hook', 'origin', 'breakthrough', 'adoption', 'today', 'fun_fact'] as const;
                   const secs = material.story_v2.sections;
@@ -1074,7 +1083,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 <LineageLink storyKey={material.story_key} color={famColor} />
                 {Array.isArray(material.story_refs) && material.story_refs.length > 0 && (
                   <div className="mt-2 pt-2 border-t" style={{ borderColor: `${famColor}33` }}>
-                    <p className="text-[10px] font-semibold mb-1" style={{ color: famColor }}>출처 · References</p>
+                    <p className="text-[10px] font-semibold mb-1" style={{ color: famColor }}>{L('출처 · References', 'References')}</p>
                     <ul className="text-[10px] text-foreground/65 space-y-0.5 leading-snug list-disc list-inside">
                       {material.story_refs.map((r, i) => (
                         <li key={i} className="whitespace-pre-wrap"><RefText text={String(r)} /></li>
@@ -1106,14 +1115,14 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                         <span
                           className="text-[9px] px-1 py-0.5 rounded font-semibold tracking-wide"
                           style={{ color: SPEC_ORG_META.UNS.color, background: SPEC_ORG_META.UNS.bg }}
-                          title={SPEC_ORG_META.UNS.description}
+                          title={L(SPEC_ORG_META.UNS.description, 'Unified Numbering System — one alloy number across standards (Sxxxxx stainless, Nxxxxx Ni, …)')}
                         >UNS</span>
                         {uns.map((u) => (
                           <span
                             key={u}
                             className="text-[10px] px-1.5 py-0.5 rounded font-mono border"
                             style={{ color: SPEC_ORG_META.UNS.color, background: SPEC_ORG_META.UNS.bg, borderColor: SPEC_ORG_META.UNS.color + '55' }}
-                            title="Unified Numbering System — 조성으로 정의된 합금 통일 번호"
+                            title={L('Unified Numbering System — 조성으로 정의된 합금 통일 번호', 'Unified Numbering System — an alloy number defined by composition')}
                           >{u}</span>
                         ))}
                       </div>
@@ -1121,7 +1130,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     {equivalent.length > 0 && (
                       <div className="flex flex-wrap gap-1">
                         {equivalent.map((a) => (
-                          <span key={a} className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border/40 font-mono" title="같은 합금의 다른 규격 표기">{a}</span>
+                          <span key={a} className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border/40 font-mono" title={L('같은 합금의 다른 규격 표기', 'The same alloy in another standard')}>{a}</span>
                         ))}
                       </div>
                     )}
@@ -1131,13 +1140,13 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       <div className="flex flex-wrap items-center gap-1 pt-0.5 border-t border-border/30">
                         <span
                           className="text-[9px] px-1 py-0.5 rounded font-semibold bg-orange-100 text-orange-800 border border-orange-300"
-                          title="근사 대응 — 조성·보증치가 비슷하지만 동일 규격이 아닙니다. 치환하려면 해당 규격 원문을 확인하세요."
-                        >≈ 근사</span>
+                          title={L('근사 대응 — 조성·보증치가 비슷하지만 동일 규격이 아닙니다. 치환하려면 해당 규격 원문을 확인하세요.', 'Approximate equivalent — similar composition and guaranteed values, but not the same specification. Check the standard before substituting.')}
+                        >{L('≈ 근사', '≈ approx.')}</span>
                         {approx.map((a) => (
                           <span
                             key={a}
                             className="text-[10px] px-1.5 py-0.5 rounded font-mono bg-orange-50 text-orange-900 border border-orange-200"
-                            title="근사 대응 — 같은 합금이 아닙니다. 조성·보증 최소값이 다를 수 있어 그대로 치환하면 안 됩니다."
+                            title={L('근사 대응 — 같은 합금이 아닙니다. 조성·보증 최소값이 다를 수 있어 그대로 치환하면 안 됩니다.', 'Approximate equivalent — not the same alloy. Composition and guaranteed minimums can differ, so do not substitute directly.')}
                           >{a}</span>
                         ))}
                       </div>
@@ -1161,14 +1170,14 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               const g = htGlossaryFor(material.heat_treatment);
               return (
                 <Field label="Condition / heat treatment">
-                  <span>{material.heat_treatment}</span>
+                  <span>{nt(material.heat_treatment)}</span>
                   {alloyHt && material.process !== 'LPBF' ? (
                     <span
                       className="ml-1.5 text-[10px] text-sky-700 italic"
-                      title={`${alloyHt.description.title}\n공정: ${alloyHt.description.process}\n결과: ${alloyHt.description.resulting}\n적용: ${alloyHt.description.useCase}${alloyHt.description.caveat ? `\n⚠ ${alloyHt.description.caveat}` : ''}\n출처: ${alloyHt.description.source}`}
+                      title={L(`${alloyHt.description.title}\n공정: ${alloyHt.description.process}\n결과: ${alloyHt.description.resulting}\n적용: ${alloyHt.description.useCase}${alloyHt.description.caveat ? `\n⚠ ${alloyHt.description.caveat}` : ''}\n출처: ${alloyHt.description.source}`, `${alloyHt.description.title}\nProcess: ${alloyHt.description.process}\nResult: ${alloyHt.description.resulting}\nUse: ${alloyHt.description.useCase}${alloyHt.description.caveat ? `\n⚠ ${alloyHt.description.caveat}` : ''}\nSource: ${alloyHt.description.source}`)}
                     >— {alloyHt.description.title}</span>
                   ) : g ? (
-                    <span className="ml-1.5 text-[10px] text-muted-foreground italic" title={g.short}>— {g.effect}</span>
+                    <span className="ml-1.5 text-[10px] text-muted-foreground italic" title={g.short}>— {L(g.effect, g.effectEn)}</span>
                   ) : null}
                 </Field>
               );
@@ -1190,12 +1199,12 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 {/* W4-5 — 공정을 알려주고 끝내지 않는다. AM 은 방향·후처리에 따라 물성이 갈리므로
                     "무엇을 조심해야 하는지" 로 가는 길을 붙인다. */}
                 {processes.length > 0 && (
-                  <Link href="/guide/ch11" className="text-[10px] text-accent hover:underline whitespace-nowrap" title="AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성">
-                    공정 주의사항 →
+                  <Link href="/guide/ch11" className="text-[10px] text-accent hover:underline whitespace-nowrap" title={L('AM(적층제조) 특화 주의사항 — 빌드 방향·후처리·이방성', 'AM-specific cautions — build direction, post-processing, anisotropy (Korean)')}>
+                    {L('공정 주의사항 →', 'Process cautions →')}
                   </Link>
                 )}
                 {material.process === 'LPBF' && (
-                  <Link href="/guide/ch14" className="text-[10px] text-accent hover:underline whitespace-nowrap">합금별 열처리 →</Link>
+                  <Link href="/guide/ch14" className="text-[10px] text-accent hover:underline whitespace-nowrap">{L('합금별 열처리 →', 'Heat treatment by alloy →')}</Link>
                 )}
               </div>
             </Field>
@@ -1203,20 +1212,20 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
             {material.machines && material.machines.length > 0 && <Field label="Machines">{material.machines.join(', ')}</Field>}
             {/* F2 (2026-09-20) — 'Heat treatments' 목록 블록(meta.heat_treatments)은 초기 커밋부터 있었지만 그 키를 가진
                 재료가 한 건도 없어 한 번도 렌더되지 않았다. any 를 걷어내자 드러나 삭제 — 열처리 설명은 HT 가이드 카드가 담당. */}
-            {meta.applications && <Field label="Applications">{String(meta.applications)}</Field>}
+            {meta.applications && <Field label="Applications">{nt(String(meta.applications))}</Field>}
             {/* W4-2b (C-4) — 복합재 적층 정보. 섬유 체적분율·적층 방향이 바뀌면 같은 소재라도
                 물성이 통째로 달라진다(UD 0° 와 quasi-iso 는 다른 재료에 가깝다). 데이터는 있는데
                 표시가 없어서, 표의 숫자가 **어느 적층 기준인지** 알 수 없었다. */}
             {(meta.fiber_vf != null || meta.ply_direction) && (
-              <Field label="Layup / 적층">
+              <Field label={L('Layup / 적층', 'Layup')}>
                 <span className="flex flex-wrap items-center gap-2">
                   {meta.fiber_vf != null && (
-                    <span className="text-[11px]" title="섬유 체적분율 (Vf) — 이 값이 다르면 강성·강도가 비례해 달라집니다.">
+                    <span className="text-[11px]" title={L('섬유 체적분율 (Vf) — 이 값이 다르면 강성·강도가 비례해 달라집니다.', 'Fiber volume fraction (Vf) — stiffness and strength scale with it.')}>
                       Vf <b className="font-mono">{(meta.fiber_vf * 100).toFixed(0)}%</b>
                     </span>
                   )}
                   {meta.ply_direction && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono" title="적층 방향 — 표의 물성은 이 방향 기준입니다. 방향이 다르면 값이 크게 달라집니다.">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono" title={L('적층 방향 — 표의 물성은 이 방향 기준입니다. 방향이 다르면 값이 크게 달라집니다.', 'Ply direction — the listed properties are for this direction. Other directions differ greatly.')}>
                       {meta.ply_direction}
                     </span>
                   )}
@@ -1227,21 +1236,21 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                 "이 값을 쓸 때 걸리는 조건" 이라, 물성표만 보고 고르면 놓치는 정보다. */}
             {meta.limitations && (
               <div className="mt-2 rounded border border-amber-400/40 bg-amber-50/60 p-2 text-[11px] leading-relaxed">
-                <b className="text-amber-700">⚠ 사용 한계 · 주의:</b> {meta.limitations}
+                <b className="text-amber-700">{L('⚠ 사용 한계 · 주의:', '⚠ Limits and cautions:')}</b> {nt(meta.limitations)}
               </div>
             )}
             {(meta.anisotropy || meta.anisotropic) && (
               <div className={`mt-2 rounded border p-2 text-[12px] leading-relaxed ${meta.anisotropy_reduced ? 'border-emerald-400/40 bg-emerald-50/60' : 'border-amber-400/40 bg-amber-50/60'}`}>
-                <b className={meta.anisotropy_reduced ? 'text-emerald-700' : 'text-amber-700'}>{meta.anisotropy_reduced ? 'ℹ HIP 처리 — 이방성 감소:' : '⚠ AM 이방성 주의:'}</b> {(meta.anisotropy_note || '빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다릅니다. 데이터시트의 방향과 열처리 조건을 확인하세요.')}
+                <b className={meta.anisotropy_reduced ? 'text-emerald-700' : 'text-amber-700'}>{meta.anisotropy_reduced ? L('ℹ HIP 처리 — 이방성 감소:', 'ℹ HIP — reduced anisotropy:') : L('⚠ AM 이방성 주의:', '⚠ AM anisotropy:')}</b> {(meta.anisotropy_note && nt(meta.anisotropy_note) || L('빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다릅니다. 데이터시트의 방향과 열처리 조건을 확인하세요.', 'Yield, elongation and fatigue depend on build direction (horizontal XY, vertical Z). Check the direction and heat treatment in the datasheet.'))}
               </div>
             )}
             {meta.directions && (
               <div className="mt-2 rounded border border-border p-2 text-[11.5px]" data-testid="directions">
-                <p className="font-semibold mb-1">방향별 값 <span className="font-normal text-muted-foreground">(제조사 자료의 가운데값)</span></p>
+                <p className="font-semibold mb-1">{L('방향별 값 ', 'Values by direction ')}<span className="font-normal text-muted-foreground">{L('(제조사 자료의 가운데값)', '(median of manufacturer data)')}</span></p>
                 <table className="w-full">
-                  <thead><tr className="text-muted-foreground"><th className="text-left font-normal">당기는 방향</th><th className="text-right font-normal">항복 MPa</th><th className="text-right font-normal">인장 MPa</th><th className="text-right font-normal">연신 %</th></tr></thead>
+                  <thead><tr className="text-muted-foreground"><th className="text-left font-normal">{L('당기는 방향', 'Pull direction')}</th><th className="text-right font-normal">{L('항복 MPa', 'Yield MPa')}</th><th className="text-right font-normal">{L('인장 MPa', 'UTS MPa')}</th><th className="text-right font-normal">{L('연신 %', 'Elongation %')}</th></tr></thead>
                   <tbody>
-                    {([['xy', '가로 (XY)'], ['z', '세로 (Z, 쌓는 방향)']] as const).map(([k, label]) => {
+                    {([['xy', L('가로 (XY)', 'Horizontal (XY)')], ['z', L('세로 (Z, 쌓는 방향)', 'Vertical (Z, build direction)')]] as const).map(([k, label]) => {
                       const d = meta.directions?.[k];
                       return d && (
                         <tr key={k} className="border-t border-border/30"><td className="py-0.5">{label}</td>{[d.ys, d.uts, d.el].map((v, i) => <td key={i} className="text-right font-mono">{v == null ? '—' : i < 2 ? Math.round(v) : v}</td>)}</tr>
@@ -1249,22 +1258,22 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     })}
                   </tbody>
                 </table>
-                <p className="text-[10.5px] text-muted-foreground mt-1">장비와 층 두께가 다른 자료가 섞여 있어 두 줄의 차이가 모두 방향 때문은 아닙니다. 같은 자료 안의 방향 차이는 출처에서 확인하세요. 물성 탭의 대표값은 다른 자료까지 묶은 값이라 이 표와 다를 수 있습니다.</p>
+                <p className="text-[10.5px] text-muted-foreground mt-1">{L('장비와 층 두께가 다른 자료가 섞여 있어 두 줄의 차이가 모두 방향 때문은 아닙니다. 같은 자료 안의 방향 차이는 출처에서 확인하세요. 물성 탭의 대표값은 다른 자료까지 묶은 값이라 이 표와 다를 수 있습니다.', 'The data come from different machines and layer thicknesses, so direction does not explain the whole gap. Check the source for a comparison within one dataset. The Properties tab pools more data and can differ from this table.')}</p>
               </div>
             )}
             {meta.datasheets && (
               <details open className="mt-2 rounded border border-border p-2 text-[11px]" data-testid="datasheets">
-                <summary className="font-semibold cursor-pointer select-none">이 상태에 묶인 제조사 자료 {meta.datasheets.length}건 <span className="font-normal text-muted-foreground">— 열처리와 값을 여기서 확인하세요</span></summary>
+                <summary className="font-semibold cursor-pointer select-none">{L(<>이 상태에 묶인 제조사 자료 {meta.datasheets.length}건 </>, <>{meta.datasheets.length} manufacturer datasheets for this condition </>)}<span className="font-normal text-muted-foreground">{L('— 열처리와 값을 여기서 확인하세요', '— check the heat treatment and values here')}</span></summary>
                 <div className="overflow-auto max-h-72 mt-1">
                   <table className="w-full">
-                    <thead><tr className="text-muted-foreground text-left"><th className="font-normal pr-2">장비 · 층 두께</th><th className="font-normal pr-2">자료가 적은 열처리</th><th className="font-normal text-right pr-2">가로 XY</th><th className="font-normal text-right">세로 Z</th></tr></thead>
+                    <thead><tr className="text-muted-foreground text-left"><th className="font-normal pr-2">{L('장비 · 층 두께', 'Machine · layer')}</th><th className="font-normal pr-2">{L('자료가 적은 열처리', 'Heat treatment as stated')}</th><th className="font-normal text-right pr-2">{L('가로 XY', 'Horizontal XY')}</th><th className="font-normal text-right">{L('세로 Z', 'Vertical Z')}</th></tr></thead>
                     <tbody>
                       {meta.datasheets.map((s, i) => {
-                        const cell = (v: (number | null)[] | null, low?: number) => (v ? <>{v.map((x) => (x == null ? '—' : Math.round(x * 10) / 10)).join(' / ')}{low != null && v[0] != null && low < v[0] && <span className="block text-[10px] text-amber-700">항복 최저 {low}</span>}</> : '—');
+                        const cell = (v: (number | null)[] | null, low?: number) => (v ? <>{v.map((x) => (x == null ? '—' : Math.round(x * 10) / 10)).join(' / ')}{low != null && v[0] != null && low < v[0] && <span className="block text-[10px] text-amber-700">{L('항복 최저 ', 'lowest yield ')}{low}</span>}</> : '—');
                         return (
                           <tr key={i} className="border-t border-border/30 align-top">
-                            <td className="py-0.5 pr-2">{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{s.by} {s.on || '(장비 표기 없음)'}</a> : `${s.by} ${s.on || '(장비 표기 없음)'}`}{s.t ? ` · ${s.t} µm` : ''}</td>
-                            <td className="py-0.5 pr-2">{s.post.replace(/_/g, ' ')}{s.cycle ? <span className="block text-[10.5px] text-foreground/80">{s.cycle}</span> : !/as.?built/i.test(s.post) && <span className="block text-[10.5px] text-muted-foreground">자료에 온도·시간 없음</span>}</td>
+                            <td className="py-0.5 pr-2">{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{s.by} {s.on || L('(장비 표기 없음)', '(machine not stated)')}</a> : `${s.by} ${s.on || L('(장비 표기 없음)', '(machine not stated)')}`}{s.t ? ` · ${s.t} µm` : ''}</td>
+                            <td className="py-0.5 pr-2">{s.post.replace(/_/g, ' ')}{s.cycle ? <span className="block text-[10.5px] text-foreground/80">{L(s.cycle, cycleEn(s.cycle))}</span> : !/as.?built/i.test(s.post) && <span className="block text-[10.5px] text-muted-foreground">{L('자료에 온도·시간 없음', 'no temperature or time given')}</span>}</td>
                             <td className="py-0.5 pr-2 text-right font-mono whitespace-nowrap">{cell(s.xy, s.lxy)}</td>
                             <td className="py-0.5 text-right font-mono whitespace-nowrap">{cell(s.z, s.lz)}</td>
                           </tr>
@@ -1273,10 +1282,10 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[10.5px] text-muted-foreground mt-1">항복 / 인장 (MPa) / 연신 (%). ‘자료에 온도·시간 없음’이라고 적힌 줄은 제조사에 열처리 조건을 물어보세요. 상태 이름이 같아도 자료마다 열처리가 다를 수 있으니, 사양서에는 이름이 아니라 온도와 시간을 적습니다.</p>
+                <p className="text-[10.5px] text-muted-foreground mt-1">{L('항복 / 인장 (MPa) / 연신 (%). ‘자료에 온도·시간 없음’이라고 적힌 줄은 제조사에 열처리 조건을 물어보세요. 상태 이름이 같아도 자료마다 열처리가 다를 수 있으니, 사양서에는 이름이 아니라 온도와 시간을 적습니다.', 'Yield / UTS (MPa) / elongation (%). For rows marked ‘no temperature or time given’, ask the manufacturer for the cycle. The same condition name can hide different treatments, so write temperature and time in your specification, not just the name.')}</p>
               </details>
             )}
-            {material.process === 'LPBF' && !meta.directions && <p className="mt-2 text-[11px] text-muted-foreground" data-testid="no-directions">방향별 값: 가로와 세로를 구분한 자료가 없거나 두 방향이 같게 적혀 있습니다. 증인 시편으로 확인하세요.</p>}
+            {material.process === 'LPBF' && !meta.directions && <p className="mt-2 text-[11px] text-muted-foreground" data-testid="no-directions">{L('방향별 값: 가로와 세로를 구분한 자료가 없거나 두 방향이 같게 적혀 있습니다. 증인 시편으로 확인하세요.', 'Values by direction: no datasheet separates horizontal and vertical, or both are listed as equal. Check with witness coupons.')}</p>}
             {/* AUD-3 D05 — 규제 자료 부족은 '통과' 가 아니다. 판정하지 않았다는 사실을 밝힌다. */}
             {material.rohs_compliant == null && (
               <div className="mt-2 rounded border border-border bg-muted/40 p-2 text-[11px] leading-relaxed" data-testid="rohs-unknown">
@@ -1289,12 +1298,12 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               <div className="mt-2 rounded border border-rose-400/40 bg-rose-50/60 p-2 text-[11px] leading-relaxed">
                 <p className="font-semibold text-rose-700 mb-1">{t('detail.regulated.title')} ({material.rohs_compliant === false ? t('detail.regulated.rohsFail') : t('detail.regulated.svhc')})</p>
                 <ul className="list-disc pl-4 space-y-0.5 text-rose-900">
-                  {(material.svhc_concerns || []).map((c, i) => <li key={i}>{c}</li>)}
+                  {(material.svhc_concerns || []).map((c, i) => <li key={i}>{L(c, svhcEn(c))}</li>)}
                 </ul>
                 <p className="text-[10px] text-muted-foreground mt-1">
                   {t('detail.regulated.note')}{' '}
                   {/* W4-5 — 규제 표시만으로는 무엇을 해야 하는지 알 수 없다. 인증·시험 챕터로 잇는다. */}
-                  <Link href="/guide/ch18#18.6" className="text-accent hover:underline whitespace-nowrap" title="인증·가공·시제품 시험 — 규제 대응과 인증 절차">인증·시험 가이드 →</Link>
+                  <Link href="/guide/ch18#18.6" className="text-accent hover:underline whitespace-nowrap" title={L('인증·가공·시제품 시험 — 규제 대응과 인증 절차', 'Certification, machining and prototype tests — compliance steps (Korean)')}>{L('인증·시험 가이드 →', 'Certification and testing guide →')}</Link>
                 </p>
               </div>
             )}
@@ -1304,7 +1313,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
               if (!plan || (!plan.recs.length && !plan.intro && !plan.notes.length)) return null;
               return (
                 <div className="mt-3 rounded border border-accent/30 bg-accent/5 p-2.5">
-                  <p className="text-[11px] font-semibold text-accent mb-1 uppercase tracking-wide">{t('detail.coatings.title')} · {plan.title}</p>
+                  <p className="text-[11px] font-semibold text-accent mb-1 uppercase tracking-wide">{t('detail.coatings.title')} · {lb(plan.title)}</p>
                   {plan.intro && <p className="text-[10px] text-foreground/75 mb-1.5 leading-relaxed">{plan.intro}</p>}
                   <div className="space-y-2">
                     {plan.recs.map((r) => {
@@ -1312,18 +1321,18 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       return (
                         <div key={c.id} className="text-[11px] leading-snug border-b border-accent/15 pb-1.5 last:border-0">
                           <p className="font-semibold text-foreground flex items-center gap-1.5 flex-wrap" title={`${c.applications}${c.limitations ? `\n한계: ${c.limitations}` : ''}`}>
-                            <span className="text-[9px] px-1 rounded bg-accent/15 text-accent border border-accent/30 font-semibold whitespace-nowrap">{PURPOSE_LABEL[r.purpose] || r.purpose}</span>
-                            {c.nameKo}
+                            <span className="text-[9px] px-1 rounded bg-accent/15 text-accent border border-accent/30 font-semibold whitespace-nowrap">{lb(PURPOSE_LABEL[r.purpose] || r.purpose)}</span>
+                            {L(c.nameKo, lb(c.name))}
                           </p>
-                          <p className="text-[10px] text-foreground/85 mt-0.5"><b>언제:</b> {r.when}</p>
+                          <p className="text-[10px] text-foreground/85 mt-0.5"><b>{L('언제:', 'When:')}</b> {r.when}</p>
                           <p className="text-[10px] text-foreground/70 mt-0.5">{r.why}</p>
                           <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground mt-0.5">
-                            {c.thicknessMicrons[1] > 0 && <span>두께 {c.thicknessMicrons[0]}-{c.thicknessMicrons[1]}μm</span>}
+                            {c.thicknessMicrons[1] > 0 && <span>{L('두께 ', 'Thickness ')}{c.thicknessMicrons[0]}-{c.thicknessMicrons[1]}μm</span>}
                             {c.surfaceHardnessHV && <span>HV ≈ {c.surfaceHardnessHV}</span>}
                             {c.frictionCoef != null && <span>μ ≈ {c.frictionCoef}</span>}
-                            {c.fatigueGainPct != null && c.fatigueGainPct !== 0 && <span className={c.fatigueGainPct > 0 ? 'text-emerald-700' : 'text-rose-700'}>Δ피로 {c.fatigueGainPct > 0 ? '+' : ''}{c.fatigueGainPct}%</span>}
-                            {c.corrosionUpgrade !== 'none' && <span>내식 {c.corrosionUpgrade}</span>}
-                            <span>비용 ×{c.costFactor}</span>
+                            {c.fatigueGainPct != null && c.fatigueGainPct !== 0 && <span className={c.fatigueGainPct > 0 ? 'text-emerald-700' : 'text-rose-700'}>{L('Δ피로 ', 'Δfatigue ')}{c.fatigueGainPct > 0 ? '+' : ''}{c.fatigueGainPct}%</span>}
+                            {c.corrosionUpgrade !== 'none' && <span>{L('내식 ', 'Corrosion ')}{c.corrosionUpgrade}</span>}
+                            <span>{L('비용 ×', 'Cost ×')}{c.costFactor}</span>
                           </div>
                           {r.caution && <p className="text-[10px] text-amber-700 mt-0.5">⚠ {r.caution}</p>}
                         </div>
@@ -1335,7 +1344,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       {plan.notes.map((n, i) => <li key={i} className="text-[10px] text-foreground/70 leading-relaxed">ⓘ {n}</li>)}
                     </ul>
                   )}
-                  <p className="text-[9px] text-muted-foreground mt-1.5 pt-1 border-t border-accent/15"><b>출처</b>: {plan.sources.join(' · ')}</p>
+                  <p className="text-[9px] text-muted-foreground mt-1.5 pt-1 border-t border-accent/15"><b>{L('출처', 'Source')}</b>: {plan.sources.join(' · ')}</p>
                 </div>
               );
             })()}

@@ -13,6 +13,7 @@ import type { Material } from '@/lib/materials';
 import { useCompositionFamilyGroups } from '@/hooks/useCompositionClassification';
 import { calculateAllFamilyStatistics } from '@/lib/family-statistics';
 import { familyToCompositionFilter, describeCompositionRanges } from '@/lib/family-composition-ranges';
+import { useL } from '@/lib/i18n';
 
 interface CompositionFamilyBrowserProps {
   materials: Material[];
@@ -25,6 +26,7 @@ export function CompositionFamilyBrowser({
   onSelectMaterial,
   onApplyCompositionFilter,
 }: CompositionFamilyBrowserProps) {
+  const L = useL();
   const familyGroups = useCompositionFamilyGroups(materials);
   /* 가벼운 색인에는 조성이 없어 분류가 이름표로 대신된다 — 금속 조성이 도착하면 숫자가 바뀐다. */
   const provisional = !materials.some((m) => m.category === 'Metal' && m.composition && Object.keys(m.composition).length > 0);
@@ -76,7 +78,7 @@ export function CompositionFamilyBrowser({
         Composition-Based Families
       </div>
 
-      {provisional && <p className="text-[10px] text-amber-700" role="status">조성을 읽는 중입니다. 지금은 임시 분류이며 다 읽으면 숫자가 바뀝니다.</p>}
+      {provisional && <p className="text-[10px] text-amber-700" role="status">{L('조성을 읽는 중입니다. 지금은 임시 분류이며 다 읽으면 숫자가 바뀝니다.', 'Loading compositions. Groups are provisional and the counts will change once loading finishes.')}</p>}
       <div className="space-y-1">
         {families.map(([family, items]) => {
           const isExpanded = expandedFamilies.has(family);

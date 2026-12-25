@@ -4,7 +4,7 @@
  * 표시 순서·짧은 라벨만 여기서 정한다.
  */
 import { useState } from 'react';
-import { useLang } from '@/lib/i18n';   // AUD F23
+import { useLang, useL, useLabel } from '@/lib/i18n';   // AUD F23
 import { type CORROSION_ENV_AXES } from '@/lib/corrosion-guidance';
 
 type CorrEnv = (typeof CORROSION_ENV_AXES)[number];
@@ -25,6 +25,8 @@ interface CorrosionEnvFilterProps {
 }
 
 export function CorrosionEnvFilter({ value, onChange }: CorrosionEnvFilterProps) {
+  const L = useL();
+  const lb = useLabel();
   const { lang } = useLang();
   const [expanded, setExpanded] = useState(false);
   const active = Object.keys(value).length;
@@ -56,12 +58,12 @@ export function CorrosionEnvFilter({ value, onChange }: CorrosionEnvFilterProps)
             );
             return (
               <div key={env} className="flex items-center justify-between gap-1">
-                <span className="text-[11px] text-foreground/80">{short}</span>
-                <span className="flex gap-1">{seg(null, '전체')}{seg('good', '양호+')}{seg('excellent', '탁월')}</span>
+                <span className="text-[11px] text-foreground/80">{lb(short)}</span>
+                <span className="flex gap-1">{seg(null, L('전체', 'All'))}{seg('good', L('양호+', 'Good+'))}{seg('excellent', L('탁월', 'Excellent'))}</span>
               </div>
             );
           })}
-          <p className="text-[9px] text-muted-foreground leading-snug pt-0.5">상세 화면의 부식 카드와 같은 기준(합금별 보정 반영). 복합재는 부식 판정이 없어 제외.</p>
+          <p className="text-[9px] text-muted-foreground leading-snug pt-0.5">{L('상세 화면의 부식 카드와 같은 기준(합금별 보정 반영). 복합재는 부식 판정이 없어 제외.', 'Same criteria as the corrosion card in the detail panel (alloy-adjusted). Composites have no corrosion rating and are excluded.')}</p>
         </div>
       )}
     </div>

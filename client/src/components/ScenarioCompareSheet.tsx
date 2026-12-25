@@ -14,7 +14,7 @@ import { Play, Sigma, GitCompareArrows } from 'lucide-react';
 import { SCENARIO_PRESETS, encodeFiltersToParams, FILTER_RANGE_KEYS, FILTER_LIST_KEYS, axisVerdict, AXIS_VERDICT_KEY, type ScenarioKey, type ConfigField, type CrossSection, type ScenarioResult } from '@/lib/scenario-presets';
 import type { FilterRangeKey, FilterListKey } from '@/lib/filter-state';
 import type { FilterState } from '@/hooks/useMaterialFilter';
-import { useT } from '@/lib/i18n';
+import { useT, useL, useLabel } from '@/lib/i18n';
 
 /** 사례 panel 한 칸 — picker + 입력 + summary. Compare sheet 안에 2 개 렌더.
  *  R19: onResultChange 추가 — 라이브 compute 결과를 부모에게 전달해 교집합 적용에 사용. */
@@ -25,6 +25,8 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
   onScenarioChange: (k: ScenarioKey | null) => void;
   onResultChange?: (r: ScenarioResult | null) => void;
 }) {
+  const L = useL();
+  const lb = useLabel();
   const t = useT();
   const scenario = scenarioKey ? SCENARIO_PRESETS[scenarioKey] : null;
   const cfg = scenario?.configurator;
@@ -62,7 +64,7 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
           </SelectTrigger>
           <SelectContent>
             {(Object.entries(SCENARIO_PRESETS) as [ScenarioKey, typeof SCENARIO_PRESETS[ScenarioKey]][]).map(([k, s]) => (
-              <SelectItem key={k} value={k} className="text-xs">{s.label}</SelectItem>
+              <SelectItem key={k} value={k} className="text-xs">{lb(s.label)}</SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -73,7 +75,7 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
         </div>
       ) : (
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
-          <p className="text-[11px] text-muted-foreground leading-relaxed">{cfg.description}</p>
+          <p className="text-[11px] text-muted-foreground leading-relaxed">{lb(cfg.description)}</p>
           {/* 입력 — Compare 모드에서는 그룹 접기 없이 모두 표시 (단순화) */}
           <div className="space-y-2">
             {cfg.fields.map((f) => (
@@ -93,7 +95,7 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
                 }}>
                   <SelectTrigger className="h-7 text-xs"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {cfg.sections.map((s) => <SelectItem key={s.id} value={s.id} className="text-xs">{s.label}</SelectItem>)}
+                    {cfg.sections.map((s) => <SelectItem key={s.id} value={s.id} className="text-xs">{lb(s.label)}</SelectItem>)}
                   </SelectContent>
                 </Select>
                 {section && (
@@ -127,8 +129,8 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
               <dl className="text-[11px] space-y-1">
                 {result.summary.map((s, i) => (
                   <div key={i} className="flex items-baseline justify-between gap-2 border-b border-emerald-200/40 pb-1 last:border-0">
-                    <dt className="text-foreground/70 leading-tight">{s.label}</dt>
-                    <dd className="font-mono text-foreground text-right leading-tight">{s.value}</dd>
+                    <dt className="text-foreground/70 leading-tight">{L(s.label, s.labelEn ?? lb(s.label))}</dt>
+                    <dd className="font-mono text-foreground text-right leading-tight">{L(s.value, s.valueEn ?? lb(s.value))}</dd>
                   </div>
                 ))}
               </dl>
@@ -144,12 +146,13 @@ function ScenarioColumn({ panelKey, label, scenarioKey, onScenarioChange, onResu
 
 /** ScenarioColumn 안에서 쓰는 콤팩트 입력 — 라벨 위 / 입력 아래 stacking. */
 function CompactInput({ field, value, error, onChange }: { field: ConfigField; value: number | string | string[] | undefined; error?: string; onChange: (v: number | string | string[]) => void }) {
+  const lb = useLabel();
   if (field.type === 'select') {
     return (
       <label className="block text-[11px]">
-        <span className="text-muted-foreground block leading-tight">{field.label}</span>
+        <span className="text-muted-foreground block leading-tight">{lb(field.label)}</span>
         <select value={String(value ?? field.default)} onChange={(e) => onChange(e.target.value)} className="mt-0.5 w-full h-7 text-[11px] rounded border border-border bg-background px-1.5">
-          {field.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          {field.options.map((o) => <option key={o.value} value={o.value}>{lb(o.label)}</option>)}
         </select>
       </label>
     );
@@ -161,14 +164,14 @@ function CompactInput({ field, value, error, onChange }: { field: ConfigField; v
     return (
       <div className="block text-[11px]">
         <div className="flex items-center justify-between mb-0.5">
-          <span className="text-muted-foreground leading-tight">{field.label}</span>
+          <span className="text-muted-foreground leading-tight">{lb(field.label)}</span>
           {arr.length > 0 && <span className="text-[9px] px-1 rounded bg-accent/15 text-accent font-mono">{arr.length}</span>}
         </div>
         <div className="space-y-0.5">
           {field.options.map((o) => (
             <label key={o.value} className="flex items-center gap-1.5 text-[10.5px] cursor-pointer hover:bg-muted/40 rounded px-1">
               <input type="checkbox" checked={arr.includes(o.value)} onChange={() => toggle(o.value)} className="accent-accent flex-shrink-0 w-3 h-3" />
-              <span className="leading-tight">{o.label}</span>
+              <span className="leading-tight">{lb(o.label)}</span>
             </label>
           ))}
         </div>
@@ -178,7 +181,7 @@ function CompactInput({ field, value, error, onChange }: { field: ConfigField; v
   return (
     <label className="block text-[11px]">
       <span className="text-muted-foreground block leading-tight">
-        {field.label}{field.unit && <span className="text-[10px] ml-1">({field.unit})</span>}
+        {lb(field.label)}{field.unit && <span className="text-[10px] ml-1">({lb(field.unit)})</span>}
       </span>
       <input
         type="number"
@@ -187,7 +190,7 @@ function CompactInput({ field, value, error, onChange }: { field: ConfigField; v
         onChange={(e) => onChange(Number(e.target.value))}
         className={`mt-0.5 w-full h-7 text-right font-mono text-[11px] rounded border ${error ? 'border-rose-500 bg-rose-50' : 'border-border bg-background'} px-2 focus:outline-none focus:ring-1 focus:ring-accent`}
       />
-      {error && <p className="text-[10px] text-rose-600 mt-0.5">⚠ {error}</p>}
+      {error && <p className="text-[10px] text-rose-600 mt-0.5">⚠ {lb(error)}</p>}
     </label>
   );
 }

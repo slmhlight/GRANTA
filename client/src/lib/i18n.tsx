@@ -9,6 +9,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { labelEn } from './label-en';
 
 export type Lang = 'ko' | 'en';
 
@@ -296,4 +297,16 @@ export function useT() {
     if (!entry) return key;  // 누락된 키 — 디버그용으로 key 반환
     return entry[lang] ?? entry.ko ?? key;
   }, [lang]);
+}
+
+/** 한 화면에서만 쓰는 문구 — 사전 키를 만들지 않고 두 언어를 나란히 적는다. */
+export function useL() {
+  const { lang } = useLang();
+  return useCallback(<T,>(ko: T, en: T): T => (lang === 'en' ? en : ko), [lang]);
+}
+
+/** 데이터가 만든 짧은 이름표를 현재 언어로. */
+export function useLabel() {
+  const { lang } = useLang();
+  return useCallback((s: string): string => (lang === 'en' ? labelEn(s) : s), [lang]);
 }

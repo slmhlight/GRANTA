@@ -45,7 +45,7 @@ import { fatigueFloor, filterNeedsFullData } from '@/lib/filter-state';   // R08
 import { resolveDirectHit } from '@/lib/direct-hit';   // R226e/C4 — 추출된 direct-hit 검색 (normalize·extractTokens·shop-dict 포함)
 import { loadUnitSystem, saveUnitSystem, type UnitSystem } from '@/lib/unit-convert';
 import { UnitSystemContext } from '@/lib/unit-context';   // AUD F01 — 표·상세·비교가 같은 단위계를 읽는다
-import { useT, useLang } from '@/lib/i18n';
+import { useT, useLang, useL } from '@/lib/i18n';
 import { usePageMeta } from '@/lib/page-meta';   // AUD R13
 
 /** Saved collection — pinned material IDs + optional filter snapshot + scenario provenance + viewMode.
@@ -63,7 +63,8 @@ type ViewMode = 'table' | 'cards' | 'ashby';
 const MAX_COMPARE = 500; // generous backstop; the Compare table/chart handle large sets fine
 
 export default function Home() {
-  usePageMeta(null, '적층제조·구조재료 데이터베이스 — 1,000+ 재료 레코드의 범위 물성·인용 데이터시트, Ashby 차트, 비교, 설계 사례.');   // AUD R13
+  const L = useL();
+  usePageMeta(null, L('적층제조·구조재료 데이터베이스 — 1,000+ 재료 레코드의 범위 물성·인용 데이터시트, Ashby 차트, 비교, 설계 사례.', 'Additive manufacturing and structural materials database — property ranges with cited datasheets for 1,000+ records, Ashby charts, comparison and design cases.'));   // AUD R13
   /* R154 — useMaterialPool: index.json (slim) 즉시 + 4 카테고리 백그라운드 prefetch.
      첫 페인트 8.15 MB → 670 KB (12배 감소). */
   const { materials, loading, error, ensureCategory, ensureAll, allLoaded, loadedCategories, failedCategories } = useMaterialPool();
@@ -239,14 +240,14 @@ export default function Home() {
           if (k.startsWith('_')) continue;
           if (k.startsWith('am_')) { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); restored++; }
         }
-        alert(`✓ ${restored} 항목 복원. 페이지를 새로고침합니다.`);
+        alert(L(`✓ ${restored} 항목 복원. 페이지를 새로고침합니다.`, `✓ Restored ${restored} items. The page will reload.`));
         window.location.reload();
       } catch (err) {
-        alert(`✗ 백업 파일을 읽을 수 없습니다: ${(err as Error).message}`);
+        alert(L(`✗ 백업 파일을 읽을 수 없습니다: ${(err as Error).message}`, `✗ Could not read the backup file: ${(err as Error).message}`));
       }
     };
     reader.readAsText(file);
-  }, []);
+  }, [L]);
   const backupFileRef = useRef<HTMLInputElement>(null);
   const closeTour = useCallback(() => {
     setTourOpen(false);
@@ -506,13 +507,13 @@ export default function Home() {
       });
       // 파일명에서 확장자 제거해 default 컬렉션 이름으로
       const baseName = file.name.replace(/\.(csv|txt|json|tsv)$/i, '').slice(0, 40);
-      setImportName(baseName || '가공집 재료');
+      setImportName(baseName || L('가공집 재료', 'Shop materials'));
     };
     reader.readAsText(file);
-  }, [matchMaterials]);
+  }, [matchMaterials, L]);
   const confirmImport = useCallback(() => {
     if (!importResult) return;
-    const name = (importName || '가공집 재료').trim();
+    const name = (importName || L('가공집 재료', 'Shop materials')).trim();
     const ids = importResult.matched.map(m => {
       const mat = materials.find(x => x.name === m.name);
       return mat?.id;
@@ -527,7 +528,7 @@ export default function Home() {
     setRestrictIds(ids);
     setImportResult(null);
     setImportName('');
-  }, [importResult, importName, materials]);
+  }, [importResult, importName, materials, L]);
   /** Shareable URL — 기본은 IDs 만 hash 에 인코딩 (`#g=name~id1.id2...`),
    *  Round 9: 옵션으로 적용된 필터 + 사례 도 함께 — `&p=preset&f.X=Y` 쿼리 추가.
    *  수신측은 기존 effect 로 그대로 디코드 (decodeFiltersFromParams + p=). */
@@ -866,7 +867,7 @@ export default function Home() {
             </div>
             <button
               type="button"
-              aria-label="필터 닫기"
+              aria-label={L('필터 닫기', 'Close filters')}
               className="flex-1 bg-black/40 backdrop-blur-sm"
               onClick={() => setMobileSidebarOpen(false)}
             />
@@ -929,18 +930,18 @@ export default function Home() {
               type="file"
               accept=".csv,.txt,.json,.tsv,text/plain,text/csv,application/json"
               className="hidden"
-              aria-label="재료 목록 파일 업로드"
+              aria-label={L('재료 목록 파일 업로드', 'Upload a material list')}
               onChange={(e) => { const f = e.target.files?.[0]; if (f) handleImportFile(f); e.target.value = ''; }}
             />
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => fileInputRef.current?.click()} title="재료 이름 목록 파일을 collection 으로 import (CSV/TXT/JSON)">
+                <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => fileInputRef.current?.click()} title={L('재료 이름 목록 파일을 collection 으로 import (CSV/TXT/JSON)', 'Import a list of material names as a collection (CSV/TXT/JSON)')}>
                   <Upload className="w-3 h-3" /> Import
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="text-xs max-w-xs">
-                가공집에서 취급하는 재료 목록 파일 import — 각 줄에 재료 이름.
-                <br/>파일은 매번 업로드, 매칭 결과는 collection 으로 자동 저장.
+                {L('가공집에서 취급하는 재료 목록 파일 import — 각 줄에 재료 이름.', 'Import the list of materials your shop handles — one name per line.')}
+                <br/>{L('파일은 매번 업로드, 매칭 결과는 collection 으로 자동 저장.', 'Upload the file each time; the matches are saved as a collection.')}
               </TooltipContent>
             </Tooltip>
             {/* R157b — Collections dropdown → HomeCollectionsDropdown 컴포넌트로 추출. */}
@@ -1084,7 +1085,7 @@ export default function Home() {
               onPointerDown={startPanelResize}
               onDoubleClick={() => setPanelWidth(460)}
               className="hidden md:block absolute left-0 top-0 h-full w-2 -ml-1 z-20 cursor-col-resize bg-border/40 hover:bg-accent/70 hover:w-3 hover:-ml-1.5 active:bg-accent transition-all"
-              title="드래그로 폭 조절 · 더블클릭으로 초기화"
+              title={L('드래그로 폭 조절 · 더블클릭으로 초기화', 'Drag to resize · double-click to reset')}
             />
             <ComparePanel
               materials={compareMaterials}

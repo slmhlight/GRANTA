@@ -5,8 +5,10 @@
 import type { Material } from '@/lib/materials';
 import { CompositionDonut } from './CompositionDonut';
 import { buildCompSlices, parseCompValue, elementColor } from './composition';
+import { useL } from '@/lib/i18n';
 
 export function CompositionDisplay({ material }: { material: Material }) {
+  const L = useL();
   const composition = material.composition;
   const slices = buildCompSlices(composition);
 
@@ -38,7 +40,7 @@ export function CompositionDisplay({ material }: { material: Material }) {
   const title = basis === 'vol%' ? 'Constituents (vol%)' : basis === 'at%' ? 'Chemical Composition (at%)' : 'Chemical Composition (wt%)';
   return (
     <div className="space-y-3">
-      <div className="text-xs font-semibold text-foreground/80 mb-2">{title}{basis === 'vol%' && <span className="ml-1 font-normal text-muted-foreground">— 부피 분율 (질량 분율 아님)</span>}</div>
+      <div className="text-xs font-semibold text-foreground/80 mb-2">{title}{basis === 'vol%' && <span className="ml-1 font-normal text-muted-foreground">{L('— 부피 분율 (질량 분율 아님)', '— volume fraction (not mass fraction)')}</span>}</div>
       {slices.length > 0 && (
         <div className="rounded border border-border/50 bg-muted/10 p-3 flex flex-col sm:flex-row sm:items-center sm:gap-4">
           <div className="flex-shrink-0 mx-auto sm:mx-0"><CompositionDonut slices={slices} /></div>

@@ -36,6 +36,7 @@ import type { ScenarioKey } from '@/lib/scenario-presets';
 import type { Lang } from '@/lib/i18n';
 import type { UnitSystem } from '@/lib/unit-convert';
 import { SvgBracket, SvgManifold, SvgShaft, SvgPrecision, SvgMarine, SvgLowcost, SvgSpring, SvgHeatsink, SvgWear, SvgMedical, SvgCryogenic, SvgElectrical, SvgPressureVesselSmall, SvgGear, SvgFastener, SvgDieMold } from '@/pages/guide/svgs';
+import { useL } from '@/lib/i18n';
 
 type ViewMode = 'table' | 'cards' | 'ashby';
 
@@ -122,6 +123,7 @@ export function HomeHeader({
   backupFileRef,
   importAllState,
 }: HomeHeaderProps) {
+  const L = useL();
   return (
     <header className="flex-shrink-0 h-12 flex items-center gap-3 px-4 border-b border-border bg-[oklch(0.22_0.055_250)] text-sidebar-foreground z-20">
       {/* Logo — R80: 모바일 hidden (좁은 헤더 공간 절약, 사용자가 가장 왼쪽 아이콘 제거 요청). */}
@@ -201,7 +203,7 @@ export function HomeHeader({
           {/* Sprint2 A7 — 최근 검색 dropdown (input focus + 검색 비었을 때만) */}
           {recentOpen && !filters.search && recentSearches.length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-1 bg-card border border-border rounded shadow-lg z-50 max-h-64 overflow-auto">
-              <div className="text-[9px] uppercase tracking-wider text-muted-foreground px-3 py-1 border-b border-border/50">최근 검색</div>
+              <div className="text-[9px] uppercase tracking-wider text-muted-foreground px-3 py-1 border-b border-border/50">{L('최근 검색', 'Recent searches')}</div>
               {recentSearches.map((s) => (
                 <button
                   key={s}
@@ -309,7 +311,7 @@ export function HomeHeader({
         type="file"
         accept=".json,application/json"
         className="hidden"
-        aria-label="백업 파일 선택"
+        aria-label={L('백업 파일 선택', 'Choose a backup file')}
         onChange={(e) => { const f = e.target.files?.[0]; if (f) importAllState(f); e.target.value = ''; }}
       />
       {/* R157b — Favorites dropdown → HomeFavoritesDropdown 컴포넌트로 추출. */}
@@ -335,29 +337,29 @@ export function HomeHeader({
         </Tooltip>
         <SheetContent side="right" className="w-[420px] sm:max-w-md overflow-y-auto">
           <SheetHeader>
-            <SheetTitle className="flex items-center gap-2"><GraduationCap className="w-4 h-4 text-accent" /> 가이드 · 사례 빠른 시작</SheetTitle>
+            <SheetTitle className="flex items-center gap-2"><GraduationCap className="w-4 h-4 text-accent" />{L(' 가이드 · 사례 빠른 시작', ' Guide · quick start from a case')}</SheetTitle>
             {/* AUD R16 — Radix Dialog 의 Description 경고 정리: 설명 문단을 SheetDescription 으로 (aria-describedby 자동 연결). */}
-            <SheetDescription className="text-xs text-muted-foreground text-left">자기 상황에 맞는 사례를 골라 다이얼로그로 시작. 깊이 학습하려면 전체 가이드.</SheetDescription>
+            <SheetDescription className="text-xs text-muted-foreground text-left">{L('자기 상황에 맞는 사례를 골라 다이얼로그로 시작. 깊이 학습하려면 전체 가이드.', 'Pick a case to start in a dialog. The full guide (Korean) covers the theory.')}</SheetDescription>
           </SheetHeader>
           <div className="mt-4 space-y-3">
             <div className="grid grid-cols-2 gap-2">
               {[
-                { key: 'bracket' as ScenarioKey, title: '구조 브래킷', sub: '경량 + 고강성', Svg: SvgBracket },
-                { key: 'hightemp' as ScenarioKey, title: '고온 부품', sub: '배기·터빈', Svg: SvgManifold },
-                { key: 'fatigue' as ScenarioKey, title: '회전·진동축', sub: '피로 한도', Svg: SvgShaft },
-                { key: 'precision' as ScenarioKey, title: '정밀 마운트', sub: '저 CTE', Svg: SvgPrecision },
-                { key: 'corrosion' as ScenarioKey, title: '해양·화학', sub: '내식 환경', Svg: SvgMarine },
-                { key: 'lowcost' as ScenarioKey, title: '저원가 양산', sub: '가성비', Svg: SvgLowcost },
-                { key: 'spring' as ScenarioKey, title: '스프링·힌지', sub: '탄성 에너지', Svg: SvgSpring },
-                { key: 'heatsink' as ScenarioKey, title: '히트싱크', sub: '방열', Svg: SvgHeatsink },
-                { key: 'wear' as ScenarioKey, title: '내마모', sub: '경도 + 접촉', Svg: SvgWear },
-                { key: 'medical' as ScenarioKey, title: '의료 임플란트', sub: '생체적합', Svg: SvgMedical },
-                { key: 'cryogenic' as ScenarioKey, title: '극저온', sub: 'LNG · 우주', Svg: SvgCryogenic },
-                { key: 'electrical' as ScenarioKey, title: '전기 전도체', sub: '버스바·접점', Svg: SvgElectrical },
-                { key: 'pressure_vessel' as ScenarioKey, title: '압력용기', sub: '탱크·실린더', Svg: SvgPressureVesselSmall },
-                { key: 'gear' as ScenarioKey, title: '기어', sub: '동력 전달', Svg: SvgGear },
-                { key: 'fastener' as ScenarioKey, title: '체결구', sub: '볼트·스터드', Svg: SvgFastener },
-                { key: 'die_mold' as ScenarioKey, title: '다이·금형', sub: '사출·단조·절삭', Svg: SvgDieMold },
+                { key: 'bracket' as ScenarioKey, title: L('구조 브래킷', 'Structural bracket'), sub: L('경량 + 고강성', 'light + stiff'), Svg: SvgBracket },
+                { key: 'hightemp' as ScenarioKey, title: L('고온 부품', 'High-temperature part'), sub: L('배기·터빈', 'exhaust, turbine'), Svg: SvgManifold },
+                { key: 'fatigue' as ScenarioKey, title: L('회전·진동축', 'Rotating shaft'), sub: L('피로 한도', 'fatigue limit'), Svg: SvgShaft },
+                { key: 'precision' as ScenarioKey, title: L('정밀 마운트', 'Precision mount'), sub: L('저 CTE', 'low CTE'), Svg: SvgPrecision },
+                { key: 'corrosion' as ScenarioKey, title: L('해양·화학', 'Marine / chemical'), sub: L('내식 환경', 'corrosive service'), Svg: SvgMarine },
+                { key: 'lowcost' as ScenarioKey, title: L('저원가 양산', 'Low-cost volume'), sub: L('가성비', 'value for money'), Svg: SvgLowcost },
+                { key: 'spring' as ScenarioKey, title: L('스프링·힌지', 'Spring / hinge'), sub: L('탄성 에너지', 'elastic energy'), Svg: SvgSpring },
+                { key: 'heatsink' as ScenarioKey, title: L('히트싱크', 'Heat sink'), sub: L('방열', 'heat removal'), Svg: SvgHeatsink },
+                { key: 'wear' as ScenarioKey, title: L('내마모', 'Wear resistance'), sub: L('경도 + 접촉', 'hardness + contact'), Svg: SvgWear },
+                { key: 'medical' as ScenarioKey, title: L('의료 임플란트', 'Medical implant'), sub: L('생체적합', 'biocompatible'), Svg: SvgMedical },
+                { key: 'cryogenic' as ScenarioKey, title: L('극저온', 'Cryogenic'), sub: L('LNG · 우주', 'LNG, space'), Svg: SvgCryogenic },
+                { key: 'electrical' as ScenarioKey, title: L('전기 전도체', 'Electrical conductor'), sub: L('버스바·접점', 'busbar, contacts'), Svg: SvgElectrical },
+                { key: 'pressure_vessel' as ScenarioKey, title: L('압력용기', 'Pressure vessel'), sub: L('탱크·실린더', 'tank, cylinder'), Svg: SvgPressureVesselSmall },
+                { key: 'gear' as ScenarioKey, title: L('기어', 'Gear'), sub: L('동력 전달', 'power transmission'), Svg: SvgGear },
+                { key: 'fastener' as ScenarioKey, title: L('체결구', 'Fastener'), sub: L('볼트·스터드', 'bolt, stud'), Svg: SvgFastener },
+                { key: 'die_mold' as ScenarioKey, title: L('다이·금형', 'Die / mold'), sub: L('사출·단조·절삭', 'molding, forging, cutting'), Svg: SvgDieMold },
               ].map((tile) => (
                 <button
                   key={tile.key}
@@ -376,7 +378,7 @@ export function HomeHeader({
               ))}
             </div>
             <Link href="/guide" className="block text-center text-xs font-medium px-3 py-2 rounded border border-accent text-accent hover:bg-accent/10 transition-colors mt-3">
-              전체 가이드 페이지 열기 →
+              {L('전체 가이드 페이지 열기 →', 'Open the full guide (Korean) →')}
             </Link>
           </div>
         </SheetContent>

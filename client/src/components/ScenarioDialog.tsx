@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Button } from '@/components/ui/button';
 import { Play, Sigma, ChevronDown, ChevronRight } from 'lucide-react';
 import { SCENARIO_PRESETS, encodeFiltersToParams, indexKeyFromHint, axisVerdict, channelWeakAxis, AXIS_VERDICT_KEY, type ScenarioKey, type ConfigField, type CrossSection } from '@/lib/scenario-presets';
-import { useT } from '@/lib/i18n';
+import { useT, useL, useLabel } from '@/lib/i18n';
 
 /** 접을 수 있는 그룹 — defaultOpen 첫 그룹은 열려, 나머지는 닫혀 시작.
  *  count: 접힌 상태에서도 "이 그룹에 N개 입력이 있다"는 뱃지를 띄움 (NB3). */
@@ -36,13 +36,14 @@ function CollapsibleGroup({ title, defaultOpen, count, children }: { title: stri
 }
 
 function NumberInput({ field, value, onChange, error }: { field: Extract<ConfigField, { type: 'number' }>; value: number; onChange: (v: number) => void; error?: string }) {
+  const lb = useLabel();
   return (
     <div className="text-sm">
       <label className="flex items-center justify-between gap-3">
         <span className="flex-1 min-w-0">
-          <span className="text-foreground">{field.label}</span>
-          {field.unit && <span className="text-muted-foreground ml-1 text-[11px]">({field.unit})</span>}
-          {field.help && <span className="block text-[11px] text-muted-foreground">{field.help}</span>}
+          <span className="text-foreground">{lb(field.label)}</span>
+          {field.unit && <span className="text-muted-foreground ml-1 text-[11px]">({lb(field.unit)})</span>}
+          {field.help && <span className="block text-[11px] text-muted-foreground">{lb(field.help)}</span>}
         </span>
         <input
           type="number"
@@ -54,24 +55,25 @@ function NumberInput({ field, value, onChange, error }: { field: Extract<ConfigF
         />
       </label>
       {/* NB14: 인라인 검증 — 빨간 메시지로 즉각 피드백, summary 패널만 보지 않아도 알 수 있음. */}
-      {error && <p className="mt-0.5 text-[11px] text-rose-600 flex items-start gap-1 ml-1"><span>⚠</span><span>{error}</span></p>}
+      {error && <p className="mt-0.5 text-[11px] text-rose-600 flex items-start gap-1 ml-1"><span>⚠</span><span>{lb(error)}</span></p>}
     </div>
   );
 }
 
 function SelectInput({ field, value, onChange }: { field: Extract<ConfigField, { type: 'select' }>; value: string; onChange: (v: string) => void }) {
+  const lb = useLabel();
   return (
     <label className="flex items-center justify-between gap-3 text-sm">
       <span className="flex-1 min-w-0">
-        <span className="text-foreground">{field.label}</span>
-        {field.help && <span className="block text-[11px] text-muted-foreground">{field.help}</span>}
+        <span className="text-foreground">{lb(field.label)}</span>
+        {field.help && <span className="block text-[11px] text-muted-foreground">{lb(field.help)}</span>}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-44 h-7 text-sm rounded border border-border bg-background px-2 focus:outline-none focus:ring-1 focus:ring-accent"
       >
-        {field.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        {field.options.map((o) => <option key={o.value} value={o.value}>{lb(o.label)}</option>)}
       </select>
     </label>
   );
@@ -79,6 +81,8 @@ function SelectInput({ field, value, onChange }: { field: Extract<ConfigField, {
 
 /** R35b — 다중 선택 체크박스 (제조 공정 multi-select). 빈 배열 = 전체 허용. */
 function MultiSelectInput({ field, value, onChange }: { field: Extract<ConfigField, { type: 'multiselect' }>; value: string[]; onChange: (v: string[]) => void }) {
+  const L = useL();
+  const lb = useLabel();
   const toggle = (val: string) => {
     if (value.includes(val)) onChange(value.filter((x) => x !== val));
     else onChange([...value, val]);
@@ -86,21 +90,21 @@ function MultiSelectInput({ field, value, onChange }: { field: Extract<ConfigFie
   return (
     <div className="text-sm">
       <div className="flex items-center justify-between mb-1">
-        <span className="text-foreground">{field.label}</span>
+        <span className="text-foreground">{lb(field.label)}</span>
         {value.length > 0 && (
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent/15 text-accent font-mono">{value.length} 선택</span>
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-accent/15 text-accent font-mono">{value.length}{L(' 선택', ' selected')}</span>
         )}
       </div>
-      {field.help && <p className="text-[11px] text-muted-foreground mb-1.5">{field.help}</p>}
+      {field.help && <p className="text-[11px] text-muted-foreground mb-1.5">{lb(field.help)}</p>}
       <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 pt-0.5">
         {field.options.map((o) => (
           <label key={o.value} className="flex items-center gap-1.5 text-[12px] cursor-pointer rounded px-1.5 py-1 hover:bg-muted/40">
             <input type="checkbox" checked={value.includes(o.value)} onChange={() => toggle(o.value)} className="accent-accent flex-shrink-0" />
-            <span className="leading-tight">{o.label}</span>
+            <span className="leading-tight">{lb(o.label)}</span>
           </label>
         ))}
       </div>
-      {value.length === 0 && <p className="text-[10px] text-muted-foreground italic mt-1">선택 없음 — 모든 공정 허용</p>}
+      {value.length === 0 && <p className="text-[10px] text-muted-foreground italic mt-1">{L('선택 없음 — 모든 공정 허용', 'Nothing selected — all processes allowed')}</p>}
     </div>
   );
 }
@@ -135,10 +139,11 @@ function LoadArrow({ axis, cx, cy, h }: { axis?: 'strong' | 'weak'; cx: number; 
 
 /** 중립축 라벨 — 현재 활성 축에 "x (강축)" 또는 "y (약축)" 표기 (NB9). */
 function AxisLabel({ axis, hasAxes, isWeakOrientation, x = 100 }: { axis?: 'strong' | 'weak'; hasAxes?: boolean; isWeakOrientation: boolean; x?: number }) {
+  const L = useL();
   if (!hasAxes) return null;
   // 단면은 y 10 아래에만 그려지므로 이름은 그 위 여백(viewBox 가 -14 부터)에 둔다.
   // AUD F17 — 중립축 라벨도 방향만 표기 (강·약 판정은 치수로 계산한 배지가 담당).
-  const text = axis === 'weak' ? 'y (b 방향 하중)' : 'x (h 방향 하중)';
+  const text = axis === 'weak' ? L('y (b 방향 하중)', 'y (load along b)') : L('x (h 방향 하중)', 'x (load along h)');
   if (isWeakOrientation) {
     return <text x={x + 6} y="-4" fontSize="9" className="fill-emerald-600 font-bold">{text}</text>;
   }
@@ -149,6 +154,7 @@ function AxisLabel({ axis, hasAxes, isWeakOrientation, x = 100 }: { axis?: 'stro
  *  R29 — 가시성 개선: stroke 두꺼움(1.6→2.2), 색상 진하게(/15→/25), 텍스트 진하게(/70→full),
  *        라벨 배경 white pill 로 둘러 대비 향상, 그리드 dash 약화. */
 function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<string, number>; axis?: 'strong' | 'weak'; hasAxes?: boolean }) {
+  const L = useL();
   const stroke = 'stroke-accent';
   const fill = 'fill-accent/25';
   const txt = 'fill-foreground';
@@ -170,7 +176,7 @@ function SectionPreview({ id, dims, axis, hasAxes }: { id: string; dims: Record<
           {isWeak
             ? <line x1="100" y1="-12" x2="100" y2={y0 + H + 3} strokeDasharray="3 2" className={dash} strokeWidth="1" />
             : <line x1="4" y1="60" x2="196" y2="60" strokeDasharray="3 2" className={dash} strokeWidth="1" />}
-          <text x={isWeak ? 94 : 4} y={isWeak ? -4 : 56} fontSize="9" textAnchor={isWeak ? 'end' : 'start'} className={txt}>중립축</text>
+          <text x={isWeak ? 94 : 4} y={isWeak ? -4 : 56} fontSize="9" textAnchor={isWeak ? 'end' : 'start'} className={txt}>{L<React.ReactNode>('중립축', isWeak ? 'neutral axis' : <><tspan x="4">neutral</tspan><tspan x="4" dy="14">axis</tspan></>)}</text>
           <AxisLabel axis={axis} hasAxes={hasAxes} isWeakOrientation={!!isWeak} />
           {label(100, y0 + H + 14, `b = ${b} mm`)}
           {label(x0 + W + 6, isWeak ? 63 : 55, `h = ${h} mm`, 'start')}
@@ -336,6 +342,8 @@ function SectionIcon({ id }: { id: string }) {
 }
 
 export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKey: ScenarioKey | null; open: boolean; onOpenChange: (v: boolean) => void }) {
+  const L = useL();
+  const lb = useLabel();
   const t = useT();
   const [, navigate] = useLocation();
   const scenario = scenarioKey ? SCENARIO_PRESETS[scenarioKey] : null;
@@ -390,15 +398,15 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
         className="w-full sm:max-w-[760px] flex flex-col gap-0 p-0"
       >
         <SheetHeader className="border-b border-border/60 pb-3">
-          <SheetTitle className="flex items-center gap-2 pr-8"><Sigma className="w-4 h-4 text-accent" /> {scenario.label}</SheetTitle>
-          <SheetDescription>{cfg.description}</SheetDescription>
+          <SheetTitle className="flex items-center gap-2 pr-8"><Sigma className="w-4 h-4 text-accent" /> {lb(scenario.label)}</SheetTitle>
+          <SheetDescription>{lb(cfg.description)}</SheetDescription>
         </SheetHeader>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2 flex-1 min-h-0 overflow-y-auto px-4 py-3">
           {/* 왼쪽: 입력 (그룹별 접기) */}
           <div className="space-y-2">
             {Object.entries(grouped).map(([g, fs], gi) => (
-              <CollapsibleGroup key={g} title={g} defaultOpen={gi === 0} count={fs.length}>
+              <CollapsibleGroup key={g} title={lb(g)} defaultOpen={gi === 0} count={fs.length}>
                 <div className="space-y-2 pt-1">
                   {fs.map((f) => {
                     if (f.type === 'number') return <NumberInput key={f.id} field={f} value={Number(values[f.id] ?? f.default)} onChange={(v) => setValues((p) => ({ ...p, [f.id]: v }))} error={result?.fieldErrors?.[f.id]} />;
@@ -432,10 +440,10 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
                         });
                       }}
                       className={`flex flex-col items-center gap-0.5 p-1.5 rounded border text-[10px] transition-colors ${sectionId === s.id ? 'border-accent bg-accent/10 text-foreground' : 'border-border text-muted-foreground hover:border-accent/50'}`}
-                      title={s.label}
+                      title={lb(s.label)}
                     >
                       <SectionIcon id={s.id} />
-                      <span className="truncate w-full text-center">{s.label.split(' ')[0]}</span>
+                      <span className="truncate w-full text-center">{lb(s.label).split(' ')[0]}</span>
                     </button>
                   ))}
                 </div>
@@ -492,19 +500,19 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
               <dl className="text-sm space-y-1.5">
                 {result.summary.map((s, i) => (
                   <div key={i} className="flex items-baseline justify-between gap-2 border-b border-border/40 pb-1.5 last:border-0">
-                    <dt className="text-foreground/70">{s.label}</dt>
-                    <dd className="font-mono font-semibold text-foreground text-right">{s.value}</dd>
+                    <dt className="text-foreground/70">{L(s.label, s.labelEn ?? lb(s.label))}</dt>
+                    <dd className="font-mono font-semibold text-foreground text-right">{L(s.value, s.valueEn ?? lb(s.value))}</dd>
                   </div>
                 ))}
               </dl>
             ) : (
               <p className="text-sm text-muted-foreground italic">{t('scenario.fillValues')}</p>
             )}
-            {result?.note && <p className="mt-2 text-[11.5px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1.5" data-testid="scenario-note">{result.note}</p>}
+            {result?.note && <p className="mt-2 text-[11.5px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1.5" data-testid="scenario-note">{L(result.note, result.noteEn)}</p>}
             {/* Sprint 3 B10 — Apply 전 어떤 필터가 활성화되는지 미리보기. */}
             {result?.filters && Object.keys(result.filters).length > 0 && (
               <div className="mt-3 pt-2 border-t border-border/40">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-accent/80 mb-1.5">적용될 필터 ({Object.keys(result.filters).length})</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-accent/80 mb-1.5">{L('적용될 필터 (', 'Filters to apply (')}{Object.keys(result.filters).length})</p>
                 <ul className="text-[11px] space-y-1">
                   {Object.entries(result.filters).slice(0, 8).map(([k, v]) => {
                     const labelOf = (key: string) => {
@@ -515,7 +523,7 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
                         pricePerKgRange: 'Price', meltingPointRange: 'T_m', specificHeatRange: 'C_p',
                         electricalConductivityRange: 'σ_elec', fractureToughnessRange: 'K_IC',
                         categories: 'Category', subcategories: 'Family', processes: 'Process',
-                        heatTreatments: '열처리', manufacturers: 'Manufacturer', compositions: 'Composition',
+                        heatTreatments: L('열처리', 'Heat treatment'), manufacturers: 'Manufacturer', compositions: 'Composition',
                       };
                       return map[key] || key;
                     };
@@ -534,14 +542,14 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
                     );
                   })}
                   {Object.keys(result.filters).length > 8 && (
-                    <li className="text-[10px] text-muted-foreground italic">+ {Object.keys(result.filters).length - 8} 개 더</li>
+                    <li className="text-[10px] text-muted-foreground italic">+ {Object.keys(result.filters).length - 8}{L(' 개 더', ' more')}</li>
                   )}
                 </ul>
               </div>
             )}
             <p className="text-[11px] text-muted-foreground mt-3 pt-2 border-t border-border/40">
               {t('scenario.appliesToFilter')}
-              {scenario.indexHint && <span className="block mt-1">{t('scenario.recommendedIndex')}: <span className="font-mono text-accent">{scenario.indexHint}</span></span>}
+              {scenario.indexHint && <span className="block mt-1">{t('scenario.recommendedIndex')}: <span className="font-mono text-accent">{lb(scenario.indexHint)}</span></span>}
             </p>
           </div>
         </div>
@@ -549,7 +557,7 @@ export function ScenarioDialog({ scenarioKey, open, onOpenChange }: { scenarioKe
         <SheetFooter className="border-t border-border/60 mt-0 flex-col sm:flex-row sm:justify-between sm:items-center gap-2 p-4">
           {/* R63 B — 기본값 그대로 적용 가능 안내. 비전공자가 모든 필드 채워야 한다 오해 방지. */}
           <p className="text-[11px] text-muted-foreground sm:max-w-[55%]">
-            💡 입력 값을 비워두면 default 가 사용됩니다. <b className="text-foreground/70">기본값 그대로 적용</b> 만 해도 추천 필터·차트가 셋업됩니다.
+            {L(<>💡 입력 값을 비워두면 default 가 사용됩니다. <b className="text-foreground/70">기본값 그대로 적용</b> 만 해도 추천 필터·차트가 셋업됩니다.</>, <>💡 Empty fields use their defaults. <b className="text-foreground/70">Applying the defaults as they are</b> already sets up the recommended filters and chart.</>)}
           </p>
           <div className="flex items-center gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>{t('scenario.cancel')}</Button>

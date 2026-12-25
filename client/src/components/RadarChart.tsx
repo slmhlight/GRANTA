@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
+import { useL } from '@/lib/i18n';
 
 export interface RadarAxis {
   key: string;          // material property key (e.g. 'yield_strength')
@@ -54,6 +55,7 @@ export function RadarChart({
   series, axes, allMaterials, normalizeBase, size = 220,
   focusedId, onLegendClick, className,
 }: RadarChartProps) {
+  const L = useL();
   // 1. normalize base set per axis (각 alloy 의 family 기준으로 다른 base 가능)
   //    - 'set': series 자체. 모든 alloy 가 같은 base.
   //    - 'category': series[0] 의 category 안 alloys (대표 1번째 사용 — single mode 와 호환)
@@ -130,7 +132,7 @@ export function RadarChart({
       {series.length === 1 && allMaterials && (
         <div className="text-[9px] text-muted-foreground/70 mb-1 leading-tight">
           <abbr
-            title={`Radar 축의 1.0 = 이 N개 합금의 typical 값 최고치. 같은 기준 위에서 상대 위치를 비교합니다.`}
+            title={L(`Radar 축의 1.0 = 이 N개 합금의 typical 값 최고치. 같은 기준 위에서 상대 위치를 비교합니다.`, `1.0 on an axis = the highest typical value among these N alloys. Positions are relative to that base.`)}
             className="cursor-help no-underline border-b border-dotted border-muted-foreground/40"
           >
             Base
@@ -201,7 +203,7 @@ export function RadarChart({
                 const rawV = getProp(s.material, ax.key);
                 /* R209 A-13 — 결측 축은 빈 원(흰 채움 + 색 테두리)으로 구분 (실제 최저값과 0.25 floor 혼동 방지). */
                 const isMissing = rawV == null || !isFinite(rawV) || rawV <= 0;
-                const tooltip = `${s.name}\n${ax.label}: ${!isMissing ? rawV.toFixed(rawV < 10 ? 2 : 1) : '— (데이터 없음)'}\n정규화: ${v.toFixed(2)} / 1.00`;
+                const tooltip = L(`${s.name}\n${ax.label}: ${!isMissing ? rawV.toFixed(rawV < 10 ? 2 : 1) : '— (데이터 없음)'}\n정규화: ${v.toFixed(2)} / 1.00`, `${s.name}\n${ax.label}: ${!isMissing ? rawV.toFixed(rawV < 10 ? 2 : 1) : '— (no data)'}\nnormalized: ${v.toFixed(2)} / 1.00`);
                 return (
                   <circle key={`${s.id}-${i}`} cx={x} cy={y} r={2.5}
                     fill={isMissing ? '#ffffff' : s.color}
@@ -232,7 +234,7 @@ export function RadarChart({
               dominantBaseline="middle"
             >
               {ax.label}{allMissing ? ' ⚠' : ''}
-              <title>{allMissing ? `${ax.longLabel || ax.label} — 데이터 없음 (0.25 기본점)` : (ax.longLabel || ax.label)}</title>
+              <title>{allMissing ? L(`${ax.longLabel || ax.label} — 데이터 없음 (0.25 기본점)`, `${ax.longLabel || ax.label} — no data (placed at 0.25)`) : (ax.longLabel || ax.label)}</title>
             </text>
           );
         })}
@@ -243,7 +245,7 @@ export function RadarChart({
         if (!missingAxes.length) return null;
         return (
           <p className="mt-1 text-[9px] text-muted-foreground/80 leading-tight">
-            ⚠ 빈 원·흐린 라벨 = 데이터 없음 (0.25 기본점, 실제 최저값 아님): <span className="font-medium">{missingAxes.map((a) => a.label).join(', ')}</span>
+            {L('⚠ 빈 원·흐린 라벨 = 데이터 없음 (0.25 기본점, 실제 최저값 아님): ', '⚠ Open circle or faded label = no data (placed at 0.25, not a real minimum): ')}<span className="font-medium">{missingAxes.map((a) => a.label).join(', ')}</span>
           </p>
         );
       })()}
@@ -259,7 +261,7 @@ export function RadarChart({
                 type="button"
                 onClick={() => onLegendClick?.(s.id)}
                 className={`w-full flex items-center gap-1.5 text-[10px] px-1.5 py-0.5 rounded hover:bg-muted/40 text-left ${dimmed ? 'opacity-40' : ''} ${focused ? 'bg-accent/10' : ''}`}
-                title={focused ? '클릭하여 focus 해제' : '클릭하여 focus (다른 alloy 반투명)'}
+                title={focused ? L('클릭하여 focus 해제', 'Click to clear focus') : L('클릭하여 focus (다른 alloy 반투명)', 'Click to focus (others fade)')}
               >
                 <span className="w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ background: s.color }} />
                 <span className="flex-1 truncate font-medium text-foreground">{s.name}</span>
@@ -311,6 +313,7 @@ interface RadarConfigProps {
 export function RadarConfig({
   axes, onAxesChange, normalizeBase, onNormalizeChange, isCompareSet,
 }: RadarConfigProps) {
+  const L = useL();
   const [open, setOpen] = useState(false);
   const selectedKeys = new Set(axes.map(a => a.key));
   const toggle = (ax: RadarAxis) => {
@@ -328,7 +331,7 @@ export function RadarConfig({
         onClick={() => setOpen(o => !o)}
         className="px-1.5 py-0.5 rounded border border-border/50 text-muted-foreground hover:bg-muted/40"
       >
-        ⚙ {axes.length} 축 · {normalizeBase === 'set' ? 'Compare 내' : normalizeBase === 'category' ? '카테고리' : normalizeBase === 'family2' ? '2차 family' : '3차 family'}
+        ⚙ {axes.length}{L(' 축 · ', ' axes · ')}{normalizeBase === 'set' ? L('Compare 내', 'compare set') : normalizeBase === 'category' ? L('카테고리', 'category') : normalizeBase === 'family2' ? L('2차 family', '2nd family') : L('3차 family', '3rd family')}
       </button>
       {open && (
         <div className="mt-1 p-2 bg-card border border-border rounded space-y-2 max-w-[260px]">
@@ -340,7 +343,7 @@ export function RadarConfig({
                   { v: 'category', l: 'Category' },
                   { v: 'family2', l: '2nd Family' },
                   { v: 'family3', l: '3rd Family' },
-                  { v: 'set', l: '비교 셋' },
+                  { v: 'set', l: L('비교 셋', 'Compare set') },
                 ] as { v: NormalizeBase; l: string }[]).map(o => (
                   <button
                     key={o.v}
@@ -370,7 +373,7 @@ export function RadarConfig({
                 </label>
               ))}
             </div>
-            <p className="text-[9px] text-muted-foreground mt-1 italic">최소 3축, 최대 8축</p>
+            <p className="text-[9px] text-muted-foreground mt-1 italic">{L('최소 3축, 최대 8축', '3 to 8 axes')}</p>
           </div>
         </div>
       )}

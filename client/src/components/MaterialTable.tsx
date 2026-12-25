@@ -14,7 +14,7 @@ import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/
 import { searchRank } from '@/hooks/useMaterialFilter';   // AUD R09
 import { familyColor } from '@/lib/material-colors';
 import { FatigueListNotice, FatigueMark } from '@/components/FatigueMark';
-import { useLang } from '@/lib/i18n';   // AUD F23 — 접근성 이름·툴팁 EN
+import { useLang, useL } from '@/lib/i18n';   // AUD F23 — 접근성 이름·툴팁 EN
 
 interface MaterialTableProps {
   materials: Material[];
@@ -91,6 +91,7 @@ export function MaterialTable({
   fatigueMin = null,
 }: MaterialTableProps) {
   const sys = useUnitSystem();   // AUD F01 — 헤더 단위·숫자 열이 현재 단위계를 따른다
+  const L = useL();
   const en = useLang().lang === 'en';   // AUD F23 — 접근성 이름·툴팁
   const [page, setPage] = useState(0);
   const totalPages = Math.ceil(materials.length / PAGE_SIZE);
@@ -331,18 +332,18 @@ export function MaterialTable({
           <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-3">
             <div className="text-4xl opacity-30">🔍</div>
             <div className="text-center">
-              <p className="text-sm font-semibold text-foreground">조건에 맞는 재료가 없습니다</p>
+              <p className="text-sm font-semibold text-foreground">{L('조건에 맞는 재료가 없습니다', 'No material matches your conditions')}</p>
               {searchQuery && (
-                <p className="text-xs mt-1">검색어: <span className="font-mono text-foreground">"{searchQuery}"</span></p>
+                <p className="text-xs mt-1">{L('검색어: ', 'Search: ')}<span className="font-mono text-foreground">"{searchQuery}"</span></p>
               )}
               {activeFilterCount != null && activeFilterCount > 0 && (
-                <p className="text-xs mt-1">활성 filter <span className="font-semibold text-foreground">{activeFilterCount}</span>개 적용중</p>
+                <p className="text-xs mt-1">{L(<>활성 filter <span className="font-semibold text-foreground">{activeFilterCount}</span>개 적용중</>, <><span className="font-semibold text-foreground">{activeFilterCount}</span> active filters</>)}</p>
               )}
-              <p className="text-xs mt-2 text-muted-foreground/80">아래 추천 시도:</p>
+              <p className="text-xs mt-2 text-muted-foreground/80">{L('아래 추천 시도:', 'Try this:')}</p>
               <ul className="text-xs mt-1.5 space-y-0.5 text-muted-foreground/80">
-                <li>• Range slider 범위를 넓혀보세요</li>
-                <li>• Process / Composition filter 일부 해제</li>
-                <li>• 검색어 단순화 (예: "AISI 304" → "304")</li>
+                <li>{L('• Range slider 범위를 넓혀보세요', '• Widen a range slider')}</li>
+                <li>{L('• Process / Composition filter 일부 해제', '• Remove some Process / Composition filters')}</li>
+                <li>{L('• 검색어 단순화 (예: "AISI 304" → "304")', '• Shorten the search (e.g. "AISI 304" → "304")')}</li>
               </ul>
             </div>
             {onResetFilters && activeFilterCount != null && activeFilterCount > 0 && (
@@ -350,7 +351,7 @@ export function MaterialTable({
                 onClick={onResetFilters}
                 className="mt-2 px-4 py-1.5 text-xs font-medium bg-accent text-accent-foreground rounded-md hover:bg-accent/90 transition-colors"
               >
-                모든 filter 초기화
+                {L('모든 filter 초기화', 'Reset all filters')}
               </button>
             )}
           </div>

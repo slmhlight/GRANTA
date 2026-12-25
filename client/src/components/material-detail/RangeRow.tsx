@@ -4,6 +4,7 @@
  *
  * Used by Properties/Composition/Cost sections of detail panel.
  */
+import { noteEn } from '@/lib/material-notes-en';
 import type { PropertyRange } from '@/lib/materials';
 import { useLang } from '@/lib/i18n';
 import { formatPrice } from '@/lib/unit-convert';
@@ -171,7 +172,7 @@ export function RangeRow({
   const hardnessScaleTip = unit === 'HV' && hs?.source_scale
     ? (hs.conversion
       ? (en ? `Source ${hs.source_scale} ${hs.source_value} → HV ${typical} (${hs.conversion})` : `원자료 ${hs.source_scale} ${hs.source_value} → HV ${typical} (${hs.conversion})`)
-      : (en ? `Source ${hs.source_scale} ${hs.source_value} — ${hs.scale_note || 'no conversion table; shown in the original scale'}` : `원자료 ${hs.source_scale} ${hs.source_value} — ${hs.scale_note || '환산표 없음, 원 스케일 표기'}`))
+      : (en ? `Source ${hs.source_scale} ${hs.source_value} — ${(hs.scale_note && noteEn(hs.scale_note)) || 'no conversion table; shown in the original scale'}` : `원자료 ${hs.source_scale} ${hs.source_value} — ${hs.scale_note || '환산표 없음, 원 스케일 표기'}`))
     : undefined;
   const isDifficultyFactor = /machining|ht factor|machinability|wear/i.test(label);
   const factorBadge = isFactorRow ? factorDifficultyLabel(typical as number, isDifficultyFactor ? 'difficulty' : 'price', lang) : null;
@@ -200,7 +201,7 @@ export function RangeRow({
         {!isPrice && <span className="text-muted-foreground font-normal text-[11px]" title={hardnessScaleTip}> {scaleUnit}</span>}
         {/* R204 #3 — factor directness 라벨 (×값 옆) */}
         {factorBadge && (
-          <span className={`ml-1.5 text-[10px] font-medium ${factorBadge.color}`} title={`${factorBadge.label} (값 ${typical?.toFixed?.(2)} ×, 1.0=표준/보통 기준)`}>
+          <span className={`ml-1.5 text-[10px] font-medium ${factorBadge.color}`} title={`${factorBadge.label} (${en ? 'value' : '값'} ${typical?.toFixed?.(2)} ×, 1.0 = ${en ? 'standard / average' : '표준/보통 기준'})`}>
             {factorBadge.label}
           </span>
         )}

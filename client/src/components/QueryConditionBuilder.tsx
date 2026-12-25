@@ -12,12 +12,13 @@
  *
  * 단순성: 한 번에 한 조건만 추가. 여러 조건은 반복 클릭.
  */
-import { useLang } from '@/lib/i18n';   // AUD F23
+import { useLang, useL, useLabel } from '@/lib/i18n';   // AUD F23
 import { useEffect, useMemo, useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { PROP_ALIAS } from '@/lib/query-dsl';
+import { ALL_NUMERIC_PROPERTIES } from '@/lib/materials';
 import type { PropertyStats } from '@/lib/query-autocomplete';
 
 interface QueryConditionBuilderProps {
@@ -43,14 +44,13 @@ interface PropOption {
 }
 
 /* Property 옵션 — PROP_ALIAS 에서 한국어 별칭 우선으로 dedupe. */
-function buildPropOptions(): PropOption[] {
+function buildPropOptions(en: boolean): PropOption[] {
   const seenKey = new Set<string>();
   const out: PropOption[] = [];
-  /* 한국어 → 영문 → 그리스 순으로 정렬해 첫 번째만 채택. */
+  /* 화면 언어의 별칭 → 다른 언어 → 그리스 순으로 정렬해 첫 번째만 채택. */
+  const rank = (a: string) => (/[가-힣]/.test(a) ? (en ? 1 : 0) : /^[a-z]/.test(a) ? (en ? 0 : 1) : 2);
   const entries = Object.entries(PROP_ALIAS).sort(([a], [b]) => {
-    const aKo = /[가-힣]/.test(a) ? 0 : (/^[a-z]/.test(a) ? 1 : 2);
-    const bKo = /[가-힣]/.test(b) ? 0 : (/^[a-z]/.test(b) ? 1 : 2);
-    if (aKo !== bKo) return aKo - bKo;
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
     /* 같은 lang 내에서는 더 짧은 이름 우선 (e.g., 밀도 < 항복강도). */
     if (a.length !== b.length) return a.length - b.length;
     return a.localeCompare(b);
@@ -60,7 +60,7 @@ function buildPropOptions(): PropOption[] {
     seenKey.add(info.key);
     out.push({
       key: info.key,
-      label: alias + (info.unit ? ` (${info.unit})` : ''),
+      label: (en ? ALL_NUMERIC_PROPERTIES.find((p) => p.key === info.key)?.label ?? alias : alias) + (info.unit ? ` (${info.unit})` : ''),
       token: alias,
       unit: info.unit,
     });
@@ -91,7 +91,10 @@ interface BuilderFormProps {
 }
 
 function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
-  const props = useMemo(buildPropOptions, []);
+  const L = useL();
+  const lb = useLabel();
+  const en = useLang().lang === 'en';
+  const props = useMemo(() => buildPropOptions(en), [en]);
   const [prop, setProp] = useState<PropOption | null>(null);
   const [op, setOp] = useState<Op>('<');
   const [value, setValue] = useState('');
@@ -110,14 +113,14 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
     <div className="space-y-3">
       {/* Step 1 — Property */}
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">물성</label>
+        <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{L('물성', 'Property')}</label>
         <select
           value={prop?.key || ''}
           onChange={(e) => setProp(props.find((p) => p.key === e.target.value) || null)}
           /* R170 — 모바일 iOS auto-zoom 방지. */
           className="mt-1 w-full h-10 px-2.5 text-base md:text-sm rounded border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent"
         >
-          <option value="">물성 선택…</option>
+          <option value="">{L('물성 선택…', 'Choose a property…')}</option>
           {props.map((p) => (
             <option key={p.key} value={p.key}>
               {p.label}
@@ -128,7 +131,7 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
 
       {/* Step 2 — Operator */}
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">비교</label>
+        <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{L('비교', 'Operator')}</label>
         <div className="mt-1 grid grid-cols-3 gap-1.5">
           {OPERATORS.map((o) => (
             <button
@@ -151,7 +154,7 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
       {/* Step 3 — Value */}
       <div>
         <label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-          값 {prop?.unit ? `(${prop.unit})` : ''}
+          {L('값 ', 'Value ')}{prop?.unit ? `(${prop.unit})` : ''}
         </label>
         <input
           type="number"
@@ -160,17 +163,17 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') handleAdd(); }}
-          placeholder={propStats ? `보통 ${propStats.p10} – ${propStats.p90}` : '숫자 입력…'}
+          placeholder={propStats ? L(`보통 ${propStats.p10} – ${propStats.p90}`, `typically ${propStats.p10} – ${propStats.p90}`) : L('숫자 입력…', 'Enter a number…')}
           /* R170 — 모바일 iOS auto-zoom 방지 (16px 강제). md+ 부터 사이드디자인 14px. */
           className="mt-1 w-full h-10 px-2.5 text-base md:text-sm rounded border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent"
         />
         {propStats && (
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <span className="text-[10px] text-muted-foreground self-center">자주:</span>
+            <span className="text-[10px] text-muted-foreground self-center">{L('자주:', 'Common:')}</span>
             {[
-              { label: `${propStats.p10}`, detail: 'p10 (낮음)' },
-              { label: `${propStats.median}`, detail: 'median (중간)' },
-              { label: `${propStats.p90}`, detail: 'p90 (높음)' },
+              { label: `${propStats.p10}`, detail: L('p10 (낮음)', 'p10 (low)') },
+              { label: `${propStats.median}`, detail: L('median (중간)', 'median') },
+              { label: `${propStats.p90}`, detail: L('p90 (높음)', 'p90 (high)') },
             ].map((chip) => (
               <button
                 key={chip.label}
@@ -193,7 +196,7 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
           onClick={onCancel}
           className="text-xs text-muted-foreground hover:text-foreground px-3 py-2"
         >
-          취소
+          {L('취소', 'Cancel')}
         </button>
         <button
           type="button"
@@ -201,7 +204,7 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
           disabled={!prop || !value.trim() || isNaN(parseFloat(value))}
           className="text-xs font-semibold text-white bg-accent rounded px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90"
         >
-          추가
+          {L('추가', 'Add')}
         </button>
       </div>
     </div>
@@ -211,6 +214,7 @@ function BuilderForm({ stats, onSubmit, onCancel }: BuilderFormProps) {
 /* ─────────── 메인: Popover (desktop) / Sheet (mobile) ─────────── */
 
 export function QueryConditionBuilder({ value, onAdd, stats }: QueryConditionBuilderProps) {
+  const L = useL();
   const { lang } = useLang();   // AUD F23
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -273,8 +277,8 @@ export function QueryConditionBuilder({ value, onAdd, stats }: QueryConditionBui
       </PopoverTrigger>
       <PopoverContent className="w-80 p-3" align="start" side="bottom">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-[12px] font-semibold">조건 추가</p>
-          <button type="button" onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground" aria-label="닫기">
+          <p className="text-[12px] font-semibold">조건 {L('추가', 'Add')}</p>
+          <button type="button" onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground" aria-label={L('닫기', 'Close')}>
             <X className="w-3.5 h-3.5" />
           </button>
         </div>

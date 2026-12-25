@@ -14,6 +14,7 @@ import { classOf } from '@/lib/material-colors';
 import { useUnitSystem } from '@/lib/unit-context';   // AUD F01
 import { toast } from 'sonner';
 import type { FilterState } from '@/hooks/useMaterialFilter';
+import { useL } from '@/lib/i18n';
 
 interface AshbyChartPlotlyProps {
   materials: Material[];
@@ -168,6 +169,10 @@ function AxisLimitSlider({ axis, color, domain, limit, log, onChange }: { axis: 
 }
 
 export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMaterialClick, selectedId, compareList, onCompareMany, onApplyToFilter, forceIndexKey }: AshbyChartPlotlyProps) {
+  const tx = useL();
+  /* 언어를 바꿔도 사례 축 적용·첫 안내 effect 가 다시 돌지 않게 ref 로 읽는다. */
+  const txRef = useRef(tx);
+  txRef.current = tx;
   /** 모바일 (width < 640) 감지 — Plotly 마진/폰트, 툴바 컴팩트 모드, 레전드 표시 여부를 동시 조절.
    *  resize listener 로 회전·창 변경에도 반응. */
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches);
@@ -221,8 +226,8 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
       setIndexPreset(idx);
       setXProperty(p.x); setYProperty(p.y); setXLog(true); setYLog(true); setIndexThreshold(null);
       // 사용자에게 차트 축·인덱스가 변경됐음을 명시 (이전에는 조용히 변경됐음)
-      toast.success(`Ashby Index 자동 적용: ${p.label}`, {
-        description: `차트 축이 ${p.x} (X) · ${p.y} (Y) 로 설정됨. 상단 Index 드롭다운에서 언제든지 변경.`,
+      toast.success(txRef.current(`Ashby Index 자동 적용: ${p.label}`, `Ashby index applied: ${p.label}`), {
+        description: txRef.current(`차트 축이 ${p.x} (X) · ${p.y} (Y) 로 설정됨. 상단 Index 드롭다운에서 언제든지 변경.`, `Chart axes set to ${p.x} (X) · ${p.y} (Y). Change them any time in the Index menu above.`),
         duration: 6000,
       });
     }
@@ -238,8 +243,8 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     if (!p) return;
     setIndexPreset(forceIndexKey);
     setXProperty(p.x); setYProperty(p.y); setXLog(true); setYLog(true); setIndexThreshold(null);
-    toast.success(`Ashby 축 자동 전환: ${p.label}`, {
-      description: `X = ${p.x} · Y = ${p.y}. 상단 Index 드롭다운에서 변경 가능.`,
+    toast.success(txRef.current(`Ashby 축 자동 전환: ${p.label}`, `Ashby axes switched: ${p.label}`), {
+      description: txRef.current(`X = ${p.x} · Y = ${p.y}. 상단 Index 드롭다운에서 변경 가능.`, `X = ${p.x} · Y = ${p.y}. Change them in the Index menu above.`),
       duration: 5000,
     });
   }, [forceIndexKey]);
@@ -249,8 +254,8 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     if (typeof window === 'undefined') return;
     if (localStorage.getItem('am_ashby_hint_shown')) return;
     const id = setTimeout(() => {
-      toast('Ashby 차트 시작 팁', {
-        description: '🟣 보라 점선 = 축 한계 슬라이더 · 🔵 청록 점선 = 사이드바 범위 필터 · 🔴 빨간 실선 = Index 임계 · ⚙ 마우스 휠 zoom · 더블클릭 reset',
+      toast(txRef.current('Ashby 차트 시작 팁', 'Ashby chart tips'), {
+        description: txRef.current('🟣 보라 점선 = 축 한계 슬라이더 · 🔵 청록 점선 = 사이드바 범위 필터 · 🔴 빨간 실선 = Index 임계 · ⚙ 마우스 휠 zoom · 더블클릭 reset', '🟣 Purple dashes = axis limit sliders · 🔵 Teal dashes = sidebar range filters · 🔴 Red line = index threshold · ⚙ Mouse wheel zooms · double-click resets'),
         duration: 8000,
       });
       try { localStorage.setItem('am_ashby_hint_shown', '1'); } catch { /* ignore */ }
@@ -369,7 +374,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
         `<br><span style="color:#64748b">%{customdata[1]} · %{customdata[2]}</span>` +
         `<br>${xMeta?.label || xProperty}: <b>%{x:.4g}</b> ${xMeta?.unit || ''}` +
         `<br>${yMeta?.label || yProperty}: <b>%{y:.4g}</b> ${yMeta?.unit || ''}` +
-        `<br>인기도: %{customdata[3]:.2f}/5 %{customdata[4]}` +
+        tx(`<br>인기도: %{customdata[3]:.2f}/5 %{customdata[4]}`, `<br>Popularity: %{customdata[3]:.2f}/5 %{customdata[4]}`) +
         `<extra>${key}</extra>`,
     }));
 
@@ -601,10 +606,12 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     ];
     /* AUD R16 — 스크린리더 대체 텍스트: 축·스케일·점 수·상위 값(각 축 최대 재료). 표 보기와 같은 데이터임을 안내. */
     const top = (key: string) => fset.slice().sort((a, b) => (tv(b, key) ?? 0) - (tv(a, key) ?? 0)).slice(0, 3).map((m) => `${m.name} ${Number((tv(m, key) ?? 0).toPrecision(3)).toLocaleString()}`).join(', ');
-    const srSummary = `Ashby 차트 — X축 ${xMeta?.label || xProperty}(${xMeta?.unit || ''}, ${xLog ? '로그' : '선형'}) · Y축 ${yMeta?.label || yProperty}(${yMeta?.unit || ''}, ${yLog ? '로그' : '선형'}) · 필터 통과 재료 ${fset.length}개(회색 배경 ${others.length}개)` +
-      (fset.length ? ` · X 상위: ${top(xProperty)} · Y 상위: ${top(yProperty)}` : '') + (idx ? ` · 성능지수 ${idx.label} 적용` : '') + '. 같은 데이터는 표 보기에서 행 단위로 읽을 수 있습니다.';
+    const srSummary = tx(`Ashby 차트 — X축 ${xMeta?.label || xProperty}(${xMeta?.unit || ''}, ${xLog ? '로그' : '선형'}) · Y축 ${yMeta?.label || yProperty}(${yMeta?.unit || ''}, ${yLog ? '로그' : '선형'}) · 필터 통과 재료 ${fset.length}개(회색 배경 ${others.length}개)` +
+      (fset.length ? ` · X 상위: ${top(xProperty)} · Y 상위: ${top(yProperty)}` : '') + (idx ? ` · 성능지수 ${idx.label} 적용` : '') + '. 같은 데이터는 표 보기에서 행 단위로 읽을 수 있습니다.',
+      `Ashby chart — X axis ${xMeta?.label || xProperty} (${xMeta?.unit || ''}, ${xLog ? 'log' : 'linear'}) · Y axis ${yMeta?.label || yProperty} (${yMeta?.unit || ''}, ${yLog ? 'log' : 'linear'}) · ${fset.length} materials pass the filters (${others.length} in gray)` +
+      (fset.length ? ` · highest X: ${top(xProperty)} · highest Y: ${top(yProperty)}` : '') + (idx ? ` · index ${idx.label} applied` : '') + '. The table view lists the same data row by row.');
     return { data, layout, indexInfo, selectedIds, paretoInfo, srSummary };
-  }, [materials, filtered, xProperty, yProperty, filters, groupFilter, subFilter, selectedId, showEnvelopes, xLog, yLog, compareList, xLimit, yLimit, markerSize, showContext, showGrid, showLabels, showLegend, showGuides, markerOpacity, envOpacity, showMinorGrid, showSelected, darkChart, colorByCategory, indexPreset, indexThreshold, boxedIds, constraints, showMarkers, envelopeBy, envFill, envOutline, isMobile, showPareto, resetCounter, xDomain, yDomain, unitSys]);
+  }, [materials, filtered, xProperty, yProperty, filters, groupFilter, subFilter, selectedId, showEnvelopes, xLog, yLog, compareList, xLimit, yLimit, markerSize, showContext, showGrid, showLabels, showLegend, showGuides, markerOpacity, envOpacity, showMinorGrid, showSelected, darkChart, colorByCategory, indexPreset, indexThreshold, boxedIds, constraints, showMarkers, envelopeBy, envFill, envOutline, isMobile, showPareto, resetCounter, xDomain, yDomain, unitSys, tx]);
 
   const config = {
     responsive: true, displaylogo: false,
@@ -713,7 +720,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
         </Select>
         <span className="w-px h-5 bg-border/70 flex-shrink-0 hidden sm:block" />
         {/* R28 — Pareto frontier 토글 (메인 행에 노출 — 자주 사용). 활성화 시 옆에 N pts 정보 표시. */}
-        <label className="flex items-center gap-1 text-[11px] sm:text-xs cursor-pointer select-none" title="Pareto frontier — X·Y 두 물성의 trade-off 외곽선 (gold marker + line)">
+        <label className="flex items-center gap-1 text-[11px] sm:text-xs cursor-pointer select-none" title={tx('Pareto frontier — X·Y 두 물성의 trade-off 외곽선 (gold marker + line)', 'Pareto frontier — the best trade-offs between X and Y (gold markers and line)')}>
           <input type="checkbox" checked={showPareto} onChange={(e) => setShowPareto(e.target.checked)} className="accent-amber-500" />
           <span className="text-amber-700 font-medium">Pareto</span>
           {showPareto && paretoInfo && (

@@ -5,6 +5,7 @@
  */
 import { Checkbox } from '@/components/ui/checkbox';
 import { FilterSection, toggleIn } from './FilterSection';
+import { useL, useLabel } from '@/lib/i18n';
 
 export const HEAT_TREATMENT_OPTIONS: { value: string; label: string; help?: string }[] = [
   { value: 'None / As-supplied', label: 'None / As-supplied', help: 'As-built / As-cast / As-rolled / As-forged' },
@@ -26,10 +27,12 @@ interface HeatTreatmentFilterProps {
 }
 
 export function HeatTreatmentFilter({ selected, onChange }: HeatTreatmentFilterProps) {
+  const L = useL();
+  const lb = useLabel();
   return (
     <FilterSection title="Heat Treatment" activeCount={selected.length}>
       <div className="px-3 py-2 space-y-1.5">
-        <p className="text-[10px] text-muted-foreground italic mb-1">현실적이지 않은 조합은 자동 제외 — 데이터 매칭 기반.</p>
+        <p className="text-[10px] text-muted-foreground italic mb-1">{L('현실적이지 않은 조합은 자동 제외 — 데이터 매칭 기반.', 'Matched against the data, so unrealistic combinations return nothing.')}</p>
         {HEAT_TREATMENT_OPTIONS.map((o) => (
           <label key={o.value} className="flex items-start gap-2 cursor-pointer">
             <Checkbox
@@ -38,8 +41,8 @@ export function HeatTreatmentFilter({ selected, onChange }: HeatTreatmentFilterP
               className="w-3.5 h-3.5 rounded-sm flex-shrink-0 mt-0.5"
             />
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-medium leading-tight">{o.label}</div>
-              {o.help && <div className="text-[9px] text-muted-foreground leading-tight">{o.help}</div>}
+              <div className="text-xs font-medium leading-tight">{lb(o.label)}</div>
+              {o.help && <div className="text-[9px] text-muted-foreground leading-tight">{lb(o.help)}</div>}
             </div>
           </label>
         ))}

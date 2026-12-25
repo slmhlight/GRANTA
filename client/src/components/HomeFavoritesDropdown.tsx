@@ -6,6 +6,7 @@ import { Star, Trash2 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Material } from '@/lib/materials';
+import { useL } from '@/lib/i18n';
 
 interface HomeFavoritesDropdownProps {
   favorites: Set<string>;
@@ -20,6 +21,7 @@ export function HomeFavoritesDropdown({
   setSelectedMaterial,
   toggleFavorite,
 }: HomeFavoritesDropdownProps) {
+  const L = useL();
   if (favorites.size === 0) return null;
   return (
     <DropdownMenu>
@@ -32,10 +34,10 @@ export function HomeFavoritesDropdown({
             </button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent side="bottom" className="text-xs">즐겨찾기 ({favorites.size})</TooltipContent>
+        <TooltipContent side="bottom" className="text-xs">{L('즐겨찾기 (', 'Favorites (')}{favorites.size})</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="end" className="max-h-80 overflow-auto w-64">
-        <DropdownMenuLabel className="text-xs">즐겨찾기</DropdownMenuLabel>
+        <DropdownMenuLabel className="text-xs">{L('즐겨찾기', 'Favorites')}</DropdownMenuLabel>
         {Array.from(favorites).map((id) => {
           const m = materials.find((x) => x.id === id);
           if (!m) return null;
@@ -53,7 +55,7 @@ export function HomeFavoritesDropdown({
                 type="button"
                 onClick={() => toggleFavorite(id)}
                 className="text-muted-foreground/50 hover:text-destructive flex-shrink-0"
-                title="즐겨찾기 해제"
+                title={L('즐겨찾기 해제', 'Remove from favorites')}
               >
                 <Trash2 className="w-3 h-3" />
               </button>

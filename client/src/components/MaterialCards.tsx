@@ -13,6 +13,7 @@ import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/material
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
 import { FatigueListNotice, FatigueMark } from '@/components/FatigueMark';
 import { familyColor } from '@/lib/material-colors';
+import { useL } from '@/lib/i18n';
 
 interface MaterialCardsProps {
   materials: Material[];
@@ -93,6 +94,7 @@ export function MaterialCards({
   searchQuery,
   fatigueMin = null,
 }: MaterialCardsProps) {
+  const L = useL();
   const sys = useUnitSystem();   // AUD F01 — 카드 물성도 단위계를 따른다
   const [page, setPage] = useState(0);
   /* R86 — 표시할 물성 선택 (localStorage 영속). */
@@ -119,7 +121,7 @@ export function MaterialCards({
     <div className="flex flex-col h-full">
       {/* R86 — 컨트롤: 표시 물성 chip toggle. 가로 스크롤로 모바일 대응. */}
       <div className="flex-shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 border-b border-border/60 bg-muted/20 overflow-x-auto">
-        <span className="text-[10px] text-muted-foreground flex-shrink-0">표시:</span>
+        <span className="text-[10px] text-muted-foreground flex-shrink-0">{L('표시:', 'Show:')}</span>
         {CARD_PROP_OPTIONS.map((opt) => {
           const active = selectedProps.includes(opt.key);
           return (
@@ -127,7 +129,7 @@ export function MaterialCards({
               key={opt.key}
               type="button"
               onClick={() => toggleProp(opt.key)}
-              title={`${opt.symbol}${opt.unit ? ' (' + displayUnit(opt.key, opt.unit, sys) + ')' : ''}${active ? ' — 해제' : ' — 추가'}`}
+              title={`${opt.symbol}${opt.unit ? ' (' + displayUnit(opt.key, opt.unit, sys) + ')' : ''}${active ? L(' — 해제', ' — hide') : L(' — 추가', ' — show')}`}
               className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono border transition-colors ${
                 active
                   ? 'bg-accent text-white border-accent shadow-sm'
@@ -146,13 +148,13 @@ export function MaterialCards({
           <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-3">
             <div className="text-4xl opacity-30">🔍</div>
             <div className="text-center">
-              <p className="text-sm font-semibold text-foreground">조건에 맞는 재료가 없습니다</p>
-              {searchQuery ? <p className="text-xs mt-1.5">검색어: <span className="font-mono text-foreground">"{searchQuery}"</span></p> : null}
-              {activeFilterCount != null && activeFilterCount > 0 ? <p className="text-xs mt-1">활성 filter <span className="font-semibold text-foreground">{activeFilterCount}</span>개 적용중</p> : null}
-              <p className="text-xs mt-2 text-muted-foreground/80">Filter 범위를 넓혀보거나 일부 해제하세요</p>
+              <p className="text-sm font-semibold text-foreground">{L('조건에 맞는 재료가 없습니다', 'No material matches your conditions')}</p>
+              {searchQuery ? <p className="text-xs mt-1.5">{L('검색어: ', 'Search: ')}<span className="font-mono text-foreground">"{searchQuery}"</span></p> : null}
+              {activeFilterCount != null && activeFilterCount > 0 ? <p className="text-xs mt-1">{L(<>활성 filter <span className="font-semibold text-foreground">{activeFilterCount}</span>개 적용중</>, <><span className="font-semibold text-foreground">{activeFilterCount}</span> active filters</>)}</p> : null}
+              <p className="text-xs mt-2 text-muted-foreground/80">{L('Filter 범위를 넓혀보거나 일부 해제하세요', 'Widen a range or remove some filters')}</p>
             </div>
             {onResetFilters && activeFilterCount != null && activeFilterCount > 0 ? (
-              <button onClick={onResetFilters} className="mt-1 px-4 py-1.5 text-xs font-medium bg-accent text-accent-foreground rounded-md hover:bg-accent/90 transition-colors">모든 filter 초기화</button>
+              <button onClick={onResetFilters} className="mt-1 px-4 py-1.5 text-xs font-medium bg-accent text-accent-foreground rounded-md hover:bg-accent/90 transition-colors">{L('모든 filter 초기화', 'Reset all filters')}</button>
             ) : null}
           </div>
         ) : (
@@ -199,7 +201,7 @@ export function MaterialCards({
                   {/* Compare button */}
                   <button
                     type="button"
-                    aria-label={isCompare ? `${m.name} 비교에서 제거` : `${m.name} 비교에 추가`}
+                    aria-label={isCompare ? L(`${m.name} 비교에서 제거`, `Remove ${m.name} from Compare`) : L(`${m.name} 비교에 추가`, `Add ${m.name} to Compare`)}
                     aria-pressed={isCompare}
                     className={`
                       absolute top-2 right-2 w-5 h-5 rounded border flex items-center justify-center
@@ -215,12 +217,12 @@ export function MaterialCards({
                   </button>
 
                   {/* Name + R77 story 뱃지 (R84: amber pill bg + ring 으로 시인성 ↑) */}
-                  <p className="text-[11px] font-semibold text-foreground leading-tight pr-5 mb-1 line-clamp-2" title={(m.story || m.story_v2) ? `${m.name} — 개발 스토리·industry-standard 응용 기록 있음 (Process 탭)` : m.name}>
+                  <p className="text-[11px] font-semibold text-foreground leading-tight pr-5 mb-1 line-clamp-2" title={(m.story || m.story_v2) ? L(`${m.name} — 개발 스토리·industry-standard 응용 기록 있음 (Process 탭)`, `${m.name} — development story and standard applications available (Process tab)`) : m.name}>
                     {(m.story || m.story_v2) && (
                       <span
                         className="inline-flex items-center justify-center w-4 h-4 mr-1 -mt-0.5 align-middle rounded-full"
                         style={{ background: `${famColor}1f`, boxShadow: `inset 0 0 0 1px ${famColor}55` }}
-                        aria-label="개발 스토리 있음"
+                        aria-label={L('개발 스토리 있음', 'Development story available')}
                       >
                         <BookText className="w-2.5 h-2.5" style={{ color: famColor }} />
                       </span>

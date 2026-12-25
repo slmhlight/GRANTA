@@ -7,8 +7,10 @@ import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { Search, X, BookMarked, ArrowRight } from 'lucide-react';
 import { glossaryByCategory, filterGlossary, GLOSSARY } from '@/lib/glossary';
+import { useL } from '@/lib/i18n';
 
 export function GlossaryBrowser() {
+  const L = useL();
   const [q, setQ] = useState('');
   const total = Object.keys(GLOSSARY.terms).length;
   const groups = useMemo(() => {
@@ -37,22 +39,22 @@ export function GlossaryBrowser() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="용어 검색 — 한글·영문·정의 (예: 마르텐사이트 / creep / 부동태)"
+            placeholder={L('용어 검색 — 한글·영문·정의 (예: 마르텐사이트 / creep / 부동태)', 'Search terms in Korean or English (e.g. creep, martensite)')}
             className="w-full pl-8 pr-8 py-2 text-sm rounded-lg border border-border bg-card focus:outline-none focus:ring-2 focus:ring-violet-400/50"
           />
           {q && (
-            <button type="button" onClick={() => setQ('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label="검색 지우기">
+            <button type="button" onClick={() => setQ('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" aria-label={L('검색 지우기', 'Clear search')}>
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
         <p className="text-[11px] text-muted-foreground mt-1.5">
-          {q ? `${shown} / ${total} 용어` : `${total} 용어 · ${groups.length} 분류`} — 표준 교과서·핸드북 정의 (측정값 아님, 각 항목 출처 표기)
+          {q ? L(`${shown} / ${total} 용어`, `${shown} / ${total} terms`) : L(`${total} 용어 · ${groups.length} 분류`, `${total} terms · ${groups.length} categories`)}{L(' — 표준 교과서·핸드북 정의 (측정값 아님, 각 항목 출처 표기)', ' — definitions from standard textbooks and handbooks (not measurements; each entry lists its source)')}
         </p>
       </div>
 
       {shown === 0 && (
-        <p className="text-sm text-muted-foreground py-6 text-center">“{q}” 에 해당하는 용어가 없습니다.</p>
+        <p className="text-sm text-muted-foreground py-6 text-center">“{q}{L('” 에 해당하는 용어가 없습니다.', '”: no matching term.')}</p>
       )}
 
       <div className="space-y-7">
@@ -72,7 +74,7 @@ export function GlossaryBrowser() {
                   <p className="text-[12.5px] leading-relaxed text-foreground/85 mt-1">{t.short}</p>
                   {t.related && t.related.length > 0 && (
                     <div className="flex flex-wrap gap-1 mt-2">
-                      <span className="text-[10px] text-muted-foreground self-center">관련:</span>
+                      <span className="text-[10px] text-muted-foreground self-center">{L('관련:', 'Related:')}</span>
                       {t.related.map((r) => (
                         GLOSSARY.terms[r] ? (
                           <button
@@ -89,7 +91,7 @@ export function GlossaryBrowser() {
                     </div>
                   )}
                   {t.sources && t.sources.length > 0 && (
-                    <p className="text-[10px] text-muted-foreground/70 mt-1.5 italic">출처: {t.sources.join(' · ')}</p>
+                    <p className="text-[10px] text-muted-foreground/70 mt-1.5 italic">{L('출처: ', 'Source: ')}{t.sources.join(' · ')}</p>
                   )}
                 </div>
               ))}

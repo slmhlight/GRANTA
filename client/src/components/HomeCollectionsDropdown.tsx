@@ -14,6 +14,7 @@ import { Bookmark, Share2, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import type { FilterState } from '@/hooks/useMaterialFilter';
+import { useL } from '@/lib/i18n';
 
 /* R157b — Home.tsx 의 Collection type 과 매칭. filters / preset / viewMode 는 optional. */
 export interface CollectionEntry {
@@ -55,6 +56,7 @@ export function HomeCollectionsDropdown({
   exportAllState,
   backupFileRef,
 }: HomeCollectionsDropdownProps) {
+  const L = useL();
   if (collections.length === 0) return null;
   return (
     <DropdownMenu>
@@ -69,9 +71,9 @@ export function HomeCollectionsDropdown({
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); setCollSort(s => s === 'recent' ? 'name' : s === 'name' ? 'size' : 'recent'); }}
             className="text-[10px] font-normal text-muted-foreground hover:text-foreground border border-border/60 rounded px-1.5 py-0.5"
-            title="정렬 전환"
+            title={L('정렬 전환', 'Change sort order')}
           >
-            {collSort === 'recent' ? '↻ 최신' : collSort === 'name' ? '↻ 이름' : '↻ 크기'}
+            {collSort === 'recent' ? L('↻ 최신', '↻ Recent') : collSort === 'name' ? L('↻ 이름', '↻ Name') : L('↻ 크기', '↻ Size')}
           </button>
         </DropdownMenuLabel>
         {/* Sprint 3 B8 — 5+ 일 때만 검색 표시. */}
@@ -83,13 +85,13 @@ export function HomeCollectionsDropdown({
               onChange={(e) => setCollQuery(e.target.value)}
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => e.stopPropagation()}
-              placeholder="이름 검색…"
+              placeholder={L('이름 검색…', 'Search by name…')}
               className="w-full text-xs px-2 py-1 border border-border/60 rounded bg-background text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent"
             />
           </div>
         )}
         {sortedFilteredCollections.length === 0 && collQuery && (
-          <p className="text-[11px] text-muted-foreground italic px-2 py-2">"{collQuery}" 일치 없음</p>
+          <p className="text-[11px] text-muted-foreground italic px-2 py-2">"{collQuery}{L('" 일치 없음', '": no match')}</p>
         )}
         {sortedFilteredCollections.map(c => (
           <div key={c.name} className="flex items-center gap-1 px-1.5 py-1 hover:bg-muted/50 rounded">
@@ -103,7 +105,7 @@ export function HomeCollectionsDropdown({
                 <span className="block truncate text-[10px] text-muted-foreground/80 mt-0.5">
                   {c.preset && <span className="text-amber-700">↳ {c.preset.label}</span>}
                   {c.preset && c.filters && <span> · </span>}
-                  {c.filters && <span>필터 포함</span>}
+                  {c.filters && <span>{L('필터 포함', 'filters included')}</span>}
                 </span>
               )}
             </button>
@@ -122,14 +124,14 @@ export function HomeCollectionsDropdown({
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); exportAllState(); }}
             className="w-full text-left text-[11px] py-1 px-1 rounded hover:bg-muted/50 text-foreground/80"
           >
-            📥 전체 백업 (JSON 다운로드)
+            {L('📥 전체 백업 (JSON 다운로드)', '📥 Back up everything (download JSON)')}
           </button>
           <button
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); backupFileRef.current?.click(); }}
             className="w-full text-left text-[11px] py-1 px-1 rounded hover:bg-muted/50 text-foreground/80"
           >
-            📤 백업 복원 (JSON 업로드)
+            {L('📤 백업 복원 (JSON 업로드)', '📤 Restore a backup (upload JSON)')}
           </button>
         </div>
       </DropdownMenuContent>
