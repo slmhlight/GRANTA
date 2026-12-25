@@ -77,15 +77,17 @@
       "min": 600,
       "max": 900,
       "typical": 700,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 18,
+      "min": 8,
       "max": 18,
-      "typical": 18,
-      "n": 1,
-      "confidence": "handbook"
+      "typical": 12,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -251,7 +253,7 @@
   "hardness": 640,
   "thermal_conductivity": 25,
   "fatigue_strength": 700,
-  "impact_strength": 18,
+  "impact_strength": 12,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 3",
@@ -261,6 +263,7 @@
     "Armor Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

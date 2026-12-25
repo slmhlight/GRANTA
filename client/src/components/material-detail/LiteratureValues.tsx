@@ -3,7 +3,7 @@ import type { Material } from '@/lib/materials';
 import { ALL_NUMERIC_PROPERTIES } from '@/lib/materials';
 import { useLang, useT } from '@/lib/i18n';
 import { useUnitSystem, displayNumber, displayUnit } from '@/lib/unit-context';
-import { nonLpbfProps, shownValue, summarizeLiterature, type LiteratureRecord, type LiteratureRow } from '@/lib/am-literature';
+import { nonLpbfProps, rangeText, shownValue, summarizeLiterature, type LiteratureRecord, type LiteratureRow } from '@/lib/am-literature';
 
 const num = (v: number) => String(+v.toFixed(1));
 const SUP: Record<string, string> = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
@@ -50,10 +50,10 @@ export function LiteratureValues({ material, elevated }: { material: Material; e
           <div key={`${rec.property}-${rec.temp_C ?? ''}`} className="text-[11px] leading-relaxed" data-testid={`literature-${rec.property}`}>
             <p>
               <b className="text-foreground/80">{labelOf(rec)}</b>{' '}
-              <span className="font-mono">{v(s.range[0])}–{v(s.range[1])} {unit}</span>{' '}
+              <span className="font-mono">{rangeText(s.range, v)} {unit}</span>{' '}
               <span className="text-muted-foreground">({t('detail.lit.studies').replace('{n}', String(s.studies))})</span>
             </p>
-            {s.asBuilt && <p>{t('detail.lit.asBuilt')} <span className="font-mono">{v(s.asBuilt[0])}–{v(s.asBuilt[1])} {unit}</span></p>}
+            {s.asBuilt && <p>{t('detail.lit.asBuilt')} <span className="font-mono">{rangeText(s.asBuilt, v)} {unit}</span></p>}
             {shown != null && s.verdict && (
               <p className={s.verdict === 'above' || s.aboveAsBuilt ? 'text-amber-800 font-medium' : 'text-muted-foreground'} data-testid="literature-verdict">
                 {t(`detail.lit.${s.verdict}`).replace('{v}', `${v(shown)} ${unit}`)}{s.verdict !== 'above' && s.aboveAsBuilt && <> {t('detail.lit.aboveAsBuilt')}</>}

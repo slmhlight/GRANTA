@@ -37,6 +37,10 @@ export interface LiteratureRecord {
 const span = (rows: LiteratureRow[]): [number, number] | null =>
   rows.length ? [Math.min(...rows.map((r) => r.value)), Math.max(...rows.map((r) => r.value))] : null;
 
+/** 값이 하나뿐인 범위는 숫자 하나로 적는다. */
+export const rangeText = ([lo, hi]: [number, number], fmt: (v: number) => string | number = String) =>
+  fmt(lo) === fmt(hi) ? `${fmt(lo)}` : `${fmt(lo)}–${fmt(hi)}`;
+
 export function summarizeLiterature(rec: LiteratureRecord, shown: number | null) {
   const main = rec.rows.filter((r) => r.group === 'main');
   const range = span(main)!;
@@ -61,12 +65,12 @@ export type NonLpbfOrigin = 'handbook' | 'estimated' | 'wrought';
 
 const SAFETY_PROPS = ['fatigue_strength', 'impact_strength', 'fracture_toughness'] as const;
 
-/** LPBF 금속의 피로·충격·파괴인성 가운데 LPBF 시험값이 아닌 것. 데이터시트로 교정된 값(provenance '교정:')은 뺀다. */
+/** LPBF 금속의 피로·충격·파괴인성 가운데 LPBF 시험값이 아닌 것. 데이터시트로 교정된 값(provenance '교정:')은 빼되, 가공재를 시험한 값(wrought_ref)은 남긴다. */
 export function nonLpbfProps(m: Material): Array<{ key: string; origin: NonLpbfOrigin }> {
   if (m.process !== 'LPBF' || m.category !== 'Metal') return [];
   return SAFETY_PROPS.flatMap((key) => {
     const r = propRange(m, key);
-    if (!r || r.typical == null || r.confidence === 'measured' || /^교정:/.test(r.provenance ?? '')) return [];
+    if (!r || r.typical == null || r.confidence === 'measured' || (!r.wrought_ref && r.confidence !== 'derived' && /^교정:/.test(r.provenance ?? ''))) return [];
     return [{ key, origin: r.confidence === 'handbook' ? 'handbook' as const : 'estimated' as const }];
   });
 }
@@ -79,6 +83,16 @@ export function fatigueCaution(m: Material): { above: boolean; range: [number, n
   const s = rec && summarizeLiterature(rec, shown);
   const origin = nonLpbfProps(m).find((x) => x.key === 'fatigue_strength')?.origin ?? null;
   return s || origin ? { above: s?.verdict === 'above', range: s?.range ?? null, asBuilt: s?.asBuilt ?? null, origin } : null;
+}
+
+/** 목록에서 피로 조건을 통과한 LPBF 재료에 붙일 표시. 상세 자료가 오기 전에는 색인의 fl·fno 로 같은 답을 낸다. */
+export function fatigueListMark(m: Material, required: number | null): { paper: [number, number] | null; notLpbf: boolean } | null {
+  const slim = m as Material & { fl?: [number, number]; fno?: boolean };
+  const range = slim.fl ?? fatigueCaution(m)?.range ?? null;
+  const limit = required ?? propValue(m, 'fatigue_strength');
+  const paper = range && limit != null && range[0] < limit ? range : null;
+  const notLpbf = slim.fno ?? nonLpbfProps(m).some((x) => x.key === 'fatigue_strength');
+  return paper || notLpbf ? { paper, notLpbf } : null;
 }
 
 export function nonLpbfCurve(m: Material): NonLpbfOrigin | null {

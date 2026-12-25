@@ -67,11 +67,19 @@
       "typical": 92,
       "max": 92,
       "confidence": "handbook",
-      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
+      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · [열전도도] EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
       "scale": "HV",
       "source_scale": "HRB",
       "source_value": 40,
       "conversion": "ASTM E140-12b Table 9"
+    },
+    "thermal_conductivity": {
+      "min": 89,
+      "typical": 89,
+      "max": 89,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · [열전도도] EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
     },
     "fatigue_strength": {
       "min": 77,
@@ -111,7 +119,7 @@
       "typical": 23,
       "max": 23,
       "confidence": "handbook",
-      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+      "provenance": "교정: EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · [열전도도] EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
     },
     "max_service_temp": {
       "min": 85,
@@ -219,7 +227,7 @@
       23,
       75,
       92,
-      null
+      89
     ]
   ],
   "machinability": "Excellent",
@@ -310,6 +318,7 @@
   "elongation": 23,
   "modulus": 75,
   "hardness": 92,
+  "thermal_conductivity": 89,
   "impact_strength": 9.5,
   "manufacturer": "EOS",
   "process": "LPBF",
@@ -381,9 +390,7 @@
         "confidence": "handbook"
       },
       "had_scalar": true,
-      "val_scalar": 130,
-      "range_pos": 6,
-      "scalar_pos": 29
+      "val_scalar": 130
     },
     "electrical_conductivity": {
       "had_range": true,
@@ -405,8 +412,8 @@
       "had_scalar": true,
       "val_scalar": null
     },
-    "_basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산). · As manufactured 전기전도 23 %IACS(EOS). 열전도는 열처리 상태 값만 있어 비운다.",
-    "_src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
+    "_basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산). · As manufactured 전기전도 23 %IACS(EOS). 열전도도: EOS 시트에 As-built 열전도도가 없어 같은 시트의 열처리 상태 쌍(132 W/m·K · 34 %IACS) 비율로 As-built 23 %IACS 를 환산했다.",
+    "_src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · [열전도도] EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um",
     "points": {
       "from": [
         [

@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 308,
-      "max": 308,
-      "typical": 308,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 368,
+      "typical": 338,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 25,
-      "max": 25,
-      "typical": 25,
-      "n": 1,
+      "max": 53,
+      "typical": 40,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 25,
       "min_spec_source": "AHSS minimum (vs typical 40 J)",
       "spec_type": "typical"
@@ -245,8 +247,8 @@
   "modulus": 200,
   "hardness": 290,
   "thermal_conductivity": 42,
-  "fatigue_strength": 308,
-  "impact_strength": 25,
+  "fatigue_strength": 338,
+  "impact_strength": 40,
   "manufacturer": "Reference data",
   "process": "Cold Rolled + Continuous Annealed (Dual-Phase: Ferrite + Martensite)",
   "source": "Datasheet 1",
@@ -258,6 +260,7 @@
     "Advanced High-Strength Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 7,
   "max_service_temp": 250,
   "thermal_expansion": 11.5,

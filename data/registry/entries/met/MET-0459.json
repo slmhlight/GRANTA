@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 180,
-      "max": 180,
-      "typical": 180,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 245,
+      "typical": 215,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 25,
-      "max": 25,
-      "typical": 25,
-      "n": 1,
+      "max": 70,
+      "typical": 45,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 20,
       "min_spec_source": "ASTM A572/A588 minimum",
       "spec_type": "typical"
@@ -239,6 +241,7 @@
     ]
   },
   "fracture_toughness": 80,
+  "fatigue_strength": 215,
   "density": 7.85,
   "yield_strength": 345,
   "uts": 485,
@@ -246,8 +249,7 @@
   "modulus": 200,
   "hardness": 140,
   "thermal_conductivity": 50,
-  "fatigue_strength": 180,
-  "impact_strength": 25,
+  "impact_strength": 45,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -260,6 +262,7 @@
     "High-Strength Low-Alloy Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 7,
   "max_service_temp": 425,
   "thermal_expansion": 12.3,

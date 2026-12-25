@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 200,
-      "max": 200,
-      "typical": 200,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 290,
+      "typical": 245,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 60,
-      "max": 60,
-      "typical": 60,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 150,
+      "typical": 100,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 75,
@@ -255,8 +257,8 @@
   "modulus": 206,
   "hardness": 155,
   "thermal_conductivity": 40,
-  "fatigue_strength": 200,
-  "impact_strength": 60,
+  "fatigue_strength": 245,
+  "impact_strength": 100,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -266,6 +268,7 @@
     "Pressure Vessel Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

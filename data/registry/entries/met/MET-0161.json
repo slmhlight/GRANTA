@@ -92,6 +92,13 @@
       "n": 0,
       "confidence": "class",
       "provenance": "class:Aluminum Association handbook"
+    },
+    "max_service_temp": {
+      "min": 190,
+      "typical": 190,
+      "max": 190,
+      "confidence": "handbook",
+      "provenance": "교정: ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
     }
   },
   "composition": {
@@ -131,56 +138,11 @@
   "points": [
     [
       2.85,
-      312.5,
-      387.5,
-      16.5,
-      75,
-      107.5,
-      134
-    ],
-    [
-      2.85,
-      270,
-      387.5,
-      14.5,
-      75,
-      107.5,
-      134
-    ],
-    [
-      2.85,
-      315,
-      385,
-      17.5,
-      75,
-      107,
-      134
-    ],
-    [
-      2.85,
-      275,
-      385,
-      14,
-      75,
-      107,
-      134
-    ],
-    [
-      2.85,
       310,
-      390,
+      387.5,
       15.5,
       75,
-      108,
-      134
-    ],
-    [
-      2.85,
-      265,
-      390,
-      15,
-      75,
-      108,
+      107.5,
       134
     ]
   ],
@@ -280,6 +242,7 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "max_service_temp": 190,
   "_corrections": {
     "subcategory": {
       "from": "Aluminum - Pure/Other"
@@ -305,6 +268,70 @@
     },
     "aliases": {
       "from": []
+    },
+    "max_service_temp": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "_basis": "제조사가 밝힌 고온 사용 한계 190 °C.",
+    "_src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/",
+    "points": {
+      "from": [
+        [
+          2.85,
+          312.5,
+          387.5,
+          16.5,
+          75,
+          107.5,
+          134
+        ],
+        [
+          2.85,
+          270,
+          387.5,
+          14.5,
+          75,
+          107.5,
+          134
+        ],
+        [
+          2.85,
+          315,
+          385,
+          17.5,
+          75,
+          107,
+          134
+        ],
+        [
+          2.85,
+          275,
+          385,
+          14,
+          75,
+          107,
+          134
+        ],
+        [
+          2.85,
+          310,
+          390,
+          15.5,
+          75,
+          108,
+          134
+        ],
+        [
+          2.85,
+          265,
+          390,
+          15,
+          75,
+          108,
+          134
+        ]
+      ]
     }
   }
 }

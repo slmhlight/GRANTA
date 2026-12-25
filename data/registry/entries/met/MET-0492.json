@@ -74,18 +74,20 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 185,
-      "max": 185,
+      "min": 150,
+      "max": 220,
       "typical": 185,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 100,
-      "max": 100,
+      "min": 50,
+      "max": 150,
       "typical": 100,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 70,
@@ -259,6 +261,7 @@
     "Microalloyed Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 9,
   "max_service_temp": 450,
   "thermal_expansion": 11.7,

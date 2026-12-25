@@ -57,7 +57,49 @@
   "Stress relief 600 °C/1 h, 공랭": "Stress relief 600 °C/1 h, air cooled",
   "Stress relief 850 °C/2 h, 공랭": "Stress relief 850 °C/2 h, air cooled",
   "진공 800 °C/2 h, HIP 없음": "vacuum 800 °C/2 h, no HIP",
-  "Hrabe et al. 2025, NIST AMB2025-03 데이터셋": "Hrabe et al. 2025, NIST AMB2025-03 dataset"
+  "Hrabe et al. 2025, NIST AMB2025-03 데이터셋": "Hrabe et al. 2025, NIST AMB2025-03 dataset",
+  "10⁹ 회까지 간 시험이라 반복수가 다름": "run to 10⁹ cycles, so the cycle count differs",
+  "3.3.1절": "Section 3.3.1",
+  "3.3절": "Section 3.3",
+  "3장, Table 5 계단법": "Section 3, Table 5, staircase method",
+  "4장 본문": "Section 4, text",
+  "Aging 하지 않은 상태의 값입니다. 표면을 손대지 않으면 178 MPa 까지 내려갑니다. 회전굽힘 10⁷ 회와 축 하중 2×10⁶ 회의 값이므로 평균 내지 마세요.": "Values without aging. With an untouched surface they fall to 178 MPa. Rotating bending at 10⁷ cycles and axial loading at 2×10⁶ cycles are mixed, so do not average them.",
+  "As-built + 쇼트 피닝": "As-built + shot peened",
+  "HIP 로 기공을 줄이고 표면을 가공한 시편의 값입니다. 표면을 As-built 로 두면 HIP 로 오르는 폭이 40–65 MPa 에 그칩니다(Masuo 외 2018).": "Specimens with pores closed by HIP and a machined surface. With the as-built surface left on, HIP raises fatigue strength by only 40–65 MPa (Masuo et al. 2018).",
+  "T6 (525 °C/2 h 급랭 + 160 °C/8 h)": "T6 (525 °C/2 h, quenched + 160 °C/8 h)",
+  "T6 열처리 시편의 값입니다. 장비에 따라 크게 갈리므로 부품을 만들 장비의 시편으로 확인하세요.": "T6 specimens. Results differ strongly between machines, so check with specimens from the machine that will build the part.",
+  "p.4 본문": "p. 4, text",
+  "p.5 본문": "p. 5, text",
+  "Žnidarič 외 2026(Materials) Table 7 에 옮겨 실린 값": "as quoted in Table 7 of Žnidarič et al. 2026 (Materials)",
+  "Žnidarič 외 2026(Materials) 비교표. 2×10⁶ 회까지 모두 런아웃": "comparison table of Žnidarič et al. 2026 (Materials); all specimens ran out at 2×10⁶ cycles",
+  "기계가공 + 쇼트 피닝": "Machined + shot peened",
+  "기계가공, Ra 0.24 µm": "Machined, Ra 0.24 µm",
+  "기계가공, Ra 2 µm": "Machined, Ra 2 µm",
+  "바로 Aging 한 시편과 용체화 뒤 Aging 한 시편이 같은 수준입니다. 인장강도의 약 30 % 로, 강도가 높아도 피로는 그만큼 오르지 않습니다.": "Direct-aged and solution-treated-and-aged specimens reach the same level. It is about 30 % of UTS: high strength does not raise fatigue strength in proportion.",
+  "샌드블라스트": "Sand blasted",
+  "샌드블라스트로 표면에 압축 잔류응력이 들어간 값": "sand blasting left compressive residual stress in the surface",
+  "쇼트 피닝으로 표면에 압축 잔류응력이 들어간 값": "shot peening left compressive residual stress in the surface",
+  "열처리 없음": "No heat treatment",
+  "열처리하지 않은 시편의 값입니다. 같은 합금 · 같은 상태라도 장비에 따라 결함 크기가 달라 두 배까지 벌어집니다.": "Specimens without heat treatment. Even for the same alloy and state, defect size differs between machines and results spread by a factor of two.",
+  "용체화 820 °C/1 h + Aging 480 °C/3 h": "Solution 820 °C/1 h + aging 480 °C/3 h",
+  "용체화 급랭 + 인공 Aging": "Solution treated, quenched + artificially aged",
+  "진동 연마": "Vibratory finished",
+  "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 A)": "run-out stress read from Fig. 3 (machine A)",
+  "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 B)": "run-out stress read from Fig. 3 (machine B)",
+  "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 C)": "run-out stress read from Fig. 3 (machine C)",
+  "결과 절, 시편 H": "Results, specimen H",
+  "결과 절, 시편 HM": "Results, specimen HM",
+  "결과 절, 시편 M": "Results, specimen M",
+  "결과 절, 시편 MP": "Results, specimen MP",
+  "결과 절, 시편 N": "Results, specimen N",
+  "Croccolo 외 2018, Metals 8:505": "Croccolo et al. 2018, Metals 8:505",
+  "Croccolo 외 2023, Machines 11:196": "Croccolo et al. 2023, Machines 11:196",
+  "Elangeswaran 외 2020, Fatigue Fract. Eng. Mater. Struct.": "Elangeswaran et al. 2020, Fatigue Fract. Eng. Mater. Struct.",
+  "Kempf 외 2022, Procedia Struct. Integr. 38:77": "Kempf et al. 2022, Procedia Struct. Integr. 38:77",
+  "Sajadi 외 2021, Metals 11:683": "Sajadi et al. 2021, Metals 11:683",
+  "Kurita 외 2025, Metals 15:1022": "Kurita et al. 2025, Metals 15:1022",
+  "Wycisk 외 2015, Front. Mater. 2:72": "Wycisk et al. 2015, Front. Mater. 2:72",
+  "Leuders 외 2013, Int. J. Fatigue 48:300": "Leuders et al. 2013, Int. J. Fatigue 48:300"
  },
  "studies": {
   "li-2024": {
@@ -139,6 +181,42 @@
   "hrabe-2025": {
    "label": "Hrabe et al. 2025, NIST AMB2025-03 데이터셋",
    "doi": "10.18434/mds2-3734"
+  },
+  "croccolo-2018": {
+   "label": "Croccolo 외 2018, Metals 8:505",
+   "doi": "10.3390/met8070505"
+  },
+  "croccolo-2023": {
+   "label": "Croccolo 외 2023, Machines 11:196",
+   "doi": "10.3390/machines11020196"
+  },
+  "elangeswaran-2020": {
+   "label": "Elangeswaran 외 2020, Fatigue Fract. Eng. Mater. Struct.",
+   "doi": "10.1111/ffe.13304"
+  },
+  "kempf-2022": {
+   "label": "Kempf 외 2022, Procedia Struct. Integr. 38:77",
+   "doi": "10.1016/j.prostr.2022.03.009"
+  },
+  "sajadi-2021": {
+   "label": "Sajadi 외 2021, Metals 11:683",
+   "doi": "10.3390/met11050683"
+  },
+  "kurita-2025": {
+   "label": "Kurita 외 2025, Metals 15:1022",
+   "doi": "10.3390/met15091022"
+  },
+  "wycisk-2015": {
+   "label": "Wycisk 외 2015, Front. Mater. 2:72",
+   "doi": "10.3389/fmats.2015.00072"
+  },
+  "leuders-2013": {
+   "label": "Leuders 외 2013, Int. J. Fatigue 48:300",
+   "doi": "10.1016/j.ijfatigue.2012.11.011"
+  },
+  "quintana-2017": {
+   "label": "Quintana · Tong 2017, JOM 69:2693",
+   "doi": "10.1007/s11837-017-2590-5"
   }
  },
  "records": [
@@ -800,6 +878,411 @@
      "machine": "EOS M280",
      "standard": "ASTM E466",
      "excluded": "원문에 피로 시험의 응력비가 없음"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0953"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "Aging 하지 않은 상태의 값입니다. 표면을 손대지 않으면 178 MPa 까지 내려갑니다. 회전굽힘 10⁷ 회와 축 하중 2×10⁶ 회의 값이므로 평균 내지 마세요.",
+   "rows": [
+    {
+     "study": "croccolo-2018",
+     "value": 363,
+     "group": "main",
+     "location": "결과 절, 시편 M",
+     "heat_treatment": "As-built",
+     "surface": "기계가공",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "elangeswaran-2020",
+     "value": 445,
+     "group": "main",
+     "location": "4장 본문",
+     "heat_treatment": "As-built",
+     "surface": "진동 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중"
+    },
+    {
+     "study": "elangeswaran-2020",
+     "value": 178,
+     "group": "as-built",
+     "location": "4장 본문",
+     "heat_treatment": "As-built",
+     "surface": "As-built",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중"
+    },
+    {
+     "study": "croccolo-2018",
+     "value": 426,
+     "group": "as-built",
+     "location": "결과 절, 시편 N",
+     "heat_treatment": "As-built",
+     "surface": "As-built + 쇼트 피닝",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "elangeswaran-2020",
+     "value": 400,
+     "group": "other",
+     "location": "4장 본문",
+     "heat_treatment": "As-built",
+     "surface": "샌드블라스트",
+     "excluded": "샌드블라스트로 표면에 압축 잔류응력이 들어간 값",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중"
+    },
+    {
+     "study": "croccolo-2018",
+     "value": 423,
+     "group": "other",
+     "location": "결과 절, 시편 MP",
+     "heat_treatment": "As-built",
+     "surface": "기계가공 + 쇼트 피닝",
+     "excluded": "쇼트 피닝으로 표면에 압축 잔류응력이 들어간 값",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0952",
+    "MET-0954",
+    "MET-0955"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "바로 Aging 한 시편과 용체화 뒤 Aging 한 시편이 같은 수준입니다. 인장강도의 약 30 % 로, 강도가 높아도 피로는 그만큼 오르지 않습니다.",
+   "rows": [
+    {
+     "study": "croccolo-2018",
+     "value": 573,
+     "group": "main",
+     "location": "결과 절, 시편 HM",
+     "heat_treatment": "Aging 490 °C/6 h",
+     "surface": "기계가공",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "croccolo-2023",
+     "value": 543,
+     "group": "main",
+     "location": "3장, Table 5 계단법",
+     "heat_treatment": "Aging 490 °C/6 h",
+     "surface": "기계가공 + 쇼트 피닝",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "elangeswaran-2020",
+     "value": 575,
+     "group": "main",
+     "location": "4장 본문",
+     "heat_treatment": "용체화 820 °C/1 h + Aging 480 °C/3 h",
+     "surface": "진동 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중"
+    },
+    {
+     "study": "croccolo-2018",
+     "value": 471,
+     "group": "as-built",
+     "location": "결과 절, 시편 H",
+     "heat_treatment": "Aging 490 °C/6 h",
+     "surface": "As-built + 쇼트 피닝",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M280",
+     "standard": "ISO 1143"
+    },
+    {
+     "study": "elangeswaran-2020",
+     "value": 600,
+     "group": "other",
+     "location": "4장 본문",
+     "heat_treatment": "용체화 820 °C/1 h + Aging 480 °C/3 h",
+     "surface": "샌드블라스트",
+     "excluded": "샌드블라스트로 표면에 압축 잔류응력이 들어간 값",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0218"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "열처리하지 않은 시편의 값입니다. 같은 합금 · 같은 상태라도 장비에 따라 결함 크기가 달라 두 배까지 벌어집니다.",
+   "rows": [
+    {
+     "study": "kurita-2025",
+     "value": 106,
+     "group": "main",
+     "location": "3.3.1절",
+     "heat_treatment": "열처리 없음",
+     "surface": "기계가공, Ra 0.24 µm",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "SLM Solutions SLM 280 HL"
+    },
+    {
+     "study": "kempf-2022",
+     "value": 70,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 B)",
+     "heat_treatment": "열처리 없음",
+     "surface": "기계가공",
+     "machine": "SLM Solutions SLM 500",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "kempf-2022",
+     "value": 60,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 A)",
+     "heat_treatment": "열처리 없음",
+     "surface": "기계가공",
+     "machine": "SLM Solutions SLM 280 HL",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "kempf-2022",
+     "value": 55,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 C)",
+     "heat_treatment": "열처리 없음",
+     "surface": "기계가공",
+     "machine": "Concept Laser X Line 2000R",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "sajadi-2021",
+     "value": 50,
+     "group": "main",
+     "location": "3.3절",
+     "heat_treatment": "열처리 없음",
+     "surface": "기계가공, Ra 2 µm",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "축 하중"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0220"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "T6 열처리 시편의 값입니다. 장비에 따라 크게 갈리므로 부품을 만들 장비의 시편으로 확인하세요.",
+   "rows": [
+    {
+     "study": "kempf-2022",
+     "value": 142,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 B)",
+     "heat_treatment": "T6 (525 °C/2 h 급랭 + 160 °C/8 h)",
+     "surface": "기계가공",
+     "machine": "SLM Solutions SLM 500",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "kempf-2022",
+     "value": 117,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 A)",
+     "heat_treatment": "T6 (525 °C/2 h 급랭 + 160 °C/8 h)",
+     "surface": "기계가공",
+     "machine": "SLM Solutions SLM 280 HL",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "kempf-2022",
+     "value": 91,
+     "group": "main",
+     "location": "Fig. 3 그래프에서 읽은 런아웃 응력 (장비 C)",
+     "heat_treatment": "T6 (525 °C/2 h 급랭 + 160 °C/8 h)",
+     "surface": "기계가공",
+     "machine": "Concept Laser X Line 2000R",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "standard": "DIN 50113"
+    },
+    {
+     "study": "sajadi-2021",
+     "value": 80,
+     "group": "main",
+     "location": "3.3절",
+     "heat_treatment": "용체화 급랭 + 인공 Aging",
+     "surface": "기계가공, Ra 2 µm",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "축 하중"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-1082"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "HIP 로 기공을 줄이고 표면을 가공한 시편의 값입니다. 표면을 As-built 로 두면 HIP 로 오르는 폭이 40–65 MPa 에 그칩니다(Masuo 외 2018).",
+   "rows": [
+    {
+     "study": "wycisk-2015",
+     "value": 575,
+     "group": "main",
+     "location": "p.4 본문",
+     "heat_treatment": "HIP 920 °C/100 MPa/2 h",
+     "surface": "기계가공 + 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "축 하중",
+     "machine": "EOS M270"
+    },
+    {
+     "study": "quintana-2017",
+     "value": 595,
+     "group": "main",
+     "location": "Žnidarič 외 2026(Materials) Table 7 에 옮겨 실린 값",
+     "heat_treatment": "HIP, Grade 23",
+     "surface": "기계가공",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘"
+    },
+    {
+     "study": "wycisk-2015",
+     "value": 483,
+     "group": "other",
+     "location": "p.5 본문",
+     "heat_treatment": "HIP 920 °C/100 MPa/2 h",
+     "surface": "기계가공 + 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 1000000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "EOS M270",
+     "excluded": "10⁹ 회까지 간 시험이라 반복수가 다름"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0923"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "HIP 로 기공을 줄이고 표면을 가공한 시편의 값입니다. 표면을 As-built 로 두면 HIP 로 오르는 폭이 40–65 MPa 에 그칩니다(Masuo 외 2018).",
+   "rows": [
+    {
+     "study": "wycisk-2015",
+     "value": 575,
+     "group": "main",
+     "location": "p.4 본문",
+     "heat_treatment": "HIP 920 °C/100 MPa/2 h",
+     "surface": "기계가공 + 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "축 하중",
+     "machine": "EOS M270"
+    },
+    {
+     "study": "leuders-2013",
+     "value": 600,
+     "group": "main",
+     "location": "Žnidarič 외 2026(Materials) 비교표. 2×10⁶ 회까지 모두 런아웃",
+     "heat_treatment": "HIP 920 °C/100 MPa/2 h",
+     "surface": "기계가공",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 2000000,
+     "loading": "축 하중",
+     "standard": "ASTM E466"
+    },
+    {
+     "study": "quintana-2017",
+     "value": 645,
+     "group": "main",
+     "location": "Žnidarič 외 2026(Materials) Table 7 에 옮겨 실린 값",
+     "heat_treatment": "HIP, Grade 5",
+     "surface": "기계가공",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘"
+    },
+    {
+     "study": "wycisk-2015",
+     "value": 483,
+     "group": "other",
+     "location": "p.5 본문",
+     "heat_treatment": "HIP 920 °C/100 MPa/2 h",
+     "surface": "기계가공 + 연마",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 1000000000,
+     "loading": "축 하중, 초음파 20 kHz",
+     "machine": "EOS M270",
+     "excluded": "10⁹ 회까지 간 시험이라 반복수가 다름"
     }
    ]
   }

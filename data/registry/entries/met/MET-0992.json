@@ -75,17 +75,33 @@
     },
     "fatigue_strength": {
       "min": 150,
-      "max": 150,
-      "typical": 150,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 210,
+      "typical": 210,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        150,
+        210
+      ],
+      "provenance": "alloy-range 150–210, placed by state strength (UTS)"
     },
     "impact_strength": {
       "min": 30,
-      "max": 30,
+      "max": 80,
       "typical": 30,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        30,
+        80
+      ],
+      "provenance": "alloy-range 30–80, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 40,
@@ -164,6 +180,7 @@
     ]
   },
   "fracture_toughness": 55,
+  "fatigue_strength": 210,
   "density": 6.56,
   "yield_strength": 540,
   "uts": 680,
@@ -171,7 +188,6 @@
   "modulus": 99.3,
   "hardness": 240,
   "thermal_conductivity": 21.5,
-  "fatigue_strength": 150,
   "impact_strength": 30,
   "manufacturer": "Reference data",
   "process": "Wrought",
@@ -183,6 +199,7 @@
     "Metal",
     "Zirconium Alloy"
   ],
+  "fatigue_estimated": true,
   "popularity": 1.5,
   "machining_cost_factor": 1,
   "ht_cost_factor": 1.2,

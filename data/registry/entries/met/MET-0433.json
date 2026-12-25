@@ -74,12 +74,11 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 70,
-      "max": 110,
-      "typical": 90,
-      "n": 3,
+      "min": 76,
+      "typical": 76,
+      "max": 76,
       "confidence": "handbook",
-      "provenance": "alloy:c12200"
+      "provenance": "교정: Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
     },
     "impact_strength": {
       "min": 55,
@@ -220,7 +219,7 @@
     "reference": true
   },
   "fracture_toughness": 60,
-  "fatigue_strength": 90,
+  "fatigue_strength": 76,
   "density": 8.94,
   "yield_strength": 70,
   "uts": 220,
@@ -267,6 +266,21 @@
     "subcategory": {
       "from": "Copper Alloy"
     },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 70,
+        "max": 110,
+        "typical": 90,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:c12200"
+      },
+      "had_scalar": true,
+      "val_scalar": 90
+    },
+    "_basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+    "_src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200",
     "points": {
       "from": [
         [
@@ -288,7 +302,6 @@
           339
         ]
       ]
-    },
-    "_points_resync": "points ⊄ ranges (상류 range override 후 stale 행) → typical 단일행 재생성"
+    }
   }
 }

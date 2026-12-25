@@ -300,8 +300,8 @@ try {
         // R226g/축1b — per-property 인용: 기존 스키마의 provenance(R129, UI tooltip 노출)에 교정 출처(src)를 스탬프.
         //   spec-min 교정(basis_kind)은 basis 필드(R139b 'min_spec')로 의미 명시 — A/B-basis(축4a) 실사용 시작.
         /* LPBF 상태의 대표값을 한 데이터시트의 행으로 고칠 때도 다른 제조사 값의 폭은 남긴다 — 지우면 요구값에 못 미치는 자료가 있다는 사실이 사라진다. */
-        const old = r.ranges[p], keep = r.tier === 'curated' && r.meta?.datasheets && old?.n >= 3 && old.min <= rg[p] && rg[p] <= old.max;
-        r.ranges[p] = { min: keep ? old.min : rg[p], typical: rg[p], max: keep ? old.max : rg[p], ...(keep ? { n: old.n } : {}), confidence: keep ? 'measured' : rg.derived?.includes(p) ? 'derived' : 'handbook', ...(rg.derived?.includes(p) ? { estimated: true } : {}), provenance: rg.src ? `교정: ${rg.src}` : 'r226-correction', ...(rg.basis_kind ? { basis: rg.basis_kind } : {}) };
+        const old = r.ranges[p], keep = r.tier === 'curated' && r.meta?.datasheets && old?.confidence === 'measured' && old?.n >= 3 && old.min <= rg[p] && rg[p] <= old.max;
+        r.ranges[p] = { min: keep ? old.min : rg[p], typical: rg[p], max: keep ? old.max : rg[p], ...(keep ? { n: old.n } : {}), confidence: keep ? 'measured' : rg.derived?.includes(p) ? 'derived' : 'handbook', ...(rg.derived?.includes(p) ? { estimated: true } : {}), ...(rg.wrought_ref?.includes(p) ? { wrought_ref: true } : {}), provenance: rg.src ? `교정: ${rg.src}` : 'r226-correction', ...(rg.basis_kind ? { basis: rg.basis_kind } : {}) };
         r[p] = rg[p];   // top-level scalar (MaterialDetail·audit 가 ranges.typical ?? scalar 로 읽음)
       }
       if (hardnessMeta && r.ranges.hardness) Object.assign(r.ranges.hardness, hardnessMeta);

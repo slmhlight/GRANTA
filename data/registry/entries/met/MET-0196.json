@@ -80,17 +80,19 @@
     },
     "fatigue_strength": {
       "min": 85,
-      "max": 85,
-      "typical": 85,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 120,
+      "typical": 100,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 8,
-      "max": 8,
-      "typical": 8,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 22,
+      "typical": 14,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -235,6 +237,7 @@
     "condition": "T6 (Solution heat-treated + artificially aged, peak strength)"
   },
   "fracture_toughness": 32,
+  "fatigue_strength": 100,
   "density": 2.71,
   "yield_strength": 275,
   "uts": 327,
@@ -242,8 +245,7 @@
   "modulus": 69.6,
   "hardness": 121,
   "thermal_conductivity": 173,
-  "fatigue_strength": 85,
-  "impact_strength": 8,
+  "impact_strength": 14,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -253,6 +255,7 @@
     "Aluminum - Pure/Other",
     "Aluminum-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 40,
   "max_service_temp": 170,
   "thermal_expansion": 23,

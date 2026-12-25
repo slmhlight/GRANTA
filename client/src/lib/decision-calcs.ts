@@ -330,35 +330,35 @@ export const metalBase = (subcategory: string | undefined): MetalBase =>
   BASE_PREFIX.find(([re]) => re.test(subcategory ?? ''))?.[1] ?? 'Other';
 
 export const MATCH_PROPS = [
-  { key: 'yield_strength', label: '항복강도', unit: 'MPa', dir: 'min' },
-  { key: 'uts', label: '인장강도', unit: 'MPa', dir: 'min' },
-  { key: 'elongation', label: '연신율', unit: '%', dir: 'min' },
-  { key: 'hardness', label: '경도', unit: 'HV', dir: 'min' },
-  { key: 'fatigue_strength', label: '피로강도', unit: 'MPa', dir: 'min' },
-  { key: 'thermal_conductivity', label: '열전도도', unit: 'W/m·K', dir: 'min' },
-  { key: 'max_service_temp', label: '최고 사용온도', unit: '°C', dir: 'min' },
-  { key: 'density', label: '밀도', unit: 'g/cm³', dir: 'max' },
+  { key: 'yield_strength', label: '항복강도', labelEn: 'Yield strength', unit: 'MPa', dir: 'min' },
+  { key: 'uts', label: '인장강도', labelEn: 'UTS', unit: 'MPa', dir: 'min' },
+  { key: 'elongation', label: '연신율', labelEn: 'Elongation', unit: '%', dir: 'min' },
+  { key: 'hardness', label: '경도', labelEn: 'Hardness', unit: 'HV', dir: 'min' },
+  { key: 'fatigue_strength', label: '피로강도', labelEn: 'Fatigue strength', unit: 'MPa', dir: 'min' },
+  { key: 'thermal_conductivity', label: '열전도도', labelEn: 'Thermal conductivity', unit: 'W/m·K', dir: 'min' },
+  { key: 'max_service_temp', label: '최고 사용온도', labelEn: 'Max service temp.', unit: '°C', dir: 'min' },
+  { key: 'density', label: '밀도', labelEn: 'Density', unit: 'g/cm³', dir: 'max' },
 ] as const;
 export type MatchKey = typeof MATCH_PROPS[number]['key'];
 /** 경도만 위아래를 함께 건다 — 축·볼트·금형은 '28~32 HRC' 처럼 너무 단단해도 불합격이다. */
 export type Requirements = Partial<Record<MatchKey | 'hardness_max', number>>;
 /** 있을 수 없는 요구값과 단위 실수를 막는다. 상한은 금속의 실제 값보다 넉넉히 크다. */
 const REQ_MAX: Record<MatchKey, number> = { yield_strength: 4000, uts: 4500, elongation: 100, hardness: 1200, fatigue_strength: 2500, thermal_conductivity: 450, max_service_temp: 2500, density: 25 };
-export function validateRequirements(req: Requirements): ValidationIssue[] {
+export function validateRequirements(req: Requirements, en = false): ValidationIssue[] {
   const out: ValidationIssue[] = [];
   for (const p of MATCH_PROPS) {
     const v = req[p.key];
     if (v == null) continue;
-    if (!Number.isFinite(v) || v <= 0) out.push({ field: p.key, msg: `${topic(p.label)} 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.` });
-    else if (v > REQ_MAX[p.key]) out.push({ field: p.key, msg: `${p.label} ${v} ${p.unit} — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
+    if (!Number.isFinite(v) || v <= 0) out.push({ field: p.key, msg: en ? `${p.labelEn} must be above 0. Leave the box empty to skip it.` : `${topic(p.label)} 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.` });
+    else if (v > REQ_MAX[p.key]) out.push({ field: p.key, msg: en ? `${p.labelEn} ${v} ${p.unit} — no metal reaches this. Check the unit.` : `${p.label} ${v} ${p.unit} — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
   }
   const cap = req.hardness_max;
   if (cap != null) {
-    if (!Number.isFinite(cap) || cap <= 0) out.push({ field: 'hardness_max', msg: '경도 상한 값은 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.' });
-    else if (cap > REQ_MAX.hardness) out.push({ field: 'hardness_max', msg: `경도 상한 ${cap} HV — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
-    else if (req.hardness != null && cap < req.hardness) out.push({ field: 'hardness_max', msg: '경도 상한이 하한보다 낮습니다.' });
+    if (!Number.isFinite(cap) || cap <= 0) out.push({ field: 'hardness_max', msg: en ? 'Maximum hardness must be above 0. Leave the box empty to skip it.' : '경도 상한 값은 0 보다 커야 합니다. 비교하지 않으려면 칸을 비우세요.' });
+    else if (cap > REQ_MAX.hardness) out.push({ field: 'hardness_max', msg: en ? `Maximum hardness ${cap} HV — no metal reaches this. Check the unit.` : `경도 상한 ${cap} HV — 금속에서 나올 수 없는 값입니다. 단위를 확인하세요.` });
+    else if (req.hardness != null && cap < req.hardness) out.push({ field: 'hardness_max', msg: en ? 'Maximum hardness is below the minimum.' : '경도 상한이 하한보다 낮습니다.' });
   }
-  if (!out.length && req.yield_strength != null && req.uts != null && req.uts < req.yield_strength) out.push({ field: 'uts', msg: '인장강도가 항복강도보다 작습니다. 두 칸이 바뀌지 않았는지 보세요.' });
+  if (!out.length && req.yield_strength != null && req.uts != null && req.uts < req.yield_strength) out.push({ field: 'uts', msg: en ? 'UTS is below the yield strength. Check that the two boxes are not swapped.' : '인장강도가 항복강도보다 작습니다. 두 칸이 바뀌지 않았는지 보세요.' });
   return out;
 }
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');

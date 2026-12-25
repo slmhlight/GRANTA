@@ -71,15 +71,14 @@
       "typical": 159,
       "max": 159,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
     },
     "fatigue_strength": {
-      "min": 70,
-      "max": 130,
-      "typical": 95,
-      "n": 0,
+      "min": 138,
+      "typical": 138,
+      "max": 138,
       "confidence": "handbook",
-      "provenance": "handbook:hand-verified override — Red Brass (C21000/C22000/C23000) — handbook σf ~95 MPa annealed. CSV의 28-30 mock 정정."
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
     },
     "impact_strength": {
       "min": 22,
@@ -120,7 +119,7 @@
       "typical": 37,
       "max": 37,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
     },
     "max_service_temp": {
       "min": 150,
@@ -136,7 +135,7 @@
       "typical": 18.7,
       "max": 18.7,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
     },
     "poisson_ratio": {
       "min": 0.31,
@@ -161,7 +160,7 @@
       "typical": 1027,
       "max": 1027,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+      "provenance": "교정: Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
     },
     "price_per_kg": {
       "min": 7.65,
@@ -251,7 +250,7 @@
     ]
   },
   "fracture_toughness": 41.3,
-  "fatigue_strength": 95,
+  "fatigue_strength": 138,
   "density": 8.75,
   "yield_strength": 380,
   "uts": 430,
@@ -300,6 +299,19 @@
       "from": [
         "Red Brass 85Cu-15Zn"
       ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 70,
+        "max": 130,
+        "typical": 95,
+        "n": 0,
+        "confidence": "handbook",
+        "provenance": "handbook:hand-verified override — Red Brass (C21000/C22000/C23000) — handbook σf ~95 MPa annealed. CSV의 28-30 mock 정정."
+      },
+      "had_scalar": true,
+      "val_scalar": 95
     },
     "electrical_conductivity": {
       "had_range": true,
@@ -355,8 +367,8 @@
       "had_scalar": true,
       "val_scalar": 930
     },
-    "_basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
-    "_src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000",
+    "_basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C. 피로: H00(인장 50 ksi)과 H04(인장 70 ksi)의 피로강도가 모두 20 ksi 라 그 사이 강도인 이 상태도 같다. 이전 값 95 MPa 는 풀림 상태의 값이었다.",
+    "_src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000",
     "points": {
       "from": [
         [

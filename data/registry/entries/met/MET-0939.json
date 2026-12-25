@@ -80,17 +80,19 @@
     },
     "fatigue_strength": {
       "min": 137,
-      "max": 137,
-      "typical": 137,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 220,
+      "typical": 176,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 40,
-      "max": 40,
-      "typical": 40,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 85,
+      "typical": 60,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 68,
@@ -239,6 +241,7 @@
     ]
   },
   "fracture_toughness": 70,
+  "fatigue_strength": 176,
   "density": 4.51,
   "yield_strength": 230,
   "uts": 310,
@@ -246,8 +249,7 @@
   "modulus": 103,
   "hardness": 120,
   "thermal_conductivity": 17,
-  "fatigue_strength": 137,
-  "impact_strength": 40,
+  "impact_strength": 60,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -261,6 +263,7 @@
     "Titanium - Pure / CP Grades",
     "Titanium-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 3.7,
   "max_service_temp": 400,
   "thermal_expansion": 8.8,

@@ -74,29 +74,34 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 483,
-      "max": 690,
-      "typical": 580,
+      "min": 280,
+      "max": 480,
+      "typical": 480,
       "n": 0,
+      "base_n": 3,
+      "estimated": true,
       "confidence": "derived",
-      "provenance": "family:σf≈0.42·σy (ASM Vol.19 SS fatigue)"
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        280,
+        480
+      ],
+      "provenance": "alloy-range 280–480, placed by state strength (UTS)"
     },
     "impact_strength": {
-      "min": 40,
-      "max": 90,
-      "typical": 65,
+      "min": 60,
+      "max": 150,
+      "typical": 60,
       "n": 0,
+      "base_n": 3,
       "estimated": true,
-      "confidence": "class",
-      "provenance": "class:Stainless Austenitic × HT:cold worked (i×0.5)",
-      "base_value": 130,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
       "base_range": [
-        80,
-        180
+        60,
+        150
       ],
-      "factor": 0.5,
-      "condition": "cold worked",
-      "model": "ht-multiplier:impact"
+      "provenance": "alloy-range 60–150, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 65,
@@ -261,7 +266,7 @@
     ]
   },
   "fracture_toughness": 91,
-  "fatigue_strength": 580,
+  "fatigue_strength": 480,
   "density": 7.92,
   "yield_strength": 965,
   "uts": 1275,
@@ -269,7 +274,7 @@
   "modulus": 175,
   "hardness": 470,
   "thermal_conductivity": 15.5,
-  "impact_strength": 65,
+  "impact_strength": 60,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 5",
@@ -281,6 +286,7 @@
     "Stainless Steel",
     "Austenitic"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 2.4,
   "max_service_temp": 870,
   "thermal_expansion": 17,

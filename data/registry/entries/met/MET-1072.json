@@ -31,7 +31,7 @@
       "typical": 7.76,
       "max": 7.76,
       "confidence": "handbook",
-      "provenance": "교정: Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+      "provenance": "교정: Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
     },
     "yield_strength": {
       "min": 1585,
@@ -59,7 +59,7 @@
       "typical": 195,
       "max": 195,
       "confidence": "handbook",
-      "provenance": "교정: Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+      "provenance": "교정: Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
     },
     "hardness": {
       "min": 512,
@@ -68,7 +68,13 @@
       "n": 2,
       "confidence": "handbook"
     },
-    "thermal_conductivity": null,
+    "thermal_conductivity": {
+      "min": 14,
+      "typical": 14,
+      "max": 14,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
+    },
     "fatigue_strength": {
       "min": 648,
       "max": 940,
@@ -204,7 +210,7 @@
       6,
       195,
       512,
-      null
+      14
     ]
   ],
   "machinability": "Fair",
@@ -262,7 +268,7 @@
   "elongation": 6,
   "modulus": 195,
   "hardness": 512,
-  "thermal_conductivity": null,
+  "thermal_conductivity": 14,
   "impact_strength": 30,
   "manufacturer": "GE Additive",
   "process": "LPBF",
@@ -316,6 +322,12 @@
         }
       ]
     },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
     "density": {
       "had_range": true,
       "val_range": null,
@@ -328,8 +340,8 @@
       "had_scalar": true,
       "val_scalar": null
     },
-    "_basis": "MET-1071 과 같은 합금(SOLN+AGE) — 같은 근거.",
-    "_src": "Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf",
+    "_basis": "MET-1071 과 같은 합금(SOLN+AGE) — 같은 근거. 열전도도: 같은 성분인 PH 13-8 Mo 가공재의 100 °C 값. LPBF 시편을 잰 값이 아니다.",
+    "_src": "Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php",
     "points": {
       "from": [
         [

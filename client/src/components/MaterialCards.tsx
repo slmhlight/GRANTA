@@ -11,6 +11,7 @@ import { propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
 import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/materials';
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
+import { FatigueListNotice, FatigueMark } from '@/components/FatigueMark';
 import { familyColor } from '@/lib/material-colors';
 
 interface MaterialCardsProps {
@@ -23,6 +24,8 @@ interface MaterialCardsProps {
   onResetFilters?: () => void;
   activeFilterCount?: number;
   searchQuery?: string;
+  /** 걸려 있는 피로강도 하한. */
+  fatigueMin?: number | null;
 }
 
 const PAGE_SIZE = 48;
@@ -88,6 +91,7 @@ export function MaterialCards({
   onResetFilters,
   activeFilterCount,
   searchQuery,
+  fatigueMin = null,
 }: MaterialCardsProps) {
   const sys = useUnitSystem();   // AUD F01 — 카드 물성도 단위계를 따른다
   const [page, setPage] = useState(0);
@@ -136,6 +140,7 @@ export function MaterialCards({
         })}
         <span className="text-[10px] text-muted-foreground/60 flex-shrink-0 ml-1">{selectedProps.length}/6</span>
       </div>
+      {fatigueMin != null && <FatigueListNotice materials={materials} required={fatigueMin} />}
       <div className="flex-1 overflow-y-auto p-3 sm:p-4">
         {materials.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-muted-foreground gap-3">
@@ -230,6 +235,8 @@ export function MaterialCards({
                       {m.process}
                     </Badge>
                   </div>
+
+                  {(fatigueMin != null || selectedProps.includes('fatigue_strength')) && <p className="mb-1 -ml-1 empty:hidden"><FatigueMark m={m} required={fatigueMin} /></p>}
 
                   {/* R86 — 사용자 선택 물성 (1~6). bar 있는 것 (σy·UTS·El·HV·E·σf) + value only (ρ·k·Tmax·KIC·$). */}
                   {/* 값 읽기는 공용 리더(propValue) — ranges 우선, 없으면 평면값(slim 단계). */}

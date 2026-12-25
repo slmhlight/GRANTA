@@ -79,18 +79,34 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 35,
-      "max": 35,
-      "typical": 35,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 25,
+      "max": 45,
+      "typical": 32,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        25,
+        45
+      ],
+      "provenance": "alloy-range 25–45, placed by state strength (UTS)"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 15,
-      "typical": 15,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 8,
+      "max": 25,
+      "typical": 19,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        8,
+        25
+      ],
+      "provenance": "alloy-range 8–25, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 40,
@@ -232,6 +248,7 @@
     "condition": "H14 (half-hard)"
   },
   "fracture_toughness": 50,
+  "fatigue_strength": 32,
   "density": 2.71,
   "yield_strength": 100,
   "uts": 110,
@@ -239,8 +256,7 @@
   "modulus": 70,
   "hardness": 35,
   "thermal_conductivity": 230,
-  "fatigue_strength": 35,
-  "impact_strength": 15,
+  "impact_strength": 19,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 2",
@@ -252,6 +268,7 @@
     "Aluminum - Pure/Other",
     "Aluminum-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 60,
   "max_service_temp": 150,
   "thermal_expansion": 23.5,

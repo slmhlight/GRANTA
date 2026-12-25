@@ -74,12 +74,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 70,
-      "max": 110,
-      "typical": 90,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:c12200"
+      "min": 83,
+      "typical": 83,
+      "max": 83,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
     },
     "impact_strength": {
       "min": 55,
@@ -226,7 +226,7 @@
     "condition": "1/4H"
   },
   "fracture_toughness": 60,
-  "fatigue_strength": 90,
+  "fatigue_strength": 83,
   "density": 8.94,
   "yield_strength": 180,
   "uts": 250,
@@ -298,6 +298,34 @@
         "UNS C12200",
         "DHP copper",
         "EN CW024A"
+      ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 70,
+        "max": 110,
+        "typical": 90,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:c12200"
+      },
+      "had_scalar": true,
+      "val_scalar": 90
+    },
+    "_basis": "1/4 경질은 표에 없다. 풀림 11 ksi(76 MPa)와 반경질 13 ksi(90 MPa) 사이의 중간값으로 추정한다.",
+    "_src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200",
+    "points": {
+      "from": [
+        [
+          8.94,
+          180,
+          250,
+          25,
+          117,
+          80,
+          339
+        ]
       ]
     }
   }

@@ -8,6 +8,94 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-1044": {
+   "density": 2.84,
+   "basis": "제조사 시트의 부품 밀도 ≥ 2.84 g/cm³ (ISO 3369).",
+   "src": "EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am"
+  },
+  "MET-1045": {
+   "density": 2.84,
+   "basis": "제조사 시트의 부품 밀도 ≥ 2.84 g/cm³ (ISO 3369).",
+   "src": "EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am"
+  },
+  "MET-0161": {
+   "max_service_temp": 190,
+   "basis": "제조사가 밝힌 고온 사용 한계 190 °C.",
+   "src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
+  },
+  "MET-1041": {
+   "max_service_temp": 190,
+   "basis": "제조사가 밝힌 고온 사용 한계 190 °C.",
+   "src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
+  },
+  "MET-0368": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C10200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10200"
+  },
+  "MET-0443": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C10200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10200"
+  },
+  "MET-0378": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
+  },
+  "MET-0433": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
+  },
+  "MET-0450": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C10100 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10100"
+  },
+  "MET-0414": {
+   "fatigue_strength": 76,
+   "basis": "풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association — C11000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C11000"
+  },
+  "MET-0366": {
+   "fatigue_strength": 90,
+   "basis": "반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association — C10200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10200"
+  },
+  "MET-0369": {
+   "fatigue_strength": 90,
+   "basis": "반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association — C10200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10200"
+  },
+  "MET-0376": {
+   "fatigue_strength": 90,
+   "basis": "반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
+  },
+  "MET-0379": {
+   "fatigue_strength": 90,
+   "basis": "반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
+  },
+  "MET-0367": {
+   "fatigue_strength": 83,
+   "derived": ["fatigue_strength"],
+   "basis": "1/4 경질은 표에 없다. 풀림 11 ksi(76 MPa)와 반경질 13 ksi(90 MPa) 사이의 중간값으로 추정한다.",
+   "src": "Copper Development Association — C10200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10200"
+  },
+  "MET-0377": {
+   "fatigue_strength": 83,
+   "derived": ["fatigue_strength"],
+   "basis": "1/4 경질은 표에 없다. 풀림 11 ksi(76 MPa)와 반경질 13 ksi(90 MPa) 사이의 중간값으로 추정한다.",
+   "src": "Copper Development Association — C12200 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C12200"
+  },
+  "MET-0600": {
+   "fatigue_strength": 296,
+   "wrought_ref": ["fatigue_strength"],
+   "basis": "Aging 전 상태. 열간압연 봉(인장 99 ksi = 683 MPa)의 피로강도 43 ksi. 이전 값 370 MPa 는 Aging 재의 값이었다. 가공재 기준이라 적층 결함의 영향은 들어 있지 않다.",
+   "src": "Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
+  },
   "MET-0398": {
    "fatigue_strength": 83,
    "basis": "풀림재 OS070(인장 46 ksi)의 피로강도 12 ksi. 경질 기준값에 풀림 계수를 곱한 98 MPa 대신 같은 합금 · 같은 상태의 표 값을 쓴다.",
@@ -36,15 +124,22 @@
    "src": "Carpenter Technology — Pyrowear Alloy 53 datasheet"
   },
   "MET-1054": {
+   "thermal_conductivity": 256,
+   "density": 8.91,
+   "melting_point": 1077,
+   "derived": ["thermal_conductivity", "density", "melting_point"],
    "electrical_conductivity": 61,
-   "basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다.",
-   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+   "basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다. 열전도도 · 밀도 · 녹는점: 열전도도는 시트의 700 °C 열처리 쌍(390 W/m·K · 93 %IACS) 비율로 이 상태의 61 %IACS 를 환산했다. 밀도는 Cu 97.6 · Cr 2.4 질량비의 혼합 법칙 계산값, 녹는점은 녹기 시작하는 Cu–Cr 공정 온도(1076.6 °C).",
+   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
   },
   "MET-1092": {
+   "density": 8.91,
+   "melting_point": 1077,
+   "derived": ["density", "melting_point"],
    "electrical_conductivity": 93,
    "thermal_conductivity": 390,
-   "basis": "CuCr2.4 700 °C 열처리 — MDS 의 전기전도도 ~93 %IACS(ASTM B193)와, 같은 측정값에서 Wiedemann-Franz 법칙으로 계산해 MDS 가 밝힌 열전도도 'up to 390 W/mK'(측정값 아님).",
-   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 700 °C ~93 %IACS · 'Thermal Conductivity up to 390 W/mK (calculated with the Wiedemann-Franz law based on 93% IACS)' · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+   "basis": "CuCr2.4 700 °C 열처리 — MDS 의 전기전도도 ~93 %IACS(ASTM B193)와, 같은 측정값에서 Wiedemann-Franz 법칙으로 계산해 MDS 가 밝힌 열전도도 'up to 390 W/mK'(측정값 아님). 밀도 · 녹는점: 밀도는 Cu 97.6 · Cr 2.4 질량비의 혼합 법칙 계산값, 녹는점은 녹기 시작하는 Cu–Cr 공정 온도(1076.6 °C).",
+   "src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 700 °C ~93 %IACS · 'Thermal Conductivity up to 390 W/mK (calculated with the Wiedemann-Franz law based on 93% IACS)' · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
   },
   "MET-0556": {
    "hardness_src": { "scale": "HRC", "value": 27, "family": "nickel" },
@@ -82,11 +177,12 @@
    "src": "EOS ToolSteel CM55 Material Data Sheet — 'Typical mechanical properties, Heat treated to 55 HRC' · https://www.eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_ToolSteel_CM55/EOS_Material_DataSheet_ToolSteel_CM55_en.pdf"
   },
   "MET-0175": {
+   "thermal_conductivity": 89,
+   "derived": ["thermal_conductivity"],
    "hardness_src": { "scale": "HRB", "value": 40, "family": "aluminum" },
-   "thermal_conductivity": null,
    "electrical_conductivity": 23,
-   "basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산). · As manufactured 전기전도 23 %IACS(EOS). 열전도는 열처리 상태 값만 있어 비운다.",
-   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
+   "basis": "경도 공백 — 원 행은 EOS Al5X1 M 290·M 400-4(as-built). M 290 PDS 의 As Manufactured 40 HRB(같은 표 86 HBW 2.5/62.5 — HBW 2.5/62.5 는 E140 알루미늄 표(500 kgf/10 mm)와 하중비가 달라 HRB 로 환산). · As manufactured 전기전도 23 %IACS(EOS). 열전도도: EOS 시트에 As-built 열전도도가 없어 같은 시트의 열처리 상태 쌍(132 W/m·K · 34 %IACS) 비율로 As-built 23 %IACS 를 환산했다.",
+   "src": "EOS Aluminium Al5X1 — EOS M 290 40 µm Product Data Sheet, Hardness As Manufactured 40 HRB / 86 HBW 2.5/62.5 · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um · [열전도도] EOS Aluminium Al5X1 M 290 40 µm · https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al5x1-eos-m-290-40um"
   },
   "MET-1090": {
    "hardness_src": { "scale": "HRB", "value": 71, "family": "aluminum" },
@@ -140,16 +236,18 @@
    "src": "EOS StainlessSteel PH1 MDS ('conforms to DIN 1.4540 and UNS S15500') · Carpenter 15Cr-5Ni (UNS S15500) datasheet, Density·Modulus of Elasticity·Thermal Conductivity, Condition H 900 · https://www.carpentertechnology.com/hubfs/20231212--CT_15Cr-5Ni_Datasheet_F.pdf"
   },
   "MET-1071": {
+   "thermal_conductivity": 14,
    "density": 7.76,
    "modulus": 195,
-   "basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도.",
-   "src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+   "basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도. 열전도도: 같은 성분인 PH 13-8 Mo 가공재의 100 °C 값. LPBF 시편을 잰 값이 아니다.",
+   "src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
   },
   "MET-1072": {
+   "thermal_conductivity": 14,
    "density": 7.76,
    "modulus": 195,
-   "basis": "MET-1071 과 같은 합금(SOLN+AGE) — 같은 근거.",
-   "src": "Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+   "basis": "MET-1071 과 같은 합금(SOLN+AGE) — 같은 근거. 열전도도: 같은 성분인 PH 13-8 Mo 가공재의 100 °C 값. LPBF 시편을 잰 값이 아니다.",
+   "src": "Colibrium CR-PH CMDS RevC · Carpenter 13-8Mo datasheet · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
   },
   "MET-0668": {
    "hardness": null,
@@ -323,6 +421,7 @@
    "src": "열처리 일반 원칙 — 뜨임재의 사용온도는 뜨임온도를 초과할 수 없다(초과 시 재뜨임으로 경도 저하). 뜨임온도는 이 entry 의 조건 표기에서 취함."
   },
   "MET-0953": {
+   "impact_strength": 45,
    "price_per_cm3": 0.52,
    "electrical_conductivity": 3,
    "thermal_expansion": 10.4,
@@ -332,8 +431,8 @@
    "max_service_temp": 480,
    "price_per_kg": 65,
    "thermal_conductivity": 15,
-   "basis": "물성 7개(%IACS·상용온도·선팽창·푸아송·비열·융점·가격)를 **AISI 300M**(초고장력 저합금강)에서 통째로 상속했다. 이름 \"Maraging Steel (1.2709/MS1/M300/M789)\" 의 `M300/M789` 에서 `300` + `/` + `M` 이 합금 키 `300m` 에 **구분자를 건너뛰어** 매칭됐다. **가격 $8/kg 는 DB 의 정상 Maraging 300($65/kg) 대비 8배 과소** — 비용 기반 선정을 크게 왜곡한다. Wiedemann-Franz 검사(열전도 14.2 < 전자기여 하한 26)가 드러냈고, %IACS 3 으로 바로잡으면 하한 12.4 가 되어 해소된다. As-built — 열전도는 datasheet as-built 15.",
-   "src": "EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+   "basis": "물성 7개(%IACS·상용온도·선팽창·푸아송·비열·융점·가격)를 **AISI 300M**(초고장력 저합금강)에서 통째로 상속했다. 이름 \"Maraging Steel (1.2709/MS1/M300/M789)\" 의 `M300/M789` 에서 `300` + `/` + `M` 이 합금 키 `300m` 에 **구분자를 건너뛰어** 매칭됐다. **가격 $8/kg 는 DB 의 정상 Maraging 300($65/kg) 대비 8배 과소** — 비용 기반 선정을 크게 왜곡한다. Wiedemann-Franz 검사(열전도 14.2 < 전자기여 하한 26)가 드러냈고, %IACS 3 으로 바로잡으면 하한 12.4 가 되어 해소된다. As-built — 열전도는 datasheet as-built 15. 충격: As-built 상태의 노치 샤르피 45 ± 10 J. 이전 값 20 J 는 Aging 재의 값이었다.",
+   "src": "EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
   },
   "MET-0955": {
    "price_per_cm3": 0.52,
@@ -1305,9 +1404,11 @@
    "src": "TIMET — Titanium Alloys technical manual, Typical Mechanical Properties (TIMETAL 21S Aged 538°C: 1210 · 1310 · 8)"
   },
   "MET-0601": {
+   "fatigue_strength": 352,
+   "wrought_ref": ["fatigue_strength"],
    "elongation": 24.5,
-   "basis": "EOS K500 MDS 열처리(시효) 행의 연신율은 Horizontal 21·22 / Vertical 27·28 % 인데 entry 의 6 points 중 3 행이 36.5·35·38 — as-built Vertical 행(35·38)의 연신율이 열처리 행에 섞여 typical 35 가 됐다(σy 840·UTS 1085 는 datasheet 정합). H/V 4 행 평균 24.5 로 교정.",
-   "src": "EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %)"
+   "basis": "EOS K500 MDS 열처리(시효) 행의 연신율은 Horizontal 21·22 / Vertical 27·28 % 인데 entry 의 6 points 중 3 행이 36.5·35·38 — as-built Vertical 행(35·38)의 연신율이 열처리 행에 섞여 typical 35 가 됐다(σy 840·UTS 1085 는 datasheet 정합). H/V 4 행 평균 24.5 로 교정. 피로: Aging 상태. 열간압연 + Aging 봉(인장 155 ksi = 1069 MPa)의 피로강도 51 ksi. 가공재 기준이라 적층 결함의 영향은 들어 있지 않다.",
+   "src": "EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %) · [피로] Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
   },
   "MET-0529": {
    "yield_strength": 711,
@@ -1810,46 +1911,55 @@
    "src": "Carpenter Technology — Custom 455 datasheet, Typical RT mechanical properties, bar 1 in. section: H 950 (225/235 ksi) → 1551/1620 MPa · El 12% (4D) · HRC 48 · https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20455.pdf · [경도 스케일] HRC 48 → HV (ASTM E140-12b Table 1)"
   },
   "MET-0836": {
+   "fatigue_strength": 724,
    "elongation": 13,
    "hardness_src": {
     "scale": "HRC",
     "value": 49.5,
     "family": "steel"
    },
-   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일.",
-   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 950: 242/256 ksi (1669/1765 MPa) · El 13% · RA 62% · HRC 49.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 49.5 → HV (ASTM E140-12b Table 1)"
+   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일. 피로: H 950 곡선의 런아웃 응력 105 ksi.",
+   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 950: 242/256 ksi (1669/1765 MPa) · El 13% · RA 62% · HRC 49.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 49.5 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
   },
   "MET-0837": {
+   "fatigue_strength": 724,
    "elongation": 13,
    "hardness_src": {
     "scale": "HRC",
     "value": 48.0,
     "family": "steel"
    },
-   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일.",
-   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1)"
+   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일. 피로: H 950 과 H 1000 의 런아웃 응력이 105 ksi 로 같아 그 사이 상태도 같다.",
+   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
   },
   "MET-0833": {
+   "fatigue_strength": 724,
+   "fracture_toughness": 132,
+   "impact_strength": 47,
    "elongation": 15,
    "hardness_src": {
     "scale": "HRC",
     "value": 47.5,
     "family": "steel"
    },
-   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일.",
-   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 1000: 219/231 ksi (1510/1593 MPa) · El 15% · RA 63% · HRC 47.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 47.5 → HV (ASTM E140-12b Table 1)"
+   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일. 피로 · 파괴인성 · 충격: H 1000: 런아웃 응력 105 ksi, K_IC 120 ksi√in, 충격 35 ft·lb.",
+   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 1000: 219/231 ksi (1510/1593 MPa) · El 15% · RA 63% · HRC 47.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 47.5 → HV (ASTM E140-12b Table 1) · [피로 · 파괴인성 · 충격] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
   },
   "MET-0835": {
+   "fracture_toughness": 141,
+   "impact_strength": 60,
    "elongation": 17,
    "hardness_src": {
     "scale": "HRC",
     "value": 45.5,
     "family": "steel"
    },
-   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일.",
-   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 1050: 201/215 ksi (1386/1482 MPa) · El 17% · RA 66% · HRC 45.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 45.5 → HV (ASTM E140-12b Table 1)"
+   "basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일. 파괴인성 · 충격: H 1050: 128 ksi√in(두께가 모자라 K_IC 이 아니라 K_Q), 충격 44 ft·lb. 피로 곡선은 없다.",
+   "src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 1050: 201/215 ksi (1386/1482 MPa) · El 17% · RA 66% · HRC 45.5 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 45.5 → HV (ASTM E140-12b Table 1) · [파괴인성 · 충격] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
   },
   "MET-0834": {
+   "fracture_toughness": 131,
+   "impact_strength": 49,
    "yield_strength": 1475,
    "uts": 1565,
    "elongation": 15,
@@ -1858,8 +1968,8 @@
     "value": 47,
     "family": "steel"
    },
-   "basis": "저장값 1413/1517 MPa 는 H 1050 의 값(10 in. 봉 205/220 ksi)이다 — H 1025 행(214/227 ksi)으로.",
-   "src": "Carpenter Technology — Custom 465 datasheet, Thermal stability 10 in. 봉 종방향: H 1025 214/227 ksi (1475/1565 MPa) · El 15% · RA 67% · HRC 47 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 47 → HV (ASTM E140-12b Table 1)"
+   "basis": "저장값 1413/1517 MPa 는 H 1050 의 값(10 in. 봉 205/220 ksi)이다 — H 1025 행(214/227 ksi)으로. 파괴인성 · 충격: H 1025: K_IC 119 ksi√in, 충격 36 ft·lb. 피로 곡선은 없다.",
+   "src": "Carpenter Technology — Custom 465 datasheet, Thermal stability 10 in. 봉 종방향: H 1025 214/227 ksi (1475/1565 MPa) · El 15% · RA 67% · HRC 47 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 47 → HV (ASTM E140-12b Table 1) · [파괴인성 · 충격] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
   },
   "MET-0704": {
    "yield_strength": 655,
@@ -2404,24 +2514,29 @@
    "src": "ECSS-E-HB-32-20 Part 5A (2011) Table 46.5-1 — 8090: 95.3 W/m·K · MakeItFrom 8090 (20 %IACS)"
   },
   "MET-0370": {
+   "fatigue_strength": 90,
    "electrical_conductivity": 99,
-   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
-   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다. 피로: 반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
   },
   "MET-0371": {
+   "fatigue_strength": 83,
+   "derived": ["fatigue_strength"],
    "electrical_conductivity": 99,
-   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
-   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다. 피로: 1/4 경질은 표에 없다. 풀림 11 ksi(76 MPa)와 반경질 13 ksi(90 MPa) 사이의 중간값으로 추정한다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
   },
   "MET-0372": {
+   "fatigue_strength": 76,
    "electrical_conductivity": 99,
-   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
-   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다. 피로: 풀림 상태(OS025, 인장 34 ksi)의 피로강도 11 ksi. 이전 값 90 MPa 는 반경질(H02) · 경질(H04)의 값이었다.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
   },
   "MET-0373": {
+   "fatigue_strength": 90,
    "electrical_conductivity": 99,
-   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
-   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+   "basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다. 피로: 반경질 H02 · 경질 H04(인장 42~50 ksi)의 피로강도는 둘 다 13 ksi.",
+   "src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
   },
   "MET-0446": {
    "electrical_conductivity": 7,
@@ -2668,10 +2783,11 @@
    "src": "3D Systems Certified Scalmalloy (A) MDS · https://www.3dsystems.com/sites/default/files/2022-02/3d-systems-certified-scalmalloy%28a%29-datasheet-usen-2022-02-23-a-print.pdf"
   },
   "MET-0176": {
-   "thermal_conductivity": null,
-   "electrical_conductivity": null,
-   "basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 325 °C·4 h 처리 후 값이 95–100 W/m·K 이고 처리 전은 Sc·Zr 이 녹아 있어 더 낮다 — 기존 값 130 W/m·K 는 맞지 않는다.",
-   "src": "3D Systems Certified Scalmalloy (A) MDS (SR 상태만 수록)"
+   "electrical_conductivity": 20.2,
+   "thermal_conductivity": 86,
+   "derived": ["thermal_conductivity"],
+   "basis": "As-built 전기전도도 11.74 MS/m(20.2 %IACS) 실측. 열전도도는 같은 합금 Aging 상태의 쌍(97.5 W/m·K · 23 %IACS) 비율로 환산한 값이다.",
+   "src": "Metals 2025, 15(12), 1364 (LPBF Scalmalloy Aging 연구) · https://www.mdpi.com/2075-4701/15/12/1364 · 비교: Materials Characterization 196 (2023) 112549, As-built 20.47 %IACS"
   },
   "MET-0173": {
    "thermal_conductivity": 124,
@@ -2710,10 +2826,10 @@
    "src": "Renishaw CP copper RenAM 500 MDS · https://www.renishaw.com/media/pdf/en/5ea52b7130d44966a092b538335ea013.pdf · EOS Copper Cu"
   },
   "MET-0424": {
-   "thermal_conductivity": null,
-   "electrical_conductivity": null,
-   "basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 40 %IACS·264–269 W/m·K 는 Solution + Aging 후 값이다.",
-   "src": "Colibrium M2 Series 5 CuNi2SiCr CMDS (SOLN+AGE 만 수록)"
+   "electrical_conductivity": 14,
+   "thermal_conductivity": 70,
+   "basis": "As-built 는 석출 전이라 열처리 상태(40 %IACS)보다 훨씬 낮다. 열전도도는 LPBF 시편 실측 약 70 W/m·K, 제조사 As-built 표기는 90 W/m·K 다.",
+   "src": "SLM Solutions CuNi2SiCr As-built 14 %IACS · https://www.voxelmatters.com/cuni2sicr-slm-solutions-copper-powder/ · Materials & Design 2025 LPBF CuNi2SiCr 열처리 연구 · https://www.sciencedirect.com/science/article/pii/S0264127525006094"
   },
   "MET-0426": {
    "thermal_conductivity": 266,
@@ -2830,12 +2946,13 @@
    "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
   },
   "MET-0391": {
+   "fatigue_strength": 159,
    "electrical_conductivity": 44,
    "thermal_conductivity": 189,
    "thermal_expansion": 18.4,
    "melting_point": 1043,
-   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
-   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+   "basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C. 피로: 경질 H04(인장 61 ksi)의 피로강도 23 ksi. 이전 값 95 MPa 는 풀림 상태의 값이었다.",
+   "src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
   },
   "MET-0394": {
    "electrical_conductivity": 37,
@@ -2854,20 +2971,22 @@
    "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
   },
   "MET-0392": {
+   "fatigue_strength": 138,
    "electrical_conductivity": 37,
    "thermal_conductivity": 159,
    "thermal_expansion": 18.7,
    "melting_point": 1027,
-   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
-   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C. 피로: H00(인장 50 ksi)과 H04(인장 70 ksi)의 피로강도가 모두 20 ksi 라 그 사이 강도인 이 상태도 같다. 이전 값 95 MPa 는 풀림 상태의 값이었다.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
   },
   "MET-0395": {
+   "fatigue_strength": 138,
    "electrical_conductivity": 37,
    "thermal_conductivity": 159,
    "thermal_expansion": 18.7,
    "melting_point": 1027,
-   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C.",
-   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000"
+   "basis": "C23000 CDA 표준값 — 전기전도 37 %IACS, 열전도 159 W/m·K, 열팽창 18.7×10⁻⁶/K(20–300 °C), 액상선 1027 °C. 피로: H00(인장 50 ksi)과 H04(인장 70 ksi)의 피로강도가 모두 20 ksi 라 그 사이 강도인 이 상태도 같다. 이전 값 95 MPa 는 풀림 상태의 값이었다.",
+   "src": "Copper Development Association C23000 · https://alloys.copper.org/alloy/C23000 · [피로] Copper Development Association — C23000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C23000"
   },
   "MET-0408": {
    "electrical_conductivity": 6,

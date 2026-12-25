@@ -50,7 +50,7 @@
       "typical": 13,
       "max": 13,
       "confidence": "handbook",
-      "provenance": "교정: Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1)"
+      "provenance": "교정: Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
     },
     "modulus": {
       "min": 197,
@@ -64,7 +64,7 @@
       "typical": 484,
       "max": 484,
       "confidence": "handbook",
-      "provenance": "교정: Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1)",
+      "provenance": "교정: Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf",
       "scale": "HV",
       "source_scale": "HRC",
       "source_value": 48,
@@ -78,18 +78,19 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 720,
-      "max": 720,
-      "typical": 720,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 724,
+      "typical": 724,
+      "max": 724,
+      "confidence": "handbook",
+      "provenance": "교정: Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf"
     },
     "impact_strength": {
-      "min": 30,
-      "max": 30,
+      "min": 10,
+      "max": 56,
       "typical": 30,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 104,
@@ -248,7 +249,7 @@
   "modulus": 197,
   "hardness": 484,
   "thermal_conductivity": 15.65,
-  "fatigue_strength": 720,
+  "fatigue_strength": 724,
   "impact_strength": 30,
   "manufacturer": "Carpenter Technology",
   "process": "Wrought",
@@ -263,6 +264,7 @@
     "Iron-based",
     "Stainless Steel"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 2.5,
   "max_service_temp": 482,
   "thermal_expansion": 10.3,
@@ -287,6 +289,19 @@
   ],
   "confidence_tier": "high",
   "_corrections": {
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 620,
+        "max": 820,
+        "typical": 720,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy-range"
+      },
+      "had_scalar": true,
+      "val_scalar": 720
+    },
     "elongation": {
       "had_range": true,
       "val_range": {
@@ -311,8 +326,8 @@
       "had_scalar": true,
       "val_scalar": 528
     },
-    "_basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일.",
-    "_src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1)",
+    "_basis": "항복·인장은 원전 행과 같고 연신과 경도가 어긋났다(경도 HV 540/528/515/488 은 어느 행도 아님). 같은 행의 연신·HRC 로 통일. 피로: H 950 과 H 1000 의 런아웃 응력이 105 ksi 로 같아 그 사이 상태도 같다.",
+    "_src": "Carpenter Technology — Custom 465 datasheet, Effects of −65°F test temperature — 4.25 in. 봉 종방향 73°F: H 975: 235/247 ksi (1620/1703 MPa) · El 13% · RA 61% · HRC 48.0 · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf · [경도 스케일] HRC 48.0 → HV (ASTM E140-12b Table 1) · [피로] Carpenter Technology — Custom 465 datasheet, 단조 봉 그래프(피로: 회전굽힘 1.7×10⁷ 회 · 파괴인성: 종방향 · 충격: Charpy V 21 °C) · https://www.carpentertechnology.com/hubfs/Data%20Sheets/Custom_465_Datasheet.pdf",
     "points": {
       "from": [
         [

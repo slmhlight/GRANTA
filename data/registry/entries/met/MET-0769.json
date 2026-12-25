@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 280,
-      "max": 280,
-      "typical": 280,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 360,
+      "typical": 320,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 60,
-      "max": 60,
-      "typical": 60,
-      "n": 1,
+      "max": 150,
+      "typical": 100,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 100,
       "min_spec_source": "NACE ISO 15156 minimum",
       "spec_type": "typical"
@@ -268,8 +270,8 @@
   "modulus": 200,
   "hardness": 250,
   "thermal_conductivity": 13,
-  "fatigue_strength": 280,
-  "impact_strength": 60,
+  "fatigue_strength": 320,
+  "impact_strength": 100,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Outokumpu — Super Duplex 2507 (1.4410)",
@@ -287,6 +289,7 @@
     "Iron-based",
     "Stainless Steel"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 1.5,
   "max_service_temp": 315,
   "thermal_expansion": 12.6,

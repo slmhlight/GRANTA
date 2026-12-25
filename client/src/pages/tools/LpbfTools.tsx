@@ -11,9 +11,12 @@ import {
   partCost, suggestNames, validatePartCost, validateRequirements, type MatchKey, type MetalBase, type Requirements,
 } from '@/lib/decision-calcs';
 import { SPEC_MINIMUMS } from '@/lib/spec-minimums';
+import { rangeText } from '@/lib/am-literature';
+import { useLang } from '@/lib/i18n';
 import { In, Issues, Lab, NumField, Out, Select, ToolCard, issueOf } from './shared';
 
 const BASE_LABEL: Record<MetalBase, string> = { Al: '알루미늄', Ti: '티타늄', Fe: '강·스테인리스', Ni: '니켈', Co: '코발트', Cu: '구리', Other: '그 밖(Invar·Nb)' };
+const BASE_LABEL_EN: Record<MetalBase, string> = { Al: 'Aluminium', Ti: 'Titanium', Fe: 'Steel · stainless', Ni: 'Nickel', Co: 'Cobalt', Cu: 'Copper', Other: 'Other (Invar · Nb)' };
 const PAGE = 12;
 
 /** 색인의 LPBF 행에만 붙는 칸 — 제조사 범위의 아래쪽(lo)·약한 방향 값(wk)·상태를 구분하지 않은 열전도도(tcg)·전기전도도에서 환산한 열전도도(tcd)·먼저 읽을 주의가 있는 상태(cau)·피로의 논문 실측 범위(fl)·LPBF 시험값이 아닌 피로(fno). */
@@ -49,6 +52,7 @@ const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 );
 
 export function LpbfMatch() {
+  const en = useLang().lang === 'en';
   const { metals, failed, retry } = useMetalIndex();
   const [state, setState] = useState<MatchState>(loadState);
   const { query, req, base, source, weak } = state;
@@ -63,7 +67,7 @@ export function LpbfMatch() {
   const kNow = picked ? propValue(picked, 'thermal_conductivity') : null;
   const suggestions = useMemo(() => (picked || !metals.length ? [] : suggestNames(incumbents.map((m) => m.name), query)), [picked, metals.length, incumbents, query]);
   const pool = useMemo(() => (base === 'all' ? lpbf : lpbf.filter((m) => metalBase(m.subcategory) === base)), [lpbf, base]);
-  const issues = validateRequirements(req);
+  const issues = validateRequirements(req, en);
   const rows = useMemo(() => matchCandidates(pool, req, (m, k) => (weak ? m.wk?.[k] ?? readProp(m, k) : readProp(m, k))), [pool, req, weak]);
   const active = MATCH_PROPS.flatMap((p) => { const range = requiredRange(p, req); return range ? [{ ...p, ...range }] : []; });
   const family = useMemo(() => (picked ? lpbf.filter((m) => sameAlloy(m, picked)) : []), [picked, lpbf]);
@@ -104,105 +108,105 @@ export function LpbfMatch() {
   const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false, fl: false, fno: false };
   return (
     <ToolCard
-      title="LPBF 대체 후보 비교"
-      intro={<>지금 쓰는 금속을 고르면 그 항복·인장·연신 값이 요구값으로 채워집니다. <b>도면이나 규격이 요구하는 최소값</b>으로 고친 뒤, 이 앱의 LPBF 재료를 합금과 열처리 상태별로 견줍니다. 빈칸은 비교하지 않습니다.</>}
-      note={<>통과했다는 것은 <b>시험해 볼 후보</b>라는 뜻입니다. 표면과 결함의 영향은 들어 있지 않고, 피로강도는 시험 조건이 재료마다 달라 참고용입니다. 이름을 눌러 상세에서 출처를 확인하세요(돌아와도 입력은 남습니다). 후보를 정했으면 <Link href="/guide/ch13#13.9" className="text-accent hover:underline">업체에 물을 것(13.9)</Link>으로 넘어가세요.</>}
-      guideLabel="Guide 12.1 요구값으로 후보 좁히기"
+      title={en ? 'Compare LPBF candidates' : 'LPBF 대체 후보 비교'}
+      intro={en ? <>Pick the metal you use now and its yield, UTS and elongation fill in as requirements. Change them to <b>the minimum your drawing or standard asks for</b>, and the LPBF materials in this app are compared by alloy and heat-treated state. Empty boxes are not compared.</> : <>지금 쓰는 금속을 고르면 그 항복·인장·연신 값이 요구값으로 채워집니다. <b>도면이나 규격이 요구하는 최소값</b>으로 고친 뒤, 이 앱의 LPBF 재료를 합금과 열처리 상태별로 견줍니다. 빈칸은 비교하지 않습니다.</>}
+      note={en ? <>Passing means <b>worth testing</b>, nothing more. Surface and defect effects are not included, and fatigue strength is for reference because test conditions differ between materials. Click a name to check the source (your inputs stay). Once you have a candidate, go to <Link href="/guide/ch13#13.9" className="text-accent hover:underline">what to ask the supplier (13.9, Korean)</Link>.</> : <>통과했다는 것은 <b>시험해 볼 후보</b>라는 뜻입니다. 표면과 결함의 영향은 들어 있지 않고, 피로강도는 시험 조건이 재료마다 달라 참고용입니다. 이름을 눌러 상세에서 출처를 확인하세요(돌아와도 입력은 남습니다). 후보를 정했으면 <Link href="/guide/ch13#13.9" className="text-accent hover:underline">업체에 물을 것(13.9)</Link>으로 넘어가세요.</>}
+      guideLabel={en ? 'Guide 12.1 Narrowing candidates by requirement (Korean)' : 'Guide 12.1 요구값으로 후보 좁히기'}
     >
       {failed && (
         <div role="alert" className="rounded border border-rose-200 bg-rose-50 p-2 text-[12px] text-rose-800 mb-2">
-          재료 목록을 불러오지 못했습니다. <button type="button" className="underline font-semibold" onClick={retry}>다시 시도</button>
+          {en ? 'The material list did not load.' : '재료 목록을 불러오지 못했습니다.'} <button type="button" className="underline font-semibold" onClick={retry}>{en ? 'Retry' : '다시 시도'}</button>
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
         <div>
-          <label htmlFor="mt-now" className={Lab}>지금 쓰는 금속</label>
-          <input id="mt-now" list="mt-now-list" className={In + ' w-full'} value={query} disabled={!metals.length} placeholder={metals.length ? '예: AA 6061 — T6' : failed ? '목록 없음' : '불러오는 중…'} onChange={(e) => choose(e.target.value)} />
+          <label htmlFor="mt-now" className={Lab}>{en ? 'Metal you use now' : '지금 쓰는 금속'}</label>
+          <input id="mt-now" list="mt-now-list" className={In + ' w-full'} value={query} disabled={!metals.length} placeholder={metals.length ? (en ? 'e.g. AA 6061 — T6' : '예: AA 6061 — T6') : failed ? (en ? 'no list' : '목록 없음') : (en ? 'loading…' : '불러오는 중…')} onChange={(e) => choose(e.target.value)} />
           <datalist id="mt-now-list">{incumbents.map((m) => <option key={m.id} value={m.name} />)}</datalist>
         </div>
-        <Select id="mt-base" label="LPBF 후보의 기지 금속" value={base} onChange={(v) => patch({ base: v })}
-          options={[['all', '모두'], ...METAL_BASES.map((b) => [b, BASE_LABEL[b]] as const)]} />
+        <Select id="mt-base" label={en ? 'Base metal of the LPBF candidates' : 'LPBF 후보의 기지 금속'} value={base} onChange={(v) => patch({ base: v })}
+          options={[['all', en ? 'All' : '모두'], ...METAL_BASES.map((b) => [b, (en ? BASE_LABEL_EN : BASE_LABEL)[b]] as const)]} />
       </div>
-      {source === 'example' && !query && <p className="text-[11px] text-amber-700 mb-2">아래 요구값(항복 800 · 연신 10)은 화면을 보이기 위한 <b>예시</b>입니다. 금속을 고르거나 도면 값을 넣으세요.</p>}
+      {source === 'example' && !query && <p className="text-[11px] text-amber-700 mb-2">{en ? <>The requirements below (yield 800, elongation 10) are <b>only an example</b>. Pick a metal or enter your drawing values.</> : <>아래 요구값(항복 800 · 연신 10)은 화면을 보이기 위한 <b>예시</b>입니다. 금속을 고르거나 도면 값을 넣으세요.</>}</p>}
       {query && !picked && metals.length > 0 && (
         <div className="rounded border border-amber-200 bg-amber-50 p-2 text-[12px] text-amber-900 mb-2" role="alert">
-          목록에 이 이름이 없습니다. 아래 요구값은 <b>이 금속의 값이 아닙니다</b>.
+          {en ? <>This name is not in the list. The requirements below are <b>not for this metal</b>.</> : <>목록에 이 이름이 없습니다. 아래 요구값은 <b>이 금속의 값이 아닙니다</b>.</>}
           {suggestions.length > 0
-            ? <span className="flex flex-wrap gap-1 mt-1">{suggestions.map((n) => { const ys = propValue(incumbents.find((m) => m.name === n) as Material, 'yield_strength'); return <button key={n} type="button" onClick={() => choose(n)} className="px-1.5 py-0.5 rounded border border-amber-300 bg-white hover:border-amber-500">{n}{ys != null && <span className="text-muted-foreground"> · 항복 {Math.round(ys)}</span>}</button>; })}</span>
-            : ' 이름 일부(예: 6061, 718, 316L)를 넣어 목록에서 고르거나, 도면 값을 직접 넣으세요.'}
+            ? <span className="flex flex-wrap gap-1 mt-1">{suggestions.map((n) => { const ys = propValue(incumbents.find((m) => m.name === n) as Material, 'yield_strength'); return <button key={n} type="button" onClick={() => choose(n)} className="px-1.5 py-0.5 rounded border border-amber-300 bg-white hover:border-amber-500">{n}{ys != null && <span className="text-muted-foreground"> · {en ? 'yield' : '항복'} {Math.round(ys)}</span>}</button>; })}</span>
+            : (en ? ' Type part of the name (e.g. 6061, 718, 316L) and pick from the list, or enter your drawing values.' : ' 이름 일부(예: 6061, 718, 316L)를 넣어 목록에서 고르거나, 도면 값을 직접 넣으세요.')}
         </div>
       )}
       {picked && (
         <div className="text-[11px] text-foreground/80 mb-2 space-y-1">
-          <p>기준: <Link href={`/?d=${picked.id}`} className="text-accent hover:underline">{picked.name}</Link> · {picked.subcategory}{picked.process ? ` · ${picked.process}` : ''}</p>
-          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="요구값을 채우는 기준">
-            <span>요구값 채우기:</span>
-            <Chip on={source === 'typical'} onClick={() => patch({ req: isTool && hvNow != null ? typicalOf(picked) : { ...req, ...typicalOf(picked) }, source: 'typical' })}>대표값{isTool && hvNow != null ? ' (경도)' : ''}</Chip>
-            {specs.map((s, i) => <Chip key={s.spec} on={source === 'spec' && s === spec} onClick={() => patch({ req: { ...req, yield_strength: s.yield_strength, uts: s.uts, elongation: s.elongation }, source: 'spec', spec: i })}>{s.spec} 최소값</Chip>)}
-            {isTool && hvNow != null && req.uts == null && <Chip on={false} onClick={() => patch({ req: { ...req, ...tensileOf(picked) } })}>+ 강도·연신</Chip>}
-            {kNow != null && (kNow >= 100 || isTool) && req.thermal_conductivity == null && <Chip on={false} onClick={() => patch({ req: { ...req, thermal_conductivity: kNow } })}>+ 열전도도 {kNow}</Chip>}
+          <p>{en ? 'Reference' : '기준'}: <Link href={`/?d=${picked.id}`} className="text-accent hover:underline">{picked.name}</Link> · {picked.subcategory}{picked.process ? ` · ${picked.process}` : ''}</p>
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label={en ? 'Fill the requirements from' : '요구값을 채우는 기준'}>
+            <span>{en ? 'Fill with:' : '요구값 채우기:'}</span>
+            <Chip on={source === 'typical'} onClick={() => patch({ req: isTool && hvNow != null ? typicalOf(picked) : { ...req, ...typicalOf(picked) }, source: 'typical' })}>{en ? 'Typical values' : '대표값'}{isTool && hvNow != null ? (en ? ' (hardness)' : ' (경도)') : ''}</Chip>
+            {specs.map((s, i) => <Chip key={s.spec} on={source === 'spec' && s === spec} onClick={() => patch({ req: { ...req, yield_strength: s.yield_strength, uts: s.uts, elongation: s.elongation }, source: 'spec', spec: i })}>{s.spec} {en ? 'minimum' : '최소값'}</Chip>)}
+            {isTool && hvNow != null && req.uts == null && <Chip on={false} onClick={() => patch({ req: { ...req, ...tensileOf(picked) } })}>{en ? '+ strength · elongation' : '+ 강도·연신'}</Chip>}
+            {kNow != null && (kNow >= 100 || isTool) && req.thermal_conductivity == null && <Chip on={false} onClick={() => patch({ req: { ...req, thermal_conductivity: kNow } })}>{en ? '+ conductivity' : '+ 열전도도'} {kNow}</Chip>}
           </div>
-          {isTool && hvNow != null && <p>공구강이라 <b>경도</b>만 채웠습니다. 금형이면 열전도도도 견주고, 뜨거운 상태의 강도는 상세의 온도 곡선에서 보세요. LPBF 마레이징강은 상온 경도가 같아도 더 낮은 온도에서 물러집니다.</p>}
-          {source === 'typical' && spec && TENSILE.every((k) => propValue(picked, k) === spec[k]) && <p>이 재료의 대표값은 규격 최소값과 같습니다.</p>}
-          {source === 'typical' && !(isTool && hvNow != null) && !(spec && TENSILE.every((k) => propValue(picked, k) === spec[k])) && <p className="text-amber-700">지금 값은 <b>대표값</b>이라 규격 최소값보다 높습니다. 그대로 쓰면 쓸 수 있는 후보까지 떨어집니다. {spec ? '규격 최소값으로 바꿔 보세요.' : '이 금속은 앱에 규격 최소값 자료가 없으니 도면이나 규격의 최소값으로 고치세요.'}</p>}
-          {kNow != null && kNow >= 100 && req.thermal_conductivity == null && <p>열이나 전기를 나르는 부품이면 열전도도 요구({kNow} W/m·K)도 넣으세요. 넣지 않으면 열을 잘 못 나르는 강·티타늄도 통과합니다.</p>}
-          {source === 'spec' && spec && <p>{spec.form} 기준. 출처: <a href={spec.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{spec.src}</a>. {specs.length > 1 && '치수에 따라 최소값이 다르니 부품이 아니라 원소재의 단면으로 고르세요. '}규격 원문이 아니므로 발주 전에 도면이 인용한 개정판으로 확인하세요.</p>}
-          {source === 'spec' && spec?.note && <p className="text-amber-700">{spec.note}</p>}
+          {isTool && hvNow != null && <p>{en ? <>Only <b>hardness</b> is filled because this is a tool steel. For a mould, compare thermal conductivity too, and read hot strength from the temperature curve in the detail page. LPBF maraging steel softens at a lower temperature even with the same hardness at room temperature.</> : <>공구강이라 <b>경도</b>만 채웠습니다. 금형이면 열전도도도 견주고, 뜨거운 상태의 강도는 상세의 온도 곡선에서 보세요. LPBF 마레이징강은 상온 경도가 같아도 더 낮은 온도에서 물러집니다.</>}</p>}
+          {source === 'typical' && spec && TENSILE.every((k) => propValue(picked, k) === spec[k]) && <p>{en ? <>The typical values of this material equal the specification minimum.</> : <>이 재료의 대표값은 규격 최소값과 같습니다.</>}</p>}
+          {source === 'typical' && !(isTool && hvNow != null) && !(spec && TENSILE.every((k) => propValue(picked, k) === spec[k])) && <p className="text-amber-700">{en ? <>These are <b>typical values</b>, higher than the specification minimum. Left as they are, usable candidates fail too. {spec ? 'Switch to the specification minimum.' : 'The app has no specification minimum for this metal, so enter the minimum from your drawing or standard.'}</> : <>지금 값은 <b>대표값</b>이라 규격 최소값보다 높습니다. 그대로 쓰면 쓸 수 있는 후보까지 떨어집니다. {spec ? '규격 최소값으로 바꿔 보세요.' : '이 금속은 앱에 규격 최소값 자료가 없으니 도면이나 규격의 최소값으로 고치세요.'}</>}</p>}
+          {kNow != null && kNow >= 100 && req.thermal_conductivity == null && <p>{en ? <>If the part carries heat or current, add the conductivity requirement ({kNow} W/m·K). Without it, steels and titanium that conduct poorly also pass.</> : <>열이나 전기를 나르는 부품이면 열전도도 요구({kNow} W/m·K)도 넣으세요. 넣지 않으면 열을 잘 못 나르는 강·티타늄도 통과합니다.</>}</p>}
+          {source === 'spec' && spec && <p>{en ? <>For {spec.form_en}. Source: <a href={spec.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{spec.src_en}</a>. {specs.length > 1 && 'The minimum changes with size, so choose by the section of the stock, not of the part. '}This is not the standard itself; check the revision your drawing cites before ordering.</> : <>{spec.form} 기준. 출처: <a href={spec.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">{spec.src}</a>. {specs.length > 1 && '치수에 따라 최소값이 다르니 부품이 아니라 원소재의 단면으로 고르세요. '}규격 원문이 아니므로 발주 전에 도면이 인용한 개정판으로 확인하세요.</>}</p>}
+          {source === 'spec' && spec?.note && <p className="text-amber-700">{en ? spec.note_en ?? spec.note : spec.note}</p>}
           <p data-testid="mt-family">{family.length
-            ? <><b>같은 합금의 LPBF 자료 {family.length}개</b> — {family.map((m, i) => <span key={m.id}>{i > 0 && ' · '}<Link href={`/?d=${m.id}`} className="text-accent hover:underline">{m.name.split(' — ')[1] ?? m.name}</Link></span>)}. 열처리가 다르면 다른 재료로 보세요. 지금 부품과 같은 열처리가 이 가운데 없으면 앱의 숫자로는 정할 수 없고, 그 열처리를 한 LPBF 시편의 값을 업체에 요청해야 합니다.</>
-            : <><b>이 합금의 LPBF 자료는 이 앱에 없습니다.</b> 아래 후보는 모두 다른 합금입니다.</>}</p>
+            ? <><b>{en ? `${family.length} LPBF entries of the same alloy` : `같은 합금의 LPBF 자료 ${family.length}개`}</b> — {family.map((m, i) => <span key={m.id}>{i > 0 && ' · '}<Link href={`/?d=${m.id}`} className="text-accent hover:underline">{m.name.split(' — ')[1] ?? m.name}</Link></span>)}. {en ? 'Treat a different heat treatment as a different material. If none of these has the heat treatment of your part, the numbers here cannot decide it — ask the supplier for values from LPBF coupons given that treatment.' : '열처리가 다르면 다른 재료로 보세요. 지금 부품과 같은 열처리가 이 가운데 없으면 앱의 숫자로는 정할 수 없고, 그 열처리를 한 LPBF 시편의 값을 업체에 요청해야 합니다.'}</>
+            : en ? <><b>This app has no LPBF data for this alloy.</b> Every candidate below is a different alloy.</> : <><b>이 합금의 LPBF 자료는 이 앱에 없습니다.</b> 아래 후보는 모두 다른 합금입니다.</>}</p>
         </div>
       )}
       <fieldset className="mb-2">
-        <legend className={Lab}>요구값 (밀도는 상한, 경도는 하한과 상한, 나머지는 하한)</legend>
+        <legend className={Lab}>{en ? <>Requirements (density: maximum; hardness: minimum and maximum; the rest: minimum)</> : <>요구값 (밀도는 상한, 경도는 하한과 상한, 나머지는 하한)</>}</legend>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {MATCH_PROPS.map((p) => {
             const bad = issueOf(issues, p.key);
             return (
               <div key={p.key}>
-                <label htmlFor={`mt-${p.key}`} className="text-[10.5px] text-muted-foreground block mb-0.5">{p.label} {p.dir === 'min' ? '≥' : '≤'} ({p.unit})</label>
+                <label htmlFor={`mt-${p.key}`} className="text-[10.5px] text-muted-foreground block mb-0.5">{en ? p.labelEn : p.label} {p.dir === 'min' ? '≥' : '≤'} ({p.unit})</label>
                 <input id={`mt-${p.key}`} type="number" min="0" step="any" aria-invalid={bad ? true : undefined} className={In + ' w-full' + (bad ? ' border-rose-400' : '')} value={req[p.key] ?? ''} onChange={(e) => setOne(p.key, e.target.value)} />
               </div>
             );
           })}
           <div>
-            <label htmlFor="mt-hardness_max" className="text-[10.5px] text-muted-foreground block mb-0.5">경도 상한 ≤ (HV)</label>
+            <label htmlFor="mt-hardness_max" className="text-[10.5px] text-muted-foreground block mb-0.5">{en ? <>Maximum hardness ≤ (HV)</> : <>경도 상한 ≤ (HV)</>}</label>
             <input id="mt-hardness_max" type="number" min="0" step="any" aria-invalid={issueOf(issues, 'hardness_max') ? true : undefined} className={In + ' w-full' + (issueOf(issues, 'hardness_max') ? ' border-rose-400' : '')} value={req.hardness_max ?? ''} onChange={(e) => setOne('hardness_max', e.target.value)} />
           </div>
         </div>
       </fieldset>
       <div className="text-[11px] text-muted-foreground mb-2 space-y-1">
         <p className="flex flex-wrap items-center gap-1">
-          <span>경도를 HRC 로 알고 있으면</span>
-          <label htmlFor="mt-hrc">하한</label>
+          <span>{en ? 'Hardness in HRC:' : '경도를 HRC 로 알고 있으면'}</span>
+          <label htmlFor="mt-hrc">{en ? 'min' : '하한'}</label>
           <input id="mt-hrc" type="number" min="20" max="68" step="any" className={In + ' w-16'} onChange={(e) => setHrc('hardness', e.target.value)} />
-          <label htmlFor="mt-hrc-max">상한</label>
+          <label htmlFor="mt-hrc-max">{en ? 'max' : '상한'}</label>
           <input id="mt-hrc-max" type="number" min="20" max="68" step="any" className={In + ' w-16'} onChange={(e) => setHrc('hardness_max', e.target.value)} />
-          <span>→ 위 칸에 HV 로 들어갑니다(강 전용, ASTM E140). ‘36 이하’처럼 상한만 있는 요구는 상한 칸에만 넣으세요.</span>
+          <span>{en ? <>→ entered above as HV (steel only, ASTM E140). For a limit such as ‘36 or less’, fill only the max box.</> : <>→ 위 칸에 HV 로 들어갑니다(강 전용, ASTM E140). ‘36 이하’처럼 상한만 있는 요구는 상한 칸에만 넣으세요.</>}</span>
         </p>
-        {req.max_service_temp != null && <p>최고 사용온도는 자료마다 뜻이 다릅니다. 산화를 견디는 한계인 재료도 있고 강도를 지키는 한계인 재료도 있습니다. 통과한 후보는 상세의 온도별 강도와 크리프를 꼭 보세요.</p>}
+        {req.max_service_temp != null && <p>{en ? <>Maximum service temperature does not mean the same thing in every source: for some materials it is the oxidation limit, for others the strength limit. For candidates that pass, read the strength at temperature and the creep data in the detail page.</> : <>최고 사용온도는 자료마다 뜻이 다릅니다. 산화를 견디는 한계인 재료도 있고 강도를 지키는 한계인 재료도 있습니다. 통과한 후보는 상세의 온도별 강도와 크리프를 꼭 보세요.</>}</p>}
       </div>
       <label className="flex items-start gap-1.5 text-[11.5px] mb-3 cursor-pointer">
         <input type="checkbox" className="mt-0.5" checked={weak} onChange={(e) => patch({ weak: e.target.checked })} />
-        <span>강도와 연신을 <b>약한 방향</b>(가로 XY · 세로 Z 가운데 낮은 값)으로 비교</span>
+        <span>{en ? <>Compare strength and elongation in the <b>weaker direction</b> (the lower of horizontal XY and vertical Z)</> : <>강도와 연신을 <b>약한 방향</b>(가로 XY · 세로 Z 가운데 낮은 값)으로 비교</>}</span>
       </label>
-      <Issues issues={issues} />
-      {active.length === 0 && <p className="text-[12px] text-amber-700">요구값을 하나 이상 넣으면 비교합니다.</p>}
+      <Issues issues={issues} translated />
+      {active.length === 0 && <p className="text-[12px] text-amber-700">{en ? <>Enter at least one requirement to compare.</> : <>요구값을 하나 이상 넣으면 비교합니다.</>}</p>}
       {!issues.length && active.length > 0 && metals.length > 0 && (
         <>
-          <p className="text-[12px] mb-1" role="status">LPBF 상태 {pool.length}개 가운데 <b className={passed ? 'text-emerald-700' : 'text-rose-700'}>{passed}개</b>가 요구값을 모두 넘습니다.</p>
-          {passed === 0 && <p className="text-[11.5px] text-amber-700 mb-1">통과한 후보가 없습니다. 아래 표에서 <b>모자란 칸이 하나뿐인 재료</b>를 보고, 그 요구가 정말 필요한 최소값인지 먼저 확인하세요.</p>}
+          <p className="text-[12px] mb-1" role="status">{en ? <><b className={passed ? 'text-emerald-700' : 'text-rose-700'}>{passed}</b> of {pool.length} LPBF states meet every requirement.</> : <>LPBF 상태 {pool.length}개 가운데 <b className={passed ? 'text-emerald-700' : 'text-rose-700'}>{passed}개</b>가 요구값을 모두 넘습니다.</>}</p>
+          {passed === 0 && <p className="text-[11.5px] text-amber-700 mb-1">{en ? <>No candidate passes. Look at <b>materials that miss only one box</b>, and first check that the requirement is really the minimum you need.</> : <>통과한 후보가 없습니다. 아래 표에서 <b>모자란 칸이 하나뿐인 재료</b>를 보고, 그 요구가 정말 필요한 최소값인지 먼저 확인하세요.</>}</p>}
           <div className="overflow-x-auto scroll-hint-self">
             <table className="w-full text-[11.5px] border border-border">
               <thead className="bg-muted/50 text-left">
-                <tr><th className="p-1.5 font-semibold sticky left-0 bg-muted max-w-[150px] sm:max-w-none sm:min-w-[180px]">LPBF 재료 — 상태</th>{active.map((p) => <th key={p.key} className="p-1.5 font-semibold text-right whitespace-nowrap">{p.label}<span className="block font-normal text-muted-foreground">{p.min != null && p.max != null ? `${p.min}~${p.max}` : p.min != null ? `≥ ${p.min}` : `≤ ${p.max}`} {p.unit}</span></th>)}</tr>
+                <tr><th className="p-1.5 font-semibold sticky left-0 bg-muted max-w-[150px] sm:max-w-none sm:min-w-[180px]">{en ? <>LPBF material — state</> : <>LPBF 재료 — 상태</>}</th>{active.map((p) => <th key={p.key} className="p-1.5 font-semibold text-right whitespace-nowrap">{en ? p.labelEn : p.label}<span className="block font-normal text-muted-foreground">{p.min != null && p.max != null ? `${p.min}~${p.max}` : p.min != null ? `≥ ${p.min}` : `≤ ${p.max}`} {p.unit}</span></th>)}</tr>
               </thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border">
                 {shown.map((r) => {
                   if (r.item.cau) flags.cau = true;
                   return (
                   <tr key={r.item.id}>
-                    <td className="p-1.5 sticky left-0 bg-card max-w-[150px] sm:max-w-none"><Link href={`/?d=${r.item.id}`} className="text-accent hover:underline">{r.item.name}</Link>{r.item.cau && <span className="text-amber-700" title="상세의 사용 한계·주의를 먼저 읽으세요"> ⚠</span>}</td>
+                    <td className="p-1.5 sticky left-0 bg-card max-w-[150px] sm:max-w-none"><Link href={`/?d=${r.item.id}`} className="text-accent hover:underline">{r.item.name}</Link>{r.item.cau && <span className="text-amber-700" title={en ? 'Read the limitations in the detail page first' : '상세의 사용 한계·주의를 먼저 읽으세요'}> ⚠</span>}</td>
                     {active.map((p) => {
                       const cell = r.cells[p.key];
                       if (p.key === 'hardness' && cell?.value == null) flags.hv = true;
@@ -217,10 +221,10 @@ export function LpbfMatch() {
                       if (lo) flags.lo = true; if (generic) flags.tcg = true; if (calc) flags.tcd = true; if (noDir) flags.dir = true;
                       return (
                         <td key={p.key} className={`p-1.5 text-right font-mono whitespace-nowrap ${cls}`}>
-                          {cell?.value == null ? '값 없음' : `${cell.pass ? '✓' : '✗'} ${p.unit === 'MPa' ? Math.round(cell.value) : Number(cell.value.toFixed(2))}`}
+                          {cell?.value == null ? (en ? 'no data' : '값 없음') : `${cell.pass ? '✓' : '✗'} ${p.unit === 'MPa' ? Math.round(cell.value) : Number(cell.value.toFixed(2))}`}
                           {generic && '*'}{calc && '†'}{noDir && '°'}{notLpbf && '‡'}
-                          {paper && <span className="block text-[10px] text-amber-700">△ 논문 {paper[0]}–{paper[1]}</span>}
-                          {lo && <span className="block text-[10px] text-amber-700">△ 최저 {p.unit === 'MPa' ? Math.round(r.item.lo?.[p.key] as number) : r.item.lo?.[p.key]}</span>}
+                          {paper && <span className="block text-[10px] text-amber-700">△ {en ? 'papers' : '논문'} {rangeText(paper)}</span>}
+                          {lo && <span className="block text-[10px] text-amber-700">△ {en ? 'low' : '최저'} {p.unit === 'MPa' ? Math.round(r.item.lo?.[p.key] as number) : r.item.lo?.[p.key]}</span>}
                         </td>
                       );
                     })}
@@ -230,17 +234,17 @@ export function LpbfMatch() {
               </tbody>
             </table>
           </div>
-          {rows.length > limit && <button type="button" className="mt-1 text-[11px] text-accent hover:underline" onClick={() => setLimit((n) => n + 24)}>{rows.length - limit}개 더 보기</button>}
+          {rows.length > limit && <button type="button" className="mt-1 text-[11px] text-accent hover:underline" onClick={() => setLimit((n) => n + 24)}>{en ? `Show ${rows.length - limit} more` : `${rows.length - limit}개 더 보기`}</button>}
           <div className="text-[10.5px] text-muted-foreground mt-1 space-y-0.5">
-            <p>순서: 넘는다고 확인되지 않은 칸(미달 + 값 없음)이 적은 것 → 모자란 비율이 작은 것. 좋은 순위가 아닙니다.</p>
-            {flags.hv && <p><b>경도 ‘값 없음’</b>: 자료에 경도가 없는 재료입니다. 강이면 상세의 인장강도를 경도 변환 도구에 견줘 어림하고, 성적서로 확인하세요.</p>}
-            {flags.cau && <p><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</p>}
-            {flags.lo && <p><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</p>}
-            {flags.fl && <p><b className="text-amber-700">△ 논문</b>: 대표값은 넘지만 LPBF 시편을 시험한 논문 값이 요구값에 못 미칩니다. 이 후보는 피로 요구를 만족한다고 보지 말고 상세의 시험 조건을 읽으세요. 표면을 가공하지 않으면 더 낮아집니다.</p>}
-            {flags.fno && <p><b>‡</b> LPBF 시편을 시험한 값이 아니라 가공재 핸드북 값이거나 추정한 값입니다. 피로 합격 여부를 이 값으로 정하지 마세요.</p>}
-            {flags.tcg && <p><b>*</b> 열처리 상태를 구분하지 않은 합금 대표값입니다. 알루미늄·구리에서는 As-built 가 이보다 낮은 것이 보통입니다.</p>}
-            {flags.tcd && <p><b>†</b> 전기전도도에서 환산한 값입니다(측정값 아님, 가이드 12.6).</p>}
-            {flags.dir && <p><b>°</b> 방향별 값이 없어 대표값으로 비교했습니다.</p>}
+            <p>{en ? <>Order: fewest boxes not shown to pass (short + no data), then smallest shortfall. It is not a ranking of quality.</> : <>순서: 넘는다고 확인되지 않은 칸(미달 + 값 없음)이 적은 것 → 모자란 비율이 작은 것. 좋은 순위가 아닙니다.</>}</p>
+            {flags.hv && <p>{en ? <><b>Hardness ‘no data’</b>: the sources give no hardness. For a steel, estimate it from the UTS with the hardness converter and confirm it on the certificate.</> : <><b>경도 ‘값 없음’</b>: 자료에 경도가 없는 재료입니다. 강이면 상세의 인장강도를 경도 변환 도구에 견줘 어림하고, 성적서로 확인하세요.</>}</p>}
+            {flags.cau && <p>{en ? <><b className="text-amber-700">⚠</b> Click the name and read ‘Limitations’ first. The sources mix different conditions, or the state is hard to use as it is.</> : <><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</>}</p>}
+            {flags.lo && <p>{en ? <><b className="text-amber-700">△ low</b>: the typical value passes, but at least one manufacturer value is below the requirement. It can fall short depending on machine, layer thickness and direction.</> : <><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</>}</p>}
+            {flags.fl && <p>{en ? <><b className="text-amber-700">△ papers</b>: the typical value passes, but papers that tested LPBF coupons measured less than the requirement. Do not count this as meeting the fatigue requirement; read the test conditions in the detail page. An unmachined surface lowers it further.</> : <><b className="text-amber-700">△ 논문</b>: 대표값은 넘지만 LPBF 시편을 시험한 논문 값이 요구값에 못 미칩니다. 이 후보는 피로 요구를 만족한다고 보지 말고 상세의 시험 조건을 읽으세요. 표면을 가공하지 않으면 더 낮아집니다.</>}</p>}
+            {flags.fno && <p>{en ? <><b>‡</b> Not tested on LPBF coupons: a wrought handbook value or an estimate. Do not accept a part for fatigue on this number.</> : <><b>‡</b> LPBF 시편을 시험한 값이 아니라 가공재 핸드북 값이거나 추정한 값입니다. 피로 합격 여부를 이 값으로 정하지 마세요.</>}</p>}
+            {flags.tcg && <p>{en ? <><b>*</b> One value for the alloy, not split by heat-treated state. For aluminium and copper, the as-built state is usually lower.</> : <><b>*</b> 열처리 상태를 구분하지 않은 합금 대표값입니다. 알루미늄·구리에서는 As-built 가 이보다 낮은 것이 보통입니다.</>}</p>}
+            {flags.tcd && <p>{en ? <><b>†</b> Converted from electrical conductivity, not measured (Guide 12.6).</> : <><b>†</b> 전기전도도에서 환산한 값입니다(측정값 아님, 가이드 12.6).</>}</p>}
+            {flags.dir && <p>{en ? <><b>°</b> No value by direction, so the typical value was used.</> : <><b>°</b> 방향별 값이 없어 대표값으로 비교했습니다.</>}</p>}
           </div>
         </>
       )}

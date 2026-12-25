@@ -87,15 +87,6 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "fatigue_strength": null,
-    "impact_strength": {
-      "min": 20,
-      "max": 40,
-      "typical": 30,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:aa5052"
-    },
     "price_per_cm3": {
       "min": 0.0017,
       "max": 0.0017,
@@ -157,7 +148,7 @@
   "hardness": null,
   "thermal_conductivity": 4,
   "fatigue_strength": null,
-  "impact_strength": 30,
+  "impact_strength": null,
   "manufacturer": "Reference data",
   "process": "Layup",
   "source": "Composites handbook",
@@ -168,7 +159,6 @@
     "Composite",
     "Honeycomb"
   ],
-  "fatigue_estimated": false,
   "machining_cost_factor": null,
   "ht_cost_factor": null,
   "price_condition_factor": 1,

@@ -80,17 +80,19 @@
     },
     "fatigue_strength": {
       "min": 140,
-      "max": 140,
-      "typical": 140,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 195,
+      "typical": 165,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 14,
-      "max": 14,
-      "typical": 14,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 28,
+      "typical": 20,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 23.8,
@@ -244,6 +246,7 @@
     "condition": "T8 (Solution + CW + Aged peak, sheet 0.071-0.125 inch)"
   },
   "fracture_toughness": 33.3,
+  "fatigue_strength": 165,
   "density": 2.69,
   "yield_strength": 460,
   "uts": 525,
@@ -251,8 +254,7 @@
   "modulus": 76,
   "hardness": 177,
   "thermal_conductivity": 95,
-  "fatigue_strength": 140,
-  "impact_strength": 14,
+  "impact_strength": 20,
   "manufacturer": "Constellium (Airware)",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -265,6 +267,7 @@
     "Aluminum - Lithium",
     "Aluminum-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 19,
   "max_service_temp": 175,
   "thermal_expansion": 22.5,

@@ -74,18 +74,20 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 225,
+      "min": 165,
       "max": 225,
-      "typical": 225,
-      "n": 1,
-      "confidence": "handbook"
+      "typical": 195,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 60,
+      "min": 25,
       "max": 60,
-      "typical": 60,
-      "n": 1,
-      "confidence": "handbook"
+      "typical": 40,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 55,
@@ -247,6 +249,7 @@
     ]
   },
   "fracture_toughness": 75,
+  "fatigue_strength": 195,
   "density": 7.85,
   "yield_strength": 250,
   "uts": 550,
@@ -254,8 +257,7 @@
   "modulus": 212,
   "hardness": 150,
   "thermal_conductivity": 52,
-  "fatigue_strength": 225,
-  "impact_strength": 60,
+  "impact_strength": 40,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "AISC / MakeItFrom — ASTM A36 Structural Carbon Steel",
@@ -273,6 +275,7 @@
     "Structural Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 14,
   "max_service_temp": 540,
   "thermal_expansion": 11.5,

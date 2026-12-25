@@ -88,87 +88,105 @@
       "typical": 15,
       "max": 15,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "fatigue_strength": {
-      "min": 600,
-      "max": 700,
-      "typical": 650,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:maraging"
+      "min": 270,
+      "max": 315,
+      "typical": 293,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "realprops:maraging × HT:as-built (unaged, soft martensite) (f×0.45, i×3)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 650,
+      "base_range": [
+        600,
+        700
+      ],
+      "factor": 0.45,
+      "condition": "as-built (unaged, soft martensite)",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 25,
-      "typical": 20,
-      "n": 3,
+      "min": 45,
+      "typical": 45,
+      "max": 45,
       "confidence": "handbook",
-      "provenance": "realprops:maraging"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "fracture_toughness": {
-      "min": 15,
-      "max": 40,
-      "typical": 25,
+      "min": 21.8,
+      "max": 58,
+      "typical": 36.3,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Tool Steels"
+      "provenance": "class:ASM Vol.1 Tool Steels × HT:as-built (unaged, soft martensite) (k×1.45)",
+      "estimated": true,
+      "base_value": 25,
+      "base_range": [
+        15,
+        40
+      ],
+      "factor": 1.45,
+      "condition": "as-built (unaged, soft martensite)",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 3,
       "typical": 3,
       "max": 3,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "max_service_temp": {
       "min": 480,
       "typical": 480,
       "max": 480,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "thermal_expansion": {
       "min": 10.4,
       "typical": 10.4,
       "max": 10.4,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "poisson_ratio": {
       "min": 0.3,
       "typical": 0.3,
       "max": 0.3,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "specific_heat": {
       "min": 450,
       "typical": 450,
       "max": 450,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "melting_point": {
       "min": 1430,
       "typical": 1430,
       "max": 1430,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "price_per_kg": {
       "min": 65,
       "typical": 65,
       "max": 65,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "price_per_cm3": {
       "min": 0.52,
       "typical": 0.52,
       "max": 0.52,
       "confidence": "handbook",
-      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합"
+      "provenance": "교정: EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf"
     },
     "delivered_price_per_kg": {
       "min": 46.88,
@@ -660,8 +678,8 @@
     "anisotropic": true,
     "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
-  "fracture_toughness": 25,
-  "fatigue_strength": 650,
+  "fracture_toughness": 36.3,
+  "fatigue_strength": 293,
   "density": 8,
   "yield_strength": 972,
   "uts": 1160,
@@ -669,7 +687,7 @@
   "modulus": 180,
   "hardness": 356,
   "thermal_conductivity": 15,
-  "impact_strength": 20,
+  "impact_strength": 45,
   "manufacturer": "Nikon SLM Solutions, 3D Systems, GE Additive, EOS, Velo3D, Renishaw",
   "process": "LPBF",
   "source": "Carpenter Technology — VascoMax C300 (Maraging 300)",
@@ -686,7 +704,7 @@
     "Tool Steel",
     "Iron-based"
   ],
-  "fatigue_estimated": false,
+  "fatigue_estimated": true,
   "electrical_conductivity": 3,
   "max_service_temp": 480,
   "thermal_expansion": 10.4,
@@ -737,6 +755,29 @@
           "verified": true
         }
       ]
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 45,
+        "max": 75,
+        "typical": 60,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "realprops:maraging × HT:as-built (unaged, soft martensite) (f×0.45, i×3)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 20,
+        "base_range": [
+          15,
+          25
+        ],
+        "factor": 3,
+        "condition": "as-built (unaged, soft martensite)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 60
     },
     "price_per_cm3": {
       "had_range": true,
@@ -862,8 +903,8 @@
       "had_scalar": true,
       "val_scalar": 14.2
     },
-    "_basis": "물성 7개(%IACS·상용온도·선팽창·푸아송·비열·융점·가격)를 **AISI 300M**(초고장력 저합금강)에서 통째로 상속했다. 이름 \"Maraging Steel (1.2709/MS1/M300/M789)\" 의 `M300/M789` 에서 `300` + `/` + `M` 이 합금 키 `300m` 에 **구분자를 건너뛰어** 매칭됐다. **가격 $8/kg 는 DB 의 정상 Maraging 300($65/kg) 대비 8배 과소** — 비용 기반 선정을 크게 왜곡한다. Wiedemann-Franz 검사(열전도 14.2 < 전자기여 하한 26)가 드러냈고, %IACS 3 으로 바로잡으면 하한 12.4 가 되어 해소된다. As-built — 열전도는 datasheet as-built 15.",
-    "_src": "EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합",
+    "_basis": "물성 7개(%IACS·상용온도·선팽창·푸아송·비열·융점·가격)를 **AISI 300M**(초고장력 저합금강)에서 통째로 상속했다. 이름 \"Maraging Steel (1.2709/MS1/M300/M789)\" 의 `M300/M789` 에서 `300` + `/` + `M` 이 합금 키 `300m` 에 **구분자를 건너뛰어** 매칭됐다. **가격 $8/kg 는 DB 의 정상 Maraging 300($65/kg) 대비 8배 과소** — 비용 기반 선정을 크게 왜곡한다. Wiedemann-Franz 검사(열전도 14.2 < 전자기여 하한 26)가 드러냈고, %IACS 3 으로 바로잡으면 하한 12.4 가 되어 해소된다. As-built — 열전도는 datasheet as-built 15. 충격: As-built 상태의 노치 샤르피 45 ± 10 J. 이전 값 20 J 는 Aging 재의 값이었다.",
+    "_src": "EOS MaragingSteel MS1 데이터시트(= \"US 18% Ni Maraging 300 · European 1.2709\" 명시 — 비열 450±20 J/kg°C · 열전도 as-built 15 / 시효 20 W/m°C) · Dörrenberg 1.2709 X3NiCoMoTi18-9-5 (선팽창 20~100°C 10.4×10⁻⁶/K) · DB 내 동일 합금 Maraging 300 (UNS K93120 / AMS 6514) 물성 정합 · [충격] EOS MaragingSteel MS1 datasheet · https://sodeintec.com/wp-content/uploads/2025/11/MS-MS1-M270-M280_200W_Material_data_sheet_05-14_en.pdf",
     "points": {
       "from": [
         [

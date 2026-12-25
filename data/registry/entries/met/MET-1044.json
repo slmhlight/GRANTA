@@ -27,7 +27,13 @@
   ],
   "heat_treatment": "As-built",
   "ranges": {
-    "density": null,
+    "density": {
+      "min": 2.84,
+      "typical": 2.84,
+      "max": 2.84,
+      "confidence": "handbook",
+      "provenance": "교정: EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am"
+    },
     "yield_strength": {
       "min": 350,
       "max": 380,
@@ -194,54 +200,9 @@
   ],
   "points": [
     [
-      null,
+      2.84,
       365,
       405,
-      9,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      365,
-      405,
-      7,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      350,
-      380,
-      8,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      350,
-      380,
-      6,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      380,
-      430,
-      10,
-      null,
-      null,
-      null
-    ],
-    [
-      null,
-      380,
-      430,
       8,
       null,
       null,
@@ -313,7 +274,7 @@
   },
   "fracture_toughness": 24,
   "fatigue_strength": 139,
-  "density": null,
+  "density": 2.84,
   "yield_strength": 365,
   "uts": 405,
   "elongation": 8,
@@ -372,6 +333,72 @@
           "url": "https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-al2139-am-eos-m-400-4-50um",
           "verified": true
         }
+      ]
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "제조사 시트의 부품 밀도 ≥ 2.84 g/cm³ (ISO 3369).",
+    "_src": "EOS Aluminium Al2139 AM MDS · https://www.eos.info/metal-solutions/metal-materials/data-sheets/mds-eos-aluminium-al2139-am",
+    "points": {
+      "from": [
+        [
+          null,
+          365,
+          405,
+          9,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          365,
+          405,
+          7,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          350,
+          380,
+          8,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          350,
+          380,
+          6,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          380,
+          430,
+          10,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          380,
+          430,
+          8,
+          null,
+          null,
+          null
+        ]
       ]
     }
   }

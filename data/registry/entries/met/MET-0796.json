@@ -74,18 +74,40 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 420,
-      "max": 420,
-      "typical": 420,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 189,
+      "max": 261,
+      "typical": 225,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:fully annealed (soft) (f×0.45)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 500,
+      "base_range": [
+        420,
+        580
+      ],
+      "factor": 0.45,
+      "condition": "fully annealed (soft)",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 8,
-      "max": 8,
-      "typical": 8,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 22,
+      "max": 67,
+      "typical": 42,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:fully annealed (soft) (i×2.8)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 15,
+      "base_range": [
+        8,
+        24
+      ],
+      "factor": 2.8,
+      "condition": "fully annealed (soft)",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
       "min": 64,
@@ -233,6 +255,7 @@
     "condition": "Annealed (S44003, soft for forming/machining)"
   },
   "fracture_toughness": 104,
+  "fatigue_strength": 225,
   "density": 7.8,
   "yield_strength": 425,
   "uts": 740,
@@ -240,8 +263,7 @@
   "modulus": 200,
   "hardness": 230,
   "thermal_conductivity": 24,
-  "fatigue_strength": 420,
-  "impact_strength": 8,
+  "impact_strength": 42,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -254,6 +276,7 @@
     "Iron-based",
     "Stainless Steel"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 3,
   "max_service_temp": 650,
   "thermal_expansion": 10.2,

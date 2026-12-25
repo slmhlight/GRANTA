@@ -74,6 +74,14 @@
       "n": 3,
       "confidence": "measured"
     },
+    "thermal_conductivity": {
+      "min": 86,
+      "typical": 86,
+      "max": 86,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: Metals 2025, 15(12), 1364 (LPBF Scalmalloy Aging 연구) · https://www.mdpi.com/2075-4701/15/12/1364 · 비교: Materials Characterization 196 (2023) 112549, As-built 20.47 %IACS"
+    },
     "fatigue_strength": {
       "min": 89,
       "max": 121,
@@ -109,6 +117,13 @@
       "estimated": false,
       "confidence": "handbook",
       "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 20.2,
+      "typical": 20.2,
+      "max": 20.2,
+      "confidence": "handbook",
+      "provenance": "교정: Metals 2025, 15(12), 1364 (LPBF Scalmalloy Aging 연구) · https://www.mdpi.com/2075-4701/15/12/1364 · 비교: Materials Characterization 196 (2023) 112549, As-built 20.47 %IACS"
     },
     "max_service_temp": {
       "min": 250,
@@ -220,7 +235,7 @@
       22,
       70,
       106.5,
-      null
+      86
     ],
     [
       2.67,
@@ -229,7 +244,7 @@
       23,
       70,
       106.5,
-      null
+      86
     ],
     [
       2.67,
@@ -238,7 +253,7 @@
       22,
       70,
       112,
-      null
+      86
     ],
     [
       2.67,
@@ -247,7 +262,7 @@
       23,
       70,
       112,
-      null
+      86
     ],
     [
       2.67,
@@ -256,7 +271,7 @@
       23,
       70,
       101,
-      null
+      86
     ],
     [
       2.67,
@@ -265,7 +280,7 @@
       22,
       70,
       101,
-      null
+      86
     ]
   ],
   "machinability": "Good",
@@ -341,6 +356,7 @@
   "elongation": 22,
   "modulus": 70,
   "hardness": 106.5,
+  "thermal_conductivity": 86,
   "impact_strength": 19,
   "manufacturer": "3D Systems, Nikon SLM Solutions, GE Additive, Velo3D",
   "process": "LPBF",
@@ -356,6 +372,7 @@
     "Aluminum-based"
   ],
   "fatigue_estimated": true,
+  "electrical_conductivity": 20.2,
   "max_service_temp": 250,
   "thermal_expansion": 23,
   "poisson_ratio": 0.33,
@@ -400,20 +417,6 @@
         }
       ]
     },
-    "thermal_conductivity": {
-      "had_range": true,
-      "val_range": {
-        "min": 130,
-        "max": 130,
-        "typical": 130,
-        "n": 1,
-        "confidence": "handbook"
-      },
-      "had_scalar": true,
-      "val_scalar": 130,
-      "range_pos": 6,
-      "scalar_pos": 29
-    },
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
@@ -426,12 +429,22 @@
         "provenance": "alloy:scalmalloy"
       },
       "had_scalar": true,
-      "val_scalar": 28,
-      "range_pos": 9,
-      "scalar_pos": 36
+      "val_scalar": 28
     },
-    "_basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 325 °C·4 h 처리 후 값이 95–100 W/m·K 이고 처리 전은 Sc·Zr 이 녹아 있어 더 낮다 — 기존 값 130 W/m·K 는 맞지 않는다.",
-    "_src": "3D Systems Certified Scalmalloy (A) MDS (SR 상태만 수록)",
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 130,
+        "max": 130,
+        "typical": 130,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 130
+    },
+    "_basis": "As-built 전기전도도 11.74 MS/m(20.2 %IACS) 실측. 열전도도는 같은 합금 Aging 상태의 쌍(97.5 W/m·K · 23 %IACS) 비율로 환산한 값이다.",
+    "_src": "Metals 2025, 15(12), 1364 (LPBF Scalmalloy Aging 연구) · https://www.mdpi.com/2075-4701/15/12/1364 · 비교: Materials Characterization 196 (2023) 112549, As-built 20.47 %IACS",
     "points": {
       "from": [
         [

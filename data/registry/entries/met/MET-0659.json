@@ -83,17 +83,17 @@
       "provenance": "R214 σf 물리상한 보정 (≈0.5·UTS, low): cold-worked refractory ~0.5·UTS cap (sparse)"
     },
     "impact_strength": {
-      "min": 2,
-      "max": 8,
-      "typical": 4,
+      "min": 30,
+      "max": 75,
+      "typical": 50,
       "n": 3,
       "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "provenance": "alloy:tantalum"
     },
     "fracture_toughness": {
-      "min": 8,
-      "max": 8,
-      "typical": 8,
+      "min": 25,
+      "max": 25,
+      "typical": 25,
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
@@ -142,31 +142,31 @@
       "provenance": "교정: Stanford Advanced Materials Ta2.5W (융점 약 3030°C) · 탄탈럼 계열 typical"
     },
     "price_per_kg": {
-      "min": 70,
-      "max": 70,
-      "typical": 70,
+      "min": 250,
+      "max": 250,
+      "typical": 250,
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "provenance": "alloy:tantalum"
     },
     "price_per_cm3": {
-      "min": 1.176,
-      "max": 1.176,
-      "typical": 1.176,
+      "min": 4.2,
+      "max": 4.2,
+      "typical": 4.2,
       "n": 0,
       "estimated": false,
       "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "provenance": "alloy:tantalum"
     },
     "delivered_price_per_kg": {
-      "min": 79.38,
-      "max": 79.38,
-      "typical": 79.38,
+      "min": 283.5,
+      "max": 283.5,
+      "typical": 283.5,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 70 × condition 1.08 × form 1.05 × grade 1 = 79.38 USD/kg"
+      "provenance": "raw 250 × condition 1.08 × form 1.05 × grade 1 = 283.5 USD/kg"
     }
   },
   "composition": {
@@ -225,7 +225,7 @@
       }
     ]
   },
-  "fracture_toughness": 8,
+  "fracture_toughness": 25,
   "fatigue_strength": 240,
   "density": 16.8,
   "yield_strength": 400,
@@ -234,7 +234,7 @@
   "modulus": 200,
   "hardness": 170,
   "thermal_conductivity": 54,
-  "impact_strength": 4,
+  "impact_strength": 50,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "MatWeb — Pure Tantalum Ta",
@@ -251,16 +251,16 @@
   "poisson_ratio": 0.34,
   "specific_heat": 140,
   "melting_point": 3030,
-  "price_per_kg": 70,
-  "price_per_cm3": 1.176,
+  "price_per_kg": 250,
+  "price_per_cm3": 4.2,
   "popularity": 2.03,
   "machining_cost_factor": 1,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.08,
   "price_form_factor": 1.05,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 79.38,
-  "total_cost_estimate": 158.76,
+  "delivered_price_per_kg": 283.5,
+  "total_cost_estimate": 567,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
@@ -293,86 +293,86 @@
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 31,
-        "max": 31,
-        "typical": 31,
+        "min": 13,
+        "max": 13,
+        "typical": 13,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 31
+      "val_scalar": 13
     },
     "thermal_expansion": {
       "had_range": true,
       "val_range": {
-        "min": 4.5,
-        "max": 4.5,
-        "typical": 4.5,
+        "min": 6.5,
+        "max": 6.5,
+        "typical": 6.5,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 4.5
+      "val_scalar": 6.5
     },
     "poisson_ratio": {
       "had_range": true,
       "val_range": {
-        "min": 0.28,
-        "max": 0.28,
-        "typical": 0.28,
+        "min": 0.34,
+        "max": 0.34,
+        "typical": 0.34,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 0.28
+      "val_scalar": 0.34
     },
     "specific_heat": {
       "had_range": true,
       "val_range": {
-        "min": 135,
-        "max": 135,
-        "typical": 135,
+        "min": 140,
+        "max": 140,
+        "typical": 140,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 135
+      "val_scalar": 140
     },
     "melting_point": {
       "had_range": true,
       "val_range": {
-        "min": 3410,
-        "max": 3410,
-        "typical": 3410,
+        "min": 3017,
+        "max": 3017,
+        "typical": 3017,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 3410
+      "val_scalar": 3017
     },
     "max_service_temp": {
       "had_range": true,
       "val_range": {
-        "min": 1700,
-        "max": 1700,
-        "typical": 1700,
+        "min": 1500,
+        "max": 1500,
+        "typical": 1500,
         "n": 0,
         "estimated": false,
         "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "provenance": "alloy:tantalum"
       },
       "had_scalar": true,
-      "val_scalar": 1700
+      "val_scalar": 1500
     },
     "_basis": "MET-0658 과 동일 근거(같은 합금 냉간가공 조건).",
     "_src": "Stanford Advanced Materials Ta2.5W (융점 약 3030°C) · 탄탈럼 계열 typical",

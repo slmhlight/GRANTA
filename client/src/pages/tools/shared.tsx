@@ -5,6 +5,7 @@ import { type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { BookOpen, Calculator } from 'lucide-react';
 import type { ValidationIssue } from '@/lib/engineering-calcs';
+import { useLang } from '@/lib/i18n';
 
 /* <select> 의 value 는 string 이다. 예전에는 `as any` 로 상태에 그대로 밀어 넣었는데,
    그러면 목록에 없는 값이 들어와도 컴파일도 런타임도 아무 말을 안 한다. 허용 목록에서
@@ -53,11 +54,12 @@ export function Select<T extends string>({ id, label, value, options, onChange }
 }
 
 /** 입력 오류가 하나라도 있으면 결과 대신 이 블록을 보여준다 — NaN·Infinity·모델 밖 수치를 결과처럼 내지 않는다. */
-export function Issues({ issues }: { issues: ValidationIssue[] }) {
+export function Issues({ issues, translated }: { issues: ValidationIssue[]; translated?: boolean }) {
+  const en = useLang().lang === 'en' && translated;
   if (!issues.length) return null;
   return (
     <div role="alert" className="rounded border border-rose-200 bg-rose-50 p-2 text-[12px] text-rose-800">
-      <p className="font-semibold">입력을 확인하세요 — 결과를 계산하지 않았습니다.</p>
+      <p className="font-semibold">{en ? 'Check the inputs — no result was calculated.' : '입력을 확인하세요 — 결과를 계산하지 않았습니다.'}</p>
       <ul className="list-disc pl-4 mt-0.5 space-y-0.5">{issues.map((i) => <li key={i.field + i.msg}>{i.msg}</li>)}</ul>
     </div>
   );

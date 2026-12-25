@@ -80,17 +80,33 @@
     },
     "fatigue_strength": {
       "min": 280,
-      "max": 280,
+      "max": 480,
       "typical": 280,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        280,
+        480
+      ],
+      "provenance": "alloy-range 280–480, placed by state strength (UTS)"
     },
     "impact_strength": {
       "min": 60,
-      "max": 60,
-      "typical": 60,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 150,
+      "typical": 150,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        60,
+        150
+      ],
+      "provenance": "alloy-range 60–150, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 100,
@@ -246,6 +262,7 @@
     ]
   },
   "fracture_toughness": 140,
+  "fatigue_strength": 280,
   "density": 7.92,
   "yield_strength": 310,
   "uts": 827,
@@ -253,8 +270,7 @@
   "modulus": 205,
   "hardness": 86,
   "thermal_conductivity": 15.5,
-  "fatigue_strength": 280,
-  "impact_strength": 60,
+  "impact_strength": 150,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -268,6 +284,7 @@
     "Stainless Steel",
     "Austenitic"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 2.4,
   "max_service_temp": 870,
   "thermal_expansion": 17,

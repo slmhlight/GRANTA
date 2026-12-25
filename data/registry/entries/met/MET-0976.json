@@ -79,39 +79,41 @@
       "typical": 420,
       "n": 0,
       "confidence": "handbook",
-      "provenance": "handbook:hand-verified override — AISI H21 (Hot-Work W tool steel) Q+T — σf ~420 (UTS 1620, ratio 0.26 mid). CSV의 84/218 mock 정정.",
-      "estimated": false
+      "provenance": "handbook:hand-verified override — AISI H21 (Hot-Work W tool steel) Q+T — σf ~420 (UTS 1620, ratio 0.26 mid). CSV의 84/218 mock 정정."
     },
     "impact_strength": {
-      "min": 3,
-      "max": 12,
-      "typical": 6,
+      "min": 6,
+      "max": 37.5,
+      "typical": 18,
       "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:tungsten × HT:Q+T high-temper (softer) (f×0.78, i×1.5)",
       "estimated": true,
-      "base_n": 3,
-      "base_value": 4,
+      "confidence": "class",
+      "provenance": "class:Martensitic/Tool steel × HT:Q+T high-temper (softer) (i×1.5)",
+      "base_value": 12,
       "base_range": [
-        2,
-        8
+        4,
+        25
       ],
       "factor": 1.5,
       "condition": "Q+T high-temper (softer)",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 10.4,
-      "max": 10.4,
-      "typical": 10.4,
+      "min": 26,
+      "max": 39,
+      "typical": 31.2,
       "n": 0,
+      "confidence": "class",
+      "provenance": "class:Bohler-Uddeholm H13 × HT:Q+T high-temper (softer) (k×1.3)",
       "estimated": true,
-      "confidence": "derived",
-      "base_value": 8,
+      "base_value": 24,
+      "base_range": [
+        20,
+        30
+      ],
       "factor": 1.3,
       "condition": "Q+T high-temper (softer)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:Q+T high-temper (softer) (k×1.3)"
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 5,
@@ -156,31 +158,31 @@
       "provenance": "교정: AZoM H21 Tool Steel (융점 1420°C · \"avoid prolonged exposure above 600°C\") · SteelPRO H21 hot-work grade"
     },
     "price_per_kg": {
-      "min": 70,
-      "max": 70,
-      "typical": 70,
+      "min": 5.1,
+      "max": 6.9,
+      "typical": 6,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Tool Steel - Hot-Work"
     },
     "price_per_cm3": {
-      "min": 0.581,
-      "max": 0.581,
-      "typical": 0.581,
+      "min": 0.0423,
+      "max": 0.0573,
+      "typical": 0.0498,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "subfamily",
+      "provenance": "3rd_family:Tool Steel - Hot-Work"
     },
     "delivered_price_per_kg": {
-      "min": 90.41,
-      "max": 90.41,
-      "typical": 90.41,
+      "min": 7.75,
+      "max": 7.75,
+      "typical": 7.75,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 70 × condition 1.23 × form 1.05 × grade 1 = 90.41 USD/kg"
+      "provenance": "raw 6 × condition 1.23 × form 1.05 × grade 1 = 7.75 USD/kg"
     }
   },
   "composition": {
@@ -238,7 +240,7 @@
     "reference": true,
     "condition": "Q+T (1175°C oil Q + 620°C T, room temp peak)"
   },
-  "fracture_toughness": 10.4,
+  "fracture_toughness": 31.2,
   "fatigue_strength": 420,
   "density": 8.3,
   "yield_strength": 1380,
@@ -247,7 +249,7 @@
   "modulus": 207,
   "hardness": 525,
   "thermal_conductivity": 25,
-  "impact_strength": 6,
+  "impact_strength": 18,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 2",
@@ -261,23 +263,22 @@
     "Iron-based",
     "Tool Steel"
   ],
-  "fatigue_estimated": true,
   "electrical_conductivity": 5,
   "max_service_temp": 600,
   "thermal_expansion": 11.5,
   "poisson_ratio": 0.29,
   "specific_heat": 460,
   "melting_point": 1420,
-  "price_per_kg": 70,
-  "price_per_cm3": 0.581,
+  "price_per_kg": 6,
+  "price_per_cm3": 0.0498,
   "popularity": 2.97,
   "machining_cost_factor": 1,
   "ht_cost_factor": 1.4,
   "price_condition_factor": 1.23,
   "price_form_factor": 1.05,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 90.41,
-  "total_cost_estimate": 180.81,
+  "delivered_price_per_kg": 7.75,
+  "total_cost_estimate": 15.5,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
@@ -313,86 +314,86 @@
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 31,
-        "max": 31,
-        "typical": 31,
+        "min": 4.25,
+        "max": 5.75,
+        "typical": 5,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 31
+      "val_scalar": 5
     },
     "thermal_expansion": {
       "had_range": true,
       "val_range": {
-        "min": 4.5,
-        "max": 4.5,
-        "typical": 4.5,
+        "min": 9.775,
+        "max": 13.225,
+        "typical": 11.5,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 4.5
+      "val_scalar": 11.5
     },
     "poisson_ratio": {
       "had_range": true,
       "val_range": {
-        "min": 0.28,
-        "max": 0.28,
-        "typical": 0.28,
+        "min": 0.27,
+        "max": 0.31,
+        "typical": 0.29,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 0.28
+      "val_scalar": 0.29
     },
     "specific_heat": {
       "had_range": true,
       "val_range": {
-        "min": 135,
-        "max": 135,
-        "typical": 135,
+        "min": 391,
+        "max": 529,
+        "typical": 460,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 135
+      "val_scalar": 460
     },
     "melting_point": {
       "had_range": true,
       "val_range": {
-        "min": 3410,
-        "max": 3410,
-        "typical": 3410,
+        "min": 1215.5,
+        "max": 1644.5,
+        "typical": 1430,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 3410
+      "val_scalar": 1430
     },
     "max_service_temp": {
       "had_range": true,
       "val_range": {
-        "min": 1700,
-        "max": 1700,
-        "typical": 1700,
+        "min": 467.5,
+        "max": 632.5,
+        "typical": 550,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "subfamily",
+        "provenance": "3rd_family:Tool Steel - Hot-Work"
       },
       "had_scalar": true,
-      "val_scalar": 1700
+      "val_scalar": 550
     },
     "_basis": "MET-0975 와 같은 텅스텐 오매칭. 이 조건은 상용온도까지 1700°C(텅스텐 값)로 오염돼 있었다 — 공구강이 1700°C 면 녹는다. H21 은 600°C 초과 장시간 노출 시 산화·연화.",
     "_src": "AZoM H21 Tool Steel (융점 1420°C · \"avoid prolonged exposure above 600°C\") · SteelPRO H21 hot-work grade",

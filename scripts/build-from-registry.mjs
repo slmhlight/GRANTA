@@ -542,6 +542,26 @@ if (fatRederived) {
   console.log(`  파생 피로강도 재유도(1i): ${fatRederived} — ${fatRederivedTop.slice(0, 4).join(' · ')}`);
 }
 
+/* 1i-2) 같은 합금의 강도가 다른 열처리 상태들이 한 값을 나눠 쓰는 피로·충격·파괴인성 — 상태별 근거가 없는 합금 대표값이다.
+ *   값은 두고 shared_state 로 표시해, 상세 화면이 "상태 차이가 없다" 로 읽히지 않게 한다. */
+let sharedState = 0;
+const byAlloy = new Map();
+for (const m of all) {
+  if (m.category !== 'Metal' || !m.heat_treatment) continue;
+  const key = `${m.name.split(/\s+[—–]\s+/)[0]}|${m.process}`;
+  byAlloy.set(key, [...(byAlloy.get(key) || []), m]);
+}
+for (const group of byAlloy.values()) {
+  for (const p of ['fatigue_strength', 'impact_strength', 'fracture_toughness']) {
+    const own = (m) => m.ranges?.[p] && m.ranges[p].confidence !== 'derived' && !/^교정:/.test(m.ranges[p].provenance || '');
+    for (const m of group.filter(own)) {
+      const twin = group.some((o) => o !== m && own(o) && o.ranges[p].typical === m.ranges[p].typical && Math.abs(o.yield_strength / m.yield_strength - 1) > 0.1);
+      if (twin) { m.ranges[p] = { ...m.ranges[p], shared_state: true }; sharedState++; }
+    }
+  }
+}
+console.log(`  상태 구분 없는 합금 대표값 표시(1i-2): ${sharedState}`);
+
 /* 1j) AUD N02 (2026-09-22) — 파생 가격 재계산 (규칙 SSOT: lib/derived-prices.mjs).
  *
  * delivered = raw × condition × form × grade · 총원가 = delivered × (1 + machining index) · cm³ = raw × ρ/1000 은 전부 raw 의
@@ -646,7 +666,7 @@ const slimEntries = all.map(m => {
     /* 피로 요구를 넘었다고 나온 값이 LPBF 시험값인지 — fl: 논문 실측 범위, fno: 핸드북·추정값. */
     const fr = m.ranges?.fatigue_strength, fl = m.literature?.find((r) => r.property === 'fatigue_strength');
     if (fl) { const v = fl.rows.filter((r) => r.group === 'main').map((r) => r.value); slim.fl = [Math.min(...v), Math.max(...v)]; }
-    if (fr && fr.confidence !== 'measured' && !/^교정:/.test(fr.provenance || '')) slim.fno = true;
+    if (fr && fr.confidence !== 'measured' && (fr.wrought_ref || fr.confidence === 'derived' || !/^교정:/.test(fr.provenance || ''))) slim.fno = true;
   }
   const hsc = m.ranges?.hardness?.scale;
   if (hsc && hsc !== 'HV') slim.hardness_scale = hsc;

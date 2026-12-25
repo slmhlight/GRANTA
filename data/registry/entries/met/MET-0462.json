@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 240,
-      "max": 240,
-      "typical": 240,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 340,
+      "typical": 290,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 80,
-      "max": 80,
-      "typical": 80,
-      "n": 1,
+      "max": 200,
+      "typical": 130,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 100,
       "min_spec_source": "ASTM A553 Type I minimum at -196°C (vs typical 130 J)",
       "spec_type": "typical"
@@ -246,8 +248,8 @@
   "modulus": 200,
   "hardness": 230,
   "thermal_conductivity": 30,
-  "fatigue_strength": 240,
-  "impact_strength": 80,
+  "fatigue_strength": 290,
+  "impact_strength": 130,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -260,6 +262,7 @@
     "Low-Alloy Steel - Cryogenic Ni",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 7,
   "max_service_temp": 200,
   "thermal_expansion": 12,

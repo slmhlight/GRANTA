@@ -1326,6 +1326,7 @@
     },
     {
       "name": "AA 5454 (marine)",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Aluminum - Mg Alloys (5xxx)",
       "process": "Wrought",
@@ -1415,6 +1416,7 @@
     },
     {
       "name": "AISI 1144 Stressproof",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Carbon Steel",
       "process": "Wrought",
@@ -1491,6 +1493,7 @@
     },
     {
       "name": "AISI 301 (cold-rolled HS austenitic)",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Stainless Steel - Austenitic",
       "process": "Wrought",
@@ -2524,6 +2527,7 @@
     },
     {
       "name": "AA 1200 (CP Al)",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Aluminum - Pure/Other",
       "process": "Wrought",
@@ -2659,6 +2663,7 @@
     },
     {
       "name": "AA 6463 (architectural extrusion)",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Aluminum - Pure/Other",
       "process": "Wrought",
@@ -16508,6 +16513,7 @@
     },
     {
       "name": "22MnB5 (USIBOR 1500)",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Press-Hardening Steel",
       "process": "Wrought",
@@ -16880,6 +16886,7 @@
     },
     {
       "name": "Zircaloy-4 (R60804) — PWR fuel cladding",
+      "fi_basis": "span",
       "category": "Metal",
       "subcategory": "Zirconium Alloy",
       "process": "Wrought",

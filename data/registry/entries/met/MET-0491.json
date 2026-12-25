@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 150,
-      "max": 150,
-      "typical": 150,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 220,
+      "typical": 185,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 50,
-      "max": 50,
-      "typical": 50,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 150,
+      "typical": 100,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 70,
@@ -248,8 +250,8 @@
   "modulus": 207,
   "hardness": 130,
   "thermal_conductivity": 45,
-  "fatigue_strength": 150,
-  "impact_strength": 50,
+  "fatigue_strength": 185,
+  "impact_strength": 100,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -259,6 +261,7 @@
     "Microalloyed Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 9,
   "max_service_temp": 450,
   "thermal_expansion": 11.7,

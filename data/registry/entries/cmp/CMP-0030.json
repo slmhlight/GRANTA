@@ -90,22 +90,6 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "fatigue_strength": {
-      "min": 90,
-      "max": 110,
-      "typical": 97,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:aa6061"
-    },
-    "impact_strength": {
-      "min": 8,
-      "max": 18,
-      "typical": 12,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:aa6061"
-    },
     "price_per_cm3": {
       "min": 0.0998,
       "max": 0.0998,
@@ -161,8 +145,8 @@
   "modulus": 95,
   "hardness": null,
   "thermal_conductivity": 150,
-  "fatigue_strength": 97,
-  "impact_strength": 12,
+  "fatigue_strength": null,
+  "impact_strength": null,
   "manufacturer": "Reference data",
   "process": "Layup",
   "source": "Composites handbook",
@@ -173,34 +157,6 @@
     "Composite",
     "Metal-Matrix"
   ],
-  "fatigue_estimated": false,
-  "elevated_temp": [
-    {
-      "temp": 20,
-      "ys": 275,
-      "uts": 310,
-      "E": 68.9
-    },
-    {
-      "temp": 150,
-      "ys": 260,
-      "uts": 290,
-      "E": null
-    },
-    {
-      "temp": 200,
-      "ys": 210,
-      "uts": 235,
-      "E": 60
-    },
-    {
-      "temp": 300,
-      "ys": 40,
-      "uts": 60,
-      "E": 50
-    }
-  ],
-  "elevated_temp_src": "핸드북 typical — 개별 인용 미기재",
   "machining_cost_factor": null,
   "ht_cost_factor": null,
   "price_condition_factor": 1,
@@ -209,7 +165,34 @@
   "price_per_cm3": 0.0998,
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
-  "confidence_tier": "medium",
+  "elevated_temp": [
+    {
+      "temp": 25,
+      "ys": 276,
+      "uts": 310,
+      "E": 68.9
+    },
+    {
+      "temp": 100,
+      "ys": 260,
+      "uts": 290,
+      "E": 66
+    },
+    {
+      "temp": 200,
+      "ys": 130,
+      "uts": 170,
+      "E": 60
+    },
+    {
+      "temp": 300,
+      "ys": 50,
+      "uts": 75,
+      "E": 50
+    }
+  ],
+  "elevated_temp_src": "MMPDS-15 · ASM Handbook Vol.2 · Special Metals · Carpenter Technology datasheets",
+  "confidence_tier": "medium-low",
   "industry_note": "Aluminum Matrix Composite (MMC) — Al 6061 / 7075 / 2024 + SiC particulate (10-25 vol%). DURALCAN F3S.20S (Al-Si + 20% SiC). σy 380-500 / UTS 450-600 / El 1-5% (brittle increase with SiC) / E 95-120 GPa (Al 의 1.4×). 자동차 brake rotor (Porsche / Audi 일부 모델 — 6061 + 20% SiC, 50% weight reduction vs cast iron), 자전거 frame, F1 piston liner. ⚠ 가공 어려움 — PCD (Diamond) tool 만 가능 (SiC particle → tool wear). 가격 일반 Al 의 5-10×.",
   "price_per_kg": 35,
   "delivered_price_per_kg": 35

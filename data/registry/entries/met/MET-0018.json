@@ -74,11 +74,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 755,
-      "max": 755,
+      "min": 737,
+      "max": 772,
       "typical": 755,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 25,
@@ -240,6 +241,7 @@
     ]
   },
   "fracture_toughness": 105,
+  "fatigue_strength": 755,
   "density": 7.89,
   "yield_strength": 1705,
   "uts": 2030,
@@ -247,7 +249,6 @@
   "modulus": 198,
   "hardness": 580,
   "thermal_conductivity": 26,
-  "fatigue_strength": 755,
   "impact_strength": 45,
   "manufacturer": "Carpenter Technology (AerMet)",
   "process": "Wrought",
@@ -261,6 +262,7 @@
     "Alloy Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 3.1,
   "max_service_temp": 405,
   "thermal_expansion": 10.4,

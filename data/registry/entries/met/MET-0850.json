@@ -74,18 +74,20 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 210,
-      "max": 210,
+      "min": 180,
+      "max": 240,
       "typical": 210,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 40,
-      "max": 40,
+      "min": 25,
+      "max": 60,
       "typical": 40,
-      "n": 1,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 20,
       "min_spec_source": "ASTM A572/A588 minimum",
       "spec_type": "typical"
@@ -267,6 +269,7 @@
     "Structural Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

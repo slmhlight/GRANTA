@@ -8,7 +8,8 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
-import { fatigueCaution } from '@/lib/am-literature';
+import { fatigueCaution, rangeText } from '@/lib/am-literature';
+import { useLang } from '@/lib/i18n';
 
 interface Props {
   materials: Material[];
@@ -19,6 +20,7 @@ interface Props {
 const tv = propValue;
 
 export default function GoodmanChart({ materials, series }: Props) {
+  const en = useLang().lang === 'en';
   const [sigmaM, setSigmaM] = useState(100); // MPa
   const [sigmaA, setSigmaA] = useState(100); // MPa
   const [criterion, setCriterion] = useState<'goodman' | 'soderberg'>('goodman');
@@ -45,7 +47,7 @@ export default function GoodmanChart({ materials, series }: Props) {
     return { ...s, sigmaY, sigmaU, sigmaF, denom, SF, caution, low, lowSF: low ? 1 / (sigmaA / low + sigmaM / denom) : null };
   }).filter(r => r.sigmaF > 0 && r.denom > 0);
 
-  if (rows.length === 0) return <div className="text-xs text-muted-foreground italic p-4">σy·UTS·σf 데이터가 모두 있는 alloy 가 없습니다.</div>;
+  if (rows.length === 0) return <div className="text-xs text-muted-foreground italic p-4">{en ? 'No material here has σy, UTS and σf.' : 'σy·UTS·σf 데이터가 모두 있는 재료가 없습니다.'}</div>;
   /* R99: 6개 이상이면 5개만 그리고 안내 메시지 표시 */
   if (overflowed) {
     // (실제 렌더링 직전 안내) — list/rows 는 이미 slice 됨
@@ -60,30 +62,30 @@ export default function GoodmanChart({ materials, series }: Props) {
     <div className="flex-1 overflow-auto p-3">
       <div className="flex flex-wrap items-end gap-3 mb-3">
         <div>
-          <label className="text-[10px] font-semibold text-muted-foreground block">σ_m (평균응력) MPa</label>
-          <input type="number" value={sigmaM} onChange={(e) => setSigmaM(+e.target.value || 0)} className="h-7 w-24 px-2 text-xs rounded border border-border" />
+          <label className="text-[10px] font-semibold text-muted-foreground block" htmlFor="gd-sm">{en ? 'σ_m (mean stress) MPa' : 'σ_m (평균응력) MPa'}</label>
+          <input id="gd-sm" type="number" value={sigmaM} onChange={(e) => setSigmaM(+e.target.value || 0)} className="h-7 w-24 px-2 text-xs rounded border border-border" />
         </div>
         <div>
-          <label className="text-[10px] font-semibold text-muted-foreground block">σ_a (응력 진폭) MPa</label>
-          <input type="number" value={sigmaA} onChange={(e) => setSigmaA(+e.target.value || 0)} className="h-7 w-24 px-2 text-xs rounded border border-border" />
+          <label className="text-[10px] font-semibold text-muted-foreground block" htmlFor="gd-sa">{en ? 'σ_a (stress amplitude) MPa' : 'σ_a (응력 진폭) MPa'}</label>
+          <input id="gd-sa" type="number" value={sigmaA} onChange={(e) => setSigmaA(+e.target.value || 0)} className="h-7 w-24 px-2 text-xs rounded border border-border" />
         </div>
         <div>
-          <label className="text-[10px] font-semibold text-muted-foreground block">기준</label>
-          <select value={criterion} onChange={(e) => setCriterion(e.target.value === 'soderberg' ? 'soderberg' : 'goodman')} className="h-7 px-2 text-xs rounded border border-border">
-            <option value="goodman">Goodman (σ_u 기준)</option>
-            <option value="soderberg">Soderberg (σ_y 기준, 보수적)</option>
+          <label className="text-[10px] font-semibold text-muted-foreground block" htmlFor="gd-cr">{en ? 'Criterion' : '기준'}</label>
+          <select id="gd-cr" value={criterion} onChange={(e) => setCriterion(e.target.value === 'soderberg' ? 'soderberg' : 'goodman')} className="h-7 px-2 text-xs rounded border border-border">
+            <option value="goodman">{en ? 'Goodman (uses σ_u)' : 'Goodman (σ_u 기준)'}</option>
+            <option value="soderberg">{en ? 'Soderberg (uses σ_y, conservative)' : 'Soderberg (σ_y 기준, 보수적)'}</option>
           </select>
         </div>
-        <p className="text-[10px] text-muted-foreground self-center max-w-[300px]">σ_a/σ_f + σ_m/σ_{criterion === 'goodman' ? 'u' : 'y'} = 1/SF. 직선 아래 = 안전, 위 = 파괴.</p>
+        <p className="text-[10px] text-muted-foreground self-center max-w-[300px]">σ_a/σ_f + σ_m/σ_{criterion === 'goodman' ? 'u' : 'y'} = 1/SF. {en ? 'Below the line = safe, above = failure.' : '직선 아래 = 안전, 위 = 파괴.'}</p>
       </div>
       {/* R99 — 6개 이상이면 처음 5개만 표시 안내 */}
       {overflowed && (
         <div className="mb-2 text-[10px] rounded bg-amber-100/60 text-amber-900 border border-amber-300 px-2 py-1 inline-block">
-          ⚠ Goodman 그래프는 최대 5개 alloy 까지 — 처음 5개만 표시됩니다 ({list0.length} 중). 추리려면 Compare 에서 일부 제거.
+          {en ? `⚠ The chart draws up to 5 materials — showing the first 5 of ${list0.length}. Remove some from Compare to choose others.` : `⚠ Goodman 그래프는 최대 5개까지 — 처음 5개만 표시됩니다 (${list0.length}개 중). 추리려면 Compare 에서 일부를 빼세요.`}
         </div>
       )}
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[640px] h-auto border border-border rounded bg-card" role="img" aria-label="Goodman 다이어그램 — 평균응력 대비 교번응력 피로 안전선, 재료별 한계 비교">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[640px] h-auto border border-border rounded bg-card" role="img" aria-label={en ? 'Goodman diagram — fatigue safe line of each material, mean stress against stress amplitude' : 'Goodman 다이어그램 — 평균응력 대비 교번응력 피로 안전선, 재료별 한계 비교'}>
         {/* axes */}
         <line x1={mL} y1={H - mB} x2={W - mR} y2={H - mB} stroke="oklch(0.5 0.04 250)" />
         <line x1={mL} y1={mT} x2={mL} y2={H - mB} stroke="oklch(0.5 0.04 250)" />
@@ -109,7 +111,7 @@ export default function GoodmanChart({ materials, series }: Props) {
         ))}
         {/* User point */}
         <circle cx={sx(sigmaM)} cy={sy(sigmaA)} r="6" fill="oklch(0.5 0.18 30)" stroke="white" strokeWidth="2" />
-        <text x={sx(sigmaM) + 9} y={sy(sigmaA) + 4} fontSize="10" fill="oklch(0.4 0.18 30)" fontWeight="bold">설계점</text>
+        <text x={sx(sigmaM) + 9} y={sy(sigmaA) + 4} fontSize="10" fill="oklch(0.4 0.18 30)" fontWeight="bold">{en ? 'Design point' : '설계점'}</text>
         {/* Axis titles */}
         <text x={W / 2} y={H - 2} textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_m  Mean stress (MPa)</text>
         <text x={12} y={H / 2} textAnchor="middle" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold" transform={`rotate(-90 12 ${H / 2})`}>σ_a  Stress amplitude (MPa)</text>
@@ -117,12 +119,12 @@ export default function GoodmanChart({ materials, series }: Props) {
 
       <div className="mt-3 overflow-x-auto">
         <table className="text-xs border-collapse w-full">
-          <thead className="bg-muted/50"><tr><th className="text-left p-1.5 font-semibold">Alloy</th><th className="text-right p-1.5 font-semibold">σ_y</th><th className="text-right p-1.5 font-semibold">σ_u</th><th className="text-right p-1.5 font-semibold">σ_f</th><th className="text-right p-1.5 font-semibold">SF</th><th className="p-1.5 font-semibold">상태</th></tr></thead>
+          <thead className="bg-muted/50"><tr><th className="text-left p-1.5 font-semibold">{en ? 'Material' : '재료'}</th><th className="text-right p-1.5 font-semibold">σ_y</th><th className="text-right p-1.5 font-semibold">σ_u</th><th className="text-right p-1.5 font-semibold">σ_f</th><th className="text-right p-1.5 font-semibold">SF</th><th className="p-1.5 font-semibold">{en ? 'Result' : '판정'}</th></tr></thead>
           <tbody>
             {rows.sort((a, b) => b.SF - a.SF).map(r => {
               const band = !isFinite(r.SF) ? 'safe' : r.SF >= 2 ? 'safe' : r.SF >= 1 ? 'caution' : 'danger';
               const color = band === 'safe' ? 'text-emerald-700' : band === 'caution' ? 'text-amber-700' : 'text-rose-700';
-              const label = band === 'safe' ? '✓ 안전' : band === 'caution' ? '⚠ 경계' : '✗ 파괴';
+              const label = en ? (band === 'safe' ? '✓ Safe' : band === 'caution' ? '⚠ Marginal' : '✗ Fails') : (band === 'safe' ? '✓ 안전' : band === 'caution' ? '⚠ 경계' : '✗ 파괴');
               return (
                 <tr key={r.id} className="border-b border-border/40">
                   <td className="p-1.5"><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: r.color }} />{r.name}</td>
@@ -139,15 +141,19 @@ export default function GoodmanChart({ materials, series }: Props) {
       </div>
       {rows.some(r => r.caution) && (
         <div className="mt-2 rounded border border-amber-300 bg-amber-50 p-2 text-[11px] text-amber-900 space-y-1" data-testid="goodman-fatigue-caution">
-          <p className="font-semibold">⚠ 표시한 재료는 이 안전율로 합격을 판정하지 마세요.</p>
-          {rows.filter(r => r.caution).map(r => (
+          <p className="font-semibold">{en ? '⚠ Do not accept the marked materials on this safety factor.' : '⚠ 표시한 재료는 이 안전율로 합격을 판정하지 마세요.'}</p>
+          {rows.filter(r => r.caution).map(r => en ? (
+            <p key={r.id}><b>{r.name}</b>: {r.caution!.origin && <>σ_f is {r.caution!.origin === 'handbook' ? 'a handbook value' : 'an estimate'}, not measured on LPBF. </>}
+              {r.caution!.range && <>LPBF papers measured {rangeText(r.caution!.range)} MPa{r.caution!.asBuilt && <>, and {rangeText(r.caution!.asBuilt)} MPa with the as-built surface</>}. </>}
+              {r.lowSF != null && isFinite(r.lowSF) && <>With the lowest machined-surface result, {r.low} MPa, SF is <b>{r.lowSF.toFixed(2)}</b>.</>}</p>
+          ) : (
             <p key={r.id}><b>{r.name}</b>: {r.caution!.origin && <>σ_f 가 {r.caution!.origin === 'handbook' ? '핸드북 대표값' : '추정값'}이며 LPBF 실측이 아닙니다. </>}
-              {r.caution!.range && <>LPBF 논문 실측은 {r.caution!.range[0]}–{r.caution!.range[1]} MPa{r.caution!.asBuilt && <>, As-built 표면은 {r.caution!.asBuilt[0]}–{r.caution!.asBuilt[1]} MPa</>} 입니다. </>}
+              {r.caution!.range && <>LPBF 논문 실측은 {rangeText(r.caution!.range)} MPa{r.caution!.asBuilt && <>, As-built 표면은 {rangeText(r.caution!.asBuilt)} MPa</>} 입니다. </>}
               {r.lowSF != null && isFinite(r.lowSF) && <>가공한 표면의 실측 하한 {r.low} MPa 로 계산하면 SF 는 <b>{r.lowSF.toFixed(2)}</b> 입니다.</>}</p>
           ))}
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground mt-2">σ_f 없는 alloy 는 σ_f ≈ 0.45·σy 근사 사용 (Shigley). σ_u 없으면 1.3·σy. <Link href="/guide/ch7#7.1" className="text-accent hover:underline">Guide 7.1 Basquin·Goodman →</Link></p>
+      <p className="text-[11px] text-muted-foreground mt-2">{en ? 'Without σ_f, σ_f ≈ 0.45·σy is used (Shigley); without σ_u, 1.3·σy. ' : 'σ_f 가 없는 재료는 σ_f ≈ 0.45·σy 로 어림합니다 (Shigley). σ_u 가 없으면 1.3·σy. '}<Link href="/guide/ch7#7.1" className="text-accent hover:underline">Guide 7.1 Basquin·Goodman →</Link></p>
     </div>
   );
 }

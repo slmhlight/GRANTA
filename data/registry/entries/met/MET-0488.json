@@ -83,11 +83,22 @@
       "provenance": "R214 σf 물리상한 보정 (≈0.45·UTS, medium): maraging 저 endurance ratio; 700 은 aged 값 soft 조건 오적용"
     },
     "impact_strength": {
-      "min": 10,
-      "max": 10,
-      "typical": 10,
-      "n": 1,
-      "confidence": "handbook",
+      "min": 35,
+      "max": 77,
+      "typical": 53,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:annealed (austenitic) (i×3.5)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 15,
+      "base_range": [
+        10,
+        22
+      ],
+      "factor": 3.5,
+      "condition": "annealed (austenitic)",
+      "model": "ht-multiplier:impact",
       "min_spec_value": 8,
       "min_spec_source": "ATI C-350 minimum",
       "spec_type": "typical"
@@ -285,7 +296,7 @@
   "hardness": 320,
   "thermal_conductivity": 19.7,
   "fatigue_strength": 495,
-  "impact_strength": 10,
+  "impact_strength": 53,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -301,6 +312,7 @@
     "Maraging Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 3,
   "max_service_temp": 400,
   "thermal_expansion": 10.3,
@@ -325,7 +337,6 @@
     "Co 12% — REACH SVHC 후보 (소비자 접촉 제품 제한)"
   ],
   "confidence_tier": "high",
-  "fatigue_estimated": true,
   "_corrections": {
     "aliases": {
       "from": [

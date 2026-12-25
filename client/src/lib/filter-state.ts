@@ -145,6 +145,14 @@ export function queryNeedsFullData(query: string | undefined): boolean {
   return false;
 }
 
+/** 지금 걸린 피로강도 하한(슬라이더·검색식 가운데 큰 쪽). 하한이 없으면 null. */
+export function fatigueFloor(f: FilterState): number | null {
+  const floors = parseQuery(f.query ?? '').constraints
+    .flatMap((c) => (isNumericConstraint(c) && c.prop === 'fatigue_strength' && (c.op === '>' || c.op === '>=') ? [c.value] : []));
+  if (f.fatigueStrengthRange) floors.push(f.fatigueStrengthRange[0]);
+  return floors.length ? Math.max(...floors) : null;
+}
+
 export function filterNeedsFullData(f: FilterState, sortKey?: string): boolean {
   if (sortKey && !SLIM_SORT_KEYS.has(sortKey)) return true;
   if (f.compositions.length || Object.values(f.compositionRanges).some(Boolean)) return true;

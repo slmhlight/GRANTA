@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 400,
-      "max": 400,
-      "typical": 400,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 540,
+      "typical": 470,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 6,
-      "max": 6,
-      "typical": 6,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 18,
+      "typical": 11,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -249,8 +251,8 @@
   "modulus": 207,
   "hardness": 370,
   "thermal_conductivity": 50,
-  "fatigue_strength": 400,
-  "impact_strength": 6,
+  "fatigue_strength": 470,
+  "impact_strength": 11,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -263,6 +265,7 @@
     "Rail Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

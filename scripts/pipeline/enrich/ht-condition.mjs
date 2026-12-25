@@ -24,7 +24,8 @@ export function htConditionMultiplier(m) {
   const ht = String(m.heat_treatment || '').toLowerCase();
   const sub = String(m.subcategory || '').toLowerCase();
   /* LPBF 데이터시트의 'Solution Age' 는 Solution treatment 뒤 Aging 까지 마친 상태다 — 그대로 두면 아래 규칙이 'solution' 만 보고 연한 상태로 읽는다. */
-  const combined = (full + ' ' + ht).replace(/solution\s*\+?\s*age\b/g, 'solution + aged');
+  const combined = (full + ' ' + ht).replace(/solution\s*\+?\s*age\b/g, 'solution + aged')
+    .replace(/\b\d{2,3}(?:\s*[-–~]\s*\d{2,3})?\s*(?=hbw?\b|hv\b)/g, '');   // 'Q+T 600 HBW' 의 600 은 템퍼링 온도가 아니라 경도다
 
   /* R155b — Aluminum detection at TOP. Spring steel regex `\b5\d{3}\b` 와 alloy steel `\b5\d{3}\b`
      이 AA 5xxx Al alloy 와 충돌 → 사전에 Al alloy 임을 식별하면 직접 Al branch 로 jump.
@@ -51,6 +52,8 @@ export function htConditionMultiplier(m) {
     if (/annealed(?!.*aged)/.test(combined)) return { f: 0.40, i: 3.50, k: 1.50, condTag: 'annealed (austenitic)' };
     if (/solution(?!.*aged)|solution treated$/.test(combined)) return { f: 0.45, i: 3.00, k: 1.45, condTag: 'solution treated' };
     if (/aged|maraged|sta\b|stat\b|hardened|peak/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'aged (peak strength)' };
+    // 시효 전의 as-built 는 석출이 없는 연한 마르텐사이트 — 용체화 상태와 같은 수준이다(EOS MS1 시트: 충격 as built 45 J, 시효 후 11 J).
+    if (/as-?built|as-?fab/.test(combined)) return { f: 0.45, i: 3.00, k: 1.45, condTag: 'as-built (unaged, soft martensite)' };
     return { f: 1.00, i: 1.00, k: 1.00, condTag: 'aged (assumed)' };
   }
 
@@ -78,7 +81,7 @@ export function htConditionMultiplier(m) {
         cast/SX γ′(IN-100/738/939·MAR-M·CMSX·PWA·René)는 defect-지배 피로라 물리가 달라 R218 에서 별도 block 으로 분리(아래). */
   // WROUGHT γ″/γ′ PH (718·706·740·783·X-750·Waspaloy·Nimonic·Udimet·Haynes 282/214) — R212 실측 보정 적용 대상.
   // 7\d{2} 중 cast 7xx(713·738·792)만 lookahead 로 제외 → 아래 cast block 이 선처리. 나머지 7xx 는 wrought.
-  if (/inconel\s*7(?!13|38|92)\d{2}|inconel\s*x[\s-]?7\d{2}|waspaloy|nimonic\s*(?:80|90|105|115|263)|udimet|haynes\s*282|haynes\s*214/.test(name)) {
+  if (/inconel\s*7(?!13|38|92)\d{2}|inconel\s*x[\s-]?7\d{2}|718\s*plus|waspaloy|nimonic\s*(?:80|90|105|115|263)|udimet|haynes\s*282|haynes\s*214/.test(name)) {
     if (/annealed(?!.*aged)/.test(combined)) return { f: 0.95, i: 1.50, k: 1.40, condTag: 'annealed' };
     if (/solution\s*(?:treated|annealed)(?!.*aged)|^solution$/.test(combined)) return { f: 0.92, i: 1.40, k: 1.30, condTag: 'solution treated' };
     if (/single\s*age|sta\b/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'STA single age' };

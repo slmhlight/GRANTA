@@ -716,9 +716,11 @@ const QUAL_MAP = {
   'c26800': { corrosion: 'Good', machinability: 'Good', weldability: 'Fair' },      // Yellow Brass 66Cu-34Zn — Zn fume LEV 필수
   'a205':   { corrosion: 'Poor', machinability: 'Good', weldability: 'Poor' },      // AA 2139 Al-Cu (aerospace) — fusion welding 거의 불가 (Cu-Mg-Si segregation, hot crack)
 };
+/* 합금 번호는 '—' 앞에만 있다 — 'Q+T 600 HBW' 의 600 이 Inconel 600 으로 읽히면 안 된다. */
+const gradeTokens = (name) => String(name).split(/\s+[—–]\s+/)[0].split(/[\s(),/]+/).filter((t) => /\d/.test(t));
 function qualFor(name) {
   const keys = new Set([norm(alloyOf(name)), norm(baseName(name))]);
-  for (const tok of String(name).split(/[\s(),/]+/)) if (/\d/.test(tok)) keys.add(norm(tok));
+  for (const tok of gradeTokens(name)) keys.add(norm(tok));
   for (const k of keys) if (QUAL_MAP[k]) return QUAL_MAP[k];
   return null;
 }
@@ -1199,6 +1201,9 @@ const ALLOY_FAT_IMPACT = {
   'custom475':   { fatigue: [660, 760, 860], impact: [8, 15, 24] },
 };
 
+/* 'tungsten' 은 순텅스텐 행이다 — 텅스텐을 합금 원소로 이름에 쓴 재료(H21 공구강·Ta-2.5W·소결 중합금)는 다른 재료다. */
+const isOtherAlloyOf = (key, name) => key === 'tungsten' && /tool|tantalum|\bta-|heavy alloy/.test(name);
+
 function alloyFatigueImpact(name) {
   if (!name) return null;
   // R199c — base name only (em-dash split) + hybrid match (short key word-boundary, long substring).
@@ -1210,7 +1215,7 @@ function alloyFatigueImpact(name) {
     if (kn.length <= 3) {
       const re = new RegExp('(^|[^a-z0-9])' + kn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])', 'i');
       if (re.test(orig)) return { ...ALLOY_FAT_IMPACT[k], _key: k };
-    } else if (matchesAlloyKey(orig, kn)) {
+    } else if (matchesAlloyKey(orig, kn) && !isOtherAlloyOf(kn, orig)) {
       return { ...ALLOY_FAT_IMPACT[k], _key: k };
     }
   }
@@ -1240,7 +1245,7 @@ function alloySpecificPhysicals(name) {
     if (kn.length <= 3) {
       const re = new RegExp('(^|[^a-z0-9])' + kn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])', 'i');
       if (re.test(orig)) return { ...ALLOY_SPECIFIC[k], _key: k };
-    } else if (matchesAlloyKey(orig, kn)) {
+    } else if (matchesAlloyKey(orig, kn) && !isOtherAlloyOf(kn, orig)) {
       return { ...ALLOY_SPECIFIC[k], _key: k };
     }
   }
@@ -1431,7 +1436,7 @@ const REAL_PROPS_ELEV_SRC = { 'haynes282': 'Haynes International H-3173F brochur
 const REAL_PROPS_ELEV_SRC_DEFAULT = '핸드북 typical — 개별 인용 미기재';
 function realPropsFor(name) {
   const keys = new Set([norm(alloyOf(name)), norm(baseName(name))]);
-  for (const tok of String(name).split(/[\s(),/]+/)) if (/\d/.test(tok)) keys.add(norm(tok));
+  for (const tok of gradeTokens(name)) keys.add(norm(tok));
   for (const k of keys) { const kk = REAL_ALIAS[k] || k; if (REAL_PROPS[kk]) return { ...REAL_PROPS[kk], _key: kk }; }
   return null;
 }
@@ -1852,6 +1857,34 @@ try { const addRaw = (JSON.parse(fs.readFileSync(path.join(DATA, 'alloy-addition
 // R39 — supplementary loader: `conditions[]` 가 있고 길이가 points 와 같으면 condition 별 row 로 분리.
 //        LPBF-Wrought pair 에서 Wrought 쪽 열처리 다양성 (Annealed / Solution / Aged / Q+T / STA / DSA …)
 //        을 살리기 위함. 없으면 기존 패턴 — 전체 통합 single row.
+/* 보충 자료의 fatigue·impact 배열은 합금의 [하한, 대표, 상한]이다 — 상태마다 하나씩 나눠 가지면 충격이 강도와 함께 오르는 거꾸로 된 값이 된다.
+   fi_basis 'span' 은 범위가 나열된 상태 전체를 덮는 자료: 상태의 UTS 위치로 범위 안에서 잡는다(충격은 강도와 반대 방향).
+   그 밖에는 기준 상태의 범위: 상태마다 열처리 계수가 다를 때만 계수를 곱한다. */
+function alloyRangeForState(s, ci) {
+  const out = {};
+  const states = s.points.map((_, i) => htConditionMultiplier({ name: s.name, heat_treatment: s.conditions[i], subcategory: s.subcategory }));
+  const uts = s.points.map((p) => p[2]);
+  const lo = Math.min(...uts), hi = Math.max(...uts);
+  for (const [field, prop, fk] of [['fatigue', 'fatigue_strength', 'f'], ['impact', 'impact_strength', 'i']]) {
+    const v = s[field];
+    if (!Array.isArray(v) || !v.length) continue;
+    if (s.fi_basis === 'span') {
+      const [min, max] = [Math.min(...v), Math.max(...v)];
+      const t = (uts[ci] - lo) / (hi - lo);
+      out[prop] = {
+        min, max, typical: Math.round(min + (max - min) * (field === 'fatigue' ? t : 1 - t)), n: 0, base_n: v.length, estimated: true, confidence: 'derived',
+        model: `strength-interp:${field}`, base_range: [min, max], provenance: `alloy-range ${min}–${max}, placed by state strength (UTS)`,
+      };
+      continue;
+    }
+    const factor = new Set(states.map((x) => x[fk])).size > 1 ? states[ci][fk] : 1;
+    const r = rangeFrom(v.map((x) => Math.round(x * factor)), 'handbook');
+    r.provenance = factor === 1 ? 'alloy-range' : `alloy-range × HT:${states[ci].condTag} (${fk}×${factor})`;
+    out[prop] = markHtDerived(r, v, factor, states[ci].condTag, field);
+  }
+  return out;
+}
+
 const supplementary = supRaw
   .filter((s) => AM_PROC.has(s.process) ? !(curatedAlias.has(norm(alloyOf(s.name))) || curatedAlias.has(norm(baseName(s.name)))) : true)
   .flatMap((s, idx) => {
@@ -1862,8 +1895,6 @@ const supplementary = supRaw
         const ranges = {};
         for (const p of NUM_PROPS) ranges[p] = null;
         PROP_ORDER.forEach((p, i) => { ranges[p] = rangeFrom([s.points[ci][i]]); });
-        if (Array.isArray(s.fatigue) && s.fatigue[ci] != null) ranges.fatigue_strength = rangeFrom([s.fatigue[ci]]);
-        if (Array.isArray(s.impact) && s.impact[ci] != null) ranges.impact_strength = rangeFrom([s.impact[ci]]);
         // R179 — short letter condition codes ("O") 를 표준 풀이로 변환. 사용자 R179: 'O' 보고 바로 떠올릴 수 없음.
         //        T-temper (T3/T6/T651/T73 등) + H-temper (H32/H321 등) 은 표준 코드 그대로 유지.
         let condDisplay = cond;
@@ -1877,6 +1908,7 @@ const supplementary = supRaw
           ranges, composition: s.composition || {}, sources: (s.ref_urls || []).map((u) => ({ label: `Datasheet ${ci + 1}`, url: u, verified: true })),
           points: [s.points[ci]],
           machinability: null, weldability: null, corrosion_resistance: null, industry_note: s.industry_note || null, meta: { reference: true, condition: condDisplay },
+          _alloyFI: alloyRangeForState(s, ci),
         };
       });
     }
@@ -3263,7 +3295,14 @@ for (const m of all) {
   // measured fatigue/impact/elevated-temp overrides for key alloys (take precedence over estimates)
   /* R129 — realProps lookup 도 HT multiplier 적용 (피크 baseline 가정).
             elevated_temp 은 HT-independent (온도 의존) → 그대로 유지. */
-  const rp = isPorousPM(m) ? null : realPropsFor(m.name);
+  const isMetal = m.category === 'Metal';
+  for (const [prop, r] of Object.entries(m._alloyFI || {})) {
+    m.ranges[prop] = r;
+    m[prop] = r.typical;
+    if (prop === 'fatigue_strength') m.fatigue_estimated = r.confidence === 'derived';
+  }
+  delete m._alloyFI;
+  const rp = isPorousPM(m) || !isMetal ? null : realPropsFor(m.name);
   if (rp) {
     const multRp = htConditionMultiplier(m);
     const rpTag = (multRp.condTag && (multRp.f !== 1 || multRp.i !== 1))
@@ -3292,7 +3331,7 @@ for (const m of all) {
   /* R109 — alloy-specific fatigue + impact (handbook) 적용. realPropsFor 없을 때만 (realPropsFor 는 핵심 11종 고정밀).
      R129 — HT condition multiplier 적용: peak-aged baseline 대비 condition-scaled.
             provenance 필드로 출처/조정 명시. */
-  const fi = isPorousPM(m) ? null : alloyFatigueImpact(m.name);
+  const fi = isPorousPM(m) || !(isMetal || /rohacell/i.test(m.name)) ? null : alloyFatigueImpact(m.name);
   if (fi) {
     const mult = htConditionMultiplier(m);
     const tag = (mult.condTag && (mult.f !== 1 || mult.i !== 1 || mult.k !== 1))
@@ -3301,7 +3340,7 @@ for (const m of all) {
     // fatigue: 기존이 없거나 derived (UTS×ratio) 이면 handbook 으로 덮어쓰기
     const fCur = m.ranges.fatigue_strength;
     // AUD N01 — realprops 값이 HT 계수로 'derived' 가 된 경우(model ht-multiplier)는 UTS 유도가 아니므로 덮어쓰지 않는다.
-    if (!fCur || (fCur.confidence === 'derived' && !String(fCur.model || '').startsWith('ht-multiplier')) || !(fCur.typical > 0)) {
+    if (!fCur || (fCur.confidence === 'derived' && !/^(?:ht-multiplier|strength-interp)/.test(String(fCur.model || ''))) || !(fCur.typical > 0)) {
       if (fi.fatigue) {
         const scaled = fi.fatigue.map((v) => Math.round(v * mult.f));
         m.ranges.fatigue_strength = rangeFrom(scaled, 'handbook');
@@ -3383,7 +3422,7 @@ for (const m of all) {
   }
   /* R108 — alloy-specific handbook values (1차 자료 ASM/MMPDS/Special Metals) 우선 적용.
      ALLOY_SPECIFIC 테이블 에 매치되면 confidence='handbook', 안 매치되면 class fallback (assignPhysicals). */
-  const sp = alloySpecificPhysicals(m.name);
+  const sp = isMetal || /rohacell/i.test(m.name) ? alloySpecificPhysicals(m.name) : null;
   /* R126 — Fallback range 차별화. handbook 은 정밀 (min=typical=max), 그 외 level 별 spread 적용 → ranges 의 min/max 가 신뢰도 구간 표시.
      handbook: ±0%, subfamily: ±15%, family: ±30%, class: ±50% (단방향 적용 — 음수 보정). */
   const SPREAD_BY_CONF = { handbook: 0, subfamily: 0.15, family: 0.30, class: 0.50, derived: 0.40 };

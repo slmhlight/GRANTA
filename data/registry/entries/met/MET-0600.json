@@ -79,12 +79,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 300,
-      "max": 440,
-      "typical": 370,
-      "n": 3,
+      "min": 296,
+      "typical": 296,
+      "max": 296,
       "confidence": "handbook",
-      "provenance": "alloy:monelk500"
+      "wrought_ref": true,
+      "provenance": "교정: Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
     },
     "impact_strength": {
       "min": 40,
@@ -216,63 +216,9 @@
   "points": [
     [
       8.46,
-      537.5,
-      755,
-      33,
-      179,
-      200,
-      17.5
-    ],
-    [
-      8.46,
       475,
       705,
       38,
-      179,
-      200,
-      17.5
-    ],
-    [
-      8.46,
-      540,
-      755,
-      32,
-      179,
-      null,
-      17.5
-    ],
-    [
-      8.46,
-      495,
-      710,
-      35,
-      179,
-      null,
-      17.5
-    ],
-    [
-      8.46,
-      535,
-      755,
-      33,
-      179,
-      null,
-      17.5
-    ],
-    [
-      8.46,
-      475,
-      705,
-      38,
-      179,
-      null,
-      17.5
-    ],
-    [
-      8.46,
-      420,
-      630,
-      44,
       179,
       200,
       17.5
@@ -356,7 +302,7 @@
     "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 370,
+  "fatigue_strength": 296,
   "density": 8.46,
   "yield_strength": 475,
   "uts": 705,
@@ -423,6 +369,88 @@
           "url": "https://www.eos.info/var/assets/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_K500/Material_DataSheet_EOS_NickelAlloyK500_en.pdf?v=9",
           "verified": true
         }
+      ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 300,
+        "max": 440,
+        "typical": 370,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:monelk500"
+      },
+      "had_scalar": true,
+      "val_scalar": 370
+    },
+    "_basis": "Aging 전 상태. 열간압연 봉(인장 99 ksi = 683 MPa)의 피로강도 43 ksi. 이전 값 370 MPa 는 Aging 재의 값이었다. 가공재 기준이라 적층 결함의 영향은 들어 있지 않다.",
+    "_src": "Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf",
+    "points": {
+      "from": [
+        [
+          8.46,
+          537.5,
+          755,
+          33,
+          179,
+          200,
+          17.5
+        ],
+        [
+          8.46,
+          475,
+          705,
+          38,
+          179,
+          200,
+          17.5
+        ],
+        [
+          8.46,
+          540,
+          755,
+          32,
+          179,
+          null,
+          17.5
+        ],
+        [
+          8.46,
+          495,
+          710,
+          35,
+          179,
+          null,
+          17.5
+        ],
+        [
+          8.46,
+          535,
+          755,
+          33,
+          179,
+          null,
+          17.5
+        ],
+        [
+          8.46,
+          475,
+          705,
+          38,
+          179,
+          null,
+          17.5
+        ],
+        [
+          8.46,
+          420,
+          630,
+          44,
+          179,
+          200,
+          17.5
+        ]
       ]
     }
   }

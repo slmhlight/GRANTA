@@ -105,7 +105,12 @@ export function RangeRow({
       ? `Model value — handbook base ${fmt(disp(htm!.base_value))}${htm!.base_range ? ` (${fmt(disp(htm!.base_range[0]))}–${fmt(disp(htm!.base_range[1]))})` : ''} ${dispUnit} × heat-treatment factor ${htm!.factor} (${htm!.condition}) = ${fmt(disp(typical))}. Not a measurement for this condition; the base is a handbook value for the peak/reference condition.`
       : `모델값 — 핸드북 기초값 ${fmt(disp(htm!.base_value))}${htm!.base_range ? ` (${fmt(disp(htm!.base_range[0]))}–${fmt(disp(htm!.base_range[1]))})` : ''} ${dispUnit} × 열처리 보정계수 ${htm!.factor} (${htm!.condition}) = ${fmt(disp(typical))}. 이 조건의 실측이 아니라 기준 조건 핸드북 값에 계수를 곱한 추정입니다.`)
     : null;
-  const derivedTip = htModelTip ?? (isPriceProp
+  const interpTip = String(htm?.model || '').startsWith('strength-interp') && htm?.base_range
+    ? (en
+      ? `Estimate — the source gives only an alloy range (${fmt(disp(htm.base_range[0]))}–${fmt(disp(htm.base_range[1]))} ${dispUnit}). This state is placed inside it by its strength; it was not tested on its own.`
+      : `추정값 — 자료에는 합금 전체의 범위(${fmt(disp(htm.base_range[0]))}–${fmt(disp(htm.base_range[1]))} ${dispUnit})만 있습니다. 이 상태의 강도에 맞춰 그 안에서 자리를 잡은 값이며, 이 상태를 시험한 값이 아닙니다.`)
+    : null;
+  const derivedTip = htModelTip ?? interpTip ?? (isPriceProp
     ? (en ? 'Calculated — base price × condition/form/grade multipliers (product of raw price)' : '계산값 — base price × condition/form/grade 배수 적용 (raw price 의 product)')
     : (isFatigueProp
       ? (fatigueRule
@@ -210,6 +215,17 @@ export function RangeRow({
 ${en ? 'Basis' : '근거'}: ${prov}` : ''}`}
           >
             {en ? 'est.' : '추정'}
+          </span>
+        )}
+        {range?.shared_state && (
+          <span
+            className="ml-1 text-[10px] px-1 py-px rounded bg-slate-100 text-slate-700 border border-slate-300 font-medium"
+            data-testid="shared-state"
+            title={en
+              ? 'One value for the alloy, shared by states whose strength differs. It does not mean heat treatment has no effect — no value for this state was found.'
+              : '강도가 다른 열처리 상태들이 함께 쓰는 합금 대표값입니다. 열처리 영향이 없다는 뜻이 아니라, 이 상태만의 근거가 없다는 뜻입니다.'}
+          >
+            {en ? 'all states' : '상태 공통'}
           </span>
         )}
         {/* E4 — 이 값 자체가 규격 하한임을 명시 (평균값 행과 섞이지 않도록) */}

@@ -77,15 +77,17 @@
       "min": 600,
       "max": 900,
       "typical": 700,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 12,
-      "max": 12,
+      "min": 8,
+      "max": 18,
       "typical": 12,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -261,6 +263,7 @@
     "Armor Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

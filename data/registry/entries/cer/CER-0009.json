@@ -59,68 +59,30 @@
       "confidence": "handbook"
     },
     "thermal_expansion": {
-      "min": 4.5,
-      "max": 4.5,
-      "typical": 4.5,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "min": 5.6,
+      "max": 5.6,
+      "typical": 5.6,
+      "n": 1,
+      "confidence": "handbook"
     },
     "max_service_temp": {
       "min": 700,
       "max": 850,
       "typical": 750,
       "n": 1,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "confidence": "handbook"
     },
-    "poisson_ratio": {
-      "min": 0.28,
-      "max": 0.28,
-      "typical": 0.28,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
-    "specific_heat": {
-      "min": 135,
-      "max": 135,
-      "typical": 135,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
-    "melting_point": {
-      "min": 3410,
-      "max": 3410,
-      "typical": 3410,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
+    "poisson_ratio": null,
+    "specific_heat": null,
+    "melting_point": null,
     "price_per_kg": {
-      "min": 70,
-      "max": 70,
-      "typical": 70,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "min": 55,
+      "max": 55,
+      "typical": 55,
+      "n": 1,
+      "confidence": "handbook"
     },
-    "electrical_conductivity": {
-      "min": 31,
-      "max": 31,
-      "typical": 31,
-      "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
+    "electrical_conductivity": null,
     "fracture_toughness": {
       "min": 16,
       "max": 16,
@@ -128,39 +90,22 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "fatigue_strength": {
-      "min": 200,
-      "max": 360,
-      "typical": 280,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
-    "impact_strength": {
-      "min": 2,
-      "max": 8,
-      "typical": 4,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
-    },
     "price_per_cm3": {
-      "min": 0.994,
-      "max": 0.994,
-      "typical": 0.994,
+      "min": 0.781,
+      "max": 0.781,
+      "typical": 0.781,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "derived"
     },
     "delivered_price_per_kg": {
-      "min": 105,
-      "max": 105,
-      "typical": 105,
+      "min": 82.5,
+      "max": 82.5,
+      "typical": 82.5,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 70 × condition 1 × form 1.5 × grade 1 = 105 USD/kg"
+      "provenance": "raw 55 × condition 1 × form 1.5 × grade 1 = 82.5 USD/kg"
     }
   },
   "composition": {
@@ -212,8 +157,8 @@
   "modulus": 580,
   "hardness": 1350,
   "thermal_conductivity": 65,
-  "fatigue_strength": 280,
-  "impact_strength": 4,
+  "fatigue_strength": null,
+  "impact_strength": null,
   "manufacturer": "Reference data",
   "process": "Sintered",
   "source": "Kennametal — Tungsten Carbide (WC-Co, 12%)",
@@ -224,27 +169,19 @@
     "Ceramic",
     "Carbide"
   ],
-  "fatigue_estimated": false,
-  "electrical_conductivity": 31,
-  "max_service_temp": 1700,
-  "thermal_expansion": 4.5,
-  "poisson_ratio": 0.28,
-  "specific_heat": 135,
-  "melting_point": 3410,
-  "price_per_kg": 70,
-  "price_per_cm3": 0.994,
   "machining_cost_factor": null,
   "ht_cost_factor": null,
   "price_condition_factor": 1,
   "price_form_factor": 1.5,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 105,
-  "total_cost_estimate": null,
+  "price_per_cm3": 0.781,
   "min_wall_thickness": 1.5,
   "surface_finish_typical": 3.2,
   "tolerance_class": "IT12-13",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
-  "industry_note": "WC-Co cemented carbide (cobalt binder). 6 wt% Co (K10): σf 2200 / E 630 / ρ 14.9 / HV 1700 / Tmax 1700°C (Co melt T) — 가장 hard + wear-resistant. 12 wt% Co (K30): σf 1750 / E 580 / ρ 14.2 / HV 1300 — tougher, less hard. 24% Co — 충격 우수. Mohs ~9. 가공 (sintered HIP). Cutting tool insert (lathe/mill), die (wire drawing, can-forming), rock drill bit, ball valve seat, 군용 KE penetrator core (W heavy alloy variant). ⚠ Co inhalation 발암성 (NIOSH carcinogen)."
+  "industry_note": "WC-Co cemented carbide (cobalt binder). 6 wt% Co (K10): σf 2200 / E 630 / ρ 14.9 / HV 1700 / Tmax 1700°C (Co melt T) — 가장 hard + wear-resistant. 12 wt% Co (K30): σf 1750 / E 580 / ρ 14.2 / HV 1300 — tougher, less hard. 24% Co — 충격 우수. Mohs ~9. 가공 (sintered HIP). Cutting tool insert (lathe/mill), die (wire drawing, can-forming), rock drill bit, ball valve seat, 군용 KE penetrator core (W heavy alloy variant). ⚠ Co inhalation 발암성 (NIOSH carcinogen).",
+  "price_per_kg": 55,
+  "delivered_price_per_kg": 82.5
 }

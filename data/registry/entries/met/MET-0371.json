@@ -74,12 +74,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 50,
-      "max": 76,
-      "typical": 63,
-      "n": 0,
+      "min": 83,
+      "typical": 83,
+      "max": 83,
       "confidence": "derived",
-      "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
+      "estimated": true,
+      "provenance": "교정: Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
     },
     "impact_strength": {
       "min": 40,
@@ -103,7 +103,7 @@
       "typical": 99,
       "max": 99,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)"
+      "provenance": "교정: Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300"
     },
     "max_service_temp": {
       "min": 212.5,
@@ -224,7 +224,7 @@
     "condition": "1/4H"
   },
   "fracture_toughness": 80,
-  "fatigue_strength": 63,
+  "fatigue_strength": 83,
   "density": 8.94,
   "yield_strength": 180,
   "uts": 250,
@@ -285,6 +285,19 @@
         }
       ]
     },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 50,
+        "max": 76,
+        "typical": 63,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
+      },
+      "had_scalar": true,
+      "val_scalar": 63
+    },
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
@@ -299,8 +312,8 @@
       "had_scalar": true,
       "val_scalar": 100
     },
-    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다.",
-    "_src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C)",
+    "_basis": "전기전도도와 열전도도는 Wiedemann–Franz 법칙으로 묶이는데 둘의 비가 물리 범위를 벗어나 있었다. 이름의 \"Phosphorus\" 가 인청동으로 읽혀 청동 계열값(15 %IACS · 융점 990 °C)을 물려받았다. 순동이다. 피로: 1/4 경질은 표에 없다. 풀림 11 ksi(76 MPa)와 반경질 13 ksi(90 MPa) 사이의 중간값으로 추정한다.",
+    "_src": "Copper Development Association alloys.copper.org C10300 (99 %IACS, 20 °C) · [피로] Copper Development Association — C10300 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C10300",
     "points": {
       "from": [
         [

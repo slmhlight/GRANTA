@@ -68,6 +68,13 @@
       "n": 2,
       "confidence": "handbook"
     },
+    "thermal_conductivity": {
+      "min": 70,
+      "typical": 70,
+      "max": 70,
+      "confidence": "handbook",
+      "provenance": "교정: SLM Solutions CuNi2SiCr As-built 14 %IACS · https://www.voxelmatters.com/cuni2sicr-slm-solutions-copper-powder/ · Materials & Design 2025 LPBF CuNi2SiCr 열처리 연구 · https://www.sciencedirect.com/science/article/pii/S0264127525006094"
+    },
     "fatigue_strength": {
       "min": 82,
       "max": 110,
@@ -93,6 +100,13 @@
       "estimated": false,
       "confidence": "handbook",
       "provenance": "alloy-specific KIC"
+    },
+    "electrical_conductivity": {
+      "min": 14,
+      "typical": 14,
+      "max": 14,
+      "confidence": "handbook",
+      "provenance": "교정: SLM Solutions CuNi2SiCr As-built 14 %IACS · https://www.voxelmatters.com/cuni2sicr-slm-solutions-copper-powder/ · Materials & Design 2025 LPBF CuNi2SiCr 열처리 연구 · https://www.sciencedirect.com/science/article/pii/S0264127525006094"
     },
     "max_service_temp": {
       "min": 480,
@@ -203,7 +217,7 @@
       35.5,
       130,
       85,
-      null
+      70
     ]
   ],
   "machinability": "Good",
@@ -260,6 +274,7 @@
   "elongation": 35.5,
   "modulus": 130,
   "hardness": 85,
+  "thermal_conductivity": 70,
   "impact_strength": 45,
   "manufacturer": "GE Additive",
   "process": "LPBF",
@@ -271,6 +286,7 @@
     "Copper-based"
   ],
   "fatigue_estimated": false,
+  "electrical_conductivity": 14,
   "max_service_temp": 480,
   "thermal_expansion": 16.5,
   "poisson_ratio": 0.34,
@@ -318,20 +334,6 @@
         }
       ]
     },
-    "thermal_conductivity": {
-      "had_range": true,
-      "val_range": {
-        "min": 200,
-        "max": 200,
-        "typical": 200,
-        "n": 1,
-        "confidence": "handbook"
-      },
-      "had_scalar": true,
-      "val_scalar": 200,
-      "range_pos": 6,
-      "scalar_pos": 29
-    },
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
@@ -344,12 +346,22 @@
         "provenance": "alloy:cuni2sicr"
       },
       "had_scalar": true,
-      "val_scalar": 50,
-      "range_pos": 9,
-      "scalar_pos": 36
+      "val_scalar": 50
     },
-    "_basis": "As-built 상태의 전도도를 준 제조사 자료가 없어 비운다. 40 %IACS·264–269 W/m·K 는 Solution + Aging 후 값이다.",
-    "_src": "Colibrium M2 Series 5 CuNi2SiCr CMDS (SOLN+AGE 만 수록)",
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": {
+        "min": 200,
+        "max": 200,
+        "typical": 200,
+        "n": 1,
+        "confidence": "handbook"
+      },
+      "had_scalar": true,
+      "val_scalar": 200
+    },
+    "_basis": "As-built 는 석출 전이라 열처리 상태(40 %IACS)보다 훨씬 낮다. 열전도도는 LPBF 시편 실측 약 70 W/m·K, 제조사 As-built 표기는 90 W/m·K 다.",
+    "_src": "SLM Solutions CuNi2SiCr As-built 14 %IACS · https://www.voxelmatters.com/cuni2sicr-slm-solutions-copper-powder/ · Materials & Design 2025 LPBF CuNi2SiCr 열처리 연구 · https://www.sciencedirect.com/science/article/pii/S0264127525006094",
     "points": {
       "from": [
         [

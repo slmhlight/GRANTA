@@ -31,7 +31,7 @@
       "typical": 7.76,
       "max": 7.76,
       "confidence": "handbook",
-      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
     },
     "yield_strength": {
       "min": 640,
@@ -59,7 +59,7 @@
       "typical": 195,
       "max": 195,
       "confidence": "handbook",
-      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf"
+      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
     },
     "hardness": {
       "min": 345,
@@ -68,7 +68,13 @@
       "n": 2,
       "confidence": "handbook"
     },
-    "thermal_conductivity": null,
+    "thermal_conductivity": {
+      "min": 14,
+      "typical": 14,
+      "max": 14,
+      "confidence": "handbook",
+      "provenance": "교정: Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php"
+    },
     "fatigue_strength": {
       "min": 280,
       "max": 406,
@@ -216,7 +222,7 @@
       15,
       195,
       345,
-      null
+      14
     ]
   ],
   "machinability": "Fair",
@@ -273,7 +279,7 @@
   "elongation": 15,
   "modulus": 195,
   "hardness": 345,
-  "thermal_conductivity": null,
+  "thermal_conductivity": 14,
   "impact_strength": 39,
   "manufacturer": "GE Additive",
   "process": "LPBF",
@@ -327,6 +333,12 @@
         }
       ]
     },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
     "density": {
       "had_range": true,
       "val_range": null,
@@ -339,8 +351,8 @@
       "had_scalar": true,
       "val_scalar": null
     },
-    "_basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도.",
-    "_src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf",
+    "_basis": "CR-PH — 제조사가 조성을 'PH 13-8 Mo(1.4534)에 가깝다'고만 밝히고 물리 상수(탄성계수 칸 '---')를 주지 않는다. 그 기준 합금의 물리 상수를 쓴다: ρ 7.76 g/cm³ · E 28.3×10⁶ psi(195.1 GPa). 조성이 정확히 같다는 보증은 아니므로 handbook 신뢰도. 열전도도: 같은 성분인 PH 13-8 Mo 가공재의 100 °C 값. LPBF 시편을 잰 값이 아니다.",
+    "_src": "Colibrium M2 Series 5 Tool Steel CR-PH CMDS RevC 2024-11 'Powder Chemistry' · Carpenter 13-8Mo datasheet, Physical Properties · https://www.carpentertechnology.com/hubfs/Data%20Sheets/13-8Mo_Datasheet.pdf · [열전도도] High Temp Metals PH 13-8 Mo technical data · https://www.hightempmetals.com/techdata/hitemp13-8MOdata.php",
     "points": {
       "from": [
         [

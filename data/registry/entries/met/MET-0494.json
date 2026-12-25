@@ -74,20 +74,40 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 450,
-      "max": 620,
-      "typical": 535,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:inconel718"
+      "min": 428,
+      "max": 589,
+      "typical": 508,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 535,
+      "base_range": [
+        450,
+        620
+      ],
+      "factor": 0.95,
+      "condition": "annealed",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 30,
-      "max": 50,
-      "typical": 40,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:inconel718"
+      "min": 45,
+      "max": 75,
+      "typical": 60,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 40,
+      "base_range": [
+        30,
+        50
+      ],
+      "factor": 1.5,
+      "condition": "annealed",
+      "model": "ht-multiplier:impact"
     },
     "electrical_conductivity": {
       "min": 0.91,
@@ -236,8 +256,8 @@
   "modulus": 209,
   "hardness": 280,
   "thermal_conductivity": 11.4,
-  "fatigue_strength": 535,
-  "impact_strength": 40,
+  "fatigue_strength": 508,
+  "impact_strength": 60,
   "manufacturer": "ATI (Allegheny Technologies)",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -254,7 +274,7 @@
     "Nickel-based",
     "Superalloy"
   ],
-  "fatigue_estimated": false,
+  "fatigue_estimated": true,
   "electrical_conductivity": 1.3,
   "max_service_temp": 704,
   "thermal_expansion": 13,

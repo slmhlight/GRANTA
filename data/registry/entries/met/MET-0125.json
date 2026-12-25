@@ -80,17 +80,19 @@
     },
     "fatigue_strength": {
       "min": 165,
-      "max": 165,
-      "typical": 165,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 225,
+      "typical": 195,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 12,
-      "max": 12,
-      "typical": 12,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 28,
+      "typical": 18,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 30,
@@ -246,6 +248,7 @@
     ]
   },
   "fracture_toughness": 30,
+  "fatigue_strength": 195,
   "density": 2.63,
   "yield_strength": 470,
   "uts": 520,
@@ -253,8 +256,7 @@
   "modulus": 78,
   "hardness": 177,
   "thermal_conductivity": 95,
-  "fatigue_strength": 165,
-  "impact_strength": 12,
+  "impact_strength": 18,
   "manufacturer": "Arconic (Al-Li)",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -267,6 +269,7 @@
     "Aluminum - Lithium",
     "Aluminum-based"
   ],
+  "fatigue_estimated": false,
   "max_service_temp": 175,
   "thermal_expansion": 21.6,
   "poisson_ratio": 0.33,

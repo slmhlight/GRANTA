@@ -75,17 +75,33 @@
     },
     "fatigue_strength": {
       "min": 260,
-      "max": 260,
+      "max": 350,
       "typical": 260,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        260,
+        350
+      ],
+      "provenance": "alloy-range 260–350, placed by state strength (UTS)"
     },
     "impact_strength": {
       "min": 15,
-      "max": 15,
-      "typical": 15,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 40,
+      "typical": 40,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        15,
+        40
+      ],
+      "provenance": "alloy-range 15–40, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 44,
@@ -248,6 +264,7 @@
     ]
   },
   "fracture_toughness": 60.5,
+  "fatigue_strength": 260,
   "density": 7.85,
   "yield_strength": 400,
   "uts": 667,
@@ -255,8 +272,7 @@
   "modulus": 207,
   "hardness": 197,
   "thermal_conductivity": 50,
-  "fatigue_strength": 260,
-  "impact_strength": 15,
+  "impact_strength": 40,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -268,6 +284,7 @@
     "Carbon Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 14,
   "max_service_temp": 540,
   "thermal_expansion": 11.5,

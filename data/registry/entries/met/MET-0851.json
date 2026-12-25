@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 180,
-      "max": 180,
-      "typical": 180,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 240,
+      "typical": 210,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 25,
-      "max": 25,
-      "typical": 25,
-      "n": 1,
+      "max": 60,
+      "typical": 40,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 20,
       "min_spec_source": "ASTM A572/A588 minimum",
       "spec_type": "typical"
@@ -252,8 +254,8 @@
   "modulus": 200,
   "hardness": 155,
   "thermal_conductivity": 50,
-  "fatigue_strength": 180,
-  "impact_strength": 25,
+  "fatigue_strength": 210,
+  "impact_strength": 40,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -267,6 +269,7 @@
     "Structural Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

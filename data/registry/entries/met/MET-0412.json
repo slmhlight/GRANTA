@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 240,
-      "max": 240,
-      "typical": 240,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 330,
+      "typical": 285,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 10,
-      "max": 10,
-      "typical": 10,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 28,
+      "typical": 18,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 40,
@@ -228,6 +230,7 @@
     "condition": "As-cast (CC333G / CuAl10Fe5Ni4)"
   },
   "fracture_toughness": 60,
+  "fatigue_strength": 285,
   "density": 7.6,
   "yield_strength": 275,
   "uts": 670,
@@ -235,8 +238,7 @@
   "modulus": 112,
   "hardness": 160,
   "thermal_conductivity": 41,
-  "fatigue_strength": 240,
-  "impact_strength": 10,
+  "impact_strength": 18,
   "manufacturer": "Reference data",
   "process": "Cast",
   "source": "Datasheet 1",
@@ -249,6 +251,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 7.5,
   "max_service_temp": 250,
   "thermal_expansion": 17.5,

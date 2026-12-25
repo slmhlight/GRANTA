@@ -239,6 +239,10 @@ export interface PropertyRange {
   /** A3 철강/D04 — 규격 하한 선언의 원문 대조 기록(무엇을 확인했는가)·대조일. */
   basis_note?: string;
   basis_verified?: string;
+  /** 같은 합금의 강도가 다른 열처리 상태들이 함께 쓰는 값 — 이 상태를 시험한 근거가 없다. */
+  shared_state?: boolean;
+  /** 이 상태에 맞춰 고쳤지만 가공재를 시험한 값. */
+  wrought_ref?: boolean;
   /** E4 — basis 의 근거 규격 (예: "ASTM A240/A240M", "EN 10025-2"). min-spec 표의 std. */
   basis_source?: string;
 }

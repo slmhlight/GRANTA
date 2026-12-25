@@ -74,18 +74,20 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 770,
-      "max": 770,
+      "min": 700,
+      "max": 840,
       "typical": 770,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 15,
+      "min": 10,
+      "max": 22,
       "typical": 15,
-      "n": 1,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 8,
       "min_spec_source": "ATI C-350 minimum",
       "spec_type": "typical"
@@ -290,6 +292,7 @@
     "Maraging Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 3,
   "max_service_temp": 400,
   "thermal_expansion": 10.3,

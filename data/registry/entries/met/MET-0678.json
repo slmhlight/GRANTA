@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 180,
-      "max": 180,
-      "typical": 180,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 260,
+      "typical": 220,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 27,
-      "max": 27,
-      "typical": 27,
-      "n": 1,
+      "max": 130,
+      "typical": 70,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 27,
       "min_spec_source": "ABS class minimum at -40°C (vs typical 70 J)",
       "spec_type": "typical"
@@ -272,8 +274,8 @@
   "modulus": 206,
   "hardness": 175,
   "thermal_conductivity": 40,
-  "fatigue_strength": 180,
-  "impact_strength": 27,
+  "fatigue_strength": 220,
+  "impact_strength": 70,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -283,6 +285,7 @@
     "Shipbuilding Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

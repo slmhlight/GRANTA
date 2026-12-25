@@ -80,17 +80,33 @@
     },
     "fatigue_strength": {
       "min": 85,
-      "max": 85,
+      "max": 135,
       "typical": 85,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        85,
+        135
+      ],
+      "provenance": "alloy-range 85–135, placed by state strength (UTS)"
     },
     "impact_strength": {
       "min": 20,
-      "max": 20,
-      "typical": 20,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 45,
+      "typical": 45,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        20,
+        45
+      ],
+      "provenance": "alloy-range 20–45, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 57,
@@ -246,6 +262,7 @@
     "_r173_note_applied": true
   },
   "fracture_toughness": 57,
+  "fatigue_strength": 85,
   "density": 2.69,
   "yield_strength": 87,
   "uts": 237,
@@ -253,8 +270,7 @@
   "modulus": 71.8,
   "hardness": 68,
   "thermal_conductivity": 134,
-  "fatigue_strength": 85,
-  "impact_strength": 20,
+  "impact_strength": 45,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -269,6 +285,7 @@
     "Aluminum - Mg Alloys (5xxx)",
     "Aluminum-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 34,
   "max_service_temp": 200,
   "thermal_expansion": 23.7,

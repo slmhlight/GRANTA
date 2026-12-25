@@ -88,22 +88,21 @@
       "confidence": "measured"
     },
     "fracture_toughness": {
-      "min": 8,
-      "max": 8,
-      "typical": 8,
+      "min": 25,
+      "max": 50,
+      "typical": 35,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy-specific KIC"
+      "confidence": "class",
+      "provenance": "class:ASM Vol.2 Refractory"
     },
     "electrical_conductivity": {
-      "min": 31,
-      "max": 31,
+      "min": 15.5,
+      "max": 46.5,
       "typical": 31,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "max_service_temp": {
       "min": 500,
@@ -112,34 +111,34 @@
       "n": 1,
       "estimated": false,
       "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "provenance": "handbook:Plansee Densimet datasheet"
     },
     "thermal_expansion": {
-      "min": 4.5,
-      "max": 4.5,
+      "min": 2.25,
+      "max": 6.75,
       "typical": 4.5,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "poisson_ratio": {
-      "min": 0.28,
-      "max": 0.28,
-      "typical": 0.28,
+      "min": 0.26,
+      "max": 0.34,
+      "typical": 0.3,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "specific_heat": {
-      "min": 135,
-      "max": 135,
+      "min": 67.5,
+      "max": 202.5,
       "typical": 135,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "melting_point": {
       "min": 1465,
@@ -149,22 +148,22 @@
       "provenance": "교정: W-Ni-Fe 액상소결 문헌 — 공정 Ni-Fe-W 액상이 1465°C 에서 형성(소결 1460~1520°C 수행) · Total Materia W-Ni-Fe LPS"
     },
     "price_per_kg": {
-      "min": 70,
-      "max": 70,
+      "min": 35,
+      "max": 105,
       "typical": 70,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "price_per_cm3": {
-      "min": 1.2005,
-      "max": 1.2005,
+      "min": 0.6002,
+      "max": 1.8007,
       "typical": 1.2005,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy:tungsten"
+      "estimated": true,
+      "confidence": "class",
+      "provenance": "class:Refractory"
     },
     "delivered_price_per_kg": {
       "min": 105,
@@ -228,7 +227,7 @@
       }
     ]
   },
-  "fracture_toughness": 8,
+  "fracture_toughness": 35,
   "density": 17.15,
   "yield_strength": 960,
   "uts": 1152,
@@ -247,9 +246,9 @@
     "Refractory"
   ],
   "electrical_conductivity": 31,
-  "max_service_temp": 1700,
+  "max_service_temp": 1000,
   "thermal_expansion": 4.5,
-  "poisson_ratio": 0.28,
+  "poisson_ratio": 0.3,
   "specific_heat": 135,
   "melting_point": 1465,
   "price_per_kg": 70,
@@ -305,13 +304,13 @@
     "melting_point": {
       "had_range": true,
       "val_range": {
-        "min": 3410,
-        "max": 3410,
+        "min": 1705,
+        "max": 5115,
         "typical": 3410,
         "n": 0,
-        "estimated": false,
-        "confidence": "handbook",
-        "provenance": "alloy:tungsten"
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Refractory"
       },
       "had_scalar": true,
       "val_scalar": 3410

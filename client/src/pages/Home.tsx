@@ -41,7 +41,7 @@ import { ScenarioDialog } from '@/components/ScenarioDialog';
 import { ScenarioCompareSheet } from '@/components/ScenarioCompareSheet';
 import OnboardingTour from '@/components/OnboardingTour';
 import type { FilterState } from '@/hooks/useMaterialFilter';
-import { filterNeedsFullData } from '@/lib/filter-state';   // R08 — 샤드 전용 필터 시 전 샤드 로드
+import { fatigueFloor, filterNeedsFullData } from '@/lib/filter-state';   // R08 — 샤드 전용 필터 시 전 샤드 로드
 import { resolveDirectHit } from '@/lib/direct-hit';   // R226e/C4 — 추출된 direct-hit 검색 (normalize·extractTokens·shop-dict 포함)
 import { loadUnitSystem, saveUnitSystem, type UnitSystem } from '@/lib/unit-convert';
 import { UnitSystemContext } from '@/lib/unit-context';   // AUD F01 — 표·상세·비교가 같은 단위계를 읽는다
@@ -1033,6 +1033,7 @@ export default function Home() {
                 onResetFilters={resetFilters}
                 activeFilterCount={activeFilterCount}
                 searchQuery={filters.search}
+                fatigueMin={fatigueFloor(filters)}
               />
             )}
             {viewMode === 'cards' && (
@@ -1045,6 +1046,7 @@ export default function Home() {
                 onResetFilters={resetFilters}
                 activeFilterCount={activeFilterCount}
                 searchQuery={filters.search}
+                fatigueMin={fatigueFloor(filters)}
               />
             )}
             {viewMode === 'ashby' && (

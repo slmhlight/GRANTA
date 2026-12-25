@@ -88,10 +88,11 @@
     },
     "impact_strength": {
       "min": 80,
-      "max": 80,
-      "typical": 80,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 200,
+      "typical": 130,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 220,
@@ -248,6 +249,7 @@
     ]
   },
   "fracture_toughness": 220,
+  "fatigue_strength": 240,
   "density": 7.91,
   "yield_strength": 241,
   "uts": 586,
@@ -255,8 +257,7 @@
   "modulus": 193,
   "hardness": 150,
   "thermal_conductivity": 16,
-  "fatigue_strength": 240,
-  "impact_strength": 80,
+  "impact_strength": 130,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "AK Steel/Outokumpu — Stainless Steel 304 (1.4301)",

@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 220,
-      "max": 220,
-      "typical": 220,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 320,
+      "typical": 270,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 4,
-      "max": 4,
-      "typical": 4,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 12,
+      "typical": 8,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -239,8 +241,8 @@
   "modulus": 168,
   "hardness": 280,
   "thermal_conductivity": 33,
-  "fatigue_strength": 220,
-  "impact_strength": 4,
+  "fatigue_strength": 270,
+  "impact_strength": 8,
   "manufacturer": "Reference data",
   "process": "Cast",
   "source": "Datasheet 1",
@@ -250,6 +252,7 @@
     "Cast Iron",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 5,
   "max_service_temp": 400,
   "thermal_expansion": 11,

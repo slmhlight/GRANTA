@@ -74,18 +74,34 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 260,
-      "max": 260,
-      "typical": 260,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 225,
+      "max": 295,
+      "typical": 295,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:fatigue",
+      "base_range": [
+        225,
+        295
+      ],
+      "provenance": "alloy-range 225–295, placed by state strength (UTS)"
     },
     "impact_strength": {
-      "min": 18,
-      "max": 18,
-      "typical": 18,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 12,
+      "max": 25,
+      "typical": 12,
+      "n": 0,
+      "base_n": 3,
+      "estimated": true,
+      "confidence": "derived",
+      "model": "strength-interp:impact",
+      "base_range": [
+        12,
+        25
+      ],
+      "provenance": "alloy-range 12–25, placed by state strength (UTS)"
     },
     "fracture_toughness": {
       "min": 80,
@@ -240,8 +256,8 @@
   "modulus": 210,
   "hardness": 470,
   "thermal_conductivity": 30,
-  "fatigue_strength": 260,
-  "impact_strength": 18,
+  "fatigue_strength": 295,
+  "impact_strength": 12,
   "manufacturer": "ArcelorMittal (Usibor)",
   "process": "Wrought",
   "source": "Datasheet 2",
@@ -253,6 +269,7 @@
     "Press-Hardening Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 8,
   "max_service_temp": 450,
   "thermal_expansion": 12,

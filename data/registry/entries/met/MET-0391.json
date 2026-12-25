@@ -71,15 +71,14 @@
       "typical": 189,
       "max": 189,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
     },
     "fatigue_strength": {
-      "min": 70,
-      "max": 130,
-      "typical": 95,
-      "n": 0,
+      "min": 159,
+      "typical": 159,
+      "max": 159,
       "confidence": "handbook",
-      "provenance": "handbook:hand-verified override — Red Brass (C21000/C22000/C23000) — handbook σf ~95 MPa annealed. CSV의 28-30 mock 정정."
+      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
     },
     "impact_strength": {
       "min": 22,
@@ -120,7 +119,7 @@
       "typical": 44,
       "max": 44,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
     },
     "max_service_temp": {
       "min": 150,
@@ -136,7 +135,7 @@
       "typical": 18.4,
       "max": 18.4,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
     },
     "poisson_ratio": {
       "min": 0.31,
@@ -161,7 +160,7 @@
       "typical": 1043,
       "max": 1043,
       "confidence": "handbook",
-      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000"
+      "provenance": "교정: Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000"
     },
     "price_per_kg": {
       "min": 7.65,
@@ -251,7 +250,7 @@
     ]
   },
   "fracture_toughness": 41.3,
-  "fatigue_strength": 95,
+  "fatigue_strength": 159,
   "density": 8.8,
   "yield_strength": 360,
   "uts": 410,
@@ -307,6 +306,19 @@
         "commercial bronze"
       ]
     },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 70,
+        "max": 130,
+        "typical": 95,
+        "n": 0,
+        "confidence": "handbook",
+        "provenance": "handbook:hand-verified override — Red Brass (C21000/C22000/C23000) — handbook σf ~95 MPa annealed. CSV의 28-30 mock 정정."
+      },
+      "had_scalar": true,
+      "val_scalar": 95
+    },
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
@@ -361,8 +373,8 @@
       "had_scalar": true,
       "val_scalar": 930
     },
-    "_basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C.",
-    "_src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000",
+    "_basis": "C22000 CDA 표준값 — 전기전도 44 %IACS, 열전도 189 W/m·K, 열팽창 18.4×10⁻⁶/K(20–300 °C), 액상선 1043 °C. 피로: 경질 H04(인장 61 ksi)의 피로강도 23 ksi. 이전 값 95 MPa 는 풀림 상태의 값이었다.",
+    "_src": "Copper Development Association C22000 · https://alloys.copper.org/alloy/C22000 · [피로] Copper Development Association — C22000 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C22000",
     "points": {
       "from": [
         [

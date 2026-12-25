@@ -75,17 +75,19 @@
     },
     "fatigue_strength": {
       "min": 200,
-      "max": 200,
-      "typical": 200,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 280,
+      "typical": 240,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 80,
-      "max": 80,
-      "typical": 80,
-      "n": 1,
+      "max": 180,
+      "typical": 130,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 40,
       "min_spec_source": "API 5L PSL2 minimum",
       "spec_type": "typical"
@@ -252,8 +254,8 @@
   "modulus": 210,
   "hardness": 180,
   "thermal_conductivity": 45,
-  "fatigue_strength": 200,
-  "impact_strength": 80,
+  "fatigue_strength": 240,
+  "impact_strength": 130,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",
@@ -265,6 +267,7 @@
     "Pipeline Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 9,
   "max_service_temp": 450,
   "thermal_expansion": 11.7,

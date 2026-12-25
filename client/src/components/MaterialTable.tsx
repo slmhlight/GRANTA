@@ -13,6 +13,7 @@ import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/material
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
 import { searchRank } from '@/hooks/useMaterialFilter';   // AUD R09
 import { familyColor } from '@/lib/material-colors';
+import { FatigueListNotice, FatigueMark } from '@/components/FatigueMark';
 import { useLang } from '@/lib/i18n';   // AUD F23 — 접근성 이름·툴팁 EN
 
 interface MaterialTableProps {
@@ -30,6 +31,8 @@ interface MaterialTableProps {
   onResetFilters?: () => void;
   activeFilterCount?: number;
   searchQuery?: string;
+  /** 걸려 있는 피로강도 하한 — 있으면 LPBF 재료에 피로 경고를 붙인다. */
+  fatigueMin?: number | null;
 }
 
 const PAGE_SIZE = 50;
@@ -85,6 +88,7 @@ export function MaterialTable({
   onResetFilters,
   activeFilterCount,
   searchQuery,
+  fatigueMin = null,
 }: MaterialTableProps) {
   const sys = useUnitSystem();   // AUD F01 — 헤더 단위·숫자 열이 현재 단위계를 따른다
   const en = useLang().lang === 'en';   // AUD F23 — 접근성 이름·툴팁
@@ -160,6 +164,7 @@ export function MaterialTable({
 
   return (
     <div className="flex flex-col h-full">
+      {fatigueMin != null && <FatigueListNotice materials={materials} required={fatigueMin} />}
       {/* Table */}
       <div className="flex-1 overflow-auto">
         <table className="w-full text-xs border-collapse" style={tableStyle} role="grid" aria-label={en ? 'Material list (select row: Enter · move: ↑↓)' : '재료 목록 (행 선택: Enter · 이동: ↑↓)'}>
@@ -283,6 +288,7 @@ export function MaterialTable({
                         {/* AUD R09 잔여 — 부분수열(오타 보정) 일치는 '유사' 로 구별 (정확 일치가 없을 때만 나온다). */}
                         {(() => { const sr = searchQuery ? searchRank.get(m.id) : undefined; return sr && sr.rank >= 2 ? <span className="ml-1 text-[9px] px-1 rounded bg-amber-50 text-amber-700 border border-amber-200 align-middle" title={en ? 'Approximate match — the query letters appear in order in the name (no exact match found)' : '유사 일치 — 검색어 글자가 이름에 순서대로 포함 (정확 일치 없음)'}>{en ? '~ similar' : '~ 유사'}</span> : null; })()}
                       </span>
+                      {fatigueMin != null && <span className="flex-shrink-0"><FatigueMark m={m} required={fatigueMin} /></span>}
                     </div>
                   </td>
 

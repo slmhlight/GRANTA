@@ -26,7 +26,14 @@
   ],
   "heat_treatment": "Heat-Treated 500°C",
   "ranges": {
-    "density": null,
+    "density": {
+      "min": 8.91,
+      "typical": 8.91,
+      "max": 8.91,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
+    },
     "yield_strength": {
       "min": 725,
       "max": 725,
@@ -50,7 +57,14 @@
     },
     "modulus": null,
     "hardness": null,
-    "thermal_conductivity": null,
+    "thermal_conductivity": {
+      "min": 256,
+      "typical": 256,
+      "max": 256,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
+    },
     "fatigue_strength": {
       "min": 203,
       "max": 305,
@@ -68,12 +82,20 @@
       "confidence": "class",
       "provenance": "class:Cu-Cr-Zr / Cu-Ni-Si-Cr family"
     },
+    "melting_point": {
+      "min": 1077,
+      "typical": 1077,
+      "max": 1077,
+      "confidence": "derived",
+      "estimated": true,
+      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
+    },
     "electrical_conductivity": {
       "min": 61,
       "typical": 61,
       "max": 61,
       "confidence": "handbook",
-      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf"
+      "provenance": "교정: 3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)"
     }
   },
   "composition": {
@@ -103,13 +125,13 @@
   ],
   "points": [
     [
-      null,
+      8.91,
       725,
       790,
       11,
       null,
       null,
-      null
+      256
     ]
   ],
   "machinability": null,
@@ -149,13 +171,13 @@
   },
   "fracture_toughness": 60,
   "fatigue_strength": 254,
-  "density": null,
+  "density": 8.91,
   "yield_strength": 725,
   "uts": 790,
   "elongation": 11,
   "modulus": null,
   "hardness": null,
-  "thermal_conductivity": null,
+  "thermal_conductivity": 256,
   "impact_strength": null,
   "manufacturer": "3D Systems",
   "process": "LPBF",
@@ -177,6 +199,7 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "medium",
+  "melting_point": 1077,
   "electrical_conductivity": 61,
   "_corrections": {
     "composition": {
@@ -204,12 +227,28 @@
         }
       ]
     },
+    "thermal_conductivity": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "density": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "melting_point": {
+      "had_range": false,
+      "had_scalar": false
+    },
     "electrical_conductivity": {
       "had_range": false,
       "had_scalar": false
     },
-    "_basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다.",
-    "_src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf",
+    "_basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다. 열전도도 · 밀도 · 녹는점: 열전도도는 시트의 700 °C 열처리 쌍(390 W/m·K · 93 %IACS) 비율로 이 상태의 61 %IACS 를 환산했다. 밀도는 Cu 97.6 · Cr 2.4 질량비의 혼합 법칙 계산값, 녹는점은 녹기 시작하는 Cu–Cr 공정 온도(1076.6 °C).",
+    "_src": "3D Systems Certified CuCr2.4 (A) Material Datasheet 3DS-10126A — Heat treatment 500 °C, Electrical conductivity ~61 %IACS · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · [열전도도 · 밀도 · 녹는점] 3D Systems Certified CuCr2.4 (A) datasheet 3DS-10126A · https://www.3dsystems.com/sites/default/files/2023-05/3d-systems-certified-cucr2-usen-2023-04-26-a-print_0.pdf · Cu–Cr 상태도(ASM Alloy Phase Diagrams)",
     "points": {
       "from": [
         [

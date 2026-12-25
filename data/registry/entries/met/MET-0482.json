@@ -74,18 +74,20 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 870,
+      "min": 768,
       "max": 870,
-      "typical": 870,
-      "n": 1,
-      "confidence": "handbook"
+      "typical": 816,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "impact_strength": {
-      "min": 28,
+      "min": 12,
       "max": 28,
-      "typical": 28,
-      "n": 1,
+      "typical": 18,
+      "n": 3,
       "confidence": "handbook",
+      "provenance": "alloy-range",
       "min_spec_value": 12,
       "min_spec_source": "AMS 6514 minimum",
       "spec_type": "typical"
@@ -265,8 +267,8 @@
   "modulus": 190,
   "hardness": 540,
   "thermal_conductivity": 25.5,
-  "fatigue_strength": 870,
-  "impact_strength": 28,
+  "fatigue_strength": 816,
+  "impact_strength": 18,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Carpenter Technology — VascoMax C300 (Maraging 300)",
@@ -280,6 +282,7 @@
     "Maraging Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": false,
   "electrical_conductivity": 3,
   "max_service_temp": 480,
   "thermal_expansion": 10.1,

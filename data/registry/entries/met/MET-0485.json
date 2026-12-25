@@ -77,15 +77,28 @@
       "min": 380,
       "max": 540,
       "typical": 460,
-      "n": 1,
-      "confidence": "handbook"
+      "n": 0,
+      "confidence": "handbook",
+      "provenance": "handbook:hand-verified override — Maraging 300 annealed / solution treated — σf ~460 (peak aged 700+). CSV의 768/816 mock peak값 정정.",
+      "estimated": false
     },
     "impact_strength": {
-      "min": 18,
-      "max": 18,
-      "typical": 18,
-      "n": 1,
-      "confidence": "handbook",
+      "min": 36,
+      "max": 84,
+      "typical": 54,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:solution treated (i×3)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 18,
+      "base_range": [
+        12,
+        28
+      ],
+      "factor": 3,
+      "condition": "solution treated",
+      "model": "ht-multiplier:impact",
       "min_spec_value": 12,
       "min_spec_source": "AMS 6514 minimum",
       "spec_type": "typical"
@@ -270,7 +283,7 @@
   "hardness": 310,
   "thermal_conductivity": 25.5,
   "fatigue_strength": 460,
-  "impact_strength": 18,
+  "impact_strength": 54,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Carpenter Technology — VascoMax C300 (Maraging 300)",
@@ -284,6 +297,7 @@
     "Maraging Steel",
     "Iron-based"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 3,
   "max_service_temp": 480,
   "thermal_expansion": 10.1,

@@ -86,6 +86,13 @@
       "n": 0,
       "confidence": "class",
       "provenance": "class:Aluminum Association handbook"
+    },
+    "max_service_temp": {
+      "min": 190,
+      "typical": 190,
+      "max": 190,
+      "confidence": "handbook",
+      "provenance": "교정: ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/"
     }
   },
   "composition": {
@@ -126,53 +133,8 @@
     [
       2.85,
       400,
-      472.5,
-      8.8,
-      75,
-      null,
-      134
-    ],
-    [
-      2.85,
-      400,
       470,
-      6.8,
-      75,
-      null,
-      134
-    ],
-    [
-      2.85,
-      395,
-      465,
-      9,
-      75,
-      null,
-      134
-    ],
-    [
-      2.85,
-      400,
-      470,
-      6.5,
-      75,
-      null,
-      134
-    ],
-    [
-      2.85,
-      405,
-      480,
       8.5,
-      75,
-      null,
-      134
-    ],
-    [
-      2.85,
-      400,
-      470,
-      7,
       75,
       null,
       134
@@ -274,6 +236,7 @@
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
   "confidence_tier": "high",
+  "max_service_temp": 190,
   "_corrections": {
     "subcategory": {
       "from": "Aluminum - Pure/Other"
@@ -299,6 +262,70 @@
     },
     "aliases": {
       "from": []
+    },
+    "max_service_temp": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "_basis": "제조사가 밝힌 고온 사용 한계 190 °C.",
+    "_src": "ECKART Metal Powders for Additive Manufacturing, A20X · https://www.eckart.net/en/download/document/view/id/51/",
+    "points": {
+      "from": [
+        [
+          2.85,
+          400,
+          472.5,
+          8.8,
+          75,
+          null,
+          134
+        ],
+        [
+          2.85,
+          400,
+          470,
+          6.8,
+          75,
+          null,
+          134
+        ],
+        [
+          2.85,
+          395,
+          465,
+          9,
+          75,
+          null,
+          134
+        ],
+        [
+          2.85,
+          400,
+          470,
+          6.5,
+          75,
+          null,
+          134
+        ],
+        [
+          2.85,
+          405,
+          480,
+          8.5,
+          75,
+          null,
+          134
+        ],
+        [
+          2.85,
+          400,
+          470,
+          7,
+          75,
+          null,
+          134
+        ]
+      ]
     }
   }
 }

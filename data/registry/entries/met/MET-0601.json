@@ -56,7 +56,7 @@
       "max": 28,
       "n": 8,
       "confidence": "measured",
-      "provenance": "교정: EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %)"
+      "provenance": "교정: EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %) · [피로] Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
     },
     "modulus": {
       "min": 179,
@@ -74,12 +74,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 300,
-      "max": 440,
-      "typical": 370,
-      "n": 3,
+      "min": 352,
+      "typical": 352,
+      "max": 352,
       "confidence": "handbook",
-      "provenance": "alloy:monelk500"
+      "wrought_ref": true,
+      "provenance": "교정: EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %) · [피로] Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf"
     },
     "impact_strength": {
       "min": 40,
@@ -285,7 +285,7 @@
     "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
   "fracture_toughness": 100,
-  "fatigue_strength": 370,
+  "fatigue_strength": 352,
   "density": 8.46,
   "yield_strength": 840,
   "uts": 1085,
@@ -354,6 +354,19 @@
         }
       ]
     },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 300,
+        "max": 440,
+        "typical": 370,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:monelk500"
+      },
+      "had_scalar": true,
+      "val_scalar": 370
+    },
     "elongation": {
       "had_range": true,
       "val_range": {
@@ -366,8 +379,8 @@
       "had_scalar": true,
       "val_scalar": 22
     },
-    "_basis": "EOS K500 MDS 열처리(시효) 행의 연신율은 Horizontal 21·22 / Vertical 27·28 % 인데 entry 의 6 points 중 3 행이 36.5·35·38 — as-built Vertical 행(35·38)의 연신율이 열처리 행에 섞여 typical 35 가 됐다(σy 840·UTS 1085 는 datasheet 정합). H/V 4 행 평균 24.5 로 교정.",
-    "_src": "EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %)",
+    "_basis": "EOS K500 MDS 열처리(시효) 행의 연신율은 Horizontal 21·22 / Vertical 27·28 % 인데 entry 의 6 points 중 3 행이 36.5·35·38 — as-built Vertical 행(35·38)의 연신율이 열처리 행에 섞여 typical 35 가 됐다(σy 840·UTS 1085 는 datasheet 정합). H/V 4 행 평균 24.5 로 교정. 피로: Aging 상태. 열간압연 + Aging 봉(인장 155 ksi = 1069 MPa)의 피로강도 51 ksi. 가공재 기준이라 적층 결함의 영향은 들어 있지 않다.",
+    "_src": "EOS NickelAlloy K500 MDS (Material_DataSheet_EOS_NickelAlloyK500_en.pdf) p.7·p.11 — Heat treated: Horizontal 840/1095/21 · 840/1085/22, Vertical 810/1030/27 · 785/1020/28 (σy/UTS MPa, El %) · [피로] Special Metals — MONEL alloy K-500 bulletin, Table 21 (가공재 봉, 회전굽힘, 연마, 10⁸ 회) · https://www.specialmetals.com/documents/technical-bulletins/monel-alloy-k-500.pdf",
     "points": {
       "from": [
         [

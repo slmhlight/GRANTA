@@ -74,21 +74,38 @@
       "provenance": "family:σf≈0.42·σy (ASM Vol.1 Tool Steels)"
     },
     "impact_strength": {
-      "min": 4,
-      "max": 25,
-      "typical": 12,
+      "min": 12,
+      "max": 75,
+      "typical": 36,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Martensitic/Tool steel"
+      "provenance": "class:Martensitic/Tool steel × HT:as-built (unaged, soft martensite) (i×3)",
+      "base_value": 12,
+      "base_range": [
+        4,
+        25
+      ],
+      "factor": 3,
+      "condition": "as-built (unaged, soft martensite)",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 15,
-      "max": 40,
-      "typical": 25,
+      "min": 21.8,
+      "max": 58,
+      "typical": 36.3,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Tool Steels"
+      "provenance": "class:ASM Vol.1 Tool Steels × HT:as-built (unaged, soft martensite) (k×1.45)",
+      "estimated": true,
+      "base_value": 25,
+      "base_range": [
+        15,
+        40
+      ],
+      "factor": 1.45,
+      "condition": "as-built (unaged, soft martensite)",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 2.55,
@@ -290,7 +307,7 @@
     "anisotropic": true,
     "anisotropy_note": "빌드 방향(가로 XY · 세로 Z)에 따라 항복·연신·피로가 다르다. 어느 쪽이 낮은지는 합금과 열처리 상태마다 다르므로 방향별 값으로 확인한다."
   },
-  "fracture_toughness": 25,
+  "fracture_toughness": 36.3,
   "fatigue_strength": 256,
   "density": 7.72,
   "yield_strength": 610,
@@ -299,7 +316,7 @@
   "modulus": null,
   "hardness": 321,
   "thermal_conductivity": null,
-  "impact_strength": 12,
+  "impact_strength": 36,
   "manufacturer": "3D Systems, Nikon SLM Solutions",
   "process": "LPBF",
   "source": "Nikon SLM M789 MDS 2025-11.1",

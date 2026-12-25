@@ -79,14 +79,15 @@
       "typical": 700,
       "n": 3,
       "confidence": "handbook",
-      "provenance": "realprops:inconel600"
+      "provenance": "alloy-range"
     },
     "impact_strength": {
       "min": 8,
-      "max": 8,
-      "typical": 8,
-      "n": 1,
-      "confidence": "handbook"
+      "max": 18,
+      "typical": 12,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy-range"
     },
     "fracture_toughness": {
       "min": 25,
@@ -252,7 +253,7 @@
   "hardness": 605,
   "thermal_conductivity": 25,
   "fatigue_strength": 700,
-  "impact_strength": 8,
+  "impact_strength": 12,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",

@@ -78,18 +78,40 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 500,
-      "max": 500,
-      "typical": 500,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 441,
+      "max": 609,
+      "typical": 525,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:Q+T peak hardness (f×1.05)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 500,
+      "base_range": [
+        420,
+        580
+      ],
+      "factor": 1.05,
+      "condition": "Q+T peak hardness",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 15,
-      "typical": 15,
-      "n": 1,
-      "confidence": "handbook"
+      "min": 6,
+      "max": 17,
+      "typical": 11,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy-range × HT:Q+T peak hardness (i×0.7)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 15,
+      "base_range": [
+        8,
+        24
+      ],
+      "factor": 0.7,
+      "condition": "Q+T peak hardness",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
       "min": 34,
@@ -235,6 +257,7 @@
     "condition": "Q+T 200°C (HRC 58, cutlery/bearing)"
   },
   "fracture_toughness": 55.3,
+  "fatigue_strength": 525,
   "density": 7.8,
   "yield_strength": 1862,
   "uts": 1931,
@@ -242,8 +265,7 @@
   "modulus": 200,
   "hardness": 569,
   "thermal_conductivity": 24,
-  "fatigue_strength": 500,
-  "impact_strength": 15,
+  "impact_strength": 11,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 2",
@@ -256,6 +278,7 @@
     "Iron-based",
     "Stainless Steel"
   ],
+  "fatigue_estimated": true,
   "electrical_conductivity": 3,
   "max_service_temp": 316,
   "thermal_expansion": 10.2,
