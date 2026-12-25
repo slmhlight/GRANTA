@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
+import { fatigueCaution } from '@/lib/am-literature';
 
 interface Props {
   materials: Material[];
@@ -39,7 +40,9 @@ export default function GoodmanChart({ materials, series }: Props) {
     // SF = 1 / (σa/σf + σm/denom)
     const ratio = sigmaA / sigmaF + sigmaM / denom;
     const SF = ratio > 0 ? 1 / ratio : Infinity;
-    return { ...s, sigmaY, sigmaU, sigmaF, denom, SF };
+    const caution = fatigueCaution(s.material);
+    const low = caution?.range && caution.range[0] < sigmaF ? caution.range[0] : null;
+    return { ...s, sigmaY, sigmaU, sigmaF, denom, SF, caution, low, lowSF: low ? 1 / (sigmaA / low + sigmaM / denom) : null };
   }).filter(r => r.sigmaF > 0 && r.denom > 0);
 
   if (rows.length === 0) return <div className="text-xs text-muted-foreground italic p-4">σy·UTS·σf 데이터가 모두 있는 alloy 가 없습니다.</div>;
@@ -125,7 +128,7 @@ export default function GoodmanChart({ materials, series }: Props) {
                   <td className="p-1.5"><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: r.color }} />{r.name}</td>
                   <td className="text-right p-1.5 font-mono">{r.sigmaY.toFixed(0)}</td>
                   <td className="text-right p-1.5 font-mono">{r.sigmaU.toFixed(0)}</td>
-                  <td className="text-right p-1.5 font-mono">{r.sigmaF.toFixed(0)}</td>
+                  <td className="text-right p-1.5 font-mono">{r.sigmaF.toFixed(0)}{r.caution && <span className="text-amber-700"> ⚠</span>}</td>
                   <td className={`text-right p-1.5 font-mono font-bold ${color}`}>{isFinite(r.SF) ? r.SF.toFixed(2) : '∞'}</td>
                   <td className={`p-1.5 ${color}`}>{label}</td>
                 </tr>
@@ -134,6 +137,16 @@ export default function GoodmanChart({ materials, series }: Props) {
           </tbody>
         </table>
       </div>
+      {rows.some(r => r.caution) && (
+        <div className="mt-2 rounded border border-amber-300 bg-amber-50 p-2 text-[11px] text-amber-900 space-y-1" data-testid="goodman-fatigue-caution">
+          <p className="font-semibold">⚠ 표시한 재료는 이 안전율로 합격을 판정하지 마세요.</p>
+          {rows.filter(r => r.caution).map(r => (
+            <p key={r.id}><b>{r.name}</b>: {r.caution!.origin && <>σ_f 가 {r.caution!.origin === 'handbook' ? '핸드북 대표값' : '추정값'}이며 LPBF 실측이 아닙니다. </>}
+              {r.caution!.range && <>LPBF 논문 실측은 {r.caution!.range[0]}–{r.caution!.range[1]} MPa{r.caution!.asBuilt && <>, As-built 표면은 {r.caution!.asBuilt[0]}–{r.caution!.asBuilt[1]} MPa</>} 입니다. </>}
+              {r.lowSF != null && isFinite(r.lowSF) && <>가공한 표면의 실측 하한 {r.low} MPa 로 계산하면 SF 는 <b>{r.lowSF.toFixed(2)}</b> 입니다.</>}</p>
+          ))}
+        </div>
+      )}
       <p className="text-[11px] text-muted-foreground mt-2">σ_f 없는 alloy 는 σ_f ≈ 0.45·σy 근사 사용 (Shigley). σ_u 없으면 1.3·σy. <Link href="/guide/ch7#7.1" className="text-accent hover:underline">Guide 7.1 Basquin·Goodman →</Link></p>
     </div>
   );

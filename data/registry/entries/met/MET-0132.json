@@ -87,21 +87,38 @@
       "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
     },
     "impact_strength": {
-      "min": 5,
-      "max": 18,
-      "typical": 10,
+      "min": 4.5,
+      "max": 16.2,
+      "typical": 9,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based"
+      "provenance": "class:Al-based × HT:T8 CW + aged (i×0.9)",
+      "base_value": 10,
+      "base_range": [
+        5,
+        18
+      ],
+      "factor": 0.9,
+      "condition": "T8 CW + aged",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 45,
-      "typical": 35,
+      "min": 23.8,
+      "max": 42.8,
+      "typical": 33.3,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:FAA DOT/TC-18/21 Al-Li"
+      "provenance": "class:FAA DOT/TC-18/21 Al-Li × HT:T8 CW + aged (k×0.95)",
+      "estimated": true,
+      "base_value": 35,
+      "base_range": [
+        25,
+        45
+      ],
+      "factor": 0.95,
+      "condition": "T8 CW + aged",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 20,
@@ -242,7 +259,7 @@
       }
     ]
   },
-  "fracture_toughness": 35,
+  "fracture_toughness": 33.3,
   "fatigue_strength": 158,
   "density": 2.54,
   "yield_strength": 415,
@@ -251,7 +268,7 @@
   "modulus": 77,
   "hardness": 171,
   "thermal_conductivity": 95.3,
-  "impact_strength": 10,
+  "impact_strength": 9,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 2",

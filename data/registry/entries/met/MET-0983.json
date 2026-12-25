@@ -91,14 +91,6 @@
       "confidence": "class",
       "provenance": "class:Iron-based generic"
     },
-    "fracture_toughness": {
-      "min": 40,
-      "max": 65,
-      "typical": 50,
-      "n": 0,
-      "confidence": "class",
-      "provenance": "class:AA 1xxx CP Al"
-    },
     "electrical_conductivity": {
       "min": 2.5,
       "typical": 2.5,
@@ -189,11 +181,6 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 1xxx CP Al",
-      "url": null,
-      "verified": false
-    },
-    {
       "label": "ASM Handbook Vol.1 — Hadfield Manganese Steel",
       "url": "https://dl.asminternational.org/handbooks/edited-volume/16/Properties-and-Selection-Irons-Steels-and-High",
       "verified": true
@@ -230,7 +217,6 @@
       }
     ]
   },
-  "fracture_toughness": 50,
   "density": 7.85,
   "yield_strength": 380,
   "uts": 860,

@@ -87,17 +87,12 @@
     },
     "impact_strength": null,
     "fracture_toughness": {
-      "min": 33,
-      "max": 33,
-      "typical": 33,
+      "min": 30,
+      "max": 30,
+      "typical": 30,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 30,
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)"
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 57,
@@ -231,7 +226,7 @@
       "T9"
     ]
   },
-  "fracture_toughness": 33,
+  "fracture_toughness": 30,
   "fatigue_strength": 89,
   "density": 2.7,
   "yield_strength": 200,
@@ -462,6 +457,24 @@
       }
     },
     "_fbasis": "합성 'Aged / solution-treated' → 실제 템퍼 T6.",
-    "_fsrc": "MakeItFrom 6101-T6"
+    "_fsrc": "MakeItFrom 6101-T6",
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 33,
+        "max": 33,
+        "typical": 33,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 30,
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)"
+      },
+      "had_scalar": true,
+      "val_scalar": 33
+    }
   }
 }

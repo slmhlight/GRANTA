@@ -92,12 +92,12 @@
       "provenance": "class:Iron-based generic"
     },
     "fracture_toughness": {
-      "min": 40,
-      "max": 65,
-      "typical": 50,
+      "min": 25,
+      "max": 50,
+      "typical": 35,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 1xxx CP Al"
+      "provenance": "class:ASTM A536 ductile iron"
     },
     "electrical_conductivity": {
       "min": 4.25,
@@ -203,7 +203,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 1xxx CP Al",
+      "label": "KIC fallback: ASTM A536 ductile iron",
       "url": null,
       "verified": false
     }
@@ -229,6 +229,10 @@
       {
         "id": "ASTM A897",
         "org": "ASTM"
+      },
+      {
+        "id": "ASTM A536",
+        "org": "ASTM"
       }
     ]
   },
@@ -242,7 +246,7 @@
     "austempered ductile iron 1200",
     "ASTM A897"
   ],
-  "fracture_toughness": 50,
+  "fracture_toughness": 35,
   "density": 7.1,
   "yield_strength": 850,
   "uts": 1200,

@@ -82,21 +82,38 @@
       "provenance": "family:σf≈0.42·σy (ASM Vol.19 SS fatigue)"
     },
     "impact_strength": {
-      "min": 80,
-      "max": 180,
-      "typical": 130,
+      "min": 40,
+      "max": 90,
+      "typical": 65,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Stainless Austenitic"
+      "provenance": "class:Stainless Austenitic × HT:cold worked (i×0.5)",
+      "base_value": 130,
+      "base_range": [
+        80,
+        180
+      ],
+      "factor": 0.5,
+      "condition": "cold worked",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 100,
-      "max": 200,
-      "typical": 140,
+      "min": 65,
+      "max": 130,
+      "typical": 91,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Austenitic SS"
+      "provenance": "class:ASM Vol.1 Austenitic SS × HT:cold worked (k×0.65)",
+      "estimated": true,
+      "base_value": 140,
+      "base_range": [
+        100,
+        200
+      ],
+      "factor": 0.65,
+      "condition": "cold worked",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 2.04,
@@ -243,7 +260,7 @@
       }
     ]
   },
-  "fracture_toughness": 140,
+  "fracture_toughness": 91,
   "fatigue_strength": 521,
   "density": 7.92,
   "yield_strength": 930,
@@ -252,7 +269,7 @@
   "modulus": 175,
   "hardness": 430,
   "thermal_conductivity": 15.5,
-  "impact_strength": 130,
+  "impact_strength": 65,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 4",

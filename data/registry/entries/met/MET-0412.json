@@ -88,12 +88,12 @@
       "confidence": "handbook"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 50,
-      "typical": 35,
+      "min": 40,
+      "max": 80,
+      "typical": 60,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 5xxx Al-Mg"
+      "provenance": "class:Copper.org NIAB"
     },
     "electrical_conductivity": {
       "min": 7.5,
@@ -203,7 +203,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "label": "KIC fallback: Copper.org NIAB",
       "url": null,
       "verified": false
     }
@@ -227,7 +227,7 @@
     "reference": true,
     "condition": "As-cast (CC333G / CuAl10Fe5Ni4)"
   },
-  "fracture_toughness": 35,
+  "fracture_toughness": 60,
   "density": 7.6,
   "yield_strength": 275,
   "uts": 670,
@@ -291,7 +291,7 @@
           "verified": true
         },
         {
-          "label": "KIC fallback: AA 5xxx Al-Mg",
+          "label": "KIC fallback: Copper.org NIAB",
           "url": null,
           "verified": false
         }

@@ -86,38 +86,22 @@
       "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
     },
     "impact_strength": {
-      "min": 5.5,
-      "max": 19.8,
-      "typical": 11,
+      "min": 5,
+      "max": 18,
+      "typical": 10,
       "n": 0,
-      "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
-      "base_value": 10,
-      "base_range": [
-        5,
-        18
-      ],
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
-      "model": "ht-multiplier:impact"
+      "provenance": "class:Al-based",
+      "estimated": true
     },
     "fracture_toughness": {
-      "min": 19.8,
-      "max": 33,
-      "typical": 26.4,
+      "min": 18,
+      "max": 30,
+      "typical": 24,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)",
-      "estimated": true,
-      "base_value": 24,
-      "base_range": [
-        18,
-        30
-      ],
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
-      "model": "ht-multiplier:kic"
+      "provenance": "class:AA 2xxx Al-Cu",
+      "estimated": true
     },
     "electrical_conductivity": {
       "min": 20,
@@ -251,7 +235,7 @@
       "T9"
     ]
   },
-  "fracture_toughness": 26.4,
+  "fracture_toughness": 24,
   "fatigue_strength": 115,
   "density": 2.78,
   "yield_strength": 260,
@@ -260,7 +244,7 @@
   "modulus": 73,
   "hardness": 129,
   "thermal_conductivity": 121,
-  "impact_strength": 11,
+  "impact_strength": 10,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2 (Nonferrous) · Aluminum Association designations",
@@ -475,6 +459,50 @@
       }
     },
     "_fbasis": "합성 'Aged / solution-treated' → 실제 템퍼 T6 (2025 단조재의 유일한 상용 템퍼).",
-    "_fsrc": "MakeItFrom 2025-T6"
+    "_fsrc": "MakeItFrom 2025-T6",
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.5,
+        "max": 19.8,
+        "typical": 11,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
+        "base_value": 10,
+        "base_range": [
+          5,
+          18
+        ],
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 11
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 19.8,
+        "max": 33,
+        "typical": 26.4,
+        "n": 0,
+        "confidence": "class",
+        "provenance": "class:AA 2xxx Al-Cu × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)",
+        "estimated": true,
+        "base_value": 24,
+        "base_range": [
+          18,
+          30
+        ],
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:kic"
+      },
+      "had_scalar": true,
+      "val_scalar": 26.4
+    }
   }
 }

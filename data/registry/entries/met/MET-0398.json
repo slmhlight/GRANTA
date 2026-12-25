@@ -74,30 +74,19 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 48,
-      "max": 72,
-      "typical": 60,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:c26800 × HT:annealed (austenitic) (f×0.4, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 150,
-      "base_range": [
-        120,
-        180
-      ],
-      "factor": 0.4,
-      "condition": "annealed (austenitic)",
-      "model": "ht-multiplier:fatigue"
+      "min": 83,
+      "typical": 83,
+      "max": 83,
+      "confidence": "handbook",
+      "provenance": "교정: Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800"
     },
     "impact_strength": {
-      "min": 123,
-      "max": 315,
-      "typical": 210,
+      "min": 49,
+      "max": 126,
+      "typical": 84,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:c26800 × HT:annealed (austenitic) (f×0.4, i×3.5)",
+      "provenance": "alloy:c26800 × HT:annealed (soft) (f×0.65, i×1.4)",
       "estimated": true,
       "base_n": 3,
       "base_value": 60,
@@ -105,22 +94,22 @@
         35,
         90
       ],
-      "factor": 3.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.4,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 75,
-      "max": 75,
-      "typical": 75,
+      "min": 60,
+      "max": 60,
+      "typical": 60,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
       "base_value": 50,
-      "factor": 1.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.2,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:annealed (austenitic) (k×1.5)"
+      "provenance": "alloy-specific KIC × HT:annealed (soft) (k×1.2)"
     },
     "electrical_conductivity": {
       "min": 27,
@@ -217,7 +206,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+      "label": "KIC fallback: Copper.org Brass",
       "url": null,
       "verified": false
     },
@@ -263,8 +252,8 @@
       }
     ]
   },
-  "fracture_toughness": 75,
-  "fatigue_strength": 60,
+  "fracture_toughness": 60,
+  "fatigue_strength": 83,
   "density": 8.47,
   "yield_strength": 100,
   "uts": 320,
@@ -272,7 +261,7 @@
   "modulus": 110,
   "hardness": 65,
   "thermal_conductivity": 121,
-  "impact_strength": 210,
+  "impact_strength": 84,
   "manufacturer": "Reference data",
   "process": "Wrought (cold-rolled strip)",
   "source": "Datasheet 1",
@@ -313,6 +302,44 @@
     "aliases": {
       "from": [
         "Yellow Brass 66Cu-34Zn"
+      ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 78,
+        "max": 117,
+        "typical": 98,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:c26800 × HT:annealed (soft) (f×0.65, i×1.4)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 150,
+        "base_range": [
+          120,
+          180
+        ],
+        "factor": 0.65,
+        "condition": "annealed (soft)",
+        "model": "ht-multiplier:fatigue"
+      },
+      "had_scalar": true,
+      "val_scalar": 98
+    },
+    "_basis": "풀림재 OS070(인장 46 ksi)의 피로강도 12 ksi. 경질 기준값에 풀림 계수를 곱한 98 MPa 대신 같은 합금 · 같은 상태의 표 값을 쓴다.",
+    "_src": "Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800",
+    "points": {
+      "from": [
+        [
+          8.47,
+          100,
+          320,
+          45,
+          110,
+          65,
+          121
+        ]
       ]
     }
   }

@@ -77,41 +77,26 @@
       "min": 90,
       "max": 150,
       "typical": 110,
-      "n": 0,
+      "n": 3,
       "confidence": "handbook",
-      "provenance": "handbook:hand-verified override — C36000 Free-cut Brass — handbook σf ~110. CSV의 56 mock 정정.",
-      "estimated": false
+      "provenance": "alloy:c36000"
     },
     "impact_strength": {
-      "min": 53,
-      "max": 158,
-      "typical": 98,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:c36000 × HT:annealed (austenitic) (f×0.4, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 28,
-      "base_range": [
-        15,
-        45
-      ],
-      "factor": 3.5,
-      "condition": "annealed (austenitic)",
-      "model": "ht-multiplier:impact"
+      "min": 15,
+      "max": 45,
+      "typical": 28,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "alloy:c36000"
     },
     "fracture_toughness": {
-      "min": 60,
-      "max": 60,
-      "typical": 60,
+      "min": 40,
+      "max": 40,
+      "typical": 40,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 40,
-      "factor": 1.5,
-      "condition": "annealed (austenitic)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:annealed (austenitic) (k×1.5)"
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 26,
@@ -315,7 +300,7 @@
       "Free Cutting Brass"
     ]
   },
-  "fracture_toughness": 60,
+  "fracture_toughness": 40,
   "fatigue_strength": 110,
   "density": 8.53,
   "yield_strength": 313.1,
@@ -324,7 +309,7 @@
   "modulus": 97,
   "hardness": 95.95,
   "thermal_conductivity": 121,
-  "impact_strength": 98,
+  "impact_strength": 28,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "Copper.org — C36000 Free-Cutting Brass",
@@ -333,10 +318,10 @@
   ],
   "families": [
     "Metal",
-    "Titanium - Pure/Other",
+    "Copper Alloy",
     "Copper-based"
   ],
-  "fatigue_estimated": true,
+  "fatigue_estimated": false,
   "electrical_conductivity": 26,
   "max_service_temp": 200,
   "thermal_expansion": 20.5,
@@ -345,7 +330,7 @@
   "melting_point": 885,
   "price_per_kg": 7.5,
   "price_per_cm3": 0.064,
-  "popularity": 2.8,
+  "popularity": 3,
   "machining_cost_factor": 0.5,
   "ht_cost_factor": 1,
   "price_condition_factor": 1,
@@ -374,7 +359,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: MMPDS-2018 Titanium",
+          "label": "KIC fallback: ASM Vol.2 Cu alloys general",
           "url": null,
           "verified": false
         }

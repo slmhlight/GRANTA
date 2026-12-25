@@ -91,12 +91,12 @@
       "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
-      "min": 18,
-      "max": 30,
-      "typical": 24,
+      "min": 40,
+      "max": 75,
+      "typical": 55,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu"
+      "provenance": "class:Copper.org Brass"
     },
     "electrical_conductivity": {
       "min": 44,
@@ -187,7 +187,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 2xxx Al-Cu",
+      "label": "KIC fallback: Copper.org Brass",
       "url": null,
       "verified": false
     },
@@ -233,7 +233,7 @@
       }
     ]
   },
-  "fracture_toughness": 24,
+  "fracture_toughness": 55,
   "fatigue_strength": 95,
   "density": 8.8,
   "yield_strength": 210,

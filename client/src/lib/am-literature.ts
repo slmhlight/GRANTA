@@ -20,6 +20,8 @@ export interface LiteratureRow {
   standard?: string;
   as_printed?: string;
   excluded?: string;
+  /** 한글이 든 칸의 영어 표기. */
+  en?: Partial<Record<'study' | 'location' | 'heat_treatment' | 'surface' | 'orientation' | 'loading' | 'excluded' | 'as_printed', string>>;
 }
 
 export interface LiteratureRecord {
@@ -28,6 +30,7 @@ export interface LiteratureRecord {
   /** 고온 물성일 때의 시험 온도(°C). */
   temp_C?: number;
   note: string;
+  en?: { note?: string };
   rows: LiteratureRow[];
 }
 
@@ -66,6 +69,16 @@ export function nonLpbfProps(m: Material): Array<{ key: string; origin: NonLpbfO
     if (!r || r.typical == null || r.confidence === 'measured' || /^교정:/.test(r.provenance ?? '')) return [];
     return [{ key, origin: r.confidence === 'handbook' ? 'handbook' as const : 'estimated' as const }];
   });
+}
+
+/** σf 로 안전율을 낼 때 알려야 할 것 — 논문 실측 범위와, 값이 LPBF 시험에서 나오지 않았다는 사실. */
+export function fatigueCaution(m: Material): { above: boolean; range: [number, number] | null; asBuilt: [number, number] | null; origin: NonLpbfOrigin | null } | null {
+  const shown = propValue(m, 'fatigue_strength');
+  if (shown == null) return null;
+  const rec = m.literature?.find((r) => r.property === 'fatigue_strength');
+  const s = rec && summarizeLiterature(rec, shown);
+  const origin = nonLpbfProps(m).find((x) => x.key === 'fatigue_strength')?.origin ?? null;
+  return s || origin ? { above: s?.verdict === 'above', range: s?.range ?? null, asBuilt: s?.asBuilt ?? null, origin } : null;
 }
 
 export function nonLpbfCurve(m: Material): NonLpbfOrigin | null {

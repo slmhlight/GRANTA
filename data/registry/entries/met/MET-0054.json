@@ -210,7 +210,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: ASTM A553 9% Ni LNG",
+      "label": "KIC fallback: AMS 6415 alloy steel",
       "url": null,
       "verified": false
     }
@@ -235,8 +235,8 @@
     "condition": "Q+T (245°C low temper, σ_UTS ≈ 1900 MPa class)",
     "specs": [
       {
-        "id": "ASTM A553",
-        "org": "ASTM"
+        "id": "AMS 6415",
+        "org": "AMS"
       }
     ]
   },
@@ -296,7 +296,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: ASTM A553 9% Ni LNG",
+          "label": "KIC fallback: AMS 6415 alloy steel",
           "url": null,
           "verified": false
         }

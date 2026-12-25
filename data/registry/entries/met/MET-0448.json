@@ -82,34 +82,34 @@
       "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
     },
     "impact_strength": {
-      "min": 17.5,
-      "max": 63,
-      "typical": 35,
+      "min": 56,
+      "max": 182,
+      "typical": 112,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:annealed (austenitic) (i×3.5)",
-      "base_value": 10,
+      "provenance": "class:Cu-based × HT:annealed (soft) (i×1.4)",
+      "base_value": 80,
       "base_range": [
-        5,
-        18
+        40,
+        130
       ],
-      "factor": 3.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.4,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 75,
-      "max": 75,
-      "typical": 75,
+      "min": 60,
+      "max": 60,
+      "typical": 60,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
       "base_value": 50,
-      "factor": 1.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.2,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:annealed (austenitic) (k×1.5)"
+      "provenance": "alloy-specific KIC × HT:annealed (soft) (k×1.2)"
     },
     "electrical_conductivity": {
       "min": 27,
@@ -304,7 +304,7 @@
     ]
   ],
   "machinability": "Fair",
-  "weldability": "Good",
+  "weldability": "Fair",
   "corrosion_resistance": "Good",
   "meta": {
     "row_count": 10,
@@ -316,7 +316,7 @@
       "Yellow Brass"
     ]
   },
-  "fracture_toughness": 75,
+  "fracture_toughness": 60,
   "fatigue_strength": 67,
   "density": 8.47,
   "yield_strength": 191.9,
@@ -325,7 +325,7 @@
   "modulus": 97,
   "hardness": 85.85,
   "thermal_conductivity": 121,
-  "impact_strength": 35,
+  "impact_strength": 112,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2: Properties & Selection: Nonferrous Alloys",
@@ -371,7 +371,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: AA 7xxx Al-Zn",
+          "label": "KIC fallback: Copper.org Brass",
           "url": null,
           "verified": false
         },

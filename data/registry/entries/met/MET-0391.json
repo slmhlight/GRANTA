@@ -99,17 +99,17 @@
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 13.5,
-      "max": 22.5,
-      "typical": 18,
+      "min": 30,
+      "max": 56.3,
+      "typical": 41.3,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu × HT:H08/H10 hard (k×0.75)",
+      "provenance": "class:Copper.org Brass × HT:H08/H10 hard (k×0.75)",
       "estimated": true,
-      "base_value": 24,
+      "base_value": 55,
       "base_range": [
-        18,
-        30
+        40,
+        75
       ],
       "factor": 0.75,
       "condition": "H08/H10 hard",
@@ -204,7 +204,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 2xxx Al-Cu",
+      "label": "KIC fallback: Copper.org Brass",
       "url": null,
       "verified": false
     },
@@ -250,7 +250,7 @@
       }
     ]
   },
-  "fracture_toughness": 18,
+  "fracture_toughness": 41.3,
   "fatigue_strength": 95,
   "density": 8.8,
   "yield_strength": 360,

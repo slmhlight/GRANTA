@@ -194,12 +194,12 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "label": "KIC fallback: Copper.org NIAB",
       "url": null,
       "verified": false
     },
     {
-      "label": "Fatigue fallback: σf ≈ 0.38·σy (Aluminum Association handbook)",
+      "label": "Fatigue fallback: σf ≈ 0.35·σy (ASM Vol.2 Cu alloys)",
       "url": null,
       "verified": false
     },

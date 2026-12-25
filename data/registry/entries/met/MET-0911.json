@@ -240,7 +240,7 @@
   "families": [
     "Metal",
     "Titanium - α+β",
-    "Aluminum-based"
+    "Titanium-based"
   ],
   "fatigue_estimated": false,
   "electrical_conductivity": 0.9,
@@ -252,13 +252,13 @@
   "price_per_kg": 65,
   "price_per_cm3": 0.2925,
   "popularity": 3.4,
-  "machining_cost_factor": 0.9,
+  "machining_cost_factor": 1.8,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.02,
   "price_form_factor": 1.05,
   "price_grade_premium": 1,
   "delivered_price_per_kg": 69.61,
-  "total_cost_estimate": 132.27,
+  "total_cost_estimate": 194.92,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",

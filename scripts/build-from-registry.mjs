@@ -35,11 +35,18 @@ let etAttached = 0, etReplaced = 0;
 /* LPBF 논문 실측(data/am-literature.json) — 대표값과 섞지 않고 literature 칸에 따로 싣는다. ranges 에 넣으면 시험 조건이 사라지고 points 산포가 지워진다. */
 const LITERATURE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'am-literature.json'), 'utf8'));
 const LIT_BY_SID = new Map();
+const litEn = (obj, keys) => {
+  const en = Object.fromEntries(keys.filter((k) => /[가-힣]/.test(obj[k] ?? '')).map((k) => {
+    if (!LITERATURE.en[obj[k]]) { console.error(`❌ am-literature: 영어 표기 없음 — ${obj[k]}`); process.exit(1); }
+    return [k, LITERATURE.en[obj[k]]];
+  }));
+  return Object.keys(en).length ? { ...obj, en } : obj;
+};
 for (const { stable_ids, rows, ...rec } of LITERATURE.records) {
-  const out = { ...rec, rows: rows.map(({ study, ...row }) => {
+  const out = { ...litEn(rec, ['note']), rows: rows.map(({ study, ...row }) => {
     const s = LITERATURE.studies[study];
     if (!s) { console.error(`❌ am-literature: 문헌 키 미정의 ${study}`); process.exit(1); }
-    return { ...row, study: s.label, doi: s.doi };
+    return litEn({ ...row, study: s.label, doi: s.doi }, ['study', 'location', 'heat_treatment', 'surface', 'orientation', 'loading', 'excluded', 'as_printed']);
   }) };
   for (const sid of stable_ids) LIT_BY_SID.set(sid, [...(LIT_BY_SID.get(sid) || []), out]);
 }
@@ -636,6 +643,10 @@ const slimEntries = all.map(m => {
     if (Object.keys(wk).length) slim.wk = wk;
     if (slim.thermal_conductivity != null && !/^교정:/.test(m.ranges.thermal_conductivity.provenance || '')) slim.tcg = true;
     if (slim.thermal_conductivity != null && m.ranges.thermal_conductivity.confidence === 'derived') slim.tcd = true;   // 전기전도도에서 환산
+    /* 피로 요구를 넘었다고 나온 값이 LPBF 시험값인지 — fl: 논문 실측 범위, fno: 핸드북·추정값. */
+    const fr = m.ranges?.fatigue_strength, fl = m.literature?.find((r) => r.property === 'fatigue_strength');
+    if (fl) { const v = fl.rows.filter((r) => r.group === 'main').map((r) => r.value); slim.fl = [Math.min(...v), Math.max(...v)]; }
+    if (fr && fr.confidence !== 'measured' && !/^교정:/.test(fr.provenance || '')) slim.fno = true;
   }
   const hsc = m.ranges?.hardness?.scale;
   if (hsc && hsc !== 'HV') slim.hardness_scale = hsc;

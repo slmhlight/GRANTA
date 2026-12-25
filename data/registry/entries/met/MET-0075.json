@@ -91,14 +91,6 @@
       "confidence": "class",
       "provenance": "class:Iron-based generic"
     },
-    "fracture_toughness": {
-      "min": 25,
-      "max": 40,
-      "typical": 32,
-      "n": 0,
-      "confidence": "class",
-      "provenance": "class:AA 6xxx Al-Mg-Si"
-    },
     "electrical_conductivity": {
       "min": 5.95,
       "max": 8.05,
@@ -179,6 +171,13 @@
       "estimated": true,
       "confidence": "derived",
       "provenance": "raw 3.5 × condition 1.23 × form 1.05 × grade 1 = 4.52 USD/kg"
+    },
+    "fracture_toughness": {
+      "min": 126,
+      "typical": 126,
+      "max": 126,
+      "confidence": "handbook",
+      "provenance": "교정: Carpenter Technology — Pyrowear Alloy 53 datasheet"
     }
   },
   "composition": {
@@ -207,11 +206,6 @@
       "label": "Datasheet 2",
       "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
       "verified": true
-    },
-    {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-      "url": null,
-      "verified": false
     }
   ],
   "points": [
@@ -239,7 +233,6 @@
       }
     ]
   },
-  "fracture_toughness": 32,
   "density": 7.79,
   "yield_strength": 1200,
   "uts": 1350,
@@ -284,6 +277,7 @@
     "Ni 2% — 피부 알레르겐 (직접 접촉 제품 EU 규제 EN 1811)"
   ],
   "confidence_tier": "medium",
+  "fracture_toughness": 126,
   "_corrections": {
     "sources": {
       "from": [
@@ -291,12 +285,26 @@
           "label": "Datasheet 2",
           "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
           "verified": true
-        },
-        {
-          "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-          "url": null,
-          "verified": false
         }
+      ]
+    },
+    "fracture_toughness": {
+      "had_range": false,
+      "had_scalar": false
+    },
+    "_basis": "Carpenter 데이터시트의 KIC 115 ksi√in(36 HRC, ASTM E399). MatWeb 의 118 ksi√in 과 맞는다.",
+    "_src": "Carpenter Technology — Pyrowear Alloy 53 datasheet",
+    "points": {
+      "from": [
+        [
+          7.79,
+          1200,
+          1350,
+          12,
+          205,
+          360,
+          22
+        ]
       ]
     }
   }

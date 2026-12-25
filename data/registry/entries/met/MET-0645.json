@@ -83,12 +83,12 @@
     },
     "impact_strength": null,
     "fracture_toughness": {
-      "min": 40,
-      "max": 65,
-      "typical": 50,
+      "min": 25,
+      "max": 50,
+      "typical": 35,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 1xxx CP Al"
+      "provenance": "class:ASM Vol.2 Refractory"
     },
     "max_service_temp": {
       "typical": 1900,
@@ -114,7 +114,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 1xxx CP Al",
+      "label": "KIC fallback: ASM Vol.2 Refractory",
       "url": null,
       "verified": false
     },
@@ -144,7 +144,7 @@
     "condition": "Annealed (1100°C)",
     "_r173_note_applied": true
   },
-  "fracture_toughness": 50,
+  "fracture_toughness": 35,
   "fatigue_strength": 202,
   "density": 10.2,
   "yield_strength": 480,
@@ -181,7 +181,7 @@
           "verified": true
         },
         {
-          "label": "KIC fallback: AA 1xxx CP Al",
+          "label": "KIC fallback: ASM Vol.2 Refractory",
           "url": null,
           "verified": false
         },

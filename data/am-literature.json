@@ -1,5 +1,64 @@
 {
  "_note": "LPBF 논문 실측값. build-from-registry 가 stable_id 로 재료에 붙인다. 대표값(typical)은 바꾸지 않고 나란히 보인다. group: main=비교 범위에 넣는 값, as-built=가공하지 않은 표면, polished=표면 연마, other=조건이 달라 범위에서 뺀 값(excluded 에 이유). 원문에 없는 조건은 칸을 두지 않는다.",
+ "_en": "한글이 든 문자열의 영어 표기. 빠지면 빌드가 멈춘다.",
+ "en": {
+  "같은 As-built 라도 연구 사이에 세 배 넘게 벌어집니다. 한 값으로 줄이지 말고 부품과 같은 장비 · 방향의 시편으로 확인하세요.": "As-built results differ by more than a factor of three between studies. Do not reduce them to one number; test specimens built on your machine and in your orientation.",
+  "하중 방식과 반복수가 달라 평균 내지 않습니다. 초음파 축 하중 10⁸ 회의 값이 회전굽힘 5×10⁶ 회의 값보다 낮습니다.": "Loading mode and cycle count differ, so the values are not averaged. Ultrasonic axial results at 10⁸ cycles are lower than rotating bending at 5×10⁶ cycles.",
+  "가장 낮은 101.6 J 는 대표값이 아니라 가장 불리한 방향의 값입니다. 세운 시편에서 노치 면이 적층면과 나란해 층 사이가 갈라집니다. J/cm² 로 보고한 값에는 노치부 단면적 0.8 cm² 를 곱했습니다.": "The lowest value, 101.6 J, is the worst orientation, not a typical value: in the upright specimen the notch plane is parallel to the layers, so the crack runs between them. Values reported in J/cm² were multiplied by the 0.8 cm² section under the notch.",
+  "같은 열처리에서도 연구마다 차이가 큽니다. Li 2024 의 Table 4 에 실린 다른 LPBF 연구 값은 860 MPa(Trosch 외 2016)로 두 연구보다 낮습니다.": "Results differ between studies even for the same heat treatment. Another LPBF study listed in Table 4 of Li 2024 gives 860 MPa (Trosch et al. 2016), lower than both studies here.",
+  "Li 2024 의 Table 4 에 실린 다른 LPBF 연구 값은 992 MPa(Trosch 외 2016)와 1100 MPa(Strößner 외 2015)로 두 연구보다 낮습니다.": "Other LPBF studies listed in Table 4 of Li 2024 give 992 MPa (Trosch et al. 2016) and 1100 MPa (Strößner et al. 2015), lower than both studies here.",
+  "세로(적층 방향)가 가로보다 낮습니다.": "Vertical specimens (along the build direction) are weaker than horizontal ones.",
+  "δ-페라이트가 약 70 % 인 조직에서는 174 J 가 나온 보고도 있습니다. As-built 17-4PH 의 충격값은 조직에 크게 좌우되므로 상 분율을 함께 확인하세요.": "One study reports 174 J for a microstructure with about 70% δ-ferrite. As-built 17-4PH impact energy depends strongly on microstructure, so check the phase fractions as well.",
+  "가공한 표면에서만 맞는 값입니다. 표면을 As-built 로 두는 부품에는 As-built 표면 값을 쓰세요.": "Valid for machined surfaces only. For parts left with an as-built surface, use the as-built surface values.",
+  "열처리하지 않은 시편의 값입니다. 앱의 대표값은 가공재 H900 의 피로에 계수를 곱한 추정값이라 이보다 높습니다. As-built 표면은 업체에 따라 105 MPa 까지 내려갑니다. 축 하중 10⁶ 회와 회전굽힘 10⁷ 회의 값이므로 평균 내지 마세요.": "Specimens without heat treatment. The value shown in the app is an estimate, wrought H900 fatigue strength times a factor, and is higher than these tests. With an as-built surface the result drops to 105 MPa for one vendor. The two values are axial at 10⁶ cycles and rotating bending at 10⁷ cycles, so do not average them.",
+  "빌드판에 평행(L)": "parallel to the build plate (L)",
+  "빌드판에 수직(T)": "perpendicular to the build plate (T)",
+  "수평": "horizontal",
+  "세로(Z)": "vertical (Z)",
+  "가로(XY)": "horizontal (XY)",
+  "빌드판과 90°": "90° to the build plate",
+  "빌드판과 50°": "50° to the build plate",
+  "빌드판과 0°": "0° to the build plate",
+  "세로, 노치 면이 적층면과 나란함": "vertical, notch plane parallel to the layers",
+  "하중이 적층 방향에 수직": "load perpendicular to the build direction",
+  "3절": "Section 3",
+  "3.2절": "Section 3.2",
+  "3.2.1절": "Section 3.2.1",
+  "3.4절": "Section 3.4",
+  "3.4.1절": "Section 3.4.1",
+  "3.7절": "Section 3.7",
+  "III-D절": "Section III-D",
+  "data 시트 800VAC Test 10 · 11": "data sheet 800VAC, tests 10 and 11",
+  "피로 시험 절, Fig. 5(a)": "Fatigue Testing section, Fig. 5(a)",
+  "피로 시험 절, Fig. 5(b)": "Fatigue Testing section, Fig. 5(b)",
+  "Yadollahi 외 2015(SFF) Fig. 5(b) 에 옮겨 실린 그래프에서 읽은 값": "read from the plot reproduced in Yadollahi et al. 2015 (SFF), Fig. 5(b)",
+  "초음파 분무 분말": "ultrasonically atomized powder",
+  "레이저 초점을 기본 설정에서 바꾼 시편": "laser focus changed from the default setting",
+  "δ-페라이트 약 70 % 조직": "microstructure with about 70% δ-ferrite",
+  "원문에 피로 시험의 응력비가 없음": "the paper does not state the stress ratio of the fatigue tests",
+  "축 하중": "axial",
+  "축 하중, 초음파 20 kHz": "axial, ultrasonic 20 kHz",
+  "회전굽힘": "rotating bending",
+  "평면 굽힘": "plane bending",
+  "4점 회전굽힘": "four-point rotating bending",
+  "연마": "polished",
+  "연삭": "ground",
+  "기계가공": "machined",
+  "기계가공(선삭)": "machined (turned)",
+  "기계가공 + 연마": "machined and polished",
+  "기계가공, Ra 약 1 µm": "machined, Ra about 1 µm",
+  "전해 플라즈마 연마": "electrolytic plasma polished",
+  "약 150 µm 깎아 냄": "about 150 µm removed",
+  "약 75 µm 깎아 냄": "about 75 µm removed",
+  "As-built, 지름 5.0 mm": "as-built, 5.0 mm diameter",
+  "As-built, 지름 1.5 mm": "as-built, 1.5 mm diameter",
+  "As-built 와 Stress relief 600 °C/2 h 가 같은 값": "same value as-built and after stress relief at 600 °C/2 h",
+  "Stress relief 550 °C/6 h, 로 안에서 냉각": "Stress relief 550 °C/6 h, furnace cooled",
+  "Stress relief 600 °C/1 h, 공랭": "Stress relief 600 °C/1 h, air cooled",
+  "Stress relief 850 °C/2 h, 공랭": "Stress relief 850 °C/2 h, air cooled",
+  "진공 800 °C/2 h, HIP 없음": "vacuum 800 °C/2 h, no HIP",
+  "Hrabe et al. 2025, NIST AMB2025-03 데이터셋": "Hrabe et al. 2025, NIST AMB2025-03 dataset"
+ },
  "studies": {
   "li-2024": {
    "label": "Li et al. 2024, Materials 17, 3735",
@@ -64,6 +123,18 @@
   "cutolo-2022": {
    "label": "Cutolo et al. 2022, Mater. Sci. Eng. A",
    "doi": "10.1016/j.msea.2022.142747"
+  },
+  "yin-2023": {
+   "label": "Yin et al. 2023, Int. J. Adv. Manuf. Technol. 128, 3093",
+   "doi": "10.1007/s00170-023-12113-6"
+  },
+  "sehrt-2010": {
+   "label": "Sehrt & Witt 2010, MATADOR 385",
+   "doi": "10.1007/978-1-84996-432-6_87"
+  },
+  "concli-2021": {
+   "label": "Concli et al. 2021, Prog. Addit. Manuf. 7, 99",
+   "doi": "10.1007/s40964-021-00217-y"
   },
   "hrabe-2025": {
    "label": "Hrabe et al. 2025, NIST AMB2025-03 데이터셋",
@@ -636,6 +707,99 @@
      "cycles": 2000000,
      "loading": "축 하중",
      "machine": "3D Systems ProX DMP 320"
+    }
+   ]
+  },
+  {
+   "stable_ids": [
+    "MET-0839"
+   ],
+   "property": "fatigue_strength",
+   "unit": "MPa",
+   "note": "열처리하지 않은 시편의 값입니다. 앱의 대표값은 가공재 H900 의 피로에 계수를 곱한 추정값이라 이보다 높습니다. As-built 표면은 업체에 따라 105 MPa 까지 내려갑니다. 축 하중 10⁶ 회와 회전굽힘 10⁷ 회의 값이므로 평균 내지 마세요.",
+   "rows": [
+    {
+     "study": "yin-2023",
+     "value": 300,
+     "group": "main",
+     "location": "피로 시험 절, Fig. 5(b)",
+     "heat_treatment": "As-built",
+     "surface": "기계가공, Ra 약 1 µm",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 1000000,
+     "loading": "축 하중",
+     "standard": "ASTM E466"
+    },
+    {
+     "study": "sehrt-2010",
+     "value": 430,
+     "group": "main",
+     "location": "Yadollahi 외 2015(SFF) Fig. 5(b) 에 옮겨 실린 그래프에서 읽은 값",
+     "heat_treatment": "As-built",
+     "surface": "연마",
+     "orientation": "수평",
+     "R": -1,
+     "cycles": 10000000,
+     "loading": "회전굽힘",
+     "machine": "EOS M270",
+     "standard": "ASTM E466"
+    },
+    {
+     "study": "yin-2023",
+     "value": 105,
+     "group": "as-built",
+     "location": "피로 시험 절, Fig. 5(a)",
+     "heat_treatment": "As-built",
+     "surface": "As-built, Ra 14.8 µm",
+     "machine": "EOS M270",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 1000000,
+     "loading": "축 하중",
+     "standard": "ASTM E466"
+    },
+    {
+     "study": "yin-2023",
+     "value": 270,
+     "group": "as-built",
+     "location": "피로 시험 절, Fig. 5(a)",
+     "heat_treatment": "As-built",
+     "surface": "As-built, Ra 5.8 µm",
+     "machine": "EOS M290",
+     "orientation": "세로(Z)",
+     "R": -1,
+     "cycles": 1000000,
+     "loading": "축 하중",
+     "standard": "ASTM E466"
+    },
+    {
+     "study": "concli-2021",
+     "value": 340,
+     "group": "other",
+     "location": "Table 3",
+     "heat_treatment": "As-built",
+     "surface": "기계가공(선삭)",
+     "orientation": "세로(Z)",
+     "cycles": 5000000,
+     "loading": "축 하중",
+     "machine": "EOS M280",
+     "standard": "ASTM E466",
+     "excluded": "원문에 피로 시험의 응력비가 없음"
+    },
+    {
+     "study": "concli-2021",
+     "value": 271,
+     "group": "other",
+     "location": "Table 3",
+     "heat_treatment": "As-built",
+     "surface": "As-built",
+     "orientation": "세로(Z)",
+     "cycles": 5000000,
+     "loading": "축 하중",
+     "machine": "EOS M280",
+     "standard": "ASTM E466",
+     "excluded": "원문에 피로 시험의 응력비가 없음"
     }
    ]
   }

@@ -16,8 +16,8 @@ import { In, Issues, Lab, NumField, Out, Select, ToolCard, issueOf } from './sha
 const BASE_LABEL: Record<MetalBase, string> = { Al: '알루미늄', Ti: '티타늄', Fe: '강·스테인리스', Ni: '니켈', Co: '코발트', Cu: '구리', Other: '그 밖(Invar·Nb)' };
 const PAGE = 12;
 
-/** 색인의 LPBF 행에만 붙는 칸 — 제조사 범위의 아래쪽(lo)·약한 방향 값(wk)·상태를 구분하지 않은 열전도도(tcg)·전기전도도에서 환산한 열전도도(tcd)·먼저 읽을 주의가 있는 상태(cau). */
-type IndexRow = Material & { lo?: Partial<Record<MatchKey, number>>; wk?: Partial<Record<MatchKey, number>>; tcg?: boolean; tcd?: boolean; cau?: boolean };
+/** 색인의 LPBF 행에만 붙는 칸 — 제조사 범위의 아래쪽(lo)·약한 방향 값(wk)·상태를 구분하지 않은 열전도도(tcg)·전기전도도에서 환산한 열전도도(tcd)·먼저 읽을 주의가 있는 상태(cau)·피로의 논문 실측 범위(fl)·LPBF 시험값이 아닌 피로(fno). */
+type IndexRow = Material & { lo?: Partial<Record<MatchKey, number>>; wk?: Partial<Record<MatchKey, number>>; tcg?: boolean; tcd?: boolean; cau?: boolean; fl?: [number, number]; fno?: boolean };
 /** 경도는 HV 로 적힌 값만 견준다 — 알루미늄의 HB·HRB 는 HV 로 바꾸는 표가 다르다. */
 const readProp = (m: Material, k: MatchKey) => (comparableOnHV(m, k) ? propValue(m, k) : null);
 const TENSILE = ['yield_strength', 'uts', 'elongation'] as const;
@@ -101,7 +101,7 @@ export function LpbfMatch() {
     if (hv != null) patch({ req: { ...req, [k]: Math.round(hv) }, source: 'manual' });
   };
   const below = (m: IndexRow, k: MatchKey) => m.lo?.[k] != null && (m.lo[k] as number) < (req[k] as number);
-  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false };
+  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false, fl: false, fno: false };
   return (
     <ToolCard
       title="LPBF 대체 후보 비교"
@@ -211,11 +211,15 @@ export function LpbfMatch() {
                       const generic = p.key === 'thermal_conductivity' && cell?.value != null && r.item.tcg;
                       const calc = p.key === 'thermal_conductivity' && cell?.value != null && r.item.tcd;
                       const noDir = weak && cell?.value != null && ['yield_strength', 'uts', 'elongation'].includes(p.key) && r.item.wk?.[p.key] == null;
+                      const paper = p.key === 'fatigue_strength' && cell?.pass === true && r.item.fl && r.item.fl[0] < (p.min as number) ? r.item.fl : null;
+                      const notLpbf = p.key === 'fatigue_strength' && cell?.value != null && r.item.fno;
+                      if (paper) flags.fl = true; if (notLpbf) flags.fno = true;
                       if (lo) flags.lo = true; if (generic) flags.tcg = true; if (calc) flags.tcd = true; if (noDir) flags.dir = true;
                       return (
                         <td key={p.key} className={`p-1.5 text-right font-mono whitespace-nowrap ${cls}`}>
                           {cell?.value == null ? '값 없음' : `${cell.pass ? '✓' : '✗'} ${p.unit === 'MPa' ? Math.round(cell.value) : Number(cell.value.toFixed(2))}`}
-                          {generic && '*'}{calc && '†'}{noDir && '°'}
+                          {generic && '*'}{calc && '†'}{noDir && '°'}{notLpbf && '‡'}
+                          {paper && <span className="block text-[10px] text-amber-700">△ 논문 {paper[0]}–{paper[1]}</span>}
                           {lo && <span className="block text-[10px] text-amber-700">△ 최저 {p.unit === 'MPa' ? Math.round(r.item.lo?.[p.key] as number) : r.item.lo?.[p.key]}</span>}
                         </td>
                       );
@@ -232,6 +236,8 @@ export function LpbfMatch() {
             {flags.hv && <p><b>경도 ‘값 없음’</b>: 자료에 경도가 없는 재료입니다. 강이면 상세의 인장강도를 경도 변환 도구에 견줘 어림하고, 성적서로 확인하세요.</p>}
             {flags.cau && <p><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</p>}
             {flags.lo && <p><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</p>}
+            {flags.fl && <p><b className="text-amber-700">△ 논문</b>: 대표값은 넘지만 LPBF 시편을 시험한 논문 값이 요구값에 못 미칩니다. 이 후보는 피로 요구를 만족한다고 보지 말고 상세의 시험 조건을 읽으세요. 표면을 가공하지 않으면 더 낮아집니다.</p>}
+            {flags.fno && <p><b>‡</b> LPBF 시편을 시험한 값이 아니라 가공재 핸드북 값이거나 추정한 값입니다. 피로 합격 여부를 이 값으로 정하지 마세요.</p>}
             {flags.tcg && <p><b>*</b> 열처리 상태를 구분하지 않은 합금 대표값입니다. 알루미늄·구리에서는 As-built 가 이보다 낮은 것이 보통입니다.</p>}
             {flags.tcd && <p><b>†</b> 전기전도도에서 환산한 값입니다(측정값 아님, 가이드 12.6).</p>}
             {flags.dir && <p><b>°</b> 방향별 값이 없어 대표값으로 비교했습니다.</p>}

@@ -104,17 +104,17 @@
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 105,
-      "max": 210,
-      "typical": 147,
+      "min": 26.3,
+      "max": 52.5,
+      "typical": 36.8,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Austenitic SS × HT:H321 strain + stabilized (k×1.05)",
+      "provenance": "class:AA 5xxx Al-Mg × HT:H321 strain + stabilized (k×1.05)",
       "estimated": true,
-      "base_value": 140,
+      "base_value": 35,
       "base_range": [
-        100,
-        200
+        25,
+        50
       ],
       "factor": 1.05,
       "condition": "H321 strain + stabilized",
@@ -224,7 +224,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: ASM Vol.1 Austenitic SS",
+      "label": "KIC fallback: AA 5xxx Al-Mg",
       "url": null,
       "verified": false
     },
@@ -253,7 +253,7 @@
     "reference": true,
     "condition": "H321 (strain-hardened + stabilized)"
   },
-  "fracture_toughness": 147,
+  "fracture_toughness": 36.8,
   "fatigue_strength": 108,
   "density": 2.65,
   "yield_strength": 285,
@@ -351,7 +351,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: ASM Vol.1 Austenitic SS",
+          "label": "KIC fallback: AA 5xxx Al-Mg",
           "url": null,
           "verified": false
         },

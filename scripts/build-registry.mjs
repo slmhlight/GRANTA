@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sourceAuthority } from './lib/source-labels.mjs';
 import { toHV } from './lib/hardness-convert.mjs';   // AUD F03 — 경도 스케일 환산(E140)   // R226f/축1a — weak-provenance(aggregator/other-only) 판정
+import { subcatElFam } from './lib/element-family.mjs';
 import { htConditionMultiplier } from './pipeline/enrich/ht-condition.mjs';
 import { loadCorrections } from './lib/corrections.mjs';   // H6 D5 — 도메인 분할 로더 (data/corrections/*.json)
 
@@ -25,24 +26,6 @@ const OUT = path.join(ROOT, 'data', 'registry');
 
 const CATCODE = { Metal: 'MET', Polymer: 'POL', Ceramic: 'CER', Composite: 'CMP' };
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
-// P3 — element-family 를 subcategory 기반으로 재도출 (composition 의 Fe="balance" 오태깅 회피;
-//   예: Inconel 718 은 Fe 가 balance 표기지만 base 는 Ni → "Nickel Superalloy" subcat 이 신뢰 신호).
-function subcatElFam(sub) {
-  const s = String(sub || '').toLowerCase();
-  if (/cobalt|stellite|\bl-?605\b/.test(s)) return 'Cobalt-based';
-  if (/nickel|inconel|incoloy|hastelloy|haynes|monel|nimonic|superalloy|waspaloy/.test(s)) return 'Nickel-based';
-  if (/titanium|\bti[\s-]/.test(s)) return 'Titanium-based';
-  if (/alumin/.test(s)) return 'Aluminum-based';
-  if (/magnesium/.test(s)) return 'Magnesium-based';
-  if (/copper|bronze|brass|cupro|cu[\s-]/.test(s)) return 'Copper-based';
-  if (/refractory|tungsten|tantalum|niobium|molybden|rhenium|zirconium/.test(s)) return 'Refractory';
-  if (/zinc/.test(s)) return 'Zinc-based';
-  if (/berylli/.test(s)) return 'Beryllium-based';
-  if (/shape memory|nitinol/.test(s)) return 'Nickel-based';   // Nitinol Ni-Ti
-  if (/steel|iron|ferritic|martensitic|austenitic|duplex|stainless|maraging|invar|kovar|controlled expansion|expansion alloy/.test(s)) return 'Iron-based';
-  return null;
-}
 
 // 1) 현재 1198 entry 로드 (= HTML 기준 entry list)
 const all = [];
@@ -385,17 +368,24 @@ try {
       const unknown = Object.keys(fx).filter(k => !FIELD_CORR_KEYS.includes(k) && !['basis', 'src', 'ht_rescale'].includes(k));
       if (unknown.length) { console.error(`❌ fields 교정 미지원 키 (${r.stable_id}): ${unknown.join(', ')} — FIELD_CORR_KEYS 확장 필요`); process.exit(1); }
       ch._fbasis = fx.basis; ch._fsrc = fx.src;
-      /* 충격·KIC 의 열처리 계수는 상류가 교정 전 이름으로 곱한다. 이름이 다른 열처리로 바뀐 재료는 그 계수를 걷어내고 기준값으로 되돌린다. */
+      /* 피로·충격·KIC 의 열처리 계수는 상류가 교정 전 이름으로 곱한다. 이름이 다른 열처리로 바뀐 재료는 기초값에 새 이름의 계수를 다시 곱한다. */
       if (fx.ht_rescale) {
         const mult = htConditionMultiplier(r);
-        for (const [p, f] of [['impact_strength', mult.i], ['fracture_toughness', mult.k]]) {
+        for (const [p, f, tag] of [['fatigue_strength', mult.f, `f×${mult.f}, i×${mult.i}`], ['impact_strength', mult.i, `f×${mult.f}, i×${mult.i}`], ['fracture_toughness', mult.k, `k×${mult.k}`]]) {
           const old = r.ranges?.[p];
-          if (!String(old?.model || '').startsWith('ht-multiplier')) continue;
-          if (f !== 1) { console.error(`❌ ht_rescale (${r.stable_id} ${p}): 새 이름의 계수가 ${f} — 기준 상태(1)로 되돌리는 교정만 지원`); process.exit(1); }
-          const { base_value, base_range, base_n, factor: _f, condition: _c, model: _m, estimated: _e, ...rest } = old;
+          if (!String(old?.model || '').startsWith('ht-multiplier') || old.factor === f) continue;
+          const { base_value, base_range, base_n, factor: _f, condition: _c, model, estimated: _e, ...rest } = old;
+          const base = old.provenance.split(' × HT:')[0], isClass = base.startsWith('class:');
+          const x = (v) => Math.round(v * f * 10) / 10;
           ch[p] = { had_range: true, val_range: old, had_scalar: (p in r), val_scalar: r[p] };
-          r.ranges = { ...r.ranges, [p]: { ...rest, min: base_range?.[0] ?? base_value, max: base_range?.[1] ?? base_value, typical: base_value, n: base_n ?? 0, confidence: 'handbook', provenance: old.provenance.split(' × HT:')[0] } };
-          r[p] = base_value;
+          r.ranges = { ...r.ranges, [p]: {
+            ...rest, min: x(base_range?.[0] ?? base_value), max: x(base_range?.[1] ?? base_value), typical: x(base_value), n: f === 1 ? base_n ?? 0 : 0,
+            confidence: isClass ? 'class' : f === 1 ? 'handbook' : 'derived',
+            ...(isClass || f !== 1 ? { estimated: true } : {}),
+            provenance: f === 1 ? base : `${base} × HT:${mult.condTag} (${isClass && p === 'impact_strength' ? `i×${f}` : tag})`,
+            ...(f === 1 ? {} : { base_value, base_range, base_n, factor: f, condition: mult.condTag, model }),
+          } };
+          r[p] = r.ranges[p].typical;
         }
       }
     }

@@ -82,12 +82,11 @@
       "provenance": "alloy:mp35n"
     },
     "impact_strength": {
-      "min": 45,
-      "max": 90,
-      "typical": 65,
-      "n": 3,
+      "min": 25.6,
+      "typical": 25.6,
+      "max": 25.6,
       "confidence": "handbook",
-      "provenance": "alloy:mp35n"
+      "provenance": "교정: Carpenter Technology — MP35N Multiphase Alloy datasheet · https://www.carpentertechnology.com/alloy-finder/mp35n"
     },
     "fracture_toughness": {
       "min": 100,
@@ -250,7 +249,7 @@
   "modulus": 234,
   "hardness": 540,
   "thermal_conductivity": 11.2,
-  "impact_strength": 65,
+  "impact_strength": 25.6,
   "manufacturer": "SPS Technologies + Carpenter (dual)",
   "process": "Wrought",
   "source": "Carpenter Technology — MP35N Multiphase Alloy",
@@ -261,7 +260,7 @@
   "families": [
     "Metal",
     "Cobalt Alloy - Multiphase",
-    "Nickel-based"
+    "Cobalt-based"
   ],
   "fatigue_estimated": false,
   "electrical_conductivity": 1.5,
@@ -305,6 +304,34 @@
           "url": "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/MP35N.pdf",
           "verified": true
         }
+      ]
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 45,
+        "max": 90,
+        "typical": 65,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:mp35n"
+      },
+      "had_scalar": true,
+      "val_scalar": 65
+    },
+    "_basis": "인장 1931 MPa 수준(냉간가공 + Aging)의 24 °C Charpy V 18.9 ft·lb. 기존 65 J 는 합금 전체에 한 값을 준 것이라 이 강도 수준과 맞지 않는다.",
+    "_src": "Carpenter Technology — MP35N Multiphase Alloy datasheet · https://www.carpentertechnology.com/alloy-finder/mp35n",
+    "points": {
+      "from": [
+        [
+          8.43,
+          1860,
+          1965,
+          8,
+          234,
+          540,
+          11.2
+        ]
       ]
     }
   }

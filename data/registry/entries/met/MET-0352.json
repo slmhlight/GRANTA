@@ -260,7 +260,7 @@
   "families": [
     "Metal",
     "Cobalt Alloy - Multiphase",
-    "Nickel-based"
+    "Cobalt-based"
   ],
   "fatigue_estimated": false,
   "electrical_conductivity": 1.5,

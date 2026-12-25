@@ -91,14 +91,6 @@
       "confidence": "class",
       "provenance": "class:Iron-based generic"
     },
-    "fracture_toughness": {
-      "min": 25,
-      "max": 40,
-      "typical": 32,
-      "n": 0,
-      "confidence": "class",
-      "provenance": "class:AA 6xxx Al-Mg-Si"
-    },
     "electrical_conductivity": {
       "min": 5.95,
       "max": 8.05,
@@ -207,11 +199,6 @@
       "label": "Datasheet 1",
       "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
       "verified": true
-    },
-    {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-      "url": null,
-      "verified": false
     }
   ],
   "points": [
@@ -239,7 +226,6 @@
       }
     ]
   },
-  "fracture_toughness": 32,
   "density": 7.79,
   "yield_strength": 760,
   "uts": 970,
@@ -291,11 +277,6 @@
           "label": "Datasheet 1",
           "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
           "verified": true
-        },
-        {
-          "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-          "url": null,
-          "verified": false
         }
       ]
     }

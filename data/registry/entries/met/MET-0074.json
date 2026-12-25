@@ -83,38 +83,13 @@
       "provenance": "family:Fe-based σf≈0.45·UTS (Shigley/MMPDS family typical)"
     },
     "impact_strength": {
-      "min": 12.8,
-      "max": 51,
-      "typical": 29.8,
+      "min": 15,
+      "max": 60,
+      "typical": 35,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Iron-based generic × HT:carburized case (i×0.85)",
-      "base_value": 35,
-      "base_range": [
-        15,
-        60
-      ],
-      "factor": 0.85,
-      "condition": "carburized case",
-      "model": "ht-multiplier:impact"
-    },
-    "fracture_toughness": {
-      "min": 22.5,
-      "max": 36,
-      "typical": 28.8,
-      "n": 0,
-      "confidence": "class",
-      "provenance": "class:AA 6xxx Al-Mg-Si × HT:carburized case (k×0.9)",
-      "estimated": true,
-      "base_value": 32,
-      "base_range": [
-        25,
-        40
-      ],
-      "factor": 0.9,
-      "condition": "carburized case",
-      "model": "ht-multiplier:kic"
+      "provenance": "class:Iron-based generic"
     },
     "electrical_conductivity": {
       "min": 5.95,
@@ -224,11 +199,6 @@
       "label": "Datasheet 3",
       "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
       "verified": true
-    },
-    {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-      "url": null,
-      "verified": false
     }
   ],
   "points": [
@@ -256,7 +226,6 @@
       }
     ]
   },
-  "fracture_toughness": 28.8,
   "density": 7.79,
   "yield_strength": 1200,
   "uts": 1350,
@@ -265,7 +234,7 @@
   "hardness": 740,
   "thermal_conductivity": 22,
   "fatigue_strength": 607.5,
-  "impact_strength": 29.8,
+  "impact_strength": 35,
   "manufacturer": "Carpenter Technology (Pyrowear)",
   "process": "Wrought",
   "source": "Datasheet 3",
@@ -310,11 +279,6 @@
           "label": "Datasheet 3",
           "url": "https://www.carpentertechnology.com/alloy-finder/nimark-300-m300",
           "verified": true
-        },
-        {
-          "label": "KIC fallback: AA 6xxx Al-Mg-Si",
-          "url": null,
-          "verified": false
         }
       ]
     }

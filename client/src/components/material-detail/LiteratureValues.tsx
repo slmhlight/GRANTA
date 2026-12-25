@@ -1,7 +1,7 @@
 /* LPBF 논문 실측을 대표값 옆에 병기하는 상세 패널 블록. */
 import type { Material } from '@/lib/materials';
 import { ALL_NUMERIC_PROPERTIES } from '@/lib/materials';
-import { useT } from '@/lib/i18n';
+import { useLang, useT } from '@/lib/i18n';
 import { useUnitSystem, displayNumber, displayUnit } from '@/lib/unit-context';
 import { nonLpbfProps, shownValue, summarizeLiterature, type LiteratureRecord, type LiteratureRow } from '@/lib/am-literature';
 
@@ -14,6 +14,7 @@ export const cyclesText = (n: number) => {
 
 export function LiteratureValues({ material, elevated }: { material: Material; elevated: boolean }) {
   const t = useT();
+  const en = useLang().lang === 'en';
   const sys = useUnitSystem();
   const recs = (material.literature ?? []).filter((r) => (r.temp_C != null) === elevated);
   if (!recs.length) return null;
@@ -21,6 +22,7 @@ export function LiteratureValues({ material, elevated }: { material: Material; e
     const base = ALL_NUMERIC_PROPERTIES.find((p) => p.key === r.property)?.label ?? r.property;
     return r.temp_C == null ? base : `${base}, ${num(displayNumber('temp', r.temp_C, sys)!)} ${displayUnit('temp', '°C', sys)}`;
   };
+  const local = (r: LiteratureRow): LiteratureRow => (en ? { ...r, ...r.en } : r);
   const conditions = (r: LiteratureRow) => [
     r.heat_treatment,
     r.surface && `${t('detail.lit.surface')} ${r.surface}`,
@@ -57,13 +59,13 @@ export function LiteratureValues({ material, elevated }: { material: Material; e
                 {t(`detail.lit.${s.verdict}`).replace('{v}', `${v(shown)} ${unit}`)}{s.verdict !== 'above' && s.aboveAsBuilt && <> {t('detail.lit.aboveAsBuilt')}</>}
               </p>
             )}
-            <p className="text-muted-foreground">{rec.note}</p>
+            <p className="text-muted-foreground">{(en && rec.en?.note) || rec.note}</p>
             <details className="mt-0.5 group/lit">
               <summary className="text-accent cursor-pointer hover:underline list-none flex items-center gap-1 select-none">
                 <span className="transition-transform group-open/lit:rotate-90">▸</span>{t('detail.lit.rows').replace('{n}', String(rec.rows.length))}
               </summary>
               {rows.map(([g, title]) => {
-                const items = rec.rows.filter((r) => r.group === g);
+                const items = rec.rows.filter((r) => r.group === g).map(local);
                 if (!items.length) return null;
                 return (
                   <div key={g} className="mt-1 pl-3">

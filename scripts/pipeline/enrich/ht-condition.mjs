@@ -18,21 +18,23 @@
 
 export function htConditionMultiplier(m) {
   if (!m) return { f: 1, i: 1, k: 1, condTag: null };
-  const name = String(m.name || '').toLowerCase();
+  const full = String(m.name || '').toLowerCase();
+  /* 합금은 '—' 앞 이름으로만 알아본다. 조건의 숫자(Q+T 315°C 의 315 → 31x 스테인리스, T3 봉재의 H13 → 공구강)가 합금 번호로 읽히면 안 된다. */
+  const name = full.split(/\s+[—–]\s+/)[0];
   const ht = String(m.heat_treatment || '').toLowerCase();
   const sub = String(m.subcategory || '').toLowerCase();
   /* LPBF 데이터시트의 'Solution Age' 는 Solution treatment 뒤 Aging 까지 마친 상태다 — 그대로 두면 아래 규칙이 'solution' 만 보고 연한 상태로 읽는다. */
-  const combined = (name + ' ' + ht).replace(/solution\s*\+?\s*age\b/g, 'solution + aged');
+  const combined = (full + ' ' + ht).replace(/solution\s*\+?\s*age\b/g, 'solution + aged');
 
   /* R155b — Aluminum detection at TOP. Spring steel regex `\b5\d{3}\b` 와 alloy steel `\b5\d{3}\b`
      이 AA 5xxx Al alloy 와 충돌 → 사전에 Al alloy 임을 식별하면 직접 Al branch 로 jump.
      `_isAl` flag 를 두고 후속 branch 들이 이를 확인해 skip 처리. */
-  const _isAl = (/^aa\s?\d{4}|al-?\d{4}|aluminum|al\s*si|alsi|alumi|^al-?si/.test(name)
+  const _isAl = (/^aa\s?\d{4}|al-?\d{4}|aluminum(?!\s*bronze)|al\s*si|alsi|^al-?si/.test(name)
     || sub.toLowerCase().includes('aluminum'))
-    && !(/\b4[01]\d{2}\b|\b8[0-9]\d{2}\b|\b9\d{3}\b/.test(name));
+    && !(/\b4[01]\d{2}\b|\b8[0-9]\d{2}\b|\b9\d{3}\b/.test(name) && !/^aa\s?\d{4}/.test(name));
 
   // PH stainless — baseline = H900 (peak-aged)
-  if (/17-?4\s*ph|15-?5\s*ph|13-?8\s*ph|17-?7\s*ph|s17400|s15500|s13800|s17700|custom\s*4\d{2}|ph13|ph15|ph17/.test(name) || sub.includes('ph')) {
+  if (/17-?4\s*ph|15-?5\s*ph|13-?8\s*ph|17-?7\s*ph|s17400|s15500|s13800|s17700|custom\s*4\d{2}|ph13|ph15|ph17/.test(name) || /\bph\b|precipitation/.test(sub)) {
     if (/h900\b/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'H900 peak-aged' };
     if (/h925\b/.test(combined)) return { f: 0.97, i: 1.10, k: 1.06, condTag: 'H925' };
     if (/h1025\b/.test(combined)) return { f: 0.90, i: 1.40, k: 1.20, condTag: 'H1025' };
@@ -45,7 +47,7 @@ export function htConditionMultiplier(m) {
   }
 
   // Maraging — baseline = aged 482°C peak
-  if (/maraging|18ni|c2[5-8]\d|c3\d{2}|m250|m300|m350|ms1|vasco/.test(name) || sub.includes('maraging')) {
+  if (/maraging|18ni|\bc-?(?:250|280|300|350)\b|m250|m300|m350|\bms1\b|vasco/.test(name) || sub.includes('maraging')) {
     if (/annealed(?!.*aged)/.test(combined)) return { f: 0.40, i: 3.50, k: 1.50, condTag: 'annealed (austenitic)' };
     if (/solution(?!.*aged)|solution treated$/.test(combined)) return { f: 0.45, i: 3.00, k: 1.45, condTag: 'solution treated' };
     if (/aged|maraged|sta\b|stat\b|hardened|peak/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'aged (peak strength)' };
@@ -55,7 +57,7 @@ export function htConditionMultiplier(m) {
   // Tool steel — baseline = Q+T peak hardness HRC 50-55
   if (/tool steel|\b(?:h1[013]|d[23]|m[24]|s7|a2|p20|cpm|skd\d{1,2}|o1|w1|w2)\b/.test(name) || sub.includes('tool')) {
     if (/annealed(?!.*temper)/.test(combined)) return { f: 0.30, i: 4.00, k: 2.20, condTag: 'spheroidized annealed' };
-    if (/q\s*\+\s*t.*?(?:610|softer|620|650)|over[\s-]?tempered/.test(combined)) return { f: 0.78, i: 1.50, k: 1.30, condTag: 'Q+T high-temper (softer)' };
+    if (/q\s*\+\s*t.*?(?:605|610|softer|620|650)|over[\s-]?tempered/.test(combined)) return { f: 0.78, i: 1.50, k: 1.30, condTag: 'Q+T high-temper (softer)' };
     if (/q\s*\+\s*t|tempered|hrc|maraged/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T peak HRC 50-55' };
     if (/as-?built|as-?fab/.test(combined)) return { f: 0.88, i: 1.20, k: 1.10, condTag: 'as-built (no temper)' };
     return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T peak (assumed)' };
@@ -127,7 +129,7 @@ export function htConditionMultiplier(m) {
   /* Austenitic stainless (304/316/321/347) — no HT effect except CW.
      R155b — `\b3[1-4]\d\b` 가 "316L" 매칭 실패 (L 뒤에 word boundary 없음). l? 추가. */
   if (/\b30[1-9]l?\b|\b3[1-4]\dl?\b|\b34[7-9]l?\b|austenit/.test(name) || sub.includes('austenitic')) {
-    if (/cold\s*work|cw\b|strain[\s-]?hardened|full[\s-]?hard/.test(combined)) return { f: 1.40, i: 0.50, k: 0.65, condTag: 'cold worked' };
+    if (/cold\s*work|cold[\s-]?rolled\)|cw\b|strain[\s-]?hardened|full[\s-]?hard|\d\/\d\s*hard/.test(combined)) return { f: 1.40, i: 0.50, k: 0.65, condTag: 'cold worked' };
     if (/as-?built/.test(combined)) return { f: 1.05, i: 0.95, k: 0.95, condTag: 'as-built (fine columnar)' };
     return { f: 1.00, i: 1.00, k: 1.00, condTag: 'solution annealed' };
   }
@@ -136,7 +138,7 @@ export function htConditionMultiplier(m) {
   if (/\b4[1-4]0\b|\bsus41[0-9]\b|\bsus42[0-9]\b|\bsus44[0-9]\b|\bx12cr13|\bx40cr|martensit/.test(name) || sub.includes('martensitic')) {
     if (/annealed(?!.*temper)|spheroidized/.test(combined)) return { f: 0.45, i: 2.80, k: 1.60, condTag: 'fully annealed (soft)' };
     if (/q\s*\+\s*t.*?(?:600|650|high[\s-]?temper)/.test(combined)) return { f: 0.85, i: 1.40, k: 1.25, condTag: 'Q+T high-temper' };
-    if (/q\s*\+\s*t.*?(?:200|150|peak|max[\s-]?hard|full[\s-]?hard)/.test(combined)) return { f: 1.05, i: 0.70, k: 0.85, condTag: 'Q+T peak hardness' };
+    if (/q\s*\+\s*t.*?(?:200|150|\b(?:204|260|316)\b|peak|max[\s-]?hard|full[\s-]?hard)/.test(combined)) return { f: 1.05, i: 0.70, k: 0.85, condTag: 'Q+T peak hardness' };
     if (/q\s*\+\s*t|tempered/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T mid-range' };
     if (/strain[\s-]?hardened|cold\s*work/.test(combined)) return { f: 1.15, i: 0.65, k: 0.80, condTag: 'cold worked' };
     if (/as-?cast|forged/.test(combined)) return { f: 0.65, i: 1.80, k: 1.30, condTag: 'as-cast/forged (no temper)' };
@@ -161,7 +163,7 @@ export function htConditionMultiplier(m) {
   }
 
   // Mild steel
-  if (/\b10[12]\d\b|\b1018\b|\ba36\b|astm\s*a36|structural\s*steel|mild\s*steel/.test(name) || sub === 'carbon steel' || sub.includes('structural')) {
+  if (!_isAl && (/\b10[12]\d\b|\b1018\b|\ba36\b|astm\s*a36|structural\s*steel|mild\s*steel/.test(name) || sub === 'carbon steel' || sub.includes('structural'))) {
     if (/cold\s*work|strain[\s-]?hardened|cold[\s-]?drawn/.test(combined)) return { f: 1.25, i: 0.60, k: 0.80, condTag: 'cold worked' };
     if (/normalized/.test(combined)) return { f: 1.05, i: 1.15, k: 1.10, condTag: 'normalized' };
     if (/annealed|as-?cast/.test(combined)) return { f: 0.95, i: 1.20, k: 1.10, condTag: 'annealed/as-cast' };
@@ -169,7 +171,7 @@ export function htConditionMultiplier(m) {
   }
 
   // Medium-C steel
-  if (/\b10[34]\d\b|\b10[56]\d\b|\b1095\b/.test(name)) {
+  if (!_isAl && /\b10[34]\d\b|\b10[56]\d\b|\b1095\b/.test(name)) {
     if (/annealed(?!.*temper)/.test(combined)) return { f: 0.50, i: 2.50, k: 1.80, condTag: 'fully annealed' };
     if (/normalized/.test(combined)) return { f: 0.75, i: 1.60, k: 1.40, condTag: 'normalized' };
     if (/q\s*\+\s*t/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T (assumed)' };
@@ -236,8 +238,8 @@ export function htConditionMultiplier(m) {
     if (/as-?built|as-?fab/.test(combined)) return { f: 0.85, i: 0.90, k: 0.92, condTag: 'as-built (no Q+T)' };
     if (/annealed(?!.*temper)/.test(combined)) return { f: 0.50, i: 2.50, k: 1.80, condTag: 'fully annealed' };
     if (/normalized/.test(combined)) return { f: 0.70, i: 1.80, k: 1.50, condTag: 'normalized' };
-    if (/q\s*\+\s*t.*?(?:200|full\s*hard)/.test(combined)) return { f: 1.15, i: 0.40, k: 0.65, condTag: 'Q+T 200°C (full hard)' };
-    if (/q\s*\+\s*t.*?(?:550|600|650)/.test(combined)) return { f: 0.92, i: 1.40, k: 1.25, condTag: 'Q+T high-temper' };
+    if (/q\s*\+\s*t.*?(?:200|\b315\b|full\s*hard)/.test(combined)) return { f: 1.15, i: 0.40, k: 0.65, condTag: 'Q+T low-temper (full hard)' };
+    if (/q\s*\+\s*t.*?(?:\b540\b|550|600|650)/.test(combined)) return { f: 0.92, i: 1.40, k: 1.25, condTag: 'Q+T high-temper' };
     if (/q\s*\+\s*t.*?(?:450|500)/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T 450°C (peak)' };
     if (/q\s*\+\s*t.*?heavy|heavy\s*section/.test(combined)) return { f: 0.95, i: 0.85, k: 0.95, condTag: 'Q+T heavy section (slower cooling)' };
     if (/q\s*\+\s*t|tempered|quenched/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'Q+T peak (assumed)' };
@@ -245,7 +247,7 @@ export function htConditionMultiplier(m) {
   }
 
   // Aluminum T-tempers
-  if (/^aa\s?\d{4}|al-?\d{4}|aluminum|al\s*si|alsi|alumi|^al-?si/.test(name) || sub.toLowerCase().includes('aluminum')) {
+  if (/^aa\s?\d{4}|al-?\d{4}|aluminum(?!\s*bronze)|al\s*si|alsi|^al-?si/.test(name) || sub.toLowerCase().includes('aluminum')) {
     // 5xxx (non-HT)
     if (/aa\s?5\d{3}|al-?mg|^5\d{3}/.test(name)) {
       if (/\bo\b|^o$|annealed/.test(combined)) return { f: 0.50, i: 1.80, k: 1.50, condTag: 'O (annealed soft)' };
@@ -269,7 +271,7 @@ export function htConditionMultiplier(m) {
     if (/\bt6\b|peak[\s-]?aged/.test(combined)) return { f: 1.00, i: 1.00, k: 1.00, condTag: 'T6 peak-aged (baseline)' };
     /* R155b — T7351/T7451 은 T73 또는 T74 뒤에 2자리 더 (5,1) 가 붙음. 이전 `\d?` 는 1자리만 처리. */
     if (/\bt73\d{0,2}\b|\bt74\d{0,2}\b/.test(combined)) return { f: 0.78, i: 1.50, k: 1.40, condTag: 'T7351/T7451 over-aged SCC-resistant' };
-    if (/\bt7\b|over[\s-]?aged/.test(combined)) return { f: 0.85, i: 1.40, k: 1.30, condTag: 'T7 over-aged' };
+    if (/\bt7\b|\bt76\d{0,2}\b|over[\s-]?aged/.test(combined)) return { f: 0.85, i: 1.40, k: 1.30, condTag: 'T7 over-aged' };
     if (/\bt81\d?\b/.test(combined)) return { f: 1.08, i: 0.90, k: 0.95, condTag: 'T81 CW + aged peak' };
     if (/\bt8\b/.test(combined)) return { f: 1.08, i: 0.90, k: 0.95, condTag: 'T8 CW + aged' };
     if (/\bt9\b/.test(combined)) return { f: 1.10, i: 0.85, k: 0.90, condTag: 'T9 CW after aging' };

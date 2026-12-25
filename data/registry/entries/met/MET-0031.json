@@ -79,7 +79,7 @@
       "typical": 541,
       "n": 0,
       "confidence": "derived",
-      "provenance": "realprops:4340 × HT:Q+T 200°C (full hard) (f×1.15, i×0.4)",
+      "provenance": "realprops:4340 × HT:Q+T low-temper (full hard) (f×1.15, i×0.4)",
       "estimated": true,
       "base_n": 3,
       "base_value": 470,
@@ -88,7 +88,7 @@
         560
       ],
       "factor": 1.15,
-      "condition": "Q+T 200°C (full hard)",
+      "condition": "Q+T low-temper (full hard)",
       "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
@@ -97,7 +97,7 @@
       "typical": 14,
       "n": 0,
       "confidence": "derived",
-      "provenance": "realprops:4340 × HT:Q+T 200°C (full hard) (f×1.15, i×0.4)",
+      "provenance": "realprops:4340 × HT:Q+T low-temper (full hard) (f×1.15, i×0.4)",
       "estimated": true,
       "base_n": 3,
       "base_value": 35,
@@ -106,7 +106,7 @@
         50
       ],
       "factor": 0.4,
-      "condition": "Q+T 200°C (full hard)",
+      "condition": "Q+T low-temper (full hard)",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
@@ -118,9 +118,9 @@
       "confidence": "derived",
       "base_value": 75,
       "factor": 0.65,
-      "condition": "Q+T 200°C (full hard)",
+      "condition": "Q+T low-temper (full hard)",
       "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:Q+T 200°C (full hard) (k×0.65)"
+      "provenance": "alloy-specific KIC × HT:Q+T low-temper (full hard) (k×0.65)"
     },
     "electrical_conductivity": {
       "min": 6.5,

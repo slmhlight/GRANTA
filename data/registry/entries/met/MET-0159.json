@@ -86,21 +86,38 @@
       "provenance": "교정: MakeItFrom 3105-O Aluminum (120 / 48 / 20% / HB 29) · 피로 52 MPa(MakeItFrom 3105-O) · [경도 스케일] 인용 경도 29 는 Brinell(500 kgf) — E140 Table 9 범위(40~160) 밖이라 환산 없이 HB 표기."
     },
     "impact_strength": {
-      "min": 80,
-      "max": 180,
-      "typical": 130,
+      "min": 15,
+      "max": 54,
+      "typical": 30,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Stainless Austenitic"
+      "provenance": "class:Al-based × HT:O (annealed soft, fallback derived from T6) (i×3)",
+      "base_value": 10,
+      "base_range": [
+        5,
+        18
+      ],
+      "factor": 3,
+      "condition": "O (annealed soft, fallback derived from T6)",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 100,
-      "max": 200,
-      "typical": 140,
+      "min": 44,
+      "max": 80,
+      "typical": 60,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Austenitic SS"
+      "provenance": "class:Aluminum Association handbook × HT:O (annealed soft, fallback derived from T6) (k×2)",
+      "estimated": true,
+      "base_value": 30,
+      "base_range": [
+        22,
+        40
+      ],
+      "factor": 2,
+      "condition": "O (annealed soft, fallback derived from T6)",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 42.5,
@@ -109,7 +126,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "max_service_temp": {
       "min": 170,
@@ -118,7 +135,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "thermal_expansion": {
       "min": 19.72,
@@ -127,7 +144,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "poisson_ratio": {
       "min": 0.31,
@@ -136,7 +153,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "specific_heat": {
       "min": 759.05,
@@ -145,7 +162,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "melting_point": {
       "min": 561,
@@ -154,7 +171,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "price_per_kg": {
       "min": 2.125,
@@ -163,7 +180,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "price_per_cm3": {
       "min": 0.0058,
@@ -172,7 +189,7 @@
       "n": 0,
       "estimated": true,
       "confidence": "subfamily",
-      "provenance": "3rd_family:Stainless - Austenitic"
+      "provenance": "3rd_family:Aluminum - Mn Alloys (3xxx)"
     },
     "delivered_price_per_kg": {
       "min": 2.68,
@@ -225,7 +242,7 @@
       "O (Annealed"
     ]
   },
-  "fracture_toughness": 140,
+  "fracture_toughness": 60,
   "fatigue_strength": 52,
   "density": 2.71,
   "yield_strength": 48,
@@ -234,17 +251,15 @@
   "modulus": 70,
   "hardness": 29,
   "thermal_conductivity": 191,
-  "impact_strength": 130,
+  "impact_strength": 30,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2: Properties & Selection: Nonferrous Alloys",
   "aliases": [],
   "families": [
     "Metal",
-    "Stainless - Austenitic",
-    "Aluminum-based",
-    "Stainless Steel",
-    "Austenitic"
+    "Aluminum - Mn Alloys (3xxx)",
+    "Aluminum-based"
   ],
   "electrical_conductivity": 50,
   "max_service_temp": 200,
@@ -254,7 +269,7 @@
   "melting_point": 660,
   "price_per_kg": 2.5,
   "price_per_cm3": 0.0068,
-  "popularity": 1.5,
+  "popularity": 3,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.02,
@@ -280,12 +295,12 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: ASM Vol.1 Austenitic SS",
+          "label": "KIC fallback: Aluminum Association handbook",
           "url": null,
           "verified": false
         },
         {
-          "label": "Fatigue fallback: σf ≈ 0.42·σy (ASM Vol.19 SS fatigue)",
+          "label": "Fatigue fallback: σf ≈ 0.38·σy (Aluminum Association handbook)",
           "url": null,
           "verified": false
         }
@@ -330,15 +345,15 @@
     "fatigue_strength": {
       "had_range": true,
       "val_range": {
-        "min": 26,
-        "max": 38,
-        "typical": 32,
+        "min": 23,
+        "max": 35,
+        "typical": 29,
         "n": 0,
         "confidence": "derived",
-        "provenance": "family:σf≈0.42·σy (ASM Vol.19 SS fatigue)"
+        "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
       },
       "had_scalar": true,
-      "val_scalar": 32
+      "val_scalar": 29
     },
     "hardness": {
       "had_range": true,

@@ -84,11 +84,11 @@
     "impact_strength": null,
     "fracture_toughness": {
       "min": 25,
-      "max": 45,
+      "max": 50,
       "typical": 35,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:FAA DOT/TC-18/21 Al-Li"
+      "provenance": "class:ASM Vol.2 Refractory"
     },
     "max_service_temp": {
       "typical": 1900,
@@ -114,7 +114,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: FAA DOT/TC-18/21 Al-Li",
+      "label": "KIC fallback: ASM Vol.2 Refractory",
       "url": null,
       "verified": false
     },
@@ -181,7 +181,7 @@
           "verified": true
         },
         {
-          "label": "KIC fallback: FAA DOT/TC-18/21 Al-Li",
+          "label": "KIC fallback: ASM Vol.2 Refractory",
           "url": null,
           "verified": false
         },

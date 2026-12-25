@@ -8,6 +8,33 @@
  },
  "_note": "값 교정 (stable_id 키). ranges: 물성 교정(basis·src 필수) — build-registry 4c 적용, 원본은 entry _corrections 보존. fields: 필드 단위 교정.",
  "ranges": {
+  "MET-0398": {
+   "fatigue_strength": 83,
+   "basis": "풀림재 OS070(인장 46 ksi)의 피로강도 12 ksi. 경질 기준값에 풀림 계수를 곱한 98 MPa 대신 같은 합금 · 같은 상태의 표 값을 쓴다.",
+   "src": "Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800"
+  },
+  "MET-0399": {
+   "fatigue_strength": 97,
+   "basis": "경질 H04(인장 74 ksi)의 피로강도 14 ksi. 기준값 150 MPa 에 경질 계수 1.4 를 곱하면 210 MPa 로 표 값의 두 배가 된다.",
+   "src": "Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800"
+  },
+  "MET-0353": {
+   "impact_strength": 25.6,
+   "basis": "인장 1931 MPa 수준(냉간가공 + Aging)의 24 °C Charpy V 18.9 ft·lb. 기존 65 J 는 합금 전체에 한 값을 준 것이라 이 강도 수준과 맞지 않는다.",
+   "src": "Carpenter Technology — MP35N Multiphase Alloy datasheet · https://www.carpentertechnology.com/alloy-finder/mp35n"
+  },
+  "MET-0354": {
+   "fatigue_strength": null,
+   "impact_strength": null,
+   "fracture_toughness": null,
+   "basis": "기존 값은 냉간가공 + Aging 상태의 핸드북 값이었다. Solution annealed 상태(항복 415 MPa)의 피로 · 충격 · 파괴인성 근거가 없어 비운다.",
+   "src": "Carpenter Technology — MP35N Multiphase Alloy datasheet · https://www.carpentertechnology.com/alloy-finder/mp35n"
+  },
+  "MET-0075": {
+   "fracture_toughness": 126,
+   "basis": "Carpenter 데이터시트의 KIC 115 ksi√in(36 HRC, ASTM E399). MatWeb 의 118 ksi√in 과 맞는다.",
+   "src": "Carpenter Technology — Pyrowear Alloy 53 datasheet"
+  },
   "MET-1054": {
    "electrical_conductivity": 61,
    "basis": "CuCr2.4 500 °C 열처리 — MDS 가 상태별로 주는 전기전도도 ~61 %IACS(ASTM B193). 열전도도는 700 °C 상태에만 주어져 비운다.",
@@ -2926,12 +2953,14 @@
   "MET-0099": {
    "name": "AA 2011 — T3",
    "heat_treatment": "T3",
+   "ht_rescale": true,
    "basis": "합성 'Strain-hardened' → 실제 템퍼 T3 (2011 표준 쾌삭 봉재 템퍼).",
    "src": "Alro Metals Guide 2011-T3 · EMJ · MakeItFrom"
   },
   "MET-0097": {
    "name": "AA 2011 — T8",
    "heat_treatment": "T8",
+   "ht_rescale": true,
    "basis": "합성 'Aged / solution-treated' → 실제 템퍼 T8.",
    "src": "Alro Metals Guide 2011-T8 · EMJ · MakeItFrom"
   },
@@ -2949,12 +2978,14 @@
   "MET-0103": {
    "name": "AA 2017 — T4",
    "heat_treatment": "T4",
+   "ht_rescale": true,
    "basis": "합성 'Aged / solution-treated' → 실제 템퍼 T4.",
    "src": "Alro Metals Guide 2017-T4 · EMJ · MakeItFrom"
   },
   "MET-0114": {
    "name": "AA 2025 — T6",
    "heat_treatment": "T6",
+   "ht_rescale": true,
    "basis": "합성 'Aged / solution-treated' → 실제 템퍼 T6 (2025 단조재의 유일한 상용 템퍼).",
    "src": "MakeItFrom 2025-T6"
   },
@@ -3022,18 +3053,21 @@
   "MET-0193": {
    "name": "AA 6101 — T6",
    "heat_treatment": "T6",
+   "ht_rescale": true,
    "basis": "합성 'Aged / solution-treated' → 실제 템퍼 T6.",
    "src": "MakeItFrom 6101-T6"
   },
   "MET-0199": {
    "name": "AA 6262 — T9",
    "heat_treatment": "T9",
+   "ht_rescale": true,
    "basis": "합성 'Strain-hardened' → 실제 템퍼 T9.",
    "src": "Alro Metals Guide 6262-T9 · eFunda · MakeItFrom"
   },
   "MET-0197": {
    "name": "AA 6262 — T6",
    "heat_treatment": "T6",
+   "ht_rescale": true,
    "basis": "합성 'Aged / solution-treated' → 실제 템퍼 T6.",
    "src": "Alro Metals Guide 6262-T6"
   },
@@ -3044,6 +3078,7 @@
   },
   "MET-0207": {
    "name": "AA 7050 — T7651",
+   "ht_rescale": true,
    "basis": "값 교정과 세트 — Kaiser 표의 T7651 행.",
    "src": "Kaiser Aluminum 7050 Sheet Coil & Plate Technical Data",
    "heat_treatment": "T7651"
@@ -3211,6 +3246,7 @@
   },
   "MET-0086": {
    "name": "AISI 4150 — Annealed",
+   "ht_rescale": true,
    "basis": "A3 철강 2027Q3 — 같은 base 의 Q+T 행을 원전의 뜨임조건 표기('Q+T (540°C)')로 바꾸면서 사다리 안에서 '(Wrought)' 접미가 붙은 행과 안 붙은 행이 섞였다. 공정은 별도 필드로 이미 보이므로 접미를 떼어 AA 6061·AA 1050 사다리와 같은 형식으로 통일한다. 값·공정·열처리는 불변.",
    "src": "A3 철강 re-verify 2027Q3 (표기 통일 — A3 Al 2026Q4 와 같은 규칙)"
   },
@@ -3381,6 +3417,7 @@
   "MET-1064": {
    "name": "Inconel 718 — Heat-Treated (BLT, cycle not published)",
    "heat_treatment": "Heat-Treated (cycle not published)",
+   "ht_rescale": true,
    "basis": "BLT 표는 \"Mechanical Properties (Annealing)\" 로만 적고 온도·시간을 밝히지 않는다. 항복 1030–1280 MPa 는 γ″ Aging 을 거친 수준이라 \"Annealed\" 로 부르면 풀림재(약 480 MPa)로 읽힌다.",
    "src": "BLT Inconel 718 powder 표 · https://www.xa-blt.com/en/powder/inconel-718/"
   },

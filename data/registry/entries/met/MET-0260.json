@@ -82,17 +82,17 @@
       "provenance": "family:σf≈0.5·σy (Shigley's Mechanical Engineering Design)"
     },
     "impact_strength": {
-      "min": 6,
-      "max": 21.6,
-      "typical": 12,
+      "min": 18,
+      "max": 72,
+      "typical": 42,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:annealed/as-cast (i×1.2)",
-      "base_value": 10,
+      "provenance": "class:Iron-based generic × HT:annealed/as-cast (i×1.2)",
+      "base_value": 35,
       "base_range": [
-        5,
-        18
+        15,
+        60
       ],
       "factor": 1.2,
       "condition": "annealed/as-cast",
@@ -256,7 +256,7 @@
   "modulus": 205,
   "hardness": 149,
   "thermal_conductivity": 51,
-  "impact_strength": 12,
+  "impact_strength": 42,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 1: Irons, Steels & High-Performance Alloys",

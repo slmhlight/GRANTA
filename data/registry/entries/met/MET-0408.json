@@ -99,17 +99,17 @@
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 37.5,
-      "max": 75,
-      "typical": 52.5,
+      "min": 105,
+      "max": 195,
+      "typical": 150,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 5xxx Al-Mg × HT:annealed (austenitic) (k×1.5)",
+      "provenance": "class:Copper.org Cu-Ni × HT:annealed (austenitic) (k×1.5)",
       "estimated": true,
-      "base_value": 35,
+      "base_value": 100,
       "base_range": [
-        25,
-        50
+        70,
+        130
       ],
       "factor": 1.5,
       "condition": "annealed (austenitic)",
@@ -205,7 +205,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "label": "KIC fallback: Copper.org Cu-Ni",
       "url": null,
       "verified": false
     },
@@ -251,7 +251,7 @@
       }
     ]
   },
-  "fracture_toughness": 52.5,
+  "fracture_toughness": 150,
   "fatigue_strength": 130,
   "density": 8.73,
   "yield_strength": 170,

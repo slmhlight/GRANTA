@@ -78,53 +78,53 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 98,
-      "max": 129,
-      "typical": 113,
+      "min": 106.3,
+      "max": 140.3,
+      "typical": 123.3,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:7050 × HT:T7351/T7451 over-aged SCC-resistant (f×0.78, i×1.5)",
+      "provenance": "alloy:7050 × HT:T7 over-aged (f×0.85, i×1.4)",
       "estimated": true,
-      "base_n": 3,
       "base_value": 145,
       "base_range": [
         125,
         165
       ],
-      "factor": 0.78,
-      "condition": "T7351/T7451 over-aged SCC-resistant",
+      "base_n": 3,
+      "factor": 0.85,
+      "condition": "T7 over-aged",
       "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 8,
-      "max": 21,
-      "typical": 14,
+      "min": 7,
+      "max": 19.6,
+      "typical": 12.6,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:7050 × HT:T7351/T7451 over-aged SCC-resistant (f×0.78, i×1.5)",
+      "provenance": "alloy:7050 × HT:T7 over-aged (f×0.85, i×1.4)",
       "estimated": true,
-      "base_n": 3,
       "base_value": 9,
       "base_range": [
         5,
         14
       ],
-      "factor": 1.5,
-      "condition": "T7351/T7451 over-aged SCC-resistant",
+      "base_n": 3,
+      "factor": 1.4,
+      "condition": "T7 over-aged",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 44.8,
-      "max": 44.8,
-      "typical": 44.8,
+      "min": 41.6,
+      "max": 41.6,
+      "typical": 41.6,
       "n": 0,
-      "estimated": true,
       "confidence": "derived",
+      "provenance": "alloy-specific KIC × HT:T7 over-aged (k×1.3)",
+      "estimated": true,
       "base_value": 32,
-      "factor": 1.4,
-      "condition": "T7351/T7451 over-aged SCC-resistant",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:T7351/T7451 over-aged SCC-resistant (k×1.4)"
+      "factor": 1.3,
+      "condition": "T7 over-aged",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 41,
@@ -263,8 +263,8 @@
     "reference": true,
     "condition": "T74"
   },
-  "fracture_toughness": 44.8,
-  "fatigue_strength": 113,
+  "fracture_toughness": 41.6,
+  "fatigue_strength": 123.3,
   "density": 2.83,
   "yield_strength": 489,
   "uts": 552,
@@ -272,7 +272,7 @@
   "modulus": 72,
   "hardness": 177,
   "thermal_conductivity": 154,
-  "impact_strength": 14,
+  "impact_strength": 12.6,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "MatWeb — Aluminum 7050 (aerospace)",
@@ -433,6 +433,70 @@
       }
     },
     "_fbasis": "값 교정과 세트 — Kaiser 표의 T7651 행.",
-    "_fsrc": "Kaiser Aluminum 7050 Sheet Coil & Plate Technical Data"
+    "_fsrc": "Kaiser Aluminum 7050 Sheet Coil & Plate Technical Data",
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 98,
+        "max": 129,
+        "typical": 113,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:7050 × HT:T7351/T7451 over-aged SCC-resistant (f×0.78, i×1.5)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 145,
+        "base_range": [
+          125,
+          165
+        ],
+        "factor": 0.78,
+        "condition": "T7351/T7451 over-aged SCC-resistant",
+        "model": "ht-multiplier:fatigue"
+      },
+      "had_scalar": true,
+      "val_scalar": 113
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 8,
+        "max": 21,
+        "typical": 14,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:7050 × HT:T7351/T7451 over-aged SCC-resistant (f×0.78, i×1.5)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 9,
+        "base_range": [
+          5,
+          14
+        ],
+        "factor": 1.5,
+        "condition": "T7351/T7451 over-aged SCC-resistant",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 14
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 44.8,
+        "max": 44.8,
+        "typical": 44.8,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 32,
+        "factor": 1.4,
+        "condition": "T7351/T7451 over-aged SCC-resistant",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:T7351/T7451 over-aged SCC-resistant (k×1.4)"
+      },
+      "had_scalar": true,
+      "val_scalar": 44.8
+    }
   }
 }

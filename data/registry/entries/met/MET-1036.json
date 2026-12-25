@@ -91,12 +91,12 @@
       "provenance": "class:Mg-based"
     },
     "fracture_toughness": {
-      "min": 18,
-      "max": 30,
-      "typical": 24,
+      "min": 12,
+      "max": 25,
+      "typical": 17,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu"
+      "provenance": "class:ASM Vol.2 Mg alloys"
     },
     "electrical_conductivity": {
       "min": 18.2,
@@ -194,7 +194,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: AA 2xxx Al-Cu",
+      "label": "KIC fallback: ASM Vol.2 Mg alloys",
       "url": null,
       "verified": false
     }
@@ -234,7 +234,7 @@
     "AMS 4429",
     "ISO MC65410"
   ],
-  "fracture_toughness": 24,
+  "fracture_toughness": 17,
   "fatigue_strength": 59,
   "density": 1.82,
   "yield_strength": 170,

@@ -78,12 +78,12 @@
       "confidence": "measured"
     },
     "fatigue_strength": {
-      "min": 46,
-      "max": 66,
-      "typical": 56,
+      "min": 75,
+      "max": 107,
+      "typical": 91,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:c26000 × HT:annealed (austenitic) (f×0.4, i×3.5)",
+      "provenance": "alloy:c26000 × HT:annealed (soft) (f×0.65, i×1.4)",
       "estimated": true,
       "base_n": 3,
       "base_value": 140,
@@ -91,17 +91,17 @@
         115,
         165
       ],
-      "factor": 0.4,
-      "condition": "annealed (austenitic)",
+      "factor": 0.65,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 140,
-      "max": 350,
-      "typical": 245,
+      "min": 56,
+      "max": 140,
+      "typical": 98,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:c26000 × HT:annealed (austenitic) (f×0.4, i×3.5)",
+      "provenance": "alloy:c26000 × HT:annealed (soft) (f×0.65, i×1.4)",
       "estimated": true,
       "base_n": 3,
       "base_value": 70,
@@ -109,22 +109,22 @@
         40,
         100
       ],
-      "factor": 3.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.4,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 82.5,
-      "max": 82.5,
-      "typical": 82.5,
+      "min": 66,
+      "max": 66,
+      "typical": 66,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
       "base_value": 55,
-      "factor": 1.5,
-      "condition": "annealed (austenitic)",
+      "factor": 1.2,
+      "condition": "annealed (soft)",
       "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:annealed (austenitic) (k×1.5)"
+      "provenance": "alloy-specific KIC × HT:annealed (soft) (k×1.2)"
     },
     "electrical_conductivity": {
       "min": 28,
@@ -248,7 +248,7 @@
     ]
   ],
   "machinability": "Fair",
-  "weldability": "Good",
+  "weldability": "Fair",
   "corrosion_resistance": "Good",
   "meta": {
     "row_count": 10,
@@ -267,8 +267,8 @@
       }
     ]
   },
-  "fracture_toughness": 82.5,
-  "fatigue_strength": 56,
+  "fracture_toughness": 66,
+  "fatigue_strength": 91,
   "density": 8.53,
   "yield_strength": 103,
   "uts": 324,
@@ -276,7 +276,7 @@
   "modulus": 97,
   "hardness": 71,
   "thermal_conductivity": 121,
-  "impact_strength": 245,
+  "impact_strength": 98,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "Copper.org — C26000 Cartridge Brass",
@@ -324,7 +324,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+          "label": "KIC fallback: Copper.org Brass",
           "url": null,
           "verified": false
         },

@@ -3722,7 +3722,7 @@
         ]
       },
       "tier": "generic",
-      "popularity": 1.5,
+      "popularity": 3,
       "legacy_id": "G_0046",
       "origin": "generic(csv)"
     },
@@ -3740,7 +3740,7 @@
         ]
       },
       "tier": "generic",
-      "popularity": 1.53,
+      "popularity": 3.03,
       "legacy_id": "G_0045",
       "origin": "generic(csv)"
     },
@@ -7700,7 +7700,7 @@
         ]
       },
       "tier": "generic",
-      "popularity": 2.8,
+      "popularity": 3,
       "legacy_id": "G_0280",
       "origin": "generic(csv)"
     },

@@ -24,6 +24,7 @@ import { fatigueRule, deriveFatigueRange } from './lib/fatigue-fallback.mjs';   
 import { rederivePrices } from './lib/derived-prices.mjs';   // AUD N02 — 파생 가격(delivered·총원가·cm³) 재계산 SSOT
 import { attachElevCurves } from './lib/elev-curves.mjs';   // R226g — 외부 elev-temp 곡선 확장 파이프
 import { VENDOR_PREFIXES, CLASS_WORDS, alloyOf, aaSubcategory, nameBasedSubcategory, fixSubcategory, conditionClass, isExcludedByName, isExcludedAlloy, EXCLUDED_ALLOY_PATTERNS, EXCLUDED_NAME_PATTERNS, isFakeVariant } from './pipeline/enrich/classification.mjs';
+import { subcatElFam } from './lib/element-family.mjs';
 import { htConditionMultiplier } from './pipeline/enrich/ht-condition.mjs';
 import { matchesAlloyKey } from './pipeline/enrich/alloy-key-match.mjs';
 
@@ -90,6 +91,7 @@ function polymerVendorURL(subcategory, name) {
 // multi-family auto-tagging — one material can belong to several families
 const ELEMENT_FAMILY = [['Fe', 'Iron-based'], ['Al', 'Aluminum-based'], ['Ni', 'Nickel-based'], ['Ti', 'Titanium-based'], ['Co', 'Cobalt-based'], ['Cu', 'Copper-based'], ['Mg', 'Magnesium-based'], ['W', 'Refractory'], ['Ta', 'Refractory'], ['Nb', 'Refractory']];
 // R155b — dominantElement → scripts/lib/utilities.mjs 로 이동.
+const BASE_METAL_FAMILIES = new Set(['Iron-based', 'Aluminum-based', 'Nickel-based', 'Titanium-based', 'Cobalt-based', 'Copper-based', 'Magnesium-based']);
 function familyTags(category, subcategory, composition) {
   const tags = new Set();
   if (category) tags.add(category);
@@ -98,7 +100,10 @@ function familyTags(category, subcategory, composition) {
      Ceramic (Al₂O₃ 의 dominant element Al → 'Aluminum-based' false-positive 회피),
      Composite, Polymer 는 element-based family 부적합. */
   if (category === 'Metal') {
-    const fam = (ELEMENT_FAMILY.find(([e]) => e === dominantElement(composition)) || [])[1];
+    const byComp = (ELEMENT_FAMILY.find(([e]) => e === dominantElement(composition)) || [])[1];
+    /* 원자료 조성이 틀린 행(C12000·Ti Grade 1 이 Al 로, Incoloy 가 Fe 로)이 있어 하위분류를 먼저 믿는다. Mo·Zr 는 조성 판정에 계열이 없던 그대로 둔다. */
+    const bySub = subcatElFam(subcategory);
+    const fam = byComp && BASE_METAL_FAMILIES.has(bySub) ? bySub : byComp;
     if (fam) tags.add(fam);
   }
   const s = String(subcategory || '').toLowerCase();
@@ -1363,7 +1368,7 @@ function assignPhysicals(m) {
     if (has(/martensit|\b410\b|\b420\b|\b440[abc]?\b|13.?cr/)) return { ec: 3.0, tmax: 650, price: 3.5, cte: 10.2, poisson: 0.28, cp: 460, melt: 1480, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Fair', weldability: 'Fair' } };
     if (has(/ferritic|\b405\b|\b409\b|\b430\b|\b439\b|\b446\b/)) return { ec: 3.5, tmax: 815, price: 3.0, cte: 10.4, poisson: 0.30, cp: 460, melt: 1480, level: '3rd_family', qual: { corrosion: 'Good', machinability: 'Fair', weldability: 'Good' } };
     if (has(/duplex|2205|2507|super.?duplex/)) return { ec: 2.0, tmax: 300, price: 8, cte: 13.0, poisson: 0.30, cp: 500, melt: 1465, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Fair', weldability: 'Good' } };
-    if (has(/17.?4.?ph|17.?7.?ph|15.?5.?ph|13.?8.?mo.?ph|a286|custom.?455|custom.?465|precipitation/) || sub.includes('ph')) return { ec: 2.5, tmax: 315, price: 7, cte: 11.0, poisson: 0.27, cp: 460, melt: 1404, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Fair', weldability: 'Fair' } };
+    if (has(/17.?4.?ph|17.?7.?ph|15.?5.?ph|13.?8.?mo.?ph|a286|custom.?455|custom.?465|precipitation/) || /\bph\b/.test(sub)) return { ec: 2.5, tmax: 315, price: 7, cte: 11.0, poisson: 0.27, cp: 460, melt: 1404, level: '3rd_family', qual: { corrosion: 'Excellent', machinability: 'Fair', weldability: 'Fair' } };
     if (has(/maraging|18ni|c300|c250|c350|m300/) || sub.includes('maraging')) return { ec: 3, tmax: 400, price: 15, cte: 10.3, poisson: 0.30, cp: 450, melt: 1430, level: '3rd_family', qual: { corrosion: 'Moderate', machinability: 'Good', weldability: 'Excellent' } };
     if (sub.includes('tool') || has(/\bh13\b|\bd2\b|\bm[24]\b|\bp20\b|\bs7\b|\ba2\b|\bo1\b|cpm|skh|skd|stavax/)) return { ec: 5, tmax: 550, price: 6, cte: 11.5, poisson: 0.29, cp: 460, melt: 1430, level: '3rd_family', qual: { corrosion: 'Poor', machinability: 'Fair', weldability: 'Poor' } };
     if (has(/\b4[0-9]{3}\b|cr.?mo|chromoly|42crmo|34crmo|aisi.?4[0-9]{3}|sae.?4[0-9]{3}|scm[0-9]+|low.?alloy.?steel/)) return { ec: 7, tmax: 425, price: 3, cte: 12.3, poisson: 0.29, cp: 475, melt: 1428, level: '3rd_family', qual: { corrosion: 'Poor', machinability: 'Good', weldability: 'Good' } };
@@ -2121,6 +2126,44 @@ if (process.env.R226P_CAPTURE) process.on('exit', () => {
   } catch { /* noop */ }
 });
 
+// R52a — name-based 강제 매핑 (subcategory 잘못 부여된 raw rows 보정).
+//   density 가 family typical 과 맞지 않는 사례 발견 (예: AA 3105 가 Stainless Steel - Austenitic,
+//   Ti-5-2-5 가 Aluminum - Pure/Other, C36000 brass 가 Titanium 으로 들어옴).
+//   alloy designation 이 매우 명확한 경우 (AA xxxx / Ti-X-Y / Cxxxxx) 이름으로 강제 재분류.
+const NAME_BASED_OVERRIDE = [
+  // R134a — Al-Li (2050/2090/2099/2195/2196/2198/2199) 별도 분리
+  [/^aa\s?(?:2050|2090|2099|2195|2196|2198|2199)\b|\bal-?li\b/i, 'Aluminum - Lithium'],
+  // R180 — AA series 별 정확 subcategory (aaSubcategory() 와 일관). 이전 단일 rule 이 모든 AA series 를
+  //        'Aluminum - Pure/Other' 로 force 한 bug 수정 (AA 6063 / 6061 / 7075 잘못 분류).
+  [/^aa\s?2\d{3}\b/i, 'Aluminum - Cu Alloys (2xxx)'],           // 2xxx Al-Cu
+  [/^aa\s?3\d{3}\b/i, 'Aluminum - Mn Alloys (3xxx)'],           // 3xxx Al-Mn
+  [/^aa\s?5\d{3}\b/i, 'Aluminum - Mg Alloys (5xxx)'],           // 5xxx Al-Mg
+  /* AUD F04 (2026-09-22) — 6xxx(Al-Mg-Si)·7xxx(Al-Zn-Mg-Cu)·Al-Si 주조/AM 을 한 통('Si Alloys (6xxx/7xxx)')에 넣던 것을
+     Aluminum Association 계열대로 셋으로 가른다. 7075 가 'Si 계열' 이었고 조성 분류기(클라이언트)는 같은 합금을 'Zn Alloys' 라
+     불러 두 이름이 동시에 존재했다(감사 F04). */
+  [/^aa\s?6\d{3}\b/i, 'Aluminum - Mg-Si Alloys (6xxx)'],          // 6xxx Al-Mg-Si
+  [/^aa\s?7\d{3}\b/i, 'Aluminum - Zn Alloys (7xxx)'],             // 7xxx Al-Zn-Mg(-Cu)
+  [/^aa\s?1\d{3}\b|^aa\s?8\d{3}\b/i, 'Aluminum - Pure/Other'],  // 1xxx pure, 8xxx misc
+  // Cast/AM aluminum-silicon (A356, A357, A360, A380, A413, ADC12, AlSi10Mg, AlSi7Mg, Al12Si …) — 3xx/4xx 조성군
+  [/^a3(?:5[67]|60|80|13)\b|^alsi\d|^al1[02]si|^aa\s?a3\d{2}|^adc\s?12|^a383\b/i, 'Aluminum - Si Alloys (cast/AM 3xx·4xx)'],
+  // Titanium — Ti-X-Y-Z, Ti CP, Ti grade N, beta-Ti aliases
+  [/^ti[\s-]?(?:cp|grade)|^ti[\s-]?\d|^ti-\d|^β[\s-]?ti|beta[\s-]?ti/i, 'Titanium - Pure / CP Grades'],
+  // Copper — Cxxxxx UNS designation
+  [/^c\d{5}\b/i, 'Copper Alloy'],
+  // Magnesium — AZ31/AZ91/WE43/ZK60 등
+  [/^az\d{2}|^we\d{2}|^zk\d{2}|^am[\s-]?\d{2}|^ez33|^elektron/i, 'Magnesium Alloy'],
+  // Nickel — Inconel xxx, Incoloy xxx, Hastelloy X
+  [/^inconel|^incoloy|^hastelloy|^waspaloy|^nimonic|^monel|^haynes\s?\d|^rene\s?\d|^udimet/i, 'Nickel Superalloy'],
+  // Stainless — SUS xxx, 304/316/etc.
+  [/^sus\d{3}|^aisi\s?[3-4]\d{2}|^stainless|^17[\s-]?4\s?ph|^15[\s-]?5\s?ph/i, null], // 스테인리스는 sub family 별 매핑 — 일단 skip
+];
+/* 피로·충격·KIC 의 계열 추정이 하위분류를 읽으므로, 이름이 분명한 합금은 그 전에 바로잡는다 (AA 3105 가 스테인리스 기준값을 받던 것). */
+for (const m of all) {
+  if (m.category !== 'Metal') continue;
+  const hit = NAME_BASED_OVERRIDE.find(([re, target]) => target && re.test(String(m.name || '')));
+  if (hit && subcatElFam(m.subcategory) !== subcatElFam(hit[1])) m.subcategory = hit[1];
+}
+
 // ───────── Sprint 4 C2 — Fracture toughness (KIC) family-typical fallback ─────────
 // 현재 covered 39/1038 (3.8%) — fracture-critical alloy 선정 정밀화 위해 family typical 채움.
 // 출처: ASM Handbook Vol. 1 (Steels) + Vol. 2 (Nonferrous) + MMPDS-2018 + Special Metals.
@@ -2196,19 +2239,19 @@ const KIC_FALLBACK = [
   [/1010|1018|1020|1045|1095|aisi\s?10|sae\s?10|carbon steel|s45c/i, [40, 55, 80], 'AISI carbon steel'],
 
   // ========== Aluminum 세분화 ==========
-  [/aa\s?20(50|90|99|95)|aa\s?219[5-9]|al-?li|2196|2198/i, [25, 35, 45], 'FAA DOT/TC-18/21 Al-Li'],
-  [/aa\s?7075|aa\s?7050|aa\s?7068|7075|7050/i, [22, 28, 35], 'Aluminum Association AA 7075-T651'],
-  [/aluminum.*7\d{3}|7\d{3}\b/i, [20, 26, 32], 'AA 7xxx Al-Zn'],
-  [/aa\s?6061|aa\s?6063|aa\s?6082|6061|6063|6082/i, [27, 35, 42], 'AA 6061-T6'],
-  [/aluminum.*6\d{3}|6\d{3}\b/i, [25, 32, 40], 'AA 6xxx Al-Mg-Si'],
-  [/aa\s?2024|aa\s?2219|aa\s?2014|2024|2219/i, [20, 26, 32], 'AA 2024-T351'],
-  [/aluminum.*2\d{3}|2\d{3}\b/i, [18, 24, 30], 'AA 2xxx Al-Cu'],
-  [/aa\s?5083|aa\s?5052|aa\s?5454|5083|5052|5454/i, [27, 38, 50], 'AA 5083 marine'],
-  [/aluminum.*5\d{3}|5\d{3}\b/i, [25, 35, 50], 'AA 5xxx Al-Mg'],
-  [/aa\s?1100|aa\s?1050|aa\s?1200|1100|1050|1200/i, [40, 50, 65], 'AA 1xxx CP Al'],
+  [/aa\s?20(50|90|99|95)|aa\s?219[5-9]|\bal-?li\b/i, [25, 35, 45], 'FAA DOT/TC-18/21 Al-Li'],
+  [/\b(?:aa\s?)?70(?:75|50|68)\b/i, [22, 28, 35], 'Aluminum Association AA 7075-T651'],
+  [/^aluminum.*\b7\d{3}\b|\baa\s?7\d{3}\b/i, [20, 26, 32], 'AA 7xxx Al-Zn'],
+  [/\b(?:aa\s?|a)?60(?:61|63|82)\b/i, [27, 35, 42], 'AA 6061-T6'],
+  [/^aluminum.*\b6\d{3}\b|\baa\s?6\d{3}\b/i, [25, 32, 40], 'AA 6xxx Al-Mg-Si'],
+  [/\b(?:aa\s?)?(?:2024|2219|2014)\b/i, [20, 26, 32], 'AA 2024-T351'],
+  [/^aluminum.*\b2\d{3}\b|\b(?:aa\s?|al)2\d{3}\b/i, [18, 24, 30], 'AA 2xxx Al-Cu'],
+  [/\b(?:aa\s?)?5(?:083|052|454)\b/i, [27, 38, 50], 'AA 5083 marine'],
+  [/^aluminum.*\b5\d{3}\b|\baa\s?5\d{3}\b/i, [25, 35, 50], 'AA 5xxx Al-Mg'],
+  [/\baa\s?(?:1100|1050|1200)\b/i, [40, 50, 65], 'AA 1xxx CP Al'],
   [/scalmalloy|al.?mg.?sc/i, [22, 28, 35], 'APWorks Scalmalloy'],
   [/alsi10mg|alsi7mg|al12si|alsi.?cast/i, [12, 18, 25], 'EOS AlSi10Mg cast'],
-  [/aluminum|alumi|aa\s?\d{4}/i, [22, 30, 40], 'Aluminum Association handbook'],
+  [/^aluminum|\baa\s?\d{4}/i, [22, 30, 40], 'Aluminum Association handbook'],
 
   // ========== Magnesium / Copper / Refractory ==========
   [/magnesium|\baz3[1]\b|\baz6[1]\b|\baz9[1]\b|we43|we54|zk60|wz\d/i, [12, 17, 25], 'ASM Vol.2 Mg alloys'],
@@ -2232,7 +2275,8 @@ for (const m of all) {
   if (r && r.typical != null) continue;
   // metals only — ceramic/polymer/composite 는 family/structure 의존성 너무 큼
   if (!m.category || m.category !== 'Metal') continue;
-  const key = `${m.subcategory || ''} ${m.name} ${m.category}`;
+  /* 조건 문자열(H321 · 900-1100°C)이 합금 번호로 읽히지 않게 '—' 앞만 본다. */
+  const key = `${m.subcategory || ''} ${String(m.name).split(/\s+[—–]\s+/)[0]} ${m.category}`;
   for (const [rx, vals, src] of KIC_FALLBACK) {
     if (rx.test(key)) {
       const [mn, tp, mx] = vals;
@@ -3308,7 +3352,7 @@ for (const m of all) {
     if (sub.includes('austenitic') || nameHit('austenitic_impact', m)) { imp = [80, 130, 180]; subTag = 'Stainless Austenitic'; }   // R226p Phase 4 — 구 /\b304|316|321|347\b/ → stable_id
     else if (sub.includes('ferritic')) { imp = [25, 50, 80]; subTag = 'Stainless Ferritic'; }
     else if (sub.includes('martensitic') || sub.includes('tool')) { imp = [4, 12, 25]; subTag = 'Martensitic/Tool steel'; }
-    else if (sub.includes('ph') || sub.includes('precipitation')) { imp = [15, 30, 50]; subTag = 'PH stainless'; }
+    else if (/\bph\b|precipitation/.test(sub)) { imp = [15, 30, 50]; subTag = 'PH stainless'; }
     else if (sub.includes('duplex')) { imp = [60, 100, 150]; subTag = 'Duplex stainless'; }
     else if (sub.includes('maraging')) { imp = [15, 22, 35]; subTag = 'Maraging steel'; }
     else if (f.includes('Iron-based')) { imp = [15, 35, 60]; subTag = 'Iron-based generic'; }  // 일반 강
@@ -3677,38 +3721,6 @@ const METAL_SUB_RULES = [
   [/^beryllium\s+alloy$/i, 'Beryllium Alloy'],
   [/shape memory|nitinol|niti/i, 'Shape Memory Alloy'],
 ];
-// R52a — name-based 강제 매핑 (subcategory 잘못 부여된 raw rows 보정).
-//   density 가 family typical 과 맞지 않는 사례 발견 (예: AA 3105 가 Stainless Steel - Austenitic,
-//   Ti-5-2-5 가 Aluminum - Pure/Other, C36000 brass 가 Titanium 으로 들어옴).
-//   alloy designation 이 매우 명확한 경우 (AA xxxx / Ti-X-Y / Cxxxxx) 이름으로 강제 재분류.
-const NAME_BASED_OVERRIDE = [
-  // R134a — Al-Li (2050/2090/2099/2195/2196/2198/2199) 별도 분리
-  [/^aa\s?(?:2050|2090|2099|2195|2196|2198|2199)\b|\bal-?li\b/i, 'Aluminum - Lithium'],
-  // R180 — AA series 별 정확 subcategory (aaSubcategory() 와 일관). 이전 단일 rule 이 모든 AA series 를
-  //        'Aluminum - Pure/Other' 로 force 한 bug 수정 (AA 6063 / 6061 / 7075 잘못 분류).
-  [/^aa\s?2\d{3}\b/i, 'Aluminum - Cu Alloys (2xxx)'],           // 2xxx Al-Cu
-  [/^aa\s?3\d{3}\b/i, 'Aluminum - Mn Alloys (3xxx)'],           // 3xxx Al-Mn
-  [/^aa\s?5\d{3}\b/i, 'Aluminum - Mg Alloys (5xxx)'],           // 5xxx Al-Mg
-  /* AUD F04 (2026-09-22) — 6xxx(Al-Mg-Si)·7xxx(Al-Zn-Mg-Cu)·Al-Si 주조/AM 을 한 통('Si Alloys (6xxx/7xxx)')에 넣던 것을
-     Aluminum Association 계열대로 셋으로 가른다. 7075 가 'Si 계열' 이었고 조성 분류기(클라이언트)는 같은 합금을 'Zn Alloys' 라
-     불러 두 이름이 동시에 존재했다(감사 F04). */
-  [/^aa\s?6\d{3}\b/i, 'Aluminum - Mg-Si Alloys (6xxx)'],          // 6xxx Al-Mg-Si
-  [/^aa\s?7\d{3}\b/i, 'Aluminum - Zn Alloys (7xxx)'],             // 7xxx Al-Zn-Mg(-Cu)
-  [/^aa\s?1\d{3}\b|^aa\s?8\d{3}\b/i, 'Aluminum - Pure/Other'],  // 1xxx pure, 8xxx misc
-  // Cast/AM aluminum-silicon (A356, A357, A360, A380, A413, ADC12, AlSi10Mg, AlSi7Mg, Al12Si …) — 3xx/4xx 조성군
-  [/^a3(?:5[67]|60|80|13)\b|^alsi\d|^al1[02]si|^aa\s?a3\d{2}|^adc\s?12|^a383\b/i, 'Aluminum - Si Alloys (cast/AM 3xx·4xx)'],
-  // Titanium — Ti-X-Y-Z, Ti CP, Ti grade N, beta-Ti aliases
-  [/^ti[\s-]?(?:cp|grade)|^ti[\s-]?\d|^ti-\d|^β[\s-]?ti|beta[\s-]?ti/i, 'Titanium - Pure / CP Grades'],
-  // Copper — Cxxxxx UNS designation
-  [/^c\d{5}\b/i, 'Copper Alloy'],
-  // Magnesium — AZ31/AZ91/WE43/ZK60 등
-  [/^az\d{2}|^we\d{2}|^zk\d{2}|^am[\s-]?\d{2}|^ez33|^elektron/i, 'Magnesium Alloy'],
-  // Nickel — Inconel xxx, Incoloy xxx, Hastelloy X
-  [/^inconel|^incoloy|^hastelloy|^waspaloy|^nimonic|^monel|^haynes\s?\d|^rene\s?\d|^udimet/i, 'Nickel Superalloy'],
-  // Stainless — SUS xxx, 304/316/etc.
-  [/^sus\d{3}|^aisi\s?[3-4]\d{2}|^stainless|^17[\s-]?4\s?ph|^15[\s-]?5\s?ph/i, null], // 스테인리스는 sub family 별 매핑 — 일단 skip
-];
-
 function normalizeMetalSubcategory(m) {
   if (!m || m.category !== 'Metal') return;
   const name = String(m.name || '');

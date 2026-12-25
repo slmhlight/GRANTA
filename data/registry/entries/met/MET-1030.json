@@ -73,32 +73,8 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "fatigue_strength": {
-      "min": 110,
-      "max": 168,
-      "typical": 139,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
-    },
-    "impact_strength": null,
-    "fracture_toughness": {
-      "min": 30.8,
-      "max": 56,
-      "typical": 42,
-      "n": 0,
-      "confidence": "class",
-      "provenance": "class:Aluminum Association handbook × HT:as-cast / forged (no T-temper) (k×1.4)",
-      "estimated": true,
-      "base_value": 30,
-      "base_range": [
-        22,
-        40
-      ],
-      "factor": 1.4,
-      "condition": "as-cast / forged (no T-temper)",
-      "model": "ht-multiplier:kic"
-    }
+    "fatigue_strength": null,
+    "impact_strength": null
   },
   "composition": {
     "Zn": "balance",
@@ -125,11 +101,6 @@
     {
       "label": "MakeItFrom — Zinc-Aluminum 27 (ZA-27, Z35841)",
       "url": "https://www.makeitfrom.com/material-properties/Zinc-Aluminum-27-ZA-27-Z35841",
-      "verified": false
-    },
-    {
-      "label": "KIC fallback: Aluminum Association handbook",
-      "url": null,
       "verified": false
     }
   ],
@@ -167,8 +138,6 @@
     "ILZRO ZA-27",
     "ASTM B791"
   ],
-  "fracture_toughness": 42,
-  "fatigue_strength": 139,
   "density": 5,
   "yield_strength": 365,
   "uts": 420,
@@ -176,6 +145,7 @@
   "modulus": 78,
   "hardness": 115,
   "thermal_conductivity": 125,
+  "fatigue_strength": null,
   "impact_strength": null,
   "manufacturer": "Reference data",
   "process": "Cast",
@@ -207,11 +177,6 @@
         {
           "label": "MakeItFrom — Zinc-Aluminum 27 (ZA-27, Z35841)",
           "url": "https://www.makeitfrom.com/material-properties/Zinc-Aluminum-27-ZA-27-Z35841",
-          "verified": false
-        },
-        {
-          "label": "KIC fallback: Aluminum Association handbook",
-          "url": null,
           "verified": false
         }
       ]

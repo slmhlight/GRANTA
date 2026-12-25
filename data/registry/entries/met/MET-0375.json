@@ -82,21 +82,21 @@
       "provenance": "handbook:hand-verified override — C12000 (DLP Copper) annealed — σf ~70 MPa. CSV의 25 mock 정정."
     },
     "impact_strength": {
-      "min": 5,
-      "max": 18,
-      "typical": 10,
+      "min": 40,
+      "max": 130,
+      "typical": 80,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based"
+      "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
-      "min": 18,
-      "max": 30,
-      "typical": 24,
+      "min": 50,
+      "max": 110,
+      "typical": 80,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu"
+      "provenance": "class:ASM Vol.2 Cu alloys general"
     },
     "electrical_conductivity": {
       "min": 98,
@@ -106,9 +106,9 @@
       "provenance": "교정: KME Cu-DLP (C12000) datasheet — CTE 17.3×10⁻⁶/K (20~300°C) · Copper Development Association alloys.copper.org C12000 (annealed 98 %IACS · 융점 1083°C · 비열 385 J/kg·K)"
     },
     "max_service_temp": {
-      "min": 85,
-      "max": 255,
-      "typical": 170,
+      "min": 100,
+      "max": 300,
+      "typical": 200,
       "n": 0,
       "estimated": true,
       "confidence": "class",
@@ -143,31 +143,31 @@
       "provenance": "교정: KME Cu-DLP (C12000) datasheet — CTE 17.3×10⁻⁶/K (20~300°C) · Copper Development Association alloys.copper.org C12000 (annealed 98 %IACS · 융점 1083°C · 비열 385 J/kg·K)"
     },
     "price_per_kg": {
-      "min": 2,
-      "max": 6,
-      "typical": 4,
+      "min": 4.5,
+      "max": 13.5,
+      "typical": 9,
       "n": 0,
       "estimated": true,
       "confidence": "class",
       "provenance": "1st_family:Copper - Pure/Other"
     },
     "price_per_cm3": {
-      "min": 0.0179,
-      "max": 0.0537,
-      "typical": 0.0358,
+      "min": 0.0403,
+      "max": 0.1207,
+      "typical": 0.0805,
       "n": 0,
       "estimated": true,
       "confidence": "class",
       "provenance": "1st_family:Copper - Pure/Other"
     },
     "delivered_price_per_kg": {
-      "min": 4.2,
-      "max": 4.2,
-      "typical": 4.2,
+      "min": 9.45,
+      "max": 9.45,
+      "typical": 9.45,
       "n": 0,
       "estimated": true,
       "confidence": "derived",
-      "provenance": "raw 4 × condition 1 × form 1.05 × grade 1 = 4.2 USD/kg"
+      "provenance": "raw 9 × condition 1 × form 1.05 × grade 1 = 9.45 USD/kg"
     }
   },
   "composition": {
@@ -198,7 +198,7 @@
     ]
   ],
   "machinability": "Poor",
-  "weldability": "Good",
+  "weldability": "Fair",
   "corrosion_resistance": "Good",
   "meta": {
     "row_count": 10,
@@ -210,7 +210,7 @@
       "Phosphorus Deoxidized"
     ]
   },
-  "fracture_toughness": 24,
+  "fracture_toughness": 80,
   "fatigue_strength": 70,
   "density": 8.94,
   "yield_strength": 70,
@@ -219,7 +219,7 @@
   "modulus": 110,
   "hardness": 50,
   "thermal_conductivity": 401,
-  "impact_strength": 10,
+  "impact_strength": 80,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2: Properties & Selection: Nonferrous Alloys",
@@ -229,24 +229,24 @@
   "families": [
     "Metal",
     "Copper - Pure/Other",
-    "Aluminum-based"
+    "Copper-based"
   ],
   "electrical_conductivity": 98,
-  "max_service_temp": 170,
+  "max_service_temp": 200,
   "thermal_expansion": 17.3,
   "poisson_ratio": 0.34,
   "specific_heat": 385,
   "melting_point": 1083,
-  "price_per_kg": 4,
-  "price_per_cm3": 0.0358,
+  "price_per_kg": 9,
+  "price_per_cm3": 0.0805,
   "popularity": 1.5,
   "machining_cost_factor": 0.9,
   "ht_cost_factor": 1,
   "price_condition_factor": 1,
   "price_form_factor": 1.05,
   "price_grade_premium": 1,
-  "delivered_price_per_kg": 4.2,
-  "total_cost_estimate": 7.98,
+  "delivered_price_per_kg": 9.45,
+  "total_cost_estimate": 17.96,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
@@ -268,7 +268,7 @@
           "verified": false
         },
         {
-          "label": "KIC fallback: AA 2xxx Al-Cu",
+          "label": "KIC fallback: ASM Vol.2 Cu alloys general",
           "url": null,
           "verified": false
         },
@@ -285,72 +285,72 @@
     "electrical_conductivity": {
       "had_range": true,
       "val_range": {
-        "min": 20,
-        "max": 60,
-        "typical": 40,
+        "min": 45,
+        "max": 135,
+        "typical": 90,
         "n": 0,
         "estimated": true,
         "confidence": "class",
         "provenance": "1st_family:Copper - Pure/Other"
       },
       "had_scalar": true,
-      "val_scalar": 40
+      "val_scalar": 90
     },
     "thermal_expansion": {
       "had_range": true,
       "val_range": {
-        "min": 11.5,
-        "max": 34.5,
-        "typical": 23,
+        "min": 8.75,
+        "max": 26.25,
+        "typical": 17.5,
         "n": 0,
         "estimated": true,
         "confidence": "class",
         "provenance": "1st_family:Copper - Pure/Other"
       },
       "had_scalar": true,
-      "val_scalar": 23
+      "val_scalar": 17.5
     },
     "poisson_ratio": {
       "had_range": true,
       "val_range": {
-        "min": 0.29,
-        "max": 0.37,
-        "typical": 0.33,
+        "min": 0.3,
+        "max": 0.38,
+        "typical": 0.34,
         "n": 0,
         "estimated": true,
         "confidence": "class",
         "provenance": "1st_family:Copper - Pure/Other"
       },
       "had_scalar": true,
-      "val_scalar": 0.33
+      "val_scalar": 0.34
     },
     "specific_heat": {
       "had_range": true,
       "val_range": {
-        "min": 450,
-        "max": 1350,
-        "typical": 900,
+        "min": 192.5,
+        "max": 577.5,
+        "typical": 385,
         "n": 0,
         "estimated": true,
         "confidence": "class",
         "provenance": "1st_family:Copper - Pure/Other"
       },
       "had_scalar": true,
-      "val_scalar": 900
+      "val_scalar": 385
     },
     "melting_point": {
       "had_range": true,
       "val_range": {
-        "min": 325,
-        "max": 975,
-        "typical": 650,
+        "min": 541.5,
+        "max": 1624.5,
+        "typical": 1083,
         "n": 0,
         "estimated": true,
         "confidence": "class",
         "provenance": "1st_family:Copper - Pure/Other"
       },
       "had_scalar": true,
-      "val_scalar": 650
+      "val_scalar": 1083
     },
     "_basis": "C12000(인탈산 저잔류인 구리)이 알루미늄 계열 typical 을 상속 — 융점 650(알루미늄)·CTE 23·비열 900·%IACS 40. 구리인데 융점이 알루미늄이었다. 순동 계열 정규식이 c12[12]00(C12100·C12200)만 받고 C12000 을 빠뜨린 것이 겹쳤다.",
     "_src": "KME Cu-DLP (C12000) datasheet — CTE 17.3×10⁻⁶/K (20~300°C) · Copper Development Association alloys.copper.org C12000 (annealed 98 %IACS · 융점 1083°C · 비열 385 J/kg·K)",

@@ -74,29 +74,42 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 120,
-      "max": 180,
-      "typical": 150,
-      "n": 3,
+      "min": 97,
+      "typical": 97,
+      "max": 97,
       "confidence": "handbook",
-      "provenance": "alloy:c26800"
+      "provenance": "교정: Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800"
     },
     "impact_strength": {
-      "min": 35,
-      "max": 90,
-      "typical": 60,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:c26800"
+      "min": 19,
+      "max": 50,
+      "typical": 33,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy:c26800 × HT:H08/H10 hard (f×1.4, i×0.55)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 60,
+      "base_range": [
+        35,
+        90
+      ],
+      "factor": 0.55,
+      "condition": "H08/H10 hard",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 50,
-      "max": 50,
-      "typical": 50,
+      "min": 37.5,
+      "max": 37.5,
+      "typical": 37.5,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy-specific KIC"
+      "estimated": true,
+      "confidence": "derived",
+      "base_value": 50,
+      "factor": 0.75,
+      "condition": "H08/H10 hard",
+      "model": "ht-multiplier:kic",
+      "provenance": "alloy-specific KIC × HT:H08/H10 hard (k×0.75)"
     },
     "electrical_conductivity": {
       "min": 27,
@@ -193,7 +206,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+      "label": "KIC fallback: Copper.org Brass",
       "url": null,
       "verified": false
     },
@@ -239,8 +252,8 @@
       }
     ]
   },
-  "fracture_toughness": 50,
-  "fatigue_strength": 150,
+  "fracture_toughness": 37.5,
+  "fatigue_strength": 97,
   "density": 8.47,
   "yield_strength": 470,
   "uts": 540,
@@ -248,7 +261,7 @@
   "modulus": 110,
   "hardness": 160,
   "thermal_conductivity": 121,
-  "impact_strength": 60,
+  "impact_strength": 33,
   "manufacturer": "Reference data",
   "process": "Wrought (cold-rolled strip)",
   "source": "Datasheet 4",
@@ -261,7 +274,7 @@
     "Copper Alloy",
     "Copper-based"
   ],
-  "fatigue_estimated": false,
+  "fatigue_estimated": true,
   "electrical_conductivity": 27,
   "max_service_temp": 200,
   "thermal_expansion": 20.3,
@@ -289,6 +302,44 @@
     "aliases": {
       "from": [
         "Yellow Brass 66Cu-34Zn"
+      ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 168,
+        "max": 252,
+        "typical": 210,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:c26800 × HT:H08/H10 hard (f×1.4, i×0.55)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 150,
+        "base_range": [
+          120,
+          180
+        ],
+        "factor": 1.4,
+        "condition": "H08/H10 hard",
+        "model": "ht-multiplier:fatigue"
+      },
+      "had_scalar": true,
+      "val_scalar": 210
+    },
+    "_basis": "경질 H04(인장 74 ksi)의 피로강도 14 ksi. 기준값 150 MPa 에 경질 계수 1.4 를 곱하면 210 MPa 로 표 값의 두 배가 된다.",
+    "_src": "Copper Development Association — C26800 flat products, 0.04 in, 10⁸ 회 · https://alloys.copper.org/alloy/C26800",
+    "points": {
+      "from": [
+        [
+          8.47,
+          470,
+          540,
+          8,
+          110,
+          160,
+          121
+        ]
       ]
     }
   }

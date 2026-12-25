@@ -15,7 +15,7 @@ export const FATIGUE_RATIO = [
   [/stainless.*martensitic|martensitic|17-?4|15-?5|13-?8|\b41[03]\b/i, 0.40, 0.50, 0.58, 'ASM Vol.19 Martensitic SS'],
   /* Al 규칙을 공구강 앞에 둔다 — 'AA 2017 — H13'(Al 냉간가공 템퍼)이 \bh1[13]\b(H11/H13 공구강)에 먼저 걸려
      0.42 규칙으로 떨어지던 것(A3 2026-09-20). 다른 entry 의 매칭은 불변(레지스트리 재생성 diff 로 확인). */
-  [/aluminum|aa\s?\d{4}|alsi\d+|7075|6061|2024/i, 0.30, 0.38, 0.46, 'Aluminum Association handbook'],
+  [/aluminum(?!\s*(?:bronze|casting))|aa\s?\d{4}|alsi\d+|7075|6061|2024/i, 0.30, 0.38, 0.46, 'Aluminum Association handbook'],
   [/tool steel|\bd[23]\b|\bm[24]\b|\bh1[13]\b/i, 0.35, 0.42, 0.50, 'ASM Vol.1 Tool Steels'],
   [/inconel|hastelloy|haynes|nimonic|monel|udimet|rene/i, 0.40, 0.48, 0.55, 'Special Metals fatigue data'],
   [/cobalt|stellite|f-?75|l-?605/i, 0.40, 0.48, 0.55, 'ASM Vol.2 Co alloys'],

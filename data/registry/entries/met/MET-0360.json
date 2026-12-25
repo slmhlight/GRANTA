@@ -74,12 +74,12 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 93,
-      "max": 143,
-      "typical": 118,
+      "min": 87,
+      "max": 130,
+      "typical": 109,
       "n": 0,
       "confidence": "derived",
-      "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
+      "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
     },
     "impact_strength": {
       "min": 40,
@@ -91,12 +91,12 @@
       "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 40,
-      "typical": 32,
+      "min": 40,
+      "max": 80,
+      "typical": 60,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 6xxx Al-Mg-Si"
+      "provenance": "class:Copper.org NIAB"
     },
     "electrical_conductivity": {
       "min": 12.75,
@@ -192,12 +192,12 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+      "label": "KIC fallback: Copper.org NIAB",
       "url": null,
       "verified": false
     },
     {
-      "label": "Fatigue fallback: σf ≈ 0.38·σy (Aluminum Association handbook)",
+      "label": "Fatigue fallback: σf ≈ 0.35·σy (ASM Vol.2 Cu alloys)",
       "url": null,
       "verified": false
     },
@@ -240,8 +240,8 @@
       }
     ]
   },
-  "fracture_toughness": 32,
-  "fatigue_strength": 118,
+  "fracture_toughness": 60,
+  "fatigue_strength": 109,
   "density": 7.89,
   "yield_strength": 310,
   "uts": 585,

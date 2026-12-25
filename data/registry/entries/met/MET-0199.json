@@ -86,34 +86,34 @@
       "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
     },
     "impact_strength": {
-      "min": 5.5,
-      "max": 19.8,
-      "typical": 11,
+      "min": 4.3,
+      "max": 15.3,
+      "typical": 8.5,
       "n": 0,
-      "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:strain-hardened (fallback) (i×1.1)",
+      "provenance": "class:Al-based × HT:T9 CW after aging (i×0.85)",
+      "estimated": true,
       "base_value": 10,
       "base_range": [
         5,
         18
       ],
-      "factor": 1.1,
-      "condition": "strain-hardened (fallback)",
+      "factor": 0.85,
+      "condition": "T9 CW after aging",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 26.3,
-      "max": 26.3,
-      "typical": 26.3,
+      "min": 22.5,
+      "max": 22.5,
+      "typical": 22.5,
       "n": 0,
-      "estimated": true,
       "confidence": "derived",
+      "provenance": "alloy-specific KIC × HT:T9 CW after aging (k×0.9)",
+      "estimated": true,
       "base_value": 25,
-      "factor": 1.05,
-      "condition": "strain-hardened (fallback)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:strain-hardened (fallback) (k×1.05)"
+      "factor": 0.9,
+      "condition": "T9 CW after aging",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 44,
@@ -247,7 +247,7 @@
     ],
     "_r173_note_applied": true
   },
-  "fracture_toughness": 26.3,
+  "fracture_toughness": 22.5,
   "fatigue_strength": 102,
   "density": 2.7,
   "yield_strength": 379,
@@ -256,7 +256,7 @@
   "modulus": 69,
   "hardness": 141,
   "thermal_conductivity": 167,
-  "impact_strength": 11,
+  "impact_strength": 8.5,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2 (Nonferrous) · Aluminum Association designations",
@@ -463,6 +463,46 @@
       }
     },
     "_fbasis": "합성 'Strain-hardened' → 실제 템퍼 T9.",
-    "_fsrc": "Alro Metals Guide 6262-T9 · eFunda · MakeItFrom"
+    "_fsrc": "Alro Metals Guide 6262-T9 · eFunda · MakeItFrom",
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.5,
+        "max": 19.8,
+        "typical": 11,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Al-based × HT:strain-hardened (fallback) (i×1.1)",
+        "base_value": 10,
+        "base_range": [
+          5,
+          18
+        ],
+        "factor": 1.1,
+        "condition": "strain-hardened (fallback)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 11
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 26.3,
+        "max": 26.3,
+        "typical": 26.3,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 25,
+        "factor": 1.05,
+        "condition": "strain-hardened (fallback)",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:strain-hardened (fallback) (k×1.05)"
+      },
+      "had_scalar": true,
+      "val_scalar": 26.3
+    }
   }
 }

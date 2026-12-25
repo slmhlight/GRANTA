@@ -85,11 +85,11 @@
     },
     "fracture_toughness": {
       "min": 25,
-      "max": 40,
-      "typical": 32,
+      "max": 50,
+      "typical": 35,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 6xxx Al-Mg-Si"
+      "provenance": "class:ASTM A536 ductile iron"
     },
     "electrical_conductivity": {
       "min": 4.25,
@@ -187,7 +187,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: AA 6xxx Al-Mg-Si",
+      "label": "KIC fallback: ASTM A536 ductile iron",
       "url": null,
       "verified": false
     }
@@ -208,7 +208,13 @@
   "corrosion_resistance": "Poor",
   "industry_note": "흑연이 편상(회주철)과 구상(구상흑연주철)의 중간인 벌레 모양으로 굳는 주철. 회주철보다 강도·강성·피로가 높고 구상흑연주철보다 열전도·주조성·감쇠능이 좋아 디젤 실린더 블록·헤드, 배기 매니폴드, 브레이크 디스크에 쓰인다. 흑연 형태(구상화율) 관리가 품질의 핵심이다.",
   "meta": {
-    "reference": true
+    "reference": true,
+    "specs": [
+      {
+        "id": "ASTM A536",
+        "org": "ASTM"
+      }
+    ]
   },
   "related": [
     "Gray Cast Iron (Class 30)",
@@ -223,7 +229,7 @@
     "SinterCast CGI",
     "ISO 16112"
   ],
-  "fracture_toughness": 32,
+  "fracture_toughness": 35,
   "density": 7.1,
   "yield_strength": null,
   "uts": 450,

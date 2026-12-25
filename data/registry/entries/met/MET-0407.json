@@ -91,12 +91,12 @@
       "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 50,
-      "typical": 35,
+      "min": 70,
+      "max": 130,
+      "typical": 100,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 5xxx Al-Mg"
+      "provenance": "class:Copper.org Cu-Ni"
     },
     "electrical_conductivity": {
       "min": 6,
@@ -188,7 +188,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "label": "KIC fallback: Copper.org Cu-Ni",
       "url": null,
       "verified": false
     },
@@ -234,7 +234,7 @@
       }
     ]
   },
-  "fracture_toughness": 35,
+  "fracture_toughness": 100,
   "fatigue_strength": 130,
   "density": 8.73,
   "yield_strength": 380,

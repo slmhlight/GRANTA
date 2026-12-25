@@ -86,34 +86,21 @@
       "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
     },
     "impact_strength": {
-      "min": 5.5,
-      "max": 19.8,
-      "typical": 11,
+      "min": 5,
+      "max": 18,
+      "typical": 10,
       "n": 0,
-      "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
-      "base_value": 10,
-      "base_range": [
-        5,
-        18
-      ],
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
-      "model": "ht-multiplier:impact"
+      "provenance": "class:Al-based",
+      "estimated": true
     },
     "fracture_toughness": {
-      "min": 27.5,
-      "max": 27.5,
-      "typical": 27.5,
+      "min": 25,
+      "max": 25,
+      "typical": 25,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 25,
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)"
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 44,
@@ -248,7 +235,7 @@
     ],
     "_r173_note_applied": true
   },
-  "fracture_toughness": 27.5,
+  "fracture_toughness": 25,
   "fatigue_strength": 103,
   "density": 2.7,
   "yield_strength": 276,
@@ -257,7 +244,7 @@
   "modulus": 69,
   "hardness": 111,
   "thermal_conductivity": 167,
-  "impact_strength": 11,
+  "impact_strength": 10,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2 (Nonferrous) · Aluminum Association designations",
@@ -473,6 +460,46 @@
       }
     },
     "_fbasis": "합성 'Aged / solution-treated' → 실제 템퍼 T6.",
-    "_fsrc": "Alro Metals Guide 6262-T6"
+    "_fsrc": "Alro Metals Guide 6262-T6",
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.5,
+        "max": 19.8,
+        "typical": 11,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
+        "base_value": 10,
+        "base_range": [
+          5,
+          18
+        ],
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 11
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 27.5,
+        "max": 27.5,
+        "typical": 27.5,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 25,
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)"
+      },
+      "had_scalar": true,
+      "val_scalar": 27.5
+    }
   }
 }

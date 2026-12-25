@@ -74,53 +74,53 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 214,
-      "max": 279,
-      "typical": 245,
+      "min": 237.5,
+      "max": 310,
+      "typical": 272.5,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:4150 × HT:fully annealed (soft) (f×0.45, i×2.8)",
+      "provenance": "alloy:4150 × HT:fully annealed (f×0.5, i×2.5)",
       "estimated": true,
-      "base_n": 3,
       "base_value": 545,
       "base_range": [
         475,
         620
       ],
-      "factor": 0.45,
-      "condition": "fully annealed (soft)",
+      "base_n": 3,
+      "factor": 0.5,
+      "condition": "fully annealed",
       "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 42,
-      "max": 90,
-      "typical": 62,
+      "min": 37.5,
+      "max": 80,
+      "typical": 55,
       "n": 0,
       "confidence": "derived",
-      "provenance": "alloy:4150 × HT:fully annealed (soft) (f×0.45, i×2.8)",
+      "provenance": "alloy:4150 × HT:fully annealed (f×0.5, i×2.5)",
       "estimated": true,
-      "base_n": 3,
       "base_value": 22,
       "base_range": [
         15,
         32
       ],
-      "factor": 2.8,
-      "condition": "fully annealed (soft)",
+      "base_n": 3,
+      "factor": 2.5,
+      "condition": "fully annealed",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 96,
-      "max": 96,
-      "typical": 96,
+      "min": 108,
+      "max": 108,
+      "typical": 108,
       "n": 0,
-      "estimated": true,
       "confidence": "derived",
+      "provenance": "alloy-specific KIC × HT:fully annealed (k×1.8)",
+      "estimated": true,
       "base_value": 60,
-      "factor": 1.6,
-      "condition": "fully annealed (soft)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:fully annealed (soft) (k×1.6)"
+      "factor": 1.8,
+      "condition": "fully annealed",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 6.8,
@@ -252,8 +252,8 @@
       "Annealed"
     ]
   },
-  "fracture_toughness": 96,
-  "fatigue_strength": 245,
+  "fracture_toughness": 108,
+  "fatigue_strength": 272.5,
   "density": 7.85,
   "yield_strength": 379,
   "uts": 729,
@@ -261,7 +261,7 @@
   "modulus": 205,
   "hardness": 197,
   "thermal_conductivity": 42,
-  "impact_strength": 62,
+  "impact_strength": 55,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 1: Irons, Steels & High-Performance Alloys",
@@ -281,13 +281,13 @@
   "price_per_kg": 3.2,
   "price_per_cm3": 0.0251,
   "popularity": 3.3,
-  "machining_cost_factor": 0.9,
+  "machining_cost_factor": 1,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.02,
   "price_form_factor": 1.05,
   "price_grade_premium": 1.05,
   "delivered_price_per_kg": 3.6,
-  "total_cost_estimate": 6.84,
+  "total_cost_estimate": 7.2,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",
@@ -401,6 +401,70 @@
       }
     },
     "_fbasis": "A3 철강 2027Q3 — 같은 base 의 Q+T 행을 원전의 뜨임조건 표기('Q+T (540°C)')로 바꾸면서 사다리 안에서 '(Wrought)' 접미가 붙은 행과 안 붙은 행이 섞였다. 공정은 별도 필드로 이미 보이므로 접미를 떼어 AA 6061·AA 1050 사다리와 같은 형식으로 통일한다. 값·공정·열처리는 불변.",
-    "_fsrc": "A3 철강 re-verify 2027Q3 (표기 통일 — A3 Al 2026Q4 와 같은 규칙)"
+    "_fsrc": "A3 철강 re-verify 2027Q3 (표기 통일 — A3 Al 2026Q4 와 같은 규칙)",
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 214,
+        "max": 279,
+        "typical": 245,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:4150 × HT:fully annealed (soft) (f×0.45, i×2.8)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 545,
+        "base_range": [
+          475,
+          620
+        ],
+        "factor": 0.45,
+        "condition": "fully annealed (soft)",
+        "model": "ht-multiplier:fatigue"
+      },
+      "had_scalar": true,
+      "val_scalar": 245
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 42,
+        "max": 90,
+        "typical": 62,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "alloy:4150 × HT:fully annealed (soft) (f×0.45, i×2.8)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 22,
+        "base_range": [
+          15,
+          32
+        ],
+        "factor": 2.8,
+        "condition": "fully annealed (soft)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 62
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 96,
+        "max": 96,
+        "typical": 96,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 60,
+        "factor": 1.6,
+        "condition": "fully annealed (soft)",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:fully annealed (soft) (k×1.6)"
+      },
+      "had_scalar": true,
+      "val_scalar": 96
+    }
   }
 }

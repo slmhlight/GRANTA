@@ -91,12 +91,12 @@
       "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 50,
-      "typical": 35,
+      "min": 50,
+      "max": 110,
+      "typical": 80,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 5xxx Al-Mg"
+      "provenance": "class:ASM Vol.2 Cu alloys general"
     },
     "electrical_conductivity": {
       "min": 68,
@@ -204,7 +204,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: AA 5xxx Al-Mg",
+      "label": "KIC fallback: ASM Vol.2 Cu alloys general",
       "url": null,
       "verified": false
     }
@@ -241,7 +241,7 @@
     "DSC",
     "Al2O3 dispersion-strengthened copper"
   ],
-  "fracture_toughness": 35,
+  "fracture_toughness": 80,
   "fatigue_strength": 113,
   "density": 8.9,
   "yield_strength": 324,
@@ -293,7 +293,7 @@
           "verified": true
         },
         {
-          "label": "KIC fallback: AA 5xxx Al-Mg",
+          "label": "KIC fallback: ASM Vol.2 Cu alloys general",
           "url": null,
           "verified": false
         }

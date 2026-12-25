@@ -2,6 +2,15 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-25 (2) — 추정값의 합금 계열 오인 수정, 피로 경고와 영어 표기
+
+- **계열 오인**: 하위분류의 'alpha' · 'Multiphase' 를 PH 스테인리스로, C26000 을 마레이징강으로, 조건의 온도를 합금 번호로 읽던 규칙을 고쳤다. 합금은 이름의 '—' 앞에서만 읽고, 원자료 조성이 틀린 행은 하위분류 계열을 따른다. 판정은 `scripts/lib/element-family.mjs` 하나를 쓴다.
+- **이름을 고친 재료의 계수**: `ht_rescale` 이 새 이름의 계수를 다시 곱한다. 알루미늄 8개, AISI 4150, IN718 `MET-1064` 에 적용했다.
+- **값 교정**: C26800 피로(Copper.org), MP35N 충격(Carpenter), Pyrowear 53 파괴인성(Carpenter). 근거가 없는 MP35N Solution annealed 의 피로 · 충격 · 파괴인성은 비웠다.
+- **17-4PH As-built 피로**: 열처리하지 않은 LPBF 시편을 시험한 연구 3건을 병기했다. 대표값 552 MPa 는 추정값으로 두고 실측(300~430 MPa)보다 높다고 알린다.
+- **Goodman · LPBF 대체 후보 비교**: 피로가 LPBF 실측이 아니거나 논문 값보다 높으면 경고한다. Goodman 은 논문 하한으로 다시 낸 안전율을 함께 보인다.
+- **영어 화면**: 논문 병기의 설명과 시험 조건을 영어로 보인다. 영어 표기가 빠지면 빌드가 멈춘다.
+
 ## 2026-12-25 — LPBF 논문 실측값 병기, H13 충격 · 파괴인성 교정
 
 - **논문 실측 병기**: LPBF 재료 8개의 물성 11칸에 논문 · 데이터셋 17건의 값을 시험 조건, DOI 와 함께 싣는다. 대표값은 바꾸지 않는다. 대표값이 논문 실측이나 As-built 표면 값보다 높으면 경고한다. 원본은 `data/am-literature.json`, 붙이는 곳은 `build-from-registry.mjs`.

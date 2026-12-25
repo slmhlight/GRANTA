@@ -92,12 +92,12 @@
       "provenance": "class:Iron-based generic"
     },
     "fracture_toughness": {
-      "min": 75,
-      "max": 120,
-      "typical": 90,
+      "min": 80,
+      "max": 130,
+      "typical": 100,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASME SA-516 pressure vessel"
+      "provenance": "class:ASME B&PV Sec.II heat-resistant"
     },
     "electrical_conductivity": {
       "min": 5.6,
@@ -200,7 +200,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: ASME SA-516 pressure vessel",
+      "label": "KIC fallback: ASME B&PV Sec.II heat-resistant",
       "url": null,
       "verified": false
     },
@@ -243,14 +243,10 @@
       {
         "id": "ASTM A335",
         "org": "ASTM"
-      },
-      {
-        "id": "ASME SA-516",
-        "org": "ASME"
       }
     ]
   },
-  "fracture_toughness": 90,
+  "fracture_toughness": 100,
   "density": 7.77,
   "yield_strength": 480,
   "uts": 660,

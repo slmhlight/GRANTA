@@ -83,38 +83,21 @@
       "provenance": "family:Fe-based σf≈0.45·UTS (Shigley/MMPDS family typical)"
     },
     "impact_strength": {
-      "min": 24,
-      "max": 96,
-      "typical": 56,
+      "min": 15,
+      "max": 60,
+      "typical": 35,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Iron-based generic × HT:normalized (i×1.6)",
-      "base_value": 35,
-      "base_range": [
-        15,
-        60
-      ],
-      "factor": 1.6,
-      "condition": "normalized",
-      "model": "ht-multiplier:impact"
+      "provenance": "class:Iron-based generic"
     },
     "fracture_toughness": {
-      "min": 112,
-      "max": 182,
-      "typical": 140,
+      "min": 80,
+      "max": 130,
+      "typical": 100,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASME B&PV Sec.II heat-resistant × HT:normalized (k×1.4)",
-      "estimated": true,
-      "base_value": 100,
-      "base_range": [
-        80,
-        130
-      ],
-      "factor": 1.4,
-      "condition": "normalized",
-      "model": "ht-multiplier:kic"
+      "provenance": "class:ASME B&PV Sec.II heat-resistant"
     },
     "electrical_conductivity": {
       "min": 5.6,
@@ -263,7 +246,7 @@
       }
     ]
   },
-  "fracture_toughness": 140,
+  "fracture_toughness": 100,
   "density": 7.77,
   "yield_strength": 415,
   "uts": 585,
@@ -272,7 +255,7 @@
   "hardness": 215,
   "thermal_conductivity": 28.3,
   "fatigue_strength": 263.25,
-  "impact_strength": 56,
+  "impact_strength": 35,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "Datasheet 1",

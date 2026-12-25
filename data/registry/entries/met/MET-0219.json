@@ -203,7 +203,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: ASTM A36 / EN structural",
+      "label": "KIC fallback: EOS AlSi10Mg cast",
       "url": null,
       "verified": false
     },
@@ -244,10 +244,6 @@
     "price_verified_source": "ASTM A36 carbon steel",
     "_r173_note_applied": true,
     "specs": [
-      {
-        "id": "ASTM A36",
-        "org": "ASTM"
-      },
       {
         "id": "ASTM F3318",
         "org": "ASTM"

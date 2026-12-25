@@ -74,29 +74,53 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 220,
-      "max": 260,
-      "typical": 240,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:304l"
+      "min": 308,
+      "max": 364,
+      "typical": 336,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "realprops:304l × HT:cold worked (f×1.4, i×0.5)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 240,
+      "base_range": [
+        220,
+        260
+      ],
+      "factor": 1.4,
+      "condition": "cold worked",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 120,
-      "max": 200,
-      "typical": 160,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "realprops:304l"
+      "min": 60,
+      "max": 100,
+      "typical": 80,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "realprops:304l × HT:cold worked (f×1.4, i×0.5)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 160,
+      "base_range": [
+        120,
+        200
+      ],
+      "factor": 0.5,
+      "condition": "cold worked",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 220,
-      "max": 220,
-      "typical": 220,
+      "min": 143,
+      "max": 143,
+      "typical": 143,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy-specific KIC"
+      "estimated": true,
+      "confidence": "derived",
+      "base_value": 220,
+      "factor": 0.65,
+      "condition": "cold worked",
+      "model": "ht-multiplier:kic",
+      "provenance": "alloy-specific KIC × HT:cold worked (k×0.65)"
     },
     "electrical_conductivity": {
       "min": 2.4,
@@ -257,8 +281,8 @@
     "JIS SUS304",
     "KS STS304"
   ],
-  "fracture_toughness": 220,
-  "fatigue_strength": 240,
+  "fracture_toughness": 143,
+  "fatigue_strength": 336,
   "density": 8,
   "yield_strength": 603,
   "uts": 945,
@@ -266,7 +290,7 @@
   "modulus": 197,
   "hardness": 310,
   "thermal_conductivity": 15.5,
-  "impact_strength": 160,
+  "impact_strength": 80,
   "manufacturer": "Reference data",
   "process": "Wrought",
   "source": "AK Steel/Outokumpu — Stainless Steel 304 (1.4301)",
@@ -277,7 +301,7 @@
     "Stainless Steel",
     "Austenitic"
   ],
-  "fatigue_estimated": false,
+  "fatigue_estimated": true,
   "electrical_conductivity": 2.4,
   "max_service_temp": 870,
   "thermal_expansion": 17.3,

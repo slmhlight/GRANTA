@@ -88,12 +88,12 @@
       "confidence": "handbook"
     },
     "fracture_toughness": {
-      "min": 22,
-      "max": 40,
-      "typical": 30,
+      "min": 40,
+      "max": 80,
+      "typical": 60,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:Aluminum Association handbook"
+      "provenance": "class:Copper.org NIAB"
     },
     "electrical_conductivity": {
       "min": 12.75,
@@ -206,7 +206,7 @@
       "verified": true
     },
     {
-      "label": "KIC fallback: Aluminum Association handbook",
+      "label": "KIC fallback: Copper.org NIAB",
       "url": null,
       "verified": false
     }
@@ -230,7 +230,7 @@
     "reference": true,
     "condition": "As-extruded (CW307G, CuAl10Fe5Ni5)"
   },
-  "fracture_toughness": 30,
+  "fracture_toughness": 60,
   "density": 7.68,
   "yield_strength": 410,
   "uts": 740,
@@ -293,7 +293,7 @@
           "verified": true
         },
         {
-          "label": "KIC fallback: Aluminum Association handbook",
+          "label": "KIC fallback: Copper.org NIAB",
           "url": null,
           "verified": false
         }

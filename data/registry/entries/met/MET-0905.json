@@ -82,34 +82,22 @@
       "provenance": "family:σf≈0.52·σy (MMPDS-2018 Titanium)"
     },
     "impact_strength": {
-      "min": 52.5,
-      "max": 175,
-      "typical": 105,
+      "min": 15,
+      "max": 30,
+      "typical": 22,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:PH stainless × HT:solution annealed (soft) (i×3.5)",
-      "base_value": 30,
-      "base_range": [
-        15,
-        50
-      ],
-      "factor": 3.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:impact"
+      "provenance": "class:Ti-based"
     },
     "fracture_toughness": {
-      "min": 90,
-      "max": 90,
-      "typical": 90,
+      "min": 60,
+      "max": 60,
+      "typical": 60,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 60,
-      "factor": 1.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:solution annealed (soft) (k×1.5)"
+      "estimated": false,
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 1,
@@ -234,7 +222,7 @@
       "Partially Annealed"
     ]
   },
-  "fracture_toughness": 90,
+  "fracture_toughness": 60,
   "fatigue_strength": 508,
   "density": 4.5,
   "yield_strength": 827,
@@ -243,7 +231,7 @@
   "modulus": 110,
   "hardness": 330,
   "thermal_conductivity": 7.5,
-  "impact_strength": 105,
+  "impact_strength": 22,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2: Properties & Selection: Nonferrous Alloys",
@@ -251,7 +239,7 @@
   "families": [
     "Metal",
     "Titanium - Alpha-Beta",
-    "Aluminum-based"
+    "Titanium-based"
   ],
   "electrical_conductivity": 1,
   "max_service_temp": 480,

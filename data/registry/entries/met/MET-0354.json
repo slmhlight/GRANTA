@@ -73,55 +73,6 @@
       "n": 1,
       "confidence": "handbook"
     },
-    "fatigue_strength": {
-      "min": 336,
-      "max": 424,
-      "typical": 380,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:mp35n × HT:solution annealed (soft) (f×0.55, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 690,
-      "base_range": [
-        610,
-        770
-      ],
-      "factor": 0.55,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:fatigue"
-    },
-    "impact_strength": {
-      "min": 158,
-      "max": 315,
-      "typical": 228,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "alloy:mp35n × HT:solution annealed (soft) (f×0.55, i×3.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 65,
-      "base_range": [
-        45,
-        90
-      ],
-      "factor": 3.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:impact"
-    },
-    "fracture_toughness": {
-      "min": 150,
-      "max": 150,
-      "typical": 150,
-      "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 100,
-      "factor": 1.5,
-      "condition": "solution annealed (soft)",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:solution annealed (soft) (k×1.5)"
-    },
     "electrical_conductivity": {
       "min": 1.5,
       "max": 1.5,
@@ -265,8 +216,6 @@
       }
     ]
   },
-  "fracture_toughness": 150,
-  "fatigue_strength": 380,
   "density": 8.43,
   "yield_strength": 415,
   "uts": 930,
@@ -274,7 +223,6 @@
   "modulus": 234,
   "hardness": 280,
   "thermal_conductivity": 11.2,
-  "impact_strength": 228,
   "manufacturer": "SPS Technologies + Carpenter (dual)",
   "process": "Wrought",
   "source": "Carpenter Technology — MP35N Multiphase Alloy",
@@ -284,9 +232,9 @@
   "families": [
     "Metal",
     "Cobalt Alloy - Multiphase",
-    "Nickel-based"
+    "Cobalt-based"
   ],
-  "fatigue_estimated": true,
+  "fatigue_estimated": false,
   "electrical_conductivity": 1.5,
   "max_service_temp": 425,
   "thermal_expansion": 12.8,
@@ -328,6 +276,67 @@
           "url": "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/MP35N.pdf",
           "verified": true
         }
+      ]
+    },
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 610,
+        "max": 770,
+        "typical": 690,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:mp35n"
+      },
+      "had_scalar": true,
+      "val_scalar": 690,
+      "range_pos": 7,
+      "scalar_pos": 23
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 45,
+        "max": 90,
+        "typical": 65,
+        "n": 3,
+        "confidence": "handbook",
+        "provenance": "alloy:mp35n"
+      },
+      "had_scalar": true,
+      "val_scalar": 65,
+      "range_pos": 7,
+      "scalar_pos": 30
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 100,
+        "max": 100,
+        "typical": 100,
+        "n": 0,
+        "estimated": false,
+        "confidence": "handbook",
+        "provenance": "alloy-specific KIC"
+      },
+      "had_scalar": true,
+      "val_scalar": 100,
+      "range_pos": 7,
+      "scalar_pos": 22
+    },
+    "_basis": "기존 값은 냉간가공 + Aging 상태의 핸드북 값이었다. Solution annealed 상태(항복 415 MPa)의 피로 · 충격 · 파괴인성 근거가 없어 비운다.",
+    "_src": "Carpenter Technology — MP35N Multiphase Alloy datasheet · https://www.carpentertechnology.com/alloy-finder/mp35n",
+    "points": {
+      "from": [
+        [
+          8.43,
+          415,
+          930,
+          35,
+          234,
+          280,
+          11.2
+        ]
       ]
     }
   }

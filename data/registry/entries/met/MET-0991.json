@@ -88,12 +88,12 @@
       "confidence": "handbook"
     },
     "fracture_toughness": {
-      "min": 25,
-      "max": 45,
-      "typical": 35,
+      "min": 40,
+      "max": 75,
+      "typical": 55,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:FAA DOT/TC-18/21 Al-Li"
+      "provenance": "class:Westinghouse Zircaloy-4"
     },
     "max_service_temp": {
       "typical": 400,
@@ -163,7 +163,7 @@
       }
     ]
   },
-  "fracture_toughness": 35,
+  "fracture_toughness": 55,
   "density": 6.56,
   "yield_strength": 381,
   "uts": 514,

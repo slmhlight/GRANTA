@@ -92,12 +92,12 @@
       "provenance": "class:Iron-based generic"
     },
     "fracture_toughness": {
-      "min": 60,
-      "max": 110,
-      "typical": 80,
+      "min": 50,
+      "max": 85,
+      "typical": 65,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Ferritic SS"
+      "provenance": "class:ASM spring steel"
     },
     "electrical_conductivity": {
       "min": 6.375,
@@ -193,7 +193,7 @@
       "verified": false
     },
     {
-      "label": "KIC fallback: ASM Vol.1 Ferritic SS",
+      "label": "KIC fallback: ASM spring steel",
       "url": null,
       "verified": false
     },
@@ -234,7 +234,7 @@
       }
     ]
   },
-  "fracture_toughness": 80,
+  "fracture_toughness": 65,
   "density": 7.85,
   "yield_strength": 1130,
   "uts": 1230,

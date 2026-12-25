@@ -88,12 +88,21 @@
       "confidence": "handbook"
     },
     "fracture_toughness": {
-      "min": 100,
-      "max": 200,
-      "typical": 140,
+      "min": 65,
+      "max": 130,
+      "typical": 91,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:ASM Vol.1 Austenitic SS"
+      "provenance": "class:ASM Vol.1 Austenitic SS × HT:cold worked (k×0.65)",
+      "estimated": true,
+      "base_value": 140,
+      "base_range": [
+        100,
+        200
+      ],
+      "factor": 0.65,
+      "condition": "cold worked",
+      "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
       "min": 2.04,
@@ -240,7 +249,7 @@
       }
     ]
   },
-  "fracture_toughness": 140,
+  "fracture_toughness": 91,
   "density": 7.92,
   "yield_strength": 515,
   "uts": 860,

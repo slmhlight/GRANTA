@@ -102,56 +102,31 @@
       "confidence": "handbook"
     },
     "fatigue_strength": {
-      "min": 428,
-      "max": 589,
-      "typical": 508,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 535,
-      "base_range": [
-        450,
-        620
-      ],
-      "factor": 0.95,
-      "condition": "annealed",
-      "model": "ht-multiplier:fatigue"
+      "min": 450,
+      "max": 620,
+      "typical": 535,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:inconel718"
     },
     "impact_strength": {
-      "min": 45,
-      "max": 75,
-      "typical": 60,
-      "n": 0,
-      "confidence": "derived",
-      "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
-      "estimated": true,
-      "base_n": 3,
-      "base_value": 40,
-      "base_range": [
-        30,
-        50
-      ],
-      "factor": 1.5,
-      "condition": "annealed",
-      "model": "ht-multiplier:impact",
+      "min": 30,
+      "max": 50,
+      "typical": 40,
+      "n": 3,
+      "confidence": "handbook",
+      "provenance": "realprops:inconel718",
       "min_spec_value": 27,
       "min_spec_source": "AMS 5662 minimum (vs ASM 40 J typical)",
       "spec_type": "typical"
     },
     "fracture_toughness": {
-      "min": 140,
-      "max": 140,
-      "typical": 140,
+      "min": 100,
+      "max": 100,
+      "typical": 100,
       "n": 0,
-      "estimated": true,
-      "confidence": "derived",
-      "base_value": 100,
-      "factor": 1.4,
-      "condition": "annealed",
-      "model": "ht-multiplier:kic",
-      "provenance": "alloy-specific KIC × HT:annealed (k×1.4)"
+      "confidence": "handbook",
+      "provenance": "alloy-specific KIC"
     },
     "electrical_conductivity": {
       "min": 1.2,
@@ -344,8 +319,8 @@
       }
     ]
   },
-  "fracture_toughness": 140,
-  "fatigue_strength": 508,
+  "fracture_toughness": 100,
+  "fatigue_strength": 535,
   "density": 8.19,
   "yield_strength": 1155,
   "uts": 1365,
@@ -353,7 +328,7 @@
   "modulus": 200,
   "hardness": null,
   "thermal_conductivity": 11.4,
-  "impact_strength": 60,
+  "impact_strength": 40,
   "manufacturer": "GE Additive, EOS, 3D Systems, BLT, Velo3D, Nikon SLM Solutions, Renishaw",
   "process": "LPBF",
   "source": "Special Metals — Inconel Alloy 718",
@@ -499,6 +474,73 @@
       }
     },
     "_fbasis": "BLT 표는 \"Mechanical Properties (Annealing)\" 로만 적고 온도·시간을 밝히지 않는다. 항복 1030–1280 MPa 는 γ″ Aging 을 거친 수준이라 \"Annealed\" 로 부르면 풀림재(약 480 MPa)로 읽힌다.",
-    "_fsrc": "BLT Inconel 718 powder 표 · https://www.xa-blt.com/en/powder/inconel-718/"
+    "_fsrc": "BLT Inconel 718 powder 표 · https://www.xa-blt.com/en/powder/inconel-718/",
+    "fatigue_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 428,
+        "max": 589,
+        "typical": 508,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 535,
+        "base_range": [
+          450,
+          620
+        ],
+        "factor": 0.95,
+        "condition": "annealed",
+        "model": "ht-multiplier:fatigue"
+      },
+      "had_scalar": true,
+      "val_scalar": 508
+    },
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 45,
+        "max": 75,
+        "typical": 60,
+        "n": 0,
+        "confidence": "derived",
+        "provenance": "realprops:inconel718 × HT:annealed (f×0.95, i×1.5)",
+        "estimated": true,
+        "base_n": 3,
+        "base_value": 40,
+        "base_range": [
+          30,
+          50
+        ],
+        "factor": 1.5,
+        "condition": "annealed",
+        "model": "ht-multiplier:impact",
+        "min_spec_value": 27,
+        "min_spec_source": "AMS 5662 minimum (vs ASM 40 J typical)",
+        "spec_type": "typical"
+      },
+      "had_scalar": true,
+      "val_scalar": 60
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 140,
+        "max": 140,
+        "typical": 140,
+        "n": 0,
+        "estimated": true,
+        "confidence": "derived",
+        "base_value": 100,
+        "factor": 1.4,
+        "condition": "annealed",
+        "model": "ht-multiplier:kic",
+        "provenance": "alloy-specific KIC × HT:annealed (k×1.4)"
+      },
+      "had_scalar": true,
+      "val_scalar": 140
+    }
   }
 }

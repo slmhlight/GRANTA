@@ -79,29 +79,53 @@
       "confidence": "measured"
     },
     "fatigue_strength": {
-      "min": 25,
-      "max": 45,
-      "typical": 35,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:aa1050"
+      "min": 24,
+      "max": 43,
+      "typical": 33,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy:aa1050 × HT:strain-hardened (fallback) (f×0.95, i×1.1)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 35,
+      "base_range": [
+        25,
+        45
+      ],
+      "factor": 0.95,
+      "condition": "strain-hardened (fallback)",
+      "model": "ht-multiplier:fatigue"
     },
     "impact_strength": {
-      "min": 35,
-      "max": 80,
-      "typical": 55,
-      "n": 3,
-      "confidence": "handbook",
-      "provenance": "alloy:aa1050"
+      "min": 39,
+      "max": 88,
+      "typical": 61,
+      "n": 0,
+      "confidence": "derived",
+      "provenance": "alloy:aa1050 × HT:strain-hardened (fallback) (f×0.95, i×1.1)",
+      "estimated": true,
+      "base_n": 3,
+      "base_value": 55,
+      "base_range": [
+        35,
+        80
+      ],
+      "factor": 1.1,
+      "condition": "strain-hardened (fallback)",
+      "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 60,
-      "max": 60,
-      "typical": 60,
+      "min": 63,
+      "max": 63,
+      "typical": 63,
       "n": 0,
-      "estimated": false,
-      "confidence": "handbook",
-      "provenance": "alloy-specific KIC"
+      "estimated": true,
+      "confidence": "derived",
+      "base_value": 60,
+      "factor": 1.05,
+      "condition": "strain-hardened (fallback)",
+      "model": "ht-multiplier:kic",
+      "provenance": "alloy-specific KIC × HT:strain-hardened (fallback) (k×1.05)"
     },
     "electrical_conductivity": {
       "min": 60,
@@ -236,8 +260,8 @@
     ],
     "_r173_note_applied": true
   },
-  "fracture_toughness": 60,
-  "fatigue_strength": 35,
+  "fracture_toughness": 63,
+  "fatigue_strength": 33,
   "density": 2.71,
   "yield_strength": 103,
   "uts": 110,
@@ -245,7 +269,7 @@
   "modulus": 69,
   "hardness": 34,
   "thermal_conductivity": 222,
-  "impact_strength": 55,
+  "impact_strength": 61,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2 (Nonferrous) · Aluminum Association designations",
@@ -260,7 +284,7 @@
     "Aluminum - Pure/Other",
     "Aluminum-based"
   ],
-  "fatigue_estimated": false,
+  "fatigue_estimated": true,
   "electrical_conductivity": 60,
   "max_service_temp": 200,
   "thermal_expansion": 23.5,

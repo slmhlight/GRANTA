@@ -86,37 +86,37 @@
       "provenance": "family:σf≈0.38·σy (Aluminum Association handbook)"
     },
     "impact_strength": {
-      "min": 5.5,
-      "max": 19.8,
-      "typical": 11,
+      "min": 7,
+      "max": 25.2,
+      "typical": 14,
       "n": 0,
-      "estimated": true,
       "confidence": "class",
-      "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
+      "provenance": "class:Al-based × HT:T4 solution + naturally aged (i×1.4)",
+      "estimated": true,
       "base_value": 10,
       "base_range": [
         5,
         18
       ],
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+      "factor": 1.4,
+      "condition": "T4 solution + naturally aged",
       "model": "ht-multiplier:impact"
     },
     "fracture_toughness": {
-      "min": 19.8,
-      "max": 33,
-      "typical": 26.4,
+      "min": 24.3,
+      "max": 40.5,
+      "typical": 32.4,
       "n": 0,
       "confidence": "class",
-      "provenance": "class:AA 2xxx Al-Cu × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)",
+      "provenance": "class:AA 2xxx Al-Cu × HT:T4 solution + naturally aged (k×1.35)",
       "estimated": true,
       "base_value": 24,
       "base_range": [
         18,
         30
       ],
-      "factor": 1.1,
-      "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+      "factor": 1.35,
+      "condition": "T4 solution + naturally aged",
       "model": "ht-multiplier:kic"
     },
     "electrical_conductivity": {
@@ -251,7 +251,7 @@
       "T9"
     ]
   },
-  "fracture_toughness": 26.4,
+  "fracture_toughness": 32.4,
   "fatigue_strength": 101,
   "density": 2.77,
   "yield_strength": 276,
@@ -260,7 +260,7 @@
   "modulus": 72,
   "hardness": 123,
   "thermal_conductivity": 121,
-  "impact_strength": 11,
+  "impact_strength": 14,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2 (Nonferrous) · Aluminum Association designations",
@@ -480,6 +480,50 @@
       }
     },
     "_fbasis": "합성 'Aged / solution-treated' → 실제 템퍼 T4.",
-    "_fsrc": "Alro Metals Guide 2017-T4 · EMJ · MakeItFrom"
+    "_fsrc": "Alro Metals Guide 2017-T4 · EMJ · MakeItFrom",
+    "impact_strength": {
+      "had_range": true,
+      "val_range": {
+        "min": 5.5,
+        "max": 19.8,
+        "typical": 11,
+        "n": 0,
+        "estimated": true,
+        "confidence": "class",
+        "provenance": "class:Al-based × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (i×1.1)",
+        "base_value": 10,
+        "base_range": [
+          5,
+          18
+        ],
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:impact"
+      },
+      "had_scalar": true,
+      "val_scalar": 11
+    },
+    "fracture_toughness": {
+      "had_range": true,
+      "val_range": {
+        "min": 19.8,
+        "max": 33,
+        "typical": 26.4,
+        "n": 0,
+        "confidence": "class",
+        "provenance": "class:AA 2xxx Al-Cu × HT:mixed aged/solution-treated CSV-generic (fallback midpoint) (k×1.1)",
+        "estimated": true,
+        "base_value": 24,
+        "base_range": [
+          18,
+          30
+        ],
+        "factor": 1.1,
+        "condition": "mixed aged/solution-treated CSV-generic (fallback midpoint)",
+        "model": "ht-multiplier:kic"
+      },
+      "had_scalar": true,
+      "val_scalar": 26.4
+    }
   }
 }

@@ -231,9 +231,9 @@
       42
     ]
   ],
-  "machinability": "Excellent",
-  "weldability": "Good",
-  "corrosion_resistance": "Good",
+  "machinability": "Fair",
+  "weldability": "Fair",
+  "corrosion_resistance": "Poor",
   "meta": {
     "row_count": 1,
     "subcategory_variants": [
@@ -271,7 +271,7 @@
   "families": [
     "Metal",
     "Alloy Steel",
-    "Aluminum-based"
+    "Iron-based"
   ],
   "fatigue_estimated": true,
   "electrical_conductivity": 6.5,
@@ -283,13 +283,13 @@
   "price_per_kg": 3.5,
   "price_per_cm3": 0.0275,
   "popularity": 3.2,
-  "machining_cost_factor": 0.9,
+  "machining_cost_factor": 1,
   "ht_cost_factor": 1.1,
   "price_condition_factor": 1.02,
   "price_form_factor": 1.05,
   "price_grade_premium": 1.04,
   "delivered_price_per_kg": 3.9,
-  "total_cost_estimate": 7.41,
+  "total_cost_estimate": 7.8,
   "tolerance_class": "IT10-12",
   "rohs_compliant": null,
   "rohs_basis": "no_regulated_element_data",

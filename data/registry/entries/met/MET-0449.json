@@ -82,13 +82,13 @@
       "provenance": "family:σf≈0.35·σy (ASM Vol.2 Cu alloys)"
     },
     "impact_strength": {
-      "min": 15,
-      "max": 60,
-      "typical": 35,
+      "min": 40,
+      "max": 130,
+      "typical": 80,
       "n": 0,
       "estimated": true,
       "confidence": "class",
-      "provenance": "class:Iron-based generic"
+      "provenance": "class:Cu-based"
     },
     "fracture_toughness": {
       "min": 50,
@@ -291,8 +291,8 @@
       121
     ]
   ],
-  "machinability": "Good",
-  "weldability": "Good",
+  "machinability": "Excellent",
+  "weldability": "Fair",
   "corrosion_resistance": "Excellent",
   "meta": {
     "row_count": 10,
@@ -313,7 +313,7 @@
   "modulus": 97,
   "hardness": 75.75,
   "thermal_conductivity": 121,
-  "impact_strength": 35,
+  "impact_strength": 80,
   "manufacturer": "Generic",
   "process": "Wrought",
   "source": "ASM Handbook Vol. 2: Properties & Selection: Nonferrous Alloys",
