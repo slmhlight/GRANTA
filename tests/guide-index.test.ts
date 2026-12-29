@@ -121,7 +121,7 @@ describe('H8 확장 — 본문 요소 파생 · 점수 검색', () => {
     expect(HEADING_ENTRIES.filter((e) => e.kind === 'faq').length).toBeGreaterThanOrEqual(8);
   });
   it('FAQ 질문·노트 제목으로 검색된다 (헤딩만으로는 못 찾던 것)', () => {
-    expect(searchGuide('여러 row').some((r) => r.kind === 'faq')).toBe(true);
+    expect(searchGuide('여러 줄').some((r) => r.kind === 'faq')).toBe(true);
     expect(searchGuide('SF 가 너무 높으면').some((r) => r.kind === 'note')).toBe(true);
     expect(searchGuide('브래킷').some((r) => r.kind === 'scenario')).toBe(true);
   });

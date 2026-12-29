@@ -29,7 +29,7 @@ export const TOC: TocItem[] = [
   { id: 'ch6', n: 6, part: 2, label: '단면 · 보 · 비틀림 · 좌굴 · 압력', icon: Sigma },
   { id: 'ch7', n: 7, part: 2, label: '피로 · 노치 · 균열 · 고온 수명', icon: Activity },
   { id: 'ch8', n: 8, part: 2, label: '흔한 설계 실수 10선', icon: AlertTriangle },
-  { id: 'ch9', n: 9, part: 3, label: '재료 family 기본론', icon: BookText },
+  { id: 'ch9', n: 9, part: 3, label: '재료 기본기와 재료군', icon: BookText },
   { id: 'ch10', n: 10, part: 3, label: '재료 개발 계보', icon: GitBranch },
   { id: 'ch11', n: 11, part: 4, label: '옮기는 순서 · 방향 · 후처리', icon: Layers },
   { id: 'ch12', n: 12, part: 4, label: '대체 판단과 환산', icon: Scale },

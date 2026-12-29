@@ -24,33 +24,33 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch2",
     "chapterN": 2,
     "chapterLabel": "Ashby 재료 선택법",
-    "section": "유도 (경량 인장 부재)",
+    "section": "유도 ① 가볍고 항복하지 않는 봉",
     "kind": "note",
     "keywords": [
-      "유도 (경량 인장 부재)",
+      "유도 ① 가볍고 항복하지 않는 봉",
       "유도",
-      "경량",
-      "인장",
-      "부재"
+      "가볍고",
+      "항복하지",
+      "않는"
     ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 (경량 인장 부재)"
+    "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 ① 가볍고 항복하지 않는 봉"
   },
   {
     "ch": "ch2",
     "chapterN": 2,
     "chapterLabel": "Ashby 재료 선택법",
-    "section": "유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳",
+    "section": "유도 ② 가볍고 덜 휘는 보 — 분수 지수가 나오는 곳",
     "kind": "note",
     "keywords": [
-      "유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳",
+      "유도 ② 가볍고 덜 휘는 보 — 분수 지수가 나오는 곳",
       "유도",
       "가볍고",
       "휘는",
       "분수",
-      "거듭제곱이",
+      "지수가",
       "나오는"
     ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳"
+    "snippet": "Ch.2 Ashby 재료 선택법 › 성능지수(material index) — 왜 거듭제곱이 분수가 될까? › 노트: 유도 ② 가볍고 덜 휘는 보 — 분수 지수가 나오는 곳"
   },
   {
     "ch": "ch2",
@@ -84,47 +84,6 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "frontier"
     ],
     "snippet": "Ch.2 Ashby 재료 선택법 › Pareto Frontier — 다목적 trade-off 외곽선"
-  },
-  {
-    "ch": "ch2",
-    "chapterN": 2,
-    "chapterLabel": "Ashby 재료 선택법",
-    "section": "언제 쓰나요?",
-    "kind": "note",
-    "keywords": [
-      "언제 쓰나요?",
-      "언제",
-      "쓰나요?"
-    ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Pareto Frontier — 다목적 trade-off 외곽선 › 노트: 언제 쓰나요?"
-  },
-  {
-    "ch": "ch2",
-    "chapterN": 2,
-    "chapterLabel": "Ashby 재료 선택법",
-    "section": "Index 와의 차이",
-    "kind": "note",
-    "keywords": [
-      "Index 와의 차이",
-      "Index",
-      "와의",
-      "차이",
-      "index"
-    ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Pareto Frontier — 다목적 trade-off 외곽선 › 노트: Index 와의 차이"
-  },
-  {
-    "ch": "ch2",
-    "chapterN": 2,
-    "chapterLabel": "Ashby 재료 선택법",
-    "section": "주의 사항",
-    "kind": "note",
-    "keywords": [
-      "주의 사항",
-      "주의",
-      "사항"
-    ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › Pareto Frontier — 다목적 trade-off 외곽선 › 노트: 주의 사항"
   },
   {
     "ch": "ch2",
@@ -170,16 +129,13 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch2",
     "chapterN": 2,
     "chapterLabel": "Ashby 재료 선택법",
-    "section": "📚 더 학습 — 외부 자료",
+    "section": "더 배울 곳",
     "kind": "note",
     "keywords": [
-      "📚 더 학습 — 외부 자료",
-      "📚",
-      "학습",
-      "외부",
-      "자료"
+      "더 배울 곳",
+      "배울"
     ],
-    "snippet": "Ch.2 Ashby 재료 선택법 › 더 배울 곳 › 노트: 📚 더 학습 — 외부 자료"
+    "snippet": "Ch.2 Ashby 재료 선택법 › 더 배울 곳 › 노트: 더 배울 곳"
   },
   {
     "ch": "ch3",
@@ -200,6 +156,19 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch3",
     "chapterN": 3,
     "chapterLabel": "용도와 환경으로 후보 family 찾기",
+    "section": "표에서 앱으로",
+    "kind": "note",
+    "keywords": [
+      "표에서 앱으로",
+      "표에서",
+      "앱으로"
+    ],
+    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.1 도메인 → Family 빠른 매핑 › 노트: 표에서 앱으로"
+  },
+  {
+    "ch": "ch3",
+    "chapterN": 3,
+    "chapterLabel": "용도와 환경으로 후보 family 찾기",
     "section": "3.2 환경 조건별 적합·회피 합금",
     "keywords": [
       "환경 조건별 적합·회피 합금",
@@ -215,15 +184,16 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch3",
     "chapterN": 3,
     "chapterLabel": "용도와 환경으로 후보 family 찾기",
-    "section": "환경 조건이 복잡하면",
+    "section": "환경이 여러 가지 겹치면",
     "kind": "note",
     "keywords": [
-      "환경 조건이 복잡하면",
-      "환경",
-      "조건이",
-      "복잡하면"
+      "환경이 여러 가지 겹치면",
+      "환경이",
+      "여러",
+      "가지",
+      "겹치면"
     ],
-    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.2 환경 조건별 적합·회피 합금 › 노트: 환경 조건이 복잡하면"
+    "snippet": "Ch.3 용도와 환경으로 후보 family 찾기 › 3.2 환경 조건별 적합·회피 합금 › 노트: 환경이 여러 가지 겹치면"
   },
   {
     "ch": "ch4",
@@ -530,6 +500,21 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch5",
     "chapterN": 5,
     "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식",
+    "keywords": [
+      "응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식",
+      "응력",
+      "면적",
+      "가장",
+      "먼저",
+      "만나는"
+    ],
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식"
+  },
+  {
+    "ch": "ch5",
+    "chapterN": 5,
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
     "section": "작용 응력 계산",
     "kind": "step",
     "keywords": [
@@ -538,7 +523,7 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "응력",
       "계산"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 작용 응력 계산"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식 › 단계: 작용 응력 계산"
   },
   {
     "ch": "ch5",
@@ -553,7 +538,7 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "필요",
       "σy"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 안전계수 적용 → 필요 σy"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식 › 단계: 안전계수 적용 → 필요 σy"
   },
   {
     "ch": "ch5",
@@ -567,7 +552,25 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "후보",
       "좁히기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 앱에서 후보 좁히기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식 › 단계: 앱에서 후보 좁히기"
+  },
+  {
+    "ch": "ch5",
+    "chapterN": 5,
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?”",
+    "keywords": [
+      "처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?”",
+      "처짐과",
+      "강성",
+      "“덜",
+      "휘려면",
+      "E가",
+      "얼마여야",
+      "하나?”",
+      "e가"
+    ],
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?”"
   },
   {
     "ch": "ch5",
@@ -580,7 +583,7 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "처짐",
       "뒤집기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 처짐 식 뒤집기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?” › 단계: 처짐 식 뒤집기"
   },
   {
     "ch": "ch5",
@@ -592,7 +595,7 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "값 대입",
       "대입"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 값 대입"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?” › 단계: 값 대입"
   },
   {
     "ch": "ch5",
@@ -606,7 +609,21 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "후보",
       "좁히기"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 단계: 앱에서 후보 좁히기"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?” › 단계: 앱에서 후보 좁히기"
+  },
+  {
+    "ch": "ch5",
+    "chapterN": 5,
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "5.3 그 밖의 흔한 변환 (치트시트)",
+    "keywords": [
+      "그 밖의 흔한 변환 (치트시트)",
+      "밖의",
+      "흔한",
+      "변환",
+      "치트시트"
+    ],
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.3 그 밖의 흔한 변환 (치트시트)"
   },
   {
     "ch": "ch5",
@@ -629,49 +646,68 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch5",
     "chapterN": 5,
     "chapterLabel": "설계 요구를 숫자로 바꾸기",
-    "section": "5.4.1 산업·용도별 일반 SF",
+    "section": "5.4.1 분야별 SF — 규격이 정한 값",
     "keywords": [
-      "산업·용도별 일반 SF",
-      "산업",
-      "용도별",
-      "일반",
+      "분야별 SF — 규격이 정한 값",
+      "분야별",
       "SF",
+      "규격이",
+      "정한",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.1 산업·용도별 일반 SF"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.1 분야별 SF — 규격이 정한 값"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
     "chapterLabel": "설계 요구를 숫자로 바꾸기",
-    "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)",
+    "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다",
     "keywords": [
-      "조건·하중 종류별 SF 가산 (multiplicative)",
-      "조건",
-      "하중",
-      "종류별",
+      "규격이 없을 때의 SF — 아는 만큼 줄인다",
+      "규격이",
+      "없을",
+      "때의",
       "SF",
-      "가산",
-      "multiplicative",
+      "아는",
+      "만큼",
+      "줄인다",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
     "chapterLabel": "설계 요구를 숫자로 바꾸기",
-    "section": "실무 SF 계산 — 예제",
+    "section": "조건이 더해지면 계수를 곱하지 말고 견주는 값을 바꿉니다",
     "kind": "note",
     "keywords": [
-      "실무 SF 계산 — 예제",
-      "실무",
-      "SF",
-      "계산",
-      "예제",
-      "sf"
+      "조건이 더해지면 계수를 곱하지 말고 견주는 값을 바꿉니다",
+      "조건이",
+      "더해지면",
+      "계수를",
+      "곱하지",
+      "말고",
+      "견주는",
+      "값을",
+      "바꿉니다"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: 실무 SF 계산 — 예제"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다 › 노트: 조건이 더해지면 계수를 곱하지 말고 견주는 값을 바꿉니다"
+  },
+  {
+    "ch": "ch5",
+    "chapterN": 5,
+    "chapterLabel": "설계 요구를 숫자로 바꾸기",
+    "section": "예제 — 되풀이 하중을 받는 축",
+    "kind": "note",
+    "keywords": [
+      "예제 — 되풀이 하중을 받는 축",
+      "예제",
+      "되풀이",
+      "하중을",
+      "받는"
+    ],
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다 › 노트: 예제 — 되풀이 하중을 받는 축"
   },
   {
     "ch": "ch5",
@@ -686,22 +722,21 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "높으면",
       "sf"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: SF 가 너무 높으면"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다 › 노트: SF 가 너무 높으면"
   },
   {
     "ch": "ch5",
     "chapterN": 5,
     "chapterLabel": "설계 요구를 숫자로 바꾸기",
-    "section": "📚 더 학습 — 응력·안전계수",
+    "section": "더 배울 곳 — 응력과 안전계수",
     "kind": "note",
     "keywords": [
-      "📚 더 학습 — 응력·안전계수",
-      "📚",
-      "학습",
-      "응력",
+      "더 배울 곳 — 응력과 안전계수",
+      "배울",
+      "응력과",
       "안전계수"
     ],
-    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 조건·하중 종류별 SF 가산 (multiplicative) › 노트: 📚 더 학습 — 응력·안전계수"
+    "snippet": "Ch.5 설계 요구를 숫자로 바꾸기 › 5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다 › 노트: 더 배울 곳 — 응력과 안전계수"
   },
   {
     "ch": "ch6",
@@ -888,6 +923,59 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch6",
     "chapterN": 6,
     "chapterLabel": "모양과 하중",
+    "section": "짧고 굵은 기둥에는 Johnson 식",
+    "kind": "note",
+    "keywords": [
+      "짧고 굵은 기둥에는 Johnson 식",
+      "짧고",
+      "굵은",
+      "기둥에는",
+      "Johnson",
+      "johnson"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.4 좌굴 (Euler 식) — 가는 기둥의 함정 › 노트: 짧고 굵은 기둥에는 Johnson 식"
+  },
+  {
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "세장비",
+    "kind": "step",
+    "keywords": [
+      "세장비"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.4 좌굴 (Euler 식) — 가는 기둥의 함정 › 단계: 세장비"
+  },
+  {
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "경계값과 견주기",
+    "kind": "step",
+    "keywords": [
+      "경계값과 견주기",
+      "경계값과",
+      "견주기"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.4 좌굴 (Euler 식) — 가는 기둥의 함정 › 단계: 경계값과 견주기"
+  },
+  {
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
+    "section": "좌굴 하중",
+    "kind": "step",
+    "keywords": [
+      "좌굴 하중",
+      "좌굴",
+      "하중"
+    ],
+    "snippet": "Ch.6 모양과 하중 › 6.4 좌굴 (Euler 식) — 가는 기둥의 함정 › 단계: 좌굴 하중"
+  },
+  {
+    "ch": "ch6",
+    "chapterN": 6,
+    "chapterLabel": "모양과 하중",
     "section": "6.5 복합 응력 (von Mises)",
     "keywords": [
       "복합 응력 (von Mises)",
@@ -916,38 +1004,17 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch6",
     "chapterN": 6,
     "chapterLabel": "모양과 하중",
-    "section": "Euler 좌굴 vs Johnson 공식 — 짧은 기둥",
+    "section": "더 배울 곳 — 단면 · 보 · 비틀림 · 좌굴 · 압력",
     "kind": "note",
     "keywords": [
-      "Euler 좌굴 vs Johnson 공식 — 짧은 기둥",
-      "Euler",
-      "좌굴",
-      "vs",
-      "Johnson",
-      "공식",
-      "짧은",
-      "기둥",
-      "euler",
-      "johnson"
-    ],
-    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기 › 노트: Euler 좌굴 vs Johnson 공식 — 짧은 기둥"
-  },
-  {
-    "ch": "ch6",
-    "chapterN": 6,
-    "chapterLabel": "모양과 하중",
-    "section": "📚 더 학습 — 단면·보·비틀림·좌굴·압력",
-    "kind": "note",
-    "keywords": [
-      "📚 더 학습 — 단면·보·비틀림·좌굴·압력",
-      "📚",
-      "학습",
+      "더 배울 곳 — 단면 · 보 · 비틀림 · 좌굴 · 압력",
+      "배울",
       "단면",
       "비틀림",
       "좌굴",
       "압력"
     ],
-    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기 › 노트: 📚 더 학습 — 단면·보·비틀림·좌굴·압력"
+    "snippet": "Ch.6 모양과 하중 › 6.6 얇은 압력 용기 › 노트: 더 배울 곳 — 단면 · 보 · 비틀림 · 좌굴 · 압력"
   },
   {
     "ch": "ch7",
@@ -1137,220 +1204,231 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch7",
     "chapterN": 7,
     "chapterLabel": "오래 버티기",
-    "section": "Arrhenius equation — 산화·확산 속도",
+    "section": "온도가 조금만 올라도 수명이 크게 주는 까닭 — Arrhenius 식",
     "kind": "note",
     "keywords": [
-      "Arrhenius equation — 산화·확산 속도",
+      "온도가 조금만 올라도 수명이 크게 주는 까닭 — Arrhenius 식",
+      "온도가",
+      "조금만",
+      "올라도",
+      "수명이",
+      "크게",
+      "주는",
+      "까닭",
       "Arrhenius",
-      "equation",
-      "산화",
-      "확산",
-      "속도",
       "arrhenius"
     ],
-    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: Arrhenius equation — 산화·확산 속도"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: 온도가 조금만 올라도 수명이 크게 주는 까닭 — Arrhenius 식"
   },
   {
     "ch": "ch7",
     "chapterN": 7,
     "chapterLabel": "오래 버티기",
-    "section": "📚 더 학습 — 피로·파괴·고온",
+    "section": "더 배울 곳 — 피로 · 파괴 · 고온",
     "kind": "note",
     "keywords": [
-      "📚 더 학습 — 피로·파괴·고온",
-      "📚",
-      "학습",
+      "더 배울 곳 — 피로 · 파괴 · 고온",
+      "배울",
       "피로",
       "파괴",
       "고온"
     ],
-    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: 📚 더 학습 — 피로·파괴·고온"
+    "snippet": "Ch.7 오래 버티기 › 7.4 고온 부품 수명 예측 — Larson-Miller parameter › 노트: 더 배울 곳 — 피로 · 파괴 · 고온"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "이 챕터의 출처",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.1 금속은 어떻게 생겼나 — 결정 구조",
+    "keywords": [
+      "금속은 어떻게 생겼나 — 결정 구조",
+      "금속은",
+      "어떻게",
+      "생겼나",
+      "결정",
+      "구조"
+    ],
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.1 금속은 어떻게 생겼나 — 결정 구조"
+  },
+  {
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "금속이 휘어도 부러지지 않는 까닭 — 전위",
     "kind": "note",
     "keywords": [
-      "이 챕터의 출처",
-      "챕터의",
-      "출처"
+      "금속이 휘어도 부러지지 않는 까닭 — 전위",
+      "금속이",
+      "휘어도",
+      "부러지지",
+      "않는",
+      "까닭",
+      "전위"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 노트: 이 챕터의 출처"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.1 금속은 어떻게 생겼나 — 결정 구조 › 노트: 금속이 휘어도 부러지지 않는 까닭 — 전위"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.2 금속을 강하게 만드는 네 가지 방법",
     "keywords": [
-      "Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2",
-      "Steel",
-      "Stainless",
-      "탄소강",
-      "합금강",
-      "스테인리스",
-      "ASM",
-      "Vol.1",
-      "steel",
-      "stainless",
-      "asm",
-      "vol.1"
+      "금속을 강하게 만드는 네 가지 방법",
+      "금속을",
+      "강하게",
+      "만드는",
+      "가지",
+      "방법"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.2 금속을 강하게 만드는 네 가지 방법"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다",
     "keywords": [
-      "Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3",
-      "Aluminum",
-      "Wrought",
-      "Cast",
-      "ASM",
-      "Vol.2",
-      "MMPDS",
-      "Ch.3",
-      "aluminum",
-      "wrought",
-      "cast",
-      "asm",
-      "vol.2",
-      "mmpds",
-      "ch.3"
+      "상태도와 열처리 — 조직은 온도로 바꾼다",
+      "상태도와",
+      "열처리",
+      "조직은",
+      "온도로",
+      "바꾼다"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "알루미늄 T6 처리가 되는 까닭",
+    "kind": "note",
     "keywords": [
-      "Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)",
-      "Titanium",
-      "CP",
-      "ASM",
-      "Vol.2",
-      "Rodney",
-      "R.",
-      "Boyer",
-      "titanium",
-      "cp",
-      "asm",
-      "vol.2",
-      "rodney",
-      "r.",
-      "boyer"
+      "알루미늄 T6 처리가 되는 까닭",
+      "알루미늄",
+      "T6",
+      "처리가",
+      "되는",
+      "까닭",
+      "t6"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.3 상태도와 열처리 — 조직은 온도로 바꾼다 › 노트: 알루미늄 T6 처리가 되는 까닭"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.4 강과 스테인리스강",
     "keywords": [
-      "Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)",
-      "Nickel",
-      "superalloy",
-      "ASM",
-      "Vol.6",
-      "Matt",
-      "Donachie",
-      "nickel",
-      "asm",
-      "vol.6",
-      "matt",
-      "donachie"
+      "강과 스테인리스강",
+      "강과",
+      "스테인리스강"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.4 강과 스테인리스강"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.5 알루미늄 합금",
     "keywords": [
-      "Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2",
-      "Copper",
-      "alloys",
-      "풍산",
-      "Alloy",
-      "Products",
-      "2025",
-      "ASM",
-      "Vol.2",
-      "copper",
-      "alloy",
-      "products",
-      "asm",
-      "vol.2"
+      "알루미늄 합금",
+      "알루미늄",
+      "합금"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.5 알루미늄 합금"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.6 티타늄 합금",
     "keywords": [
-      "한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)",
+      "티타늄 합금",
+      "티타늄",
+      "합금"
+    ],
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.6 티타늄 합금"
+  },
+  {
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.7 니켈 · 코발트 합금",
+    "keywords": [
+      "니켈 · 코발트 합금",
+      "니켈",
+      "코발트",
+      "합금"
+    ],
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.7 니켈 · 코발트 합금"
+  },
+  {
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.8 구리 합금",
+    "keywords": [
+      "구리 합금",
+      "구리",
+      "합금"
+    ],
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.8 구리 합금"
+  },
+  {
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.9 한국 KS 강종 읽는 법",
+    "keywords": [
+      "한국 KS 강종 읽는 법",
       "한국",
       "KS",
       "강종",
-      "Hyundai",
-      "Steel",
-      "POSCO",
-      "catalog",
-      "2025",
-      "ks",
-      "hyundai",
-      "steel",
-      "posco"
+      "읽는",
+      "ks"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.9 한국 KS 강종 읽는 법"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "9.7 Pure metals physical table — ASM Desk Edition Appendix",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재",
     "keywords": [
-      "Pure metals physical table — ASM Desk Edition Appendix",
-      "Pure",
-      "metals",
-      "physical",
-      "table",
-      "ASM",
-      "Desk",
-      "Edition",
-      "Appendix",
-      "pure",
-      "asm",
-      "desk",
-      "edition",
-      "appendix"
+      "금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재",
+      "금속이",
+      "아닌",
+      "재료",
+      "폴리머",
+      "세라믹",
+      "복합재"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.7 Pure metals physical table — ASM Desk Edition Appendix"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
   },
   {
     "ch": "ch9",
     "chapterN": 9,
-    "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-    "section": "더 자세히 — 외부 학습 자료",
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "9.11 순금속 물성표",
+    "keywords": [
+      "순금속 물성표",
+      "순금속",
+      "물성표"
+    ],
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.11 순금속 물성표"
+  },
+  {
+    "ch": "ch9",
+    "chapterN": 9,
+    "chapterLabel": "재료 기본기와 재료군",
+    "section": "더 배울 곳",
     "kind": "note",
     "keywords": [
-      "더 자세히 — 외부 학습 자료",
-      "자세히",
-      "외부",
-      "학습",
-      "자료"
+      "더 배울 곳",
+      "배울"
     ],
-    "snippet": "Ch.9 재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종) › 9.7 Pure metals physical table — ASM Desk Edition Appendix › 노트: 더 자세히 — 외부 학습 자료"
+    "snippet": "Ch.9 재료 기본기와 재료군 › 9.11 순금속 물성표 › 노트: 더 배울 곳"
   },
   {
     "ch": "ch10",
@@ -4575,15 +4653,15 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "19.1 Confidence 라벨 — 4가지",
+    "section": "19.1 값의 근거 표시 읽기",
     "keywords": [
-      "Confidence 라벨 — 4가지",
-      "Confidence",
-      "라벨",
-      "4가지",
-      "confidence"
+      "값의 근거 표시 읽기",
+      "값의",
+      "근거",
+      "표시",
+      "읽기"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.1 Confidence 라벨 — 4가지"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.1 값의 근거 표시 읽기"
   },
   {
     "ch": "ch19",
@@ -4607,14 +4685,15 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "실무 의사결정",
+    "section": "어느 값을 쓸까",
     "kind": "note",
     "keywords": [
-      "실무 의사결정",
-      "실무",
-      "의사결정"
+      "어느 값을 쓸까",
+      "어느",
+      "값을",
+      "쓸까"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유 › 노트: 실무 의사결정"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.2 Datasheet 읽기 — 같은 합금이 다르게 보이는 이유 › 노트: 어느 값을 쓸까"
   },
   {
     "ch": "ch19",
@@ -4673,174 +4752,169 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "같은 합금이 여러 row 로 나오는 이유?",
+    "section": "같은 합금이 여러 줄로 나오는 까닭은?",
     "kind": "faq",
     "keywords": [
-      "같은 합금이 여러 row 로 나오는 이유?",
+      "같은 합금이 여러 줄로 나오는 까닭은?",
       "같은",
       "합금이",
       "여러",
-      "row",
+      "줄로",
       "나오는",
-      "이유?"
+      "까닭은?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 같은 합금이 여러 row 로 나오는 이유?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 같은 합금이 여러 줄로 나오는 까닭은?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
+    "section": "class · family 표시가 붙은 값을 설계에 그대로 써도 되나요?",
     "kind": "faq",
     "keywords": [
-      "class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?",
+      "class · family 표시가 붙은 값을 설계에 그대로 써도 되나요?",
       "class",
-      "라벨이",
+      "family",
+      "표시가",
       "붙은",
       "값을",
       "설계에",
       "그대로",
-      "있나요?"
+      "써도",
+      "되나요?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: class 라벨이 붙은 값을 설계에 그대로 쓸 수 있나요?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: class · family 표시가 붙은 값을 설계에 그대로 써도 되나요?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "AM 합금 데이터는 어느 빌드 방향 기준?",
+    "section": "LPBF 재료의 값은 어느 방향 기준인가요?",
     "kind": "faq",
     "keywords": [
-      "AM 합금 데이터는 어느 빌드 방향 기준?",
-      "AM",
-      "합금",
-      "데이터는",
+      "LPBF 재료의 값은 어느 방향 기준인가요?",
+      "LPBF",
+      "재료의",
+      "값은",
       "어느",
-      "빌드",
       "방향",
-      "기준?",
-      "am"
+      "기준인가요?",
+      "lpbf"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: AM 합금 데이터는 어느 빌드 방향 기준?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: LPBF 재료의 값은 어느 방향 기준인가요?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
+    "section": "피로강도가 \"유도\"인 재료는 믿을 만한가요?",
     "kind": "faq",
     "keywords": [
-      "Fatigue strength 가 derived 인 합금은 신뢰할만한가?",
-      "Fatigue",
-      "strength",
-      "derived",
-      "합금은",
-      "신뢰할만한가?",
-      "fatigue"
+      "피로강도가 \"유도\"인 재료는 믿을 만한가요?",
+      "피로강도가",
+      "유도",
+      "재료는",
+      "믿을",
+      "만한가요?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: Fatigue strength 가 derived 인 합금은 신뢰할만한가?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 피로강도가 \"유도\"인 재료는 믿을 만한가요?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
+    "section": "비교판의 Radar 는 왜 21개부터 꺼지나요?",
     "kind": "faq",
     "keywords": [
-      "Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?",
-      "Compare",
-      "패널에서",
+      "비교판의 Radar 는 왜 21개부터 꺼지나요?",
+      "비교판의",
       "Radar",
-      "차트는",
-      "21개",
-      "이상일",
-      "비활성?",
-      "compare",
+      "21개부터",
+      "꺼지나요?",
       "radar"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: Compare 패널에서 Radar 차트는 왜 21개 이상일 때 비활성?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 비교판의 Radar 는 왜 21개부터 꺼지나요?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "KIC 값이 없는 합금이 많은 이유?",
+    "section": "파괴인성(KIC) 값이 추정인 재료가 많은 까닭은?",
     "kind": "faq",
     "keywords": [
-      "KIC 값이 없는 합금이 많은 이유?",
+      "파괴인성(KIC) 값이 추정인 재료가 많은 까닭은?",
+      "파괴인성",
       "KIC",
       "값이",
-      "없는",
-      "합금이",
+      "추정인",
+      "재료가",
       "많은",
-      "이유?",
+      "까닭은?",
       "kic"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: KIC 값이 없는 합금이 많은 이유?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 파괴인성(KIC) 값이 추정인 재료가 많은 까닭은?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "단위·언어를 어디서 바꾸나요?",
+    "section": "단위와 언어는 어디서 바꾸나요?",
     "kind": "faq",
     "keywords": [
-      "단위·언어를 어디서 바꾸나요?",
-      "단위",
-      "언어를",
+      "단위와 언어는 어디서 바꾸나요?",
+      "단위와",
+      "언어는",
       "어디서",
       "바꾸나요?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 단위·언어를 어디서 바꾸나요?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 단위와 언어는 어디서 바꾸나요?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "필터를 적용했는데 결과가 0개 입니다.",
+    "section": "필터를 걸었더니 결과가 0개입니다.",
     "kind": "faq",
     "keywords": [
-      "필터를 적용했는데 결과가 0개 입니다.",
+      "필터를 걸었더니 결과가 0개입니다.",
       "필터를",
-      "적용했는데",
+      "걸었더니",
       "결과가",
-      "0개",
-      "입니다."
+      "0개입니다."
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 필터를 적용했는데 결과가 0개 입니다."
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 필터를 걸었더니 결과가 0개입니다."
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "결과를 다시 보고 싶을 때 (북마크)?",
+    "section": "지금 화면을 나중에 다시 보려면?",
     "kind": "faq",
     "keywords": [
-      "결과를 다시 보고 싶을 때 (북마크)?",
-      "결과를",
+      "지금 화면을 나중에 다시 보려면?",
+      "지금",
+      "화면을",
+      "나중에",
       "다시",
-      "보고",
-      "싶을",
-      "북마크"
+      "보려면?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 결과를 다시 보고 싶을 때 (북마크)?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 지금 화면을 나중에 다시 보려면?"
   },
   {
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "내가 자주 쓰는 합금 set 을 저장?",
+    "section": "자주 쓰는 재료 묶음을 저장하려면?",
     "kind": "faq",
     "keywords": [
-      "내가 자주 쓰는 합금 set 을 저장?",
-      "내가",
+      "자주 쓰는 재료 묶음을 저장하려면?",
       "자주",
       "쓰는",
-      "합금",
-      "set",
-      "저장?"
+      "재료",
+      "묶음을",
+      "저장하려면?"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 내가 자주 쓰는 합금 set 을 저장?"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.5 자주 묻는 질문 (FAQ) › FAQ: 자주 쓰는 재료 묶음을 저장하려면?"
   },
   {
     "ch": "ch19",
@@ -4856,17 +4930,16 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch19",
     "chapterN": 19,
     "chapterLabel": "데이터시트와 앱 데이터 읽기",
-    "section": "19.7 📚 외부 학습 자료 — 무료 / 인터랙티브",
+    "section": "19.7 외부 학습 자료 — 무료 / 인터랙티브",
     "keywords": [
-      "📚 외부 학습 자료 — 무료 / 인터랙티브",
-      "📚",
+      "외부 학습 자료 — 무료 / 인터랙티브",
       "외부",
       "학습",
       "자료",
       "무료",
       "인터랙티브"
     ],
-    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.7 📚 외부 학습 자료 — 무료 / 인터랙티브"
+    "snippet": "Ch.19 데이터시트와 앱 데이터 읽기 › 19.7 외부 학습 자료 — 무료 / 인터랙티브"
   }
 ];
 
@@ -4877,8 +4950,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch14",
@@ -4903,8 +4976,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch12",
@@ -4935,14 +5008,42 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.3 합금별 측정 묶음"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.1 값의 근거 표시 읽기"
     }
   ],
   "ferrite": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
+    },
     {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
       "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    }
+  ],
+  "pearlite": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
+    }
+  ],
+  "cementite": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
     }
   ],
   "retained-austenite": [
@@ -4966,6 +5067,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "carbide": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
+    },
     {
       "ch": "ch14",
       "chapterN": 14,
@@ -4991,17 +5098,29 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
       "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.7 외부 학습 자료 — 무료 / 인터랙티브"
     }
   ],
   "solid-solution-strengthening": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
+    },
     {
       "ch": "ch14",
       "chapterN": 14,
@@ -5013,17 +5132,19 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     }
   ],
-  "dispersion-strengthening": [
+  "grain-refinement": [
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
-    },
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
+    }
+  ],
+  "dispersion-strengthening": [
     {
       "ch": "ch14",
       "chapterN": 14,
@@ -5035,8 +5156,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
     },
     {
       "ch": "ch12",
@@ -5060,8 +5181,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch12",
@@ -5086,8 +5207,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch12",
@@ -5118,8 +5239,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch12",
@@ -5129,6 +5250,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "solution-treatment": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
+    },
     {
       "ch": "ch10",
       "chapterN": 10,
@@ -5176,7 +5303,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
     },
     {
       "ch": "ch10",
@@ -5222,6 +5350,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "carburizing": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -5312,12 +5446,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
-    },
-    {
       "ch": "ch11",
       "chapterN": 11,
       "chapterLabel": "LPBF 로 옮기는 순서",
@@ -5383,6 +5511,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
+    {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
@@ -5396,8 +5530,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch12",
@@ -5428,6 +5562,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.3 합금별 측정 묶음"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.5 자주 묻는 질문 (FAQ)"
     }
   ],
   "ductility": [
@@ -5443,15 +5583,15 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch14",
@@ -5479,26 +5619,21 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
-      "ch": "ch3",
-      "chapterN": 3,
-      "chapterLabel": "용도와 환경으로 후보 family 찾기",
-      "section": "3.2 환경 조건별 적합·회피 합금"
-    },
-    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
-    },
-    {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch14",
@@ -5539,7 +5674,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
     },
     {
       "ch": "ch7",
@@ -5550,12 +5686,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
     },
     {
       "ch": "ch11",
@@ -5615,19 +5745,25 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch3",
       "chapterN": 3,
       "chapterLabel": "용도와 환경으로 후보 family 찾기",
-      "section": "3.1 도메인 → Family 빠른 매핑"
+      "section": "3.2 환경 조건별 적합·회피 합금"
     },
     {
       "ch": "ch5",
       "chapterN": 5,
       "chapterLabel": "설계 요구를 숫자로 바꾸기",
-      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
     },
     {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
       "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     },
     {
       "ch": "ch10",
@@ -5679,10 +5815,27 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
+    {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
       "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     },
     {
       "ch": "ch12",
@@ -5713,14 +5866,31 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.7 출처"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.5 자주 묻는 질문 (FAQ)"
     }
   ],
   "fatigue-limit": [
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
     {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
       "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
     },
     {
       "ch": "ch12",
@@ -5755,10 +5925,29 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "dbtt": [
     {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    }
+  ],
+  "hardness": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+    },
+    {
       "ch": "ch3",
       "chapterN": 3,
       "chapterLabel": "용도와 환경으로 후보 family 찾기",
-      "section": "3.2 환경 조건별 적합·회피 합금"
+      "section": "3.1 도메인 → Family 빠른 매핑"
     },
     {
       "ch": "ch4",
@@ -5770,25 +5959,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
-    }
-  ],
-  "hardness": [
-    {
-      "ch": "ch1",
-      "chapterN": 1,
-      "chapterLabel": "물성 사전"
-    },
-    {
-      "ch": "ch4",
-      "chapterN": 4,
-      "chapterLabel": "실전 사례",
-      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch12",
@@ -5842,7 +6018,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch2",
       "chapterN": 2,
       "chapterLabel": "Ashby 재료 선택법",
-      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+      "section": "차트 활용 (이 앱과 1:1 매핑)"
     },
     {
       "ch": "ch5",
@@ -5850,16 +6026,27 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "설계 요구를 숫자로 바꾸기"
     },
     {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.2 보 — 하중·지지조건별 처짐과 모멘트"
+    },
+    {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
-      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
     },
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch10",
@@ -5902,6 +6089,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
     }
   ],
   "tensile-strength": [
@@ -5911,16 +6103,39 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Compare 패널 활용 흐름"
+    },
+    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.9 한국 KS 강종 읽는 법"
     },
     {
       "ch": "ch12",
@@ -5945,6 +6160,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
       "section": "17.1 시험 일람 — 규격, 개수, 맞출 조건"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.1 값의 근거 표시 읽기"
     }
   ],
   "elastic-modulus": [
@@ -5954,9 +6175,21 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+    },
+    {
       "ch": "ch5",
       "chapterN": 5,
       "chapterLabel": "설계 요구를 숫자로 바꾸기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch11",
@@ -5975,9 +6208,21 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.5 보고서에 꼭 적을 것과 흔한 오해"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.3 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)"
     }
   ],
   "corrosion-resistance": [
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -5987,7 +6232,14 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch17",
@@ -6004,12 +6256,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "galvanic": [
     {
-      "ch": "ch3",
-      "chapterN": 3,
-      "chapterLabel": "용도와 환경으로 후보 family 찾기",
-      "section": "3.2 환경 조건별 적합·회피 합금"
-    },
-    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
@@ -6019,6 +6265,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     },
     {
       "ch": "ch12",
@@ -6051,10 +6303,16 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "3.2 환경 조건별 적합·회피 합금"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch12",
@@ -6093,8 +6351,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch10",
@@ -6119,8 +6377,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch11",
@@ -6141,6 +6399,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
     }
   ],
   "pren": [
@@ -6159,6 +6422,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.8 구리 합금"
+    },
+    {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
@@ -6166,6 +6435,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "rolling": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
+    },
     {
       "ch": "ch10",
       "chapterN": 10,
@@ -6197,6 +6472,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch10",
@@ -6250,6 +6531,23 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch10",
@@ -6310,16 +6608,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.5 알루미늄 합금"
     }
   ],
   "anisotropy": [
-    {
-      "ch": "ch8",
-      "chapterN": 8,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
     {
       "ch": "ch11",
       "chapterN": 11,
@@ -6469,6 +6762,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Compare 패널 활용 흐름"
+    },
+    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
@@ -6477,7 +6776,14 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch11",
@@ -6541,12 +6847,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기",
-      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
-    },
-    {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
@@ -6554,8 +6854,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch14",
@@ -6590,10 +6890,15 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.2 산업 사례 7선 — 실제로 무엇을 왜 골랐나"
     },
     {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch12",
@@ -6618,6 +6923,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.3 합금별 측정 묶음"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "tensile-stress": [
@@ -6645,9 +6956,21 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
       "section": "12.3 이 결함은 위험한가"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.6 참고문헌"
     }
   ],
   "stainless-steel": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.2 환경 조건별 적합·회피 합금"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -6657,22 +6980,40 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
       "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.1 값의 근거 표시 읽기"
     }
   ],
   "duplex-stainless-steel": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.4 강과 스테인리스강"
     },
     {
       "ch": "ch14",
@@ -6712,15 +7053,10 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
     },
     {
-      "ch": "ch8",
-      "chapterN": 8,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch10",
@@ -6813,6 +7149,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
@@ -6820,8 +7162,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch11",
@@ -6844,10 +7186,16 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch12",
@@ -6871,7 +7219,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch19",
       "chapterN": 19,
       "chapterLabel": "데이터시트와 앱 데이터 읽기",
-      "section": "19.4 데이터 출처 (Provenance)"
+      "section": "19.3 MMPDS-08 Steel allowables (AISI 4130, AISI 4340, 8740, 300M, D6AC)"
     }
   ],
   "aluminum-alloy": [
@@ -6881,10 +7229,16 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.1 응력 = 힘 ÷ 면적 — 가장 먼저 만나는 식"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.5 알루미늄 합금"
     },
     {
       "ch": "ch10",
@@ -6909,9 +7263,21 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 16,
       "chapterLabel": "재료 속 들여다보기",
       "section": "16.2 시편 준비와 에칭 — 조직을 보기 전에"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "copper-alloy": [
+    {
+      "ch": "ch3",
+      "chapterN": 3,
+      "chapterLabel": "용도와 환경으로 후보 family 찾기",
+      "section": "3.1 도메인 → Family 빠른 매핑"
+    },
     {
       "ch": "ch4",
       "chapterN": 4,
@@ -6927,8 +7293,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.8 구리 합금"
     },
     {
       "ch": "ch12",
@@ -6939,10 +7305,16 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "titanium-alloy": [
     {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.1 반복하중 — Basquin 식 + Goodman diagram"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.6 티타늄 합금"
     },
     {
       "ch": "ch12",
@@ -6967,8 +7339,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.7 니켈 · 코발트 합금"
     },
     {
       "ch": "ch12",
@@ -6995,22 +7367,20 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.4 데이터 출처 (Provenance)"
     }
   ],
   "galling": [
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)"
-    }
-  ],
-  "coherency": [
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.6 티타늄 합금"
     }
   ],
   "cemented-carbide": [
@@ -7047,6 +7417,14 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     }
   ],
+  "gray-cast-iron": [
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.2 노치와 표면 — 응력이 몰리는 자리"
+    }
+  ],
   "hot-cracking": [
     {
       "ch": "ch10",
@@ -7068,18 +7446,30 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "phase-diagram": [
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
+    },
+    {
       "ch": "ch18",
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
       "section": "18.7 출처"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.6 참고문헌"
     }
   ],
   "hardenability": [
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
     }
   ],
   "polyamide": [
@@ -7087,6 +7477,20 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
+    }
+  ],
+  "pom": [
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     }
   ],
   "oxide-ceramic": [
@@ -7095,14 +7499,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 3,
       "chapterLabel": "용도와 환경으로 후보 family 찾기",
       "section": "3.2 환경 조건별 적합·회피 합금"
-    }
-  ],
-  "ahss": [
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
     }
   ],
   "controlled-expansion-alloy": [
@@ -7124,6 +7520,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.8 구리 합금"
     },
     {
       "ch": "ch10",
@@ -7168,12 +7570,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
-    },
-    {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
@@ -7188,17 +7584,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
     },
     {
-      "ch": "ch8",
-      "chapterN": 8,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3"
-    },
-    {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
@@ -7210,6 +7595,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 1,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     }
   ],
   "hdt": [
@@ -7217,6 +7608,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 1,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재"
     }
   ],
   "thermal-conductivity": [
@@ -7224,6 +7621,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch1",
       "chapterN": 1,
       "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
     },
     {
       "ch": "ch4",
@@ -7234,7 +7637,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
     },
     {
       "ch": "ch12",
@@ -7275,12 +7679,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "Pareto Frontier — 다목적 trade-off 외곽선"
     },
     {
-      "ch": "ch3",
-      "chapterN": 3,
-      "chapterLabel": "용도와 환경으로 후보 family 찾기",
-      "section": "3.1 도메인 → Family 빠른 매핑"
-    },
-    {
       "ch": "ch4",
       "chapterN": 4,
       "chapterLabel": "실전 사례",
@@ -7289,7 +7687,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
     },
     {
       "ch": "ch8",
@@ -7327,8 +7726,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     }
   ],
   "crystal-structure": [
@@ -7341,14 +7740,20 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
       "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.6 참고문헌"
     }
   ],
   "true-stress-strain": [
@@ -7438,7 +7843,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch2",
       "chapterN": 2,
-      "chapterLabel": "Ashby 재료 선택법"
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
     },
     {
       "ch": "ch3",
@@ -7452,16 +7858,27 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "실전 사례"
     },
     {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.2 규격이 없을 때의 SF — 아는 만큼 줄인다"
+    },
+    {
       "ch": "ch7",
       "chapterN": 7,
       "chapterLabel": "오래 버티기",
       "section": "7.2 노치와 표면 — 응력이 몰리는 자리"
     },
     {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
       "ch": "ch10",
@@ -7532,6 +7949,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "흔한 설계 실수 10선"
     },
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.2 금속을 강하게 만드는 네 가지 방법"
+    },
+    {
       "ch": "ch10",
       "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
@@ -7587,12 +8010,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "surface-roughness": [
-    {
-      "ch": "ch5",
-      "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기",
-      "section": "5.4.2 조건·하중 종류별 SF 가산 (multiplicative)"
-    },
     {
       "ch": "ch8",
       "chapterN": 8,
@@ -7691,7 +8108,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.7 니켈 · 코발트 합금"
     },
     {
       "ch": "ch10",
@@ -7732,6 +8150,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "directional-solidification": [
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.7 니켈 · 코발트 합금"
+    },
+    {
       "ch": "ch10",
       "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
@@ -7742,8 +8166,8 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch9",
       "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)"
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.9 한국 KS 강종 읽는 법"
     }
   ],
   "heat-resistant-steel": [
@@ -7786,11 +8210,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "weldability": [
     {
-      "ch": "ch8",
-      "chapterN": 8,
-      "chapterLabel": "흔한 설계 실수 10선"
-    },
-    {
       "ch": "ch13",
       "chapterN": 13,
       "chapterLabel": "LPBF 공정 파라미터 개발",
@@ -7813,6 +8232,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4.1 분야별 SF — 규격이 정한 값"
     },
     {
       "ch": "ch11",
@@ -7975,18 +8400,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "diffusion": [
     {
-      "ch": "ch7",
-      "chapterN": 7,
-      "chapterLabel": "오래 버티기",
-      "section": "7.4 고온 부품 수명 예측 — Larson-Miller parameter"
-    },
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.4 Nickel superalloy (γ + γ' + γ\") — ASM Vol.6 (Matt Donachie)"
-    },
-    {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
@@ -8040,12 +8453,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     }
   ],
   "tolerance-bound": [
-    {
-      "ch": "ch9",
-      "chapterN": 9,
-      "chapterLabel": "재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)",
-      "section": "9.7 Pure metals physical table — ASM Desk Edition Appendix"
-    },
     {
       "ch": "ch12",
       "chapterN": 12,
@@ -8201,6 +8608,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterLabel": "물성 사전"
     },
     {
+      "ch": "ch9",
+      "chapterN": 9,
+      "chapterLabel": "재료 기본기와 재료군",
+      "section": "9.3 상태도와 열처리 — 조직은 온도로 바꾼다"
+    },
+    {
       "ch": "ch13",
       "chapterN": 13,
       "chapterLabel": "LPBF 공정 파라미터 개발",
@@ -8253,13 +8666,139 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch5",
       "chapterN": 5,
-      "chapterLabel": "설계 요구를 숫자로 바꾸기"
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.3 그 밖의 흔한 변환 (치트시트)"
     },
     {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
       "section": "17.6 고온 · 크리프 · 마모"
+    }
+  ],
+  "safety-factor": [
+    {
+      "ch": "ch1",
+      "chapterN": 1,
+      "chapterLabel": "물성 사전"
+    },
+    {
+      "ch": "ch4",
+      "chapterN": 4,
+      "chapterLabel": "실전 사례",
+      "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
+    },
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.4 안전계수 (SF) 사전 — \"얼마로 잡아야 하나\""
+    },
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.6 얇은 압력 용기"
+    },
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기"
+    },
+    {
+      "ch": "ch8",
+      "chapterN": 8,
+      "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.10 부식 · 수소 · 누설"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기"
+    }
+  ],
+  "buckling": [
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.4 좌굴 (Euler 식) — 가는 기둥의 함정"
+    },
+    {
+      "ch": "ch19",
+      "chapterN": 19,
+      "chapterLabel": "데이터시트와 앱 데이터 읽기",
+      "section": "19.6 참고문헌"
+    }
+  ],
+  "second-moment-of-area": [
+    {
+      "ch": "ch5",
+      "chapterN": 5,
+      "chapterLabel": "설계 요구를 숫자로 바꾸기",
+      "section": "5.2 처짐과 강성 — “덜 휘려면 E가 얼마여야 하나?”"
+    },
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중"
+    }
+  ],
+  "principal-stress": [
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.5 복합 응력 (von Mises)"
+    }
+  ],
+  "equivalent-stress": [
+    {
+      "ch": "ch6",
+      "chapterN": 6,
+      "chapterLabel": "모양과 하중",
+      "section": "6.5 복합 응력 (von Mises)"
+    }
+  ],
+  "stress-intensity-factor": [
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    }
+  ],
+  "crack-growth": [
+    {
+      "ch": "ch7",
+      "chapterN": 7,
+      "chapterLabel": "오래 버티기",
+      "section": "7.3 균열이 있는 부품 — 얼마나 커지면 위험한가"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    }
+  ],
+  "pareto-front": [
+    {
+      "ch": "ch2",
+      "chapterN": 2,
+      "chapterLabel": "Ashby 재료 선택법",
+      "section": "Pareto Frontier — 다목적 trade-off 외곽선"
     }
   ]
 };

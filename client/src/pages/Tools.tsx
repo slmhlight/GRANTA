@@ -263,7 +263,7 @@ function KtCalc() {
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 응력 집중 계수 Kt</p>
-      <p className="text-[11px] text-muted-foreground mb-3">노치·구멍·필렛에 의한 국부 응력 증대. σ_max = K_t · σ_nom.</p>
+      <p className="text-[11px] text-muted-foreground mb-3">구멍이나 단처럼 단면이 갑자기 바뀌는 자리에는 응력이 몰립니다. 그 자리의 가장 큰 응력은 고르다고 보고 구한 응력 σ_nom 의 K_t 배입니다. σ_max = K_t · σ_nom.</p>
       <KtIllust shape={shape} load={load} />
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div>
@@ -300,7 +300,7 @@ function KtCalc() {
           )}
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground mt-2">설계 응력 = σ × K<sub>t</sub>. 피로 고려 시 K<sub>f</sub> = 1 + q·(K<sub>t</sub>−1) (q: 강 0.9·Al 0.6·취성 0).</p>
+      <p className="text-[11px] text-muted-foreground mt-2">한 번 걸리는 하중에서 잘 늘어나는 금속은 몰린 자리가 조금 항복하며 응력을 나눠 갖습니다. 되풀이 하중에서는 그렇지 않아 이 자리에서 균열이 시작됩니다. 피로 계산에는 K<sub>f</sub> = 1 + q·(K<sub>t</sub>−1) 을 씁니다(q 는 강 0.9 안팎, 알루미늄 0.6 안팎).</p>
       <Link href="/guide/ch7#7.2" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 7.2 노치 →</Link>
     </div>
   );
@@ -373,7 +373,7 @@ function BucklingCalc() {
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> 좌굴 임계하중 (Euler / Johnson)</p>
-      <p className="text-[11px] text-muted-foreground mb-3">기둥의 좌굴 한계 — 가늘면 Euler, 짧으면 Johnson 공식.</p>
+      <p className="text-[11px] text-muted-foreground mb-3">꽉 찬 원형 기둥을 누를 때 옆으로 휘며 무너지기 시작하는 하중입니다. 가는 기둥에는 Euler 식, 짧고 굵은 기둥에는 Johnson 식을 자동으로 고릅니다.</p>
       <BucklingIllust K={K} />
       <div className="grid grid-cols-2 gap-2 mb-3 text-[12px]">
         <NumField id="bk-L" label="길이 L (mm)" value={L} onChange={setL} issue={issueOf(issues, 'L')} />
@@ -390,7 +390,7 @@ function BucklingCalc() {
           <div className="text-base">P_cr ≈ <b>{res.Pcr.toFixed(1)} kN</b></div>
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground mt-2">설계 안전계수 SF = P_cr / P_applied. 항공 SF ≥ 1.5, 일반 ≥ 2.</p>
+      <p className="text-[11px] text-muted-foreground mt-2">K 는 양 끝을 잡은 방식을 나타냅니다. 목록의 값은 이론값이며, 실제 지지는 그만큼 단단하지 않으므로 설계에서는 조금 큰 값을 권합니다(고정-고정 0.65, 고정-핀 0.8, 고정-자유 2.1). 어느 쪽인지 확실하지 않으면 더 큰 K 를 고르세요. 걸리는 하중은 P_cr 을 안전계수로 나눈 값 아래로 둡니다(일반 기계 2 이상).</p>
       <Link href="/guide/ch6#6.4" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.4 좌굴 이론 →</Link>
     </div>
   );
@@ -593,7 +593,7 @@ function MohrCalc() {
   return (
     <div className={W}>
       <p className="text-xs font-semibold uppercase tracking-wide text-accent mb-2 flex items-center gap-1.5"><Calculator className="w-3.5 h-3.5" /> Mohr's circle (주응력·최대 전단)</p>
-      <p className="text-[11px] text-muted-foreground mb-3">2D 응력 상태 → 주응력 σ₁·σ₂, 최대 전단 τ_max, 회전각.</p>
+      <p className="text-[11px] text-muted-foreground mb-3">한 점에 걸린 수직응력 σ_x · σ_y 와 전단응력 τ_xy 를 넣으면, 요소를 돌려 보았을 때의 가장 큰 수직응력(주응력 σ₁ · σ₂)과 가장 큰 전단응력을 구합니다.</p>
       <svg viewBox={`0 0 ${sw} ${sh}`} className="w-full h-[216px] mb-2 border border-border rounded bg-white" role="img" aria-label="Mohr 원 — 응력점, 주응력, 최대 전단">
         {/* axes */}
         <line x1="8" y1={cy} x2={sw - 8} y2={cy} stroke="oklch(0.3 0.04 250)" strokeWidth="1.2" />
@@ -637,6 +637,7 @@ function MohrCalc() {
         <div>면내 τ_max = R = <b>{tmax.toFixed(1)}</b> MPa · 절대 τ_max (σ₃=0 포함) = <b>{tauMaxAbs.toFixed(1)}</b> MPa</div>
         <div className="text-emerald-700 mt-1 pt-1 border-t border-border/30">von Mises σ_eq = √(σ₁² − σ₁σ₂ + σ₂²) ≈ <b>{Math.sqrt(s1*s1 - s1*s2 + s2*s2).toFixed(1)}</b> MPa · Tresca σ_eq = 2·절대 τ_max ≈ <b>{(2 * tauMaxAbs).toFixed(1)}</b> MPa</div>
       </div>
+      <p className="text-[11px] text-muted-foreground mt-2"><b>회전각</b>은 x 축에서 σ₁ 방향까지 잰 각입니다(반시계 방향이 +). 요소를 그만큼 돌려 놓으면 전단응력이 사라지고 σ₁ · σ₂ 만 남습니다. 면내 최대 전단은 거기서 45° 더 돌린 면에 걸립니다. 잘 늘어나는 금속은 von Mises 등가응력을 항복강도와 견주고, 잘 깨지는 재료는 σ₁ 을 인장강도와 견줍니다.</p>
       <Link href="/guide/ch6#6.5" className="text-[11px] text-accent hover:underline flex items-center gap-0.5 mt-1"><BookOpen className="w-3 h-3" /> Guide 6.5 Mohr·복합응력 →</Link>
     </div>
   );
@@ -800,8 +801,8 @@ const TOOL_GROUPS: Array<{ id: string; title: string; lead: string; tools: ToolD
   {
     id: 'design', title: '설계 계산', lead: '모양·하중·온도·접합이 정해졌을 때의 기본 계산', tools: [
       { id: 'kt', name: '응력 집중 Kt', when: '구멍·필렛에서 응력이 몇 배로 몰리는지', term: { slug: 'stress-concentration', label: '응력집중 (Kt)' }, card: () => <KtCalc /> },
-      { id: 'mohr', name: 'Mohr 원', when: '2차원 응력의 주응력·최대 전단, von Mises·Tresca', term: { slug: 'tensile-stress', label: '인장·전단 응력' }, card: () => <MohrCalc /> },
-      { id: 'buckling', name: '좌굴 (Euler / Johnson)', when: '가늘고 긴 압축 부재가 휘어 무너지는 하중', term: { slug: 'elastic-modulus', label: '탄성계수' }, card: () => <BucklingCalc /> },
+      { id: 'mohr', name: 'Mohr 원', when: '2차원 응력의 주응력·최대 전단, von Mises·Tresca', term: { slug: 'principal-stress', label: '주응력' }, card: () => <MohrCalc /> },
+      { id: 'buckling', name: '좌굴 (Euler / Johnson)', when: '가늘고 긴 압축 부재가 휘어 무너지는 하중', term: { slug: 'buckling', label: '좌굴' }, card: () => <BucklingCalc /> },
       { id: 'pressure', name: '압력 용기 두께', when: '내압을 견디는 최소 두께. ASME 허용응력 방식과는 다른 교육용 탄성식', term: { slug: 'tensile-stress', label: '인장응력 (후프)' }, card: () => <PressureVessel /> },
       { id: 'lmp', name: 'Larson-Miller', when: '한 온도의 크리프 수명을 다른 온도로 옮길 때', term: { slug: 'creep', label: '크리프' }, card: () => <LMPCalc /> },
       { id: 'cte', name: 'CTE mismatch 열응력', when: '열팽창이 다른 두 재료를 붙였을 때의 응력', term: { slug: 'controlled-expansion-alloy', label: '저팽창 합금 (CTE)' }, card: () => <CTEMismatch /> },

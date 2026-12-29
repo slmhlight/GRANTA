@@ -54,7 +54,7 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
 
   // Ch.5 — 요구를 숫자로 · 안전계수
   { ch: 'ch5', chapterN: 5, chapterLabel: '요구를 숫자로 · 안전계수', keywords: ['σ=F/A', '응력', 'stress', 'F/A', '처짐', 'deflection', 'E·I', '안전계수', 'safety factor', 'SF'], snippet: '응력 σ=F/A 에서 필요 σy 산출 + 처짐 식에서 E 산출' },
-  { ch: 'ch5', chapterN: 5, chapterLabel: '요구를 숫자로 · 안전계수', section: 'SF 사전', keywords: ['안전계수', 'safety factor', 'SF', '항공', '자동차', '압력용기', 'ASME', 'AISC', 'FAR', 'EUROCODE', '의료', 'crane', '엘리베이터'], snippet: '9 산업 SF (항공 1.5 / 자동차 2-3 / 압력용기 3-4 / 엘리베이터 8-12) + 조건별 가산' },
+  { ch: 'ch5', chapterN: 5, chapterLabel: '요구를 숫자로 · 안전계수', section: 'SF 사전', keywords: ['안전계수', '안전율', 'safety factor', 'SF', '항공', '자동차', '압력용기', 'ASME', 'AISC', 'FAR', 'EUROCODE', '의료', 'crane', '엘리베이터', '충격 계수'], snippet: '분야별 안전계수(항공 1.5 · 압력 용기 3.5 · 슬링 5 · 승강기 로프 12)와 규격이 없을 때 고르는 법' },
 
   // Ch.6 — 단면 · 보 · 비틀림 · 좌굴 · 압력
   { ch: 'ch6', chapterN: 6, chapterLabel: '단면 · 보 · 비틀림 · 좌굴 · 압력', section: '6.4 좌굴 (Euler 식) — 가는 기둥의 함정', keywords: ['좌굴', 'buckling', 'Euler', 'P_cr', '기둥'], snippet: '가는 기둥이 옆으로 휘는 하중 — Euler 식' },
@@ -69,15 +69,19 @@ export const GUIDE_INDEX: GuideIndexEntry[] = [
   // Ch.8 — 흔한 설계 실수 10선
   { ch: 'ch8', chapterN: 8, chapterLabel: '흔한 설계 실수 10선', keywords: ['실수', 'mistake', 'pitfall', 'failure', '실패', '취성', 'brittle', 'KIC', '갈바닉', 'galvanic', '노치', 'notch', '용접성', 'weldability', 'H 취화', 'embrittlement', 'DBTT', 'CTE mismatch'], snippet: 'KIC 무시·AM Z 피로·표면거칠기·갈바닉·노치·H 취화·DBTT 등 10가지' },
 
-  // Ch.9 — 재료 family 기본론
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', keywords: ['family', '계열', '기본론', '패밀리', 'steel', 'aluminum', 'titanium', 'nickel', 'copper'], snippet: 'Steel·Al·Ti·Ni·Cu·KS 강종 — 계열별 기본 구조와 대표 물성 표' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.1 Steel + Stainless', keywords: ['탄소강', '합금강', '스테인리스', 'carbon steel', 'alloy steel', 'stainless', 'AISI', 'ASM Vol.1'], snippet: '탄소강·합금강·스테인리스 계열 구조 — ASM Vol.1·2 기반' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.2 Aluminum', keywords: ['알루미늄', 'aluminum', 'wrought', 'cast', 'temper', 'AA', '2xxx', '6xxx', '7xxx'], snippet: '전신재·주조 알루미늄 시리즈와 temper — MMPDS Ch.3' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.3 Titanium', keywords: ['티타늄', 'titanium', 'CP', 'alpha', 'beta', 'α+β', 'Ti-6Al-4V'], snippet: 'CP·α·β·α+β 티타늄 분류 — Boyer(ASM Vol.2)' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.4 Nickel superalloy', keywords: ['니켈', 'nickel', 'superalloy', '초합금', 'gamma prime', "γ'", 'Inconel', 'Hastelloy'], snippet: 'γ·γ′·γ″ 강화 기구와 니켈 초합금 지도 — Donachie' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.5 Copper alloys', keywords: ['구리', 'copper', '황동', 'brass', '청동', 'bronze', 'CuNi', '풍산'], snippet: '구리 합금 계열 — 황동·청동·CuNi·BeCu' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.6 한국 KS 강종', keywords: ['KS', '강종', 'SS275', 'SM490', 'SD400', 'SHN', '현대제철', 'POSCO', '국산'], snippet: 'KS 규격 강종 지도 — 일반구조·용접구조·철근·형강' },
-  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 family 기본론', section: '9.7 순금속 물성표', keywords: ['순금속', 'pure metal', 'physical', '밀도', '융점', '열전도', 'ASM Desk'], snippet: '순금속 물리 물성 조견표 — ASM Desk Edition' },
+  // Ch.9 — 재료 기본기와 재료군
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', keywords: ['family', '계열', '재료군', '기본', 'steel', 'aluminum', 'titanium', 'nickel', 'copper', '폴리머', '세라믹', '복합재'], snippet: '결정 구조 · 강화 방법 · 상태도와, 재료군마다 왜 쓰고 어디가 약한지' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.1 금속은 어떻게 생겼나 — 결정 구조', keywords: ['결정 구조', 'FCC', 'BCC', 'HCP', '면심입방', '체심입방', '조밀육방', '전위', 'dislocation', '동소변태'], snippet: 'FCC · BCC · HCP 와 전위 — 잘 늘어나는지, 추울 때 깨지는지를 정한다' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.2 금속을 강하게 만드는 네 가지 방법', keywords: ['강화', '고용 강화', '석출 강화', '가공 경화', '결정립 미세화', 'Hall-Petch', 'strengthening', 'T6', 'H32'], snippet: '고용 · 석출 · 가공 · 결정립 — 방법마다 강도를 잃는 조건이 다르다' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.3 상태도와 열처리 — 조직은 온도로 바꾼다', keywords: ['상태도', 'phase diagram', '고상선', '액상선', 'T6', 'TTT', 'CCT', 'Hardenability', '마르텐사이트'], snippet: '상태도 읽는 법과 알루미늄 T6 · 강의 열처리가 되는 까닭' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.4 강과 스테인리스강', keywords: ['탄소강', '합금강', '스테인리스', 'carbon steel', 'alloy steel', 'stainless', 'AISI', 'Q+T', 'L 등급'], snippet: 'AISI 번호 읽는 법, 열처리 네 가지, 스테인리스강 다섯 계열과 약점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.5 알루미늄 합금', keywords: ['알루미늄', 'aluminum', 'temper', '상태 기호', 'AA', '2xxx', '5xxx', '6xxx', '7xxx', 'T6', 'H32'], snippet: '네 자리 번호와 상태 기호(O · H · T), 약점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.6 티타늄 합금', keywords: ['티타늄', 'titanium', 'CP', 'alpha', 'beta', 'α+β', 'Ti-6Al-4V', 'ELI', 'β 변태점'], snippet: 'α 와 β 두 조직, 계열, 열처리, 약점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.7 니켈 · 코발트 합금', keywords: ['니켈', 'nickel', 'superalloy', '초합금', 'gamma prime', "γ'", 'Inconel', 'Hastelloy', '코발트', 'Stellite'], snippet: '고용 강화형과 석출 강화형(γ′ · γ″), 코발트 합금, 약점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.8 구리 합금', keywords: ['구리', 'copper', '황동', 'brass', '청동', 'bronze', 'CuCrZr', '%IACS', '전도도'], snippet: 'UNS 번호, 전도도와 강도의 맞바꾸기, 약점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.9 한국 KS 강종 읽는 법', keywords: ['KS', '강종', 'SS275', 'SM355', 'SM490', 'SD400', 'SHN', '현대제철', 'POSCO', '국산'], snippet: 'KS 강종 기호의 글자와 숫자 — 일반 구조 · 용접 구조 · 철근 · 형강' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재', keywords: ['폴리머', '플라스틱', 'polymer', '세라믹', 'ceramic', '복합재', 'composite', 'CFRP', 'Tg', 'Weibull', '적층'], snippet: '폴리머 · 세라믹 · 복합재가 금속과 다른 점' },
+  { ch: 'ch9', chapterN: 9, chapterLabel: '재료 기본기와 재료군', section: '9.11 순금속 물성표', keywords: ['순금속', 'pure metal', '밀도', '녹는점', '융점', '탄성계수', 'ASM Desk'], snippet: '순금속 11종의 결정 구조 · 밀도 · 녹는점 · 탄성계수' },
 
   // Ch.10 — 재료 개발 계보
   { ch: 'ch10', chapterN: 10, chapterLabel: '재료 개발 계보', keywords: ['계보', 'lineage', '개발 역사', '가계도', '후손', '대체'], snippet: '합금이 어떤 문제를 풀려고 나왔고 LPBF 로 이어진 후손은 무엇인지' },

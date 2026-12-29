@@ -186,7 +186,7 @@ export default function GuideLineagePage() {
 
               <div className="mt-8 pt-3 border-t border-border flex flex-wrap gap-3 text-[12.5px]">
                 <Link href="/guide/ch10" className="text-accent hover:underline">← 전체 계보 지도</Link>
-                <Link href={`/guide/${family.basics}`} className="text-accent hover:underline">재료 family 기본론 (명명법·열처리·강화 기구)</Link>
+                <Link href={`/guide/${family.basics}`} className="text-accent hover:underline">재료 기본기와 재료군 (이름 읽는 법 · 열처리 · 강화 방법)</Link>
               </div>
             </article>
           )}

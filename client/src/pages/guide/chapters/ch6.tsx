@@ -15,7 +15,7 @@ export default function ch6Body() {
           </div>
 
           <Note tone="why" title="왜 I빔·박스·관이 효율적인가?">
-            <F>I</F>는 “재료를 중립축에서 얼마나 멀리 두었는가”에 매우 민감합니다 (거리의 제곱·세제곱으로 들어감). 그래서 같은 단면적이면 <b>속을 비우고 멀리</b> 배치한 박스·관·I빔이 굽힘에 압도적으로 유리합니다. 건물 보·자전거 프레임·골프 채가 그렇죠.
+            <F>I</F>는 “재료를 중립축에서 얼마나 멀리 두었는가”에 매우 민감합니다. 거리가 제곱으로 들어가기 때문입니다. 그래서 같은 단면적이면 <b>속을 비우고 재료를 멀리</b> 둔 박스와 관, I빔이 굽힘에 훨씬 유리합니다. 건물의 보와 자전거 프레임, 골프 채가 모두 그런 모양입니다.
           </Note>
 
           {/* 핵심 도식: 굽힘 응력 분포 + 중립축 */}
@@ -23,7 +23,7 @@ export default function ch6Body() {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📊 핵심 그림 — 굽힘 응력 분포와 중립축</p>
             <div className="h-[240px]"><SvgBendingStress /></div>
             <p className="text-[12px] text-muted-foreground mt-2 leading-relaxed">
-              보가 굽혀지면 <span className="text-rose-500 font-bold">위는 압축</span>, <span className="text-sky-500 font-bold">아래는 인장</span>이 됩니다. 중간 어딘가는 응력이 0(<b>중립축</b>). 응력은 중립축에서 거리(<F>c</F>)에 비례해 선형 증가 → 같은 모멘트 <F>M</F>이어도 <F>I</F>가 크면 σ가 작아집니다.
+              보가 굽혀지면 <span className="text-rose-500 font-bold">위는 압축</span>, <span className="text-sky-500 font-bold">아래는 인장</span>이 됩니다. 그 사이에 응력이 0 인 면이 있고 이를 <b>중립축</b>이라 합니다. 응력은 중립축에서 멀어질수록 거리(<F>c</F>)에 비례해 커집니다. 같은 모멘트 <F>M</F> 에서도 <F>I</F> 가 큰 단면은 응력이 작습니다.
             </p>
           </div>
 
@@ -101,13 +101,13 @@ export default function ch6Body() {
           </div>
 
           <Note tone="tip">
-            <b>설계 흐름.</b> ① 부품의 '<b>주된 하중</b>'(인장? 굽힘? 비틀림?)을 정한다 → ② 그에 맞는 <b>단면 모양</b>을 고른다 → ③ 6.2절의 처짐 식으로 필요 E·I 산출 → ④ 단면이 정해지면 <F>I</F> 가 나오므로 <b>필요 E</b> 가 결정 → ⑤ 강도는 <F>σ_b = M / Z ≤ σy / SF</F> 로 점검.
+            <b>설계 순서.</b> ① 부품이 주로 받는 하중이 인장인지 굽힘인지 비틀림인지 정합니다. ② 그 하중에 맞는 단면 모양을 고릅니다. ③ 6.2 의 처짐 식으로 필요한 <F>E·I</F> 를 구합니다. ④ 단면이 정해지면 <F>I</F> 가 나오므로 필요한 <F>E</F> 가 정해집니다. ⑤ 마지막으로 강도를 <F>σ_b = M / Z ≤ σy / SF</F> 로 확인합니다.
           </Note>
 
           {/* R66 B — 단면 모멘트 I 의 유도 + 외부 링크 */}
           <Note tone="why" title="2차 모멘트 I 의 적분 정의">
             <p className="font-mono text-[13px]">I = ∫_A y² dA</p>
-            <p className="mt-1 text-[12px] leading-relaxed">중립축 (보통 도심) 에서 y 만큼 떨어진 미소 면적 dA 의 거리 제곱 곱셈 합. 거리 제곱 → <b>축에서 멀수록 휘는 데 저항 ↑</b>. 그래서 I-beam · 박스가 무게 대비 가장 효율적.</p>
+            <p className="mt-1 text-[12px] leading-relaxed">단면을 아주 작은 면적 dA 로 나누고, 각 조각에 중립축까지의 거리 y 의 제곱을 곱해 모두 더한 값입니다. 거리가 제곱으로 들어가므로 <b>축에서 먼 재료일수록 휘는 데 크게 저항합니다.</b> I빔과 박스가 무게에 비해 가장 뻑뻑한 까닭입니다.</p>
             <p className="mt-1 text-[12px]">사각형 (b×h): I = b·h³/12 · 원: I = π·d⁴/64 · 박스 (B×H 외, b×h 내): I = (B·H³ − b·h³)/12.</p>
           </Note>
 

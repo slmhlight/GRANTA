@@ -818,7 +818,8 @@
     "fracture-toughness",
     "residual-stress",
     "low-cycle-fatigue",
-    "corrosion-fatigue"
+    "corrosion-fatigue",
+    "sn-curve"
    ]
   },
   "creep": {
@@ -878,7 +879,8 @@
    "related": [
     "toughness",
     "fatigue",
-    "brittleness"
+    "brittleness",
+    "stress-intensity-factor"
    ]
   },
   "fatigue-limit": {
@@ -905,7 +907,8 @@
    ],
    "related": [
     "fatigue",
-    "fracture-toughness"
+    "fracture-toughness",
+    "sn-curve"
    ]
   },
   "dbtt": {
@@ -976,7 +979,8 @@
    "related": [
     "tensile-strength",
     "elastic-modulus",
-    "ductility"
+    "ductility",
+    "safety-factor"
    ]
   },
   "tensile-strength": {
@@ -1027,7 +1031,8 @@
    ],
    "related": [
     "yield-strength",
-    "poissons-ratio"
+    "poissons-ratio",
+    "buckling"
    ]
   },
   "corrosion-resistance": {
@@ -4071,7 +4076,8 @@
    "related": [
     "density",
     "elastic-modulus",
-    "yield-strength"
+    "yield-strength",
+    "pareto-front"
    ]
   },
   "spinodal-decomposition": {
@@ -5557,6 +5563,248 @@
     "nickel-superalloy",
     "melting-range",
     "hdt"
+   ]
+  },
+  "safety-factor": {
+   "display": "안전계수 (Safety Factor, SF)",
+   "category": "mechanical",
+   "surface_forms": [
+    "안전계수",
+    "안전율",
+    "safety factor",
+    "factor of safety",
+    "허용응력",
+    "allowable stress"
+   ],
+   "autolink": [
+    "안전계수",
+    "안전율",
+    "safety factor",
+    "허용응력"
+   ],
+   "short": "부품이 버티는 응력(항복강도나 피로한도)을 실제로 걸리는 응력으로 나눈 값. 하중과 재료에 대해 모르는 만큼, 그리고 부러졌을 때의 피해가 큰 만큼 크게 잡는다. 강도를 안전계수로 나눈 값을 허용응력이라 한다.",
+   "sources": [
+    "Shigley, Mechanical Engineering Design",
+    "Juvinall & Marshek, Fundamentals of Machine Component Design"
+   ],
+   "related": [
+    "yield-strength",
+    "fatigue-limit",
+    "tolerance-bound"
+   ]
+  },
+  "buckling": {
+   "display": "좌굴 (Buckling)",
+   "category": "mechanical",
+   "surface_forms": [
+    "좌굴",
+    "buckling",
+    "세장비",
+    "slenderness ratio",
+    "유효길이"
+   ],
+   "autolink": [
+    "좌굴",
+    "buckling",
+    "세장비"
+   ],
+   "short": "가늘고 긴 부재를 누를 때 재료가 항복하기 전에 옆으로 휘면서 무너지는 현상. 버티는 하중은 강도가 아니라 탄성계수와 단면 2차모멘트, 길이, 양 끝의 지지 조건으로 정해진다(Euler 식 P = π²EI/L²). 짧고 굵은 부재에는 Johnson 식을 쓴다.",
+   "sources": [
+    "Timoshenko & Gere, Theory of Elastic Stability",
+    "Shigley, Mechanical Engineering Design"
+   ],
+   "related": [
+    "elastic-modulus",
+    "second-moment-of-area",
+    "yield-strength"
+   ]
+  },
+  "second-moment-of-area": {
+   "display": "단면 2차모멘트 (Second Moment of Area, I)",
+   "category": "mechanical",
+   "surface_forms": [
+    "단면 2차모멘트",
+    "단면 2차 모멘트",
+    "단면2차모멘트",
+    "second moment of area",
+    "area moment of inertia",
+    "단면계수",
+    "section modulus"
+   ],
+   "autolink": [
+    "단면 2차모멘트",
+    "단면 2차 모멘트",
+    "second moment of area",
+    "단면계수"
+   ],
+   "short": "단면의 모양이 굽힘에 얼마나 저항하는지를 나타내는 값. 단면의 각 부분에 중립축까지 거리의 제곱을 곱해 더한 것이라, 재료를 중립축에서 멀리 둘수록 크게 커진다. 처짐은 E·I 에 반비례하고, 굽힘 응력은 모멘트를 단면계수 Z = I/c 로 나눈 값이다.",
+   "sources": [
+    "Hibbeler, Mechanics of Materials",
+    "Roark's Formulas for Stress and Strain"
+   ],
+   "related": [
+    "elastic-modulus",
+    "buckling"
+   ]
+  },
+  "principal-stress": {
+   "display": "주응력 (Principal Stress)",
+   "category": "mechanical",
+   "surface_forms": [
+    "주응력",
+    "principal stress",
+    "Mohr 원",
+    "Mohr's circle",
+    "모어 원",
+    "최대 전단응력"
+   ],
+   "autolink": [
+    "주응력",
+    "principal stress",
+    "Mohr 원",
+    "모어 원"
+   ],
+   "short": "한 점에서 요소를 돌려 전단응력이 사라지게 놓았을 때 남는 수직응력. 그 점에 걸리는 가장 큰 응력과 가장 작은 응력이며, Mohr 원이 가로축과 만나는 두 점이다. 잘 깨지는 재료는 가장 큰 주응력으로, 잘 늘어나는 금속은 등가응력으로 판단한다.",
+   "sources": [
+    "Hibbeler, Mechanics of Materials",
+    "Shigley, Mechanical Engineering Design"
+   ],
+   "related": [
+    "equivalent-stress",
+    "tensile-stress",
+    "brittleness"
+   ]
+  },
+  "equivalent-stress": {
+   "display": "등가응력 (von Mises · Tresca)",
+   "category": "mechanical",
+   "surface_forms": [
+    "등가응력",
+    "equivalent stress",
+    "von Mises",
+    "폰 미세스",
+    "Tresca",
+    "트레스카"
+   ],
+   "autolink": [
+    "등가응력",
+    "equivalent stress",
+    "von Mises",
+    "Tresca"
+   ],
+   "short": "방향이 다른 응력이 한 점에 겹쳐 있을 때, 인장 시험의 항복강도와 견줄 수 있게 숫자 하나로 바꾼 값. von Mises 식은 모양을 바꾸는 변형 에너지를, Tresca 식은 최대 전단응력을 기준으로 한다. 금속에는 von Mises 식이 시험과 더 잘 맞고, Tresca 식은 최대 15 % 더 안전한 쪽이다.",
+   "sources": [
+    "Shigley, Mechanical Engineering Design",
+    "Dowling, Mechanical Behavior of Materials"
+   ],
+   "related": [
+    "principal-stress",
+    "yield-strength"
+   ]
+  },
+  "sn-curve": {
+   "display": "S-N 곡선 (S-N Curve)",
+   "category": "mechanical",
+   "surface_forms": [
+    "S-N 곡선",
+    "S-N curve",
+    "SN 곡선",
+    "Wöhler 곡선",
+    "Basquin 식",
+    "응력진폭"
+   ],
+   "autolink": [
+    "S-N 곡선",
+    "S-N curve",
+    "Basquin 식"
+   ],
+   "short": "응력진폭 S 와 부러질 때까지의 반복 횟수 N 을 그린 곡선. 응력이 낮을수록 오래 견디며, 강은 대개 10⁶~10⁷ 회 근처에서 곡선이 평평해져 그 응력을 피로한도로 쓴다. 알루미늄은 평평해지지 않으므로 몇 회에서의 값인지 함께 적는다. 곡선의 기울어진 부분은 Basquin 식으로 적는다.",
+   "sources": [
+    "ASM Handbook Vol.19 Fatigue & Fracture",
+    "Shigley, Mechanical Engineering Design"
+   ],
+   "related": [
+    "fatigue",
+    "fatigue-limit",
+    "stress-ratio",
+    "low-cycle-fatigue"
+   ]
+  },
+  "stress-intensity-factor": {
+   "display": "응력확대계수 (Stress Intensity Factor, K)",
+   "category": "mechanical",
+   "surface_forms": [
+    "응력확대계수",
+    "응력 확대 계수",
+    "stress intensity factor"
+   ],
+   "autolink": [
+    "응력확대계수",
+    "stress intensity factor"
+   ],
+   "short": "균열 끝에 응력이 얼마나 세게 몰리는지를 나타내는 값. K = Y·σ·√(πa) 로, 응력 σ 와 균열 길이 a, 모양 계수 Y 로 정해진다. 이 값이 재료의 파괴인성 KIC 에 이르면 균열이 한꺼번에 퍼진다. 응력집중계수 Kt 와는 다른 양이다.",
+   "sources": [
+    "Anderson, Fracture Mechanics: Fundamentals and Applications",
+    "ASM Handbook Vol.19 Fatigue & Fracture"
+   ],
+   "related": [
+    "fracture-toughness",
+    "crack-growth",
+    "stress-concentration"
+   ]
+  },
+  "crack-growth": {
+   "display": "피로 균열 성장 (Paris 식)",
+   "category": "mechanical",
+   "surface_forms": [
+    "피로 균열 성장",
+    "균열 성장",
+    "fatigue crack growth",
+    "crack growth",
+    "Paris 식",
+    "Paris law",
+    "손상 허용 설계",
+    "damage tolerance"
+   ],
+   "autolink": [
+    "피로 균열 성장",
+    "fatigue crack growth",
+    "Paris 식",
+    "Paris law",
+    "손상 허용 설계"
+   ],
+   "short": "이미 있는 균열이 되풀이 하중 한 번마다 조금씩 자라는 현상. 자라는 속도 da/dN 은 응력확대계수의 변화 폭 ΔK 의 거듭제곱에 비례한다(Paris 식). 처음 결함 크기에서 임계 크기까지 이 식을 더해 남은 수명과 검사 간격을 정하는 것이 손상 허용 설계다.",
+   "sources": [
+    "Anderson, Fracture Mechanics: Fundamentals and Applications",
+    "ASM Handbook Vol.19 Fatigue & Fracture"
+   ],
+   "related": [
+    "fracture-toughness",
+    "fatigue",
+    "stress-intensity-factor"
+   ]
+  },
+  "pareto-front": {
+   "display": "Pareto 최적 (Pareto Front)",
+   "category": "mechanical",
+   "surface_forms": [
+    "Pareto 최적",
+    "Pareto frontier",
+    "Pareto front",
+    "Pareto",
+    "파레토"
+   ],
+   "autolink": [
+    "Pareto 최적",
+    "Pareto frontier",
+    "Pareto front"
+   ],
+   "short": "두 목적이 서로 맞설 때, 두 목적 모두에서 자기보다 나은 대안이 없는 후보들의 모임. 가볍고 강한 재료를 찾는다면 그보다 가벼우면서 더 강한 재료가 없는 것만 남긴 외곽선이다. 그 위의 후보끼리는 한쪽을 얻으면 다른 쪽을 내주는 관계다.",
+   "sources": [
+    "Ashby, Materials Selection in Mechanical Design"
+   ],
+   "related": [
+    "material-index"
    ]
   }
  }

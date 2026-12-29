@@ -1,11 +1,12 @@
-/* Guide ch9 — 재료 family 기본론. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
+/* Guide ch9 — 재료 기본기와 재료군. 순수 함수(훅 금지) — <Chapter> 가 호출해 완성된 트리를 받아야 자동링크 walker 가 걷는다. */
 import { Link } from 'wouter';
 import { F, Note, ExtLink, H3 } from '../components';
+import { P, UL, tbl, small, sec, tool } from '../blocks';
 
 /** 절 끝의 계보 페이지 링크. 계보 데이터(수백 KB)를 이 챕터 청크에 싣지 않으려고 경로·이름만 쓴다 — 실재는 alloy-lineage 테스트가 확인. */
 function lineageLinks(fams: Record<string, string>) {
   return (
-    <p className="text-[12.5px] text-muted-foreground mt-1.5 pl-6" data-lineage-links="">
+    <p className="text-[12.5px] text-muted-foreground mt-2" data-lineage-links="">
       개발 계보:{' '}
       {Object.entries(fams).map(([id, label], i) => (
         <span key={id}>{i > 0 && ' · '}<Link href={`/guide/lineage/${id}`} className="text-accent hover:underline">{label}</Link></span>
@@ -17,105 +18,203 @@ function lineageLinks(fams: Record<string, string>) {
 
 export default function ch9Body() {
   return (<>
-          <Note tone="tip" title="이 챕터의 출처">
-            <p>이 장은 <b>1차 자료</b>를 요약했다: ASM Metals Handbook Desk Edition 2nd (1998) · MMPDS-08 (April 2013) · 풍산 Copper Alloy Products 2025 · 현대제철 종합 카탈로그 2025 · POSCO product handbook. 합금이 어떤 문제를 풀려고 나왔는지는 <Link href="/guide/ch10" className="text-accent hover:underline">Ch.10</Link>에 있다.</p>
+          <p className={P}>재료 이름과 숫자를 외우기 전에 세 가지를 알면 나머지가 쉽게 읽힌다. 금속 원자가 어떻게 쌓여 있는지, 금속을 강하게 만드는 방법이 몇 가지인지, 온도에 따라 조직이 어떻게 바뀌는지다. 9.1~9.3 이 그 기본기다. 9.4 부터는 재료군마다 <b>왜 쓰나 · 이름 읽는 법 · 열처리와 상태 · 약점</b>을 같은 순서로 적었다. 합금이 어떤 문제를 풀려고 나왔는지는 {sec('10')}에 있다.</p>
+
+          <H3>9.1 금속은 어떻게 생겼나 — 결정 구조</H3>
+          <p className={P}>금속은 원자가 규칙적으로 쌓인 결정이다. 쌓이는 모양은 대부분 아래 셋 가운데 하나이고, 이 모양이 잘 늘어나는지와 추울 때 깨지는지를 정한다.</p>
+          {tbl(['결정 구조', '원자가 놓이는 자리', '대표 금속', '성질'], [
+            ['FCC (면심입방)', '정육면체의 꼭짓점과 각 면의 가운데', '알루미늄 · 구리 · 니켈 · 오스테나이트계 스테인리스강(304 · 316)', '미끄러질 수 있는 면이 많아 잘 늘어난다. 아주 낮은 온도에서도 갑자기 깨지지 않는다.'],
+            ['BCC (체심입방)', '정육면체의 꼭짓점과 한가운데', '상온의 철(탄소강 · 합금강) · 크로뮴 · 몰리브덴 · 텅스텐', '강하다. 다만 온도가 내려가면 어느 온도부터 갑자기 잘 깨진다(연성-취성 천이).'],
+            ['HCP (조밀육방)', '육각기둥 모양으로 빽빽하게', '마그네슘 · 아연 · 상온의 티타늄과 코발트', '미끄러질 수 있는 방향이 적어 상온에서 성형하기 어렵고, 방향에 따라 성질이 다르다.'],
+          ], ['w-[17%]', 'w-[22%]', 'w-[28%]'])}
+          <p className={`${P} mt-2`}>같은 금속도 온도에 따라 구조가 바뀐다. 철은 912 °C 위에서 FCC(오스테나이트)가 되고, 티타늄은 882 °C 위에서 BCC(β)가 된다. 강과 티타늄 합금의 열처리는 모두 이 변화를 이용한다.</p>
+          <Note tone="why" title="금속이 휘어도 부러지지 않는 까닭 — 전위">
+            <p>금속이 영구히 변형될 때 원자 면 전체가 한꺼번에 미끄러지지는 않는다. 결정 속에 있는 줄 모양의 어긋남인 <b>전위</b>(dislocation)가 한 칸씩 움직인다. 큰 카펫을 통째로 끌지 않고 주름 하나를 밀어서 옮기는 것과 같다. 그래서 금속은 이론값보다 훨씬 작은 힘에 변형되고, 변형되어도 원자 사이의 결합은 끊어지지 않는다.</p>
+            <p className="mt-1">이 그림 하나로 다음 절이 정리된다. <b>금속을 강하게 만든다는 것은 전위가 움직이기 어렵게 만든다는 뜻이다.</b></p>
           </Note>
 
-          {/* 14.1 — Steel + Stainless */}
-          <H3>9.1 Steel + Stainless (탄소강·합금강·스테인리스) — ASM Vol.1·2</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>AISI/SAE 4-digit 명명법</b> — 첫 2자리 = 합금 계열 (10xx=carbon, 41xx=Cr-Mo, 43xx=Ni-Cr-Mo, 86xx=Ni-Cr-Mo), 뒤 2자리 = 탄소량 × 100 (예: AISI 1045 = 0.45%C, AISI 4140 = Cr-Mo + 0.40%C).</li>
-            <li><b>4단계 열처리</b> = Annealing (전체 풀림) → Normalizing (공냉 결정립 균질) → Quenching (급랭 Martensite) → Tempering (변태 응력 완화). <F>TTT/CCT/Jominy</F> 곡선으로 경화능 (hardenability) 예측.</li>
-            <li><b>Stainless 5 family</b>: ① Austenitic (AISI 304/316, FCC, 비자성, 인성 ↑) ② Ferritic (AISI 430, BCC, Mg/Cr 자성, 비싼 Ni 회피) ③ Martensitic (AISI 410/420, Q+T, 칼날) ④ Duplex (2205, α+γ 혼합, 강도+부식) ⑤ PH (17-4PH H900, 석출 경화).</li>
-            <li><b>부식 메커니즘</b> 5: passivation (Cr₂O₃ 막) · pitting (Cl⁻ 침공) · sensitization (450-850°C, Cr 결정립계 carbide) · SCC (응력+환경) · galvanic (이종금속).</li>
-            <li><b>경도 변환</b>: 스케일 사이에 단순 비례식은 없다(비선형). 강(비오스테나이트)은 <b>ASTM E140-12b Table 1</b> 보간으로 — HV 300 ≈ HRC 29.8 · HV 400 ≈ HRC 40.8 · HV 500 ≈ HRC 49.1 · HV 600 ≈ HRC 55.3 · HV 700 ≈ HRC 60.1, HB 200 ≈ HV 200 (HB 는 표의 3000 kgf 기준, 상한 ~650 HB). 표 밖(HRC 20 미만·HV 940 초과)은 환산하지 않는다. 같은 표를 쓰는 <Link href="/tools?calc=hardness" className="text-accent hover:underline">Tools 경도 환산기</Link>로 확인.</li>
-            <li><b>한국·일본·EU 매핑</b>: SUS304 (JIS) = STS304 (KS) = AISI 304 = EN 1.4301. SCM440 (JIS/KS) = AISI 4140.</li>
-            <li className="text-muted-foreground">출처: ASM Desk Edition Section "Carbon and Alloy Steels" + "Stainless Steels" + ASTM E140 + KS D 3705/3753.</li>
+          <H3>9.2 금속을 강하게 만드는 네 가지 방법</H3>
+          <p className={P}>합금 이름 뒤에 붙는 T6 · H32 · H900 같은 상태 기호는 아래 네 방법 가운데 무엇을 얼마나 썼는지를 적은 것이다. 방법마다 강도를 잃는 조건이 다르므로, 쓰는 온도와 용접 여부를 정할 때 이 표를 먼저 본다.</p>
+          {tbl(['방법', '무엇을 하나', '쓰는 합금', '강도를 잃는 때'], [
+            ['고용 강화', '크기가 다른 원자를 녹여 넣어 결정을 찌그러뜨린다. 전위가 지나가기 어려워진다.', '5xxx 알루미늄(마그네슘) · 황동(아연) · Inconel 625(몰리브덴 · 니오븀)', '열에 안정하다. 다만 얻는 강도가 크지 않다.'],
+            ['석출 강화', '아주 작은 알갱이를 고르게 생기게 해 전위의 길을 막는다. 가장 많이 쓰는 방법이다.', '6061-T6 · 7075-T6 · 17-4PH · Inconel 718 · 마레이징강', '너무 높은 온도에 오래 두면 알갱이가 굵어져 약해진다. 용접 열에도 잃는다.'],
+            ['가공 경화', '차가운 상태에서 누르거나 당겨 전위를 늘린다. 늘어난 전위끼리 서로 길을 막는다.', '알루미늄 H 상태(5052-H32) · 냉간압연 301 스테인리스강 · 스프링용 인청동', '가열하면 원래대로 무르게 돌아온다. 강해진 만큼 연신율이 준다.'],
+            ['결정립 미세화', '결정립을 작게 만들어 전위가 넘어야 할 경계를 늘린다.', '압연 뒤 냉각을 조절한 구조용 강 · LPBF 로 빨리 굳힌 조직', '높은 온도에 오래 두면 결정립이 자란다.'],
+          ], ['w-[14%]', 'w-[34%]', 'w-[27%]'])}
+          <ul className={UL}>
+            <li>강해지면 대개 덜 늘어난다. 네 방법 가운데 <b>결정립 미세화만 강도와 인성을 함께 올린다.</b> 결정립 지름 d 가 작아질수록 항복강도가 <F>σy = σ0 + k / √d</F> 로 오른다(Hall-Petch 식).</li>
+            <li>강은 여기에 한 가지가 더 있다. 높은 온도에서 급히 식혀 탄소를 가둔 조직(마르텐사이트)을 만드는 방법이며 9.4 에서 다룬다.</li>
+            <li>LPBF 재료의 As-built 상태가 같은 합금의 주조재보다 강한 까닭은 조직이 매우 잘고 전위가 많기 때문이다. 열처리하면 이 이득의 일부를 내주고 연신율과 균일함을 얻는다({sec('14.1')}).</li>
+          </ul>
+
+          <H3>9.3 상태도와 열처리 — 조직은 온도로 바꾼다</H3>
+          <p className={P}><b>상태도</b>는 가로축에 조성, 세로축에 온도를 놓고 그 조건에서 어떤 조직(상)이 안정한지를 그린 지도다. 처음에는 두 가지만 읽으면 된다.</p>
+          <ul className={UL}>
+            <li><b>녹는 구간.</b> 합금은 한 온도에서 녹지 않는다. 고상선에서 녹기 시작해 액상선에서 다 녹는다. 열처리 온도는 고상선보다 낮아야 하고, 이 구간이 넓은 합금일수록 용접과 LPBF 에서 균열이 잘 생긴다.</li>
+            <li><b>녹아 들어가는 양.</b> 다른 원소가 결정 속에 얼마나 녹는지는 온도에 따라 달라진다. 높은 온도에서 많이 녹고 낮은 온도에서 조금만 녹는 합금이 석출 강화가 되는 합금이다.</li>
+          </ul>
+          <Note tone="why" title="알루미늄 T6 처리가 되는 까닭">
+            <p>알루미늄 속에 구리는 548 °C 에서 약 5.65 % 까지 녹지만 상온에서는 거의 녹지 않는다. 그래서 세 단계를 거친다.</p>
+            <p className="mt-1">① <b>Solution treatment(용체화 처리)</b> — 높은 온도에서 합금 원소를 모두 녹여 넣는다. ② <b>Quenching(담금질)</b> — 급히 식혀 원소가 빠져나올 시간을 주지 않는다. ③ <b>Aging(시효)</b> — 120~200 °C 에 몇 시간에서 하루쯤 두어 아주 작은 알갱이로 고르게 나오게 한다. 이 알갱이가 9.2 의 석출 강화다.</p>
+            <p className="mt-1">③ 을 너무 길게 하면 알갱이가 굵어져 다시 약해진다. 그래서 알루미늄 석출 강화 합금은 150 °C 를 넘는 곳에서 오래 쓰지 않는다.</p>
+          </Note>
+          <p className={P}>강은 같은 원리에 결정 구조의 변화가 더해진다. 727 °C 위에서 생기는 오스테나이트(FCC)는 탄소를 많이 녹인다. 천천히 식히면 탄소가 빠져나와 무른 조직(페라이트와 시멘타이트가 층을 이룬 펄라이트)이 되고, 급히 식히면 탄소가 갇힌 채 구조만 바뀌어 매우 단단한 마르텐사이트가 된다. <b>강의 열처리는 얼마나 빨리 식히느냐로 결과가 갈린다.</b></p>
+          <p className={`${P} mt-2`}>상태도에는 시간이 없다. 얼마나 빨리 식혀야 하는지는 TTT · CCT 곡선이, 두꺼운 부품의 속까지 단단해지는지는 Hardenability(경화능)가 알려 준다. 지금은 "부품이 두꺼울수록 속이 천천히 식어 덜 단단해진다"는 것만 기억하면 된다. LPBF 는 식는 속도가 매우 빨라 상태도와 다른 조직이 나오는데, 그 이야기는 {sec('14.1')}에 있다.</p>
+
+          <H3>9.4 강과 스테인리스강</H3>
+          <p className={P}><b>왜 쓰나.</b> 싸고, 조성과 열처리에 따라 항복강도를 200 MPa 에서 2000 MPa 까지 고를 수 있고, 탄성계수가 약 200 GPa 로 높다. 약점은 무게(밀도 7.8 g/cm³)와 녹이다.</p>
+          <p className={`${P} mt-2`}><b>이름 읽는 법.</b> AISI/SAE 네 자리 번호에서 앞 두 자리는 합금 계열, 뒤 두 자리는 탄소량에 100 을 곱한 값이다. AISI 1045 는 탄소 0.45 % 의 탄소강, AISI 4140 은 크로뮴-몰리브덴 계열에 탄소 0.40 % 다. 앞 두 자리는 10xx 탄소강, 41xx 크로뮴-몰리브덴강, 43xx 니켈-크로뮴-몰리브덴강처럼 읽는다. 탄소가 많을수록 열처리 뒤에 더 단단해지고 용접은 어려워진다.</p>
+          <p className={`${P} mt-2`}><b>열처리.</b> 아래 넷은 순서가 아니라 서로 다른 처리다. 이어서 하는 것은 Quenching 뒤의 Tempering 뿐이고, 이 둘을 묶어 Q+T 라고 적는다.</p>
+          {tbl(['처리', '하는 일', '얻는 것'], [
+            ['Annealing(풀림)', '가열한 뒤 노 안에서 천천히 식힌다', '가장 무르고 가공하기 쉬운 상태'],
+            ['Normalizing(불림)', '가열한 뒤 공기 중에서 식힌다', '고르고 잔 결정립. 압연 · 단조 뒤의 기본 상태'],
+            ['Quenching(담금질)', '가열한 뒤 물이나 기름에서 급히 식힌다', '마르텐사이트. 가장 단단하지만 그대로는 쉽게 깨진다'],
+            ['Tempering(뜨임)', 'Quenching 한 강을 150~650 °C 로 다시 가열한다', '단단함을 조금 내주고 인성을 되찾는다. 온도가 높을수록 무르고 질기다'],
+          ], ['w-[22%]', 'w-[38%]'])}
+          <p className={`${P} mt-3`}><b>스테인리스강.</b> 크로뮴이 10.5 % 넘게 들어가면 표면에 눈에 보이지 않는 얇은 산화막(부동태 피막)이 생겨 녹을 막는다. 조직에 따라 다섯 계열로 나뉜다.</p>
+          {tbl(['계열', '대표', '특징'], [
+            ['오스테나이트계', '304 · 316', 'FCC 라 잘 늘어나고 낮은 온도에서도 질기다. 자석에 붙지 않는다. 열처리로는 단단하게 만들 수 없고 가공 경화로만 강해진다.'],
+            ['페라이트계', '430', 'BCC. 자석에 붙는다. 니켈이 없어 싸지만 덜 질기다.'],
+            ['마르텐사이트계', '410 · 420 · 440C', 'Quenching 으로 단단하게 만든다. 칼날과 베어링에 쓴다. 내식성은 다섯 가운데 가장 낮다.'],
+            ['듀플렉스', '2205', '오스테나이트와 페라이트가 반씩 섞여 있다. 304 의 두 배쯤 강하고 염소가 있는 곳의 균열에 강하다.'],
+            ['석출 경화계', '17-4PH', '가공한 뒤 낮은 온도의 Aging 으로 강도를 올린다. H900 · H1025 의 숫자는 그 온도(°F)다.'],
+          ], ['w-[18%]', 'w-[18%]'])}
+          <p className={`${P} mt-2`}><b>약점.</b> 스테인리스강도 조건이 맞으면 부식된다. 염소 이온이 있으면 피막이 한 점에서 뚫려 작은 구멍이 깊게 파이고(공식), 틈에서는 더 쉽게 시작된다. 450~850 °C 에 머물면, 예를 들어 용접부 옆에서, 크로뮴이 탄화물로 빠져나가 결정립 경계가 먼저 부식된다. 이를 Sensitization(예민화)이라 하며, 탄소를 낮춘 L 등급(304L · 316L)이 그 대책이다. 당기는 응력과 염소, 60 °C 를 넘는 온도가 겹치면 응력부식균열이 생긴다. 환경별 선택은 {sec('3.2')}에 있다.</p>
+          <ul className={UL}>
+            <li><b>나라별 이름.</b> SUS304(JIS) = STS304(KS) = AISI 304 = EN 1.4301. SCM440(JIS · KS) = AISI 4140. 검색창에 어느 이름을 쳐도 같은 재료가 나온다.</li>
+            <li><b>경도 환산.</b> 척도 사이에 단순한 비례식은 없다. 강은 ASTM E140 표를 보간한다 — HV 300 ≈ HRC 29.8, HV 500 ≈ HRC 49.1, HV 700 ≈ HRC 60.1. 표 범위를 벗어난 값은 환산하지 않는다. {tool('hardness', '경도 변환')} 도구가 같은 표를 쓴다.</li>
           </ul>
           {lineageLinks({ steel: '구조·합금강', stainless: '스테인리스강', 'tool-maraging': '공구강·마레이징강' })}
 
-          {/* 14.2 — Aluminum */}
-          <H3>9.2 Aluminum (Wrought + Cast) — ASM Vol.2 · MMPDS Ch.3</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>Wrought 4-digit designation</b>: 1xxx (≥99.0% Al) · 2xxx (Al-Cu, AA 2024 항공 · Al-Cu-Li 계 2090/2195 우주) · 3xxx (Al-Mn, AA 3003 캔) · 4xxx (Al-Si, 용접 wire) · 5xxx (Al-Mg, AA 5083 해양) · 6xxx (Al-Mg-Si, AA 6061 범용·압출) · 7xxx (Al-Zn-Mg, AA 7075 항공) · 8xxx (그 밖의 원소, Li 가 주 합금원소인 8090 등).</li>
-            <li><b>Temper code</b>: F (제조 그대로) · O (annealed) · H (cold-worked, H12 = 1/4 hard) · T (heat-treated, T6 = solution + artificial aging peak, T7 = overaged for SCC) · W (solution unstable).</li>
-            <li><b>Aging 석출상</b>: 2xxx → θ' (Al₂Cu); 6xxx → β' (Mg₂Si); 7xxx → η' (MgZn₂); Al-Li 계(2090 · 2195 · 8090) → T1 (Al₂CuLi) + δ' (Al₃Li).</li>
-            <li><b>SCC 회피</b>: 7xxx → T7 (overaged); 2xxx → Alclad (pure Al 표면 layer); 5xxx → ≤200°C (β phase 회피).</li>
-            <li><b>Cl⁻ 환경 추천</b>: AA 5083/5086 (해양 hull) · AA 5052 (자동차 외부) · AA 6063 (건축 외장). 회피: AA 2024 (T3 시 SCC 위험), AA 7075 (T6).</li>
-            <li className="text-muted-foreground">출처: ASM Desk Edition Section "Aluminum and Aluminum Alloys" + MMPDS-08 Chapter 3 intro + Aluminum Association datasheets.</li>
+          <H3>9.5 알루미늄 합금</H3>
+          <p className={P}><b>왜 쓰나.</b> 밀도가 2.7 g/cm³ 로 강의 3분의 1 이고, 열과 전기가 잘 통하며, 깎고 압출하기 쉽다. 탄성계수는 약 70 GPa 로 강의 3분의 1 이라, 같은 단면이면 세 배 휜다. 그래서 알루미늄 부품은 단면을 키워 강성을 맞춘다({sec('5.2')}).</p>
+          <p className={`${P} mt-2`}><b>이름 읽는 법.</b> 네 자리 번호의 첫 숫자가 주된 합금 원소다.</p>
+          {tbl(['계열', '주 원소', '강해지는 방법', '대표와 쓰임'], [
+            ['1xxx', '없음(알루미늄 99 % 이상)', '가공 경화', '1050 · 1100 — 전기 도체, 화학 용기'],
+            ['2xxx', '구리', '석출 강화', '2024 — 항공기 구조. 용접이 어렵다'],
+            ['3xxx', '망간', '가공 경화', '3003 — 캔, 지붕재'],
+            ['4xxx', '규소', '—', '4043 — 용접봉. 주조 · LPBF 용 AlSi10Mg 도 같은 계통이다'],
+            ['5xxx', '마그네슘', '가공 경화', '5052 · 5083 — 선박, 탱크. 용접이 잘 된다'],
+            ['6xxx', '마그네슘 + 규소', '석출 강화', '6061 · 6063 — 압출재, 범용 구조'],
+            ['7xxx', '아연', '석출 강화', '7075 — 알루미늄 가운데 가장 강하다. 항공기'],
+          ], ['w-[10%]', 'w-[24%]', 'w-[16%]'])}
+          <p className={`${P} mt-2`}><b>상태 기호.</b> 번호 뒤의 글자가 9.2 의 어느 방법을 썼는지 알려 준다.</p>
+          <ul className={UL}>
+            <li><b>O</b> — Annealing 으로 가장 무르게 만든 상태. <b>F</b> — 만든 그대로.</li>
+            <li><b>H</b> — 가공 경화. H32 처럼 둘째 숫자가 단단한 정도다(2 는 4분의 1, 4 는 절반, 8 은 완전 경화).</li>
+            <li><b>T</b> — 열처리. T4 는 Solution treatment 뒤 상온에 둔 것, T6 는 Aging 으로 강도를 가장 높인 것, T7 은 Aging 을 더 해서 강도를 조금 내주고 응력부식에 강하게 만든 것이다.</li>
           </ul>
+          <p className={`${P} mt-2`}><b>약점.</b> 150 °C 를 넘으면 석출 강화가 풀려 강도가 빠르게 떨어진다. 마그네슘이 3 % 넘는 5xxx(5083 · 5456)는 65 °C 를 넘는 곳에서 오래 쓰면 결정립 경계에 마그네슘이 많은 상이 생겨 응력부식에 약해진다. 2xxx 와 7xxx 는 녹여 붙이는 용접에서 균열이 나기 쉬워 리벳이나 마찰교반용접을 쓴다. 7075-T6 는 응력부식에 약하므로 두꺼운 부품에는 T73 을 고른다.</p>
           {lineageLinks({ aluminum: '알루미늄 합금' })}
 
-          {/* 14.3 — Titanium */}
-          <H3>9.3 Titanium (CP · α · β · α+β) — ASM Vol.2 (Rodney R. Boyer)</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>β-transus</b> = α(HCP) → β(BCC) 변태 온도. Ti-6Al-4V β-transus ≈ 995°C. 이 위 = β anneal, 아래 = α+β mill anneal.</li>
-            <li><b>5 family</b>: ① α (CP-Ti Grades 1-4, 무열처리 가능) ② near-α (Ti-6242, 고온 ≤500°C) ③ α+β (Ti-6Al-4V 표준, ≤315°C) ④ near-β (Ti-10-2-3) ⑤ β (Ti-15-3, 냉간 성형 가능).</li>
-            <li><b>열처리 modes</b>: MA (Mill Annealed, default) · BA (β-Annealed, 우수한 인성) · STA (Solution + Aged, 최대 강도, β-transus 아래에서 solution) · Duplex annealed (모두 안정성).</li>
-            <li><b>한계</b>: 산화 (≥600°C 빠른 산화, 600°C 초과 시 Al/Sn 보호 코팅) · 갈링 (Ti vs Ti 또는 Ti vs 스테인리스 — DLC 또는 nitride 코팅).</li>
-            <li><b>표준</b>: CP Grades 1-12 (ASTM B265 sheet) · ASTM F-series 의료 (F67 CP, F136 Ti-6Al-4V ELI) · AMS 항공.</li>
-            <li className="text-muted-foreground">출처: ASM Desk Edition "Titanium and Titanium Alloys" (Boyer 1998) + ASTM F67/F136 + AMS 4928/4965.</li>
-          </ul>
+          <H3>9.6 티타늄 합금</H3>
+          <p className={P}><b>왜 쓰나.</b> 밀도는 4.5 g/cm³ 로 강의 60 % 인데 강도는 합금강과 비슷하다. 바닷물과 체액에서 거의 부식되지 않는다. 그래서 항공기와 임플란트, 화학 설비에 쓴다.</p>
+          <p className={`${P} mt-2`}><b>두 가지 조직.</b> 티타늄은 낮은 온도에서 α(HCP), 높은 온도에서 β(BCC)다. 바뀌는 온도를 β 변태점이라 하며 순티타늄은 882 °C, Ti-6Al-4V 는 약 995 °C 다. 알루미늄은 α 를, 바나듐과 몰리브덴은 β 를 안정하게 만든다. 합금은 상온에서 어느 조직이 남는지로 나눈다.</p>
+          {tbl(['계열', '대표', '특징과 쓰임'], [
+            ['순티타늄 (CP, Grade 1~4)', 'Grade 2', '산소가 많은 등급일수록 강하고 덜 늘어난다. 열처리로 강해지지 않는다. 내식 배관과 열교환기.'],
+            ['α · near-α', 'Ti-6Al-2Sn-4Zr-2Mo', '500 °C 안팎까지 강도를 지킨다. 항공 엔진 압축기.'],
+            ['α+β', 'Ti-6Al-4V (Grade 5)', '강도 · 인성 · 가공성이 고르게 좋아 가장 많이 쓴다. 약 350 °C 까지.'],
+            ['β · near-β', 'Ti-15V-3Cr-3Sn-3Al', '상온에서 성형할 수 있고 Aging 으로 가장 강해진다. 스프링, 착륙 장치.'],
+          ], ['w-[24%]', 'w-[24%]'])}
+          <p className={`${P} mt-2`}><b>열처리와 등급.</b> 기본은 Mill anneal 이다. 균열에 대한 저항이 중요하면 β 변태점 위에서 처리하는 β anneal 을, 강도가 가장 중요하면 Solution treatment 와 Aging 을 이어서 하는 STA 를 쓴다. 이름 뒤의 ELI(Grade 23)는 산소와 철을 낮춰 인성을 높인 등급으로, 임플란트와 극저온 부품에 쓴다.</p>
+          <p className={`${P} mt-2`}><b>약점.</b> 500 °C 를 넘는 공기 중에서는 표면에 산소가 녹아 들어 단단하고 깨지기 쉬운 층(α-case)이 생긴다. 서로 문지르면 들러붙으므로(갈링) 나사와 미끄럼 면에는 코팅이 필요하다. 열이 잘 빠지지 않아 깎기 어렵고 비싸다. 탄성계수가 약 115 GPa 로 강의 절반 남짓이라 같은 단면이면 더 휜다.</p>
           {lineageLinks({ titanium: '티타늄 합금' })}
 
-          {/* 14.4 — Ni superalloy */}
-          <H3>9.4 Nickel superalloy (γ + γ' + γ") — ASM Vol.6 (Matt Donachie)</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>3 결정구조</b>: γ (FCC matrix, disordered Ni-Cr) · γ' (Ni₃(Al,Ti) L1₂, ordered, 강화 핵심) · γ" (Ni₃Nb DO₂₂ tetragonal, Inconel 718 특화).</li>
-            <li><b>강화 메커니즘</b> = APB energy (γ' 통과 dislocation cost) + coherency strain (격자 mismatch). γ' 부피분율 50-65% 가 peak strength (e.g. CMSX-4).</li>
-            <li><b>TCP phase 회피</b>: σ · μ · Laves phase (Ni-Nb-Ti) — 장시간 사용 시 carbide → TCP. 화학 조성 균형 (Md 또는 PHACOMP 계산).</li>
-            <li><b>Family</b>: ① Solution-strengthened (Hastelloy X, 625) ② γ' wrought (Waspaloy, U720) ③ γ' cast CC/DS/SX (René N5, CMSX-4) ④ γ" (718, 706) ⑤ ODS (MA754, Y₂O₃ 분산).</li>
-            <li><b>표면 강화</b>: aluminide (Al diffusion, 1100°C) + MCrAlY (Co-Cr-Al-Y bond coat) + TBC (YSZ top coat, 1500°C 보호).</li>
-            <li><b>AM 표준 powder</b>: Inconel 718 (LPBF 가장 흔함), 625 (절삭), Hastelloy X (LPBF + HIP). EOS · Renishaw · SLM Solutions 표준.</li>
-            <li className="text-muted-foreground">출처: ASM Desk Edition "Superalloys" (Donachie 1998) + Special Metals tech bulletins + Renishaw/EOS AM datasheets.</li>
-          </ul>
+          <H3>9.7 니켈 · 코발트 합금</H3>
+          <p className={P}><b>왜 쓰나.</b> 600 °C 를 넘어도 강도를 지키고 산화와 부식에 강하다. 가스터빈과 로켓 엔진, 화학 설비처럼 다른 금속이 버티지 못하는 자리에 쓴다.</p>
+          <p className={`${P} mt-2`}><b>조직과 강해지는 방법.</b> 바탕은 FCC 이고 녹을 때까지 구조가 바뀌지 않는다. 여기에 두 가지 길로 강도를 더한다.</p>
+          {tbl(['종류', '대표', '특징'], [
+            ['고용 강화형', 'Inconel 625 · Hastelloy X · Haynes 230', '몰리브덴 · 텅스텐 · 크로뮴을 녹여 넣었다. 용접과 성형이 쉽다. 강도는 중간이다.'],
+            ['석출 강화형 (γ″)', 'Inconel 718', '니오븀이 만드는 알갱이로 강해진다. 약 650 °C 까지 쓰고, 석출 강화형 가운데 용접과 LPBF 가 가장 쉽다.'],
+            ['석출 강화형 (γ′)', 'Waspaloy · Inconel 738 · CM247LC', '알루미늄과 티타늄이 만드는 알갱이로 강해진다. 알갱이가 많을수록 높은 온도에서 강하고, 용접과 LPBF 에서는 균열이 잘 난다.'],
+          ], ['w-[20%]', 'w-[30%]'])}
+          <p className={`${P} mt-2`}>터빈 블레이드처럼 가장 뜨거운 부품은 주조로 만든다. 높은 온도에서는 결정립 경계가 먼저 미끄러지므로, 경계를 한 방향으로 세운 방향성 응고재와 경계를 아예 없앤 단결정으로 발전했다. 균열이 잘 나는 합금을 LPBF 로 다루는 방법은 {sec('13.8')}에 있다.</p>
+          <p className={`${P} mt-2`}><b>코발트 합금.</b> Stellite 는 단단한 탄화물 덕분에 뜨거운 상태에서도 닳지 않아 밸브 시트와 절삭 날에 쓴다. CoCrMo 는 인공 관절과 치과 보철에, L605 와 Haynes 188 은 연소기의 판재에 쓴다.</p>
+          <p className={`${P} mt-2`}><b>약점.</b> 깎기 어렵고(깎는 동안 가공 경화되고 열이 빠지지 않는다) 비싸며 무겁다(8.2~8.9 g/cm³). 석출 강화형은 용접 뒤의 열처리에서 균열이 날 수 있다. 높은 온도에 매우 오래 두면 깨지기 쉬운 상이 생겨 약해지는 합금이 있어, 조성을 그 상이 생기지 않는 범위로 맞춘다.</p>
           {lineageLinks({ nickel: '니켈 합금·초합금', cobalt: '코발트 합금' })}
 
-          {/* 14.5 — Copper */}
-          <H3>9.5 Copper alloys — 풍산 Copper Alloy Products 2025 · ASM Vol.2</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>UNS C-series</b>: C1xxxx (high-Cu OFC/DLP/DHP) · C2xxxx (brass Cu-Zn) · C3xxxx (leaded brass) · C5xxxx (phosphor bronze Cu-Sn) · C6xxxx (Al/Si/Mn bronze) · C7xxxx (nickel silver Cu-Ni-Zn) · C9xxxx (cast).</li>
-            <li><b>Temper code</b>: O (annealed soft) · 1/4H · 1/2H · 3/4H · H (full hard) · EH (extra hard) · Spring temper. Cold rolling 이 주된 강화 메커니즘.</li>
-            <li><b>부식 환경</b>: 우수 → atmosphere (Cu, brass), 담수 (90/10 brass), 해수 (Al-bronze C6300, Cu-Ni 70/30 C71500). 회피 → ammonia (Cu, brass SCC), H₂S (Cu sulfide), 강산.</li>
-            <li><b>피로 ≈ σ_UTS/3</b> rule (annealed) ~ σ_UTS/2 (cold-worked H).</li>
-            <li><b>8 fabrication property rating</b>: cold formability · hot formability · forgeability · machinability · soldering · brazing · oxyacetylene · GMAW (vendor catalog 표).</li>
-            <li><b>한국·일본·미국·EN 매핑</b>: C10200 = OFC = JIS C1020 = KS C1020 = Cu-OFE. C26800 = JIS C2680 = KS C2680 = CuZn35.</li>
-            <li className="text-muted-foreground">출처: 풍산 카탈로그 2025 + ASM Vol.2 "Copper Alloys" + KS D 5101/5102/5506.</li>
-          </ul>
+          <H3>9.8 구리 합금</H3>
+          <p className={P}><b>왜 쓰나.</b> 은 다음으로 전기와 열이 잘 통한다. 도체와 열교환기, 금형의 냉각부, 로켓 연소실에 쓴다.</p>
+          <p className={`${P} mt-2`}><b>이름 읽는 법.</b> UNS 번호는 C 뒤에 다섯 자리다. C1xxxx 는 순동과 구리가 대부분인 합금, C2xxxx 는 황동(구리-아연), C3xxxx 는 납을 넣어 깎기 쉽게 한 황동, C5xxxx 는 인청동(구리-주석), C6xxxx 는 알루미늄 청동과 규소 청동, C7xxxx 는 구리-니켈 계열, C8xxxx 와 C9xxxx 는 주물이다. KS 와 JIS 는 뒤의 0 을 뗀 네 자리를 쓴다(C10200 = C1020).</p>
+          <p className={`${P} mt-2`}><b>전도도와 강도는 맞바꾼다.</b> 원소를 넣을수록 강해지지만 전기가 덜 통한다. 그래서 구리 합금은 필요한 전도도를 먼저 정하고 그 안에서 가장 강한 것을 고른다.</p>
+          {tbl(['합금', '전기전도도 (%IACS)', '강해지는 방법'], [
+            ['순동 C11000', '약 101', '가공 경화'],
+            ['CuCrZr (C18150)', '약 80', '석출 강화 — 전도도를 거의 지키면서 강해진다'],
+            ['황동 C26000', '약 28', '고용 강화 + 가공 경화'],
+            ['인청동 C51000', '약 15', '고용 강화 + 가공 경화 — 스프링, 접점'],
+          ], ['w-[28%]', 'w-[24%]'])}
+          <p className={`${P} mt-2`}><b>상태 기호.</b> O 는 Annealing 으로 무르게 한 상태이고, 1/4H · 1/2H · H · EH 로 갈수록 냉간 가공을 많이 해 단단하다.</p>
+          <p className={`${P} mt-2`}><b>약점.</b> 황동은 암모니아가 있는 곳에서 응력부식균열이 생긴다. 높은 온도에서 강도가 빨리 떨어진다. LPBF 에서는 순동이 적외선 레이저 빛을 대부분 반사해 녹이기 어려우므로, CuCrZr 같은 합금을 쓰거나 녹색 레이저 장비를 쓴다.</p>
           {lineageLinks({ copper: '구리 합금' })}
 
-          {/* 14.6 — Korean KS grades */}
-          <H3>9.6 한국 KS 강종 (Hyundai Steel + POSCO catalog 2025)</H3>
-          <ul className="list-disc pl-6 space-y-1.5 text-sm leading-relaxed">
-            <li><b>SS/SM (일반·용접 구조)</b>: KS D 3503 SS (구 SS400 → 신 SS275) · KS D 3515 SM490A/B/C (Charpy 27J @ 없음/0°C/-20°C). 한국 다리·선박·LPG 탱크 표준. EN S275JR/S355J0/J2 등가.</li>
-            <li><b>SHN (내진 H형강)</b> KS D 3866: SHN275 / 355 / 420 / 460 — <F>항복비 (YR=YS/UTS) ≤ 85%</F> 강제 → 항복 후 가공경화 여유, 내진 ductility 핵심. 한국 고층·내진 건축.</li>
-            <li><b>SD (철근)</b> KS D 3504: SD400/500/600/700 (기본), SD-W (weldable, CE ≤ 0.50%), SD-S (내진용, 인장강도/항복강도 ≥ 1.25). ASTM A615 G60/G75 / A706 등가.</li>
-            <li><b>SAPH (자동차 hot rolled)</b> JIS G 3113: 차체 frame · chassis. SAPH440 = 현대·기아 OEM 표준.</li>
-            <li><b>SPFH/SPFC (자동차 고장력)</b>: SPFH590 (hot rolled) / SPFC780 (cold rolled). DP980 · TRIP780 · TWIP1180 — AHSS 영역. 한국 차체 무게 감량 + 충돌 안전.</li>
-            <li><b>SGCC/SGC (도금)</b> KS D 3506: Z140-Z275 (140-275 g/m² 양면 합). 건축 외장 · 가전 · 자동차 underbody. EN DX51D+Z / HX300LAD+Z 등가.</li>
-            <li><b>STK/STKM (강관)</b>: KS D 3566 (일반구조 STK490) · KS D 3517 (기계구조 STKM13B, cold drawn). EN 10210 / SAE 1018-1022 등가.</li>
-            <li><b>SPA-H (내후성)</b> KS D 3542: ASTM A242 / Cor-Ten A 등가. Cu+Cr+Ni → 대기 부식 4-8× ↓. 인천대교 · 세종 다리.</li>
-            <li><b>POSCO 특수강</b>: PosMAC (Zn-Mg-Al, ZM coated steel) · TWIP1180 / DP980 (AHSS) · 9% Ni (LNG -162°C, ASTM A553 Type I) · CGO 0.27 (Goss texture electrical steel).</li>
-            <li className="text-muted-foreground">출처: Hyundai Steel Product Guide 2025 (PART 1+2) + POSCO product handbook + KS D 3503/3504/3506/3515/3517/3542/3566/3866 + JIS G 3106/3113/3134.</li>
+          <H3>9.9 한국 KS 강종 읽는 법</H3>
+          <p className={P}>국내 도면과 자재 명세에는 KS 기호가 쓰인다. 기호의 글자는 용도를, 숫자는 대부분 강도를 뜻한다.</p>
+          {tbl(['기호', '뜻', '숫자와 꼬리표', '쓰이는 곳 · 가까운 해외 규격'], [
+            ['SS275 (옛 SS400)', '일반 구조용 압연강 (KS D 3503)', '숫자는 항복강도(MPa)', '건축과 기계의 일반 구조. EN S275JR'],
+            ['SM355 (옛 SM490)', '용접 구조용 압연강 (KS D 3515)', 'A · B · C · D 는 충격값을 보증하는 온도(20 °C · 0 °C · −20 °C · −40 °C)', '교량, 선박, 탱크. EN S355J0 · J2'],
+            ['SHN355', '건축 구조용 H형강 (KS D 3866)', '항복강도 ÷ 인장강도가 0.85 이하로 묶여 있다', '고층 · 내진 건축. 항복한 뒤에도 버틸 여유를 둔다'],
+            ['SD400 ~ SD700', '철근 (KS D 3504)', '숫자는 항복강도. W 는 용접용, S 는 내진용', 'ASTM A615 · A706'],
+            ['SAPH · SPFH · SPFC', '자동차용 열연 · 고장력 열연 · 고장력 냉연 강판', '숫자는 인장강도(MPa)', '차체와 섀시'],
+            ['SGCC', '용융아연도금 강판 (KS D 3506)', 'Z 뒤의 숫자는 양면 도금량의 기호(Z27 은 275 g/m²)', '건축 외장, 가전'],
+            ['STK · STKM', '일반 구조용 · 기계 구조용 탄소강관', 'STK 의 숫자는 인장강도(STK400 은 400 MPa 이상), STKM 의 숫자는 종 번호(STKM13A)', '구조물의 기둥, 기계 부품'],
+            ['SPA-H', '내후성 강 (KS D 3542)', '—', '구리 · 크로뮴 · 니켈을 넣어 녹이 보호막이 된다. ASTM A242'],
+            ['9 % 니켈강', '극저온용 강', '—', 'LNG 탱크(−162 °C). ASTM A553'],
+          ], ['w-[18%]', 'w-[26%]', 'w-[28%]'])}
+          {small('출처: 현대제철 종합 카탈로그 2025 · POSCO product handbook · KS D 3503 · 3504 · 3506 · 3515 · 3542 · 3866.')}
+
+          <H3>9.10 금속이 아닌 재료 — 폴리머 · 세라믹 · 복합재</H3>
+          <p className={P}>이 앱에는 폴리머와 세라믹, 복합재도 200개 남짓 실려 있다. 금속에서 익힌 감각을 그대로 옮기면 틀리는 곳이 재료마다 다르다.</p>
+          <p className={`${P} mt-3`}><b>폴리머</b>는 긴 사슬 모양의 분자가 얽힌 재료다. 금속과 네 가지가 다르다.</p>
+          <ul className={UL}>
+            <li><b>훨씬 덜 뻣뻣하다.</b> 탄성계수가 1~4 GPa 로 알루미늄의 20분의 1 안팎이다. 강성은 재료가 아니라 리브와 단면 모양으로 만든다.</li>
+            <li><b>온도에 민감하다.</b> 유리전이온도 Tg 를 넘으면 사슬이 움직이기 시작해 급격히 물러진다. PC 나 ABS 처럼 결정이 없는 폴리머는 Tg 아래에서만 쓴다. 나일론 · POM · PEEK 처럼 일부가 결정인 폴리머는 Tg 위에서도 결정이 버텨 주므로 더 높은 온도까지 쓴다.</li>
+            <li><b>시간에 따라 변한다.</b> 상온에서도 하중을 오래 받으면 천천히 늘어나고(크리프), 조여 둔 볼트의 힘이 풀린다. 오래 하중을 받는 부품은 짧은 시험의 강도가 아니라 장기 자료로 설계한다.</li>
+            <li><b>주변 환경을 탄다.</b> 나일론은 물을 흡수해 치수와 강도가 달라진다. 자외선에 약한 재료가 있고, 기름이나 세제가 닿으면 낮은 응력에서도 갈라지는 재료가 있다.</li>
           </ul>
+          <p className={`${P} mt-2`}>열을 주면 다시 녹는 것이 열가소성(대부분의 사출 · 3D 프린팅 재료), 한 번 굳으면 녹지 않는 것이 열경화성(에폭시)이다. 유리섬유나 탄소섬유를 섞은 등급은 뻣뻣해지지만 섬유가 누운 방향으로만 강하다. Tg 와 열변형온도를 읽는 법은 {sec('1')}의 카드에 있다.</p>
+          <p className={`${P} mt-3`}><b>세라믹</b>은 원자가 이온 결합이나 공유 결합으로 단단히 묶여 있다. 그래서 단단하고 높은 온도에 견디며 화학적으로 안정하다. 대신 전위가 움직이지 못해 늘어나지 않고 깨진다.</p>
+          <ul className={UL}>
+            <li><b>작은 흠이 강도를 정한다.</b> 파괴인성이 3~5 MPa·√m 로 금속의 10분의 1 이하라, 부품 안의 가장 큰 흠에서 깨진다. 같은 재료라도 시편마다 강도가 크게 흩어지고, 부품이 클수록 큰 흠이 들어 있을 가능성이 높아 더 약하다. 그래서 평균이 아니라 통계(Weibull 분포)로 설계한다.</li>
+            <li><b>누르는 힘에는 강하다.</b> 압축강도가 인장강도의 열 배 안팎이다. 세라믹 부품은 당겨지지 않고 눌리도록 모양을 잡는다.</li>
+            <li><b>급한 온도 변화에 약하다.</b> 겉과 속의 온도 차이가 만드는 응력을 변형으로 풀지 못한다.</li>
+            <li>이 앱에서 세라믹의 항복강도 칸이 비어 있는 것은 자료가 빠진 것이 아니다. 항복하기 전에 깨지기 때문이다.</li>
+          </ul>
+          <p className={`${P} mt-3`}><b>복합재</b>는 강한 섬유를 수지가 붙잡고 있는 재료다. 성질이 섬유의 방향과 양으로 정해진다.</p>
+          <ul className={UL}>
+            <li><b>섬유 방향.</b> 탄성계수는 섬유와 수지의 값을 부피 비율로 섞은 값에 가깝다. <F>E ≈ Vf · E섬유 + (1 − Vf) · E수지</F>. 탄소섬유(230 GPa)가 60 % 이고 에폭시(3.5 GPa)가 40 % 이면 약 139 GPa 다.</li>
+            <li><b>섬유에 직각인 방향.</b> 수지가 하중을 받으므로 10 GPa 에도 못 미친다. 한 방향 판은 방향에 따라 열 배 넘게 차이 난다.</li>
+            <li><b>쌓는 순서.</b> 그래서 여러 방향으로 겹쳐 쌓는다. 0° · ±45° · 90° 를 고르게 쌓으면 모든 방향이 비슷해지지만 강성은 한 방향 판의 3분의 1 쯤으로 준다.</li>
+            <li><b>이 앱의 값.</b> 복합재의 값은 이름에 적힌 방향과 적층(예: UD 0°)에서 잰 것이다. 다른 적층의 부품에 그대로 쓰면 안 된다.</li>
+            <li><b>부서지는 방식.</b> 항복하지 않는다. 층 사이가 벌어지거나 구멍과 모서리에서 갈라진다. 탄소섬유는 알루미늄과 맞닿으면 알루미늄을 부식시키므로 사이를 절연한다({tool('galvanic', '갈바닉 부식')} 도구).</li>
+          </ul>
+          <p className={`${P} mt-2`}>세 재료군을 용도로 고르는 표는 {sec('3.1')}에 있다. 탐색기의 왼쪽 Family Tree 에서 Polymer · Ceramic · Composite 를 고르거나, 검색창에 "폴리머" · "세라믹" · "복합재"를 치면 모아 볼 수 있다.</p>
 
-          {/* 14.7 — MMPDS statistical basis */}
-          <H3>9.7 Pure metals physical table — ASM Desk Edition Appendix</H3>
-          <p className="text-sm leading-relaxed mt-1">합금 베이스 metal 의 melting/boiling/density/E/crystal 표 — 주요 원소 (Al, Be, Co, Cr, Cu, Fe, Mg, Mn, Mo, Nb, Ni, Pb, Si, Sn, Ta, Ti, U, V, W, Zn, Zr) + 귀금속 (Au, Ag, Pt, Pd) + 희토류. <F>Allotropic transformation</F> 정리: Fe (α→γ 912°C, γ→δ 1394°C) · Ti (α→β 882°C) · Mn (4 형태) · Sn (gray→white 13.2°C).</p>
-          <p className="text-sm text-muted-foreground mt-1">출처: ASM Desk Edition Appendix "Property Data for Elements" + NIST WebElements.</p>
+          <H3>9.11 순금속 물성표</H3>
+          <p className={P}>합금의 밀도와 탄성계수는 바탕이 되는 금속의 값에서 크게 벗어나지 않는다. 처음 보는 합금의 값이 이 표와 많이 다르면 단위나 자료를 다시 확인한다.</p>
+          {tbl(['금속', '상온의 결정 구조', '밀도 (g/cm³)', '녹는점 (°C)', '탄성계수 (GPa)', '비고'], [
+            ['마그네슘 Mg', 'HCP', '1.74', '650', '45', '구조용 금속 가운데 가장 가볍다'],
+            ['알루미늄 Al', 'FCC', '2.70', '660', '70', ''],
+            ['티타늄 Ti', 'HCP', '4.51', '1668', '116', '882 °C 위에서 BCC'],
+            ['철 Fe', 'BCC', '7.87', '1538', '211', '912 °C 위에서 FCC, 1394 °C 위에서 다시 BCC'],
+            ['코발트 Co', 'HCP', '8.90', '1495', '209', '약 420 °C 위에서 FCC'],
+            ['니켈 Ni', 'FCC', '8.90', '1455', '200', ''],
+            ['구리 Cu', 'FCC', '8.96', '1085', '110 ~ 130', '가공 상태에 따라 다르다'],
+            ['니오븀 Nb', 'BCC', '8.57', '2477', '105', ''],
+            ['몰리브덴 Mo', 'BCC', '10.2', '2623', '329', ''],
+            ['탄탈럼 Ta', 'BCC', '16.6', '3017', '186', ''],
+            ['텅스텐 W', 'BCC', '19.3', '3422', '411', '금속 가운데 녹는점이 가장 높다'],
+          ])}
+          {small('순금속의 상온 값이며 순도와 가공 상태에 따라 조금씩 다르다. 출처: ASM Metals Handbook Desk Edition, Property Data for Elements · CRC Handbook of Chemistry and Physics.')}
 
-          {/* 14.9 — MMPDS-08 steel allowables */}
-          <Note tone="info" title="더 자세히 — 외부 학습 자료">
+          <Note tone="info" title="더 배울 곳">
             <ul className="list-disc pl-5 space-y-1 text-[13px]">
-              <li><ExtLink href="https://www.asminternational.org/digital-library">ASM Digital Library</ExtLink> — Vol.1 (Properties and Selection: Irons, Steels) · Vol.2 (Nonferrous) · Vol.4 (Heat Treating) · Vol.6 (Welding) (subscription)</li>
-              <li><ExtLink href="https://www.matweb.com/">MatWeb</ExtLink> — UNS/KS/JIS/EN spec 검색 (한정 무료)</li>
-              <li><ExtLink href="https://www.doitpoms.ac.uk/">DoITPoMS (Cambridge)</ExtLink> — phase diagram · 결정학 · 강화 메커니즘 무료 강좌</li>
-              <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals Technical Bulletins</ExtLink> — Inconel 시리즈 1차 datasheet (PDF)</li>
-              <li><ExtLink href="https://www.aluminum.org/standards">The Aluminum Association</ExtLink> — Wrought + Cast designation 공식 등록</li>
-              <li><ExtLink href="https://www.poongsan.co.kr/">Poongsan Corporation</ExtLink> — UNS C-series + KS D 5101/5102/5506 strip grade</li>
-              <li><ExtLink href="https://www.hyundai-steel.com/">Hyundai Steel Corporation</ExtLink> — KS D 3503/3504/3506/3515/3866 카탈로그</li>
-              <li><ExtLink href="https://www.posco.com/">POSCO</ExtLink> — PosMAC · GIGA STEEL · 9% Ni · CGO electrical steel</li>
-              <li><ExtLink href="https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/AR0357.xhtml">FAA AR-03/57 (MMPDS Statistical Methodology)</ExtLink> — A-Basis · B-Basis 공식 derivation</li>
+              <li><ExtLink href="https://www.doitpoms.ac.uk/">DoITPoMS (Cambridge)</ExtLink> — 결정 구조, 전위, 상태도를 움직이는 그림으로 배우는 무료 강좌</li>
+              <li>W. D. Callister, <i>Materials Science and Engineering: An Introduction</i> — 이 장의 9.1~9.3 을 한 학기 분량으로 풀어 쓴 교과서</li>
+              <li><ExtLink href="https://www.asminternational.org/digital-library">ASM Digital Library</ExtLink> — ASM Handbook Vol.1 (철강과 고성능 합금) · Vol.2 (비철 금속) · Vol.4 (열처리). 구독 필요</li>
+              <li><ExtLink href="https://www.specialmetals.com/documents/technical-bulletins/">Special Metals Technical Bulletins</ExtLink> — Inconel · Incoloy · Monel 의 제조사 자료</li>
+              <li><ExtLink href="https://www.aluminum.org/standards">The Aluminum Association</ExtLink> — 알루미늄 합금 번호와 상태 기호의 등록 기관</li>
+              <li><ExtLink href="https://www.matweb.com/">MatWeb</ExtLink> — 규격 번호로 재료를 찾는 검색 사이트</li>
+              <li><ExtLink href="https://www.poongsan.co.kr/">풍산</ExtLink> · <ExtLink href="https://www.hyundai-steel.com/">현대제철</ExtLink> · <ExtLink href="https://www.posco.com/">POSCO</ExtLink> — 국내 구리 합금과 KS 강종 카탈로그</li>
             </ul>
           </Note>
   </>);

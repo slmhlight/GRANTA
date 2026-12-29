@@ -2,170 +2,130 @@
 import { F, Note, ExtLink, H3 } from '../components';
 import { SvgAshbyChart, SvgFCOF } from '../svgs';
 import { GuideFigure } from '../guide-figures';
+import { P, UL, tbl } from '../blocks';
 
 export default function ch2Body() {
   return (<>
-          <p className="leading-relaxed">Ashby 방법은 문제를 네 가지로 분리합니다.</p>
+          <p className={P}>재료를 고를 때 가장 흔한 실수는 "강한 재료"나 "가벼운 재료"를 먼저 떠올리는 것이다. Ashby 방법은 순서를 바꾼다. 부품이 해야 할 일을 네 가지로 나누어 적고, 거기서 <b>어떤 물성의 조합이 커야 하는지</b>를 식으로 끌어낸다.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
-            <div className="rounded border border-border bg-card p-3 text-sm"><b>① 기능 (Function)</b><br/>부품이 무엇을 하는가 (인장재·보·패널·축…).</div>
-            <div className="rounded border border-border bg-card p-3 text-sm"><b>② 제약 (Constraints)</b><br/>반드시 만족할 조건 (σy ≥ X · 온도 ≥ Y · 공정 = LPBF…).</div>
-            <div className="rounded border border-border bg-card p-3 text-sm"><b>③ 목적 (Objective)</b><br/>최대/최소화할 것 (무게 ↓ · 원가 ↓ · 강성 ↑).</div>
-            <div className="rounded border border-border bg-card p-3 text-sm"><b>④ 자유변수 (Free)</b><br/>설계가 바꿀 수 있는 것 (단면적, 두께…) + 재료.</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>① 기능 (Function)</b><br/>부품이 무엇을 하는가. 당겨지는 봉인가, 휘는 보인가, 판인가, 비틀리는 축인가.</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>② 제약 (Constraints)</b><br/>반드시 지켜야 하는 조건. 항복하지 않을 것, 처짐이 얼마 이하일 것, 사용 온도, 만드는 공정.</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>③ 목적 (Objective)</b><br/>가장 작게 또는 가장 크게 만들고 싶은 것 하나. 보통 무게나 원가다.</div>
+            <div className="rounded border border-border bg-card p-3 text-sm"><b>④ 자유변수 (Free variables)</b><br/>설계자가 바꿀 수 있는 것. 단면적이나 두께, 그리고 재료.</div>
           </div>
 
           {/* 핵심 도식: F-C-O-Free → M */}
           <div className="rounded-lg border border-border bg-card p-3 my-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">📊 핵심 그림 — 4요소를 모아 성능지수 M 도출</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">핵심 그림 — 네 요소를 모아 성능지수 M 을 끌어낸다</p>
             <div className="h-[260px]"><SvgFCOF /></div>
           </div>
 
           <H3>성능지수(material index) — 왜 거듭제곱이 분수가 될까?</H3>
-          <Note tone="why" title="유도 (경량 인장 부재)">
-            <p>네 요소부터 적습니다. 기능 = 당기는 힘 F 를 받는 길이 L 의 봉, 제약 = 항복하지 않을 것, 목적 = 가장 가볍게, 자유변수 = 단면적 A.</p>
-            <p className="mt-1">강도 제약: <F>F/A ≤ σy</F> → 필요 단면 <F>A ≥ F/σy</F>.</p>
-            <p>질량: <F>m = A · L · ρ ≥ F · L · (ρ/σy)</F>.</p>
-            <p><F>F, L</F> 은 고정 → 질량 최소화는 <F>ρ/σy</F> 최소화 = <F>σy/ρ</F> <b>최대화</b>. ⇒ 성능지수 <F>M = σy/ρ</F>.</p>
+          <p className={P}>성능지수 M 은 "이 값이 클수록 같은 일을 더 가볍게(또는 싸게) 해낸다"는 물성의 조합이다. 제약식에서 자유변수를 지우면 나온다. 두 가지 경우를 직접 풀어 본다.</p>
+          <Note tone="why" title="유도 ① 가볍고 항복하지 않는 봉">
+            <p>네 요소부터 적는다. 기능은 당기는 힘 F 를 받는 길이 L 의 봉, 제약은 항복하지 않을 것, 목적은 가장 가볍게, 자유변수는 단면적 A 다.</p>
+            <p className="mt-1">제약에서 필요한 단면적이 나온다. <F>F/A ≤ σy</F> 이므로 <F>A ≥ F/σy</F>.</p>
+            <p>질량에 이 단면적을 넣는다. <F>m = A · L · ρ ≥ F · L · (ρ/σy)</F>.</p>
+            <p>F 와 L 은 정해져 있으므로 질량을 줄이려면 <F>ρ/σy</F> 를 줄여야 한다. 곧 <F>σy/ρ</F> 가 큰 재료를 고른다. 성능지수는 <F>M = σy/ρ</F> 이고, 이것이 비강도다.</p>
           </Note>
-          <Note tone="why" title="유도 (가볍고 덜 휘는 보) — 분수 거듭제곱이 나오는 곳">
-            <p>기능 = 길이 L 의 보, 제약 = 정해진 강성 S 를 낼 것, 목적 = 가장 가볍게, 자유변수 = 정사각 단면의 한 변 b.</p>
-            <p className="mt-1">강성: <F>S = C · E · I / L³</F>, 정사각 단면은 <F>I = b⁴/12</F> → 필요한 단면적 <F>b² = √(12 · S · L³ / (C · E))</F>.</p>
-            <p>질량: <F>m = b² · L · ρ ∝ ρ / √E</F> → <F>E^½/ρ</F> 를 <b>최대화</b>. 단면적이 E 의 제곱근으로 줄기 때문에 지수가 ½ 이 됩니다. 폭이 정해진 패널은 두께만 바꿀 수 있고 <F>I ∝ h³</F> 이라 <F>E^⅓/ρ</F> 이 됩니다.</p>
-            <p className="mt-1">뜻은 분명합니다. 휘는 부품일수록 E 보다 <b>가벼움</b>의 몫이 커져, 같은 비강성(E/ρ)인 알루미늄이 강보다 유리해집니다.</p>
+          <Note tone="why" title="유도 ② 가볍고 덜 휘는 보 — 분수 지수가 나오는 곳">
+            <p>기능은 길이 L 의 보, 제약은 정해진 강성 S 를 낼 것, 목적은 가장 가볍게, 자유변수는 정사각 단면의 한 변 b 다.</p>
+            <p className="mt-1">강성은 <F>S = C · E · I / L³</F> 이고 정사각 단면은 <F>I = b⁴/12</F> 이다. 여기서 필요한 단면적은 <F>b² = √(12 · S · L³ / (C · E))</F> 가 된다.</p>
+            <p>질량은 <F>m = b² · L · ρ ∝ ρ / √E</F> 다. 따라서 <F>E^½/ρ</F> 가 큰 재료를 고른다. 재료가 뻣뻣해질수록 필요한 단면적이 E 의 제곱근만큼만 줄기 때문에 지수가 ½ 이 된다. 폭이 정해져 두께만 바꿀 수 있는 판은 <F>I ∝ h³</F> 이라 <F>E^⅓/ρ</F> 이 된다.</p>
+            <p className="mt-1">뜻은 이렇다. 휘는 부품일수록 E 보다 가벼움의 몫이 커진다. 비강성(E/ρ)이 강과 같은 알루미늄이 보와 판에서는 강보다 유리해지는 까닭이다.</p>
           </Note>
           <GuideFigure id="ex-index" caption="그림 · 휘는 부품일수록 가벼운 금속이 강보다 유리해진다. (a) 이 앱에 실린 금속과, 강을 지나는 세 개의 등지수선. 선의 왼쪽 위에 있는 재료는 같은 강성을 더 가볍게 낸다. (b) 같은 강성을 낼 때의 무게를 강을 1 로 두고 계산했다. 당기는 봉에서는 네 금속이 거의 같지만, 휘는 보에서 알루미늄은 0.59배, 판에서는 0.49배가 된다." />
 
-          <div className="overflow-x-auto mt-3">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">기능 / 목적</th><th className="p-2 font-semibold">성능지수 M (클수록 우수)</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
-                <tr><td className="p-2">경량 강성 인장재</td><td className="p-2 font-mono"><F>E/ρ</F></td></tr>
-                <tr><td className="p-2">경량 강성 보</td><td className="p-2 font-mono"><F>E^½/ρ</F></td></tr>
-                <tr><td className="p-2">경량 강성 패널</td><td className="p-2 font-mono"><F>E^⅓/ρ</F></td></tr>
-                <tr><td className="p-2">경량 강도 인장재</td><td className="p-2 font-mono"><F>σy/ρ</F></td></tr>
-                <tr><td className="p-2">경량 강도 보 / 패널</td><td className="p-2 font-mono"><F>σy^⅔/ρ</F> / <F>σy^½/ρ</F></td></tr>
-                <tr><td className="p-2">탄성 스프링·힌지 (에너지 저장)</td><td className="p-2 font-mono"><F>σy²/E</F></td></tr>
-                <tr><td className="p-2">경량 방열</td><td className="p-2 font-mono"><F>k/ρ</F></td></tr>
-                <tr><td className="p-2">저원가 강성 / 강도</td><td className="p-2 font-mono"><F>E/Cm</F> / <F>σy/Cm</F></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <H3>차트 활용 (이 앱과 1:1 매핑)</H3>
-          <p className="text-sm leading-relaxed">Ashby 차트는 보통 <b>로그-로그 축</b>에 두 물성을 그립니다. 한계선(필터)·외피(재료군 분포)·등지수선(성능지수 방향)을 함께 보면 좋은 후보가 어디에 모이는지 한눈에 잡힙니다.</p>
-          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[320px]"><SvgAshbyChart /></div>
-          <p className="text-[12px] text-muted-foreground">위 그림은 ρ vs σy 샘플 — <span className="text-amber-600 font-semibold">한계선(노랑)</span> 위쪽이 σy 제약 통과, <span className="text-rose-500 font-semibold">등지수선(빨강)</span>을 위쪽으로 옮길수록 더 좋은 재료. 둘 다 만족하는 영역에 모인 재료가 최종 후보입니다.</p>
+          <p className={`${P} mt-3`}>자주 쓰는 성능지수는 아래와 같다. 모두 클수록 좋다.</p>
           <div className="overflow-x-auto mt-2">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">Ashby 개념</th><th className="p-2 font-semibold">이 앱에서</th></tr></thead>
+              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">부품과 목적</th><th className="p-2 font-semibold">성능지수 M</th></tr></thead>
               <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
-                <tr><td className="p-2">제약 (반드시 만족)</td><td className="p-2">좌측 <b>필터</b> 범위 · 차트 축 <b>한계 슬라이더</b></td></tr>
-                <tr><td className="p-2">목적 (성능지수)</td><td className="p-2">상단 <b>Index</b> 프리셋 + <b>M 임계값</b> 슬라이더</td></tr>
-                <tr><td className="p-2">다목적 (여러 지수)</td><td className="p-2"><b>+ constraint</b> 로 N개 AND</td></tr>
-                <tr><td className="p-2">재료군 분포</td><td className="p-2"><b>Envelopes</b>(category/family/sub) 토글</td></tr>
-                <tr><td className="p-2">후보 추리기</td><td className="p-2"><b>박스 선택</b> → Add all → Compare 또는 표 헤더 <b>＋ 체크박스</b>로 현재 페이지 전체 추가</td></tr>
-                <tr><td className="p-2">비교·검증</td><td className="p-2"><b>Compare</b> 패널 · Radar 오버레이(≤20) · CSV · PNG export · 상세 팝업 · 출처 링크</td></tr>
-                <tr><td className="p-2">차트 인터랙션</td><td className="p-2">마우스 휠로 zoom · 더블클릭으로 reset · modeBar 의 <b>Spike Lines</b> 로 점 좌표 가이드</td></tr>
-                <tr><td className="p-2"><b>Pareto frontier</b> (다목적 외곽선)</td><td className="p-2">상단 <b>Pareto</b> 체크박스 → 골드 별표 + 라인</td></tr>
+                <tr><td className="p-2">가볍고 덜 늘어나는 봉</td><td className="p-2 font-mono"><F>E/ρ</F></td></tr>
+                <tr><td className="p-2">가볍고 덜 휘는 보</td><td className="p-2 font-mono"><F>E^½/ρ</F></td></tr>
+                <tr><td className="p-2">가볍고 덜 휘는 판</td><td className="p-2 font-mono"><F>E^⅓/ρ</F></td></tr>
+                <tr><td className="p-2">가볍고 항복하지 않는 봉</td><td className="p-2 font-mono"><F>σy/ρ</F></td></tr>
+                <tr><td className="p-2">가볍고 항복하지 않는 보 / 판</td><td className="p-2 font-mono"><F>σy^⅔/ρ</F> / <F>σy^½/ρ</F></td></tr>
+                <tr><td className="p-2">탄성 에너지를 많이 담는 스프링 · 힌지</td><td className="p-2 font-mono"><F>σy²/E</F></td></tr>
+                <tr><td className="p-2">가벼운 방열판</td><td className="p-2 font-mono"><F>k/ρ</F></td></tr>
+                <tr><td className="p-2">싸고 덜 휘는 부품 / 싸고 항복하지 않는 부품</td><td className="p-2 font-mono"><F>E/Cm</F> / <F>σy/Cm</F></td></tr>
               </tbody>
             </table>
           </div>
+          <p className="text-[11px] text-muted-foreground mt-1">Cm 은 부피당 재료비(kg당 가격 × 밀도)다.</p>
+
+          <H3>차트 활용 (이 앱과 1:1 매핑)</H3>
+          <p className={P}>Ashby 차트는 두 물성을 가로축과 세로축에 놓고 재료를 점으로 찍은 그림이다. 재료의 물성은 수천 배씩 차이 나므로 두 축 모두 로그 눈금을 쓴다. 차트에서는 세 가지를 본다. 통과해야 하는 <b>한계선</b>(제약), 재료군이 차지하는 <b>영역</b>, 그리고 성능지수가 같은 재료를 이은 <b>등지수선</b>이다.</p>
+          <div className="rounded-lg border border-border bg-card p-3 my-3 h-[320px]"><SvgAshbyChart /></div>
+          <p className="text-[12px] text-muted-foreground">위 그림은 밀도와 항복강도의 차트다. <span className="text-amber-600 font-semibold">한계선(노랑)</span> 위쪽이 항복강도 제약을 통과한 재료이고, <span className="text-rose-500 font-semibold">등지수선(빨강)</span>을 위로 옮길수록 더 가볍게 같은 일을 하는 재료만 남는다. 두 조건을 모두 지킨 영역에 남은 재료가 후보다.</p>
+          {tbl(['Ashby 방법의 개념', '이 앱에서 쓰는 기능'], [
+            ['제약 (반드시 지킬 조건)', <>왼쪽 <b>필터</b>의 범위, 차트 축의 <b>한계 슬라이더</b></>],
+            ['목적 (성능지수)', <>차트 위의 <b>Index</b> 에서 지수를 고르고 <b>M 임계값</b>을 올린다</>],
+            ['성능지수 여러 개', <><b>+ constraint</b> 로 조건을 더한다. 모두 함께 걸린다</>],
+            ['재료군이 차지하는 영역', <><b>Envelopes</b> 에서 분류 단계를 고른다</>],
+            ['후보 추리기', <>차트에서 <b>박스로 선택</b>한 뒤 Add all, 또는 표 머리의 <b>＋</b> 로 현재 쪽 전체를 담는다</>],
+            ['비교와 확인', <><b>Compare</b> 패널, Radar, CSV · PNG 내보내기, 상세 화면의 출처 링크</>],
+            ['두 목적이 맞설 때', <>차트 위의 <b>Pareto</b> 를 켠다(아래 절)</>],
+          ])}
 
           {/* R30 — Pareto frontier 섹션 신규 */}
           <H3>Pareto Frontier — 다목적 trade-off 외곽선</H3>
-          <Note tone="why" title="언제 쓰나요?">
-            "<b>무게는 가볍게 (ρ ↓) + 강도는 높게 (σy ↑)</b>" 같이 <b>두 목적이 충돌하는</b> 상황.
-            성능지수 M 하나로 줄세우면 한 축만 보지만, Pareto frontier 는 두 목적 모두 더 좋게 만들 수 있는 점이 <b>존재하지 않는</b> 재료들만 골라 외곽선을 그립니다.
-          </Note>
-
-          <p className="text-sm leading-relaxed mt-3">
-            <b>정의:</b> 어떤 후보 A 가 있을 때, "A 보다 ρ 가 작으면서 σy 가 같거나 크다" 거나 "ρ 가 같거나 작은데 σy 가 크다" 는 후보 B 가 <b>없으면</b> A 는 <b>Pareto 최적</b>. 모든 Pareto 최적 점을 연결한 곡선이 Pareto frontier 입니다.
-          </p>
+          <p className={P}>"가볍게"와 "강하게"처럼 두 목적이 서로 맞설 때가 있다. 성능지수 하나로 줄을 세우면 두 목적을 정해진 비율로 섞은 셈이 된다. 비율을 미리 정하기 어려우면 Pareto frontier 를 쓴다. <b>두 목적 모두에서 자기보다 나은 재료가 없는 재료</b>만 골라 이은 선이다.</p>
+          <p className={`${P} mt-2`}>예를 들어 가볍고 강한 재료를 찾는다고 하자. 재료 A 보다 가벼우면서 강도가 같거나 높은 재료 B 가 있다면 A 를 고를 까닭이 없다. 그런 B 가 하나도 없는 재료가 Pareto 최적이고, 이들을 이은 선이 Pareto frontier 다.</p>
 
           <GuideFigure id="ex-pareto" caption="그림 · 가볍고 강한 쪽의 외곽선 위에 있는 재료만 후보로 남는다. 이 앱에 실린 LPBF 금속의 밀도와 항복강도다. 회색 점은 그보다 가볍고 강한 재료가 따로 있고, 별표는 그런 재료가 없다. 별표끼리는 무게와 강도를 맞바꾼 관계라, 어느 쪽이 나은지는 설계가 정한다." />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-            <div className="rounded border border-amber-400/40 bg-amber-50/60 p-3">
-              <p className="font-semibold text-amber-800 mb-1">⭐ Frontier 위 재료의 의미</p>
-              <p className="text-sm leading-relaxed">"<b>두 목적 모두 동시에</b> 이 합금보다 더 좋게 만족하는 다른 후보가 <b>현재 풀에</b> 없다." → 후보로 남길 만함.</p>
-            </div>
-            <div className="rounded border border-border bg-card p-3">
-              <p className="font-semibold text-foreground mb-1">🔍 자동 방향 매핑</p>
-              <p className="text-sm leading-relaxed">앱이 X·Y 축 물성에 따라 <b>max/min 방향을 자동 결정</b>. 예: density·price·CTE 는 <b>min</b>, σy·E·HV·k·T_max 는 <b>max</b>. 토글 옆에 'X↑ Y↑' 형식으로 표시.</p>
-            </div>
-          </div>
-
           <div className="rounded-lg border border-border bg-card p-3 my-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">사용 흐름</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">앱에서 따라 하기</p>
             <ol className="list-decimal pl-5 text-sm space-y-1 leading-relaxed">
-              <li>차트 X / Y 축 선택 (예: X=density, Y=yield_strength)</li>
-              <li>좌측 필터로 후보 풀 좁히기 (예: Metal·LPBF·sy ≥ 200)</li>
-              <li>상단 <b>"Pareto"</b> 체크박스 ON → 골드 별표 + 라인 등장 ("N pts · X↓ Y↑" 정보 표시)</li>
-              <li>Frontier 위 별표 클릭 → 상세 popup → Compare 추가</li>
+              <li>차트의 X 축과 Y 축에 두 목적의 물성을 놓는다(예: X 는 Density, Y 는 Yield Strength).</li>
+              <li>왼쪽 필터로 후보의 범위를 먼저 좁힌다(예: 금속, LPBF, 항복강도 200 MPa 이상).</li>
+              <li>차트 위의 <b>Pareto</b> 를 켠다. 금색 별표와 선이 나타나고 옆에 별표의 수와 방향(X↓ Y↑)이 표시된다.</li>
+              <li>별표를 눌러 상세를 열고 Compare 에 담는다.</li>
             </ol>
           </div>
-
-          <Note tone="tip" title="Index 와의 차이">
-            <ul className="list-disc pl-5 space-y-1">
-              <li><b>Index (M = σy/ρ 등)</b>: 하나의 성능지수 임계값(M ≥ X) 으로 잘라 후보를 가른다. 두 목적의 trade-off 를 <b>일직선</b>으로 가정.</li>
-              <li><b>Pareto</b>: trade-off 가 <b>곡선</b> 일 때도 작동. 두 목적의 가중치가 명확하지 않을 때 유용 — frontier 위 후보를 모두 추리고 가공성·비용 등 다른 기준으로 최종 선택.</li>
-              <li>둘 다 켜면: Index 통과 + Pareto 위 = <b>가장 강한 후보</b>.</li>
-            </ul>
-          </Note>
-
-          <Note tone="warn" title="주의 사항">
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Pareto frontier 는 <b>현재 필터 통과 풀 안에서만</b> 계산. 풀을 좁히면 frontier 도 다시 그려짐.</li>
-              <li>방향이 자동 매핑되지만 <b>특수 응용</b> (예: 의료 임플란트 modulus 는 너무 높지 않아야 함) 에서는 의미가 달라질 수 있음 — 사용자가 판단.</li>
-              <li>Frontier 위 재료라도 가공성·내식·환경 규제 (RoHS) 까지 자동 반영 안 됨 — Compare 패널로 추가 검증.</li>
-            </ul>
-          </Note>
+          <ul className={UL}>
+            <li><b>방향은 앱이 정한다.</b> 밀도 · 가격 · 열팽창은 작을수록, 강도 · 탄성계수 · 경도 · 열전도도 · 사용 온도는 클수록 좋다고 본다. 임플란트처럼 탄성계수가 너무 높으면 안 되는 부품에서는 이 방향이 맞지 않으므로 직접 판단한다.</li>
+            <li><b>Index 와의 차이.</b> Index 는 성능지수 하나의 값으로 잘라 낸다. Pareto 는 두 목적의 비율을 정하지 않고 남길 만한 재료를 모두 보여 준다. 둘을 함께 켜면 지수를 통과하면서 외곽선 위에 있는 재료만 남는다.</li>
+            <li><b>지금 걸린 필터 안에서만 계산한다.</b> 필터를 바꾸면 선이 다시 그려진다.</li>
+            <li><b>두 물성만 본다.</b> 외곽선 위의 재료라도 가공성과 내식성, 규제 적합 여부는 Compare 패널과 상세 화면에서 따로 확인한다.</li>
+          </ul>
 
           {/* R64 — Ashby 인터랙션 상세 (modeBar, box select, slider). 차트 사용 흐름. */}
           <H3>차트 인터랙션 빠른 참조</H3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">동작</th><th className="p-2 font-semibold">방법</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
-                <tr><td className="p-2 font-medium">확대</td><td className="p-2">마우스 휠 (위/아래) — 차트 위 어디든 가능</td></tr>
-                <tr><td className="p-2 font-medium">초기화</td><td className="p-2">차트 더블클릭 또는 modeBar 의 <b>Reset axes</b></td></tr>
-                <tr><td className="p-2 font-medium">패닝(이동)</td><td className="p-2">modeBar 의 <b>Pan</b> 선택 후 드래그</td></tr>
-                <tr><td className="p-2 font-medium">박스 선택</td><td className="p-2">modeBar <b>Box Select</b> → 영역 드래그 → 좌측 하단 "Add all" 또는 "→ Filter"</td></tr>
-                <tr><td className="p-2 font-medium">점 정확 위치</td><td className="p-2">modeBar <b>Toggle Spike Lines</b> — 점 hover 시 X·Y 가이드 라인</td></tr>
-                <tr><td className="p-2 font-medium">PNG 저장</td><td className="p-2">modeBar 좌측 <b>Download plot as PNG</b> (1000×700, scale 2)</td></tr>
-                <tr><td className="p-2 font-medium">Index 임계 조정</td><td className="p-2">빨간 실선 (Index line) <b>드래그</b> → M 임계값 실시간 변경</td></tr>
-                <tr><td className="p-2 font-medium">Envelope 토글</td><td className="p-2">상단 <b>Envelopes</b> 의 category / class / family 중 선택. Show 토글로 ON/OFF.</td></tr>
-                <tr><td className="p-2 font-medium">축 변경</td><td className="p-2">상단 <b>X / Y</b> 드롭다운에서 물성 선택. Log / Linear 토글.</td></tr>
-              </tbody>
-            </table>
-          </div>
+          {tbl(['하고 싶은 일', '방법'], [
+            ['확대 · 축소', '차트 위에서 마우스 휠을 굴린다'],
+            ['처음 범위로', <>차트를 두 번 누르거나 차트 오른쪽 위 도구 막대의 <b>Reset axes</b></>],
+            ['옮기기', <>도구 막대의 <b>Pan</b> 을 고르고 끈다</>],
+            ['여러 점 고르기', <>도구 막대의 <b>Box Select</b> 로 영역을 끈 뒤 "Add all" 또는 "→ Filter"</>],
+            ['점의 정확한 값', <>도구 막대의 <b>Toggle Spike Lines</b> 를 켜면 점에서 두 축으로 안내선이 그어진다</>],
+            ['그림으로 저장', <>도구 막대의 <b>Download plot as PNG</b></>],
+            ['지수 임계값 바꾸기', '빨간 실선을 끌면 M 임계값이 바로 바뀐다'],
+            ['재료군 영역 켜고 끄기', <>차트 위의 <b>Envelopes</b></>],
+            ['축 바꾸기', <>차트 위의 <b>X</b> · <b>Y</b> 목록에서 물성을 고른다. 로그와 선형 눈금을 바꿀 수 있다</>],
+          ])}
 
           {/* R64 — Compare 패널 활용 흐름. */}
           <H3>Compare 패널 활용 흐름</H3>
-          <p className="text-sm leading-relaxed">차트·표에서 좁힌 후보를 모아 <b>객관적으로 비교 → 1 ~ 3 후보로 선정 → 데이터시트 검증</b> 까지 한 패널 안에서.</p>
-          <div className="overflow-x-auto mt-2">
-            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
-              <thead className="bg-muted/50 text-left"><tr><th className="p-2 font-semibold">단계</th><th className="p-2 font-semibold">동작</th></tr></thead>
-              <tbody className="[&>tr]:border-t [&>tr]:border-border align-top">
-                <tr><td className="p-2 font-medium">① 후보 추가</td><td className="p-2">표 row 의 <b>＋</b> 체크박스 · 헤더 ＋ 로 페이지 전체 (최대 500) · Ashby 박스선택 후 "Add all" · Cards 의 ＋ 도 동일.</td></tr>
-                <tr><td className="p-2 font-medium">② Compare 패널 열기</td><td className="p-2">우상단 <b>Compare (N)</b> 클릭 · 배너의 "Compare (N)" 단축버튼</td></tr>
-                <tr><td className="p-2 font-medium">③ 컬럼 선택</td><td className="p-2">좌상단 <b>Columns</b> → 비교할 물성 multi-select (default: ρ·σy·UTS·El·E·HV·price·total_cost·popularity)</td></tr>
-                <tr><td className="p-2 font-medium">④ 정렬·필터</td><td className="p-2">컬럼 헤더 클릭으로 정렬 · 가로 막대 = 그 컬럼 최댓값 대비 비율 시각화</td></tr>
-                <tr><td className="p-2 font-medium">⑤ Radar 오버레이</td><td className="p-2">상단 <b>Radar</b> 토글 (≤20 alloy). 축 6개 선택 + 정규화 base (Compare set / 패밀리 / 카테고리) 토글. legend 클릭 = focus mode.</td></tr>
-                <tr><td className="p-2 font-medium">⑥ 신뢰도 확인</td><td className="p-2">각 셀의 <b>confidence dot</b> 색 — measured / handbook / class / derived. detail 팝업으로 출처 확인.</td></tr>
-                <tr><td className="p-2 font-medium">⑦ Export</td><td className="p-2"><b>CSV</b> (열 헤더 + 행 typical), <b>PNG</b> (Radar 차트 캡처). 결과를 보고서 / 회의 자료로.</td></tr>
-                <tr><td className="p-2 font-medium">⑧ 최종 검증</td><td className="p-2">상위 1~3 후보의 <b>출처 URL</b> 직접 방문 → 측정 조건 (heat treatment, build direction) 확인 후 시험 발주.</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p className={P}>차트와 표에서 좁힌 후보를 한자리에 놓고 견준 뒤, 한두 개로 줄여 데이터시트를 확인하는 순서다.</p>
+          {tbl(['단계', '하는 일'], [
+            ['① 후보 담기', <>표의 각 줄 앞에 있는 <b>＋</b>, 표 머리의 ＋(현재 쪽 전체), 차트의 박스 선택 뒤 "Add all", 카드의 ＋</>],
+            ['② 패널 열기', <>오른쪽 위의 <b>Compare</b> 단추(담은 수가 함께 보인다)</>],
+            ['③ 견줄 물성 고르기', <>패널의 <b>Columns</b>. 처음에는 밀도 · 항복강도 · 인장강도 · 연신율 · 탄성계수 · 경도 · 가격이 들어 있다</>],
+            ['④ 줄 세우기', '열 머리를 누르면 그 물성으로 정렬된다. 가로 막대는 그 열에서 가장 큰 값에 대한 비율이다'],
+            ['⑤ 한눈에 겹쳐 보기', <><b>Radar</b> 를 켜면 여섯 축에 재료를 겹쳐 그린다. 축과 기준 집단을 바꿀 수 있다</>],
+            ['⑥ 값의 근거 보기', '숫자 앞의 색 점이 근거의 종류다(실측 · 핸드북 · 재료군 추정 · 유도). 이름을 눌러 상세에서 출처를 연다'],
+            ['⑦ 내보내기', <><b>CSV</b> 는 값과 범위, 근거를 표로 내보낸다. <b>PNG</b> · <b>PDF</b> 는 화면을 그대로 저장한다</>],
+            ['⑧ 마지막 확인', '남은 한두 재료의 출처 주소를 직접 열어 열처리 상태와 시편 방향을 확인한 뒤에 시험을 맡긴다'],
+          ], ['w-[24%]'])}
 
           {/* R66 B — Ashby 깊은 학습 + 외부 링크 */}
           <H3>더 배울 곳</H3>
-          <Note tone="info" title="📚 더 학습 — 외부 자료">
+          <Note tone="info" title="더 배울 곳">
             <ul className="list-disc pl-5 space-y-1 text-sm">
-              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Material selection</ExtLink> — Ashby 방법 개요와 차트의 구조</li>
-              <li><ExtLink href="https://www.doitpoms.ac.uk/tlplib/index.php">DoITPoMS (Cambridge): Materials selection</ExtLink> — interactive Ashby 차트 학습</li>
-              <li><ExtLink href="https://ocw.mit.edu/search/?d=Materials%20Science%20and%20Engineering&s=department_course_numbers.sort_coursenum">MIT OCW 3.094 Materials in Human Experience</ExtLink> — 재료의 사회·역사·기술 통합 강의</li>
-              <li>M. F. Ashby, <i>Materials Selection in Mechanical Design</i> (4th/5th ed.) — 표준 교과서. <ExtLink href="https://www.elsevier.com/books/materials-selection-in-mechanical-design/ashby/978-0-08-100599-6">Elsevier 페이지</ExtLink></li>
+              <li>M. F. Ashby, <i>Materials Selection in Mechanical Design</i> — 이 방법의 원전이 되는 교과서. <ExtLink href="https://www.elsevier.com/books/materials-selection-in-mechanical-design/ashby/978-0-08-100599-6">Elsevier 페이지</ExtLink></li>
+              <li><ExtLink href="https://en.wikipedia.org/wiki/Material_selection">Wikipedia: Material selection</ExtLink> — 방법의 개요와 차트의 구조</li>
+              <li><ExtLink href="https://www.doitpoms.ac.uk/tlplib/index.php">DoITPoMS (Cambridge): Materials selection</ExtLink> — 차트를 직접 움직여 보며 배우는 강좌</li>
             </ul>
           </Note>
   </>);

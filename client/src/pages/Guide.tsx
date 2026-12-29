@@ -504,9 +504,9 @@ export default function Guide() {
           id="ch3"
           title="용도와 환경으로 후보 family 찾기"
           learn={[
-            '도메인 (구조·고온·내식·전기·내마모·생체) → 우선 검토 family 30초 매핑',
-            '환경 조건 (부식·고온·저온·방사선·마모) 별 적합 합금 + 회피 합금',
-            '“어디서 시작할지” 모를 때 첫 후보군 4-5개로 좁히는 도구',
+            '부품이 해야 할 일(가볍게 · 높은 온도 · 내식 · 전도 · 내마모)에서 먼저 볼 재료군을 고른다',
+            '부품이 놓이는 환경(바닷물 · 산 · 고온 · 저온 · 수소)에서 맞는 재료와 피할 재료를 가른다',
+            '어디서 시작할지 모를 때 후보 재료군을 네다섯 개로 좁힌다',
           ]}
         >
           {() => ch3Body()}
@@ -572,9 +572,9 @@ export default function Guide() {
           id="ch8"
           title="흔한 설계 실수 10선 — 실패에서 배우기"
           learn={[
-            '강도·인성 trade-off 무시, 표면 거칠기 영향, 노치 효과 같은 빈번한 실수',
-            '갈바닉 부식·H 취화 등 환경 간섭 무시 사례',
-            'AM 빌드 방향·용접성·표준 적합성 누락',
+            '강도만 보고 인성 · 표면 · 노치를 빠뜨리면 어떻게 망가지는지',
+            '갈바닉 부식, 수소 취화, 낮은 온도처럼 환경이 만드는 파손',
+            'LPBF 의 방향과 용접, 추정값을 실측값처럼 쓰는 실수',
           ]}
         >
           {() => ch8Body()}
@@ -583,15 +583,16 @@ export default function Guide() {
         <Chapter
           n={9}
           id="ch9"
-          title="재료 family 기본론 (Steel · Al · Ti · Ni · Cu · KS 강종)"
+          title="재료 기본기와 재료군 — 결정 · 강화 · 열처리, 금속과 비금속"
           learn={[
-            '강(Steel) — AISI/SAE 4-digit numbering, 4단계 열처리, Stainless 5 family',
-            '알루미늄 — Wrought 4-digit + Temper code (F/O/H/T/W), Aging(시효) 석출상',
-            '타이타늄 — β-transus, α/β/α+β 5 family, MA/BA/STA 모드',
-            '니켈 슈퍼합금 — γ/γ\'/γ″ 강화, TCP phase 회피, coating',
-            '구리 — UNS·JIS·KS 매핑, temper code, 부식 환경 분류',
-            '한국 KS 강종 — Hyundai Steel + POSCO 카탈로그 정리',
+            '금속의 결정 구조 세 가지와, 강하게 만드는 네 가지 방법',
+            '상태도로 열처리가 왜 되는지 이해한다',
+            '강 · 알루미늄 · 티타늄 · 니켈 · 구리 합금의 이름과 상태 기호를 읽는다',
+            '재료군마다 왜 쓰고 어디가 약한지',
+            '한국 KS 강종 기호 읽는 법',
+            '폴리머 · 세라믹 · 복합재가 금속과 다른 점',
           ]}
+          prereq={<>Ch.1 의 물성 이름을 알고 오면 됩니다. 화학과 물리는 고등학교 수준이면 충분합니다.</>}
         >
           {() => ch9Body()}
         </Chapter>
@@ -724,10 +725,10 @@ export default function Guide() {
           id="ch19"
           title="데이터시트와 앱 데이터 읽기 — 신뢰도 · 출처 · FAQ"
           learn={[
-            '값은 “대표값 + 범위”이며 조건에 따라 달라진다',
-            'confidence 4 라벨 (measured / handbook / class / derived) 의미',
-            'datasheet typical · minimum · A-basis · B-basis 의 차이',
-            '데이터 출처 (ASM · MMPDS · vendor) 어디서 어디까지 + 첫 사용자 FAQ',
+            '값은 대표값과 범위이며 조건에 따라 달라진다',
+            '값의 근거 표시(실측 · 핸드북 · 재료군 추정 · 유도)를 읽는 법',
+            '데이터시트의 대표값 · 규격 최소값 · A-basis · B-basis 가 어떻게 다른지',
+            '이 앱의 값이 어느 자료에서 왔는지와 자주 묻는 질문',
           ]}
         >
           {() => ch19Body()}
