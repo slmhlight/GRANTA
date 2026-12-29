@@ -15,7 +15,7 @@
  */
 
 import { useState, useMemo, useCallback } from 'react';
-import { propValue, type Material } from '@/lib/materials';
+import { compareValue, type Material } from '@/lib/materials';
 import { parseCompositionRange, getRangeValue } from '@/lib/composition-parser';
 import { applyQuery, parseQuery } from '@/lib/query-dsl';
 // R157b — fuzzyContains → lib/fuzzy-search.ts 로 이동.
@@ -29,6 +29,7 @@ import { matchesAuthority, authorityRank } from '@/lib/source-authority';
 import { passesCorrosionEnv } from '@/lib/corrosion-guidance';
 import { matchesAnyProcessGroup } from '@/lib/process-groups';
 import { RANGE_FILTERS } from '@/lib/range-filters';
+import { groupOf, nameQueryOf } from '@/lib/search-terms';
 
 // Re-export for backward compat (Home / ScenarioDialog / 다른 consumer).
 export { DEFAULT_FILTERS, type FilterState };
@@ -41,9 +42,9 @@ export function fuzzyContainsExport(text: string, q: string): boolean {
   return fuzzyContains(text, q);
 }
 
-/** 물성 값이 [lo, hi] 안에 있는가 — 값은 공용 리더(propValue)로 읽는다. 값 없음은 탈락. */
+/** 물성 값이 [lo, hi] 안에 있는가 — 값은 비교용 리더(compareValue)로 읽는다: 경도는 HV 축, 나머지는 propValue 와 같다. 값 없음은 탈락. */
 export function passesRange(m: Material, prop: keyof Material, range: readonly [number, number]): boolean {
-  const v = propValue(m, prop as string);
+  const v = compareValue(m, prop as string);
   return v !== null && v >= range[0] && v <= range[1];
 }
 
@@ -53,7 +54,7 @@ export function passesRange(m: Material, prop: keyof Material, range: readonly [
  */
 /** AUD R09 — 마지막 텍스트 검색의 매칭 등급·필드 (id → {rank, field}). applyBaseFilters 가 검색이 있을 때마다 다시 채운다.
  *  정렬(기본 정렬일 때 관련도 우선)과 표시("이름/별칭/UNS 중 어디가 맞았나")가 읽는다 — 데이터에 파생 필드를 심지 않는다. */
-export const searchRank = new Map<string, { rank: number; field: 'name' | 'alias' | 'uns' }>();
+export const searchRank = new Map<string, { rank: number; field: 'name' | 'alias' | 'uns' | 'group' }>();
 
 export function applyBaseFilters(materials: Material[], filters: FilterState): Material[] {
   let result = materials;
@@ -70,7 +71,9 @@ export function applyBaseFilters(materials: Material[], filters: FilterState): M
   //         + meta.applications + composition keys + spec id (10가지 field 검색)
   //   현재: name + aliases (+ R226h UNS 정규 코드). 다른 field 는 filter 또는 DSL query 사용.
   if (filters.search.trim()) {
-    const q = filters.search.toLowerCase().trim();
+    /* 재료군 · 공정 낱말('알루미늄' · 'stainless' · 'lpbf')이면 그 군의 재료도 함께 보인다. 한글로 부르는 합금 이름은 영문으로 바꿔 찾는다(lib/search-terms). */
+    const q = nameQueryOf(filters.search);
+    const inGroup = groupOf(filters.search);
     /* AUD R09 — 등급 매칭: 이름 정확 일치 > 별칭/UNS 정확 > 구분자 제거 > 부분수열(문자 질의만). 등급은 searchRank 에 남겨
        정렬(기본 정렬일 때 관련도 우선)과 표시("어느 필드가 맞았는가")에 쓴다. */
     const ranked: Material[] = [];
@@ -78,9 +81,12 @@ export function applyBaseFilters(materials: Material[], filters: FilterState): M
       const rn = fuzzyRank(m.name.toLowerCase(), q);
       const ra = Math.min(...(m.aliases || []).map(a => { const r = fuzzyRank(a.toLowerCase(), q); return r < 0 ? 9 : r; }), 9);
       const ru = Math.min(...(m.uns || []).map(u => { const r = fuzzyRank(u.toLowerCase(), q); return r < 0 ? 9 : r; }), 9);   // R226h/P3-8 — UNS 정규 코드 검색 ("N07718")
-      const best = Math.min(rn < 0 ? 9 : rn, ra, ru);
+      const named = Math.min(rn < 0 ? 9 : rn, ra, ru);
+      /* 재료군 낱말로 찾았으면 그 군의 재료가 먼저다 — 'aluminum' 에 알루미늄 청동이 알루미늄 합금보다 앞서면 안 된다. */
+      const member = !!inGroup?.(m);
+      const best = member ? 0 : inGroup && named <= 1 ? 1 : named;
       if (best === 9) continue;
-      const field = (rn >= 0 && rn <= Math.min(ra, ru)) ? 'name' : ra <= ru ? 'alias' : 'uns';
+      const field = member && named > 1 ? 'group' : (rn >= 0 && rn <= Math.min(ra, ru)) ? 'name' : ra <= ru ? 'alias' : 'uns';
       searchRank.set(m.id, { rank: best, field });
       ranked.push(m);
     }
@@ -268,8 +274,8 @@ export function useMaterialFilter(materials: Material[]) {
       }
       /* 숫자 물성도 같은 리더로 읽는다 — 평면값만 보면 ranges 에만 값이 있는 재료가
          정렬 방향과 무관하게 바닥(값 없음)으로 밀렸다. 값 없음이 마지막인 규칙은 유지. */
-      const an = propValue(a, sortKey as string);
-      const bn = propValue(b, sortKey as string);
+      const an = compareValue(a, sortKey as string);
+      const bn = compareValue(b, sortKey as string);
       if (an !== null || bn !== null) {
         if (an === null) return 1;
         if (bn === null) return -1;
@@ -328,7 +334,7 @@ export function useMaterialFilter(materials: Material[]) {
       }
       let lo = Infinity, hi = -Infinity;
       for (const m of s) {
-        const v = propValue(m, def.prop as string);
+        const v = compareValue(m, def.prop as string);
         if (v === null) continue;
         if (v < lo) lo = v;
         if (v > hi) hi = v;

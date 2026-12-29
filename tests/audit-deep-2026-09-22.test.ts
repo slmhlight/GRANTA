@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Material } from '@/lib/materials';
-import { comparableOnHV, hardnessScale } from '@/lib/materials';
+import { compareValue, hardnessEstimate, hardnessScale } from '@/lib/materials';
 import { buildMaterialsCSV } from '@/lib/csv-export';
 import { queryNeedsFullData, filterNeedsFullData, DEFAULT_FILTERS } from '@/lib/filter-state';
 import { normFormula, fuzzyRank } from '@/lib/fuzzy-search';
@@ -76,11 +76,24 @@ describe('AUD-3 D03 — 경도는 값과 척도를 함께 읽는다', () => {
     const slimById = new Map(SLIM.map((s) => [s.id, s]));
     for (const m of hb) expect(slimById.get(m.id)?.hardness_scale, m.id).toBe(hardnessScale(m));
   });
-  it('HV 축 비교에서 제외된다 (Ashby·수치 검색이 같은 판정을 쓴다)', () => {
-    for (const m of hb) expect(comparableOnHV(m, 'hardness'), m.id).toBe(false);
+  it('비교할 때는 HV 로 어림한 값을 쓴다 (정렬·필터·Ashby·수치 검색이 같은 리더를 쓴다)', () => {
+    /* 원 스케일 숫자를 HV 로 읽으면 Ti-6Al-4V 38 HRC 가 알루미늄보다 무르게 정렬되고 '경도 300 이상' 필터에서 빠진다. */
+    for (const m of hb.filter((x) => hardnessScale(x) !== 'Shore D')) {
+      const est = hardnessEstimate(m);
+      expect(est, `${m.id} ${m.name} — HV 로 어림하지 못했다`).not.toBeNull();
+      expect(compareValue(m, 'hardness'), m.id).toBe(est!.hv);
+      expect(est!.exact, `${m.id} — 표 안의 값이면 빌드에서 HV 로 실렸어야 한다`).toBe(false);
+      expect(est!.min).toBeLessThanOrEqual(est!.hv);
+      expect(est!.max).toBeGreaterThanOrEqual(est!.hv);
+    }
+    const of = (name: string) => hardnessEstimate(ALL.find((m) => m.name === name)!);
+    expect(of('AISI 304 — Annealed (Wrought)')).toMatchObject({ hv: 162, scale: 'HRB', value: 84, table: 'ASTM E140-12b Table 2' });
+    expect(of('Ti-6Al-4V Grade 5 (AM) — HIP')).toMatchObject({ hv: 354, min: 336, max: 372, table: 'ASTM E140-12b Table 1' });
+    expect(of('AA 1050 — Annealed')).toMatchObject({ hv: 24, scale: 'HB', table: 'ASTM E140-12b Table 9' });
     const hv = ALL.find((m) => hardnessScale(m) === 'HV' && rg(m, 'hardness')?.typical != null)!;
-    expect(comparableOnHV(hv, 'hardness')).toBe(true);
-    expect(comparableOnHV(hb[0], 'yield_strength'), '경도 외 물성은 척도 제한 없음').toBe(true);
+    expect(hardnessEstimate(hv), 'HV 로 실린 값은 어림하지 않는다').toBeNull();
+    expect(compareValue(hv, 'hardness')).toBe(rg(hv, 'hardness')!.typical);
+    expect(compareValue(hb[0], 'yield_strength'), '경도 외 물성은 그대로').toBe(rg(hb[0], 'yield_strength')?.typical ?? null);
   });
   it('CSV 는 값 옆에 척도 열을 둔다 — HB 값이 HV 열에 들어가지 않는다', () => {
     const csv = buildMaterialsCSV(hb.slice(0, 3));
@@ -90,6 +103,7 @@ describe('AUD-3 D03 — 경도는 값과 척도를 함께 읽는다', () => {
     expect(header).not.toContain('Hardness (HV)');
     const scaleIdx = header.indexOf('Hardness Scale');
     for (const row of csv.split('\n').slice(1)) expect(row.split(',')[scaleIdx]).not.toBe('HV');
+    expect(header[scaleIdx + 1], '척도 열 다음에 HV 어림값 열').toBe('Hardness HV (estimated)');
   });
 });
 

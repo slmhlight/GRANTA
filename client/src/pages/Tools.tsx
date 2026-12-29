@@ -295,7 +295,8 @@ function KtCalc() {
               <p className="text-[11px] font-sans mt-1 leading-snug">r = 0 인 완전한 날카로운 모서리는 탄성해가 <b>특이점</b>이라 유한한 K<sub>t</sub> 가 없습니다 (어떤 상수도 근거가 없음). 실제 설계에는 반드시 유한 반경을 주고 "필렛 라운드" 로 계산하세요 — r 이 작을수록 K<sub>t</sub> 가 급증합니다.</p>
             </>
           ) : (
-            <>K<sub>t</sub> ≈ <b className="text-base">{kt.toFixed(2)}</b>{shape === 'fillet' && <p className="text-[11px] font-sans mt-1 text-muted-foreground">가는 쪽 d 로 구한 공칭응력에 곱합니다. Peterson 도표의 맞춤식입니다.</p>}</>
+            <>K<sub>t</sub> ≈ <b className="text-base">{kt.toFixed(2)}</b>{shape === 'fillet' && <p className="text-[11px] font-sans mt-1 text-muted-foreground">가는 쪽 d 로 구한 공칭응력에 곱합니다. Peterson 도표의 맞춤식입니다.</p>}
+              {shape === 'hole' && <p className="text-[11px] font-sans mt-1 text-muted-foreground" data-testid="kt-hole-basis">이 값은 <b>구멍을 뺀 단면</b>의 응력 σ = F ÷ ((w − d) · t) 에 곱합니다(Heywood 식 2 + (1 − d/w)³). 구멍을 무시한 전체 폭의 응력 F ÷ (w · t) 에 곱할 값은 <b>{(kt / (1 - d / w)).toFixed(2)}</b> 입니다.</p>}</>
           )}
         </div>
       )}
@@ -788,7 +789,7 @@ const TOOL_GROUPS: Array<{ id: string; title: string; lead: string; tools: ToolD
     ],
   },
   {
-    id: 'test', title: '시험·결함 판정', lead: '재 값으로 합격을 말할 수 있는지, 남은 결함이 위험한지', tools: [
+    id: 'test', title: '시험·결함 판정', lead: '잰 값으로 합격을 말할 수 있는지, 남은 결함이 위험한지', tools: [
       { id: 'stats', name: '시편 통계와 합격 판정', when: '인장 시편 몇 개로 어디까지 말할 수 있는지 볼 때', term: { slug: 'witness-coupon', label: '증인 시편' }, card: () => <SampleStats /> },
       { id: 'archimedes', name: '아르키메데스 밀도', when: '공기·물속 질량으로 상대밀도를 구할 때', term: { slug: 'relative-density', label: '상대밀도' }, card: () => <Archimedes /> },
       { id: 'defect', name: '결함 크기 → 피로한도', when: '가장 큰 기공이 피로를 얼마나 깎는지 볼 때', term: { slug: 'fatigue-limit', label: '피로한도' }, card: () => <DefectFatigue /> },

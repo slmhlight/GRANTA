@@ -4,6 +4,7 @@
  */
 
 import type { LiteratureRecord } from './am-literature';
+import { estimateHV } from './hardness-convert';
 
 export interface Material {
   id: string;
@@ -279,7 +280,7 @@ export const MECHANICAL_PROPERTIES: PropertyMeta[] = [
   { key: 'uts', label: 'UTS', unit: 'MPa', description: 'Ultimate Tensile Strength', group: 'mechanical' },
   { key: 'elongation', label: 'Elongation', unit: '%', description: 'Elongation at break', group: 'mechanical' },
   { key: 'modulus', label: "Young's Modulus", unit: 'GPa', description: 'Elastic modulus', group: 'mechanical' },
-  { key: 'hardness', label: 'Hardness', unit: 'HV', description: 'Vickers hardness. 원자료가 Brinell/Rockwell 이면 ASTM E140-12b 표로 HV 환산(range.source_scale·conversion 에 기록); 표 밖 값은 환산하지 않고 원 스케일(HB 등)로 표기.', group: 'mechanical' },
+  { key: 'hardness', label: 'Hardness', unit: 'HV', description: 'Vickers hardness. 원자료가 Brinell/Rockwell 이면 ASTM E140-12b 표로 HV 환산(range.source_scale·conversion 에 기록); 표 밖 값은 원 스케일(HB 등)로 표기하고, 정렬·필터·차트에서는 가까운 표로 어림한 HV 로 견준다.', group: 'mechanical' },
   { key: 'fatigue_strength', label: 'Fatigue Strength', unit: 'MPa', description: 'Fatigue limit (R=-1)', group: 'mechanical' },
   { key: 'impact_strength', label: 'Impact Strength', unit: 'J', description: 'Charpy impact energy', group: 'mechanical' },
   // R56-fix #1: Sprint 4 C2 KIC 데이터를 UI 에서 사용 가능하도록 entry 추가.
@@ -557,14 +558,11 @@ function flatNumber(m: Material, key: string): number | null {
 /** 물성 대표값 — ranges.typical 우선, 없으면 top-level 평면값. */
 /* AUD-3 D03 (2026-09-22) — 경도 값의 척도. 환산표(ASTM E140) 밖이라 HV 로 바꾸지 않고 원 스케일로 남긴 값이 있다
  * (알루미늄·Ti 등 20 entry, HB). 숫자만 읽는 소비자(CSV·수치 검색·Ashby 축)가 HV 와 섞지 않도록 한 곳에서 읽는다.
+ * 비교하는 소비자는 compareValue 를 쓴다 — 원 스케일 값을 HV 로 어림해 같은 축에 놓는다.
  * slim 인덱스에는 `hardness_scale`(HV 가 아닐 때만), 샤드에는 `ranges.hardness.scale` 로 실린다. */
 export function hardnessScale(m: Material): string {
   const r = (m.ranges as Record<string, { scale?: string } | undefined> | undefined)?.hardness;
   return r?.scale || (m as { hardness_scale?: string }).hardness_scale || 'HV';
-}
-/** 물성 값이 HV 축에서 비교 가능한가 — 경도만 척도를 따지고, 나머지는 항상 true. */
-export function comparableOnHV(m: Material, key: string): boolean {
-  return key !== 'hardness' || hardnessScale(m) === 'HV';
 }
 
 export function propValue(m: Material, key: string): number | null {
@@ -584,6 +582,27 @@ export function propBound(m: Material, key: string, side: 'min' | 'max'): number
   return (typeof b === 'number' && isFinite(b)) ? b : propValue(m, key);
 }
 
+/** HV 가 아닌 경도(HB·HRB·HRC)를 HV 로 어림한 값과 근거. HV 로 실린 값이거나 어림할 표가 없으면 null. */
+export interface HardnessEstimate { hv: number; min: number; max: number; scale: string; value: number; table: string; exact: boolean }
+export function hardnessEstimate(m: Material): HardnessEstimate | null {
+  const scale = hardnessScale(m), value = propValue(m, 'hardness');
+  if (scale === 'HV' || value == null) return null;
+  const sub = m.subcategory ?? '', est = estimateHV(sub, scale, value);
+  if (!est) return null;
+  const end = (side: 'min' | 'max') => estimateHV(sub, scale, propBound(m, 'hardness', side) ?? value)?.hv ?? est.hv;
+  return { ...est, min: Math.min(end('min'), est.hv), max: Math.max(end('max'), est.hv), scale, value };
+}
+
+/** 비교용 값 — 정렬·범위 필터·차트 축·수치 검색이 읽는다. 경도만 HV 축으로 맞추고(HV 가 아니면 어림값, 어림할 수 없으면 null) 나머지는 propValue 와 같다. */
+export function compareValue(m: Material, key: string): number | null {
+  if (key !== 'hardness' || hardnessScale(m) === 'HV') return propValue(m, key);
+  return hardnessEstimate(m)?.hv ?? null;
+}
+export function compareBound(m: Material, key: string, side: 'min' | 'max'): number | null {
+  if (key !== 'hardness' || hardnessScale(m) === 'HV') return propBound(m, key, side);
+  return hardnessEstimate(m)?.[side] ?? null;
+}
+
 export function formatValue(val: number | string | null | undefined, decimals = 1): string {
   if (val === null || val === undefined) return '—';
   if (typeof val === 'string') return val;
@@ -595,7 +614,7 @@ export function formatValue(val: number | string | null | undefined, decimals = 
  *  평면값만 보면 ranges 에만 값이 있는 재료(UHTC 의 T_max 2200~3000 등)가 경계 밖으로 밀려 슬라이더로 도달할 수 없었다. */
 export function getPropertyRange(materials: Material[], key: keyof Material): [number, number] {
   const values = materials
-    .map(m => propValue(m, key as string))
+    .map(m => compareValue(m, key as string))
     .filter((v): v is number => v !== null && v > 0);
   if (values.length === 0) return [0, 100];
   return [Math.min(...values), Math.max(...values)];

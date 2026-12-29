@@ -1902,6 +1902,11 @@
    "basis": "저장값 795/965·16% 는 어느 한 행도 아니었다 — 항복·인장은 H1100 최소값(115/140 ksi), 연신은 H1150 최소값(16%)이 섞여 있었다. Carpenter H 1150 대표값 행으로 (ASTM A564/AMS 5643 최소값은 min_spec 축으로 병기).",
    "src": "Carpenter Technology — Custom 630 (17-4) datasheet, Typical room temperature mechanical properties (봉재): H 1150 126/144 ksi (869/993 MPa) · El 20% · RA 60% · HRC 33 / HB 311 · https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20630%20(17-4%20PH).pdf · [경도 스케일] HRC 33 → HV (ASTM E140-12b Table 1)"
   },
+  "MET-0822": {
+   "uts": 1237,
+   "basis": "원자료(CSV)에 인장강도가 0 으로 비어 있었다. 이 항목의 제조사 두 곳의 as-built 인장강도가 1200~1263 MPa 로 모여 있어 SLM Solutions 30 µm 가로 방향 값으로 채운다. 항복 · 연신 · 경도는 원자료 값 그대로이며 두 데이터시트의 as-built 값(항복 778~1025 MPa · 연신 11~17 % · 318~373 HV)과 맞지 않는다.",
+   "src": "SLM Solutions Material Data Sheet Stainless Steel 15-5PH / 1.4545 (190903), As-built, 30 µm: Rm 1237 ± 6 (H) · 1206 ± 66 (V) MPa, 50 µm 1263 · 1202, 60 µm 1247 · 1205 · https://web.archive.org/web/2021/https://www.slm-solutions.com/fileadmin/Content/Powder/MDS/MDS_Fe-Alloy_15-5PH_0919_EN.pdf · 교차: EOS StainlessSteel PH1 (M 290, 20 µm) as built Rm 1200 ± 50 MPa · https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/stainlesssteel/ss-ph1-m290_material_data_sheet_07-22_en.pdf"
+  },
   "MET-0821": {
    "yield_strength": 1276,
    "uts": 1378,

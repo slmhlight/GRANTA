@@ -9,7 +9,7 @@ import { useT, useLang, useL } from '@/lib/i18n';
 import { X, SlidersHorizontal, ArrowUp, ArrowDown, Download, FileImage, Hexagon, Table as TableIcon, ChevronDown, ChevronUp, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuCheckboxItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
-import { propValue, propBound, propRange } from '@/lib/materials';
+import { compareValue, compareBound, hardnessEstimate, propRange } from '@/lib/materials';
 import type { Material, PropertyRange } from '@/lib/materials';
 import { ALL_NUMERIC_PROPERTIES } from '@/lib/materials';
 import { familyColor, propColor, CONFIDENCE, CONFIDENCE_ORDER, type ConfidenceLevel } from '@/lib/material-colors';
@@ -45,8 +45,14 @@ const WEIGHT_FACTORS: { key: WeightKey; label: string; en: string }[] = [
 const LOWER_IS_BETTER = new Set(['density', 'price_per_kg', 'price_per_cm3', 'delivered_price_per_kg', 'total_cost_estimate', 'machining_cost_factor', 'ht_cost_factor']);
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 2 : 1));
 /* 물성 읽기는 lib/materials 의 공용 리더 하나로 — 구현이 갈라져 있던 동안 표·카드는
-   평면값을, 이 비교판은 ranges 를 읽어 같은 재료가 화면마다 다른 숫자로 보였다. */
-const typOf = propValue;
+   평면값을, 이 비교판은 ranges 를 읽어 같은 재료가 화면마다 다른 숫자로 보였다. 비교판은 재료끼리 견주는 자리라
+   비교용 리더를 쓴다 — 경도는 HV 축이고, HB·HRB·HRC 로 실린 값은 HV 로 어림해 ≈ 로 표시한다. */
+const typOf = compareValue;
+/** HV 로 어림한 경도의 원자료 표기 — '84 HRB → ASTM E140-12b Table 2'. 어림값이 아니면 null. */
+const hvSource = (m: Material, k: string): string | null => {
+  const e = k === 'hardness' ? hardnessEstimate(m) : null;
+  return e ? `${e.value} ${e.scale} → ${e.table}` : null;
+};
 
 type Sort = { key: string; dir: 'asc' | 'desc' } | null;
 
@@ -68,11 +74,14 @@ export function compareCsv(materials: Material[], props: { key: string | number 
       const k = p.key as string;
       const r = propRange(m, k);
       const c = r?.confidence ? CONFIDENCE[r.confidence] : null;
-      const v = num(k, propValue(m, k));
-      return v === '' ? ['', '', '', '', ''] : [v, num(k, propBound(m, k, 'min')), num(k, propBound(m, k, 'max')), r?.n ? String(r.n) : '', c ? (ko ? c.label : c.labelEn) : ''];
+      const v = num(k, compareValue(m, k));
+      return v === '' ? ['', '', '', '', ''] : [v, num(k, compareBound(m, k, 'min')), num(k, compareBound(m, k, 'max')), r?.n ? String(r.n) : '', c ? (ko ? c.label : c.labelEn) : ''];
     }),
     (m.sources ?? []).map((x) => (x.url ? `${x.label} ${x.url}` : x.label)).join(' | '),
-    priced && m.process === 'LPBF' ? (ko ? '단가는 원소재 시세나 추정이라 LPBF 부품 비용이 아님' : 'Price is a raw-stock or estimated figure, not an LPBF part cost') : '',
+    [
+      priced && m.process === 'LPBF' ? (ko ? '단가는 원소재 시세나 추정이라 LPBF 부품 비용이 아님' : 'Price is a raw-stock or estimated figure, not an LPBF part cost') : '',
+      props.some((p) => p.key === 'hardness') && hvSource(m, 'hardness') ? (ko ? `경도는 HV 어림값 (원자료 ${hvSource(m, 'hardness')})` : `Hardness is an HV estimate (source ${hvSource(m, 'hardness')})`) : '',
+    ].filter(Boolean).join(' / '),
   ]);
   return [head, ...rows].map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\r\n');
 }
@@ -741,7 +750,8 @@ ${panel.outerHTML}
                     const k = p.key as string;
                     /* 하한·상한도 공용 리더(propBound)로 — 범위가 없으면 대표값으로 무너져
                        hasRange 가 false 가 된다(기존 `!!r && max>min` 과 동치). */
-                    const lo = propBound(m, k, 'min'), hi = propBound(m, k, 'max');
+                    const lo = compareBound(m, k, 'min'), hi = compareBound(m, k, 'max');
+                    const hvFrom = hvSource(m, k);
                     const typical = typOf(m, k);
                     const hasRange = lo != null && hi != null && hi > lo;
                     /* R209 C-1 — 'lower-is-better' 물성 (밀도·가격·원가)은 막대를 역전.
@@ -770,7 +780,7 @@ ${panel.outerHTML}
                           <>
                             <div className="flex items-center justify-end gap-1">
                               {dotColor && <span className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: dotColor }} title={L(`신뢰도: ${conf}`, `Confidence: ${conf}`)} />}
-                              <span className="text-right font-mono font-medium text-foreground">{typStr}</span>
+                              <span className="text-right font-mono font-medium text-foreground" title={hvFrom ? L(`HV 어림값 — 원자료 ${hvFrom}`, `HV estimate — source ${hvFrom}`) : undefined}>{hvFrom && '≈'}{typStr}</span>
                             </div>
                             <div
                               className="mt-1 h-1.5 w-full bg-muted/40 rounded-sm overflow-hidden"

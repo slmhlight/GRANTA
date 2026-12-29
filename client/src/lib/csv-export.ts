@@ -8,7 +8,7 @@
  */
 
 import type { Material } from './materials';
-import { propValue, hardnessScale } from './materials';
+import { propValue, hardnessScale, hardnessEstimate } from './materials';
 import { convertToImperial, unitLabel, type UnitSystem } from './unit-convert';
 
 /**
@@ -36,6 +36,8 @@ export const CSV_NUMERIC_COLUMNS: ReadonlyArray<{ key: string; label: string }> 
 ];
 /** 경도 값 열 바로 뒤에 붙는 척도 열 — 값과 척도를 함께 읽게 한다. */
 const HARDNESS_SCALE_COLUMN = 'Hardness Scale';
+/** 척도가 HV 가 아닌 행에만 채우는 HV 어림값 — 화면의 정렬·필터가 쓰는 값과 같다. */
+const HARDNESS_HV_COLUMN = 'Hardness HV (estimated)';
 
 const COMPOSITION_ELEMENTS = ['C', 'O', 'Fe', 'Cr', 'Ni', 'Mo', 'Mn', 'Si', 'Cu', 'Al', 'Ti', 'V', 'Co', 'W', 'Nb', 'N', 'P', 'S', 'Mg', 'Zn', 'Sn', 'Be', 'Ta', 'La', 'Ce'];
 
@@ -58,7 +60,7 @@ export function generateCSVHeader(sys: UnitSystem = 'si'): string {
     'Process',
     'Manufacturer',
     ...CSV_NUMERIC_COLUMNS.flatMap(({ key, label }) => (key === 'hardness'
-      ? ['Hardness', HARDNESS_SCALE_COLUMN]                 // 단위는 행마다 다르다 → 별도 열
+      ? ['Hardness', HARDNESS_SCALE_COLUMN, HARDNESS_HV_COLUMN]   // 단위는 행마다 다르다 → 별도 열
       : [`${label} (${unitLabel(key, sys)})`])),
     ...COMPOSITION_ELEMENTS,
   ];
@@ -109,7 +111,7 @@ function materialToCSVRow(m: Material, sys: UnitSystem): string {
     m.process,
     m.manufacturer,
     ...CSV_NUMERIC_COLUMNS.flatMap(({ key }) => (key === 'hardness'
-      ? [csvNumber(m, key, sys), hardnessScale(m)]
+      ? [csvNumber(m, key, sys), hardnessScale(m), hardnessEstimate(m)?.hv ?? '']
       : [csvNumber(m, key, sys)])),
     ...COMPOSITION_ELEMENTS.map(getCompositionValue),
   ];
@@ -139,7 +141,8 @@ export function exportMaterialsToCSV(
 
   const csv = buildMaterialsCSV(materials, opts);
 
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  /* BOM — 없으면 한국어 Windows 의 Excel 이 UTF-8 을 CP949 로 읽어 '—' · '³' · '°' 가 깨진다. */
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   const url = URL.createObjectURL(blob);
 

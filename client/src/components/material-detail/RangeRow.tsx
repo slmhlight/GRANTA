@@ -46,6 +46,7 @@ export function RangeRow({
   unit,
   propKey,
   literature,
+  hvEstimate,
 }: {
   label: string;
   range?: PropertyRange | null;
@@ -55,6 +56,8 @@ export function RangeRow({
   propKey?: string;
   /** LPBF 논문 실측 범위 — 대표값 밑에 병기한다. */
   literature?: { range: [number, number]; above: boolean } | null;
+  /** 경도가 HV 가 아닐 때의 HV 어림값 — 원래 값 옆에 함께 적는다(목록의 정렬·필터가 이 값으로 견준다). */
+  hvEstimate?: { hv: number; table: string } | null;
 }) {
   // R40b — price 표시 시 lang/unitSystem 에 따라 USD/KRW + kg/lb 자동 변환.
   const { lang } = useLang();
@@ -199,6 +202,13 @@ export function RangeRow({
         <span className="font-mono text-xs font-medium text-foreground">{typicalStr}</span>
         {/* AUD F03 — 경도 스케일: 환산되지 않은 원 스케일(HB 등)은 그 스케일로 표기하고, 환산된 HV 는 툴팁에 원자료·표를 남긴다. */}
         {!isPrice && <span className="text-muted-foreground font-normal text-[11px]" title={hardnessScaleTip}> {scaleUnit}</span>}
+        {hvEstimate && (
+          <span className="ml-1 font-mono text-[11px] text-muted-foreground" data-testid="hv-estimate" title={en
+            ? `HV estimate from ${hvEstimate.table}. This material has no conversion table of its own or the value is outside the table, so the nearest table was used. Sorting, filters and charts compare with this value.`
+            : `${hvEstimate.table} 로 어림한 HV 입니다. 이 재료군의 전용 환산표가 없거나 표 범위 밖이라 가까운 표를 썼습니다. 목록의 정렬·필터·차트는 이 값으로 견줍니다.`}>
+            (≈ {hvEstimate.hv} HV)
+          </span>
+        )}
         {/* R204 #3 — factor directness 라벨 (×값 옆) */}
         {factorBadge && (
           <span className={`ml-1.5 text-[10px] font-medium ${factorBadge.color}`} title={`${factorBadge.label} (${en ? 'value' : '값'} ${typical?.toFixed?.(2)} ×, 1.0 = ${en ? 'standard / average' : '표준/보통 기준'})`}>

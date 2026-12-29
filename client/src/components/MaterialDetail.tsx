@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import type { Material, PropertyRange, MaterialSource } from '@/lib/materials';
-import { MECHANICAL_PROPERTIES, PHYSICAL_PROPERTIES, COST_PROPERTIES, propValue, propRange } from '@/lib/materials';
+import { MECHANICAL_PROPERTIES, PHYSICAL_PROPERTIES, COST_PROPERTIES, propValue, propRange, hardnessEstimate } from '@/lib/materials';
 import { htGlossaryFor } from '@/lib/ht-glossary';
 import { htAlloySpecificFor } from '@/lib/ht-alloy-specific';
 import { computeCET, computeCEIIW, computePcm, computeSchaeffler, machiningCostBand, htCostBand } from '@/lib/welding-machinability';
@@ -385,7 +385,7 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                       {present.map((prop) => {
                         const lit = material.literature?.find((r) => r.property === prop.key && r.temp_C == null);
                         const s = lit && summarizeLiterature(lit, propValue(material, prop.key as string));
-                        return <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} literature={s && { range: s.range, above: s.verdict === 'above' || s.aboveAsBuilt }} />;
+                        return <RangeRow key={prop.key} propKey={String(prop.key)} label={prop.label} unit={prop.unit} range={propRange(material, prop.key as string)} fallback={propValue(material, prop.key as string)} literature={s && { range: s.range, above: s.verdict === 'above' || s.aboveAsBuilt }} hvEstimate={prop.key === 'hardness' ? hardnessEstimate(material) : null} />;
                       })}
                     </div>
                     <MeasurementNotes props={present} />

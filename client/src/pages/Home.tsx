@@ -30,6 +30,7 @@ import { HomeRestrictBar } from '@/components/HomeRestrictBar';
 import { HomeAshbyPreviewCard } from '@/components/HomeAshbyPreviewCard';
 import { MaterialTable } from '@/components/MaterialTable';
 import { MaterialCards } from '@/components/MaterialCards';
+import { exportMaterialsToCSV, generateCSVFilename } from '@/lib/csv-export';
 import { toast } from 'sonner';  // R173 — static import (dual-import build warning + production minify-safe)
 const AshbyChart = lazy(() => import('@/components/AshbyChartPlotly').then(m => ({ default: m.AshbyChartPlotly })));
 import { MaterialDetailPopup } from '@/components/MaterialDetailPopup';
@@ -319,6 +320,22 @@ export default function Home() {
       return next;
     });
   }, []);
+  /* CSV 는 조성까지 내보내는데 조성은 카테고리 파일에만 있다 — 색인만 받은 상태에서 내보내면 조성 열이 비어 나간다.
+     누르면 나머지를 받고, 받기가 모두 끝난 뒤(성공이든 실패든)에 쓴다. 실패한 카테고리는 색인 값으로 나간다.
+     끝났다는 표시를 상태로 두는 것은 그 렌더의 filtered 가 새로 받은 조성을 담고 있기 때문이다. */
+  const [csvPending, setCsvPending] = useState<'loading' | 'ready' | null>(null);
+  useEffect(() => {
+    if (csvPending !== 'ready') return;
+    setCsvPending(null);
+    exportMaterialsToCSV(filtered, generateCSVFilename(unitSystem), { unitSystem });
+  }, [csvPending, filtered, unitSystem]);
+  const csvBusy = useRef(false);   // 받는 동안 다시 눌러도 파일은 한 번만 나간다
+  const exportCsv = useCallback(() => {
+    if (csvBusy.current) return;
+    csvBusy.current = true;
+    setCsvPending('loading');
+    ensureAll().catch(() => { /* 아래에서 그대로 내보낸다 */ }).then(() => { csvBusy.current = false; setCsvPending('ready'); });
+  }, [ensureAll]);
   /** R18 — Guide Sheet open state (controlled). 사례 tile 클릭 시 자동 닫힘. */
   const [guideHeaderOpen, setGuideHeaderOpen] = useState(false);
   const [guideMobileOpen, setGuideMobileOpen] = useState(false);
@@ -767,6 +784,7 @@ export default function Home() {
         toggleUnitSystem={toggleUnitSystem}
         materials={materials}
         filtered={filtered}
+        onExportCsv={exportCsv}
         metalCount={metalCount}
         polymerCount={polymerCount}
         ceramicCount={ceramicCount}

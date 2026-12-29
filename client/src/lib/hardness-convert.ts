@@ -75,3 +75,27 @@ export const brassHvFromHRB = (hrb: number) => interpPairs(pairsOf(E140.brass, '
 export const nickelHvFromHRC = (hrc: number) => interpPairs(flip(pairsOf(E140.nickel, 'HV', 'HRC')), hrc);
 export const nickelHvFromHRB = (hrb: number) => interpPairs(flip(pairsOf(E140.nickel, 'HV', 'HRB')), hrb);
 export const nickelHvFromHB = (hb: number) => interpPairs(flip(pairsOf(E140.nickel, 'HV', 'HB3000')), hb);
+
+/* 비교용 HV 어림 — 데이터는 환산표가 없는 값을 원 스케일(HB·HRB·HRC)로 싣는다. 그대로 두면 정렬·필터·차트가
+   84 HRB 를 84 HV 로 읽으므로, 비교할 때만 가장 가까운 E140 표로 HV 를 어림한다. 원자료는 바꾸지 않는다.
+   exact 가 false 인 까닭은 둘이다: 그 재료군의 표가 없어 강 표를 빌렸거나(오스테나이트계·티타늄·코발트),
+   알루미늄 표(HB 40~160) 밖이라 표 끝의 HV/HB 비로 이었다. */
+export interface HvEstimate { hv: number; table: string; exact: boolean }
+const AL_HB_HV = pairsOf(E140.aluminum, 'HB500', 'HV').filter((p): p is number[] => typeof p[0] === 'number' && typeof p[1] === 'number').sort((p, q) => p[0] - q[0]);
+export function estimateHV(subcategory: string, scale: string, value: number): HvEstimate | null {
+  if (!Number.isFinite(value) || value <= 0) return null;
+  const out = (hv: number | null, table: string, exact: boolean) => (hv == null ? null : { hv: Math.round(hv), table: `ASTM E140-12b ${table}`, exact });
+  if (/^Aluminum/.test(subcategory)) {
+    if (scale !== 'HB') return null;
+    const inTable = alHvFromHB500(value);
+    if (inTable != null) return out(inTable, 'Table 9', true);
+    const [x, y] = value < AL_HB_HV[0][0] ? AL_HB_HV[0] : AL_HB_HV[AL_HB_HV.length - 1];
+    return out(value * y / x, 'Table 9', false);
+  }
+  if (/^Nickel/.test(subcategory)) {
+    const ni = scale === 'HRC' ? nickelHvFromHRC(value) : scale === 'HRB' ? nickelHvFromHRB(value) : scale === 'HB' ? nickelHvFromHB(value) : null;
+    if (ni != null) return out(ni, 'Table 3', true);
+  }
+  if (scale !== 'HRC' && scale !== 'HRB' && scale !== 'HB') return null;
+  return out(steelHardness(scale, value).HV, scale === 'HRC' ? 'Table 1' : 'Table 2', false);
+}

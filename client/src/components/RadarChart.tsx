@@ -7,7 +7,7 @@
  * Focus mode: legend 에서 한 alloy 클릭 → 그것만 1.0 opacity, 나머지 0.15.
  */
 import { useMemo, useState } from 'react';
-import { propValue } from '@/lib/materials';
+import { propValue, compareValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
 import { useL } from '@/lib/i18n';
 
@@ -48,7 +48,7 @@ const getProp = (m: Material, key: string): number | null => {
     const d = propValue(m, 'delivered_price_per_kg');
     if (d !== null && d > 0) return d;
   }
-  return propValue(m, key);
+  return compareValue(m, key);
 };
 
 export function RadarChart({

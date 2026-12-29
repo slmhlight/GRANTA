@@ -19,7 +19,7 @@ import { useMaterialFilter, applyBaseFilters } from '@/hooks/useMaterialFilter';
 import { RANGE_FILTERS, RANGE_SECTIONS, rangeUnit } from '@/lib/range-filters';
 import { PROCESS_GROUPS, matchesProcessGroup } from '@/lib/process-groups';
 import { DEFAULT_FILTERS, type FilterState, type FilterRangeKey } from '@/lib/filter-state';
-import { ALL_NUMERIC_PROPERTIES, getPropertyRange, propValue, type Material } from '@/lib/materials';
+import { ALL_NUMERIC_PROPERTIES, compareValue, getPropertyRange, propValue, type Material } from '@/lib/materials';
 import { TRANSLATIONS } from '@/lib/i18n';
 import { CORROSION_ENV_AXES } from '@/lib/corrosion-guidance';
 import { HEAT_TREATMENT_OPTIONS } from '@/components/filter-sidebar/HeatTreatmentFilter';
@@ -32,7 +32,8 @@ const ALL: Partial<FilterState> = { popularityRange: null };
 /** 물성의 [min, max] — 공용 리더 기준. 비교 대상이 되는 "정답" 계산이라 필터 코드와 독립적으로 쓴다. */
 function minmax(ms: Material[], prop: string): [number, number] | null {
   let lo = Infinity, hi = -Infinity;
-  for (const m of ms) { const v = propValue(m, prop); if (v === null) continue; if (v < lo) lo = v; if (v > hi) hi = v; }
+  /* 슬라이더는 비교용 값으로 범위를 잡는다 — 경도는 HV 축(원 스케일 값은 HV 어림값). */
+  for (const m of ms) { const v = compareValue(m, prop); if (v === null) continue; if (v < lo) lo = v; if (v > hi) hi = v; }
   return lo <= hi ? [lo, hi] : null;
 }
 

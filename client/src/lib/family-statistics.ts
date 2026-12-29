@@ -4,7 +4,7 @@
  * Provides min/max/avg/median statistics for performance metrics
  */
 
-import type { Material } from './materials';
+import { compareValue, type Material } from './materials';
 
 export interface FamilyStatistics {
   family: string;
@@ -92,7 +92,7 @@ export function calculateFamilyStatistics(
     uts: calculateStats(materials.map(m => m.uts)),
     elongation: calculateStats(materials.map(m => m.elongation)),
     modulus: calculateStats(materials.map(m => m.modulus)),
-    hardness: calculateStats(materials.map(m => m.hardness)),
+    hardness: calculateStats(materials.map(m => compareValue(m, 'hardness'))),
     thermalConductivity: calculateStats(materials.map(m => m.thermal_conductivity)),
   };
 }

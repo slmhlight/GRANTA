@@ -9,7 +9,7 @@ import Plot from '@/lib/plotly-scatter'; // R210 B9 — scatter-only 번들 (전
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Material, ALL_NUMERIC_PROPERTIES, CATEGORY_COLORS, propValue, propBound, comparableOnHV } from '@/lib/materials';
+import { Material, ALL_NUMERIC_PROPERTIES, CATEGORY_COLORS, propValue, compareValue, compareBound, hardnessEstimate, hardnessScale } from '@/lib/materials';
 import { classOf } from '@/lib/material-colors';
 import { useUnitSystem } from '@/lib/unit-context';   // AUD F01
 import { toast } from 'sonner';
@@ -118,16 +118,17 @@ const INDEX_GUIDES: Record<string, { slope: number; label: string }[]> = {
 
 /* 물성 읽기는 lib/materials 의 propValue/propBound 하나로 통일한다 — 예전에는 여기서
    flat 을 먼저 봤는데, 교정·인용이 붙는 곳은 ranges 라 같은 재료가 표·카드와 다른 숫자로
-   보였다(248 재료×물성). 우선순위 설명은 그 함수 주석 참조. */
-const tv = propValue;
+   보였다(248 재료×물성). 우선순위 설명은 그 함수 주석 참조. 축에 찍는 값은 비교용 리더다 — 경도 축은 HV 축이라
+   원 스케일(HB·HRB·HRC)로 실린 값은 HV 로 어림해 찍는다. */
+const tv = compareValue;
 /** 전체 재료에서 해당 물성의 typical min/max — 축 자동범위·슬라이더 도메인의 기준.
  *  컴포넌트 밖 순수 함수로 두어 useMemo 의존성이 (materials, prop) 로 정확히 떨어지게 한다. */
 const domainOf = (materials: Material[], prop: string): [number, number] => {
   const vs = materials.map((m) => tv(m, prop)).filter((v): v is number => v != null && v > 0);
   return vs.length ? [Math.min(...vs), Math.max(...vs)] : [0, 1];
 };
-const loOf = (m: Material, p: string): number | null => propBound(m, p, 'min');
-const hiOf = (m: Material, p: string): number | null => propBound(m, p, 'max');
+const loOf = (m: Material, p: string): number | null => compareBound(m, p, 'min');
+const hiOf = (m: Material, p: string): number | null => compareBound(m, p, 'max');
 const L = Math.log10;
 const PROP_ORDER = ['density', 'yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'thermal_conductivity'];
 // convex hull (Andrew's monotone chain) → real, slightly-irregular data envelope
@@ -284,9 +285,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
   const { data, layout, indexInfo, selectedIds, paretoInfo, srSummary } = useMemo(() => {
     const inGroup = (m: Material) => groupFilter === 'all' || classOf(m).key === groupFilter;
     const inSub = (m: Material) => subFilter === 'all' || m.subcategory === subFilter;
-    /* AUD-3 D03 — 경도 축은 HV 축이다. 환산표 밖이라 원 스케일(HB)로 남긴 값은 같은 축에 찍지 않는다(척도가 다른 값을 한 축에 섞지 않는다). */
-    const valid = (m: Material) => (tv(m, xProperty) ?? 0) > 0 && (tv(m, yProperty) ?? 0) > 0
-      && comparableOnHV(m, xProperty) && comparableOnHV(m, yProperty);
+    const valid = (m: Material) => (tv(m, xProperty) ?? 0) > 0 && (tv(m, yProperty) ?? 0) > 0;
     const inLim = (m: Material) => (!xLimit || (tv(m, xProperty)! >= xLimit[0] && tv(m, xProperty)! <= xLimit[1]))
       && (!yLimit || (tv(m, yProperty)! >= yLimit[0] && tv(m, yProperty)! <= yLimit[1]));
     // R88 — X/Y range slider 를 hard filter (AND) 로 적용. 이전엔 'selection window' 였으나 사이드바 family
@@ -362,18 +361,20 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     const xMeta = ALL_NUMERIC_PROPERTIES.find((p) => p.key === xProperty);
     const yMeta = ALL_NUMERIC_PROPERTIES.find((p) => p.key === yProperty);
     const verifiedOf = (m: Material) => (m.sources && m.sources.some((s) => s.verified)) ? '✓' : '';
+    /* 경도 축에 찍힌 값이 HV 어림값이면 말풍선에 원자료를 함께 적는다. */
+    const hvNote = (m: Material, prop: string) => { const e = prop === 'hardness' ? hardnessEstimate(m) : null; return e ? ` (≈ ${e.value} ${e.scale})` : ''; };
     const markerTraces = Array.from(byClass.entries()).sort((a, b) => b[1].ms.length - a[1].ms.length).map(([key, { color, ms }]) => ({
       x: ms.map((m) => tv(m, xProperty)), y: ms.map((m) => tv(m, yProperty)),
       mode: showLabels ? 'markers+text' : 'markers', type: 'scatter', name: `${key} (${ms.length})`,
       textposition: 'top center', textfont: { size: 8, color: '#64748b' },
       marker: { size: colorMode ? markerSize + 4 : markerSize, color, line: { color: darkChart ? '#0f172a' : '#ffffff', width: colorMode ? 1.2 : 0.5 }, opacity: markerOpacity },
       text: ms.map((m) => m.name),
-      customdata: ms.map((m) => [m.id, m.subcategory || '', m.process || '', m.popularity ?? 0, verifiedOf(m)]),
+      customdata: ms.map((m) => [m.id, m.subcategory || '', m.process || '', m.popularity ?? 0, verifiedOf(m), hvNote(m, xProperty), hvNote(m, yProperty)]),
       hovertemplate:
         `<b>%{text}</b>` +
         `<br><span style="color:#64748b">%{customdata[1]} · %{customdata[2]}</span>` +
-        `<br>${xMeta?.label || xProperty}: <b>%{x:.4g}</b> ${xMeta?.unit || ''}` +
-        `<br>${yMeta?.label || yProperty}: <b>%{y:.4g}</b> ${yMeta?.unit || ''}` +
+        `<br>${xMeta?.label || xProperty}: <b>%{x:.4g}</b> ${xMeta?.unit || ''}%{customdata[5]}` +
+        `<br>${yMeta?.label || yProperty}: <b>%{y:.4g}</b> ${yMeta?.unit || ''}%{customdata[6]}` +
         tx(`<br>인기도: %{customdata[3]:.2f}/5 %{customdata[4]}`, `<br>Popularity: %{customdata[3]:.2f}/5 %{customdata[4]}`) +
         `<extra>${key}</extra>`,
     }));
@@ -383,7 +384,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
       x: ctx.map((m) => tv(m, xProperty)), y: ctx.map((m) => tv(m, yProperty)),
       mode: 'markers', type: 'scatter', name: 'filtered out',
       marker: { size: 5, color: '#cbd5e1', opacity: colorMode ? 0.45 : 0.3 },
-      text: ctx.map((m) => m.name), customdata: ctx.map((m) => m.id),
+      text: ctx.map((m) => m.name + hvNote(m, xProperty) + hvNote(m, yProperty)), customdata: ctx.map((m) => m.id),
       hovertemplate: `<b>%{text}</b><br>${xProperty}: %{x:.4g}<br>${yProperty}: %{y:.4g}<extra>out</extra>`,
       showlegend: false,
     }] : [];
@@ -575,7 +576,7 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
       const yDir = paretoDir(yProperty);
       const pts = fset.map((m) => {
         const xv = tv(m, xProperty), yv = tv(m, yProperty);
-        return (xv != null && yv != null && xv > 0 && yv > 0) ? { x: xv, y: yv, id: m.id, name: m.name } : null;
+        return (xv != null && yv != null && xv > 0 && yv > 0) ? { x: xv, y: yv, id: m.id, name: m.name + hvNote(m, xProperty) + hvNote(m, yProperty) } : null;
       }).filter((p): p is { x: number; y: number; id: string; name: string } => p !== null);
       const front = paretoFrontier(pts, xDir, yDir);
       if (front.length > 0) {
@@ -635,12 +636,14 @@ export function AshbyChartPlotly({ materials, filteredMaterials, filters, onMate
     const rows = materials.filter((m) => ids.has(m.id));
     if (!rows.length) return;
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const header = ['name', 'category', 'subcategory', 'process', ...ALL_NUMERIC_PROPERTIES.map((p) => `${p.label} (${p.unit})`), 'aliases'];
+    const header = ['name', 'category', 'subcategory', 'process', ...ALL_NUMERIC_PROPERTIES.map((p) => `${p.label} (${p.unit})`), 'aliases', 'hardness source (if converted)'];
     const lines = [header.map(esc).join(',')];
     for (const m of rows) {
       const cells = [m.name, m.category, m.subcategory, (m.processes || (m.process ? [m.process] : [])).join(' / '),
-        ...ALL_NUMERIC_PROPERTIES.map((p) => { return propValue(m, p.key) ?? ''; }),
-        (m.aliases || []).join('; ')];
+        /* 경도 열의 머리글은 HV 다 — 원 스케일 값은 HV 어림값을 싣고 원자료는 맨 끝 열에 적는다. */
+        ...ALL_NUMERIC_PROPERTIES.map((p) => { return (p.key === 'hardness' ? compareValue(m, p.key) : propValue(m, p.key)) ?? ''; }),
+        (m.aliases || []).join('; '),
+        (() => { const e = hardnessEstimate(m), raw = propValue(m, 'hardness'), sc = hardnessScale(m); return e ? `${e.value} ${e.scale}` : sc !== 'HV' && raw != null ? `${raw} ${sc}` : ''; })()];
       lines.push(cells.map(esc).join(','));
     }
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });

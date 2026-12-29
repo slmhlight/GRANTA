@@ -29,7 +29,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { HomeFavoritesDropdown } from '@/components/HomeFavoritesDropdown';
-import { exportMaterialsToCSV, generateCSVFilename } from '@/lib/csv-export';
 import type { Material } from '@/lib/materials';
 import type { FilterState } from '@/hooks/useMaterialFilter';
 import type { ScenarioKey } from '@/lib/scenario-presets';
@@ -50,6 +49,8 @@ interface HomeHeaderProps {
   /* 데이터 */
   materials: Material[];
   filtered: Material[];
+  /** 거른 결과를 CSV 로 내보낸다 — 조성이 있는 카테고리 파일을 다 받은 뒤에 쓴다(Home). */
+  onExportCsv: () => void;
   metalCount: number;
   polymerCount: number;
   ceramicCount: number;
@@ -95,6 +96,7 @@ export function HomeHeader({
   toggleUnitSystem,
   materials,
   filtered,
+  onExportCsv,
   metalCount,
   polymerCount,
   ceramicCount,
@@ -261,11 +263,7 @@ export function HomeHeader({
         <TooltipTrigger asChild>
           <button
             className="h-7 w-7 flex items-center justify-center rounded border border-sidebar-border text-sidebar-foreground/60 hover:text-sidebar-foreground hover:border-accent transition-colors"
-            onClick={() => {
-              /* AUD N03/F01 — 화면과 같은 리더(propValue)·같은 단위계로 내보낸다. */
-              const filename = generateCSVFilename(unitSystem);
-              exportMaterialsToCSV(filtered, filename, { unitSystem });
-            }}
+            onClick={onExportCsv}
             title={`Export filtered results to CSV (${unitSystem === 'si' ? 'SI' : 'Imperial'} units)`}
             aria-label={`Export filtered results to CSV (${unitSystem === 'si' ? 'SI' : 'Imperial'} units)`}
           >

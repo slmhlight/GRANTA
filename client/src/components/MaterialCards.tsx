@@ -7,7 +7,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Check, BookText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { propValue } from '@/lib/materials';
+import { hardnessEstimate, hardnessScale, propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
 import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/materials';
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
@@ -244,17 +244,20 @@ export function MaterialCards({
                   {/* 값 읽기는 공용 리더(propValue) — ranges 우선, 없으면 평면값(slim 단계). */}
                   <div className="space-y-1">
                     {activeProps.map((opt) => {
-                      const v = propValue(m, opt.key);
+                      /* 경도 칸은 HV 다 — HB·HRB·HRC 로 실린 값은 HV 어림값에 ≈ 를 붙이고, 어림할 표가 없으면 원래 값과 척도를 적는다(표와 같은 규칙). */
+                      const est = opt.key === 'hardness' ? hardnessEstimate(m) : null;
+                      const v = est ? est.hv : propValue(m, opt.key);
+                      const scale = opt.key === 'hardness' && !est && v != null && hardnessScale(m) !== 'HV' ? hardnessScale(m) : '';
                       const showBar = ['yield_strength', 'uts', 'elongation', 'modulus', 'hardness', 'fatigue_strength'].includes(opt.key);
                       return (
                         <div key={opt.key}>
                           <div className="flex justify-between items-baseline gap-1">
                             <span className="text-[9px] text-muted-foreground font-mono">{opt.symbol}</span>
-                            <span className="font-mono text-[9px] text-foreground/80 truncate">
-                              {formatValue(displayNumber(opt.key, v, sys), displayDigits(opt.key, opt.fmt, sys))}{opt.unit ? ` ${displayUnit(opt.key, opt.unit, sys)}` : ''}
+                            <span className="font-mono text-[9px] text-foreground/80 truncate" title={est ? `${est.value} ${est.scale} → ${est.table}` : undefined}>
+                              {est && '≈'}{formatValue(displayNumber(opt.key, v, sys), displayDigits(opt.key, opt.fmt, sys))}{opt.unit ? ` ${displayUnit(opt.key, opt.unit, sys)}` : ''}{scale && ` ${scale}`}
                             </span>
                           </div>
-                          {showBar && <MiniBar value={v} max={opt.max} color={catColor} />}
+                          {showBar && !scale && <MiniBar value={v} max={opt.max} color={catColor} />}
                         </div>
                       );
                     })}

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import type { Material } from '@/lib/materials';
-import { comparableOnHV, propValue } from '@/lib/materials';
+import { compareValue, hardnessEstimate, propValue } from '@/lib/materials';
 import { hardnessConvert, validateHardness } from '@/lib/engineering-calcs';
 import {
   MATCH_PROPS, METAL_BASES, matchCandidates, metalBase, requiredRange, sameAlloy, lpbfEnergy, lpbfWindow, validateLpbfWindow, buildTime, buildTimeWarnings, validateBuildTime,
@@ -21,8 +21,8 @@ const PAGE = 12;
 
 /** 색인의 LPBF 행에만 붙는 칸 — 제조사 범위의 아래쪽(lo)·약한 방향 값(wk)·상태를 구분하지 않은 열전도도(tcg)·전기전도도에서 환산한 열전도도(tcd)·먼저 읽을 주의가 있는 상태(cau)·피로의 논문 실측 범위(fl)·LPBF 시험값이 아닌 피로(fno). */
 type IndexRow = Material & { lo?: Partial<Record<MatchKey, number>>; wk?: Partial<Record<MatchKey, number>>; tcg?: boolean; tcd?: boolean; cau?: boolean; fl?: [number, number]; fno?: boolean };
-/** 경도는 HV 로 적힌 값만 견준다 — 알루미늄의 HB·HRB 는 HV 로 바꾸는 표가 다르다. */
-const readProp = (m: Material, k: MatchKey) => (comparableOnHV(m, k) ? propValue(m, k) : null);
+/** 경도는 HV 축에서 견준다 — HB·HRB·HRC 로 실린 값은 HV 로 어림한 값이 들어가고 표에 ≈ 로 표시한다. */
+const readProp = (m: Material, k: MatchKey) => compareValue(m, k);
 const TENSILE = ['yield_strength', 'uts', 'elongation'] as const;
 
 /** 가벼운 색인만 읽는다 — 비교에 쓰는 대표값이 모두 들어 있다. */
@@ -105,7 +105,7 @@ export function LpbfMatch() {
     if (hv != null) patch({ req: { ...req, [k]: Math.round(hv) }, source: 'manual' });
   };
   const below = (m: IndexRow, k: MatchKey) => m.lo?.[k] != null && (m.lo[k] as number) < (req[k] as number);
-  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false, fl: false, fno: false };
+  const flags = { cau: false, lo: false, tcg: false, tcd: false, dir: false, hv: false, hvEst: false, fl: false, fno: false };
   return (
     <ToolCard
       title={en ? 'Compare LPBF candidates' : 'LPBF 대체 후보 비교'}
@@ -217,11 +217,12 @@ export function LpbfMatch() {
                       const noDir = weak && cell?.value != null && ['yield_strength', 'uts', 'elongation'].includes(p.key) && r.item.wk?.[p.key] == null;
                       const paper = p.key === 'fatigue_strength' && cell?.pass === true && r.item.fl && r.item.fl[0] < (p.min as number) ? r.item.fl : null;
                       const notLpbf = p.key === 'fatigue_strength' && cell?.value != null && r.item.fno;
-                      if (paper) flags.fl = true; if (notLpbf) flags.fno = true;
+                      const hvEst = p.key === 'hardness' && cell?.value != null ? hardnessEstimate(r.item) : null;
+                      if (paper) flags.fl = true; if (notLpbf) flags.fno = true; if (hvEst) flags.hvEst = true;
                       if (lo) flags.lo = true; if (generic) flags.tcg = true; if (calc) flags.tcd = true; if (noDir) flags.dir = true;
                       return (
-                        <td key={p.key} className={`p-1.5 text-right font-mono whitespace-nowrap ${cls}`}>
-                          {cell?.value == null ? (en ? 'no data' : '값 없음') : `${cell.pass ? '✓' : '✗'} ${p.unit === 'MPa' ? Math.round(cell.value) : Number(cell.value.toFixed(2))}`}
+                        <td key={p.key} className={`p-1.5 text-right font-mono whitespace-nowrap ${cls}`} title={hvEst ? `${hvEst.value} ${hvEst.scale} → ${hvEst.table}` : undefined}>
+                          {cell?.value == null ? (en ? 'no data' : '값 없음') : `${cell.pass ? '✓' : '✗'} ${hvEst ? '≈' : ''}${p.unit === 'MPa' ? Math.round(cell.value) : Number(cell.value.toFixed(2))}`}
                           {generic && '*'}{calc && '†'}{noDir && '°'}{notLpbf && '‡'}
                           {paper && <span className="block text-[10px] text-amber-700">△ {en ? 'papers' : '논문'} {rangeText(paper)}</span>}
                           {lo && <span className="block text-[10px] text-amber-700">△ {en ? 'low' : '최저'} {p.unit === 'MPa' ? Math.round(r.item.lo?.[p.key] as number) : r.item.lo?.[p.key]}</span>}
@@ -238,6 +239,7 @@ export function LpbfMatch() {
           <div className="text-[10.5px] text-muted-foreground mt-1 space-y-0.5">
             <p>{en ? <>Order: fewest boxes not shown to pass (short + no data), then smallest shortfall. It is not a ranking of quality.</> : <>순서: 넘는다고 확인되지 않은 칸(미달 + 값 없음)이 적은 것 → 모자란 비율이 작은 것. 좋은 순위가 아닙니다.</>}</p>
             {flags.hv && <p>{en ? <><b>Hardness ‘no data’</b>: the sources give no hardness. For a steel, estimate it from the UTS with the hardness converter and confirm it on the certificate.</> : <><b>경도 ‘값 없음’</b>: 자료에 경도가 없는 재료입니다. 강이면 상세의 인장강도를 경도 변환 도구에 견줘 어림하고, 성적서로 확인하세요.</>}</p>}
+            {flags.hvEst && <p>{en ? <><b>Hardness ≈</b>: the source gives HRC, HRB or HB. The value is an HV estimate from the nearest ASTM E140 table, and titanium, cobalt and austenitic stainless have no table of their own. Check the original value in the detail page.</> : <><b>경도 ≈</b>: 원자료가 HRC · HRB · HB 라 가까운 ASTM E140 표로 HV 를 어림한 값입니다. 티타늄 · 코발트 · 오스테나이트계 스테인리스는 전용 표가 없어 강 표를 빌렸습니다. 원래 값은 상세에서 확인하세요.</>}</p>}
             {flags.cau && <p>{en ? <><b className="text-amber-700">⚠</b> Click the name and read ‘Limitations’ first. The sources mix different conditions, or the state is hard to use as it is.</> : <><b className="text-amber-700">⚠</b> 이름을 눌러 상세의 ‘사용 한계 · 주의’를 먼저 읽으세요. 자료가 서로 다른 조건을 섞고 있거나 그대로 쓰기 어려운 상태입니다.</>}</p>}
             {flags.lo && <p>{en ? <><b className="text-amber-700">△ low</b>: the typical value passes, but at least one manufacturer value is below the requirement. It can fall short depending on machine, layer thickness and direction.</> : <><b className="text-amber-700">△ 최저</b>: 대표값은 넘지만 제조사 값 가운데 요구값에 못 미치는 것이 있습니다. 장비·층 두께·방향에 따라 떨어질 수 있습니다.</>}</p>}
             {flags.fl && <p>{en ? <><b className="text-amber-700">△ papers</b>: the typical value passes, but papers that tested LPBF coupons measured less than the requirement. Do not count this as meeting the fatigue requirement; read the test conditions in the detail page. An unmachined surface lowers it further.</> : <><b className="text-amber-700">△ 논문</b>: 대표값은 넘지만 LPBF 시편을 시험한 논문 값이 요구값에 못 미칩니다. 이 후보는 피로 요구를 만족한다고 보지 말고 상세의 시험 조건을 읽으세요. 표면을 가공하지 않으면 더 낮아집니다.</>}</p>}

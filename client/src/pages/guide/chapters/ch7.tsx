@@ -74,7 +74,7 @@ export default function ch7Body() {
               <text className="svg-text-bg-sm" x="42" y="14" textAnchor="end" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_a</text>
               <text className="svg-text-bg-sm" x="380" y="215" textAnchor="end" fontSize="11" fill="oklch(0.3 0.04 250)" fontWeight="bold">σ_m  (평균응력)</text>
             </svg>
-            <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">설계점 (σ_m, σ_a) 이 직선 아래면 안전. Goodman 가장 일반적, Soderberg 보수적, Gerber 실험 데이터 적합. Compare 패널의 <a href="/" className="text-accent hover:underline">Goodman view</a> 에서 alloy 별 SF 계산 가능.</p>
+            <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">설계점 (σ_m, σ_a) 이 직선 아래면 안전. Goodman 가장 일반적, Soderberg 보수적, Gerber 실험 데이터 적합. Compare 패널의 <Link href="/" className="text-accent hover:underline">Goodman view</Link> 에서 alloy 별 SF 계산 가능.</p>
           </div>
           <Note tone="why" title="Goodman / Soderberg / Gerber — 평균응력 보정">
             <p className="leading-relaxed">실제 부품은 평균응력 σ_m ≠ 0 인 경우가 많음 (예: 베어링 안 회전축). 평균응력은 피로 한계를 낮춤.</p>
@@ -89,6 +89,7 @@ export default function ch7Body() {
           <Note tone="why" title="Stress concentration factor Kt — 노치·구멍">
             <p className="leading-relaxed">실제 단면에 노치·구멍이 있으면 응력 σ_max = K_t · σ_nom.</p>
             <p className="mt-1 font-mono text-[12.5px]">K_t (구멍, 무한판) = 3 (실험·이론 일치) · K_t (날카로운 안쪽 모서리) → ∞</p>
+            <p className="mt-1 text-[12px]">σ_nom 을 어느 단면으로 구했는지에 따라 K_t 값이 달라진다. 폭이 좁은 판의 구멍은 구멍을 뺀 단면으로 구한 응력에 곱하는 값과 전체 폭으로 구한 응력에 곱하는 값이 다르므로, 표나 도구가 어느 쪽인지 먼저 확인한다.</p>
             <p className="mt-1 text-[12px]">필렛의 K_t 는 반지름과 단 높이의 비로 정해진다. 형상을 골라 바로 구하려면 <Link href="/tools?calc=kt" className="text-accent hover:underline">응력 집중 Kt</Link> 도구를 쓴다.</p>
             <p className="mt-1 text-[12px]">피로 노치 인자 K_f = 1 + q·(K_t − 1) — q는 재료 민감도 (강 ≈ 0.9, Al ≈ 0.6, cast iron ≈ 0).</p>
           </Note>

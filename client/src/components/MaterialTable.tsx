@@ -7,7 +7,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown, Plus, Check, Minus, BookText } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { hardnessScale, propValue } from '@/lib/materials';
+import { hardnessEstimate, hardnessScale, propValue } from '@/lib/materials';
 import type { Material } from '@/lib/materials';
 import { formatValue, CATEGORY_COLORS, SUBCATEGORY_COLORS } from '@/lib/materials';
 import { useUnitSystem, displayNumber, displayUnit, displayDigits } from '@/lib/unit-context';   // AUD F01
@@ -285,7 +285,7 @@ export function MaterialTable({
                       <span className="font-medium text-foreground truncate max-w-[var(--col-name-w,320px)]" title={m.name}>
                         {m.name}
                         {/* AUD R09 — 검색어가 이름이 아니라 별칭/UNS 에서 맞았으면 그 사실을 표시 */}
-                        {(() => { const sr = searchQuery ? searchRank.get(m.id) : undefined; return sr && sr.field !== 'name' ? <span className="ml-1 text-[9px] px-1 rounded bg-muted text-muted-foreground align-middle" title={en ? `Query matched the ${sr.field === 'alias' ? 'alias' : 'UNS code'}` : `검색어가 ${sr.field === 'alias' ? '별칭' : 'UNS 코드'}에서 일치`}>{sr.field}</span> : null; })()}
+                        {(() => { const sr = searchQuery ? searchRank.get(m.id) : undefined; return sr && sr.field !== 'name' && sr.field !== 'group' ? <span className="ml-1 text-[9px] px-1 rounded bg-muted text-muted-foreground align-middle" title={en ? `Query matched the ${sr.field === 'alias' ? 'alias' : 'UNS code'}` : `검색어가 ${sr.field === 'alias' ? '별칭' : 'UNS 코드'}에서 일치`}>{sr.field}</span> : null; })()}
                         {/* AUD R09 잔여 — 부분수열(오타 보정) 일치는 '유사' 로 구별 (정확 일치가 없을 때만 나온다). */}
                         {(() => { const sr = searchQuery ? searchRank.get(m.id) : undefined; return sr && sr.rank >= 2 ? <span className="ml-1 text-[9px] px-1 rounded bg-amber-50 text-amber-700 border border-amber-200 align-middle" title={en ? 'Approximate match — the query letters appear in order in the name (no exact match found)' : '유사 일치 — 검색어 글자가 이름에 순서대로 포함 (정확 일치 없음)'}>{en ? '~ similar' : '~ 유사'}</span> : null; })()}
                       </span>
@@ -320,8 +320,13 @@ export function MaterialTable({
                   <td className="px-3 py-1.5 data-cell text-right">{formatValue(displayNumber('uts', propValue(m, 'uts'), sys), displayDigits('uts', 0, sys))}</td>
                   <td className="px-3 py-1.5 data-cell text-right">{formatValue(displayNumber('elongation', propValue(m, 'elongation'), sys), displayDigits('elongation', 1, sys))}</td>
                   <td className="px-3 py-1.5 data-cell text-right">{formatValue(displayNumber('modulus', propValue(m, 'modulus'), sys), displayDigits('modulus', 0, sys))}</td>
-                  {/* AUD F03 — 환산되지 않은 원 스케일(HB) 값은 열 제목(HV)과 다르므로 스케일을 함께 적는다. */}
-                  <td className="px-3 py-1.5 data-cell text-right">{formatValue(propValue(m, 'hardness'), 0)}{(() => { const sc = hardnessScale(m); return sc !== 'HV' && propValue(m, 'hardness') != null ? <span className="ml-0.5 text-[9px] text-muted-foreground">{sc}</span> : null; })()}</td>
+                  {/* 이 열은 HV 다. 원 스케일(HB·HRB·HRC)로 실린 값은 HV 로 어림해 ≈ 를 붙이고 — 정렬·필터가 쓰는 값과 같다 — 원자료는 툴팁에 둔다.
+                      어림할 표가 없는 척도는 원래 값과 척도를 그대로 적는다. */}
+                  <td className="px-3 py-1.5 data-cell text-right">{(() => {
+                    const est = hardnessEstimate(m), sc = hardnessScale(m), raw = propValue(m, 'hardness');
+                    if (est) return <span title={L(`HV 어림값 — 원자료 ${est.value} ${est.scale} (${est.table})`, `HV estimate — source ${est.value} ${est.scale} (${est.table})`)}>≈{est.hv}</span>;
+                    return <>{formatValue(raw, 0)}{sc !== 'HV' && raw != null && <span className="ml-0.5 text-[9px] text-muted-foreground">{sc}</span>}</>;
+                  })()}</td>
                 </tr>
               );
             })}
@@ -344,6 +349,7 @@ export function MaterialTable({
                 <li>{L('• Range slider 범위를 넓혀보세요', '• Widen a range slider')}</li>
                 <li>{L('• Process / Composition filter 일부 해제', '• Remove some Process / Composition filters')}</li>
                 <li>{L('• 검색어 단순화 (예: "AISI 304" → "304")', '• Shorten the search (e.g. "AISI 304" → "304")')}</li>
+                <li>{L('• 검색창은 재료 이름 · 별칭 · 규격 번호를 봅니다. 재료군은 "알루미늄" · "스테인리스" 처럼 그 낱말만 치거나 왼쪽 Family Tree 에서 고르세요', '• The search box reads names, aliases and standard numbers. For a family, type just the word ("aluminum", "stainless") or use the Family Tree on the left')}</li>
               </ul>
             </div>
             {onResetFilters && activeFilterCount != null && activeFilterCount > 0 && (

@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import { useUnitSystem, displayNumber, displayUnit } from '@/lib/unit-context';
 
 export interface CreepPoint { temp: number; stress: number; hours: number; }
 
@@ -23,6 +24,10 @@ export function CreepRuptureChart({ points, height = 200 }: { points: CreepPoint
     window.addEventListener('resize', measure);
     return () => { ro?.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
+  /* 축과 값은 상세의 표와 같은 단위계를 따른다. 값의 정본은 SI. */
+  const sys = useUnitSystem();
+  const uS = displayUnit('yield_strength', 'MPa', sys), uT = displayUnit('max_service_temp', '°C', sys);
+  const round1 = (v: number | null) => (v == null ? null : Number(v.toPrecision(4)));
   if (!points || points.length === 0) return null;
   // 온도별 그룹화
   const byTemp = new Map<number, CreepPoint[]>();
@@ -38,7 +43,7 @@ export function CreepRuptureChart({ points, height = 200 }: { points: CreepPoint
     const row: Record<string, number | null> = { hours: h };
     for (const t of temps) {
       const pt = byTemp.get(t)?.find((p) => p.hours === h);
-      row[`t${t}`] = pt ? pt.stress : null;
+      row[`t${t}`] = pt ? round1(displayNumber('yield_strength', pt.stress, sys)) : null;
     }
     return row;
   });
@@ -63,11 +68,11 @@ export function CreepRuptureChart({ points, height = 200 }: { points: CreepPoint
             tick={{ fontSize: 10 }}
             tickLine={false}
             width={60}
-            label={{ value: 'Stress (MPa)', angle: -90, position: 'left', offset: -2, fontSize: 10, fill: '#64748b' }}
+            label={{ value: `Stress (${uS})`, angle: -90, position: 'left', offset: -2, fontSize: 10, fill: '#64748b' }}
           />
           <Tooltip
             contentStyle={{ fontSize: 11, padding: '4px 8px' }}
-            formatter={((v: any, n: any) => [v == null ? '—' : `${v} MPa`, String(n).replace('t', '')]) as any}
+            formatter={((v: any, n: any) => [v == null ? '—' : `${v} ${uS}`, String(n).replace('t', '')]) as any}
             labelFormatter={((l: any) => `${l} h`) as any}
           />
           <Legend verticalAlign="top" align="right" height={22} wrapperStyle={{ fontSize: 10, paddingBottom: 4 }} iconType="line" />
@@ -76,7 +81,7 @@ export function CreepRuptureChart({ points, height = 200 }: { points: CreepPoint
               key={t}
               type="monotone"
               dataKey={`t${t}`}
-              name={`${t} °C`}
+              name={`${Math.round(displayNumber('max_service_temp', t, sys) ?? t)} ${uT}`}
               stroke={TEMP_COLORS[i % TEMP_COLORS.length]}
               strokeWidth={2}
               dot={{ r: 2 }}

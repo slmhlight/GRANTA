@@ -29,7 +29,7 @@
  *   cat:metal / cat:polymer / cat:ceramic / cat:composite → category
  *   "name fragment" 또는 그냥 (대소문자 무관) name 단어 → free-text 매칭
  */
-import { propValue, propBound, comparableOnHV, type Material } from './materials';
+import { compareValue, compareBound, type Material } from './materials';
 
 type Op = '>' | '<' | '>=' | '<=' | '=' | '~';
 
@@ -212,6 +212,13 @@ function preprocessKoreanComparators(input: string): string {
   return withPlaceholders.replace(/__QQ(\d+)__/g, (_, idx) => `"${quoted[parseInt(idx, 10)]}"`);
 }
 
+/** 같은 단위를 다르게 적은 것 — g/cm3 · w/mk · degc · usd — 은 그 물성의 단위로 받는다. */
+const unitKey = (s: string) => s.toLowerCase().replace(/³/g, '3').replace(/[·\s]/g, '').replace(/^deg/, '°');
+const sameUnit = (unit: string, typed: string) => { const a = unitKey(unit), b = unitKey(typed); return a === b || a.split('/')[0] === b; };
+const JOIN_WORDS = new Set(['and', '&', '&&', '그리고']);
+const OR_WORDS = new Set(['or', '|', '||', '또는']);
+const UNIT_WORDS = new Set(['mpa', 'gpa', 'ksi', 'psi', 'msi', 'hv', 'hrc', 'hrb', 'hb', '%', '°c', '°f', 'degc', 'degf', 'j', 'w/mk', 'w/m·k', 'g/cm3', 'g/cm³', 'kg/m3', 'kg/m³', 'usd', 'usd/kg', '10⁻⁶/k', 'j/kg·k']);
+
 export function parseQuery(input: string): ParsedQuery {
   const constraints: Constraint[] = [];
   const unknown: string[] = [];
@@ -267,6 +274,19 @@ export function parseQuery(input: string): ParsedQuery {
       continue;
     }
 
+    /* 이음말과 단위는 이름 검색어가 아니다 — 그대로 두면 'density<3 AND yield>400' 이 이름에 and 가 든 재료만 찾아 0건이 되고,
+       'uts>1000 ksi' 는 ksi 가 든 이름만 남긴다. AND 는 원래 기본이라 버리고, OR 와 다른 단위는 까닭을 알린다. */
+    const low = t.toLowerCase();
+    if (JOIN_WORDS.has(low)) { i++; continue; }
+    if (OR_WORDS.has(low)) { errors.push({ token: t, reason: 'OR 는 쓸 수 없습니다 — 조건은 모두 함께(AND) 걸립니다' }); i++; continue; }
+    const prev = constraints[constraints.length - 1];
+    if (UNIT_WORDS.has(low) && prev && isNumericConstraint(prev) && i > 0 && parseNumericConstraint(tokens[i - 1])) {
+      const unit = Object.values(PROP_ALIAS).find((a) => a.key === prev.prop && a.unit)?.unit;
+      if (unit && !sameUnit(unit, low)) errors.push({ token: t, reason: `단위 '${t}' 는 읽지 않습니다 — ${unit} 값으로 넣으세요` });
+      i++;
+      continue;
+    }
+
     // Otherwise treat as free-text fragment (single word OK for fuzzy name match)
     if (/^[a-zA-Z0-9가-힣\-]/.test(t) && t.length >= 2) {
       constraints.push({ kind: 'text', query: t });
@@ -283,16 +303,14 @@ export function parseQuery(input: string): ParsedQuery {
 
 /* 공용 리더(lib/materials)로 통일 — 여기만 ranges 전용이라, 평면값으로만 실려 나오는 물성
    (slim 단계의 연신율·경도, popularity·총비용 등)에 건 질의가 조용히 0 건이 됐다. */
-const getNumericProp = propValue;
+/* 경도 질의(hv/hardness)는 HV 축이다 — 원 스케일(HB·HRB·HRC)로 실린 값은 HV 로 어림해 견준다(compareValue). */
+const getNumericProp = compareValue;
 
 function matchNumeric(value: number, op: Op, target: number, key: string, m: Material): boolean {
-  /* AUD-3 D03 — 경도 질의(hv/hardness)는 HV 축이다. 원 스케일(HB)로 남긴 값은 같은 축에서 비교할 수 없으므로 제외한다
-     (환산표 밖이라 환산도 금지 — 값을 만들지 않는다). */
-  if (!comparableOnHV(m, key)) return false;
   // For range-typed properties, "<" should check against MIN (most permissive) — material's minimum
   // value must be < target — vs default which uses typical.
   // We use a smarter check: any range value can satisfy the constraint.
-  const minV = propBound(m, key, 'min') ?? value, maxV = propBound(m, key, 'max') ?? value, typV = propValue(m, key) ?? value;
+  const minV = compareBound(m, key, 'min') ?? value, maxV = compareBound(m, key, 'max') ?? value, typV = value;
   switch (op) {
     case '>': return maxV > target;          // max can exceed
     case '>=': return maxV >= target;
