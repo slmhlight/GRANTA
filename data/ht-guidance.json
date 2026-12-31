@@ -128,7 +128,7 @@
    "sources": ["ASTM G66/G67"],
    "pattern": "^aa[\\s-]?[1345]\\d{3}|^(?:alcoa |aluminium |al )?1[0-2]\\d{2}-o\\b",
    "field": "name",
-   "text": "⚠ 비열처리 알루미늄(1xxx · 3xxx · 5xxx) — Aging(시효)로 굳지 않는다\n\n같은 알루미늄이라도 2xxx·6xxx·7xxx 와 이 세 계열은 강화 방식이 근본적으로 다르다.\n1xxx(순Al) · 3xxx(Al-Mn) · 5xxx(Al-Mg)에는 **Aging(시효)로 석출시킬 상이 없다.**\n조건명에 Annealed 가 붙어 있어도 그것은 강화가 아니라 연화 처리다.\n\n【강화 수단은 냉간가공뿐 — H 조질】\n  H1x = 가공경화만 · H2x = 가공경화 후 부분 Annealing(어닐링) · H3x = 가공경화 후 안정화(5xxx 전용)\n  숫자가 클수록 단단하다 (H14 < H18 = 완전경화).\n\n【열처리는 Annealing(어닐링) 하나 — O 조질】\n  340-415°C / 유지 → 서냉. 가장 무르고 성형성이 가장 좋은 상태.\n  중간 Annealing(어닐링)은 딥드로잉 공정 사이에 넣어 가공경화를 풀어 준다.\n\n【⚠ 주의 1 — 5xxx 고Mg 등급의 Sensitization(예민화)(β상 석출)】\nMg 3% 초과(5083 · 5086 · 5456)를 65°C 이상에 오래 두면 Mg₂Al₃(β상)가 입계에 줄지어 석출해\n**박리부식과 응력부식균열**이 생긴다. 선박·해양 구조에서 실제로 문제가 된 사례다.\n• 대책: H116 · H321 등 안정화 조질 지정(ASTM G66/G67 시험 통과 요구).\n\n【⚠ 주의 2 — Annealing(어닐링) 후 결정립 조대화 → 오렌지필】\nAnnealing(어닐링) 온도·시간이 과하면 재결정립이 굵어져 성형 후 표면이 귤껍질처럼 된다.\n• 대책: 최종 성형 전 Annealing(어닐링)은 하한 온도·짧은 시간으로.\n\n【⚠ 주의 3 — 용접부는 Annealing(어닐링)된 것과 같다】\n비열처리 합금을 용접하면 HAZ 가 O 조질 수준으로 연화되고 **열처리로 회복할 방법이 없다.**\n• 대책: 설계 허용응력을 Annealing(어닐링) 상태 기준으로 잡는다(6xxx 처럼 용접 후 재시효가 불가능하다)."
+   "text": "⚠ 비열처리 알루미늄(1xxx · 3xxx · 5xxx) — Aging(시효)로 굳지 않는다\n\n같은 알루미늄이라도 2xxx·6xxx·7xxx 와 이 세 계열은 강화 방식이 근본적으로 다르다.\n1xxx(순Al) · 3xxx(Al-Mn) · 5xxx(Al-Mg)에는 **Aging(시효)로 석출시킬 상이 없다.**\n조건명에 Annealed 가 붙어 있어도 그것은 강화가 아니라 연화 처리다.\n\n【강화 수단은 냉간가공뿐 — H 상태(temper)】\n  H1x = 가공경화만 · H2x = 가공경화 후 부분 Annealing(어닐링) · H3x = 가공경화 후 안정화(5xxx 전용)\n  숫자가 클수록 단단하다 (H14 < H18 = 완전경화).\n\n【열처리는 Annealing(어닐링) 하나 — O 상태】\n  340-415°C / 유지 → 서냉. 가장 무르고 성형성이 가장 좋은 상태.\n  중간 Annealing(어닐링)은 딥드로잉 공정 사이에 넣어 가공경화를 풀어 준다.\n\n【⚠ 주의 1 — 5xxx 고Mg 등급의 Sensitization(예민화)(β상 석출)】\nMg 3% 초과(5083 · 5086 · 5456)를 65°C 이상에 오래 두면 Mg₂Al₃(β상)가 입계에 줄지어 석출해\n**박리부식과 응력부식균열**이 생긴다. 선박·해양 구조에서 실제로 문제가 된 사례다.\n• 대책: H116 · H321 등 안정화 상태 지정(ASTM G66/G67 시험 통과 요구).\n\n【⚠ 주의 2 — Annealing(어닐링) 후 결정립 조대화 → 오렌지필】\nAnnealing(어닐링) 온도·시간이 과하면 재결정립이 굵어져 성형 후 표면이 귤껍질처럼 된다.\n• 대책: 최종 성형 전 Annealing(어닐링)은 하한 온도·짧은 시간으로.\n\n【⚠ 주의 3 — 용접부는 Annealing(어닐링)된 것과 같다】\n비열처리 합금을 용접하면 HAZ 가 O 상태 수준으로 연화되고 **열처리로 회복할 방법이 없다.**\n• 대책: 설계 허용응력을 Annealing(어닐링) 상태 기준으로 잡는다(6xxx 처럼 용접 후 재시효가 불가능하다)."
   },
   "h18-ti-general": {
    "pattern": "^ti[\\s-]?(?:cp|gr(?:ade)? ?(?:[1-4]|7|9|11|12)\\b)|^titanium ?grade ?(?:[1-4]|7|9|11|12)\\b|^cp[\\s-]?ti|^ti-?5-?2-?5|^ti-?6-?2-?4-?[26]|^ti-?8-?1-?1|^ti-?3-?2\\.5|^ti-?6242|^ti-?6al-?2|^ti-?5al|^ti-?3al|^ta15\\b|^bt\\d|^imi ?\\d",
@@ -256,7 +256,7 @@
    "sources": ["ASM Vol.4","SAE J1268","AMS 2759"],
    "pattern": "carburiz|nitrid|cementation|침탄|질화",
    "field": "heat_treatment",
-   "text": "⚠ Carburizing / Nitriding — Case Hardening\nSurface hardening 처리:\n• Carburizing: case 0.5-1.5 mm 깊이, surface C 0.8-1.0%\n• Nitriding: case 0.1-0.5 mm 깊이, surface N 7-8%\n\n표준 절차:\n• Gas Carburizing: 900-925°C / 4-12 h / quench (endothermic gas atmosphere)\n• Plasma Carburizing: 850-950°C / vacuum + N₂-CH₄ plasma\n• Gas Nitriding: 500-550°C / 24-72 h / NH₃ atmosphere\n• Plasma Nitriding: 450-550°C / vacuum + N₂ plasma\n\n【⚠ 주의 1 — Core Hardenability 필요】\nCarburizing 의 base material 선택:\n• 평탄소강: case 만 경화, core 는 연질(불충분) → Carburizing(침탄) 전용강 필요\n• Carburizing 전용강(저탄소 합금강, Ni·Cr·Mo): core Hardenability(경화능) 확보 — 하중·정밀도에 따라 Ni·Mo 함량 선택\n• Core hardness 보장: HRC 35-45 (정밀 gear)\n\nNitriding 의 base material:\n• Al 함유 질화강(Nitralloy 계): 최고 case hardness\n• Cr-Mo 조질강: 일반 nitriding grade\n• 공구강: post-Q+T nitriding (조질 후 질화)\n\n【⚠ 주의 2 — Distortion (Carburizing)】\nCarburizing 의 distortion 위험:\n• 900-925°C 의 high T → thermal expansion\n• Quench 시 differential cooling → warping\n• 두꺼운 part 의 sag, twist\n\n【권장 대응】\n• Press quenching (specialty equipment) — gear / shaft\n• Controlled atmosphere (endothermic gas)\n• Quench fixture (gear 의 정밀 dimensional control)\n• Post-quench tempering (low-T 180°C / 1 h, residual stress 해소)\n\n【⚠ 주의 3 — Nitriding (Lower T, Less Distortion)】\nNitriding 의 우수성:\n• 500-550°C — austenitize 회피 (austenite → martensite transformation 없음)\n• Distortion 매우 작음 (0.005-0.01% dimensional change)\n• Pre-machining 후 nitriding 가능 (final finishing 불필요)\n• 단, case 깊이 thin (0.1-0.5 mm)\n\n【응용】\n• Gear: carburizing (deep case, heavy load)\n• Precision part: nitriding (low distortion)\n• Aerospace gear: carburizing (case 1.0-1.5 mm)\n• Automotive gear: carburizing 또는 nitriding (cost trade-off)\n\n【표준】\nASM Vol.4 (Heat Treating) · SAE J1268 (carburized gear) · AMS 2759 / 5 (nitriding)"
+   "text": "⚠ Carburizing / Nitriding — Case Hardening\nSurface hardening 처리:\n• Carburizing: case 0.5-1.5 mm 깊이, surface C 0.8-1.0%\n• Nitriding: case 0.1-0.5 mm 깊이, surface N 7-8%\n\n표준 절차:\n• Gas Carburizing: 900-925°C / 4-12 h / quench (endothermic gas atmosphere)\n• Plasma Carburizing: 850-950°C / vacuum + N₂-CH₄ plasma\n• Gas Nitriding: 500-550°C / 24-72 h / NH₃ atmosphere\n• Plasma Nitriding: 450-550°C / vacuum + N₂ plasma\n\n【⚠ 주의 1 — Core Hardenability 필요】\nCarburizing 의 base material 선택:\n• 평탄소강: case 만 경화, core 는 연질(불충분) → Carburizing(침탄) 전용강 필요\n• Carburizing 전용강(저탄소 합금강, Ni·Cr·Mo): core Hardenability(경화능) 확보 — 하중·정밀도에 따라 Ni·Mo 함량 선택\n• Core hardness 보장: HRC 35-45 (정밀 gear)\n\nNitriding 의 base material:\n• Al 함유 질화강(Nitralloy 계): 최고 case hardness\n• Cr-Mo Q+T 강(Quenching+Tempering): 일반 nitriding grade\n• 공구강: post-Q+T nitriding (Quenching+Tempering 뒤 질화)\n\n【⚠ 주의 2 — Distortion (Carburizing)】\nCarburizing 의 distortion 위험:\n• 900-925°C 의 high T → thermal expansion\n• Quench 시 differential cooling → warping\n• 두꺼운 part 의 sag, twist\n\n【권장 대응】\n• Press quenching (specialty equipment) — gear / shaft\n• Controlled atmosphere (endothermic gas)\n• Quench fixture (gear 의 정밀 dimensional control)\n• Post-quench tempering (low-T 180°C / 1 h, residual stress 해소)\n\n【⚠ 주의 3 — Nitriding (Lower T, Less Distortion)】\nNitriding 의 우수성:\n• 500-550°C — austenitize 회피 (austenite → martensite transformation 없음)\n• Distortion 매우 작음 (0.005-0.01% dimensional change)\n• Pre-machining 후 nitriding 가능 (final finishing 불필요)\n• 단, case 깊이 thin (0.1-0.5 mm)\n\n【응용】\n• Gear: carburizing (deep case, heavy load)\n• Precision part: nitriding (low distortion)\n• Aerospace gear: carburizing (case 1.0-1.5 mm)\n• Automotive gear: carburizing 또는 nitriding (cost trade-off)\n\n【표준】\nASM Vol.4 (Heat Treating) · SAE J1268 (carburized gear) · AMS 2759 / 5 (nitriding)"
   },
   "am-ti64": {
    "sources": ["ASTM F2924/F3001","ASTM F2924","ASTM F3301"],
@@ -268,7 +268,7 @@
    "sources": ["ASTM F3301","ASTM B265"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM CP-Ti — 후처리\nStress Relief 480-600°C / 1-2 h / 진공·Ar (잔류응력 제거·치수 안정). 열처리 강화 개념 없음(α 단상) — 어닐로 연성 회복만.\n【주의】 고온 대기 노출 시 산소 흡수(α-case) → 진공/Ar 분위기 필수.\n【표준】 ASTM F3301 · ASTM B265 (CP-Ti 어닐 관행)"
+   "text": "⚠ AM CP-Ti — 후처리\nStress Relief 480-600°C / 1-2 h / 진공·Ar (잔류응력 제거·치수 안정). 열처리 강화 개념 없음(α 단상) — Annealing(어닐링)으로 연성 회복만.\n【주의】 고온 대기 노출 시 산소 흡수(α-case) → 진공/Ar 분위기 필수.\n【표준】 ASTM F3301 · ASTM B265 (CP-Ti Annealing(어닐링) 관행)"
   },
   "am-alsi": {
    "sources": ["ASTM F3318"],
@@ -292,7 +292,7 @@
    "sources": ["ASTM F3301"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM 고용강화 Ni 초합금 — 후처리\nAging(시효) 개념 없음 — 용체화급 어닐이 핵심:\n  ① Stress Relief ~870-980°C (플레이트 분리 전)\n  ② Solution Anneal: 1120-1175°C / 급냉 (재결정·탄화물 용해 — 연성·크리프 회복)\n  ③ HIP 옵션 (연소기 등 피로 부품)\n【표준】 제조사(Haynes) AM 가이드 · ASTM F3301"
+   "text": "⚠ AM 고용강화 Ni 초합금 — 후처리\nAging(시효) 개념 없음 — Solution treatment(용체화)급 Annealing(어닐링)이 핵심:\n  ① Stress Relief ~870-980°C (플레이트 분리 전)\n  ② Solution Anneal: 1120-1175°C / 급냉 (재결정·탄화물 용해 — 연성·크리프 회복)\n  ③ HIP 옵션 (연소기 등 피로 부품)\n【표준】 제조사(Haynes) AM 가이드 · ASTM F3301"
   },
   "am-282": {
    "sources": ["ASTM F3301"],
@@ -304,7 +304,7 @@
    "sources": ["ASTM F3184"],
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM (LPBF) 오스테나이트 스테인리스 — 후처리 (as-built 사용이 흔함)\nAs-built 의 미세 셀 조직이 강도원 (σy 가 어닐 판재보다 높음) — 열처리가 오히려 강도를 낮춤:\n  ① 통상: as-built 사용. Stress Relief 가 필요하면 목적에 따라 고른다\n     • 셀 조직(강도) 유지: 650°C / 2 h 이내 — 잔류응력은 일부만 풀린다(연구 보고 약 35-65%). 더 오래 두면 탄화물이 석출할 수 있다\n     • 응력을 충분히 제거: 900°C / ≥2 h / 수냉 또는 고속 가스 급냉 (EOS 316L) — 셀 조직이 풀려 강도 ↓. σ상 구간(600-900°C)의 상단이라 유지 시간의 상한과 급냉을 지정\n  ② Solution Anneal: EOS 316L 은 1150°C / ≥1.5 h / 수냉 또는 고속 가스 급냉 — 셀 조직 소실 → 강도 ↓ 연성·내식 ↑ (요구 시에만)\n  ③ HIP 1120-1150°C: 기공 폐쇄 (피로·기밀 임계) — 강도 트레이드오프 동반\n【표준】 ASTM F3184 (316L PBF) · F3301 · EOS StainlessSteel 316L 데이터시트",
+   "text": "⚠ AM (LPBF) 오스테나이트 스테인리스 — 후처리 (as-built 사용이 흔함)\nAs-built 의 미세 셀 조직이 강도원 (σy 가 Annealing(어닐링)한 판재보다 높음) — 열처리가 오히려 강도를 낮춤:\n  ① 통상: as-built 사용. Stress Relief 가 필요하면 목적에 따라 고른다\n     • 셀 조직(강도) 유지: 650°C / 2 h 이내 — 잔류응력은 일부만 풀린다(연구 보고 약 35-65%). 더 오래 두면 탄화물이 석출할 수 있다\n     • 응력을 충분히 제거: 900°C / ≥2 h / 수냉 또는 고속 가스 급냉 (EOS 316L) — 셀 조직이 풀려 강도 ↓. σ상 구간(600-900°C)의 상단이라 유지 시간의 상한과 급냉을 지정\n  ② Solution Anneal: EOS 316L 은 1150°C / ≥1.5 h / 수냉 또는 고속 가스 급냉 — 셀 조직 소실 → 강도 ↓ 연성·내식 ↑ (요구 시에만)\n  ③ HIP 1120-1150°C: 기공 폐쇄 (피로·기밀 임계) — 강도 트레이드오프 동반\n【표준】 ASTM F3184 (316L PBF) · F3301 · EOS StainlessSteel 316L 데이터시트",
    "by_grade": {
     "254 smo": "【254 SMO】 EOS: 선택적 Solution treatment(용체화) 1180°C / 2 h → WQ (치수 변화 ~0.06%). 6Mo 초오스테나이트는 σ/χ 상 회피에 1150°C 이상 + 급냉이 관건 — 위의 316L 용 Stress relief(650·900°C)는 σ/χ 상 석출 구간이라 옮겨 쓰지 않는다. (EOS StainlessSteel 254 MDS · Outokumpu Ultra 254 SMO)"
    }
@@ -339,20 +339,20 @@
   "am-cu": {
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",
    "field": "am",
-   "text": "⚠ AM 고전도 Cu — 후처리 (grade별 상이)\n  석출경화 Cu(CuCrZr·CuNi2SiCr)는 Solution treatment(용체화)+Aging(시효) 또는 Direct aging(직접 시효)으로 강도·전도도를 회복하고, 고용체·순 Cu(CuNi30·순 Cu)는 어닐/Stress relief(응력제거)뿐 — 강화 열처리가 없다.\n【주의】 고온 대기 노출 시 산화 — 진공/환원/Ar 분위기.\n【표준】 제조사(EOS·Nikon SLM·GE Additive·3D Systems) MDS · NASA 공정 문헌 (grade별)",
+   "text": "⚠ AM 고전도 Cu — 후처리 (grade별 상이)\n  석출경화 Cu(CuCrZr·CuNi2SiCr)는 Solution treatment(용체화)+Aging(시효) 또는 Direct aging(직접 시효)으로 강도·전도도를 회복하고, 고용체·순 Cu(CuNi30·순 Cu)는 Annealing(어닐링)/Stress relief(응력제거)뿐 — 강화 열처리가 없다.\n【주의】 고온 대기 노출 시 산화 — 진공/환원/Ar 분위기.\n【표준】 제조사(EOS·Nikon SLM·GE Additive·3D Systems) MDS · NASA 공정 문헌 (grade별)",
    "by_grade": {
     "cucrzr": "【CuCrZr】 두 경로가 있고 온도가 다르다 — 섞어 쓰지 말 것. ① as-built 직접 Aging(시효) (EOS 현행 데이터시트, 불활성 분위기 → 100°C 아래까지 서냉): 전도도 우선 550°C / 3 h (~88% IACS), 강도 우선 490°C / 1 h (UTS 540-590 MPa · ~76% IACS). ② Solution treatment(용체화) 약 980°C / 0.5 h / Ar → 수냉 + Aging 약 430°C / 3 h / Ar (EOS 이전 판·AMCM M 290 1 kW 데이터시트). (EOS CopperAlloy CuCrZr MDS)",
     "grcop": "【GRCop-42/84】 석출이 응고 중 형성 — 별도 Aging 불필요, HIP(기공 폐쇄·연소실 기밀)가 관행 (NASA RAMPT).",
-    "cuni30": "【CuNi30】 Cu-30Ni 고용체 — 석출 Aging(시효) 개념 없음. Nikon SLM 의 'Direct Aging' 600°C / 1 h / 진공 → 노랭(100°C) → N₂ 급냉은 실질적 Stress relief(응력제거)·회복 어닐이다(σy·El 조정). 3D Systems Certified CuNi30(A)는 열처리 없이 as-built 상태의 데이터. (Nikon SLM CuNi30 MDS(2026-03) · 3D Systems CuNi30(A) MDS)",
+    "cuni30": "【CuNi30】 Cu-30Ni 고용체 — 석출 Aging(시효) 개념 없음. Nikon SLM 의 'Direct Aging' 600°C / 1 h / 진공 → 노랭(100°C) → N₂ 급냉은 실질적 Stress relief(응력제거)·회복 Annealing(어닐링)이다(σy·El 조정). 3D Systems Certified CuNi30(A)는 열처리 없이 as-built 상태의 데이터. (Nikon SLM CuNi30 MDS(2026-03) · 3D Systems CuNi30(A) MDS)",
     "cuni2sicr": "【CuNi2SiCr】 Solution treatment(용체화) 950°C / 0.5 h / Ar → WQ → Aging(시효) 540°C / 1.25 h / AC (SOLN+AGE) — Ni₂Si 석출로 강도·전도도(~40% IACS) 회복. (GE Additive/Colibrium M2 Series 5 CuNi2SiCr CMDS 2024-11)",
-    "cu (pure)": "【순 Cu】 강화 열처리 없음. EOS Copper Cu: ~1000°C / 1 h / Ar → Ar 서냉 — 재결정 어닐로 연성·전도도 회복(강도는 ↓). (EOS Copper Cu PDS, 20 µm 파라미터)"
+    "cu (pure)": "【순 Cu】 강화 열처리 없음. EOS Copper Cu: ~1000°C / 1 h / Ar → Ar 서냉 — 재결정 Annealing(어닐링)으로 연성·전도도 회복(강도는 ↓). (EOS Copper Cu PDS, 20 µm 파라미터)"
    }
   },
   "am-ti-alloy": {
    "sources": ["ASTM F3001"],
    "pattern": "",
    "field": "am",
-   "text": "⚠ AM Ti 합금(α/near-α·α+β) — 후처리\n  ① Stress Relief 480-650°C / 진공·Ar (플레이트 분리 전 — 안 하면 절단 중 뒤틀린다)\n  ② HIP 900-920°C / 100-120 MPa (내부 기공·미세균열 폐쇄 — 피로 임계 부품 사실상 필수)\n  ③ 어닐 또는 Solution treatment(용체화)+Aging(시효): 온도는 합금별 **β 변태점 기준**으로 지정\n【주의】 대기 중 가열은 α-case 를 만든다 — 진공/Ar 필수, 노출됐으면 산세·가공으로 제거.\n【표준】 ASTM F3001 · F3301"
+   "text": "⚠ AM Ti 합금(α/near-α·α+β) — 후처리\n  ① Stress Relief 480-650°C / 진공·Ar (플레이트 분리 전 — 안 하면 절단 중 뒤틀린다)\n  ② HIP 900-920°C / 100-120 MPa (내부 기공·미세균열 폐쇄 — 피로 임계 부품 사실상 필수)\n  ③ Annealing(어닐링) 또는 Solution treatment(용체화)+Aging(시효): 온도는 합금별 **β 변태점 기준**으로 지정\n【주의】 대기 중 가열은 α-case 를 만든다 — 진공/Ar 필수, 노출됐으면 산세·가공으로 제거.\n【표준】 ASTM F3001 · F3301"
   },
   "am-ni-gammaprime": {
    "sources": ["ASTM F3301"],
@@ -382,7 +382,7 @@
    "sources": ["ASTM F3301"],
    "pattern": "",
    "field": "am",
-   "text": "⚠ AM 저합금강(42CrMo4·Carburizing(침탄)강 등) — 후처리\n  ① Stress Relief 즉시 (플레이트 분리 전)\n  ② HIP 옵션 (피로·기밀 임계)\n  ③ 통상 Quenching(담금질)+Tempering(뜨임), Carburizing(침탄)용 강이면 절삭 완료 후 Carburizing(침탄)\n【주의】 as-built 조직은 급랭 마르텐사이트/베이나이트라 재래 어닐재와 절삭·열처리 거동이 다르다.\n【표준】 ASTM F3301"
+   "text": "⚠ AM 저합금강(42CrMo4·Carburizing(침탄)강 등) — 후처리\n  ① Stress Relief 즉시 (플레이트 분리 전)\n  ② HIP 옵션 (피로·기밀 임계)\n  ③ 통상 Quenching(담금질)+Tempering(뜨임), Carburizing(침탄)용 강이면 절삭 완료 후 Carburizing(침탄)\n【주의】 as-built 조직은 급랭 마르텐사이트/베이나이트라 재래 Annealing(어닐링)재와 절삭·열처리 거동이 다르다.\n【표준】 ASTM F3301"
   },
   "am-duplex": {
    "sources": ["ASTM F3301","ASTM A988/A276"],
@@ -400,13 +400,13 @@
    "sources": ["ASTM F3301"],
    "pattern": "",
    "field": "am",
-   "text": "⚠ AM 저팽창 합금(Invar) — 후처리의 목적은 강도가 아니라 CTE\nas-built 는 잔류응력과 조직 이방성 때문에 열팽창이 규격을 벗어날 수 있다:\n  ① Stress Relief · 어닐로 조직 균질화 → 저팽창 회복\n  ② 정밀 부품은 가공 후 저온 안정화를 반복해 치수 드리프트를 미리 끝낸다\n【표준】 제조사 AM 데이터시트 · ASTM F3301"
+   "text": "⚠ AM 저팽창 합금(Invar) — 후처리의 목적은 강도가 아니라 CTE\nas-built 는 잔류응력과 조직 이방성 때문에 열팽창이 규격을 벗어날 수 있다:\n  ① Stress Relief · Annealing(어닐링)으로 조직 균질화 → 저팽창 회복\n  ② 정밀 부품은 가공 후 저온 안정화를 반복해 치수 드리프트를 미리 끝낸다\n【표준】 제조사 AM 데이터시트 · ASTM F3301"
   },
   "am-ods": {
    "sources": ["ASTM F3301"],
    "pattern": "",
    "field": "am",
-   "text": "⚠ AM ODS 합금 — 열처리로 강화할 것이 없다\n나노 산화물은 녹지 않으므로 Solution treatment(용체화)·Aging(시효) 개념이 없다:\n  ① Stress Relief · 재결정 어닐 (조직 정리·잔류응력)\n  ② HIP 은 기공 폐쇄 목적 — 분산 상태를 바꾸지는 않는다\n【주의】 분산은 공정 파라미터의 산물이라 후처리로 회복할 수 없다.\n【표준】 ASTM F3301 · NASA GRX-810 공정 문헌"
+   "text": "⚠ AM ODS 합금 — 열처리로 강화할 것이 없다\n나노 산화물은 녹지 않으므로 Solution treatment(용체화)·Aging(시효) 개념이 없다:\n  ① Stress Relief · 재결정 Annealing(어닐링) (조직 정리·잔류응력)\n  ② HIP 은 기공 폐쇄 목적 — 분산 상태를 바꾸지는 않는다\n【주의】 분산은 공정 파라미터의 산물이라 후처리로 회복할 수 없다.\n【표준】 ASTM F3301 · NASA GRX-810 공정 문헌"
   },
   "am-k500": {
    "pattern": "(am_map 전용 — 런타임 name 매칭 없음)",

@@ -4,7 +4,7 @@
  * machinability-robustness.test.ts (실 데이터) + process-profiles.test.ts (parity 게이트).
  */
 import { describe, it, expect } from 'vitest';
-import { computeCET, computeSchaeffler, machiningCostBand } from '../client/src/lib/welding-machinability';
+import { computeCET, cetPreheatTemp, computeSchaeffler, machiningCostBand } from '../client/src/lib/welding-machinability';
 import { resolveMachinability, resolvePolymerMachinability, resolveConditionNote, resolveMachiningGuidance, resolveInsights, insightPickMatches, machinabilitySources, resolveHtGuidanceTexts, isAmProcess } from '../client/src/lib/process-guidance';
 import type { Material } from '../client/src/lib/materials';
 
@@ -38,6 +38,14 @@ describe('computeCET (IIW Doc IX-1086-87) — weld 모델 게이트 (R226j)', ()
       composition: { Fe: 'balance', C: '0.4', Mn: '0.85', Cr: '1.0', Mo: '0.2', Si: '0.25' } as any,
     }));
     expect(r!.cet).toBeGreaterThan(0.4);
+  });
+  it('예열 어림 (EN 1011-2 방법 B) — 판이 두꺼울수록 오르고, 식의 범위 밖이면 null', () => {
+    expect(cetPreheatTemp(0.4, 25)).toBeCloseTo(147, 0);
+    expect(cetPreheatTemp(0.25, 20)!).toBeLessThan(25);
+    expect(cetPreheatTemp(0.3, 50)!).toBeGreaterThan(cetPreheatTemp(0.3, 20)!);
+    expect(cetPreheatTemp(0.55, 20)).toBeNull();
+    expect(cetPreheatTemp(0.15, 20)).toBeNull();
+    expect(cetPreheatTemp(0.3, 5)).toBeNull();
   });
 });
 

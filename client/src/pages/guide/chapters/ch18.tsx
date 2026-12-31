@@ -110,7 +110,7 @@ export default function ch18Body() {
                 <tr><td className="p-2 font-medium">건축 구조강</td><td className="p-2">AISC · EUROCODE 3 · 한국 건축구조기준(KDS, 옛 KBC)</td><td className="p-2">A36 · A572 Gr50 · A992 · A500 Gr B</td></tr>
                 <tr><td className="p-2 font-medium">자동차 (EU)</td><td className="p-2">RoHS · REACH · ELV</td><td className="p-2">납 · 카드뮴 · 6가 크로뮴을 제한한다. 스테인리스강 · 알루미늄 · 강은 대개 걸리지 않는다.</td></tr>
                 <tr><td className="p-2 font-medium">식품·음료</td><td className="p-2">NSF/ANSI 51 · 3-A 위생 규격 · EHEDG</td><td className="p-2">AISI 316L · AISI 304L · 2205 · Hastelloy C-22 (acid). 제품이 닿는 면은 Ra 0.8 µm 이하를 함께 요구한다 (17.8절)</td></tr>
-                <tr><td className="p-2 font-medium">군용</td><td className="p-2">MIL-DTL · MIL-STD</td><td className="p-2">MIL-DTL-46100 (고경도 장갑 강판, 옛 이름 MIL-A-46100) · MIL-DTL-46027 (용접형 Al 장갑판 5083 · 5456 · 5059) · AMS-T-9046 (Ti 판재, 옛 MIL-T-9046)</td></tr>
+                <tr><td className="p-2 font-medium">군용</td><td className="p-2">MIL-DTL · MIL-STD</td><td className="p-2">MIL-DTL-46100 (고경도 장갑 강판, 옛 이름 MIL-A-46100) · MIL-DTL-46027 (용접형 Al 장갑판 5083 · 5456 · 5059) · Ti 판재는 합금별 AMS 규격(Ti-6Al-4V 는 AMS 4911. 옛 MIL-T-9046 과 AMS-T-9046 은 폐지)</td></tr>
               </tbody>
             </table>
           </div>
@@ -131,7 +131,7 @@ export default function ch18Body() {
             <li>통계·관리: <ExtLink href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm">NIST e-Handbook — t 분포표</ExtLink> · <ExtLink href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm">NIST e-Handbook 6.3.2.2 — 개별값 관리도</ExtLink> · <ExtLink href="https://www.bipm.org/en/committees/jc/jcgm/publications">GUM 보고서 JCGM-100 (2008)</ExtLink></li>
             <li>조성: <ExtLink href="https://store.astm.org/e1508-26.html">ASTM E1508</ExtLink> (EDS) · E415 · E1086 · E1251 · E2371 · <ExtLink href="https://xdb.lbl.gov/">LBNL X-ray Data Booklet</ExtLink> (특성 X선 에너지)</li>
             <li>상·결정: <ExtLink href="https://store.astm.org/e0975-26.html">ASTM E975</ExtLink> · <ExtLink href="https://store.astm.org/e2627-13r19.html">E2627</ExtLink> · E1181 · E930 · <ExtLink href="https://store.astm.org/e0562-19e01.html">E562</ExtLink> · <ExtLink href="https://physics.nist.gov/PhysRefData/XrayMassCoef/cover.html">NIST X-ray Mass Attenuation Coefficients</ExtLink> (투과·회절 깊이 계산)</li>
-            <li>비파괴 검사: <ExtLink href="https://store.astm.org/e1417_e1417m-21e01.html">ASTM E1417</ExtLink> · E1444 · E114 · E2375 · <ExtLink href="https://store.astm.org/e2862-23.html">E2862</ExtLink> (POD) · <ExtLink href="https://statistical-engineering.com/wp-content/uploads/2017/10/MIL-HDBK-1823A2009.pdf">MIL-HDBK-1823A</ExtLink></li>
+            <li>비파괴 검사: <ExtLink href="https://store.astm.org/e1417_e1417m-21e01.html">ASTM E1417</ExtLink> · E1444 · E114 · E2375 · <ExtLink href="https://store.astm.org/e2862-23.html">E2862</ExtLink> (POD) · <ExtLink href="https://everyspec.com/MIL-HDBK/MIL-HDBK-1800-1999/MIL-HDBK-1823A_33187/">MIL-HDBK-1823A</ExtLink></li>
             <li>열·전기: <ExtLink href="https://store.astm.org/e1461-13r22.html">ASTM E1461</ExtLink> · E1269 · <ExtLink href="https://store.astm.org/b0193-25.html">B193</ExtLink> · <ExtLink href="https://store.astm.org/e1004-23.html">E1004</ExtLink></li>
             <li>witness 시편의 요구: <ExtLink href="https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/NASA-HDBK-5026-Final-8-12-2024.pdf">NASA-HDBK-5026</ExtLink> · NASA-STD-6030</li>
           </ul>

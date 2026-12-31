@@ -44,7 +44,7 @@ export default function ch3Body() {
                 <tr><td className="p-2 font-medium">닳으면서 부식</td><td className="p-2">슬러리, 고운 입자</td><td className="p-2">Stellite · 초경합금 (WC-Co) · CoCrMo · 표면을 덧씌운 강 · 알루미나 코팅</td><td className="p-2 text-rose-700">연강 · 알루미늄 · 폴리머</td></tr>
                 <tr><td className="p-2 font-medium">수소</td><td className="p-2">높은 압력의 수소 가스</td><td className="p-2">AISI 316L · AISI 304L · AISI 4130 (낮은 강도로 열처리한 라이너) · 탄소섬유로 감은 용기</td><td className="p-2 text-rose-700">강도가 높은 강 (AISI 4340 · 마레이징강). 수소가 스며들어 갑자기 깨진다. 석출 강화한 니켈 합금도 조심한다</td></tr>
                 <tr><td className="p-2 font-medium">서로 다른 금속이 맞닿음</td><td className="p-2">젖은 곳에서 접촉</td><td className="p-2">같은 재료군으로 통일 · 절연 와셔 · 희생 양극 ({tool('galvanic', '두 금속 넣어 보기')})</td><td className="p-2 text-rose-700">알루미늄과 강, 알루미늄과 탄소섬유 복합재의 직접 접촉</td></tr>
-                <tr><td className="p-2 font-medium">미생물 부식</td><td className="p-2">고인 물, 황화수소</td><td className="p-2">구리 · 몰리브덴 6 % 스테인리스강 (254 SMO) · 티타늄</td><td className="p-2 text-rose-700">탄소강 · AISI 304 · 알루미늄</td></tr>
+                <tr><td className="p-2 font-medium">미생물 부식</td><td className="p-2">고인 물, 황화수소</td><td className="p-2">몰리브덴 6 % 스테인리스강 (254 SMO) · 티타늄</td><td className="p-2 text-rose-700">탄소강 · AISI 304 · 알루미늄 · 구리 합금(황화물에 약하다)</td></tr>
               </tbody>
             </table>
           </div>

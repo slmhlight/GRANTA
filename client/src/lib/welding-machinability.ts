@@ -11,7 +11,8 @@
  *
  * 2) CET (Carbon Equivalent — Thyssen formula, IIW Doc IX-1086-87) — modern HSLA 용
  *    CET = C + (Mn + Mo)/10 + (Cr + Cu)/20 + Ni/40
- *    < 0.40 / 0.40-0.60 / > 0.60 의 3 band.
+ *    < 0.40 / 0.40-0.60 / > 0.60 의 3 band 는 어림 구분이다. 예열 온도는 판 두께·수소량·입열에
+ *    따라 달라지므로 cetPreheatTemp(EN 1011-2 부속서 C 방법 B)로 따로 셈한다.
  *    CE_IIW 보다 high-strength low-alloy steel 에 더 정확.
  *
  * 3) Pcm (Ito-Bessyo formula, JIS 표기) — 저합금 강 (low CE) 에 권장
@@ -65,6 +66,13 @@ export interface CETResult {
  * R226j/C6 — 적격성 판단을 런타임 subcategory-regex 에서 빌드 스탬프 m.profiles.weld
  * ('ce'|'schaeffler'|'none', stable_id 기반 process-profile-assignments.json) 로 전환. */
 
+/** EN 1011-2 부속서 C 방법 B 의 예열 온도(°C). d = 판 두께 mm, hd = 확산성 수소 mL/100 g, q = 입열 kJ/mm.
+ *  식이 맞는 범위(CET 0.2~0.5 · d 10~90 · hd 1~20 · q 0.5~4) 밖이면 null. */
+export function cetPreheatTemp(cet: number, d: number, hd = 5, q = 1): number | null {
+  if (!(cet >= 0.2 && cet <= 0.5 && d >= 10 && d <= 90 && hd >= 1 && hd <= 20 && q >= 0.5 && q <= 4)) return null;
+  return 697 * cet + 160 * Math.tanh(d / 35) + 62 * hd ** 0.35 + (53 * cet - 32) * q - 328;
+}
+
 export function computeCET(material: Material): CETResult | null {
   // CE 계열은 C-Mn/저합금강 전용 — 빌드가 stable_id 별로 판정한 weld 모델을 조회 (R226j).
   if (material.profiles?.weld !== 'ce') return null;
@@ -82,8 +90,8 @@ export function computeCET(material: Material): CETResult | null {
 
   if (cet < 0.4) return {
     cet, band: 'low', label: '우수',
-    preheat: 'Pre-heat 불요',
-    note: 'CET < 0.40 — 일반 용접 절차로 균열 위험 낮음.',
+    preheat: '얇은 판은 Pre-heat 불요 · 두꺼운 판은 두께별 계산',
+    note: 'CET < 0.40 — 균열 위험이 낮은 쪽. 예열은 판 두께·수소량·입열에 따라 달라진다 (EN 1011-2).',
   };
   if (cet < 0.6) return {
     cet, band: 'med', label: '주의',

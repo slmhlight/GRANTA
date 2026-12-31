@@ -39,7 +39,13 @@
       "n": 2,
       "confidence": "handbook"
     },
-    "uts": null,
+    "uts": {
+      "min": 610,
+      "typical": 610,
+      "max": 610,
+      "confidence": "handbook",
+      "provenance": "교정: Hou 외, J. Mater. Sci. Technol. 48 (2020) 63, EOS M290 · 40 µm, Table 2 as-built: UTS 655 · 650 · 654 (X) / 615 · 610 (Z) MPa, YS 458 · 456 · 457 (X) / 414 · 408 (Z) MPa · https://www.jmst.org/article/2020/1005-0302/1005-0302-48-0-63.shtml · 교차: Pan 외 (OSTI 1873158), Renishaw AM250 · 50 µm, Table 4 세로 시편(LEDV, 10⁻⁴/s): YS 451 ± 8 · UTS 613 ± 4 MPa · https://www.osti.gov/servlets/purl/1873158"
+    },
     "elongation": {
       "min": 40,
       "max": 40,
@@ -238,16 +244,7 @@
     [
       7.95,
       420,
-      0,
-      40,
-      190,
-      270,
-      15
-    ],
-    [
-      7.95,
-      420,
-      0,
+      610,
       40,
       190,
       270,
@@ -272,7 +269,7 @@
   "fatigue_strength": 252,
   "density": 7.95,
   "yield_strength": 420,
-  "uts": null,
+  "uts": 610,
   "elongation": 40,
   "modulus": 190,
   "hardness": 270,
@@ -344,6 +341,36 @@
           "url": null,
           "verified": false
         }
+      ]
+    },
+    "uts": {
+      "had_range": true,
+      "val_range": null,
+      "had_scalar": true,
+      "val_scalar": null
+    },
+    "_basis": "원자료(CSV)에 인장강도가 0 으로 비어 있었다. 제조사 데이터시트는 찾지 못했고, 장비가 다른 두 논문의 as-built 세로(Z) 시편 값이 610~615 MPa 로 모여 있어 그 값으로 채운다. 두 논문의 세로 항복강도(408~451 MPa)가 이 항목의 420 MPa 와 맞는다. 가로 시편은 650~671 MPa 로 더 높다. 연신 40 % 와 경도 270 은 원자료 값 그대로이며, 두 논문의 연신은 65 % 이상이다.",
+    "_src": "Hou 외, J. Mater. Sci. Technol. 48 (2020) 63, EOS M290 · 40 µm, Table 2 as-built: UTS 655 · 650 · 654 (X) / 615 · 610 (Z) MPa, YS 458 · 456 · 457 (X) / 414 · 408 (Z) MPa · https://www.jmst.org/article/2020/1005-0302/1005-0302-48-0-63.shtml · 교차: Pan 외 (OSTI 1873158), Renishaw AM250 · 50 µm, Table 4 세로 시편(LEDV, 10⁻⁴/s): YS 451 ± 8 · UTS 613 ± 4 MPa · https://www.osti.gov/servlets/purl/1873158",
+    "points": {
+      "from": [
+        [
+          7.95,
+          420,
+          0,
+          40,
+          190,
+          270,
+          15
+        ],
+        [
+          7.95,
+          420,
+          0,
+          40,
+          190,
+          270,
+          15
+        ]
       ]
     }
   }

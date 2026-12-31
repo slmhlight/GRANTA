@@ -3248,17 +3248,18 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch14",
     "chapterN": 14,
     "chapterLabel": "LPBF 부품 열처리",
-    "section": "경로: Condition A → Aging",
+    "section": "경로: Condition A 뒤에 Aging",
     "kind": "step",
     "keywords": [
-      "경로: Condition A → Aging",
+      "경로: Condition A 뒤에 Aging",
       "경로:",
       "Condition",
+      "뒤에",
       "Aging",
       "condition",
       "aging"
     ],
-    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로: Condition A → Aging"
+    "snippet": "Ch.14 LPBF 부품 열처리 › 14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예 › 단계: 경로: Condition A 뒤에 Aging"
   },
   {
     "ch": "ch14",
@@ -6260,7 +6261,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
-      "section": "14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예"
+      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
     },
     {
       "ch": "ch15",
@@ -6353,6 +6354,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 9,
       "chapterLabel": "재료 기본기와 재료군",
       "section": "9.4 강과 스테인리스강"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     },
     {
       "ch": "ch17",
@@ -7850,6 +7857,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
     },
     {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
@@ -8380,12 +8393,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 4,
       "chapterLabel": "실전 사례",
       "section": "4.1 실전 사례 16선 — 앱에서 바로 따라 하기"
-    },
-    {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "LPBF 부품 열처리",
-      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
     }
   ],
   "remelting": [

@@ -81,7 +81,7 @@ export default function ch5Body() {
                 <tr><td className="p-2 font-medium">항공기 구조</td><td className="p-2 text-emerald-700 font-mono">1.5</td><td className="p-2">운용 중 예상되는 가장 큰 하중(제한 하중)의 1.5 배에서 파괴되지 않을 것(14 CFR 25.303 · EASA CS-25). 무게 때문에 값이 낮고, 대신 하중과 재료를 시험으로 확인합니다.</td></tr>
                 <tr><td className="p-2 font-medium">자동차 구조</td><td className="p-2 text-emerald-700 font-mono">정해진 값 없음</td><td className="p-2">제조사마다 하중 조건과 내구 시험 목표로 정합니다. 설계 초기에는 일반 기계의 값에서 시작합니다.</td></tr>
                 <tr><td className="p-2 font-medium">압력 용기</td><td className="p-2 text-amber-700 font-mono">3.5 (인장강도) · 1.5 (항복강도)</td><td className="p-2">ASME B&PV Sec.VIII Div.1 의 허용응력은 인장강도 ÷ 3.5 와 항복강도 ÷ 1.5 가운데 작은 쪽입니다. 터지면 인명 사고로 이어집니다.</td></tr>
-                <tr><td className="p-2 font-medium">크레인 · 인양 용구</td><td className="p-2 text-amber-700 font-mono">5 (와이어로프 슬링) · 4 (체인 슬링)</td><td className="p-2">끊어지는 하중을 사용 하중으로 나눈 값(ASME B30.9 · OSHA 1926.251). 충격과 마모, 사람 위로 지나가는 상황을 담은 값입니다.</td></tr>
+                <tr><td className="p-2 font-medium">크레인 · 인양 용구</td><td className="p-2 text-amber-700 font-mono">5 (와이어로프 슬링) · 4 (체인 슬링)</td><td className="p-2">끊어지는 하중을 사용 하중으로 나눈 값(ASME B30.9). 충격과 마모, 사람 위로 지나가는 상황을 담은 값입니다.</td></tr>
                 <tr><td className="p-2 font-medium">승강기 로프</td><td className="p-2 text-amber-700 font-mono">12 이상</td><td className="p-2">로프가 세 가닥 이상일 때 끊어지는 하중 기준(EN 81-20). 사람을 태우고 굽힘이 수없이 되풀이됩니다.</td></tr>
                 <tr><td className="p-2 font-medium">의료 임플란트</td><td className="p-2 text-amber-700 font-mono">계수가 아니라 시험</td><td className="p-2">정해진 하중을 정해진 횟수만큼 되풀이해 부러지지 않음을 보입니다. 치과 임플란트는 공기 중 500만 회 · 액체 속 200만 회(ISO 14801), 인공 고관절 스템은 500만 회(ISO 7206-4)입니다.</td></tr>
                 <tr><td className="p-2 font-medium">건축 구조용 강재</td><td className="p-2 text-emerald-700 font-mono">1.67 (항복) · 2.0 (파단)</td><td className="p-2">AISC 360 의 허용응력 설계. 지금은 하중과 강도에 각각 계수를 곱하는 방식(LRFD · Eurocode 3 · KDS)을 더 많이 씁니다.</td></tr>
@@ -97,13 +97,13 @@ export default function ch5Body() {
               <tbody className="[&>tr]:border-t [&>tr]:border-border align-top text-[12.5px]">
                 <tr><td className="p-2 font-mono">1.25 ~ 1.5</td><td className="p-2">재료의 성질을 시험으로 확인했고, 하중과 응력을 정확히 알며, 환경이 관리되는 경우</td></tr>
                 <tr><td className="p-2 font-mono">1.5 ~ 2</td><td className="p-2">잘 알려진 재료를 일정한 환경에서 쓰고, 하중과 응력을 어렵지 않게 구할 수 있는 경우</td></tr>
-                <tr><td className="p-2 font-mono">2 ~ 2.5</td><td className="p-2">보통의 재료를 보통의 환경에서 쓰고, 하중과 응력을 구할 수 있는 경우. 학생 과제의 출발값</td></tr>
+                <tr><td className="p-2 font-mono">2 ~ 2.5</td><td className="p-2">보통의 재료를 보통의 환경에서 쓰고, 하중과 응력을 구할 수 있는 경우</td></tr>
                 <tr><td className="p-2 font-mono">2.5 ~ 3</td><td className="p-2">써 본 경험이 적거나 잘 깨지는 재료</td></tr>
                 <tr><td className="p-2 font-mono">3 ~ 4</td><td className="p-2">처음 쓰는 재료, 또는 재료는 알지만 환경이나 하중이 불확실한 경우</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-muted-foreground mt-1">출처: Juvinall · Marshek, <i>Fundamentals of Machine Component Design</i> 의 권장 범위.</p>
+          <p className="text-[11px] text-muted-foreground mt-1">출처: Juvinall · Marshek, <i>Fundamentals of Machine Component Design</i> 의 권장 범위. 잘 늘어나는 재료를 항복강도에 견줄 때의 값이며, 잘 깨지는 재료를 인장강도에 견줄 때는 이 값의 두 배쯤으로 잡습니다. 과제나 초기 설계에서는 2~2.5 에서 시작하면 무난합니다.</p>
 
           <Note tone="warn" title="조건이 더해지면 계수를 곱하지 말고 견주는 값을 바꿉니다">
             <p>되풀이 하중이니 3 배, 부식이니 1.3 배, LPBF 니 1.5 배를 차례로 곱하면 안전계수가 금세 10 을 넘고, 같은 위험을 두 번 세게 됩니다. 조건이 더해지면 <b>하중과 강도를 그 조건에 맞는 값으로 바꾸고</b>, 안전계수는 위 표의 값 하나만 씁니다.</p>

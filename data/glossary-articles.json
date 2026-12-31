@@ -10676,7 +10676,7 @@
     "A. Glendening, R. Russell, \"NASA's Standards and Qualification for Additive Manufacturing\", TRISMAC 2021 (NTRS 20210013995) https://ntrs.nasa.gov/citations/20210013995",
     "NASA MSFC-SPEC-3717, \"Specification for Control and Qualification of Laser Powder Bed Fusion Metallurgical Processes\" (2017) https://standards.nasa.gov/standard/msfc/msfc-spec-3717",
     "NASA-STD-6030 \"Additive Manufacturing Requirements for Spaceflight Systems\"; NASA-STD-6033 \"Additive Manufacturing Requirements for Equipment and Facility Control\" (2021) https://standards.nasa.gov/standard/nasa/nasa-std-6030",
-    "ISO/ASTM 52941:2020 Additive manufacturing — System performance and reliability — Acceptance tests for laser metal powder-bed fusion machines for metallic materials for aerospace application"
+    "ISO/ASTM 52941 (초판 2020, 개정 2026) Additive manufacturing — System performance and reliability — Acceptance tests for laser metal powder-bed fusion machines for metallic materials for aerospace application"
    ]
   },
   "tolerance-bound": {

@@ -2,6 +2,16 @@
 
 All notable changes since R45 (post-Manus recovery). Format: `R##` references the round of work.
 
+## 2026-12-30 (4) — 남은 문제 정리
+
+- **용접 예열**: 재료 상세의 용접성 카드가 탄소당량 CET 0.4 아래를 "일반 절차 가능"으로만 적던 것을 고쳤다. EN 1011-2 부속서 C 방법 B 의 식으로 판 두께 20 mm 와 50 mm 일 때의 예열 온도를 어림해 함께 보인다(`cetPreheatTemp`, 수소 5 mL/100 g · 입열 1 kJ/mm 기준). 구간 분류는 그대로다.
+- **15-5PH As-supplied (LPBF)**: 항복 1100 MPa · 연신 9 % · 400 HV 가 제조사 as-built 값과 맞지 않았다. 인장강도와 같은 줄인 SLM Solutions 30 µm 가로 방향 값(항복 831 MPa · 연신 17 % · 373 HV10)으로 맞췄다. EOS PH1 의 as-built 는 인장과 연신이 같고 항복이 더 높다(930~1025 MPa).
+- **304L As-supplied (LPBF)**: 비어 있던 인장강도를 610 MPa 로 채웠다. 장비가 다른 두 논문의 as-built 세로 시편 값(Hou 외 2020, EOS M290, 610~615 MPa · Pan 외, Renishaw AM250, 613 MPa)이며 두 논문의 세로 항복강도(408~451 MPa)가 이 항목의 420 MPa 와 맞는다.
+- **열처리 주의사항**(`data/ht-guidance.json`): "어닐" · "조질"로만 적혀 있던 20곳을 "Annealing(어닐링)" · "Q+T" · "상태"로 바꿨다.
+- **14장 합금 카드**: 12개 카드의 As-built · 권장 경로 · 가공재와의 차이를 문장으로 옮겼다. 값은 두 곳만 바꿨다. H13 의 재래 열처리 눈금을 Uddeholm Orvar Supreme 데이터시트의 값(1020~1030 °C, 공기나 고압 가스, 2 h 이상씩 두 번 이상)으로 맞췄고, 사양서 서식의 온도 허용 폭(±14 °C · ±8 °C)은 출처마다 달라 숫자를 빼고 인용한 규격에서 옮겨 적도록 했다.
+- **규격 대조에서 고친 것**: 3장의 미생물 부식 행에서 구리를 권장에서 빼고 피할 재료로 옮겼다(황화물에 약하다). 5장의 슬링 근거에서 OSHA 를 뺐고, Juvinall 표가 항복강도 기준임을 적었다. 8장의 수소 취화 굽기 기준에 ASTM F1941(HRC 39 초과)과 ASTM B850(1000 MPa)을 나눠 적었다. 9장의 STK400 이 SGT275 로 바뀐 것, 11장의 피삭성 수치 범위, 13장의 ISO/ASTM 52941 개정(2026), 18장의 티타늄 판재 규격(MIL-T-9046 · AMS-T-9046 폐지)을 반영했다.
+- **링크**: 외부 링크 518개를 검사해 끊어진 3개를 바꿨다(EOS 17-4PH · MS1 데이터시트, MIL-HDBK-1823A).
+
 ## 2026-12-30 (3) — 설계 용어 9개의 해설과 도표, 10~18장 정독
 
 - **용어 해설 9개**: 안전계수, 좌굴, 단면 2차모멘트, 주응력, 등가응력, S-N 곡선, 응력확대계수, 피로 균열 성장, Pareto 최적에 해설 글을 붙였다. 글마다 풀이 예와 도표가 있다. 새 도표 8장(`safety-factor-margin` · `buckling-columns` · `second-moment-sections` · `mohr-circle` · `yield-surfaces` · `crack-tip-stress` · `paris-law` · `pareto-front`)은 `scripts/gen-glossary-figures.py` 에서 만든다.

@@ -13,7 +13,7 @@ import type { Material, PropertyRange, MaterialSource } from '@/lib/materials';
 import { MECHANICAL_PROPERTIES, PHYSICAL_PROPERTIES, COST_PROPERTIES, propValue, propRange, hardnessEstimate } from '@/lib/materials';
 import { htGlossaryFor } from '@/lib/ht-glossary';
 import { htAlloySpecificFor } from '@/lib/ht-alloy-specific';
-import { computeCET, computeCEIIW, computePcm, computeSchaeffler, machiningCostBand, htCostBand } from '@/lib/welding-machinability';
+import { computeCET, cetPreheatTemp, computeCEIIW, computePcm, computeSchaeffler, machiningCostBand, htCostBand } from '@/lib/welding-machinability';
 import { resolveMachinability, resolvePolymerMachinability, resolveConditionNote, resolveMachiningGuidance, machinabilitySources, resolveInsights, insightPickMatches, resolveHtGuidanceTexts, resolveWeldGuidance, resolveWeldConditionNote, machinabilityConditionMult } from '@/lib/process-guidance';
 /* R222c — recharts(~150KB)는 아래에서 lazy 로드 (elev-temp/creep 데이터 있는 재료의 탭이 열릴 때만). */
 import { resolveCoatingPlan, PURPOSE_LABEL } from '@/lib/coatings';
@@ -816,6 +816,13 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                             <span className="font-mono">{cet.cet.toFixed(2)} · <b>{lb(cet.label)}</b></span>
                           </div>
                         )}
+                        {cet && (() => {
+                          const at = (d: number) => { const t = cetPreheatTemp(cet.cet, d); return t == null ? null : t <= 20 ? L('불요', 'none') : `${Math.round(t / 10) * 10} °C`; };
+                          const t20 = at(20), t50 = at(50);
+                          return t20 && t50 ? (
+                            <p className="text-[10.5px] leading-relaxed text-foreground/70">{L(`예열 어림 (EN 1011-2, 수소 5 mL/100 g · 입열 1 kJ/mm): 판 20 mm ${t20} · 판 50 mm ${t50}. 판이 두껍고 수소가 많을수록 올라갑니다.`, `Preheat estimate (EN 1011-2, hydrogen 5 mL/100 g, heat input 1 kJ/mm): ${t20} at 20 mm plate, ${t50} at 50 mm. It rises with thickness and hydrogen.`)}</p>
+                          ) : null;
+                        })()}
                         {pcm && (
                           <div className="flex items-baseline justify-between gap-2 py-0.5 border-b border-current/10">
                             <b>{L('Pcm (저합금)', 'Pcm (low-alloy)')}</b>
@@ -849,7 +856,9 @@ export function MaterialDetail({ material, compareList, onToggleCompare, onClose
                           <RecText className="text-[11px] leading-relaxed">
                             {weldWorst === 'high' && L('⚠ 균열 위험이 높습니다. Pre-heat 200°C+ · low-H 용접봉 · interpass temp 통제 · PWHT 필수.', '⚠ High cracking risk. Preheat 200 °C or more, low-hydrogen electrodes, interpass temperature control and PWHT are required.')}
                             {weldWorst === 'med' && L('주의 필요. Pre-heat 100-200°C · 두꺼운 plate 에서 low-H 권장.', 'Take care. Preheat 100–200 °C; low-hydrogen electrodes recommended for thick plate.')}
-                            {weldWorst === 'low' && L('✓ 일반 절차 가능. 표준 용접봉 + 일반 procedure.', '✓ Normal procedures work with standard electrodes.')}
+                            {weldWorst === 'low' && (cet && cetPreheatTemp(cet.cet, 20) != null
+                              ? L('✓ 얇은 판은 일반 절차로 용접합니다. 두꺼운 판은 위의 예열 어림을 확인하세요.', '✓ Thin plate welds with normal procedures. For thick plate, check the preheat estimate above.')
+                              : L('✓ 일반 절차로 용접합니다. 두꺼운 판은 예열이 필요한지 따로 확인하세요.', '✓ Normal procedures work. For thick plate, check separately whether preheat is needed.'))}
                           </RecText>
                           {/* R226k — 합금별 용접 권고: m.profiles.wg → welding-guidance.json (구 인라인 71블록 이관; nonferrous 는 CE 지표 없을 때만).
                               W20 — 텍스트는 계열 공통 + 이 재료 grade 전용(by_grade) 이 이미 합쳐져 형제 grade 는 표시되지 않음. */}

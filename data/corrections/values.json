@@ -1902,10 +1902,18 @@
    "basis": "저장값 795/965·16% 는 어느 한 행도 아니었다 — 항복·인장은 H1100 최소값(115/140 ksi), 연신은 H1150 최소값(16%)이 섞여 있었다. Carpenter H 1150 대표값 행으로 (ASTM A564/AMS 5643 최소값은 min_spec 축으로 병기).",
    "src": "Carpenter Technology — Custom 630 (17-4) datasheet, Typical room temperature mechanical properties (봉재): H 1150 126/144 ksi (869/993 MPa) · El 20% · RA 60% · HRC 33 / HB 311 · https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Custom%20630%20(17-4%20PH).pdf · [경도 스케일] HRC 33 → HV (ASTM E140-12b Table 1)"
   },
+  "MET-0695": {
+   "uts": 610,
+   "basis": "원자료(CSV)에 인장강도가 0 으로 비어 있었다. 제조사 데이터시트는 찾지 못했고, 장비가 다른 두 논문의 as-built 세로(Z) 시편 값이 610~615 MPa 로 모여 있어 그 값으로 채운다. 두 논문의 세로 항복강도(408~451 MPa)가 이 항목의 420 MPa 와 맞는다. 가로 시편은 650~671 MPa 로 더 높다. 연신 40 % 와 경도 270 은 원자료 값 그대로이며, 두 논문의 연신은 65 % 이상이다.",
+   "src": "Hou 외, J. Mater. Sci. Technol. 48 (2020) 63, EOS M290 · 40 µm, Table 2 as-built: UTS 655 · 650 · 654 (X) / 615 · 610 (Z) MPa, YS 458 · 456 · 457 (X) / 414 · 408 (Z) MPa · https://www.jmst.org/article/2020/1005-0302/1005-0302-48-0-63.shtml · 교차: Pan 외 (OSTI 1873158), Renishaw AM250 · 50 µm, Table 4 세로 시편(LEDV, 10⁻⁴/s): YS 451 ± 8 · UTS 613 ± 4 MPa · https://www.osti.gov/servlets/purl/1873158"
+  },
   "MET-0822": {
+   "yield_strength": 831,
    "uts": 1237,
-   "basis": "원자료(CSV)에 인장강도가 0 으로 비어 있었다. 이 항목의 제조사 두 곳의 as-built 인장강도가 1200~1263 MPa 로 모여 있어 SLM Solutions 30 µm 가로 방향 값으로 채운다. 항복 · 연신 · 경도는 원자료 값 그대로이며 두 데이터시트의 as-built 값(항복 778~1025 MPa · 연신 11~17 % · 318~373 HV)과 맞지 않는다.",
-   "src": "SLM Solutions Material Data Sheet Stainless Steel 15-5PH / 1.4545 (190903), As-built, 30 µm: Rm 1237 ± 6 (H) · 1206 ± 66 (V) MPa, 50 µm 1263 · 1202, 60 µm 1247 · 1205 · https://web.archive.org/web/2021/https://www.slm-solutions.com/fileadmin/Content/Powder/MDS/MDS_Fe-Alloy_15-5PH_0919_EN.pdf · 교차: EOS StainlessSteel PH1 (M 290, 20 µm) as built Rm 1200 ± 50 MPa · https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/stainlesssteel/ss-ph1-m290_material_data_sheet_07-22_en.pdf"
+   "elongation": 17,
+   "hardness": 373,
+   "basis": "원자료(CSV)에 인장강도가 0 으로 비어 있었고, 항복 1100 MPa 는 SLM Solutions 의 as-built 값(778~1003 MPa)보다 높고, 연신 9 % 와 400 HV 는 제조사 두 곳의 as-built 값 어디에도 없었다. 네 값을 SLM Solutions 30 µm 가로 방향 as-built 한 줄로 맞춘다. EOS PH1 의 as-built 는 인장 1200 ± 50 · 항복 1025 ± 85 (XY) / 930 ± 75 (Z) MPa · 연신 17 / 14 % 로, 인장과 연신은 일치하고 항복은 더 높다.",
+   "src": "SLM Solutions Material Data Sheet Stainless Steel 15-5PH / 1.4545 (190903), As-built, 30 µm: Rm 1237 ± 6 (H) · 1206 ± 66 (V) MPa, Rp0.2 831 ± 18 (H) · 873 ± 47 (V) MPa, A 17 (H) · 14 (V) %, 373 HV10. 50 µm: Rm 1263 · 1202, Rp0.2 845 · 1003, A 17 · 11, 367 HV10. 60 µm: Rm 1247 · 1205, Rp0.2 778 · 870, A 14 · 13, 318 HV10 · https://web.archive.org/web/2021/https://www.slm-solutions.com/fileadmin/Content/Powder/MDS/MDS_Fe-Alloy_15-5PH_0919_EN.pdf · 교차: EOS StainlessSteel PH1 (M 290, 20 µm) as built Rm 1200 ± 50 MPa · https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/stainlesssteel/ss-ph1-m290_material_data_sheet_07-22_en.pdf"
   },
   "MET-0821": {
    "yield_strength": 1276,

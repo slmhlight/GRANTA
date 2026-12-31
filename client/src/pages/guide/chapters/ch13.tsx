@@ -174,7 +174,7 @@ export default function ch13Body() {
 
           <Step n={3} title="장비 상태를 확인한다 (ISO/ASTM 52941)" result="출력·초점·스캐너·가스·리코터·O2 센서 점검 기록과 시험 빌드 결과가 기준 안에 있다" />
           <div className={BODY}>
-            <p className={P}>ISO/ASTM 52941:2020(ASTM F3472-20)은 항공우주용 레이저 금속 분말 베드 장비의 <b>인수 시험</b>을 정하며, 장비의 인증과 재인증, 정비·수리 후 점검에도 쓴다. 파라미터는 장비가 설정한 대로 동작할 때만 의미가 있으므로, 개발 직전에 다음을 확인한다.</p>
+            <p className={P}>ISO/ASTM 52941(2020년 초판은 ASTM F3472-20 과 같은 문서이고 2026년에 개정판이 나왔다)은 항공우주용 레이저 금속 분말 베드 장비의 <b>인수 시험</b>을 정하며, 장비의 인증과 재인증, 정비·수리 후 점검에도 쓴다. 파라미터는 장비가 설정한 대로 동작할 때만 의미가 있으므로, 개발 직전에 다음을 확인한다.</p>
             <ul className={UL}>
               <li><b>실제 출력</b> — 설정 출력이 아니라 파워미터로 잰 출력. 실제 출력이 설정과 다르면 같은 파라미터가 다른 에너지를 넣는다.</li>
               <li><b>초점과 빔 지름</b> — Kamath 등은 초점 오프셋 0 mm 와 1 mm 에서 빔 크기를 재어 DOE 에서 변동 범위로 반영했다. 정의(D4σ, 1/e², 99 %)를 기록한다.</li>
@@ -232,7 +232,7 @@ export default function ch13Body() {
             <p className={P}>밀도 측정법(아르키메데스, 영상분석, CT)과 결함 분류법은 16.5절이 정한다. 개발자가 알아야 할 판정의 요령만 적는다.</p>
             <ul className={UL}>
               <li><b>측정법을 하나로 정하고 끝까지 같은 것을 쓴다.</b> Kamath 등은 같은 시편을 아르키메데스법과 SEM 영상분석으로 재었는데, 8개 시편에서 아르키메데스 기공률이 0.35~0.8 %포인트 높게 나왔다. 기준값(Step 1)과 측정법이 짝이어야 한다.</li>
-              <li><b>평균과 함께 모양을 본다.</b> 날카로운 불규칙 공극이면 융합 불량(에너지↑ 또는 해치↓), 둥근 큰 기공이면 키홀(에너지↓), 아주 작고 둥근 기공이 분말 입자 크기와 비슷하면 분말 가스 기공을 의심한다.</li>
+              <li><b>평균과 함께 모양을 본다.</b> 날카롭고 불규칙한 공극이면 융합 불량이므로 에너지를 올리거나 해치 간격을 줄인다. 둥글고 큰 기공이면 키홀이므로 에너지를 낮춘다. 아주 작고 둥근 기공이 분말 입자 크기와 비슷하면 분말 속의 가스 기공을 의심한다.</li>
               <li><b>다음 격자를 어디에 놓을지 결정한다.</b> 합격권이 격자 가장자리에 걸려 있으면 범위를 옮겨 한 번 더 찍는다. 합격권이 안쪽에 충분히 보이면 7단계로 간다.</li>
             </ul>
             <p className="text-[12px] italic text-muted-foreground">흔한 실수: 위쪽 면에서만 단면을 본다. 융합 불량·키홀은 시편 높이에 따라 달라질 수 있으니 높이·방향이 다른 단면을 정한다.</p>
@@ -319,7 +319,7 @@ export default function ch13Body() {
           <p className={P}>파라미터를 고정하는 방법에 대한 공개 규격은 아래와 같다. 어느 것을 따를지는 부품의 위험 등급이 정한다.</p>
           {table(['문서', '내용(공개 정보 기준)', '이 장과의 관계'], [
             ['ISO/ASTM 52904:2024 (ASTM F3303-24 와 같은 문서)', '금속 분말 베드 용융 공정을 핵심 용도(부품 기능이 실패하면 즉각적 위협이 되는 경우)에 쓸 때의 공정 요건. 2019 판을 대체한 2024 판이고 레이저·전자빔 방식을 모두 적용 대상으로 한다.', '11·12단계(반복성, 고정과 변경 관리)의 근거로 읽는다.'],
-            ['ISO/ASTM 52941:2020 (ASTM F3472-20)', '항공우주용 레이저 금속 분말 베드 장비의 인수 시험, 재인증 시험.', '3단계(장비 상태), 장비 이전·정비 후 재검증.'],
+            ['ISO/ASTM 52941 (초판 2020 = ASTM F3472-20, 개정 2026)', '항공우주용 레이저 금속 분말 베드 장비의 인수 시험, 재인증 시험.', '3단계(장비 상태), 장비 이전·정비 후 재검증.'],
             ['SAE AMS7003', '항공우주 부품의 LPBF 공정 관리 규격. 부속서에 핵심 공정 변수(KPV), 교정·검증, 훈련, 디지털 파일 추적, 분말 취급 계획이 있다. 2018 초판, 2022-08-05 개정 A.', '고정할 것의 항목표와 파일 추적.'],
             ['NASA MSFC-STD-3716 · MSFC-SPEC-3717 (2017)', 'MSFC 가 우주비행 부품의 L-PBF 에 쓰는 표준과 공정 통제·인증 명세. QMP 개념의 출발.', '12단계의 QMP·장비별 인증.'],
             ['NASA-STD-6030 · NASA-STD-6033 (2021)', '후속 NASA 전사 표준. 6030 은 우주비행 시스템 AM 요구, 6033 은 장비·시설 통제와 교육. 6030 은 부품 등급(A·B·C)에 따라 요구를 달리한다.', '등급에 따라 11·12단계의 엄격함이 달라진다.'],
@@ -345,7 +345,7 @@ export default function ch13Body() {
             ['균열·기공의 수용 기준은 우리 부품에 충분한가?', '피로가 중요한 부품이면 평균 밀도가 아니라 최대 결함 크기로 따져야 한다(Step 1).'],
           ], ['w-[35%]', ''])}
           <p className={P}><b>공급사 검증 세트 vs 자체 개발</b> — 일반적으로 이미 검증된 세트를 쓰는 편이 빠르고 위험이 낮다. 자체 개발을 해야 하는 경우는 신합금, 장비에 없는 층 두께, 공급사가 균열 문제를 못 푸는 합금, 인증 요구가 자사 증거를 요구하는 경우다.</p>
-          <p className={P}><b>시간과 비용을 키우는 요인</b>(정성적) — 합금이 새롭거나 균열에 민감할수록, 요구 인증 등급이 높을수록(Class A 급은 기반 구축에 수년), 장비 대수가 많을수록(장비마다 인증), 목표 상태가 열처리 후 피로까지 포함할수록, 분말 lot 변경 가능성이 클수록 늘어난다. 시편 수와 시험은 1~11단계 반복 횟수에 비례한다.</p>
+          <p className={P}><b>시간과 비용을 키우는 요인</b>은 다섯 가지다. 합금이 새롭거나 균열이 잘 생길수록, 요구하는 인증 등급이 높을수록(Class A 급은 기반을 세우는 데 여러 해가 걸린다), 장비가 여러 대일수록(장비마다 인증한다), 목표가 열처리 뒤의 피로까지 포함할수록, 분말 lot 가 바뀔 가능성이 클수록 시간과 비용이 늘어난다. 시편 수와 시험량은 1~11단계를 되풀이한 횟수에 비례한다.</p>
           <p className={P}>분말 사양은 <Link href="/guide/ch16#16.7" className="text-accent hover:underline">16.7</Link>, 시험 규격 일람은 <Link href="/guide/ch17#17.1" className="text-accent hover:underline">17.1</Link> 에 있다.</p>
 
           <H3>13.10 점검표</H3>
@@ -418,7 +418,7 @@ export default function ch13Body() {
             <li>EOS GmbH, Process Data Sheet "EOS Aluminium AlSi10Mg for EOS M290, 30 µm" — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-30um">EOS 자료실</ExtLink></li>
             <li>EOS GmbH, Process Data Sheet "EOS Aluminium AlSi10Mg for EOS M290, 60 µm" — <ExtLink href="https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-60um">EOS 자료실</ExtLink></li>
             <li>M. Walter (EOS), D. Bauer (Linde), "The Influence of Process Gas on Additively Manufactured AlSi10Mg", 백서 — <ExtLink href="https://assets.linde.com/-/media/celum-connect/2023/10/13/17/46/eos_whitepaper_linde_en_web_172092.pdf">PDF</ExtLink></li>
-            <li>ISO/ASTM 52941:2020 (ASTM F3472-20) — <ExtLink href="https://www.astm.org/f3472-20.html">ASTM</ExtLink></li>
+            <li>ISO/ASTM 52941 (초판 2020 = ASTM F3472-20, 개정 2026) — <ExtLink href="https://www.astm.org/f3472-20.html">ASTM</ExtLink></li>
             <li>ISO/ASTM 52904:2024 — <ExtLink href="https://www.dinmedia.de/en/standard/iso-astm-52904/382366027">DIN Media 서지</ExtLink> · <ExtLink href="https://webstore.ansi.org/standards/iso/ISOASTMFDIS529042024">ANSI 웹스토어</ExtLink></li>
             <li>SAE AMS7003 Laser Powder Bed Fusion Process — <ExtLink href="https://saemobilus.sae.org/standards/ams7003-laser-powder-bed-fusion-process">SAE Mobilus</ExtLink></li>
             <li>NASA MSFC-STD-3716 · MSFC-SPEC-3717 — <ExtLink href="https://www.nasa.gov/wp-content/uploads/2015/04/techbul-17-01-rev3.pdf">NASA 기술 회보 17-01</ExtLink> · <ExtLink href="https://ntrs.nasa.gov/api/citations/20190002140/downloads/20190002140.pdf">NTRS 20190002140 (QMP)</ExtLink></li>
