@@ -4142,6 +4142,304 @@ def fig_max_service():
     save(fig, "max-service-limits")
 
 
+# ── 설계 용어(안전계수 · 좌굴 · 단면 2차모멘트 · 주응력 · 등가응력 · 균열 · Pareto) + 지르코늄 ──
+
+def _arrow(ax, p0, p1, color, lw=2.0, style="-|>"):
+    ax.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle=style, color=color, lw=lw, shrinkA=0, shrinkB=0))
+
+
+def fig_safety_factor():
+    """안전계수 — (좌) 항복강도 · 허용응력 · 실제 응력, (우) 응력과 강도의 흩어짐이 겹치는 곳."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 4.0), gridspec_kw={"width_ratios": [1, 1.15]})
+    ex = np.array([0, 1.2, 3, 6, 10, 14, 18, 21.5]); sy = np.array([0, 60, 78, 89, 94, 95, 90, 80])
+    e = np.linspace(0, 21.5, 300); s = np.interp(e, ex, sy)
+    ax1.axhspan(0, 30, color=C_A, alpha=0.09); ax1.axhspan(30, 60, color=C_G, alpha=0.13)
+    ax1.plot(e, s, color=C_AX, lw=2.2)
+    for yv, c, lab in ((60, C_M, "항복강도"), (30, C_G, "허용응력 = 항복강도 ÷ SF"), (22, C_A, "실제로 걸리는 응력")):
+        ax1.axhline(yv, color=c, lw=1.4, ls="--")
+        ax1.text(23.6, yv + 1.6, lab, ha="right", va="bottom", fontsize=9.5, color=c, fontweight="bold")
+    ax1.text(12.5, 44, "여유 (SF = 2 일 때)", ha="center", va="center", fontsize=9.5, color=C_G)
+    ax1.set_xlim(0, 24); ax1.set_ylim(0, 108); ax1.set_yticks([]); ax1.set_xticks([])
+    ax1.set_xlabel("변형률", fontsize=10.5, color=C_AX); ax1.set_ylabel("응력", fontsize=10.5, color=C_AX)
+    ax1.spines[["top", "right"]].set_visible(False)
+    ax1.set_title("강도를 안전계수로 나눈 값 아래에서 쓴다", fontsize=10.5, color=C_AX)
+
+    x = np.linspace(20, 140, 500)
+    load = np.exp(-0.5 * ((x - 60) / 10) ** 2); strength = np.exp(-0.5 * ((x - 100) / 8) ** 2)
+    ax2.fill_between(x, 0, load, color=C_A, alpha=0.22); ax2.plot(x, load, color=C_A, lw=2)
+    ax2.fill_between(x, 0, strength, color=C_M, alpha=0.18); ax2.plot(x, strength, color=C_M, lw=2)
+    ax2.fill_between(x, 0, np.minimum(load, strength), color="#111", alpha=0.55)
+    ax2.text(60, 1.06, "걸리는 응력", ha="center", fontsize=10, color=C_A, fontweight="bold")
+    ax2.text(100, 1.06, "재료의 강도", ha="center", fontsize=10, color=C_M, fontweight="bold")
+    _arrow(ax2, (60, 1.26), (100, 1.26), C_AX, lw=1.2, style="<|-|>")
+    ax2.text(80, 1.30, "평균의 비 = 안전계수", ha="center", va="bottom", fontsize=9.5, color=C_AX)
+    ax2.annotate("많이 겹칠수록\n부러질 가능성이 크다", xy=(82.5, 0.07), xytext=(113, 0.52), fontsize=9.5, color="#111",
+                 arrowprops=dict(arrowstyle="->", color="#111", lw=1))
+    ax2.set_xlim(20, 140); ax2.set_ylim(0, 1.5); ax2.set_yticks([]); ax2.set_xticks([])
+    ax2.set_xlabel("응력", fontsize=10.5, color=C_AX); ax2.set_ylabel("나타나는 빈도", fontsize=10.5, color=C_AX)
+    ax2.spines[["top", "right"]].set_visible(False)
+    ax2.set_title("하중도 강도도 한 값이 아니라 흩어져 있다", fontsize=10.5, color=C_AX)
+    fig.tight_layout()
+    save(fig, "safety-factor-margin")
+
+
+def fig_buckling_columns():
+    """좌굴 — (좌) 양 끝 지지 네 가지와 K, (우) 세장비에 따른 좌굴 응력(Euler · Johnson)."""
+    fig = plt.figure(figsize=(10.4, 4.4))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.2, 1])
+    ax = fig.add_subplot(gs[0]); ax2 = fig.add_subplot(gs[1])
+    y = np.linspace(0, 1, 200); kL = 4.4934
+    fp = np.sin(kL * y) - kL * y + kL * (1 - np.cos(kL * y))
+    cols = [("핀 - 핀", "K = 1.0", np.sin(np.pi * y), "pin", "pin"),
+            ("고정 - 고정", "K = 0.5", (1 - np.cos(2 * np.pi * y)) / 2, "fix", "fix"),
+            ("고정 - 핀", "K = 0.7", fp / np.abs(fp).max(), "fix", "pin"),
+            ("고정 - 자유", "K = 2.0", 1 - np.cos(np.pi * y / 2), "fix", "free")]
+    for i, (name, k, w, bot, top) in enumerate(cols):
+        x0 = i * 1.55
+        ax.plot([x0, x0], [0, 1], color=C_MUTE, lw=1, ls=":")
+        xs = x0 + 0.30 * w
+        ax.plot(xs, y, color=C_A, lw=2.6)
+        if bot == "fix":
+            ax.add_patch(Rectangle((x0 - 0.32, -0.075), 0.64, 0.075, facecolor="white", edgecolor=C_AX, hatch="////", lw=1))
+        else:
+            ax.add_patch(Polygon([(x0, 0), (x0 - 0.13, -0.10), (x0 + 0.13, -0.10)], closed=True, facecolor="white", edgecolor=C_AX, lw=1.2))
+            ax.plot([x0 - 0.3, x0 + 0.3], [-0.10, -0.10], color=C_AX, lw=1.2)
+        xt = xs[-1]
+        if top == "fix":
+            ax.add_patch(Rectangle((x0 - 0.32, 1.0), 0.64, 0.075, facecolor="white", edgecolor=C_AX, hatch="////", lw=1))
+            _arrow(ax, (x0, 1.36), (x0, 1.10), C_M)
+        else:
+            if top == "pin":
+                ax.plot([xt], [1.0], "o", ms=8, mfc="white", mec=C_AX, mew=1.3, zorder=5)
+            _arrow(ax, (xt, 1.32), (xt, 1.05), C_M)
+        ax.text(xt if top != "fix" else x0, 1.39, "P", ha="center", fontsize=10, color=C_M, fontweight="bold")
+        ax.text(x0, -0.24, name, ha="center", fontsize=10, color=C_AX)
+        ax.text(x0, -0.39, k, ha="center", fontsize=11, color=C_M, fontweight="bold")
+    ax.set_xlim(-0.6, 5.35); ax.set_ylim(-0.48, 1.5); ax.set_axis_off()
+    ax.set_title("양 끝을 잡는 방식과 유효길이 계수 K (이론값)", fontsize=10.5, color=C_AX)
+
+    E, Sy = 200000.0, 250.0
+    lam1 = np.sqrt(2 * np.pi ** 2 * E / Sy)
+    lj = np.linspace(0, lam1, 200); le = np.linspace(lam1, 250, 200); ld = np.linspace(70, lam1, 100)
+    ax2.plot(ld, np.pi ** 2 * E / ld ** 2, color=C_MUTE, lw=1.5, ls="--")
+    ax2.plot(lj, Sy - (Sy ** 2 / (4 * np.pi ** 2 * E)) * lj ** 2, color=C_M, lw=2.4)
+    ax2.plot(le, np.pi ** 2 * E / le ** 2, color=C_A, lw=2.4)
+    ax2.axhline(Sy, color=C_AX, lw=1, ls=":"); ax2.text(248, Sy + 6, "항복강도 250 MPa", ha="right", fontsize=9, color=C_AX)
+    ax2.plot([lam1], [Sy / 2], "o", color=C_AX, ms=6, zorder=5)
+    ax2.annotate("두 식이 만나는 곳\n(세장비 126)", xy=(lam1, Sy / 2), xytext=(150, 185), fontsize=9, color=C_AX,
+                 arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.9))
+    ax2.text(8, 196, "Johnson 식\n짧고 굵은 기둥", fontsize=9.5, color=C_M, fontweight="bold")
+    ax2.text(178, 80, "Euler 식\n가늘고 긴 기둥", fontsize=9.5, color=C_A, fontweight="bold")
+    ax2.text(100, 292, "Euler 식을 그대로 쓰면\n실제보다 크게 나온다", fontsize=8.5, color=C_MUTE)
+    ax2.set_xlim(0, 250); ax2.set_ylim(0, 350)
+    ax2.set_xlabel("세장비  KL / k", fontsize=10.5, color=C_AX); ax2.set_ylabel("좌굴 응력 (MPa)", fontsize=10.5, color=C_AX)
+    ax2.spines[["top", "right"]].set_visible(False); ax2.tick_params(colors=C_AX, labelsize=9)
+    ax2.set_title("강 (탄성계수 200 GPa)의 좌굴 응력", fontsize=10.5, color=C_AX)
+    fig.tight_layout()
+    save(fig, "buckling-columns")
+
+
+def fig_second_moment():
+    """단면 2차모멘트 — 면적이 같은 다섯 단면의 I 비교."""
+    fig = plt.figure(figsize=(9.8, 4.6))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.25, 1], hspace=0.05)
+    ax = fig.add_subplot(gs[0]); axb = fig.add_subplot(gs[1])
+    xs = [0, 62, 124, 186, 248]
+    b = np.sqrt(500.0)
+    ratios = [0.25, 1.0, 3.5, 4.0, 10.3]
+    names = ["눕힌 판\n40 × 10", "정사각형\n20 × 20", "속 빈 사각관\n30 × 30, 두께 3.8", "세운 판\n10 × 40", "I 형\n30 × 48, 두께 4"]
+    kw = dict(facecolor=C_A, edgecolor=C_AX, lw=1, alpha=0.85)
+    ax.add_patch(Rectangle((xs[0] - 20, -5), 40, 10, **kw))
+    ax.add_patch(Rectangle((xs[1] - 10, -10), 20, 20, **kw))
+    ax.add_patch(Rectangle((xs[2] - 15, -15), 30, 30, **kw))
+    ax.add_patch(Rectangle((xs[2] - b / 2, -b / 2), b, b, facecolor="white", edgecolor=C_AX, lw=1))
+    ax.add_patch(Rectangle((xs[3] - 5, -20), 10, 40, **kw))
+    ax.add_patch(Rectangle((xs[4] - 15, 20), 30, 4, **kw)); ax.add_patch(Rectangle((xs[4] - 15, -24), 30, 4, **kw))
+    ax.add_patch(Rectangle((xs[4] - 2, -20), 4, 40, **kw))
+    for x0 in xs:
+        ax.plot([x0 - 27, x0 + 27], [0, 0], color=C_M, lw=1, ls="--")
+    ax.text(xs[0] - 27, 8, "중립축", fontsize=8.5, color=C_M, ha="left", va="bottom")
+    ax.set_xlim(-36, 284); ax.set_ylim(-28, 30); ax.set_aspect("equal", adjustable="box"); ax.set_axis_off()
+    ax.set_title("면적이 모두 400 mm² 인 단면 — 무게는 같고 굽힘에 버티는 정도만 다르다", fontsize=10.5, color=C_AX)
+    cols = [C_MUTE, C_AX, C_A, C_A, C_M]
+    axb.bar(xs, ratios, width=30, color=cols)
+    for x0, r, n in zip(xs, ratios, names):
+        axb.text(x0, r + 0.3, ("%.2f" % r if r < 1 else ("%g" % r)) + " 배" if r != 1 else "1 (기준)", ha="center", va="bottom", fontsize=10.5, color=C_AX, fontweight="bold")
+        axb.text(x0, -0.9, n, ha="center", va="top", fontsize=9, color=C_AX)
+    axb.set_xlim(-36, 284); axb.set_ylim(0, 12.5); axb.set_xticks([]); axb.set_yticks([0, 5, 10])
+    axb.set_ylabel("I (정사각형 = 1)", fontsize=10, color=C_AX)
+    axb.spines[["top", "right"]].set_visible(False); axb.tick_params(colors=C_AX, labelsize=9)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.92, bottom=0.17)
+    save(fig, "second-moment-sections")
+
+
+def fig_mohr_circle():
+    """주응력 — (좌) 응력 요소와 돌린 요소, (우) Mohr 원. σx=80 · σy=20 · τxy=40 MPa."""
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.5), gridspec_kw={"width_ratios": [1.05, 1]})
+    ax.add_patch(Rectangle((-1, -1), 2, 2, facecolor="#edf1f5", edgecolor=C_AX, lw=1.6))
+    _arrow(ax, (1.42, 0), (2.5, 0), C_A); _arrow(ax, (-1.42, 0), (-2.5, 0), C_A)
+    _arrow(ax, (0, 1.42), (0, 1.95), C_A); _arrow(ax, (0, -1.42), (0, -1.95), C_A)
+    _arrow(ax, (1.2, -0.7), (1.2, 0.7), C_G, lw=1.7); _arrow(ax, (-1.2, 0.7), (-1.2, -0.7), C_G, lw=1.7)
+    _arrow(ax, (-0.7, 1.2), (0.7, 1.2), C_G, lw=1.7); _arrow(ax, (0.7, -1.2), (-0.7, -1.2), C_G, lw=1.7)
+    ax.text(1.95, 0.22, "σx = 80", ha="center", fontsize=9.5, color=C_A)
+    ax.text(0.12, 2.0, "σy = 20", ha="left", va="center", fontsize=9.5, color=C_A)
+    ax.text(0.85, 1.38, "τxy = 40", ha="left", fontsize=9.5, color=C_G)
+    ax.text(0, -2.75, "지금 놓인 요소", ha="center", fontsize=10, color=C_AX)
+    th = 0.5 * np.arctan2(2 * 40, 80 - 20); c, s_ = np.cos(th), np.sin(th); cx = 5.6
+    sq = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]); R = np.array([[c, -s_], [s_, c]])
+    pts = sq @ R.T + np.array([cx, 0])
+    ax.add_patch(Polygon(pts, closed=True, facecolor="#edf1f5", edgecolor=C_AX, lw=1.6))
+    _arrow(ax, (cx + 1.25 * c, 1.25 * s_), (cx + 2.55 * c, 2.55 * s_), C_M); _arrow(ax, (cx - 1.25 * c, -1.25 * s_), (cx - 2.55 * c, -2.55 * s_), C_M)
+    ax.text(cx + 2.05 * c - 0.1, 2.05 * s_ + 0.42, "σ₁ = 100", ha="center", fontsize=9.5, color=C_M, fontweight="bold")
+    ax.text(cx - 1.75 * s_, 1.75 * c + 0.1, "σ₂ = 0", ha="center", fontsize=9.5, color=C_M, fontweight="bold")
+    ax.plot([cx, cx + 1.75], [0, 0], color=C_MUTE, lw=0.9, ls=":")
+    ang = np.linspace(0, th, 30); ax.plot(cx + 1.5 * np.cos(ang), 1.5 * np.sin(ang), color=C_AX, lw=1)
+    ax.text(cx + 1.82, 0.36, "θ = 26.6°", fontsize=9, color=C_AX)
+    ax.text(cx, -2.75, "26.6° 돌린 요소 — 전단이 사라진다", ha="center", fontsize=10, color=C_AX)
+    ax.set_xlim(-2.9, 8.7); ax.set_ylim(-3.2, 2.7); ax.set_aspect("equal"); ax.set_axis_off()
+
+    t = np.linspace(0, 2 * np.pi, 300)
+    ax2.axhline(0, color=C_AX, lw=0.9); ax2.axvline(0, color=C_AX, lw=0.9)
+    ax2.plot(50 + 50 * np.cos(t), 50 * np.sin(t), color=C_A, lw=2.2)
+    ax2.plot([80, 20], [40, -40], color=C_G, lw=1.4)
+    ax2.plot([80, 20], [40, -40], "o", color=C_G, ms=6); ax2.plot([50], [0], "o", color=C_AX, ms=4)
+    ax2.plot([100, 0], [0, 0], "o", color=C_M, ms=7, zorder=5); ax2.plot([50], [50], "s", color=C_AX, ms=6)
+    ax2.text(83, 44, "x 면 (80, 40)", fontsize=9, color=C_G); ax2.text(17, -51, "y 면 (20, -40)", fontsize=9, color=C_G, ha="center")
+    ax2.text(103, 5, "σ₁ = 100", fontsize=9.5, color=C_M, fontweight="bold"); ax2.text(-3, 5, "σ₂ = 0", fontsize=9.5, color=C_M, fontweight="bold", ha="right")
+    ax2.text(50, 55, "면내 최대 전단 = 반지름 50", fontsize=9, color=C_AX, ha="center")
+    ax2.text(56, -10, "중심 50", fontsize=9, color=C_AX, ha="left")
+    a2 = np.linspace(0, 2 * th, 30); ax2.plot(50 + 17 * np.cos(a2), 17 * np.sin(a2), color=C_AX, lw=1)
+    ax2.text(69, 6, "2θ = 53.1°", fontsize=9, color=C_AX)
+    ax2.set_xlim(-32, 132); ax2.set_ylim(-70, 72); ax2.set_aspect("equal")
+    ax2.set_xlabel("수직응력 σ (MPa)", fontsize=10.5, color=C_AX); ax2.set_ylabel("전단응력 τ (MPa)", fontsize=10.5, color=C_AX)
+    ax2.spines[["top", "right", "left", "bottom"]].set_visible(False); ax2.tick_params(colors=C_AX, labelsize=9)
+    fig.tight_layout()
+    save(fig, "mohr-circle")
+
+
+def fig_yield_surfaces():
+    """등가응력 — σ₁-σ₂ 평면의 von Mises 타원과 Tresca 육각형."""
+    fig, ax = plt.subplots(figsize=(6.4, 5.6))
+    ph = np.linspace(0, 2 * np.pi, 600); cc, ss = np.cos(ph), np.sin(ph)
+    r = 1 / np.sqrt(cc ** 2 - cc * ss + ss ** 2)
+    ax.fill(r * cc, r * ss, color=C_A, alpha=0.10)
+    ax.plot(r * cc, r * ss, color=C_A, lw=2.4)
+    hx = [1, 1, 0, -1, -1, 0, 1]; hy = [0, 1, 1, 0, -1, -1, 0]
+    ax.plot(hx, hy, color=C_M, lw=1.8, ls="--")
+    ax.axhline(0, color=C_AX, lw=0.8); ax.axvline(0, color=C_AX, lw=0.8)
+    ax.plot([1], [0], "o", color=C_AX, ms=6); ax.annotate("한 방향 인장\n(인장 시험)", xy=(1, 0), xytext=(1.12, -0.42), fontsize=9, color=C_AX, arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.8))
+    ax.plot([0.5774, 0.5], [-0.5774, -0.5], "o", color=C_AX, ms=5)
+    ax.annotate("순수 전단(비틀림)\n두 기준의 차이 15 %", xy=(0.54, -0.54), xytext=(0.38, -1.22), fontsize=9, color=C_AX, ha="center", arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.8))
+    ax.plot([1.1547], [0.5774], "o", color=C_AX, ms=6); ax.annotate("얇은 압력 용기\n(원주 : 축 = 2 : 1)", xy=(1.1547, 0.5774), xytext=(1.02, 1.18), fontsize=9, color=C_AX, ha="center", arrowprops=dict(arrowstyle="->", color=C_AX, lw=0.8))
+    ax.text(-0.72, 0.62, "von Mises", fontsize=10.5, color=C_A, fontweight="bold", ha="center", rotation=42)
+    ax.text(-0.5, 0.22, "Tresca", fontsize=10.5, color=C_M, fontweight="bold", ha="center", rotation=45)
+    ax.text(0.1, 0.3, "안쪽: 버틴다", fontsize=10, color=C_A); ax.text(-1.38, 1.22, "바깥쪽: 항복한다", fontsize=10, color=C_M)
+    ax.set_xlim(-1.5, 1.6); ax.set_ylim(-1.5, 1.5); ax.set_aspect("equal")
+    ax.set_xlabel("σ₁ ÷ 항복강도", fontsize=10.5, color=C_AX); ax.set_ylabel("σ₂ ÷ 항복강도", fontsize=10.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    fig.tight_layout()
+    save(fig, "yield-surfaces")
+
+
+def fig_crack_tip_stress():
+    """응력확대계수 — 균열 끝에서의 거리에 따른 응력 σ = K/√(2πr). K = 30 · 15 MPa√m, 항복강도 500 MPa."""
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    Sy = 500.0
+    rr = np.linspace(0.01, 5, 800)
+    for K, col, lab in ((30.0, C_M, "K = 30 MPa√m"), (15.0, C_A, "K = 15 MPa√m")):
+        sig = K / np.sqrt(2 * np.pi * rr * 1e-3)
+        rp = (1 / (2 * np.pi)) * (K / Sy) ** 2 * 1e3
+        ax.plot(rr[rr <= rp], sig[rr <= rp], color=col, lw=1.2, ls="--", alpha=0.7)
+        ax.plot(np.r_[0, rp, rr[rr > rp]], np.r_[Sy, Sy, sig[rr > rp]], color=col, lw=2.4)
+        ax.text(3.2, K / np.sqrt(2 * np.pi * 3.2e-3) + 22, lab, fontsize=10, color=col, fontweight="bold")
+    rp30 = (1 / (2 * np.pi)) * (30.0 / Sy) ** 2 * 1e3
+    ax.axvspan(0, rp30, color=C_G, alpha=0.15)
+    ax.axhline(Sy, color=C_AX, lw=1, ls=":"); ax.text(4.95, Sy + 18, "항복강도 500 MPa", ha="right", fontsize=9, color=C_AX)
+    ax.annotate("소성역 (반지름 0.57 mm)\n이미 항복한 곳", xy=(rp30 / 2, 640), xytext=(0.85, 700), fontsize=9, color=C_G, arrowprops=dict(arrowstyle="->", color=C_G, lw=0.9))
+    ax.annotate("식대로라면 끝없이 커진다", xy=(0.12, 1090), xytext=(0.9, 1180), fontsize=9, color=C_MUTE, arrowprops=dict(arrowstyle="->", color=C_MUTE, lw=0.9))
+    ax.text(2.3, 900, r"$\sigma = \dfrac{K}{\sqrt{2\pi r}}$", fontsize=14, color=C_AX)
+    ax.set_xlim(0, 5); ax.set_ylim(0, 1300)
+    ax.set_xlabel("균열 끝에서의 거리 r (mm)", fontsize=10.5, color=C_AX); ax.set_ylabel("균열을 벌리는 방향의 응력 (MPa)", fontsize=10.5, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    fig.tight_layout()
+    save(fig, "crack-tip-stress")
+
+
+def fig_paris_law():
+    """피로 균열 성장 — da/dN 대 ΔK (로그-로그) 세 구간. 개략 곡선."""
+    fig, ax = plt.subplots(figsize=(7.0, 4.6))
+    C, m, Kth, Kc = 1e-11, 3.0, 5.0, 80.0
+    dK = np.logspace(np.log10(Kth * 1.004), np.log10(Kc * 0.996), 600)
+    rate = C * dK ** m * (1 - Kth / dK) ** 0.6 / (1 - dK / Kc) ** 0.6
+    full = np.logspace(np.log10(2.5), np.log10(110), 50)
+    ax.loglog(full, C * full ** m, color=C_MUTE, lw=1.2, ls="--")
+    ax.loglog(dK, rate, color=C_M, lw=2.5)
+    ax.axvline(Kth, color=C_AX, lw=1, ls=":"); ax.axvline(Kc, color=C_AX, lw=1, ls=":")
+    ax.axvspan(2.5, Kth, color=C_A, alpha=0.08); ax.axvspan(55, Kc, color=C_M, alpha=0.08)
+    ax.text(3.55, 3e-8, "문턱값 아래\n자라지\n않는다", fontsize=9.5, color=C_A, ha="center", va="center", fontweight="bold")
+    ax.text(17, 2.5e-5, "Paris 식이 맞는 구간", fontsize=9.5, color=C_AX, ha="center", va="top", fontweight="bold")
+    ax.text(66, 3e-8, "빨라지다\n부러진다", fontsize=9.5, color=C_M, ha="center", va="center", fontweight="bold")
+    ax.text(13.5, 2.2e-9, r"$\dfrac{da}{dN} = C\,(\Delta K)^m$", fontsize=13, color=C_AX)
+    ax.plot([20, 40, 40], [C * 20 ** m, C * 20 ** m, C * 40 ** m], color=C_AX, lw=1)
+    ax.text(42, 2.2e-7, "기울기 m", fontsize=9, color=C_AX)
+    ax.text(Kth * 1.04, 1.6e-11, "ΔK_th", fontsize=9.5, color=C_AX); ax.text(Kc * 0.97, 1.6e-11, "K_c", fontsize=9.5, color=C_AX, ha="right")
+    ax.set_xlim(2.5, 110); ax.set_ylim(1e-11, 4e-5)
+    ax.set_xticks([3, 5, 10, 20, 50, 100]); ax.set_xticklabels(["3", "5", "10", "20", "50", "100"]); ax.minorticks_off()
+    ax.set_yticks([1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5])
+    ax.set_yticklabels(["0.01 nm", "0.1 nm", "1 nm", "10 nm", "100 nm", "1 µm", "10 µm"])
+    ax.set_xlabel("응력확대계수 범위 ΔK (MPa√m, 로그 눈금)", fontsize=10.5, color=C_AX)
+    ax.set_ylabel("한 번 되풀이할 때 자라는 길이 da/dN (로그 눈금)", fontsize=10, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    fig.tight_layout()
+    save(fig, "paris-law")
+
+
+def fig_pareto_front():
+    """Pareto 최적 — 밀도(작을수록 좋음) 대 강도(클수록 좋음) 산점도와 외곽선. 점은 설명용."""
+    rng = np.random.default_rng(11)
+    x = rng.uniform(1.6, 9.0, 70); yv = (140 + 105 * x) * rng.uniform(0.22, 1.0, 70)
+    order = np.argsort(x); front = []; best = -1.0
+    for i in order:
+        if yv[i] > best:
+            front.append(i); best = yv[i]
+    front = np.array(front); mask = np.zeros(len(x), bool); mask[front] = True
+    fig, ax = plt.subplots(figsize=(7.0, 4.6))
+    p = front[len(front) // 2]
+    ax.add_patch(Rectangle((x[p], 0), 10 - x[p], yv[p], facecolor=C_M, alpha=0.08, edgecolor="none"))
+    ax.plot([x[p], x[p], 10], [0, yv[p], yv[p]], color=C_M, lw=1, ls=":")
+    ax.scatter(x[~mask], yv[~mask], s=26, color=C_MUTE, alpha=0.75, label="밀려난 후보")
+    ax.step(np.r_[x[front], 10], np.r_[yv[front], yv[front][-1]], where="post", color=C_M, lw=1.6)
+    ax.scatter(x[front], yv[front], s=58, color=C_M, zorder=5, label="Pareto 최적 후보")
+    ax.annotate("이 후보보다 무겁고 약한 영역.\n이 안의 재료는 고를 까닭이 없다", xy=(x[p], yv[p]), xytext=(x[p] + 1.7, yv[p] * 0.33), fontsize=9, color=C_M,
+                arrowprops=dict(arrowstyle="->", color=C_M, lw=0.9), bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.85))
+    _arrow(ax, (3.6, 1010), (1.9, 1130), C_A, lw=1.8)
+    ax.text(3.7, 1000, "좋은 쪽\n(가볍고 강하다)", fontsize=9.5, color=C_A, va="center", fontweight="bold")
+    ax.set_xlim(1, 10); ax.set_ylim(0, 1200)
+    ax.set_xlabel("밀도 (g/cm³) — 작을수록 좋다", fontsize=10.5, color=C_AX); ax.set_ylabel("항복강도 (MPa) — 클수록 좋다", fontsize=10.5, color=C_AX)
+    ax.legend(loc="lower right", fontsize=9, frameon=False)
+    ax.spines[["top", "right"]].set_visible(False); ax.tick_params(colors=C_AX, labelsize=9)
+    fig.tight_layout()
+    save(fig, "pareto-front")
+
+
+def fig_neutron_absorption():
+    """지르코늄 — 원소별 열중성자 흡수 단면적(barn, 2200 m/s). 자료: NIST Center for Neutron Research(Sears 1992)."""
+    data = [("베릴륨 Be", 0.0076), ("마그네슘 Mg", 0.063), ("지르코늄 Zr", 0.185), ("알루미늄 Al", 0.231), ("주석 Sn", 0.626),
+            ("나이오브 Nb", 1.15), ("철 Fe", 2.56), ("크로뮴 Cr", 3.05), ("니켈 Ni", 4.49), ("티타늄 Ti", 6.09), ("하프늄 Hf", 104.1)]
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    ys = np.arange(len(data))[::-1]
+    for yy, (n, v) in zip(ys, data):
+        col = C_A if "Zr" in n else (C_M if "Hf" in n else C_MUTE)
+        ax.barh(yy, v - 0.003, 0.66, left=0.003, color=col)
+        ax.text(v * 1.18, yy, "%g" % v, va="center", fontsize=9.5, color=C_AX, fontweight="bold" if col != C_MUTE else "normal")
+    ax.set_xscale("log"); ax.set_xlim(0.003, 600); ax.set_xticks([0.01, 0.1, 1, 10, 100]); ax.set_xticklabels(["0.01", "0.1", "1", "10", "100"]); ax.minorticks_off(); ax.set_yticks(ys); ax.set_yticklabels([n for n, _ in data], fontsize=10)
+    ax.tick_params(axis="y", length=0); ax.tick_params(colors=C_AX, labelsize=9.5)
+    ax.set_xlabel("열중성자 흡수 단면적 (barn, 로그 눈금) — 작을수록 중성자를 덜 잡는다", fontsize=10, color=C_AX)
+    ax.spines[["top", "right"]].set_visible(False); ax.grid(alpha=0.25, axis="x"); ax.set_axisbelow(True)
+    fig.tight_layout()
+    save(fig, "neutron-absorption")
+
+
 if __name__ == "__main__":
     fig_density()
     fig_specific_heat()
@@ -4250,4 +4548,13 @@ if __name__ == "__main__":
     fig_osseointegration()
     fig_weldability()
     fig_wear_modes()
+    fig_safety_factor()
+    fig_buckling_columns()
+    fig_second_moment()
+    fig_mohr_circle()
+    fig_yield_surfaces()
+    fig_crack_tip_stress()
+    fig_paris_law()
+    fig_pareto_front()
+    fig_neutron_absorption()
     print("done →", os.path.abspath(OUT))

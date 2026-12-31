@@ -1637,6 +1637,21 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch11",
     "chapterN": 11,
     "chapterLabel": "LPBF 로 옮기는 순서",
+    "section": "빌드 방향을 정하는 순서",
+    "kind": "note",
+    "keywords": [
+      "빌드 방향을 정하는 순서",
+      "빌드",
+      "방향을",
+      "정하는",
+      "순서"
+    ],
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.2 빌드 방향 이방성 (XY vs Z) › 노트: 빌드 방향을 정하는 순서"
+  },
+  {
+    "ch": "ch11",
+    "chapterN": 11,
+    "chapterLabel": "LPBF 로 옮기는 순서",
     "section": "11.3 후처리 표준 워크플로우",
     "keywords": [
       "후처리 표준 워크플로우",
@@ -1665,16 +1680,19 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch11",
     "chapterN": 11,
     "chapterLabel": "LPBF 로 옮기는 순서",
-    "section": "AM 데이터 한계",
+    "section": "이 앱의 LPBF 자료가 말해 주는 범위",
     "kind": "note",
     "keywords": [
-      "AM 데이터 한계",
-      "AM",
-      "데이터",
-      "한계",
-      "am"
+      "이 앱의 LPBF 자료가 말해 주는 범위",
+      "앱의",
+      "LPBF",
+      "자료가",
+      "말해",
+      "주는",
+      "범위",
+      "lpbf"
     ],
-    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.4 가공·제조 가능성 (Manufacturability) › 노트: AM 데이터 한계"
+    "snippet": "Ch.11 LPBF 로 옮기는 순서 › 11.4 가공·제조 가능성 (Manufacturability) › 노트: 이 앱의 LPBF 자료가 말해 주는 범위"
   },
   {
     "ch": "ch12",
@@ -1887,37 +1905,45 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch12",
     "chapterN": 12,
     "chapterLabel": "대체 판단과 환산",
-    "section": "KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)",
+    "section": "KIC 60 MPa·√m 인 재료에, 드물게 걸리는 가장 큰 하중에서 500 MPa 가 걸린다 (가정)",
     "kind": "step",
     "keywords": [
-      "KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)",
+      "KIC 60 MPa·√m 인 재료에, 드물게 걸리는 가장 큰 하중에서 500 MPa 가 걸린다 (가정)",
       "KIC",
       "60",
       "MPa",
       "√m",
       "재료에",
+      "드물게",
+      "걸리는",
+      "가장",
+      "하중에서",
       "500",
       "걸린다",
       "가정",
       "kic",
       "mpa"
     ],
-    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: KIC 60 MPa·√m 인 재료에 500 MPa 가 걸린다 (가정)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: KIC 60 MPa·√m 인 재료에, 드물게 걸리는 가장 큰 하중에서 500 MPa 가 걸린다 (가정)"
   },
   {
     "ch": "ch12",
     "chapterN": 12,
     "chapterLabel": "대체 판단과 환산",
-    "section": "같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)",
+    "section": "같은 부품이 평소에는 응력진폭 300 MPa 로 당겼다 눌렀다 한다 (R = −1, HV 320, 앞 절의 결과)",
     "kind": "step",
     "keywords": [
-      "같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)",
+      "같은 부품이 평소에는 응력진폭 300 MPa 로 당겼다 눌렀다 한다 (R = −1, HV 320, 앞 절의 결과)",
       "같은",
       "부품이",
+      "평소에는",
       "응력진폭",
       "300",
       "MPa",
-      "반복된다",
+      "당겼다",
+      "눌렀다",
+      "한다",
+      "−1",
       "HV",
       "320",
       "절의",
@@ -1925,7 +1951,7 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
       "mpa",
       "hv"
     ],
-    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: 같은 부품이 응력진폭 300 MPa 로 반복된다 (HV 320, 앞 절의 결과)"
+    "snippet": "Ch.12 대체 판단과 환산 › 12.3 이 결함은 위험한가 › 단계: 같은 부품이 평소에는 응력진폭 300 MPa 로 당겼다 눌렀다 한다 (R = −1, HV 320, 앞 절의 결과)"
   },
   {
     "ch": "ch12",
@@ -3923,6 +3949,32 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch15",
     "chapterN": 15,
     "chapterLabel": "측정의 기초",
+    "section": "세로(Z) 5개는 평균 911.4 · s 15.7 MPa, 가로(XY) 5개는 평균 940.0 · s 12.0 MPa 였다 (가상 측정값)",
+    "kind": "step",
+    "keywords": [
+      "세로(Z) 5개는 평균 911.4 · s 15.7 MPa, 가로(XY) 5개는 평균 940.0 · s 12.0 MPa 였다 (가상 측정값)",
+      "세로",
+      "5개는",
+      "평균",
+      "911.4",
+      "15.7",
+      "MPa",
+      "가로",
+      "XY",
+      "940.0",
+      "12.0",
+      "였다",
+      "가상",
+      "측정값",
+      "mpa",
+      "xy"
+    ],
+    "snippet": "Ch.15 측정의 기초 › 15.3 기초 통계 — 평균, 산포, 시편 수, 측정 불확도 › 단계: 세로(Z) 5개는 평균 911.4 · s 15.7 MPa, 가로(XY) 5개는 평균 940.0 · s 12.0 MPa 였다 (가상 측정값)"
+  },
+  {
+    "ch": "ch15",
+    "chapterN": 15,
+    "chapterLabel": "측정의 기초",
     "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수",
     "keywords": [
       "시편 — 좌표계, 방향 표기, 위치, 개수",
@@ -4471,27 +4523,35 @@ export const HEADING_ENTRIES: GuideIndexEntry[] = [
     "ch": "ch18",
     "chapterN": 18,
     "chapterLabel": "판정과 보고",
-    "section": "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
+    "section": "15.3절의 Z 방향 5개(905 · 921 · 889 · 930 · 912 MPa. 평균 911.4, s 15.7, 신뢰구간 ±19.4)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
     "kind": "step",
     "keywords": [
-      "Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
+      "절의 Z 방향 5개(905 · 921 · 889 · 930 · 912 MPa. 평균 911.4, s 15.7, 신뢰구간 ±19.4)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다",
+      "절의",
       "방향",
       "5개",
-      "결과",
-      "911.4",
-      "19.4",
-      "MPa",
-      "최솟값",
+      "905",
+      "921",
       "889",
+      "930",
+      "912",
+      "MPa.",
+      "평균",
+      "911.4",
+      "15.7",
+      "신뢰구간",
+      "±19.4",
       "요구",
       "항복강도",
       "800",
+      "MPa",
       "가정",
       "대해",
       "판정한다",
+      "mpa.",
       "mpa"
     ],
-    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: Z 방향 5개 결과(911.4 ± 19.4 MPa, 최솟값 889)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다"
+    "snippet": "Ch.18 판정과 보고 › 18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기 › 단계: 15.3절의 Z 방향 5개(905 · 921 · 889 · 930 · 912 MPa. 평균 911.4, s 15.7, 신뢰구간 ±19.4)를 요구 항복강도 ≥ 800 MPa (가정)에 대해 판정한다"
   },
   {
     "ch": "ch18",
@@ -5134,6 +5194,18 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 9,
       "chapterLabel": "재료 기본기와 재료군",
       "section": "9.2 금속을 강하게 만드는 네 가지 방법"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     }
   ],
   "grain-refinement": [
@@ -5211,6 +5283,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.4 강과 스테인리스강"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -5263,6 +5341,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -5290,7 +5374,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch18",
       "chapterN": 18,
       "chapterLabel": "판정과 보고",
-      "section": "18.3 합금별 측정 묶음"
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "aging": [
@@ -5444,6 +5528,11 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch8",
       "chapterN": 8,
       "chapterLabel": "흔한 설계 실수 10선"
+    },
+    {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보"
     },
     {
       "ch": "ch11",
@@ -5847,7 +5936,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
-      "section": "14.4 합금별 경로 ① 알루미늄 · 티타늄 · 구리"
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     },
     {
       "ch": "ch15",
@@ -6055,6 +6144,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -6138,6 +6233,18 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.9 한국 KS 강종 읽는 법"
     },
     {
+      "ch": "ch10",
+      "chapterN": 10,
+      "chapterLabel": "재료 개발 계보",
+      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -6148,6 +6255,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 13,
       "chapterLabel": "LPBF 공정 파라미터 개발",
       "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.7 기존 사양을 LPBF 사양으로 옮기는 다섯 가지 예"
     },
     {
       "ch": "ch15",
@@ -6384,7 +6497,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch11",
       "chapterN": 11,
       "chapterLabel": "LPBF 로 옮기는 순서",
-      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+      "section": "11.3 후처리 표준 워크플로우"
     },
     {
       "ch": "ch17",
@@ -6610,6 +6723,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 9,
       "chapterLabel": "재료 기본기와 재료군",
       "section": "9.5 알루미늄 합금"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     }
   ],
   "anisotropy": [
@@ -6804,6 +6923,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "13.1 파라미터 세트란 무엇이고, 왜 합금·장비마다 새로 찾는가"
     },
     {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+    },
+    {
       "ch": "ch15",
       "chapterN": 15,
       "chapterLabel": "측정의 기초",
@@ -6901,6 +7026,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -6937,6 +7068,18 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 6,
       "chapterLabel": "모양과 하중",
       "section": "6.1 단면의 성질 — A · I · Z · J"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
+    },
+    {
+      "ch": "ch17",
+      "chapterN": 17,
+      "chapterLabel": "성능과 표면 시험",
+      "section": "17.9 잔류응력"
     }
   ],
   "stress-concentration": [
@@ -6956,6 +7099,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
       "section": "12.3 이 결함은 위험한가"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.4 파면 읽기와 파손 분석"
     },
     {
       "ch": "ch19",
@@ -6984,10 +7133,22 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.4 강과 스테인리스강"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
       "section": "17.4 충격 · 파괴인성 · 균열 성장"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.6 산업·인증 매핑"
     },
     {
       "ch": "ch19",
@@ -7132,7 +7293,19 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch14",
       "chapterN": 14,
       "chapterLabel": "LPBF 부품 열처리",
-      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
+      "section": "14.1 왜 As-built 금속은 가공재·주조재와 다른가"
+    },
+    {
+      "ch": "ch16",
+      "chapterN": 16,
+      "chapterLabel": "재료 속 들여다보기",
+      "section": "16.3 상과 결정 — XRD · EBSD · TEM"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.3 합금별 측정 묶음"
     }
   ],
   "carbon-steel": [
@@ -7198,6 +7371,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.1 금속은 어떻게 생겼나 — 결정 구조"
     },
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -7245,6 +7424,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 10,
       "chapterLabel": "재료 개발 계보",
       "section": "10.1 합금은 앞 합금의 한계에서 태어난다"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.4 가공·제조 가능성 (Manufacturability)"
     },
     {
       "ch": "ch12",
@@ -7301,6 +7486,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
       "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch14",
+      "chapterN": 14,
+      "chapterLabel": "LPBF 부품 열처리",
+      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     }
   ],
   "titanium-alloy": [
@@ -7321,6 +7512,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
       "section": "12.6 데이터시트 숫자 옮기기"
+    },
+    {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
     }
   ],
   "cobalt-alloy": [
@@ -7955,12 +8152,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "9.2 금속을 강하게 만드는 네 가지 방법"
     },
     {
-      "ch": "ch10",
-      "chapterN": 10,
-      "chapterLabel": "재료 개발 계보",
-      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
-    },
-    {
       "ch": "ch11",
       "chapterN": 11,
       "chapterLabel": "LPBF 로 옮기는 순서",
@@ -8057,7 +8248,7 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "ch": "ch11",
       "chapterN": 11,
       "chapterLabel": "LPBF 로 옮기는 순서",
-      "section": "11.3 후처리 표준 워크플로우"
+      "section": "11.2 빌드 방향 이방성 (XY vs Z)"
     },
     {
       "ch": "ch12",
@@ -8114,8 +8305,13 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
     {
       "ch": "ch10",
       "chapterN": 10,
-      "chapterLabel": "재료 개발 계보",
-      "section": "10.6 계보로 대체 후보 찾기 — 예제 3개"
+      "chapterLabel": "재료 개발 계보"
+    },
+    {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
     },
     {
       "ch": "ch13",
@@ -8408,6 +8604,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
   ],
   "witness-coupon": [
     {
+      "ch": "ch11",
+      "chapterN": 11,
+      "chapterLabel": "LPBF 로 옮기는 순서",
+      "section": "11.3 후처리 표준 워크플로우"
+    },
+    {
       "ch": "ch12",
       "chapterN": 12,
       "chapterLabel": "대체 판단과 환산",
@@ -8430,6 +8632,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 15,
       "chapterLabel": "측정의 기초",
       "section": "15.4 시편 — 좌표계, 방향 표기, 위치, 개수"
+    },
+    {
+      "ch": "ch18",
+      "chapterN": 18,
+      "chapterLabel": "판정과 보고",
+      "section": "18.1 결과 판정 — 데이터시트와 비교하고 계속 감시하기"
     }
   ],
   "process-qualification": [
@@ -8565,6 +8773,12 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "section": "12.2 결함이 피로를 얼마나 깎나"
     },
     {
+      "ch": "ch13",
+      "chapterN": 13,
+      "chapterLabel": "LPBF 공정 파라미터 개발",
+      "section": "13.6 따라 하기 — 파라미터 개발 12단계"
+    },
+    {
       "ch": "ch17",
       "chapterN": 17,
       "chapterLabel": "성능과 표면 시험",
@@ -8588,12 +8802,6 @@ export const TERM_CHAPTERS: Record<string, TermChapterRef[]> = {
       "chapterN": 13,
       "chapterLabel": "LPBF 공정 파라미터 개발",
       "section": "13.5 에너지 지표 — VED · 정규화 엔탈피 · 겹침 판정식과 한계"
-    },
-    {
-      "ch": "ch14",
-      "chapterN": 14,
-      "chapterLabel": "LPBF 부품 열처리",
-      "section": "14.2 열처리의 종류와 시간·온도 읽는 법"
     },
     {
       "ch": "ch17",

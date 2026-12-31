@@ -158,7 +158,6 @@ describe('glossary A4 본문(articles) 무결성', () => {
   it('무도표 article 은 ≤2 이며 전부 사유 명문', () => {
     const DOCUMENTED_NO_FIGURE: Record<string, string> = {
       pren: '수식 중심(PREN = Cr+3.3Mo+16N) — 단일 도표보다 식이 본체',
-      'zirconium-alloy': '표(세대·핵심물성)가 골격 — W12 정량 표 2종',
     };
     const noFig = Object.entries(articles)
       .filter(([, a]) => !(a.sections || []).some((s: any) => s.figure))
